@@ -1,0 +1,27 @@
+{
+  "origin": "Project-authored research implementation, consolidated without copying upstream implementation files",
+  "files": [
+    {
+      "research_relative_path": "chemical_refinement/phase2c_2026-12-04/prepare.py",
+      "sha256": "40c611e43c0b28b2a3e047a2410b5bf371bfc3cc4e9e8bd112719f251b86bcc9"
+    },
+    {
+      "research_relative_path": "chemical_refinement/phase2c_2026-12-04/experiment.py",
+      "sha256": "c564af7e159afc852369cd736b880f3cac1f2c011543b40ab3f7540fc95a768b"
+    },
+    {
+      "research_relative_path": "chemical_refinement/phase2c_2026-12-04/config.json",
+      "sha256": "494298c9ec07a71e19d9f8dabe717fc5240e9c3f474da745a4031a12108ab6df"
+    },
+    {
+      "research_relative_path": "biological_augmentation/phase2/prepare.py",
+      "sha256": "a33ee5868ff5c89f39ba9a4c5b77538814f3f57bab341e91ec25e0fbab29ae77"
+    },
+    {
+      "research_relative_path": "biological_augmentation/target_protein_index.tsv",
+      "sha256": "aaf658bf0428e9c9a30babd1917fec7df8ec4ee06b1eeb480927d8f09bf4b611"
+    }
+  ],
+  "archived_upstream_commit": "736477318c1f26299c7696d7eb94d393596f0732",
+  "upstream_license_file_found": false
+}

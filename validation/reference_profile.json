@@ -1,0 +1,19 @@
+{
+  "reference_profile": "chembl34_phase2c_human",
+  "reference_ligands": 867955,
+  "identity_catalogue_molecules": 2431025,
+  "protein_index": {
+    "sha256": "0ef62f7c4a6f14c67be5426864fb6859fd3fb6e9403cd2ec85c610f4edf6b1d7",
+    "global_size": 20662,
+    "global_order_sha256": "65ab9de65a01686d82b7ee19d6f8a6f153600e4ed4daa4c49a1384ec4ac33f4a",
+    "version": "chembl34_uniprot2026_04_phase2c"
+  },
+  "source_checksums": {
+    "phase2c_reference": "4cf923c1d68625f278a90e90004ff0e4ed683361ba3dae643410399bfb742103",
+    "phase2c_config": "494298c9ec07a71e19d9f8dabe717fc5240e9c3f474da745a4031a12108ab6df",
+    "original_target_index": "aaf658bf0428e9c9a30babd1917fec7df8ec4ee06b1eeb480927d8f09bf4b611",
+    "original_global_index": "c2266b9a809a25b943ff5876d28b6da45f9c8378121a6786423242f93ba54962",
+    "frozen_reference_keep_mask": "ff26123f1d19cbf77e759d69fd5d75b87b7834ab113aa16f1feb0cddfcd13801"
+  },
+  "rdkit_version": "2024.03.4"
+}

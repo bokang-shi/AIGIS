@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigis"
+version = "0.1.0"
+description = "Association-Informed Graph Integration and Scoring: validated chemical prediction engine"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
+# Licensing/IP review is pending. No licence is assigned by this metadata.
+
+[project.optional-dependencies]
+prepare = ["psycopg2-binary==2.9.13"]
+validation = ["scipy==1.17.1"]
+
+[project.scripts]
+aigis = "aigis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aigis = ["configs/*.json"]

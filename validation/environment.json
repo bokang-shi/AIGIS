@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-12-04T20:03:28.628993+00:00",
+  "installation": "wheel installed into newly created venv; installed site-packages import verified",
+  "python": "3.11.9",
+  "packages": {
+    "aigis": "0.1.0",
+    "numpy": "1.26.4",
+    "rdkit": "2024.3.4",
+    "Pillow": "13.0.0",
+    "scipy": "1.17.1"
+  },
+  "unit_tests": {
+    "run": 19,
+    "passed": 19,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "dependency_check": "pip check passed",
+  "real_reference_unseen_query_smoke": {
+    "passed": true,
+    "ligands": 500,
+    "candidate_proteins": 146,
+    "compact_vector_size": 2637,
+    "global_vector_size": 20662
+  },
+  "console_entrypoint": "aigis configurations passed",
+  "publication": "no release; private repository; no assigned software licence"
+}
