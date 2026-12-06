@@ -1,5 +1,20 @@
 # Reference data and reconstruction
 
+## Version 0.2 fingerprint-only migration
+
+The data/identity/index contract is unchanged. Existing schema-1 references remain supported, including the original MACCS/R3 caches. The refined preset needs Morgan radius2/2048, bond types enabled, chirality disabled. A missing exact custom fingerprint may be generated in memory, but the recommended large-reference migration is a **schema-2 overlay**, containing only a manifest and the new R2 byte cache:
+
+```bash
+python scripts/extend_reference.py --base-reference /path/to/schema1-reference \
+  --output /path/to/refined-reference
+```
+
+To reuse the archived validated cache, supply `--source-cache /path/to/morgan_r2.bin --source-sha256 TRUSTED_FULL_SHA256`. The full checksum and exact length pin that source, and up to 512 deterministic fresh fingerprint samples verify linkage to ordered reference ligands. Without a source cache the same generator regenerates each fingerprint from the immutable base. No database service or PostgreSQL export is needed for migration.
+
+The overlay contains a relative base path, full base-manifest SHA-256, exact reference count/index binding, fingerprint specification/key/width and cache checksum. Runtime validates both overlay and base; it does not duplicate SQLite, identity tables, mappings or existing fingerprints. Do not delete the base. Move base and overlay together preserving their relative layout, or create a new overlay at the intended destination. Nested overlays and replacement of a base cache are rejected. Original bundles are never edited in place.
+
+Fresh from-scratch assembly now also copies `fingerprints/morgan_r2.bin` from the same frozen Phase II-C input directory. The historical assembly description below remains the provenance for the unchanged underlying reference. Real fingerprint/data files remain external and ignored by Git.
+
 Real data remain outside the software repository. The validated bundle contains 867,955 reference ligands in the exact Phase II-C order and 2,637 mapped human single-protein targets. It is a derivative of corrected **ChEMBL34**, not a new release or newly curated replacement.
 
 ## Required archived resources

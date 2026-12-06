@@ -4,9 +4,9 @@ import numpy as np
 from ..config import load_configuration
 from ..data.reference import ReferenceData
 from .fingerprints import parse_smiles, generate_fingerprint, binary_fingerprint, reload_fingerprint
-from .similarity import dice_similarities
+from .similarity import chemical_similarities
 from .retrieval import retrieve_ligands
-from .scoring import maximum_evidence, rank_proteins
+from .scoring import aggregate_evidence, rank_proteins
 
 @dataclass(frozen=True)
 class RetrievedLigand:
@@ -27,6 +27,9 @@ class ProteinPrediction:
     supporting_ligand_count: int
     supporting_ligand_ids: tuple
     supporting_similarities: tuple
+    maximum_supporting_similarity: float = 0.
+    mean_supporting_similarity: float = 0.
+    sum_supporting_similarities: float = 0.
 
     def to_dict(self):
         return asdict(self)
@@ -40,6 +43,10 @@ class ChemicalEvidence:
     best_supporting_ranks: np.ndarray
     protein_index_sha256: str
     configuration: object
+    supporting_ligand_counts: np.ndarray | None = None
+    maximum_similarities: np.ndarray | None = None
+    mean_similarities: np.ndarray | None = None
+    sum_similarities: np.ndarray | None = None
 
     def top(self, top_k=None):
         if top_k is not None and (type(top_k) is not int or top_k < 0):
@@ -69,10 +76,12 @@ class ChemicalPredictor:
         mol = parse_smiles(smiles)
         excluded = self.reference.exclusions(smiles, mol, query_id)
         fingerprint = reload_fingerprint(binary_fingerprint(generate_fingerprint(mol, self.configuration)))
-        similarities = dice_similarities(fingerprint, self._reference_fingerprints)
+        similarities = chemical_similarities(fingerprint, self._reference_fingerprints, self.configuration.similarity)
         positions = retrieve_ligands(similarities, self.configuration.ligand_k, excluded)
-        vector, best_rank, support = maximum_evidence(positions, similarities, self.reference.associations,
-                                                    len(self.protein_index.records), len(self.reference.ligands))
+        vector, best_rank, support, counts, maxima, means, sums = aggregate_evidence(
+            positions, similarities, self.reference.associations,
+            len(self.protein_index.records), len(self.reference.ligands),
+            self.configuration.scoring, self.configuration.score_normalization)
         # Legacy ordering uses a supported-union indicator; the reusable C vector always retains actual max Dice.
         ranking_scores = np.array([bool(hits) for hits in support], dtype=float) if self.configuration.scoring == "id_order" else vector
         order = rank_proteins(ranking_scores, best_rank, self.protein_index.global_indices,
@@ -83,13 +92,14 @@ class ChemicalPredictor:
             hits = support[column]
             predictions.append(ProteinPrediction(rank, row.chembl_target_id, row.uniprot_accession, row.gene_symbol,
                 row.global_index, row.vector_index, float(vector[column]), len(hits),
-                tuple(self.reference.ligands[pos].ligand_id for pos, _ in hits), tuple(score for _, score in hits)))
+                tuple(self.reference.ligands[pos].ligand_id for pos, _ in hits), tuple(score for _, score in hits),
+                float(maxima[column]), float(means[column]), float(sums[column])))
         retrieved = tuple(RetrievedLigand(rank, int(pos), self.reference.ligands[pos].ligand_id, float(similarities[pos]))
                           for rank, pos in enumerate(positions, 1))
-        vector.setflags(write=False)
-        best_rank.setflags(write=False)
+        for array in (vector, best_rank, counts, maxima, means, sums):
+            array.setflags(write=False)
         result = ChemicalEvidence(vector, tuple(predictions), retrieved, excluded, best_rank,
-                                  self.protein_index.sha256, self.configuration)
+                                  self.protein_index.sha256, self.configuration, counts, maxima, means, sums)
         self._last_key, self._last_result = key, result
         return result
 

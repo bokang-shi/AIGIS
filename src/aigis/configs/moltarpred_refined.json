@@ -1,0 +1,1 @@
+{"name":"moltarpred_refined","fingerprint":"morgan","radius":2,"fingerprint_bits":2048,"bond_types":true,"chirality":false,"similarity":"dice","ligand_k":50,"scoring":"count","retrieval_policy":"fixed_k","association_weighting":"binary","score_normalization":"none"}

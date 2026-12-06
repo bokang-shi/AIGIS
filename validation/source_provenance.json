@@ -20,8 +20,25 @@
     {
       "research_relative_path": "biological_augmentation/target_protein_index.tsv",
       "sha256": "aaf658bf0428e9c9a30babd1917fec7df8ec4ee06b1eeb480927d8f09bf4b611"
+    },
+    {
+      "research_relative_path": "methodological_robustness/phase3_2026-12-04/chemical.py",
+      "sha256": "4fd6863cf471911b48dc727e1b47a497ba9b718fb23311f9675760a9ee907a8e"
+    },
+    {
+      "research_relative_path": "methodological_robustness/phase3_2026-12-04/common.py",
+      "sha256": "0a81e0d5804119647b710a6346fc50ed139a78b0889cbf93b87af9ce2e8e696a"
+    },
+    {
+      "research_relative_path": "methodological_robustness/phase3_2026-12-04/protocol.json",
+      "sha256": "bc7f4830c83d16b9276a938ac1ce061efb706e24419c62043a3b80ee28ad65f9"
+    },
+    {
+      "research_relative_path": "methodological_robustness/phase3_2026-12-04/reports/final_selection_freeze.json",
+      "sha256": "a7e8088957da26202e93ff50c5cd42bd4b1700db0cb93eec5d1acd1fb6184474"
     }
   ],
   "archived_upstream_commit": "736477318c1f26299c7696d7eb94d393596f0732",
-  "upstream_license_file_found": false
+  "upstream_license_file_found": false,
+  "phase3b_decisions": "Raw count/sum units explicit; first-support/global-index ties preserved; public visibility observed and unchanged; ignored project-authored data package included."
 }

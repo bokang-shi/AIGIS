@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "0.1.0"
-description = "Association-Informed Graph Integration and Scoring: validated chemical prediction engine"
+version = "0.2.0"
+description = "AIGIS: modular chemical molecular target prediction with refined MolTarPred presets"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]

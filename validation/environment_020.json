@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "python": "3.11.9",
+  "packages": {
+    "aigis": "0.2.0",
+    "numpy": "1.26.4",
+    "rdkit": "2024.3.4",
+    "Pillow": "13.0.0"
+  },
+  "installation": "PEP517 wheel from tracked-source Git tree, clean venv, site-packages import confirmed",
+  "unit_tests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "pip_check": "passed",
+  "unseen_query_smoke": {
+    "moltarpred_refined": {
+      "retrieved_ligands": 50,
+      "candidate_proteins": 28,
+      "exclusions": 0,
+      "index_sha256": "0ef62f7c4a6f14c67be5426864fb6859fd3fb6e9403cd2ec85c610f4edf6b1d7"
+    },
+    "moltarpred_max": {
+      "retrieved_ligands": 500,
+      "candidate_proteins": 146,
+      "exclusions": 0,
+      "index_sha256": "0ef62f7c4a6f14c67be5426864fb6859fd3fb6e9403cd2ec85c610f4edf6b1d7"
+    },
+    "moltarpred_2025": {
+      "retrieved_ligands": 10,
+      "candidate_proteins": 11,
+      "exclusions": 0,
+      "index_sha256": "0ef62f7c4a6f14c67be5426864fb6859fd3fb6e9403cd2ec85c610f4edf6b1d7"
+    }
+  },
+  "validated_source_tree": "3b430f834e05b89160b4087e3d1a0bbb1d5d3b93",
+  "wheel_sha256": "2200576473c6a3b423db403b01d6e98cb30562ecc9bb578469dae8477df9df75"
+}

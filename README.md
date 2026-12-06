@@ -2,120 +2,122 @@
 
 Association-Informed Graph Integration and Scoring (AIGIS) is a computational tool for molecular target prediction in small-molecule drug discovery using biological networks.
 
-**Current status:** AIGIS implements the refined chemical prediction engine. Biological network integration is under development
+**Current status:** v0.2.0 implements modular chemical target prediction. Biological network integration is planned; no PPI, sequence, structural, GRN or learned propagation is implemented in this package.
 
 ## Install
 
-Use Python 3.11 in a fresh environment. Validated numerical dependencies are pinned:
+Use Python 3.11. Numerical dependencies remain pinned to NumPy 1.26.4 and RDKit 2024.3.4.
 
 ```bash
 python -m venv .venv
-# Activate the environment using your platform's activation command.
+# Activate your environment.
 python -m pip install .
 python -m unittest discover -s tests -v
 ```
 
-RDKit 2024.3.4 and NumPy 1.26.4 are installed. Reference export additionally needs `pip install '.[prepare]'`; validation against existing biological matrices uses `pip install '.[validation]'`. Real reference data are external and are not downloaded or distributed by package installation.
+Installation includes software only. Corrected ChEMBL34 references, identity metadata, protein mappings, fingerprints and benchmark data remain external. [Licensing status](LICENSING.md) is unresolved; visibility is unchanged and no software licence is assigned.
 
-## Prepare reference data
+## Choose the chemical baseline explicitly
 
-[Reference preparation](docs/reference_data.md) describes the exact corrected ChEMBL34 workflow, required frozen artifacts, mapping/index provenance, identity exclusions and fingerprint caches. An assembler reuses those validated inputs; it does not re-filter or replace the original reference. Start the existing local ChEMBL34 database and supply credentials through libpq environment/pgpass, then run:
+| Preset | Fingerprint / similarity | Ligands k | Target score / ranking |
+|---|---|---:|---|
+| `moltarpred_refined` | Binary Morgan radius2, 2048 bits, bond types on, chirality off; Dice | 50 | Raw supporting-ligand count; recommended primary ranking research baseline. |
+| `moltarpred_max` | Binary Morgan radius3, 2048 bits, bond types on, chirality off; Dice | 500 | Maximum supporting similarity; higher-candidate-coverage alternative. |
+| `moltarpred_2025` | MACCS / Dice | 10 | Numerical ChEMBL target-ID order; historical prediction-logic control. |
+| `aigis_default` | Same method as `moltarpred_max` | 500 | Preserved v0.1.0 constructor and CLI default. |
+| `maccs_anchor` | MACCS / Dice | 100 | Preserved maximum-similarity anchor. |
+| `moltar_pred_2025` | Same method as `moltarpred_2025` | 10 | Preserved v0.1.0 name. |
 
-```bash
-python scripts/prepare_reference.py \
-  --workspace /path/to/research-workspace \
-  --phase2c-data /path/to/phase2c-runtime \
-  --phase2-data /path/to/phase2-runtime \
-  --biology-data /path/to/prepared-biological-data \
-  --output /path/to/aigis-reference
-```
-
-The bundle contains the 867,955 screened reference ligands, ordered protein metadata, cached fingerprints and an offline ChEMBL34 identity catalogue for per-query exclusions. All real data, credentials and caches remain outside Git. Full source reconstruction requires access to the archived research workflow and prepared UniProt mapping; those dependencies are documented rather than replaced by a newly curated database.
-
-## Python API
+`moltarpred_refined` is the selected refined **research** baseline, not the official published MolTarPred algorithm or a universally superior predictor. Changing the recommendation does not change existing `ChemicalPredictor(reference_path)` results. Pass the preset explicitly, or use the exported `RECOMMENDED_PRESET` constant.
 
 ```python
-from aigis import ChemicalPredictor
+from aigis import ChemicalPredictor, RECOMMENDED_PRESET
 
-with ChemicalPredictor("/path/to/aigis-reference") as predictor:
-    results = predictor.predict("CCOc1ccccc1", top_k=10)
-    for protein in results:
-        print(protein.to_dict())
-
-    evidence = predictor.analyze("CCOc1ccccc1")
-    C_q = predictor.chemical_evidence("CCOc1ccccc1")  # compact 2,637-vector
+with ChemicalPredictor('/path/to/reference', RECOMMENDED_PRESET) as predictor:
+    result = predictor.analyze('CCOc1ccccc1')
+    top10 = result.top(10)
+    C = predictor.chemical_evidence('CCOc1ccccc1')  # reuses the same query calculation
     index = predictor.protein_index
-    # analyze/predict/chemical_evidence reuse the most recent query computation.
+    for protein in top10:
+        print(protein.rank, protein.chembl_target_id, protein.chemical_evidence_score)
+        print(protein.supporting_ligand_ids, protein.supporting_similarities)
 ```
 
-Each prediction includes rank, ChEMBL target ID, UniProt accession, gene symbol, original global index, compact vector position, maximum chemical similarity, support count, supporting ligand IDs and individual similarities. Chemical evidence is **not a calibrated binding probability**. Unknown associations are not established negatives. Supply `query_id=` when a ChEMBL identity must be specified explicitly; ordinary SMILES-only queries, including previously unseen molecules, are supported.
+C is a compact float64 vector in the frozen 2,637-protein order. For count it contains raw integral counts; for maximum it contains maximum similarities. Scores are not calibrated binding probabilities. Unsupported targets have zero. Unknown associations are not experimentally established negatives. Query identity exclusions work for arbitrary SMILES; `query_id=` may specify a ChEMBL identity explicitly.
 
-## Command line
+## Interchangeable chemical components
+
+`ChemicalConfig`, dictionaries and JSON files independently specify MACCS/Morgan, Morgan radius/bits/chirality/bond switches, Dice/Tanimoto, fixed reference-ligand k, maximum/count/sum/mean aggregation and explicit normalization. Binary association weighting is supported; unsupported retrieval/threshold/activity combinations raise errors and never fall back to another method.
+
+```python
+from aigis import ChemicalConfig, ChemicalPredictor
+
+config = ChemicalConfig(name='custom_mean', radius=2, fingerprint_bits=2048,
+                        similarity='tanimoto', ligand_k=100, scoring='mean')
+with ChemicalPredictor('/path/to/reference', config) as predictor:
+    result = predictor.analyze('CCOc1ccccc1')
+    counts = result.supporting_ligand_counts
+    maxima = result.maximum_similarities
+    means = result.mean_similarities
+    sums = result.sum_similarities
+```
+
+The [configuration reference](docs/configuration.md) specifies every field, scoring range, zero-support convention and tie key. Count/sum are raw by default; `score_normalization='divide_by_retrieved'` explicitly reproduces Phase III count/k or sum/k. Evidence ranks use score, earliest supporting ligand, then original global protein index. [Examples](examples/modular.py) show presets, custom configuration, vector export and ligand evidence.
+
+## Command line and k/K
 
 ```bash
 aigis configurations
-aigis predict --reference /path/to/aigis-reference \
-  --configuration aigis_default --smiles 'CCOc1ccccc1' --top-k 10 \
-  --evidence-out /path/to/results/C_q.npy
-aigis index --reference /path/to/aigis-reference
+aigis predict --reference /path/to/reference --configuration moltarpred_refined   --smiles 'CCOc1ccccc1' --top-k 10 --evidence-out /path/to/results/C.npy
+aigis index --reference /path/to/reference
 ```
 
-`--top-k` is the final **protein budget K**. The number of retrieved reference **ligands k** belongs to the configuration. Outputs are JSON; an optional `.npy` vector preserves all supported chemical evidence regardless of K.
+`--top-k` is final **protein budget K**. `ligand_k` is retrieved **reference-ligand budget k**. Changing K truncates the full ranking without changing C or retrieval. JSON output retains the original fields and adds explicit configuration/support statistics.
 
-## Method and configurations
+## Reference compatibility and migration
 
-The engine uses unchanged RDKit SMILES parsing, no added molecular standardization, stable reference-order ligand ties and the selected Phase II-C evidence/ranking logic. For each protein, `C(q,t)=max similarity(q,l)` over its supporting retrieved ligands; unsupported proteins have zero. Target ties use earliest supporting-ligand rank, then the original global protein index. Positive-evidence rankings are not padded with unsupported targets.
+[Reference preparation](docs/reference_data.md) preserves corrected ChEMBL34 filters, deterministic molecule-target deduplication/activity selection, all 867,955 screened ligands, binary associations, query-equivalence exclusions and the exact protein index. No new standardization or target remapping occurs.
 
-| Configuration | Fingerprint / Dice | Ligands k | Protein ranking |
-|---|---|---:|---|
-| `aigis_default` | Binary Morgan radius 3, 2,048 bits; bond types on, chirality off | 500 | Maximum supporting similarity |
-| `maccs_anchor` | MACCS | 100 | Maximum supporting similarity |
-| `moltar_pred_2025` | MACCS | 10 | Numerical ChEMBL target-ID order |
+Existing schema-1 bundles still load. To add cached Morgan-r2 fingerprints without copying the database/index, create a schema-2 overlay:
 
-Presets are installed JSON resources under `src/aigis/configs/`. `ChemicalConfig` objects or JSON paths allow explicit changes to implemented fields; only the named settings have the reported frozen-benchmark validation. No activity weighting, popularity adjustment or new scoring function is applied.
-
-The historical preset preserves the reproduced 2025 **prediction logic on this screened human-protein reference**. It is not the full original 100-drug broad-species/target benchmark: reference exclusions, target universe and evaluation conventions differ. Numerical-ID ordering is observed code behavior, not an established bug or an inference about the authors' intentions. Its separate ranking uses a supported-union indicator; `C_q` always exposes the actual maximum-similarity evidence, not that indicator. See [methodology and provenance](docs/methodology.md).
-
-## Protein index and future integration
-
-`C_q` follows the exact 2,637-target file order. Existing biological matrices use a **20,662-position global index with gaps in the target subset**. `index.records` provides both numbering systems and `index.sha256` versions their order/identifiers. Bundle loading verifies checksums; callers may require `expected_index_sha256=`.
-
-```python
-global_C = index.to_global(C_q)  # zero-filled 20,662-vector
-# Check actual matrix/index metadata before consuming C:
-index.assert_network_index(
-    global_order_sha256=network_global_order_sha256,
-    shape=adjacency.shape,
-)
-# Or restrict an existing global sparse matrix explicitly:
-compact_adjacency = adjacency[index.global_indices][:, index.global_indices]
+```bash
+python scripts/extend_reference.py --base-reference /path/to/original-reference   --output /path/to/refined-reference
 ```
 
-This is index conversion, not biological propagation. [Index contracts](docs/index_alignment.md) explain checksums, compact matrices and required metadata. Predictions and C are available together so later modules need not repeat chemistry.
+This generates only the requested fingerprint cache from the immutable ordered base. To reuse an archived exact cache, also pass `--source-cache /path/to/morgan_r2.bin --source-sha256 TRUSTED_FULL_SHA256`; the workflow checks the full hash, shape and deterministic fresh samples. The overlay binds its base manifest and protein index by checksum. Keep both directories available. [Migration details](docs/reference_data.md) explain relocation and from-scratch preparation.
 
-## Validation and limitations
+## Protein alignment and future biology
 
-Automated synthetic tests cover parsing, fingerprints, Dice, stable retrieval, maximum/support scoring, empty/unsupported cases, ties, exclusions, index mismatch, k/K and unseen queries. [Numerical-equivalence validation](docs/validation.md) compares fresh predictions with the frozen Phase II-C reference outputs without parameter selection. Aggregate verification results are recorded in `validation/numerical_equivalence.json`; raw benchmark data remain external.
+`index.records` supplies compact position, original global position, ChEMBL ID, UniProt accession and gene symbol. C has 2,637 entries; existing global biological matrices have 20,662 positions. Use `index.to_global(C)` or explicitly project matrices with `index.global_indices`; verify actual matrix/index checksums. [Index contracts](docs/index_alignment.md) reject incompatible orderings. These conversions do not implement biological propagation.
 
-On the restricted 25-drug exploratory subset at K=10:
+Future biological experiments should use refined count as the primary chemical ranking comparator and maximum similarity as a secondary high-coverage comparator. Consume the explicit configuration, evidence units, features and index instead of reconstructing chemistry.
 
-| Metric | MACCS anchor | Selected AIGIS chemistry |
+## Evidence and limitations
+
+The complete Phase III study retained 7,267 prediction cases, with repeated compound/scaffold-grouped evaluation, nested selection, paired group-bootstrap uncertainty, predefined safeguards and simplicity-based selection. These overlapping comparisons are not independent observations. The all-development selection favored r2/k50/count; adoption as the primary refined research baseline is a research decision, not proof of universal optimality.
+
+At K=10 on the previously examined 25-drug exploratory subset:
+
+| Metric | Maximum alternative | Refined count |
 |---|---:|---:|
-| Precision@10 | 12.40% | 12.80% |
-| Recall@10 | 51.20% | 52.56% |
-| MAP@10 | 31.26% | 33.05% |
-| Candidate recall | 56.20% | 73.44% |
-| Mean candidate proteins | 27.0 | 99.6 |
-| Development MAP@10 (45 drugs) | 32.66% | 41.51% |
+| MAP@10 | 33.05% | 35.67% |
+| Precision@10 | 12.80% | 12.40% |
+| Recall@10 | 52.56% | 55.76% |
+| Candidate recall | 73.44% | 55.76% |
+| Mean candidate proteins | 99.56 | 14.80 |
 
-The selected configuration substantially exceeds the reproduced numerical-ID baseline's restricted Recall@10 of 28.04%. Its difference from the stronger MACCS anchor is uncertain: +1.36 percentage points, paired 95% CI −11.00 to +13.16. These previously examined results are exploratory, not independent validation, experimental binding confirmation or a novelty claim. Future biological increments must hold chemistry, labels, exclusions and target budgets fixed and require an independent dataset.
+The ranking improvement is small and statistically inconclusive: MAP difference +2.62 percentage points, 95% exploratory interval -5.75 to +12.24. Candidate recall falls by 17.69 pp (interval -31.33 to -6.35). The chemical selection procedure's compound OOF difference from the fixed previous default was -0.19 pp (interval -6.82 to +6.49). Keep the maximum alternative when candidate coverage matters. The benchmark is small, previously examined and incompletely annotated; independent scaffold/temporal validation remains necessary.
+
+Fresh numerical checks reproduce the refined configuration's retrieval, similarities, support, raw counts, normalized Phase III vectors, target scores, ties, full rankings and metrics. All original presets are revalidated. [Validation](docs/validation.md) and [implementation decisions](docs/phase3b_implementation.md) separate software equivalence from scientific validation. No parameter was adjusted to force the reported metrics.
+
+The historical preset implements prediction logic on the restricted screened human-target reference, not the complete original broad-target 100-drug benchmark or the original web service. ID ordering is observed behavior; no author-intended bug is inferred. Its C remains actual maximum similarity while ordering the target union numerically.
 
 ## Attribution and licensing
 
-AIGIS consolidates project-authored Phase II-C functions while acknowledging MolTarPred and its reproduced comparison implementation:
+AIGIS uses project-authored research code and acknowledges:
 
 - Peón et al. (2019), *MolTarPred: A web tool for comprehensive target prediction with reliability estimation*, [doi:10.1111/cbdd.13516](https://doi.org/10.1111/cbdd.13516).
 - He, Caba & Ballester (2025), *A precise comparison of molecular target prediction methods*, [doi:10.1039/D5DD00199D](https://doi.org/10.1039/D5DD00199D).
-- ChEMBL data: EMBL-EBI, **ChEMBL_34**, [release DOI](https://doi.org/10.6019/chembl.database.34).
+- EMBL-EBI **ChEMBL_34**, [release DOI](https://doi.org/10.6019/chembl.database.34).
 
-No upstream implementation files or real reference datasets are vendored. [Licensing/IP status](LICENSING.md) records the absent explicit licence in the archived upstream checkout, dependency licences and ChEMBL redistribution conditions. This repository must remain private until the relevant reviews are complete; no software licence is automatically assigned.
+No upstream implementation files, real datasets, large caches, private correspondence or local research paths are included. [Licensing/IP status](LICENSING.md) distinguishes software, upstream and data obligations. GitHub was observed public during consolidation; this task leaves that visibility unchanged and assigns no software licence.

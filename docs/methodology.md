@@ -1,5 +1,7 @@
 # Implementation and methodological provenance
 
+**Version scope:** the Phase II-D/v0.1.0 account below records the original maximum engine. Version 0.2.0 preserves those presets and adds the explicitly selected Phase III refined count baseline and modular count/sum/mean/Tanimoto components. See [current configuration definitions](configuration.md) and [Phase III-B implementation decisions](phase3b_implementation.md). No new method search was conducted. Count/sum are raw unless explicitly divided by actual retrieval count; this differs in units from the Phase III normalized stored vectors while preserving rankings.
+
 This is a consolidation of selected project-authored Phase II-C code, not a new optimisation experiment. [Source hashes](../validation/source_provenance.json) identify the preserved research implementation. No whole source file from the unlicensed archived upstream checkout is vendored.
 
 | AIGIS component | Validated project source | Preserved behavior |

@@ -1,5 +1,7 @@
 # Phase II-D implementation report
 
+**Historical v0.1.0 record.** Current v0.2.0 functionality, validation and observed repository visibility are described in [the Phase III-B report](phase3b_implementation.md). The dated account below is retained as provenance; the earlier private-status assumption is not a description of the currently observed remote.
+
 4 December 2026. AIGIS 0.1.0 consolidates the selected Phase II-C chemical predictor into a separate Python package and private Git repository. It performs no new methodological optimisation or biological propagation.
 
 ## Implemented software

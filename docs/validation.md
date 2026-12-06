@@ -1,5 +1,25 @@
 # Numerical-equivalence validation
 
+## Version 0.2 refined and regression checks
+
+The refined preset was freshly predicted for all 100 structures. `validation/refined_equivalence.json` records exact retrieved positions/IDs/similarities, supporting sets/features, raw integer counts, C/k equality to the frozen Phase III vector, supported tie ranks and complete target orders. All 280 primary per-drug metric rows at K=5/10/20/50 agree (absolute tolerance 1e-14). Additional alias and custom Dice/Tanimoto/maximum/count/sum/mean/normalization checks are software checks, not a new optimization grid.
+
+```bash
+python scripts/validate_refined.py \
+  --reference /path/to/refined-reference \
+  --phase3-data /path/to/phase3-runtime \
+  --phase2-data /path/to/phase2-runtime \
+  --phase2c-data /path/to/phase2c-runtime \
+  --output /path/to/local-refined-validation \
+  --summary-output validation/refined_equivalence.json
+```
+
+The original validation command below was also rerun on v0.2.0 against the overlay: all 300 original query/preset comparisons and 840 primary metric rows passed, recorded in `validation/v010_regression_020.json`. The old `validation/numerical_equivalence.json` and environment report remain the dated v0.1.0 evidence. Aggregate summaries contain no real query structures, IDs, labels or machine-specific research paths. Raw per-query outputs stay external.
+
+The expanded suite covers all six presets, invalid/unsupported custom combinations, R2 generation, both coefficients, four aggregators, multiplicity, first-support/global-index ties, zero/empty support, raw/normalized units, reuse, k/K, exclusions, indexing and checksummed reference overlays. A wheel built solely from tracked source is installed into a clean environment and tested, including unseen-query execution. See the current environment report for exact results.
+
+## Original validation method and historical record
+
 Validation replays all 100 frozen query structures through the reusable API for each of the three named presets. It does not select parameters, query saved predictions at runtime, or modify historical results.
 
 ```bash

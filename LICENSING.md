@@ -1,6 +1,6 @@
 # Licensing and intellectual-property status
 
-No licence is assigned to AIGIS by this commit. No MIT, GPL or other grant should be inferred. Publication, institutional IP, authorship and upstream reuse permissions require review before redistribution or a visibility change. The repository remains private; no release is published.
+No licence is assigned to AIGIS by this update. No MIT, GPL or other grant should be inferred. Publication, institutional IP, authorship and upstream reuse permissions remain unresolved review matters. GitHub was observed **public** during Phase III-B inspection, superseding the historical private-status assumption in these documents. This update does not change repository visibility or publish a release. Public readability does not itself grant software or data reuse rights.
 
 The archived `the614/Compare-target-prediction-methods` checkout at commit `736477318c1f26299c7696d7eb94d393596f0732` contains no explicit LICENSE/LICENCE/COPYING file, and no licence grant was found in its README. Public source availability is not assumed to permit relicensing. AIGIS does not copy those upstream implementation files. It consolidates the project's own Phase II-C generator, retrieval, maximum-evidence and ranking code, with provenance in [the methodology document](docs/methodology.md). This does not settle possible derivation or institutional ownership questions; retain the research record and obtain the necessary review.
 

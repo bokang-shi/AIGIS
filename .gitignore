@@ -15,10 +15,10 @@ htmlcov/
 *credentials*
 *secrets*
 *pgpass*
-data/
-reference/
-runtime/
-outputs/
+/data/
+/reference/
+/runtime/
+/outputs/
 *.pkl
 *.pickle
 *.npy

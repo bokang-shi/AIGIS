@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-06T01:42:03.144132+00:00",
+  "preset": "moltarpred_refined",
+  "fresh_query_configuration_checks": 100,
+  "primary_metric_rows_checked": 280,
+  "additional_fresh_alias_and_custom_checks": 16,
+  "raw_counts_exact": true,
+  "raw_counts_divided_by_k_match_frozen_vector_exactly": true,
+  "retrieval_similarities_support_features_rankings_exact": true,
+  "protein_count": 2637,
+  "reference_ligands": 867955,
+  "results": {
+    "development": {
+      "5": {
+        "drugs": 45,
+        "precision_at_k": 0.2622222222222222,
+        "recall_at_k": 0.46623004463853274,
+        "ap_at_k": 0.38925361366210176,
+        "candidate_retrieval_recall": 0.6912666172613122,
+        "candidate_count": 18.177777777777777
+      },
+      "10": {
+        "drugs": 45,
+        "precision_at_k": 0.2066666666666667,
+        "recall_at_k": 0.621239913441505,
+        "ap_at_k": 0.44639244403848005,
+        "candidate_retrieval_recall": 0.6912666172613122,
+        "candidate_count": 18.177777777777777
+      },
+      "20": {
+        "drugs": 45,
+        "precision_at_k": 0.11999999999999998,
+        "recall_at_k": 0.6590556183836467,
+        "ap_at_k": 0.4576743112436685,
+        "candidate_retrieval_recall": 0.6912666172613122,
+        "candidate_count": 18.177777777777777
+      },
+      "50": {
+        "drugs": 45,
+        "precision_at_k": 0.05155555555555556,
+        "recall_at_k": 0.6912666172613122,
+        "ap_at_k": 0.4623359387978421,
+        "candidate_retrieval_recall": 0.6912666172613122,
+        "candidate_count": 18.177777777777777
+      }
+    },
+    "held_out": {
+      "5": {
+        "drugs": 25,
+        "precision_at_k": 0.19200000000000003,
+        "recall_at_k": 0.42511111111111105,
+        "ap_at_k": 0.3272222222222222,
+        "candidate_retrieval_recall": 0.5575555555555556,
+        "candidate_count": 14.8
+      },
+      "10": {
+        "drugs": 25,
+        "precision_at_k": 0.124,
+        "recall_at_k": 0.5575555555555556,
+        "ap_at_k": 0.35672222222222216,
+        "candidate_retrieval_recall": 0.5575555555555556,
+        "candidate_count": 14.8
+      },
+      "20": {
+        "drugs": 25,
+        "precision_at_k": 0.062,
+        "recall_at_k": 0.5575555555555556,
+        "ap_at_k": 0.35672222222222216,
+        "candidate_retrieval_recall": 0.5575555555555556,
+        "candidate_count": 14.8
+      },
+      "50": {
+        "drugs": 25,
+        "precision_at_k": 0.024800000000000003,
+        "recall_at_k": 0.5575555555555556,
+        "ap_at_k": 0.35672222222222216,
+        "candidate_retrieval_recall": 0.5575555555555556,
+        "candidate_count": 14.8
+      }
+    }
+  },
+  "discrepancies": [
+    "Phase III stored n/k; this API explicitly returns raw n. Normalized vectors, complete rankings and metrics match.",
+    "Unsupported API support ranks retain the reference-count+1 sentinel; Phase III cached full-reference ranks also outside retrieval. Only supported ranks enter predictions; those match exactly."
+  ],
+  "interpretation": "Software equivalence, not another optimization or independent scientific validation",
+  "wall_seconds": 64.56745309999678
+}
