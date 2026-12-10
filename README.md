@@ -2,7 +2,9 @@
 
 Association-Informed Graph Integration and Scoring (AIGIS) is a computational tool for molecular target prediction in small-molecule drug discovery using biological networks.
 
-**Current status:** v0.2.0 implements modular chemical target prediction. Biological network integration is planned; no PPI, sequence, structural, GRN or learned propagation is implemented in this package.
+**Current status:** v0.3.0 candidate preserves modular chemical prediction and adds opt-in research interfaces for aligned evidence, supplied protein graphs, candidate expansion and conventional learned ranking. These interfaces do not establish an independently validated biological improvement. Unpublished scientific recipes, data and trained research models are not distributed.
+
+See the [research framework guide](docs/research-framework.md) for architecture, feature maturity, artifact requirements and an executable synthetic A/B/C/D demonstration. Existing chemical defaults remain unchanged.
 
 ## Install
 

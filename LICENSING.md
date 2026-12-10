@@ -11,10 +11,16 @@ Dependencies are installed normally, not vendored:
 | RDKit | 2024.3.4 | BSD-3-Clause, verified in the installed distribution; [official overview](https://www.rdkit.org/docs/Overview.html). |
 | NumPy | 1.26.4 | BSD-3-Clause terms in the installed distribution; [official licence](https://numpy.org/doc/stable/license.html). Its binary distribution includes additional notices. |
 | psycopg2-binary, export only | 2.9.13 | LGPL with exceptions, as stated by the installed distribution. No PostgreSQL client binary is copied into AIGIS. |
-| SciPy, optional matrix validation only | 1.17.1 | BSD-3-Clause, with binary dependency notices retained by its distribution. |
+| SciPy, optional biology/ML/validation | 1.17.1 | BSD-3-Clause, with binary dependency notices retained by its distribution. |
+| scikit-learn, optional ML | 1.2.0 | BSD-3-Clause, verified in installed COPYING. |
+| joblib, optional ML | 1.6.0 | BSD-3-Clause, verified in installed licence and metadata. |
+| pandas, optional pharmacology adapters | 2.2.2 | BSD-3-Clause, verified in installed licence. |
+| Biopython, optional structure adapters | 1.85 | Biopython License Agreement; individual-file exceptions and included notices remain applicable. |
 | Pillow, transitive RDKit dependency | 13.0.0 in the clean environment | MIT-CMU as identified by the installed wheel metadata; no Pillow source/binary is vendored. |
 
 Dependency licence obligations still apply when distributing packages or deployments. Their licences do not automatically determine the licence of project-authored AIGIS code.
+
+The v0.3.0 candidate adds generic project-authored evidence, graph, artifact and conventional learner interfaces. It distributes no unpublished scientific recipes, trained research models, biological databases or pharmacological measurements. Optional dependencies are installed as separate distributions, not copied into AIGIS. Adding an interface for local data does not establish redistribution permission for those data or for a model trained from them.
 
 [ChEMBL's official terms](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions) identify the database as CC BY-SA 3.0 Unported: attribution, release identification and share-alike conditions apply to adaptations redistributed under those terms. Reference bundles include corrected/filtered ChEMBL-derived data and UniProt-derived mapping, so data redistribution requires separate review of those sources. No real database, derived reference, identity catalogue, protein mapping or fingerprint cache is committed here. No commercial calculated-property fields are exported. ChEMBL_34 is cited explicitly; later releases are not substituted.
 
