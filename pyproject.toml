@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "0.2.0"
-description = "AIGIS: modular chemical molecular target prediction with refined MolTarPred presets"
+version = "0.3.0"
+description = "AIGIS: modular research framework for chemical, biological and pharmacological target evidence"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
@@ -14,6 +14,10 @@ dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
 [project.optional-dependencies]
 prepare = ["psycopg2-binary==2.9.13"]
 validation = ["scipy==1.17.1"]
+biology = ["scipy==1.17.1"]
+structure = ["biopython==1.85"]
+pharmacology = ["pandas==2.2.2"]
+ml = ["scipy==1.17.1", "scikit-learn==1.2.0", "joblib==1.6.0"]
 
 [project.scripts]
 aigis = "aigis.cli:main"
