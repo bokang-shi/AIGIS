@@ -29,3 +29,8 @@ UniProt identifies its copyrightable database content as CC BY 4.0 in its [offic
 This is an implementation/provenance inventory, not a legal determination of ownership or permission. Keep upstream source and data licences distinct from a future decision about AIGIS licensing.
 
 The public GUI upgrade adds project-authored generic application and website code plus explicitly synthetic fixtures. Flask is an optional separately installed BSD-3-Clause dependency; it is not vendored. No private feature provider, trained weight or real database is redistributed, and no new project software licence is assigned.
+
+
+## Open fallback fonts
+
+The academic visual revision includes self-hosted Carlito Regular/Bold and Cousine Regular, under their exact SIL Open Font License 1.1 notices retained in `src/aigis/gui/static/fonts/` and copied to website assets. [FONT_ASSETS.md](FONT_ASSETS.md) records pinned upstream sources and file hashes. Calibri, Calibri Light and Consolas are local-only system font requests; no proprietary font files or glyph outlines are redistributed. These separate font licences do not assign a licence to AIGIS.

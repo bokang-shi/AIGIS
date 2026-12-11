@@ -1,8 +1,18 @@
 include LICENSING.md CHANGELOG.md
+include DESIGN_SYSTEM.md VISUAL_REDESIGN_SUMMARY.md REGRESSION_TEST_REPORT.md PUBLIC_ASSET_AUDIT.md GITHUB_CHANGE_SUMMARY.md
 recursive-include docs *.md
+recursive-include docs/images *.jpg
 recursive-include examples *.py
 recursive-include tests *.py
 recursive-include src/aigis/configs *.json
 recursive-include src/aigis/gui *.html *.css *.js *.json *.svg
 recursive-include website *.html *.css *.js *.json *.svg *.jpg *.md
 recursive-include scripts *.py *.cmd
+
+recursive-include src/aigis/gui/static/fonts *.woff2 OFL.txt
+recursive-include website *.woff2 OFL.txt
+
+include FONT_ASSETS.md
+
+include FIGURE_STYLE_GUIDE.md DESIGN_HISTORY.md
+recursive-include website *.png
