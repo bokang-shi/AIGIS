@@ -1,19 +1,17 @@
-# Public asset and font audit
+# Public asset audit
 
-The proposed source tree and generated wheel/source distribution were scanned for private paths, credentials, private provider imports, known unpublished recipes/results, model/data payloads and unexpected large files. `PUBLIC_RELEASE_MANIFEST.tsv` records the audited public source files and SHA-256 hashes, excluding itself.
+The proposed source, wheel and source distribution are scanned for private paths, credentials, private provider imports, unpublished recipes/results, model/data payloads and unexpected large files. The public manifest records the audited source hashes and excludes itself.
 
-| Asset | Origin and disclosure |
+| Asset | Origin and public scope |
 | --- | --- |
-| Shield/network emblem, inverse emblem, wordmarks, favicon | Original geometric SVGs created for this redesign; no character artwork or traced silhouettes |
-| Hero and architecture diagrams | Original SVG compositions; conceptual scientific illustrations |
-| GUI and comparison screenshots | Actual browser captures of public source and explicitly synthetic fixtures; no private research captures |
-| Demonstration molecules | Existing RDKit-generated molecular SVGs; unchanged |
-| Demonstration records | Existing invented targets, scores and relationships; unchanged and clearly labelled |
-| Calibri | System-installed font requested by the user; no font binary or proprietary outlines distributed |
-| Segoe UI / Arial fallbacks | CSS names only; no font files distributed |
+| Emblems, wordmarks and favicon | Original geometric SVGs; no character tracing, game logos or copied artwork |
+| Computational diagrams | Original conceptual diagrams of the already public software interfaces |
+| Desktop/mobile application views | Actual browser captures of explicitly synthetic examples |
+| Alternative homepage captures | Public website copy and synthetic fixtures only; no research results |
+| Molecular SVG inputs and fixture records | Existing public demonstration assets, unchanged |
+| Calibri / Calibri Light / Consolas | Local-only font names; no Microsoft font files or glyph outlines copied |
+| Carlito / Cousine | Three open WOFF2 files with two exact SIL OFL 1.1 notices; [provenance](FONT_ASSETS.md) |
 
-The supplied Aigis reference images are not included in source, website, wheel or source distribution. IBM Plex assets explored earlier are not included following the final Calibri instruction. There are no external font CDNs, character illustrations or remotely hosted replacement images.
+The character references remain private and are absent from the public tree and packages. No private datasets, research providers, pretrained weights, benchmark predictions or private application captures are added. The fonts are self-hosted; no font CDN is used. Existing scientific package dependencies are unchanged.
 
-No new project-wide software or artwork licence is assigned by this redesign. [LICENSING.md](LICENSING.md) remains authoritative; project licensing/IP review is still pending. Merely naming a system font does not grant redistribution rights to its files. No private datasets, providers, pretrained weights, benchmark predictions, local paths or training outputs are included.
-
-The public generic evidence interfaces remain distinct from separately provisioned research models. Publication of the redesigned website does not publish those models or establish their scientific performance.
+Original project assets receive no new project-wide licence grant. The separately licensed open fonts retain their own notices. [LICENSING.md](LICENSING.md) remains authoritative for unresolved AIGIS software/IP and data permissions.

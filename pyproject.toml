@@ -33,4 +33,4 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 aigis = ["configs/*.json"]
-"aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "demo/*.json", "demo/*.svg"]
+"aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "static/fonts/*/*.woff2", "static/fonts/*/OFL.txt", "demo/*.json", "demo/*.svg"]

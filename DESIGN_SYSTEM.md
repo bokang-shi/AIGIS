@@ -1,37 +1,43 @@
 # AIGIS design system
 
-The identity combines an original shield/network emblem with ivory work surfaces, graphite navigation, thin gold rules and blue interaction states. The character reference images informed the palette only and are not distributed.
+AIGIS uses an academic software layout with persistent project navigation, a prominent project name, a concise methods description, installation commands and documentation links. Conventional scientific headings replace slogans and promotional bands. The architecture diagram is integrated into the overview column.
 
 ## Typography
 
-Calibri is used throughout, including controls, code examples, tables and SVG labels, following the final user instruction. The shared stack is `Calibri, "Segoe UI", Arial, sans-serif`. Calibri is supplied by the operating system; no font files are embedded or redistributed. On systems without Calibri, the fallback will change text metrics. Numeric columns use tabular figures and right alignment. SVG wordmarks use live text from the same stack.
+| Role | Preferred face | Open fallback |
+| --- | --- | --- |
+| Body text, labels and controls | Calibri | Carlito Regular/Bold |
+| Large headings and wordmark | Calibri Light, 300 | Carlito Regular |
+| Identifiers, SMILES, results and code | Consolas | Cousine Regular |
 
-## Shared tokens
+Microsoft faces are resolved with CSS `local()` only. No Microsoft font files or glyph outlines are redistributed. Carlito has no Light face; its regular face is the documented substitute. Font synthesis is disabled. The actual homepage wordmark uses HTML text so it shares the page's loaded fonts. SVG text wordmark variants retain live text and require a matching installed font in standalone vector applications.
 
-The canonical file is `src/aigis/gui/static/design-tokens.css`. `python scripts/build_website.py` synchronises it and the brand assets into the website and static demonstration. Modify the canonical files first.
+Browser verification combined computed styles with successful local FontFace loads for Calibri, Calibri Light and Consolas. Forced fallback samples also loaded the self-hosted Carlito and Cousine WOFF2s. This verifies the named faces on the tested Windows system instead of relying only on a declared font list. [Font provenance and notices](FONT_ASSETS.md).
 
-| Role | Colour |
-| --- | --- |
-| Ivory background | `#F4F1E8` |
-| Warm ivory | `#EAE6DA` |
-| Panel | `#FAF8F2` |
-| Graphite | `#20252B` |
-| Deep graphite | `#15191E` |
-| Decorative gold | `#B5A06B` |
-| Brass labels | `#78663C` |
-| Mechanical blue | `#417B9D` |
-| Blue text/action | `#2D6481` |
-| Ice blue | `#C8DCE5` |
-| Error | `#913B42` |
+## Colour
 
-Gold is primarily decorative. Body text uses graphite on ivory, or ivory on graphite. Input borders use darker brass-grey. Keyboard focus uses an explicit blue outline. Hover, disabled, error and selected states are separate; reduced-motion preferences are respected. Existing skip links and semantic labels remain.
+| Role | Colour | Use |
+| --- | --- | --- |
+| Porcelain white | `#F7F6F2` | Page surface |
+| White | `#FFFFFF` | Controls, figures and result panels |
+| Mechanical black | `#17191C` | Text and application navigation |
+| Brushed silver | `#D5D8DC` | Rules, separators and secondary surfaces |
+| Metallic gold | `#C5A35B` | Emblem and selected structural details |
+| Ribbon crimson | `#A72D38` | Signature rule, selection and emblem centre |
+| Eye blue | `#639DBD` | Diagram and network accents |
+| Dark blue | `#285D7C` | Readable links and controls |
+| Dark brass | `#765D27` | Occasional text on white |
 
-## Composition
+Crimson is part of the identity rather than solely an error colour. Gold is decorative and is not used for small body text. White and silver replace the previous beige surfaces. The supplied character references informed colour and mechanical geometry only; they are never public assets.
 
-Desktop website content is 1280 CSS pixels at a 1440-pixel viewport. Desktop GUI controls occupy a 300-pixel query pane beside results at widths of 1280 pixels and above. Narrow layouts stack content and contain wide tables in local scroll regions. Mobile diagrams use an original vertical SVG. Corners are restrained at 2 pixels; spacing and component states are tokenised. Avoid decorative shadows, fabricated instrument readings and repetitive promotional cards.
+## Identity
 
-## Identity and assets
+The original emblem uses a symmetric octagonal frame, paired mechanical brackets, three blue evidence nodes, gold connections and a small crimson inference centre. The design does not copy a character silhouette, game logo or game asset. Light and inverse SVG variants, live-text wordmarks and an SVG favicon are in `src/aigis/gui/static/brand/`. Preserve their proportions and use the inverse emblem on mechanical black.
 
-`static/brand/` contains light/dark shield emblems, Calibri wordmarks and an SVG favicon. Use the inverse emblem on graphite; preserve aspect ratio and breathing room. The emblem is a geometric shield carrying three evidence nodes and a central inference axis. Website hero and architecture illustrations are conceptual diagrams, not measured scientific results. Application captures contain clearly labelled synthetic fixtures.
+## Layout and components
 
-This is a visual and functional review, not a formal accessibility certification. Additional assistive-technology and cross-platform font testing would be appropriate before a formal accessibility claim.
+The desktop page has 1280 pixels of usable content within a 1344-pixel shell, including padding. A 196-pixel navigation column is separated from the main content by 44 pixels. The project title uses Calibri Light; the full project name sits directly below it. On small screens, navigation wraps into a compact block and content follows in one column.
+
+Scientific tables use dense rows, monospace data and right-aligned numerical columns. Wide tables scroll within their own region. The desktop GUI places query controls beside the result area; mobile views show the molecule and rankings before the summary metadata. Website application figures use separate actual desktop and mobile captures, with a full-size image link. The mobile architecture SVG stacks the same processing stages vertically.
+
+The canonical tokens live in `src/aigis/gui/static/design-tokens.css`. The website builder synchronises tokens, font files, notices and brand assets to the website and browser demonstration. Keyboard focus, disabled controls, selected navigation and errors remain visibly distinct. Existing semantic labels, skip links and reduced-motion support remain. This review is not a formal accessibility certification.

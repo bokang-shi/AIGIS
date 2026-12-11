@@ -1,34 +1,47 @@
-# AIGIS visual redesign
+# AIGIS academic website revision
 
-The homepage now leads with “Molecular target prediction. Informed by biology.” beside an original scientific SVG. A graphite architecture section follows, with a large actual application capture below it. All five project pages, the public GUI and the browser walkthrough share the new identity and Calibri typography.
+The previous rendered redesign was inspected before editing. Its oversized advertising headline, beige surfaces, dark architecture band and slogan headings were replaced with an indexed academic software page. AIGIS is now the main heading, immediately followed by its full name and a direct description of the computational framework.
 
-The redesigned workspace improves input grouping, numeric alignment, evidence displays and network presentation. A visual refinement pass moved desktop input into a separate query pane so ranked results appear sooner, enlarged diagram labels and added a mobile-specific vertical architecture illustration. The private local research application was checked through a separate presentation wrapper; its existing provider and prediction code were retained.
+## Compositions compared
 
-## Before and after
+Two complete homepage compositions were implemented and rendered at desktop and mobile sizes before selection.
 
-Baseline: public website/GUI from the source incorporated in main at `26a88e1`. Captures were made in a real browser at 1440 CSS pixels for desktop and 390 CSS pixels for mobile. Browser screenshot rasterisation may soften text; the live page and SVG assets remain scalable. All public captures show synthetic data only.
-
-| Surface | Before | After |
+| Composition | Structure | Review outcome |
 | --- | --- | --- |
-| Homepage desktop | [Before](docs/images/redesign/website_before_desktop.jpg) | [After](docs/images/redesign/website_after_desktop.jpg) |
-| Homepage mobile | [Before](docs/images/redesign/website_before_mobile.jpg) | [After](docs/images/redesign/website_after_mobile.jpg) |
-| GUI desktop | [Before](docs/images/redesign/gui_before_desktop.jpg) | [After](docs/images/redesign/gui_after_desktop.jpg) |
-| GUI mobile | Previous stacked layout | [After](docs/images/redesign/gui_after_mobile.jpg) |
-| Network mobile | Previous shared styling | [After](docs/images/redesign/network_after_mobile.jpg) |
+| A: indexed research manual | Persistent left navigation, maintainer/version context, project overview and installation column | Selected for direct navigation and research-software identity |
+| B: technical article | Horizontal masthead, emblem/title group, paired overview/install sections and an application figure beside explanatory text | Retained as the alternative; the narrow application column was less readable |
 
-## Preview this branch
+Both source candidates remain in the private task record. Public captures contain only public copy and synthetic demonstration data.
+
+| View | Capture |
+| --- | --- |
+| Previous redesign | [Desktop](docs/images/redesign/correction/before_desktop.jpg) |
+| Composition A | [Desktop](docs/images/redesign/correction/composition_a_desktop.jpg) · [Mobile](docs/images/redesign/correction/composition_a_mobile.jpg) |
+| Composition B | [Desktop](docs/images/redesign/correction/composition_b_desktop.jpg) · [Mobile](docs/images/redesign/correction/composition_b_mobile.jpg) |
+| Selected and refined homepage | [Desktop](docs/images/redesign/correction/website_desktop.jpg) · [Mobile](docs/images/redesign/correction/website_mobile.jpg) |
+| Revised application | [Desktop](docs/images/redesign/correction/gui_desktop.jpg) · [Mobile](docs/images/redesign/correction/gui_mobile.jpg) |
+
+## Refinement after visual review
+
+The architecture description and compact diagram were integrated into the overview column. Installation code was enlarged, with short commands and a link to full instructions. A separate mobile application capture replaces the illegible miniature desktop screenshot. The GUI keeps technical text in Consolas/Cousine and brings mobile rankings immediately after the molecule. Full-size application captures remain available through the figure link.
+
+An independent copy review removed remaining defensive wording and corrected two scientific labels: configured references have a target universe, and the public A/B/C/D components are integration interfaces rather than bundled pretrained models. Synthetic labels, model restrictions and the uncalibrated-score qualification remain.
+
+The palette now uses porcelain white, silver, mechanical black, gold, eye blue and restrained crimson branding. The original symmetric emblem and Calibri Light wordmark replace the previous shield. [Typography, tokens and components](DESIGN_SYSTEM.md) and [font provenance](FONT_ASSETS.md) document the implementation.
+
+## Preview
 
 ```bash
 git clone --branch codex/visual-identity https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv
-# Activate the environment, then:
+# Activate the environment with the command appropriate to your shell.
 python -m pip install ".[gui]"
 python scripts/build_website.py
 python scripts/check_website.py
 python -m http.server 8080 --bind 127.0.0.1 --directory website
 ```
 
-Open `http://127.0.0.1:8080/` for the site and `/demo/` for the static walkthrough. In another terminal, `aigis-gui --demo --open-browser` runs the local GUI. Real chemical inference still requires `aigis-gui --reference <compatible-reference-bundle> --open-browser`.
+Use Python 3.11. Open `http://127.0.0.1:8080/` and `/demo/`. To run the local graphical application, use `aigis-gui --demo --open-browser`. Real chemical inference still requires a compatible reference bundle supplied with `--reference`.
 
-No prediction algorithms, model files, reference resources or scientific defaults were changed. This branch requires review and merge before the production GitHub Pages site receives the redesign.
+The update is on [draft PR #3](https://github.com/bokang-shi/AIGIS/pull/3). It remains subject to review and merge; no production deployment is performed by this task.

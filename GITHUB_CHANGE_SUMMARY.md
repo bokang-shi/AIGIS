@@ -1,9 +1,9 @@
 # GitHub change summary
 
-Review branch: `codex/visual-identity`, initially based on main at `26a88e1`, then synchronised with `b666c67` to preserve the author's concurrent README edit. [Draft PR #3](https://github.com/bokang-shi/AIGIS/pull/3) contains the redesign. The change replaces website and workspace presentation, introduces original SVG identity assets and a shared token system, refreshes copy, and adds screenshots and review documentation.
+The corrective revision updates `codex/visual-identity` and [draft PR #3](https://github.com/bokang-shi/AIGIS/pull/3), following the prior redesign at `cff181f`. The author's README wording and unrelated changes are preserved.
 
-The package-data list now includes the SVG brand directory. The website builder copies shared assets recursively; the checker validates their synchronisation and CSS asset references. The GitHub Pages deployment workflow is unchanged. Scientific sources, dependencies, presets, fixture data and APIs remain unchanged.
+The homepage is reorganised as academic software documentation. Five project pages and the graphical application share the revised emblem, porcelain/silver/black palette, crimson branding and Calibri/Calibri Light/Consolas typography. Self-hosted Carlito and Cousine provide openly licensed fallbacks, with notices in both source and distributions. The package manifest includes the font assets.
 
-The pull request remains draft and unmerged. No force-push was performed. The production site receives the redesign after an approved PR merge triggers Pages deployment. Review and local preview instructions are in [VISUAL_REDESIGN_SUMMARY.md](VISUAL_REDESIGN_SUMMARY.md). Initial push and PR CI runs passed the regression suite, website checks and package build; GitHub reports the checks for subsequent review commits on the PR.
+Two complete homepage compositions were rendered before selection. Updated captures, comparison, design tokens, font provenance, independent copy review and regression evidence accompany the revision. The obsolete promotional hero asset is removed. Scientific code, application JavaScript, dependencies, presets, model restrictions and fixture records are unchanged.
 
-Required review artifacts: [design system](DESIGN_SYSTEM.md), [visual comparison](VISUAL_REDESIGN_SUMMARY.md), [regression report](REGRESSION_TEST_REPORT.md), [asset audit](PUBLIC_ASSET_AUDIT.md) and the public release manifest.
+The existing GitHub Pages workflow is preserved. Normal commit and push update the existing draft PR; there is no force-push, PR merge, private research publication or production deployment. Preview instructions and screenshot links are in [the visual summary](VISUAL_REDESIGN_SUMMARY.md).
