@@ -1,125 +1,116 @@
 # AIGIS
 
-Association-Informed Graph Integration and Scoring (AIGIS) is a computational tool for molecular target prediction in small-molecule drug discovery using biological networks.
+**Association-Informed Graph Integration and Scoring**
 
-**Current status:** v0.3.0 candidate preserves modular chemical prediction and adds opt-in research interfaces for aligned evidence, supplied protein graphs, candidate expansion and conventional learned ranking. These interfaces do not establish an independently validated biological improvement. Unpublished scientific recipes, data and trained research models are not distributed.
+A modular molecular target prediction framework for small-molecule drug discovery. AIGIS combines a working chemical prediction engine with explicit interfaces for protein metadata, biological relationship networks and conventional learned ranking.
 
-See the [research framework guide](docs/research-framework.md) for architecture, feature maturity, artifact requirements and an executable synthetic A/B/C/D demonstration. Existing chemical defaults remain unchanged.
+[Project website](https://bokang-shi.github.io/AIGIS/) · [Interactive walkthrough](https://bokang-shi.github.io/AIGIS/demo/) · [Installation and GUI](docs/gui.md) · [Architecture](docs/research-framework.md) · [Licensing status](LICENSING.md)
 
-## Install
+The website and GUI upgrade is proposed on `codex/public-website-gui`. GitHub Pages deployment requires merging the workflow into main and enabling Pages with GitHub Actions; these links identify the intended destination, not a claim of an already verified live deployment.
 
-Use Python 3.11. Numerical dependencies remain pinned to NumPy 1.26.4 and RDKit 2024.3.4.
+![The actual public GUI displaying clearly labelled synthetic example data](website/assets/public-gui.jpg)
+
+The public application reuses the research workspace's visual design. It supports molecular input and drawings, target tables, supporting ligands, chemical similarity, model comparison, batch prediction, CSV/JSON exports and explicit model/resource availability. The screenshot contains synthetic demonstration data, not measured targets or private Model D predictions.
+
+## Quick start
+
+Use Python 3.11 and a checkout containing this upgrade. The review branch is explicit below; use main after merge.
 
 ```bash
+git clone --branch codex/public-website-gui https://github.com/bokang-shi/AIGIS.git
+cd AIGIS
 python -m venv .venv
-# Activate your environment.
-python -m pip install .
-python -m unittest discover -s tests -v
+# Activate .venv using the command appropriate for your shell, then:
+python -m pip install ".[gui]"
+aigis-gui --demo --open-browser
 ```
 
-Installation includes software only. Corrected ChEMBL34 references, identity metadata, protein mappings, fingerprints and benchmark data remain external. [Licensing status](LICENSING.md) is unresolved; visibility is unchanged and no software licence is assigned.
+Alternatively invoke `.venv/Scripts/python -m aigis.gui.cli` on Windows or `.venv/bin/python -m aigis.gui.cli` on macOS/Linux. The server binds to localhost at port 8770. The [Windows demo launcher](scripts/Launch_AIGIS_Demo.cmd) uses the Python environment selected by your shell. No PyPI publication or native executable is implied.
 
-## Choose the chemical baseline explicitly
+`--demo` is an explicit synthetic walkthrough requiring no reference database. It accepts only the listed examples. It never supplies fallback results for a missing real model or reference.
 
-| Preset | Fingerprint / similarity | Ligands k | Target score / ranking |
-|---|---|---:|---|
-| `moltarpred_refined` | Binary Morgan radius2, 2048 bits, bond types on, chirality off; Dice | 50 | Raw supporting-ligand count; recommended primary ranking research baseline. |
-| `moltarpred_max` | Binary Morgan radius3, 2048 bits, bond types on, chirality off; Dice | 500 | Maximum supporting similarity; higher-candidate-coverage alternative. |
-| `moltarpred_2025` | MACCS / Dice | 10 | Numerical ChEMBL target-ID order; historical prediction-logic control. |
-| `aigis_default` | Same method as `moltarpred_max` | 500 | Preserved v0.1.0 constructor and CLI default. |
-| `maccs_anchor` | MACCS / Dice | 100 | Preserved maximum-similarity anchor. |
-| `moltar_pred_2025` | Same method as `moltarpred_2025` | 10 | Preserved v0.1.0 name. |
+## Genuine chemical prediction
 
-`moltarpred_refined` is the selected refined **research** baseline, not the official published MolTarPred algorithm or a universally superior predictor. Changing the recommendation does not change existing `ChemicalPredictor(reference_path)` results. Pass the preset explicitly, or use the exported `RECOMMENDED_PRESET` constant.
-
-```python
-from aigis import ChemicalPredictor, RECOMMENDED_PRESET
-
-with ChemicalPredictor('/path/to/reference', RECOMMENDED_PRESET) as predictor:
-    result = predictor.analyze('CCOc1ccccc1')
-    top10 = result.top(10)
-    C = predictor.chemical_evidence('CCOc1ccccc1')  # reuses the same query calculation
-    index = predictor.protein_index
-    for protein in top10:
-        print(protein.rank, protein.chembl_target_id, protein.chemical_evidence_score)
-        print(protein.supporting_ligand_ids, protein.supporting_similarities)
-```
-
-C is a compact float64 vector in the frozen 2,637-protein order. For count it contains raw integral counts; for maximum it contains maximum similarities. Scores are not calibrated binding probabilities. Unsupported targets have zero. Unknown associations are not experimentally established negatives. Query identity exclusions work for arbitrary SMILES; `query_id=` may specify a ChEMBL identity explicitly.
-
-## Interchangeable chemical components
-
-`ChemicalConfig`, dictionaries and JSON files independently specify MACCS/Morgan, Morgan radius/bits/chirality/bond switches, Dice/Tanimoto, fixed reference-ligand k, maximum/count/sum/mean aggregation and explicit normalization. Binary association weighting is supported; unsupported retrieval/threshold/activity combinations raise errors and never fall back to another method.
-
-```python
-from aigis import ChemicalConfig, ChemicalPredictor
-
-config = ChemicalConfig(name='custom_mean', radius=2, fingerprint_bits=2048,
-                        similarity='tanimoto', ligand_k=100, scoring='mean')
-with ChemicalPredictor('/path/to/reference', config) as predictor:
-    result = predictor.analyze('CCOc1ccccc1')
-    counts = result.supporting_ligand_counts
-    maxima = result.maximum_similarities
-    means = result.mean_similarities
-    sums = result.sum_similarities
-```
-
-The [configuration reference](docs/configuration.md) specifies every field, scoring range, zero-support convention and tie key. Count/sum are raw by default; `score_normalization='divide_by_retrieved'` explicitly reproduces Phase III count/k or sum/k. Evidence ranks use score, earliest supporting ligand, then original global protein index. [Examples](examples/modular.py) show presets, custom configuration, vector export and ligand evidence.
-
-## Command line and k/K
+Supply a compatible external AIGIS reference bundle:
 
 ```bash
-aigis configurations
-aigis predict --reference /path/to/reference --configuration moltarpred_refined   --smiles 'CCOc1ccccc1' --top-k 10 --evidence-out /path/to/results/C.npy
-aigis index --reference /path/to/reference
+aigis-gui --reference ./reference-bundle --open-browser
 ```
 
-`--top-k` is final **protein budget K**. `ligand_k` is retrieved **reference-ligand budget k**. Changing K truncates the full ranking without changing C or retrieval. JSON output retains the original fields and adds explicit configuration/support statistics.
+Python API:
 
-## Reference compatibility and migration
+```python
+from aigis import ChemicalPredictor
 
-[Reference preparation](docs/reference_data.md) preserves corrected ChEMBL34 filters, deterministic molecule-target deduplication/activity selection, all 867,955 screened ligands, binary associations, query-equivalence exclusions and the exact protein index. No new standardization or target remapping occurs.
+with ChemicalPredictor("reference-bundle", configuration="moltarpred_refined") as predictor:
+    for target in predictor.predict("CC(=O)Oc1ccccc1C(=O)O", top_k=10):
+        print(target.rank, target.uniprot_accession, target.chemical_evidence_score)
+```
 
-Existing schema-1 bundles still load. To add cached Morgan-r2 fingerprints without copying the database/index, create a schema-2 overlay:
+Existing CLI:
 
 ```bash
-python scripts/extend_reference.py --base-reference /path/to/original-reference   --output /path/to/refined-reference
+aigis predict --reference ./reference-bundle --configuration moltarpred_refined --smiles 'CC(=O)Oc1ccccc1C(=O)O' --top-k 10
 ```
 
-This generates only the requested fingerprint cache from the immutable ordered base. To reuse an archived exact cache, also pass `--source-cache /path/to/morgan_r2.bin --source-sha256 TRUSTED_FULL_SHA256`; the workflow checks the full hash, shape and deterministic fresh samples. The overlay binds its base manifest and protein index by checksum. Keep both directories available. [Migration details](docs/reference_data.md) explain relocation and from-scratch preparation.
+The existing constructor default remains `aigis_default`; the GUI explicitly selects the recommended refined preset. Public chemical APIs, defaults, fingerprint generation, identity exclusions and ranking logic are unchanged.
 
-## Protein alignment and future biology
+## Available predictors and interfaces
 
-`index.records` supplies compact position, original global position, ChEMBL ID, UniProt accession and gene symbol. C has 2,637 entries; existing global biological matrices have 20,662 positions. Use `index.to_global(C)` or explicitly project matrices with `index.global_indices`; verify actual matrix/index checksums. [Index contracts](docs/index_alignment.md) reject incompatible orderings. These conversions do not implement biological propagation.
+| Mode | Public availability | Required resources |
+| --- | --- | --- |
+| MolTarPred refined | Live chemical inference through API, CLI and GUI | Compatible reference; Morgan r2 / Dice / ligand k50 / support count |
+| MolTarPred maximum | Live chemical inference through API, CLI and GUI | Compatible reference; Morgan r2 / Dice / ligand k500 / maximum similarity |
+| AIGIS chemical default | Existing chemical preset, also in GUI | Compatible reference; Morgan r3 / Dice / ligand k500 / maximum similarity |
+| MACCS anchor | Existing chemical preset, also in GUI | Compatible reference; MACCS / Dice / ligand k100 / maximum similarity |
+| Historical order-control presets | Existing API/CLI; not a recommended GUI default | Compatible reference; see configuration guide |
+| Synthetic chemical/integrated examples | GUI and static website | Invented target labels, scores, similarities and relationships |
+| Pretrained Models A/B/C/D | Not bundled; unavailable in the public GUI | Separately cleared exact feature providers and trained artifacts |
+| Pharmacological correction and other research predictors | Not bundled | Complete separately provisioned providers and models |
+| User-trained conventional ranker | Public opt-in research framework | User-supplied aligned features, explicit training roles and optional ML dependencies |
 
-Future biological experiments should use refined count as the primary chemical ranking comparator and maximum similarity as a secondary high-coverage comparator. Consume the explicit configuration, evidence units, features and index instead of reconstructing chemistry.
+The number of retrieved ligands, **k**, differs from the final target budget, **K**. Chemical presets may produce different candidate pools; raw comparison does not isolate biological value.
 
-## Evidence and limitations
+## Architecture and extensions
 
-The complete Phase III study retained 7,267 prediction cases, with repeated compound/scaffold-grouped evaluation, nested selection, paired group-bootstrap uncertainty, predefined safeguards and simplicity-based selection. These overlapping comparisons are not independent observations. The all-development selection favored r2/k50/count; adoption as the primary refined research baseline is a research decision, not proof of universal optimality.
+![AIGIS evidence and ranking architecture](website/assets/architecture.svg)
 
-At K=10 on the previously examined 25-drug exploratory subset:
+The public `aigis.framework` namespace supplies aligned evidence blocks, sparse graph/candidate interfaces, conventional logistic/HGB training and versioned model artifacts. A/B/C/D specify chemical-only, chemical+metadata, chemical+relationships and all-three feature schemas. These public interfaces do not recreate private historical feature recipes or weights.
 
-| Metric | Maximum alternative | Refined count |
-|---|---:|---:|
-| MAP@10 | 33.05% | 35.67% |
-| Precision@10 | 12.80% | 12.40% |
-| Recall@10 | 52.56% | 55.76% |
-| Candidate recall | 73.44% | 55.76% |
-| Mean candidate proteins | 99.56 | 14.80 |
+```bash
+python -m pip install ".[ml]"
+python examples/research_demo.py --output demo_output
+aigis research inspect demo_output/features
+aigis research train --features demo_output/features --architecture D --output another_model
+aigis research predict --features demo_output/features --model another_model --trusted-model --top-k 3 --output predictions.json
+```
 
-The ranking improvement is small and statistically inconclusive: MAP difference +2.62 percentage points, 95% exploratory interval -5.75 to +12.24. Candidate recall falls by 17.69 pp (interval -31.33 to -6.35). The chemical selection procedure's compound OOF difference from the fixed previous default was -0.19 pp (interval -6.82 to +6.49). Keep the maximum alternative when candidate coverage matters. The benchmark is small, previously examined and incompletely annotated; independent scaffold/temporal validation remains necessary.
+This example uses synthetic evidence. See the [framework guide](docs/research-framework.md) for custom evidence, target-order contracts, training roles and trusted model loading, and the [GUI provider contract](docs/gui.md#extension-contract) for graphical integration.
 
-Fresh numerical checks reproduce the refined configuration's retrieval, similarities, support, raw counts, normalized Phase III vectors, target scores, ties, full rankings and metrics. All original presets are revalidated. [Validation](docs/validation.md) and [implementation decisions](docs/phase3b_implementation.md) separate software equivalence from scientific validation. No parameter was adjusted to force the reported metrics.
+## Reference resources
 
-The historical preset implements prediction logic on the restricted screened human-target reference, not the complete original broad-target 100-drug benchmark or the original web service. ID ordering is observed behavior; no author-intended bug is inferred. Its C remains actual maximum similarity while ordering the target union numerically.
+Real databases, fingerprint caches, protein mappings and trained research artifacts are external. The reference loader validates checksums, the RDKit version and protein ordering. Schema-2 overlays also bind their schema-1 base. Missing or incompatible references fail explicitly.
 
-## Attribution and licensing
+The [reference guide](docs/reference_data.md) documents the existing exporter and exact contracts. Its project-input exporter requires compatible prepared artifacts; it is not a turnkey downloader for a newly curated database. Database access, source/release attribution and redistribution permissions require separate attention. Broad historical ChEMBL targets and the screened human-protein reference are distinct scopes.
 
-AIGIS uses project-authored research code and acknowledges:
+## Documentation
 
-- Peón et al. (2019), *MolTarPred: A web tool for comprehensive target prediction with reliability estimation*, [doi:10.1111/cbdd.13516](https://doi.org/10.1111/cbdd.13516).
-- He, Caba & Ballester (2025), *A precise comparison of molecular target prediction methods*, [doi:10.1039/D5DD00199D](https://doi.org/10.1039/D5DD00199D).
-- EMBL-EBI **ChEMBL_34**, [release DOI](https://doi.org/10.6019/chembl.database.34).
+- [Install, launch, configure, batch, export and troubleshoot](docs/gui.md)
+- [Public/private software scope](docs/public-distribution.md)
+- [Website development and Pages deployment](website/README.md)
+- [Chemical configuration](docs/configuration.md)
+- [Methodology and attribution](docs/methodology.md)
+- [Reference preparation and relocation](docs/reference_data.md)
+- [Target index alignment](docs/index_alignment.md)
+- [Software validation and historical limitations](docs/validation.md)
+- [Research evidence and model interfaces](docs/research-framework.md)
 
-No upstream implementation files, real datasets, large caches, private correspondence or local research paths are included. [Licensing/IP status](LICENSING.md) distinguishes software, upstream and data obligations. GitHub was observed public during consolidation; this task leaves that visibility unchanged and assigns no software licence.
+## Scientific status
+
+AIGIS is research software. Molecular drawings, working inference and software regression tests do not establish a novel method or independent scientific superiority. Scores are evidence measures, not calibrated binding probabilities. Unrecorded associations are not measured negatives. Previously consumed development results are not independent confirmation. Private experiments and confidential numerical findings are not published by this upgrade.
+
+## Citation and attribution
+
+AIGIS acknowledges Peón et al. (2019), *MolTarPred: A web tool for comprehensive target prediction with reliability estimation*, [doi:10.1111/cbdd.13516](https://doi.org/10.1111/cbdd.13516); He, Caba & Ballester (2025), *A precise comparison of molecular target prediction methods*, [doi:10.1039/D5DD00199D](https://doi.org/10.1039/D5DD00199D); and EMBL-EBI [ChEMBL_34](https://doi.org/10.6019/chembl.database.34). Cite the exact software commit and configuration used. Do not describe AIGIS as a peer-reviewed new method solely because this implementation is available.
+
+RDKit, NumPy, Flask and optional dependencies retain their own terms. No upstream implementation, real dataset or research model is bundled. **No software licence is assigned by this update.** Public visibility does not settle institutional IP, model disclosure or reuse rights; see [LICENSING.md](LICENSING.md).

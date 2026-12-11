@@ -27,3 +27,5 @@ The v0.3.0 candidate adds generic project-authored evidence, graph, artifact and
 UniProt identifies its copyrightable database content as CC BY 4.0 in its [official API documentation](https://www.uniprot.org/api-documentation/proteomes) and [dataset licence metadata](https://sparql.uniprot.org/.well-known/void). Preserve attribution/release and review the combined derived mapping's redistribution obligations separately from AIGIS software licensing.
 
 This is an implementation/provenance inventory, not a legal determination of ownership or permission. Keep upstream source and data licences distinct from a future decision about AIGIS licensing.
+
+The public GUI upgrade adds project-authored generic application and website code plus explicitly synthetic fixtures. Flask is an optional separately installed BSD-3-Clause dependency; it is not vendored. No private feature provider, trained weight or real database is redistributed, and no new project software licence is assigned.
