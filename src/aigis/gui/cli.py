@@ -1,0 +1,41 @@
+"""Launch the optional local application without changing the chemical CLI."""
+import argparse
+import json
+from pathlib import Path
+import threading
+import webbrowser
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--demo', action='store_true', help='Explicit synthetic examples; no binding predictions')
+    source.add_argument('--reference', type=Path, help='External AIGIS reference bundle')
+    source.add_argument('--config', type=Path, help='JSON with a reference path, relative to the JSON file')
+    parser.add_argument('--port', type=int, default=8770)
+    parser.add_argument('--open-browser', action='store_true')
+    args = parser.parse_args(argv)
+    if not 1024 <= args.port <= 65535:
+        parser.error('Port must be between 1024 and 65535')
+    reference = args.reference
+    if args.config:
+        try:
+            config = json.loads(args.config.read_text(encoding='utf-8'))
+            value = config['reference']
+            if not isinstance(value, str) or not value:
+                raise ValueError('reference must be a nonempty path')
+            reference = (args.config.resolve().parent / value).resolve()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.error('Invalid launch configuration: ' + str(error))
+    if not args.demo and reference is None:
+        parser.error('Choose --demo explicitly or supply --reference / --config. No synthetic fallback is used.')
+    from .web import create_app
+    app = create_app(demo=args.demo, reference=reference)
+    if args.open_browser:
+        threading.Timer(1, lambda: webbrowser.open(f'http://127.0.0.1:{args.port}/')).start()
+    app.run(host='127.0.0.1', port=args.port, debug=False, use_reloader=False, threaded=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

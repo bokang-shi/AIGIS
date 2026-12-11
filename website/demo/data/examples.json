@@ -1,0 +1,1599 @@
+{
+  "schema_version": 1,
+  "notice": "SYNTHETIC DEMONSTRATION: invented targets, scores, similarities and relationships. No live inference, trained Model D output or biological claim.",
+  "examples": [
+    {
+      "name": "Aspirin",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "structure": "aspirin.svg",
+      "predictions": {
+        "demo_chemical": {
+          "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "model": "demo_chemical",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.8,
+              "chemical_rank": 1,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.7,
+              "chemical_rank": 2,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.6,
+              "chemical_rank": 3,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.5,
+              "chemical_rank": 4,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.4,
+              "chemical_rank": 5,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.3,
+              "chemical_rank": 6,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.2,
+              "chemical_rank": 7,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.1,
+              "chemical_rank": 8,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        },
+        "demo_integrated": {
+          "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "model": "demo_integrated",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.8,
+              "chemical_rank": 3,
+              "integrated_rank": 1,
+              "rank_change": 2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.7,
+              "chemical_rank": 1,
+              "integrated_rank": 2,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.6,
+              "chemical_rank": 4,
+              "integrated_rank": 3,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.5,
+              "chemical_rank": 2,
+              "integrated_rank": 4,
+              "rank_change": -2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.4,
+              "chemical_rank": 6,
+              "integrated_rank": 5,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.3,
+              "chemical_rank": 5,
+              "integrated_rank": 6,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.2,
+              "chemical_rank": 8,
+              "integrated_rank": 7,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.1,
+              "chemical_rank": 7,
+              "integrated_rank": 8,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        }
+      },
+      "network": {
+        "nodes": [
+          {
+            "id": "SYNTH_A",
+            "label": "Target A",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_B",
+            "label": "Target B",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_C",
+            "label": "Target C",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_D",
+            "label": "Target D",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_E",
+            "label": "Target E",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_F",
+            "label": "Target F",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_G",
+            "label": "Target G",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_H",
+            "label": "Target H",
+            "predicted": true
+          }
+        ],
+        "edges": [
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_B",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_C",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_B",
+            "destination": "SYNTH_D",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_C",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_D",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_E",
+            "destination": "SYNTH_F",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_F",
+            "destination": "SYNTH_G",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_G",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          }
+        ],
+        "synthetic": true,
+        "note": "SYNTHETIC DEMONSTRATION: invented targets, scores, similarities and relationships. No live inference, trained Model D output or biological claim."
+      }
+    },
+    {
+      "name": "Caffeine",
+      "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "structure": "caffeine.svg",
+      "predictions": {
+        "demo_chemical": {
+          "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+          "canonical_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+          "model": "demo_chemical",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.8,
+              "chemical_rank": 1,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.7,
+              "chemical_rank": 2,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.6,
+              "chemical_rank": 3,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.5,
+              "chemical_rank": 4,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.4,
+              "chemical_rank": 5,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.3,
+              "chemical_rank": 6,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.2,
+              "chemical_rank": 7,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.1,
+              "chemical_rank": 8,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        },
+        "demo_integrated": {
+          "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+          "canonical_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+          "model": "demo_integrated",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.8,
+              "chemical_rank": 3,
+              "integrated_rank": 1,
+              "rank_change": 2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.7,
+              "chemical_rank": 1,
+              "integrated_rank": 2,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.6,
+              "chemical_rank": 4,
+              "integrated_rank": 3,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.5,
+              "chemical_rank": 2,
+              "integrated_rank": 4,
+              "rank_change": -2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.4,
+              "chemical_rank": 6,
+              "integrated_rank": 5,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.3,
+              "chemical_rank": 5,
+              "integrated_rank": 6,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.2,
+              "chemical_rank": 8,
+              "integrated_rank": 7,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.1,
+              "chemical_rank": 7,
+              "integrated_rank": 8,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        }
+      },
+      "network": {
+        "nodes": [
+          {
+            "id": "SYNTH_A",
+            "label": "Target A",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_B",
+            "label": "Target B",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_C",
+            "label": "Target C",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_D",
+            "label": "Target D",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_E",
+            "label": "Target E",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_F",
+            "label": "Target F",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_G",
+            "label": "Target G",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_H",
+            "label": "Target H",
+            "predicted": true
+          }
+        ],
+        "edges": [
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_B",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_C",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_B",
+            "destination": "SYNTH_D",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_C",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_D",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_E",
+            "destination": "SYNTH_F",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_F",
+            "destination": "SYNTH_G",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_G",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          }
+        ],
+        "synthetic": true,
+        "note": "SYNTHETIC DEMONSTRATION: invented targets, scores, similarities and relationships. No live inference, trained Model D output or biological claim."
+      }
+    },
+    {
+      "name": "Lidocaine",
+      "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "structure": "lidocaine.svg",
+      "predictions": {
+        "demo_chemical": {
+          "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "canonical_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "model": "demo_chemical",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.8,
+              "chemical_rank": 1,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.7,
+              "chemical_rank": 2,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.6,
+              "chemical_rank": 3,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.5,
+              "chemical_rank": 4,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.4,
+              "chemical_rank": 5,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.3,
+              "chemical_rank": 6,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.2,
+              "chemical_rank": 7,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.1,
+              "chemical_rank": 8,
+              "integrated_rank": null,
+              "rank_change": 0,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        },
+        "demo_integrated": {
+          "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "canonical_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "model": "demo_integrated",
+          "mode": "synthetic demonstration",
+          "synthetic": true,
+          "candidate_count": 8,
+          "target_k": 8,
+          "candidate_universe": "Eight invented targets; no biological reference database",
+          "score_semantics": "hand-authored display fixture",
+          "seconds": 0,
+          "results": [
+            {
+              "rank": 1,
+              "gene_symbol": "Synthetic target E",
+              "uniprot_accession": "SYNTH_E",
+              "chembl_target_id": "DEMO_E",
+              "score": 0.8,
+              "chemical_rank": 3,
+              "integrated_rank": 1,
+              "rank_change": 2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "gene_symbol": "Synthetic target C",
+              "uniprot_accession": "SYNTH_C",
+              "chembl_target_id": "DEMO_C",
+              "score": 0.7,
+              "chemical_rank": 1,
+              "integrated_rank": 2,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "gene_symbol": "Synthetic target F",
+              "uniprot_accession": "SYNTH_F",
+              "chembl_target_id": "DEMO_F",
+              "score": 0.6,
+              "chemical_rank": 4,
+              "integrated_rank": 3,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "gene_symbol": "Synthetic target D",
+              "uniprot_accession": "SYNTH_D",
+              "chembl_target_id": "DEMO_D",
+              "score": 0.5,
+              "chemical_rank": 2,
+              "integrated_rank": 4,
+              "rank_change": -2,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "gene_symbol": "Synthetic target H",
+              "uniprot_accession": "SYNTH_H",
+              "chembl_target_id": "DEMO_H",
+              "score": 0.4,
+              "chemical_rank": 6,
+              "integrated_rank": 5,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "gene_symbol": "Synthetic target G",
+              "uniprot_accession": "SYNTH_G",
+              "chembl_target_id": "DEMO_G",
+              "score": 0.3,
+              "chemical_rank": 5,
+              "integrated_rank": 6,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "gene_symbol": "Synthetic target B",
+              "uniprot_accession": "SYNTH_B",
+              "chembl_target_id": "DEMO_B",
+              "score": 0.2,
+              "chemical_rank": 8,
+              "integrated_rank": 7,
+              "rank_change": 1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "gene_symbol": "Synthetic target A",
+              "uniprot_accession": "SYNTH_A",
+              "chembl_target_id": "DEMO_A",
+              "score": 0.1,
+              "chemical_rank": 7,
+              "integrated_rank": 8,
+              "rank_change": -1,
+              "supporting_ligand_count": 2,
+              "maximum_supporting_similarity": 0.75,
+              "supporting_ligands": [
+                {
+                  "ligand_id": "DEMO_LIGAND_01",
+                  "smiles": "CCO",
+                  "similarity": 0.75
+                },
+                {
+                  "ligand_id": "DEMO_LIGAND_02",
+                  "smiles": "CCN",
+                  "similarity": 0.5
+                }
+              ]
+            }
+          ],
+          "note": "Synthetic display fixture; no measured or predicted binding data."
+        }
+      },
+      "network": {
+        "nodes": [
+          {
+            "id": "SYNTH_A",
+            "label": "Target A",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_B",
+            "label": "Target B",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_C",
+            "label": "Target C",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_D",
+            "label": "Target D",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_E",
+            "label": "Target E",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_F",
+            "label": "Target F",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_G",
+            "label": "Target G",
+            "predicted": true
+          },
+          {
+            "id": "SYNTH_H",
+            "label": "Target H",
+            "predicted": true
+          }
+        ],
+        "edges": [
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_B",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_C",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_B",
+            "destination": "SYNTH_D",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_C",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_D",
+            "destination": "SYNTH_E",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_E",
+            "destination": "SYNTH_F",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_F",
+            "destination": "SYNTH_G",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_G",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          },
+          {
+            "source": "SYNTH_A",
+            "destination": "SYNTH_H",
+            "label": "Synthetic relationship"
+          }
+        ],
+        "synthetic": true,
+        "note": "SYNTHETIC DEMONSTRATION: invented targets, scores, similarities and relationships. No live inference, trained Model D output or biological claim."
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "demo_chemical",
+      "label": "Synthetic chemical ranking",
+      "available": true,
+      "kind": "demonstration",
+      "description": "Fixed illustrative scores; not live inference."
+    },
+    {
+      "id": "demo_integrated",
+      "label": "Synthetic integrated ranking",
+      "available": true,
+      "kind": "demonstration",
+      "description": "Hand-authored ordering; not Model D or a trained model."
+    },
+    {
+      "id": "model_a",
+      "label": "Model A",
+      "available": false,
+      "kind": "separate provider",
+      "description": "Chemical learner; compatible trained artifact and provider required."
+    },
+    {
+      "id": "model_b",
+      "label": "Model B",
+      "available": false,
+      "kind": "separate provider",
+      "description": "Chemical evidence + protein metadata; compatible provider and artifact required."
+    },
+    {
+      "id": "model_c",
+      "label": "Model C",
+      "available": false,
+      "kind": "separate provider",
+      "description": "Chemical evidence + relationships; compatible provider and artifact required."
+    },
+    {
+      "id": "model_d",
+      "label": "Model D",
+      "available": false,
+      "kind": "separate provider",
+      "description": "Chemical evidence + metadata + relationships; research artifacts are not distributed."
+    },
+    {
+      "id": "matched_pharmacology",
+      "label": "Matched pharmacology",
+      "available": false,
+      "kind": "separate provider",
+      "description": "Exact inference provider and deployment model are not distributed."
+    }
+  ]
+}

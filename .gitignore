@@ -31,6 +31,7 @@ htmlcov/
 *.zip
 *.csv
 *.tsv
+!PUBLIC_RELEASE_MANIFEST.tsv
 *.log
 .DS_Store
 Thumbs.db

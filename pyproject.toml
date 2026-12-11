@@ -12,6 +12,7 @@ dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
 # Licensing/IP review is pending. No licence is assigned by this metadata.
 
 [project.optional-dependencies]
+gui = ["Flask>=3.1,<4"]
 prepare = ["psycopg2-binary==2.9.13"]
 validation = ["scipy==1.17.1"]
 biology = ["scipy==1.17.1"]
@@ -21,9 +22,15 @@ ml = ["scipy==1.17.1", "scikit-learn==1.2.0", "joblib==1.6.0"]
 
 [project.scripts]
 aigis = "aigis.cli:main"
+aigis-gui = "aigis.gui.cli:main"
+
+[project.urls]
+Homepage = "https://bokang-shi.github.io/AIGIS/"
+Repository = "https://github.com/bokang-shi/AIGIS"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 aigis = ["configs/*.json"]
+"aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "demo/*.json", "demo/*.svg"]
