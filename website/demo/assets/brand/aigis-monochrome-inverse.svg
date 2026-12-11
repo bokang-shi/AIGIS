@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 60 774 1140" role="img" aria-labelledby="logo-title"><title id="logo-title">AIGIS: protein structure, chemical evidence and biological network shield</title><g id="shield-frame" fill="#F8FAF7">
+  <path d="M610 85H646V248H610Z"/>
+  <path d="M300 307 592 127V177L346 331V507L300 535Z"/>
+  <path d="M952 307 660 127V177L906 331V507L952 535Z"/>
+  <path d="M300 567 346 539V685L591 851V884L300 716Z"/>
+  <path d="M952 567 906 539V685L661 851V884L952 716Z"/>
+ </g>
+ <g id="inner-frame" fill="#F8FAF7">
+  <path d="M358 341 592 199V228L382 355V483L358 498Z"/>
+  <path d="M894 341 660 199V228L870 355V483L894 498Z"/>
+  <path d="M381 720 545 819V852L381 753Z"/>
+  <path d="M871 720 707 819V852L871 753Z"/>
+  <path d="M559 803 607 771V889L559 922Z"/>
+  <path d="M693 803 645 771V889L693 922Z"/>
+ </g>
+ <g id="integration-junction" fill="none" stroke="#F8FAF7" stroke-width="19" stroke-linejoin="miter">
+  <path d="M394 431 577 539M858 431 675 539M626 614V870"/>
+  <path d="M626 517 669 542V592L626 617 583 592V542Z"/>
+ </g>
+ <g id="protein-alpha-helix">
+  <path fill="#F8FAF7" d="M501 493C468 480 458 455 472 420 482 393 502 379 527 386L553 400C524 395 507 410 506 432 503 455 491 473 501 493Z"/>
+  <path fill="#F8FAF7" d="M689 266C719 283 754 300 751 325 750 350 729 375 705 385 684 391 670 379 654 373L673 334C698 348 720 342 729 327 735 313 705 284 689 266Z"/>
+  <path fill="#F8FAF7" d="M474 427C480 396 499 376 521 374 542 371 552 380 568 389L638 427C631 449 610 464 589 461L518 427C497 416 482 416 474 436Z"/>
+  <path fill="#F8FAF7" d="M548 380 607 413 586 459 524 427Z"/>
+  <path fill="#F8FAF7" d="M563 344C554 363 581 383 610 399 635 412 647 427 637 445L616 434C622 419 591 406 573 395 546 377 545 360 563 344Z"/>
+  <path fill="#F8FAF7" d="M563 344C568 313 586 291 609 292 625 291 640 300 656 308L705 335C701 354 689 370 677 379L615 342C591 328 573 333 563 351Z"/>
+  <path fill="#F8FAF7" d="M640 301 696 331 676 376 617 341Z"/>
+ </g>
+ <g id="chemical-structure" fill="none" stroke="#F8FAF7" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
+  <path d="M452 580 507 612V676L452 709 397 677V613Z"/>
+  <path d="M451 596 491 620M491 668 452 692M412 622V668"/>
+  <path d="M452 580V542M507 612 559 582M507 676 546 697"/>
+  <circle cx="452" cy="519" r="18"/>
+  <circle cx="567" cy="705" r="19"/>
+ </g>
+ <g id="biological-network" stroke="#F8FAF7" stroke-width="8" stroke-linejoin="round">
+  <path d="M821 531 728 615 690 710 848 655 821 531M728 615 848 655" fill="none"/>
+  <g fill="#F8FAF7" stroke="none"><circle cx="821" cy="531" r="28"/><circle cx="728" cy="615" r="28"/><circle cx="848" cy="655" r="28"/><circle cx="690" cy="710" r="27"/></g>
+ </g><g id="aigis-wordmark" fill="#F8FAF7"><text x="626" y="1092" text-anchor="middle" font-family="Calibri Light,Calibri,Carlito,sans-serif" font-weight="300" font-size="190" letter-spacing="18">AIGIS</text><path d="M264 1142H526V1151H264ZM728 1142H990V1151H728Z" fill="#F8FAF7"/><path d="M544 1135H710V1158H544Z"/></g></svg>

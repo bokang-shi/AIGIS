@@ -100,7 +100,7 @@ function renderNetwork(graph) {
     const a = positions[e.source], b = positions[e.destination]; if (!a || !b) continue;
     svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="2"><title>${esc(e.label || 'Provider relationship')}</title></line>`;
   }
-  for (const n of nodes) { const p = positions[n.id]; svg += `<g><circle cx="${p.x}" cy="${p.y}" r="12" fill="#244f7a"/><text x="${p.x}" y="${p.y-22}" text-anchor="middle">${esc(n.label)}</text></g>`; }
+  for (const n of nodes) { const p = positions[n.id]; svg += `<g><circle cx="${p.x}" cy="${p.y}" r="12" fill="#36785b"/><text x="${p.x}" y="${p.y-22}" text-anchor="middle">${esc(n.label)}</text></g>`; }
   $('network').classList.remove('empty'); $('network').innerHTML = nodes.length ? svg+'</svg>' : 'No graph configured.';
   $('network-note').textContent = graph.note;
 }

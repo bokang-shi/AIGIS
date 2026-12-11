@@ -1,30 +1,25 @@
-# Academic redesign regression report
+# Green identity regression report
 
-Checks performed on 11 December 2026, with Python 3.11, RDKit 2024.3.4 and NumPy 1.26.4.
+Validation performed on 11 December 2026 with Python 3.11 and the unchanged scientific dependency versions.
 
 | Check | Result |
 | --- | --- |
 | Existing regression suite | 52 tests passed |
-| JavaScript syntax | Passed; application JavaScript is unchanged from the previous redesign |
-| Scientific code, presets and backend | Byte-identical to the prior redesign commit `cff181f` |
-| Website build, links and synchronised assets | Passed |
-| Two distinct homepage compositions | Both rendered at desktop and mobile sizes before selection |
-| Selected desktop layout | 1440-pixel viewport; 1280 usable pixels in the page shell |
-| Mobile layout | 390-pixel viewport; no page-level horizontal overflow |
-| Navigation | All five project pages and static demonstration checked |
-| Documentation disclosure controls | Expand/collapse checked |
-| Local and fallback fonts | Computed styles and successful FontFace source loads verified |
-| Local GUI prediction | Five synthetic rows; three rows after changing K; RDKit molecule rendered |
-| Evidence and network | Supporting ligands displayed; eight-node/nine-edge synthetic graph retained |
-| Comparison | Static model comparison populated correctly |
-| Export | JSON downloaded; result records match unchanged fixture |
-| Model restrictions | Public unavailable models remain disabled |
-| Browser console | No captured runtime errors |
-| Public assets | Character images and proprietary font files absent; open font notices included |
+| Numerical/backend/fixture sources | Byte-identical to the prior design |
+| Frontend JavaScript | Only one SVG node-fill colour changed; logic unchanged |
+| Public pages | Five major pages reviewed at desktop and mobile sizes; no page-level overflow |
+| Navigation and keyboard | Links, keyboard activation and visible focus checked |
+| Fonts | Local Calibri/Calibri Light/Consolas and open fallback FontFace loads verified |
+| GUI prediction | Three rows at K=3, five at K=5; molecular SVG rendered |
+| Evidence/network | Supporting ligands retained; eight-node/nine-edge synthetic graph |
+| Comparison and model restrictions | Comparison populated; unavailable public models remain disabled |
+| Export | Downloaded JSON agrees exactly with unchanged synthetic fixture |
+| Unsupported input | Explicit error with zero fabricated target rows |
+| Private theme | Original Model D remains default; ten model options retained |
+| Private numerical equivalence | Complete ten-row score/rank/evidence records exactly equal in both checked development views |
+| Logo variants | XML, flat palette, silhouette/composition and absence of scripts/embedded raster checked |
 
-The correction changes presentation, labels and documentation. It changes no inference code, feature generation, predictor configuration, model artifact, reference data, dependency version or resource requirement. The synthetic fixture and molecular SVG inputs are unchanged. Existing regression coverage includes batch/error/export behaviour; this revision adds no scientific experiment or validation claim.
-
-Reproduction:
+No model was trained or replaced, and no candidate generator, ranking algorithm, feature definition, default, export format or scientific resource requirement changed. The separate private theme reuses original providers; no private implementation or model is published. No new performance or scientific novelty claim is made.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -34,4 +29,4 @@ python scripts/check_website.py
 python -m build
 ```
 
-The browser review used the available Windows browser at desktop and mobile CSS widths. The supplied open fallback faces were forced and loaded in a private QA page. Other operating systems, browsers and assistive technologies were not exhaustively tested. Standalone SVG text wordmarks require a compatible installed font; the live website wordmark uses the verified page font stack.
+The browser review used the available Windows browser and responsive CSS widths. Open fallback samples were forced and loaded. Other platforms, browsers and assistive technologies were not exhaustively tested. Standalone live-text SVG wordmarks require matching fonts in the viewer. Exact upstream OFL notices retain their original trailing spaces.

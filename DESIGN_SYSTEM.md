@@ -1,43 +1,47 @@
-# AIGIS design system
+# AIGIS green design system
 
-AIGIS uses an academic software layout with persistent project navigation, a prominent project name, a concise methods description, installation commands and documentation links. Conventional scientific headings replace slogans and promotional bands. The architecture diagram is integrated into the overview column.
+<img src="website/assets/brand/aigis-wordmark.svg" width="420" alt="Approved AIGIS shield and wordmark">
 
-## Typography
+The user-approved green shield is the identity authority. Its segmented silhouette, protein helix, chemical motif, four-node network, central hollow hexagon and Y-shaped dividers are retained in the vector reconstruction. Geometry is cleaned and mirrored, with flat colours and consistent strokes. No replacement emblem, game artwork, gradients or metallic effects are introduced.
 
-| Role | Preferred face | Open fallback |
-| --- | --- | --- |
-| Body text, labels and controls | Calibri | Carlito Regular/Bold |
-| Large headings and wordmark | Calibri Light, 300 | Carlito Regular |
-| Identifiers, SMILES, results and code | Consolas | Cousine Regular |
-
-Microsoft faces are resolved with CSS `local()` only. No Microsoft font files or glyph outlines are redistributed. Carlito has no Light face; its regular face is the documented substitute. Font synthesis is disabled. The actual homepage wordmark uses HTML text so it shares the page's loaded fonts. SVG text wordmark variants retain live text and require a matching installed font in standalone vector applications.
-
-Browser verification combined computed styles with successful local FontFace loads for Calibri, Calibri Light and Consolas. Forced fallback samples also loaded the self-hosted Carlito and Cousine WOFF2s. This verifies the named faces on the tested Windows system instead of relying only on a declared font list. [Font provenance and notices](FONT_ASSETS.md).
-
-## Colour
+## Colour roles
 
 | Role | Colour | Use |
 | --- | --- | --- |
-| Porcelain white | `#F7F6F2` | Page surface |
-| White | `#FFFFFF` | Controls, figures and result panels |
-| Mechanical black | `#17191C` | Text and application navigation |
-| Brushed silver | `#D5D8DC` | Rules, separators and secondary surfaces |
-| Metallic gold | `#C5A35B` | Emblem and selected structural details |
-| Ribbon crimson | `#A72D38` | Signature rule, selection and emblem centre |
-| Eye blue | `#639DBD` | Diagram and network accents |
-| Dark blue | `#285D7C` | Readable links and controls |
-| Dark brass | `#765D27` | Occasional text on white |
+| Forest | `#173D2D` | Wordmark, primary controls, navigation and integration |
+| Jade | `#36785B` | Links, network nodes and protein evidence |
+| Sage | `#91AC87` | Secondary geometry, borders and diagram details |
+| Celadon | `#E3EBE1` | Secondary surfaces, tables and selection |
+| Porcelain | `#F8FAF7` | Dominant page/workspace surface |
+| Charcoal | `#202923` | Ordinary text and chemical evidence |
 
-Crimson is part of the identity rather than solely an error colour. Gold is decorative and is not used for small body text. White and silver replace the previous beige surfaces. The supplied character references informed colour and mechanical geometry only; they are never public assets.
+Darkened green-grey borders are used where control boundaries need stronger contrast. Errors retain a distinct red, warnings may use amber, and molecular atom conventions are unchanged. No previous gold, brass, beige or blue branding remains in active CSS or diagrams. Historical comparison images remain explicitly labelled as previous versions.
 
-## Identity
+## Typography
 
-The original emblem uses a symmetric octagonal frame, paired mechanical brackets, three blue evidence nodes, gold connections and a small crimson inference centre. The design does not copy a character silhouette, game logo or game asset. Light and inverse SVG variants, live-text wordmarks and an SVG favicon are in `src/aigis/gui/static/brand/`. Preserve their proportions and use the inverse emblem on mechanical black.
+Body text uses local Calibri with self-hosted Carlito fallback. Large headings and the live website wordmark use Calibri Light. Carlito has no Light face, so its regular face is the documented fallback. SMILES, identifiers, code and numerical results use Consolas with self-hosted Cousine fallback. Font synthesis is disabled. No Microsoft font files or glyph outlines are distributed.
+
+Computed styles and successful local FontFace loads verified Calibri, Calibri Light and Consolas. Forced Carlito and Cousine loads verified the open fallbacks. [Font provenance and notices](FONT_ASSETS.md) are unchanged. Standalone SVG text wordmarks require the named fonts in their viewer; the live site uses the loaded page font stack.
+
+## Logo variants
+
+Canonical assets are in `src/aigis/gui/static/brand/` and copied into website/demo assets by the builder.
+
+| Use | Asset |
+| --- | --- |
+| Emblem on light/dark surfaces | `aigis-mark.svg`, `aigis-mark-inverse.svg` |
+| Reference-style stacked emblem and wordmark | `aigis-full.svg`, `aigis-full-inverse.svg` |
+| Horizontal combination | `aigis-horizontal.svg`, `aigis-horizontal-inverse.svg` |
+| Existing wordmark asset contract | `aigis-wordmark.svg`, `aigis-wordmark-inverse.svg` |
+| Monochrome emblem/full combinations | `aigis-mark-mono*.svg`, `aigis-monochrome*.svg` |
+| Small icon | `favicon.svg`, `favicon-inverse.svg` |
+
+The favicon omits the fine helix/chemistry/network details, retaining the segmented shield and central junction. Preserve aspect ratios and clear space. The chemical and network elements are logo motifs, not asserted molecules, interactions or benchmark results. The README and social-preview metadata use the approved design.
 
 ## Layout and components
 
-The desktop page has 1280 pixels of usable content within a 1344-pixel shell, including padding. A 196-pixel navigation column is separated from the main content by 44 pixels. The project title uses Calibri Light; the full project name sits directly below it. On small screens, navigation wraps into a compact block and content follows in one column.
+The homepage pairs a prominent shield with the project name, full expansion and exact requested description. Horizontal academic navigation replaces the previous sidebar composition. The project overview and compact methods figure sit beside software access. Application previews use actual desktop/mobile synthetic views, followed by API, documentation and research status.
 
-Scientific tables use dense rows, monospace data and right-aligned numerical columns. Wide tables scroll within their own region. The desktop GUI places query controls beside the result area; mobile views show the molecule and rankings before the summary metadata. Website application figures use separate actual desktop and mobile captures, with a full-size image link. The mobile architecture SVG stacks the same processing stages vertically.
+The workspace is near-white with forest navigation, celadon secondary areas and sage boundaries. Tables remain dense, technical values use tabular monospace figures and wide tables scroll locally. Mobile rankings follow the molecule. Focus, selected navigation, hover, disabled and error states remain distinct. Body text is 17 pixels; ordinary labels and controls are 15 pixels, with compact technical tables and secondary metadata.
 
-The canonical tokens live in `src/aigis/gui/static/design-tokens.css`. The website builder synchronises tokens, font files, notices and brand assets to the website and browser demonstration. Keyboard focus, disabled controls, selected navigation and errors remain visibly distinct. Existing semantic labels, skip links and reduced-motion support remain. This review is not a formal accessibility certification.
+`design-tokens.css` is canonical. Existing scientific interfaces and resource requirements are unchanged. [Figure conventions](FIGURE_STYLE_GUIDE.md) extend this identity to future scientific reports. [Design history](DESIGN_HISTORY.md) records the preserved prior version. This review is not a formal accessibility certification.

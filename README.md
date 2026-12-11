@@ -1,10 +1,12 @@
 # AIGIS
 
+<img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS molecular, protein and network shield logo" width="420">
+
 Association-Informed Graph Integration and Scoring (AIGIS) is a computational tool for molecular target prediction in small-molecule drug discovery using biological networks. AIGIS combines a working chemical prediction engine with explicit interfaces for protein metadata, biological relationship networks and conventional learned ranking.
 
 [Project website](https://bokang-shi.github.io/AIGIS/) Â· [Interactive walkthrough](https://bokang-shi.github.io/AIGIS/demo/) Â· [Installation and GUI](docs/gui.md) Â· [Architecture](docs/research-framework.md) Â· [Licensing status](LICENSING.md)
 
-The academic website and GUI revision is proposed on `codex/visual-identity` in [draft PR #3](https://github.com/bokang-shi/AIGIS/pull/3). See the [design system](DESIGN_SYSTEM.md), [before-and-after comparison and preview instructions](VISUAL_REDESIGN_SUMMARY.md), [regression report](REGRESSION_TEST_REPORT.md) and [asset audit](PUBLIC_ASSET_AUDIT.md). The redesign reaches the production site after review and merge.
+The approved green website and GUI identity is proposed on `codex/visual-identity` in [draft PR #3](https://github.com/bokang-shi/AIGIS/pull/3). See the [design system](DESIGN_SYSTEM.md), [before-and-after comparison and preview instructions](VISUAL_REDESIGN_SUMMARY.md), [regression report](REGRESSION_TEST_REPORT.md) and [asset audit](PUBLIC_ASSET_AUDIT.md). The redesign reaches the production site after review and merge.
 
 ![The actual public GUI displaying clearly labelled synthetic example data](website/assets/public-gui.jpg)
 

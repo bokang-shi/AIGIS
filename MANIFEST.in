@@ -13,3 +13,6 @@ recursive-include src/aigis/gui/static/fonts *.woff2 OFL.txt
 recursive-include website *.woff2 OFL.txt
 
 include FONT_ASSETS.md
+
+include FIGURE_STYLE_GUIDE.md DESIGN_HISTORY.md
+recursive-include website *.png

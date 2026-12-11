@@ -1,17 +1,17 @@
 # Public asset audit
 
-The proposed source, wheel and source distribution are scanned for private paths, credentials, private provider imports, unpublished recipes/results, model/data payloads and unexpected large files. The public manifest records the audited source hashes and excludes itself.
+The approved green logo was supplied by the user and reconstructed as flat SVG geometry. Its existing composition is preserved; it is not an independently invented replacement. Public logo variants contain no source-image embedding, scripts, filters, gradients, private paths or font outlines.
 
-| Asset | Origin and public scope |
+| Asset | Public scope |
 | --- | --- |
-| Emblems, wordmarks and favicon | Original geometric SVGs; no character tracing, game logos or copied artwork |
-| Computational diagrams | Original conceptual diagrams of the already public software interfaces |
-| Desktop/mobile application views | Actual browser captures of explicitly synthetic examples |
-| Alternative homepage captures | Public website copy and synthetic fixtures only; no research results |
-| Molecular SVG inputs and fixture records | Existing public demonstration assets, unchanged |
-| Calibri / Calibri Light / Consolas | Local-only font names; no Microsoft font files or glyph outlines copied |
-| Carlito / Cousine | Three open WOFF2 files with two exact SIL OFL 1.1 notices; [provenance](FONT_ASSETS.md) |
+| Approved logo reconstruction and variants | Clean vector interpretation of the supplied shield/helix/chemical/network design |
+| Favicon | Simplified shield/junction at small size |
+| Architecture figures | Already public conceptual interfaces, recoloured using shared roles |
+| Application/site captures | Actual public synthetic examples only |
+| Social preview | Approved vector emblem and local-font raster rendering; no font files or outlines embedded |
+| Calibri/Calibri Light/Consolas | Local-only system requests; no proprietary font files distributed |
+| Carlito/Cousine | Existing three pinned open WOFF2s with exact OFL notices |
 
-The character references remain private and are absent from the public tree and packages. No private datasets, research providers, pretrained weights, benchmark predictions or private application captures are added. The fonts are self-hosted; no font CDN is used. Existing scientific package dependencies are unchanged.
+Active CSS, SVGs and current website screenshots were checked for previous palette remnants. Historical before-and-after images remain deliberately labelled and the previous design is preserved in its archive branch. Error/warning and molecular atom colours are semantic exceptions.
 
-Original project assets receive no new project-wide licence grant. The separately licensed open fonts retain their own notices. [LICENSING.md](LICENSING.md) remains authoritative for unresolved AIGIS software/IP and data permissions.
+The public source and wheel/source distributions are scanned for credentials, private paths, private provider imports, unpublished recipes/results and model/data payloads. The public manifest records source SHA-256 hashes and excludes itself. No private provider, model weight, research dataset, benchmark prediction or private GUI capture is added. No font CDN is required. No new project-wide software or asset licence is assigned; [LICENSING.md](LICENSING.md) and [font provenance](FONT_ASSETS.md) remain authoritative.
