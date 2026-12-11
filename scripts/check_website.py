@@ -34,8 +34,15 @@ def main():
             elif url.fragment and target in pages and url.fragment not in pages[target].ids:errors.append(f'{path.name}: missing anchor {link}')
     source=ROOT/'src/aigis/gui'
     for subdirectory,original in [('assets','static'),('data','demo')]:
-        for p in (source/original).iterdir():
-            if p.is_file() and (SITE/'demo'/subdirectory/p.name).read_bytes()!=p.read_bytes():errors.append('Stale demo asset: '+p.name)
+        for p in (source/original).rglob('*'):
+            if p.is_file() and (SITE/'demo'/subdirectory/p.relative_to(source/original)).read_bytes()!=p.read_bytes():errors.append('Stale demo asset: '+p.name)
+    if (SITE/'assets/design-tokens.css').read_bytes() != (source/'static/design-tokens.css').read_bytes():
+        errors.append('Website and GUI token files differ')
+    import re
+    for css in SITE.rglob('*.css'):
+        for relative in re.findall(r'url\([\"\']?([^\)\"\']+)',css.read_text(encoding='utf-8')):
+            if relative.startswith(('data:', 'http:','https:')):continue
+            if not (css.parent/relative).is_file():errors.append('Missing CSS asset: '+relative)
     data=json.loads((source/'demo/examples.json').read_text())
     assert len(data['examples'])==3
     assert all(p['synthetic'] for e in data['examples'] for p in e['predictions'].values())

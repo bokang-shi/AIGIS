@@ -4,9 +4,9 @@
 
 A modular molecular target prediction framework for small-molecule drug discovery. AIGIS combines a working chemical prediction engine with explicit interfaces for protein metadata, biological relationship networks and conventional learned ranking.
 
-[Project website](https://bokang-shi.github.io/AIGIS/) · [Interactive walkthrough](https://bokang-shi.github.io/AIGIS/demo/) · [Installation and GUI](docs/gui.md) · [Architecture](docs/research-framework.md) · [Licensing status](LICENSING.md)
+[Project website](https://bokang-shi.github.io/AIGIS/) Â· [Interactive walkthrough](https://bokang-shi.github.io/AIGIS/demo/) Â· [Installation and GUI](docs/gui.md) Â· [Architecture](docs/research-framework.md) Â· [Licensing status](LICENSING.md)
 
-The website and GUI upgrade is proposed on `codex/public-website-gui`. GitHub Pages deployment requires merging the workflow into main and enabling Pages with GitHub Actions; these links identify the intended destination, not a claim of an already verified live deployment.
+The visual redesign is proposed on `codex/visual-identity`. See the [design system](DESIGN_SYSTEM.md), [before-and-after comparison and preview instructions](VISUAL_REDESIGN_SUMMARY.md), [regression report](REGRESSION_TEST_REPORT.md) and [asset audit](PUBLIC_ASSET_AUDIT.md). The redesign reaches the production site after review and merge.
 
 ![The actual public GUI displaying clearly labelled synthetic example data](website/assets/public-gui.jpg)
 
@@ -17,7 +17,7 @@ The public application reuses the research workspace's visual design. It support
 Use Python 3.11 and a checkout containing this upgrade. The review branch is explicit below; use main after merge.
 
 ```bash
-git clone --branch codex/public-website-gui https://github.com/bokang-shi/AIGIS.git
+git clone --branch codex/visual-identity https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv
 # Activate .venv using the command appropriate for your shell, then:
@@ -111,6 +111,6 @@ AIGIS is research software. Molecular drawings, working inference and software r
 
 ## Citation and attribution
 
-AIGIS acknowledges Peón et al. (2019), *MolTarPred: A web tool for comprehensive target prediction with reliability estimation*, [doi:10.1111/cbdd.13516](https://doi.org/10.1111/cbdd.13516); He, Caba & Ballester (2025), *A precise comparison of molecular target prediction methods*, [doi:10.1039/D5DD00199D](https://doi.org/10.1039/D5DD00199D); and EMBL-EBI [ChEMBL_34](https://doi.org/10.6019/chembl.database.34). Cite the exact software commit and configuration used. Do not describe AIGIS as a peer-reviewed new method solely because this implementation is available.
+AIGIS acknowledges PeÃ³n et al. (2019), *MolTarPred: A web tool for comprehensive target prediction with reliability estimation*, [doi:10.1111/cbdd.13516](https://doi.org/10.1111/cbdd.13516); He, Caba & Ballester (2025), *A precise comparison of molecular target prediction methods*, [doi:10.1039/D5DD00199D](https://doi.org/10.1039/D5DD00199D); and EMBL-EBI [ChEMBL_34](https://doi.org/10.6019/chembl.database.34). Cite the exact software commit and configuration used. Do not describe AIGIS as a peer-reviewed new method solely because this implementation is available.
 
 RDKit, NumPy, Flask and optional dependencies retain their own terms. No upstream implementation, real dataset or research model is bundled. **No software licence is assigned by this update.** Public visibility does not settle institutional IP, model disclosure or reuse rights; see [LICENSING.md](LICENSING.md).
