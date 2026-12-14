@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Rank human protein targets and inspect molecular evidence locally.">
+  <title>AIGIS · Target prediction</title>
+  <link rel="icon" href="/static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/design-tokens.css">
+  <link rel="stylesheet" href="/static/workbench.css">
+  <script src="/static/workbench.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to predictions</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="identity"><img src="/static/brand/aigis-mark-inverse.svg" alt="" width="35" height="42">AIGIS</div>
+    <nav aria-label="Prediction input">
+      <button id="single" aria-pressed="true">Single molecule</button>
+      <button id="batch" aria-pressed="false">Batch</button>
+    </nav>
+    <span id="hardware" role="status">Loading models</span>
+    <button id="details" aria-haspopup="dialog" aria-label="Models"><svg aria-hidden="true"><use href="#stack"/></svg>Models</button>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="intro">
+    <h1>Target prediction</h1>
+    <span id="task-summary"></span>
+  </div>
+  <div class="workspace">
+    <form id="input-panel">
+      <div id="one">
+        <div class="heading">
+          <h2>Molecule</h2>
+          <select id="examples" aria-label="Choose an example molecule">
+            <option value="">Custom input</option>
+            <option selected value="caffeine">Caffeine</option>
+            <option value="aspirin">Aspirin</option>
+            <option value="ibuprofen">Ibuprofen</option>
+          </select>
+        </div>
+        <div class="structure" aria-live="polite">
+          <img id="structure" hidden alt="2D structure of the current input">
+          <p id="structure-hint">Drawing structure…</p>
+        </div>
+        <div class="label"><label for="smiles">SMILES</label><button type="button" id="clear">Clear</button></div>
+        <textarea id="smiles" required rows="3" maxlength="4096" spellcheck="false" autocomplete="off" placeholder="Enter a SMILES string">Cn1c(=O)c2c(ncn2C)n(C)c1=O</textarea>
+      </div>
+      <div id="many" hidden>
+        <div class="heading"><h2>Batch input</h2><button type="button" id="sample">Load examples</button></div>
+        <label for="batch-input">SMILES and optional name</label>
+        <textarea id="batch-input" rows="9" spellcheck="false" placeholder="CC(=O)Oc1ccccc1C(=O)O aspirin" disabled></textarea>
+        <p>One molecule per line, up to 100. Separate each SMILES from its name with a space.</p>
+        <label class="pick" for="file">Import .smi or .txt</label>
+        <input type="file" id="file" accept=".txt,.smi,text/plain">
+      </div>
+      <div class="choices">
+        <div><label for="task">Prediction task</label><select id="task" required disabled></select></div>
+        <div><label for="count">Targets</label><input type="number" id="count" min="1" max="2637" required value="10"></div>
+      </div>
+      <p id="task-note"></p>
+      <button type="submit" id="run" disabled><span>Loading models…</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p id="error" role="alert" hidden></p>
+      <p class="locality">Calculations run locally on this computer.</p>
+    </form>
+    <div class="right">
+      <div id="pending" role="status"><div class="spinner"></div><h2 id="working">Loading model resources…</h2><p id="work-note">The first prediction uses caffeine as an example.</p></div>
+      <section id="answers" hidden aria-labelledby="table-heading">
+        <div class="output-heading">
+          <div>
+            <h2 id="table-heading">Ranked targets</h2>
+            <div id="summary" role="status"></div>
+          </div>
+          <div id="exports">
+            <a id="csv" download title="Download all results as CSV"><svg aria-hidden="true"><use href="#download"/></svg>CSV</a>
+            <a id="json" download title="Download full evidence as JSON"><svg aria-hidden="true"><use href="#download"/></svg>JSON</a>
+          </div>
+        </div>
+        <div id="selector" hidden>
+          <label for="batch-item">Molecule</label>
+          <select id="batch-item"></select><span id="batch-totals"></span>
+        </div>
+        <div id="invalid-row" hidden></div>
+        <div id="success">
+          <div id="warning" hidden></div>
+          <div class="scroll">
+            <table>
+              <caption class="sr-only">Human proteins in prediction order. Select a row to inspect its evidence.</caption>
+              <thead><tr>
+                <th scope="col" class="rank">Rank</th><th scope="col">Protein</th><th scope="col">UniProt</th>
+                <th scope="col" class="number">Score</th><th scope="col" class="numeric-count">Active / weak</th>
+                <th scope="col" class="sim">Closest active</th><th scope="col" class="end"><span class="sr-only">Inspect</span></th>
+              </tr></thead>
+              <tbody id="targets"></tbody>
+            </table>
+          </div>
+          <p id="interpretation">Scores rank proteins for this molecule. They do not estimate binding probability.</p>
+          <div id="evidence" tabindex="-1" role="region" aria-label="Selected protein evidence"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>Association-Informed Graph Integration and Scoring <span>Research software · Bokang Shi</span></footer>
+</main>
+<dialog id="resources" aria-labelledby="model-heading">
+  <div class="heading"><h2 id="model-heading">Installed models</h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="installed"></div>
+  <h3>Reading the evidence</h3>
+  <p>Active ligands have measured values at or below 1 µM. Weak ligands have values above 1 µM or a compatible lower bound. These labels describe the reference measurements used for ranking.</p>
+  <p>Similarity is the mean Dice overlap of four molecular fingerprints. A dash indicates an unavailable value. Scores are specific to each query and model. They do not estimate binding probability or concentration.</p>
+  <p>When protein messages are available, the details show the same model with those inputs switched off. This is a sensitivity check. It does not establish a physical interaction.</p>
+</dialog>
+</body>
+</html>

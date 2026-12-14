@@ -1,18 +1,28 @@
 """Loopback-only optional application, adapted from the existing AIGIS GUI."""
-from collections import OrderedDict
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
-from pathlib import Path
 import csv
 import io
 import json
 import threading
 import time
 import uuid
-from flask import Flask, Response, jsonify, render_template, request, send_from_directory
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from pathlib import Path
+
+from flask import (
+    Flask,
+    Response,
+    jsonify,
+    render_template,
+    request,
+    send_from_directory,
+)
 from rdkit import Chem
 from rdkit.Chem import Draw
-from .backends import ChemicalBackend, DemoBackend, CHEMICAL_MODELS, PRIVATE_MODELS
+
+from .._prediction_cli import flatten
+from .backends import CHEMICAL_MODELS, PRIVATE_MODELS, ChemicalBackend, DemoBackend
 
 
 def csv_export(result, kind):
@@ -43,7 +53,35 @@ def csv_export(result, kind):
     return stream.getvalue()
 
 
-def create_app(*, demo=False, reference=None, backend_factory=None):
+def workbench_csv(result, kind):
+    """Preserve input IDs, the task, and both kinds of supporting evidence."""
+    items = result if kind == 'batch' else [{'id': '1', 'prediction': result}]
+    rows = []
+    for item in items:
+        if 'error' in item:
+            rows.append({'id': item['id'], 'error': item['error']})
+            continue
+        data = item['prediction']
+        meta = {k: data[k] for k in ('model', 'bundle', 'canonical_smiles', 'requested_targets',
+                                    'candidate_count', 'candidate_universe_size', 'closest_joint_similarity',
+                                    'weak_penalty', 'integration', 'score_type',
+                                    'same_morgan2_as_reference', 'disconnected_input') if k in data}
+        for target in data['results']:
+            rows.append({'id': item['id'], **flatten(target), **meta})
+    fields = list(dict.fromkeys(key for row in rows for key in row))
+    stream = io.StringIO(newline='')
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({k: "'" + v if isinstance(v, str) and v.lstrip().startswith(('=', '+', '-', '@')) else v
+                         for k, v in row.items()})
+    return stream.getvalue()
+
+
+def create_app(*, demo=False, reference=None, backend_factory=None, compact=None, transfer=None):
+    local = bool(compact or transfer)
+    if local and (demo or reference or backend_factory):
+        raise ValueError('Choose one GUI mode at a time.')
     app = Flask(__name__)
     app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
     app.json.sort_keys = False
@@ -53,11 +91,16 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
     state = {'ready': False, 'message': 'Loading configured resources', 'error': None,
              'mode': 'synthetic demonstration' if demo else 'live chemical inference', 'models': []}
     holder = {}
+    if local:
+        state['mode'] = 'local prediction'
 
     def bootstrap():
         try:
             if backend_factory is not None:
                 backend = backend_factory()
+            elif local:
+                from .workbench import WorkbenchBackend
+                backend = WorkbenchBackend(compact, transfer)
             elif demo:
                 backend = DemoBackend()
             elif reference:
@@ -71,8 +114,12 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
             app.logger.exception('Configured resource initialization failed')
             unavailable = [{**asdict(m), 'available': False} for m in CHEMICAL_MODELS + PRIVATE_MODELS]
             with lock:
-                state.update(error='Reference unavailable or incompatible. Check your launch configuration, or explicitly restart with --demo.',
-                             message='Resources unavailable', models=unavailable)
+                if local:
+                    state.update(error='The model could not load. Check the model directory and installed extras in your terminal.',
+                                 message='Resources unavailable', models=[])
+                else:
+                    state.update(error='Reference unavailable or incompatible. Check your launch configuration, or explicitly restart with --demo.',
+                                 message='Resources unavailable', models=unavailable)
     executor.submit(bootstrap)
 
     @app.before_request
@@ -95,7 +142,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
 
     @app.get('/')
     def index():
-        return render_template('index.html')
+        return render_template('workbench.html' if local else 'index.html')
 
     @app.get('/demo/<path:filename>')
     def demo_asset(filename):
@@ -129,7 +176,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
                     try:
                         result.append({'id': item['id'], 'prediction': backend.predict(item['smiles'], model, k)})
                     except ValueError:
-                        result.append({'id': item['id'], 'error': 'Invalid SMILES or unsupported demonstration example.'})
+                        result.append({'id': item['id'], 'error': 'Invalid or unsupported SMILES string.'})
             else:
                 result = backend.predict(data['smiles'], model, k)
             with lock:
@@ -151,7 +198,11 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
         kind = data.get('kind', 'predict')
         if kind not in {'predict', 'compare', 'network', 'batch'}:
             return jsonify(error='Unknown operation'), 400
+        if local and kind not in ('predict', 'batch'):
+            return jsonify(error='Use predict or batch with a local bundle.'), 400
         k = data.get('top_k', 10)
+        if local and (type(k) is not int or not 1 <= k <= 2637):
+            return jsonify(error='Choose an integer from 1 to 2637.'), 400
         if type(k) is not int or not 1 <= k <= 5000:
             return jsonify(error='Top-K must be an integer between 1 and 5000'), 400
         if not state['ready']:
@@ -216,7 +267,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None):
             content = json.dumps(record['result'], indent=2, allow_nan=False)
             mimetype = 'application/json'
         elif format == 'csv' and record['kind'] != 'network':
-            content = csv_export(record['result'], record['kind'])
+            content = workbench_csv(record['result'], record['kind']) if local else csv_export(record['result'], record['kind'])
             mimetype = 'text/csv'
         else:
             return jsonify(error='Use JSON or CSV; networks support JSON only'), 400

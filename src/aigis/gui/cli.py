@@ -1,9 +1,10 @@
 """Launch the optional local application without changing the chemical CLI."""
 import argparse
 import json
-from pathlib import Path
+import os
 import threading
 import webbrowser
+from pathlib import Path
 
 
 def main(argv=None):
@@ -12,6 +13,8 @@ def main(argv=None):
     source.add_argument('--demo', action='store_true', help='Explicit synthetic examples; no binding predictions')
     source.add_argument('--reference', type=Path, help='External AIGIS reference bundle')
     source.add_argument('--config', type=Path, help='JSON with a reference path, relative to the JSON file')
+    parser.add_argument('--compact', type=Path, help='Installed compact CPU model directory')
+    parser.add_argument('--transfer', type=Path, help='Installed paired CPU model directory')
     parser.add_argument('--port', type=int, default=8770)
     parser.add_argument('--open-browser', action='store_true')
     args = parser.parse_args(argv)
@@ -27,10 +30,15 @@ def main(argv=None):
             reference = (args.config.resolve().parent / value).resolve()
         except (OSError, ValueError, KeyError, TypeError) as error:
             parser.error('Invalid launch configuration: ' + str(error))
-    if not args.demo and reference is None:
-        parser.error('Choose --demo explicitly or supply --reference / --config. No synthetic fallback is used.')
+    if (args.demo or reference) and (args.compact or args.transfer):
+        parser.error('Use compact and transfer together, or choose a separate reference or demo mode.')
+    if not args.demo and reference is None and not (args.compact or args.transfer):
+        args.compact = os.environ.get('AIGIS_COMPACT_DIR')
+        args.transfer = os.environ.get('AIGIS_TRANSFER_DIR')
+        if not (args.compact or args.transfer):
+            parser.error('Supply --compact, --transfer, --reference, --config or --demo.')
     from .web import create_app
-    app = create_app(demo=args.demo, reference=reference)
+    app = create_app(demo=args.demo, reference=reference, compact=args.compact, transfer=args.transfer)
     if args.open_browser:
         threading.Timer(1, lambda: webbrowser.open(f'http://127.0.0.1:{args.port}/')).start()
     app.run(host='127.0.0.1', port=args.port, debug=False, use_reloader=False, threaded=True)

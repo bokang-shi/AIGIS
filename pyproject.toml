@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "0.3.0"
+version = "0.4.0rc4"
 description = "AIGIS: modular research framework for chemical, biological and pharmacological target evidence"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -12,6 +12,8 @@ dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
 # Licensing/IP review is pending. No licence is assigned by this metadata.
 
 [project.optional-dependencies]
+compact = ["scipy==1.17.1", "lightgbm==4.6.0", "threadpoolctl>=3.1,<4"]
+transfer = ["scipy==1.17.1", "threadpoolctl>=3.1,<4"]
 gui = ["Flask>=3.1,<4"]
 prepare = ["psycopg2-binary==2.9.13"]
 validation = ["scipy==1.17.1"]
@@ -32,5 +34,7 @@ Repository = "https://github.com/bokang-shi/AIGIS"
 where = ["src"]
 
 [tool.setuptools.package-data]
+"aigis.compact" = ["bundles.json"]
+"aigis.transfer" = ["bundles.json"]
 aigis = ["configs/*.json"]
 "aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "static/fonts/*/*.woff2", "static/fonts/*/OFL.txt", "demo/*.json", "demo/*.svg"]

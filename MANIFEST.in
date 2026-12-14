@@ -5,6 +5,8 @@ recursive-include docs/images *.jpg
 recursive-include examples *.py
 recursive-include tests *.py
 recursive-include src/aigis/configs *.json
+include src/aigis/compact/bundles.json
+include src/aigis/transfer/bundles.json
 recursive-include src/aigis/gui *.html *.css *.js *.json *.svg
 recursive-include website *.html *.css *.js *.json *.svg *.jpg *.md
 recursive-include scripts *.py *.cmd

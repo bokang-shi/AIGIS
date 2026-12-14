@@ -35,6 +35,10 @@ def main():
     source=ROOT/'src/aigis/gui'
     for subdirectory,original in [('assets','static'),('data','demo')]:
         for p in (source/original).rglob('*'):
+            if p.name in {'workbench.js', 'workbench.css'}:
+                if (SITE/'demo'/subdirectory/p.relative_to(source/original)).exists():
+                    errors.append('Local model client in the static demonstration: '+p.name)
+                continue
             if p.is_file() and (SITE/'demo'/subdirectory/p.relative_to(source/original)).read_bytes()!=p.read_bytes():errors.append('Stale demo asset: '+p.name)
     if (SITE/'assets/design-tokens.css').read_bytes() != (source/'static/design-tokens.css').read_bytes():
         errors.append('Website and GUI token files differ')

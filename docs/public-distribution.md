@@ -1,8 +1,10 @@
 # Public distribution scope
 
+Version 0.4.0rc4 includes the [compact predictor](compact.md), [local browser app](local-prediction.md) and support-weighted transfer inference code. Model archives, reference measurements, numerical protein relationships and development predictions stay separate. An authorised model holder can use the browser, CLI and Python API. The synthetic GUI remains available without model files.
+
 Included: generic GUI/backend contracts, a public chemical-engine adapter, molecular input/rendering, tables, comparison, evidence and graph displays, batch/export, resource configuration, optional Flask dependencies, a localhost launcher, synthetic fixtures, a static project website and GitHub Actions workflows.
 
-Not included: private scientific feature providers or recipes, pretrained research weights, SimSpread/RF research providers, real references or biological/pharmacological databases, benchmark labels/predictions, research reports/correspondence, machine paths, credentials or local runtime environments. A/B/C/D names describe already public feature-block interfaces; their historical pretrained implementations are separate.
+The source excludes pretrained research weights, SimSpread/RF research providers, real references or biological/pharmacological databases, benchmark labels/predictions, research reports/correspondence, machine paths, credentials or local runtime environments. A/B/C/D names describe the original feature blocks. Their historical pretrained implementations are separate.
 
 No new software licence is assigned. Dependencies are installed separately, not vendored. The optional Flask framework is BSD-3-Clause; consult its installed licence and transitive dependency notices. The project's existing ownership/licensing questions remain in [LICENSING.md](../LICENSING.md).
 

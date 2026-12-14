@@ -4,5 +4,5 @@ from .chemistry.predictor import ChemicalPredictor, ChemicalEvidence, ProteinPre
 from .data.reference import ReferenceData
 from .data.index import ProteinIndex
 
-__version__ = "0.3.0"
+__version__ = "0.4.0rc4"
 __all__ = ["ChemicalPredictor", "ChemicalEvidence", "ProteinPrediction", "ChemicalConfig", "ReferenceData", "ProteinIndex", "load_configuration", "RECOMMENDED_PRESET"]

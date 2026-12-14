@@ -1,6 +1,6 @@
 # Licensing and intellectual-property status
 
-No licence is assigned to AIGIS by this update. No MIT, GPL or other grant should be inferred. Publication, institutional IP, authorship and upstream reuse permissions remain unresolved review matters. GitHub was observed **public** during Phase III-B inspection, superseding the historical private-status assumption in these documents. This update does not change repository visibility or publish a release. Public readability does not itself grant software or data reuse rights.
+The AIGIS inference source is public. No software licence has been assigned to AIGIS. Public access does not grant redistribution rights over the code, fitted models or underlying data. Dependency and font licences apply to the respective components.
 
 The archived `the614/Compare-target-prediction-methods` checkout at commit `736477318c1f26299c7696d7eb94d393596f0732` contains no explicit LICENSE/LICENCE/COPYING file, and no licence grant was found in its README. Public source availability is not assumed to permit relicensing. AIGIS does not copy those upstream implementation files. It consolidates the project's own Phase II-C generator, retrieval, maximum-evidence and ranking code, with provenance in [the methodology document](docs/methodology.md). This does not settle possible derivation or institutional ownership questions; retain the research record and obtain the necessary review.
 
@@ -30,6 +30,18 @@ This is an implementation/provenance inventory, not a legal determination of own
 
 The public GUI upgrade adds project-authored generic application and website code plus explicitly synthetic fixtures. Flask is an optional separately installed BSD-3-Clause dependency; it is not vendored. No private feature provider, trained weight or real database is redistributed, and no new project software licence is assigned.
 
+
+## Compact predictor
+
+The compact extra installs LightGBM 4.6.0 (MIT), SciPy 1.17.1 and threadpoolctl (BSD-3-Clause). These dependencies ship separately. The source includes the inference algorithm, feature calculations and checksums.
+
+The two external archives contain ligand fingerprints, study and measurement summaries, human protein mappings and fitted model parameters. ChEMBL and UniProt terms apply to their respective material. The treatment of any adapted database and of the fitted parameters needs a separate review. No rights to redistribute either archive are granted here. See [the model guide](docs/compact.md) and [Imperial's student IP guidance](https://www.imperial.ac.uk/enterprise/staff/working-with-industry/intellectual-property-guidance/student-ip-guidance/).
+
+## Paired research model
+
+The repository contains source code for the CPU inference algorithm and file digests. It contains no model weights, chemical reference library, protein matrices or live predictions.
+
+The transfer archives combine ChEMBL-derived fingerprints and responses with numerical relationships from multiple protein resources. Before any redistribution, record the applicable versions, component terms and attribution for each source, including embeddings and structural inputs. Archive access and the rights to distribute derivative data or trained parameters are separate questions. The current bundle also includes fitted molecular classifiers and combination weights. This repository grants no access to these archives.
 
 ## Open fallback fonts
 

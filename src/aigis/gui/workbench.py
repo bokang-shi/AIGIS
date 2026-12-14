@@ -1,0 +1,79 @@
+"""Adapter for locally verified model bundles. The application has one inference worker."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import asdict
+
+from rdkit import Chem
+
+from ..predictor import TargetPredictor
+from .backends import ModelSpec
+
+TASKS = {
+    "general": (
+        "General target ranking",
+        "Compact",
+        "Ranks human proteins using ligand, measured response and study evidence.",
+    ),
+    "affinity": (
+        "Binding affinity · Ki / Kd",
+        "Transfer",
+        "Ranks proteins for reported binding affinity with inhibition as supporting evidence.",
+    ),
+    "inhibition": (
+        "Inhibition · IC50",
+        "Transfer",
+        "Ranks proteins for reported inhibition with affinity as supporting evidence.",
+    ),
+}
+
+
+class WorkbenchBackend:
+    def __init__(self, compact=None, transfer=None):
+        self.predictor = TargetPredictor(compact_dir=compact, transfer_dir=transfer)
+
+    def models(self):
+        return [
+            asdict(ModelSpec(k, TASKS[k][0], True, *TASKS[k][1:]))
+            for k in self.predictor.tasks
+        ]
+
+    def resources(self):
+        entries = {}
+        if self.predictor.compact:
+            client = self.predictor.compact
+            entries["compact"] = dict(
+                client.info,
+                eligible=len(client._model.axis),
+                ligands=int(client._model.db.sizes.shape[1]),
+            )
+        if self.predictor.transfer:
+            client = self.predictor.transfer
+            data = client._model.metadata["data"]
+            entries["transfer"] = dict(
+                client.info,
+                eligible=client._model.n,
+                ligands=sum(v["ligands"] for v in data.values()),
+            )
+        return {"mode": "local", "protein_count": 2637, "installed": entries}
+
+    def predict(self, smiles, model, top_k):
+        started = time.perf_counter()
+        obj = self.predictor.predict(smiles, task=model, top_k=top_k)
+        return {
+            "model": model,
+            "mode": "local prediction",
+            "synthetic": False,
+            "smiles": smiles,
+            "canonical_smiles": Chem.MolToSmiles(Chem.MolFromSmiles(smiles)),
+            "seconds": round(time.perf_counter() - started, 4),
+            "results": obj["targets"],
+            **{k: v for k, v in obj.items() if k not in ("targets", "model")},
+        }
+
+    def network(self, smiles, model, top_k):
+        raise ValueError("Inspect the evidence for individual targets in this view.")
+
+    def close(self):
+        pass

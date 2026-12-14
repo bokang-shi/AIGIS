@@ -1,0 +1,56 @@
+{
+  "compact-compound-20261213": {
+    "files": {
+      "attributes.npz": "d2da017725336d747219373a63e54568727230c9722f561e8819bb6493a317c1",
+      "deep.txt": "653a5b0aa4ef8bdc92fcc7e247f4c0401cb5005999a78e16282f798e2e55c959",
+      "extra.txt": "d1d9cbbc91b90da256f1ff2cb617294b858feb2629f8ce89733f148e9ff552b9",
+      "index.npz": "17499020a1da45a483e906d45425da88ea6f4a45a3be961869a957988b99253a",
+      "joint_rank_0.txt": "f4e668fdfd790e5513b66d91d69ba56e186d4225d648a5b2895e4eb04eee8654",
+      "joint_rank_1.txt": "21f79fb32134dc4a970f114a3fc020588fffc602a03bae32fc4818771a16c38d",
+      "joint_rank_2.txt": "a21f06769f74bd8db192055ef27868bd40e0e4510b09b1b21d5a9ebebf8d0b33",
+      "joint_risk_0.txt": "27dd2b6c9a2029967d20ef7b78defafd9e4f350c13b69e3cdeade867d756fabf",
+      "joint_risk_1.txt": "65d4dc783e84b43958ec5acd2bdb79a2d99fcd73c9df6f6fbd498581d7145f72",
+      "joint_risk_2.txt": "8b94622ef101f1efe7b365e9ed7812b1a407c66c3b2252135a99304a5fe31e2d",
+      "joint_shallow_0.txt": "0e949ae4691cc014c53216590186f0e59e52e2cac2301346309060b8299315b1",
+      "joint_shallow_1.txt": "86155d3dc3bd0ce6ebb7ad04fc7b252702e97a6b2dbf9edd01e99c849b2b7548",
+      "joint_shallow_2.txt": "5cbee4c9a706831c8ca2ce935bf7fa6c4e1adab3990367baf9c9fc614cd4086e",
+      "ligands.npz": "69291c37d7bd3c385055e53b4240967dafda33885615773edbb6471d43c2526d",
+      "mix.npz": "d7e70d42377dc93265caf9a46637a059e2c5b28487a71adb68d034dcbb6a911f",
+      "path.npz": "fcc3f17590ac79d0d04800bb8666ab252bfeb3e470990c5b366954a567b28b84",
+      "quant.npz": "32a93377b1f4f04bc04766788132ff7d630f19e65e935ddfbab11eada2e84843",
+      "quant_mix.npz": "c5280f3ecde2ee45614d33ac83ff9d78d0ac0020ff432819d0161a0d8e58ab02",
+      "rank.txt": "f37b1f908dda45079cf3588650ec66a7cd08f679159ff2c70c67fd6408bdeb1f",
+      "settings.json": "6633a1eaa1673ef7a3f605fb5265d7df96be71938cbab09e217c36f9d056eb98",
+      "shallow.txt": "d02ccc7ba08ff8b7bdd5b1bf5d9147d4d8b986d817503a5f78def64973af9e94"
+    },
+    "unpacked_bytes": 113200706,
+    "view": "compound_disjoint"
+  },
+  "compact-scaffold-20261213": {
+    "files": {
+      "attributes.npz": "c8c2a36238b855dc55d80be96adafa6c8f58ed20410c67a2331c89158d289b76",
+      "deep.txt": "a0700b75b2aa5349e078385a53b22449ec076c8c007c7887c15b4b0148d52792",
+      "extra.txt": "b0878132a72435f87908378eb3066a7099cab5d511b2adbcc211ae94218ccf3d",
+      "index.npz": "6a7e98d9831b55309dac7366aa8eefd3671dbebbad65d67d19bb93bed5bc1cf0",
+      "joint_rank_0.txt": "e336b71d3c7b180335d1da421bfe05546b5577d5cea40a03483fe1e5e2b5b723",
+      "joint_rank_1.txt": "aebe3d8ad379b7a958b1a3ccaa39132391dd7150b5761150bfb3c8e902e4ee98",
+      "joint_rank_2.txt": "0c7fd0aeae9f2133d6ddf4f9756a811f4a70c50d299f28ec24869d7ada686e17",
+      "joint_risk_0.txt": "843d207368e3ab07c63f746921d6ee703e81176dcd9e8519fb108731dcbe0712",
+      "joint_risk_1.txt": "98822679ca9336cf3e6a51bab63901e4bb88e1131d1eb2c4f7fdd72da33b1bb7",
+      "joint_risk_2.txt": "55ee260c8e87e596aa317a61b2df4ea21ede28539045d775cc3a95138b0a178a",
+      "joint_shallow_0.txt": "0f50ab73f5f31e078d5468c656d6d69b2dcebcc7575ae590d7aae28c2b757589",
+      "joint_shallow_1.txt": "839cce8d23764855ff3c77e13009d00c30ba6f887a8f62ddb68b8b5e74c03652",
+      "joint_shallow_2.txt": "aae4a1a1feef0a6f412031b3ee22546b4d5906e90df148476a50a98056fc0962",
+      "ligands.npz": "96b08a8750628dfafb1f816c1d6d0b7c96e0817b2487034f1c7ac97b5624cc11",
+      "mix.npz": "809f5c8e064667cb791b20a0a484fe583cb98fd9a60d242fddce742b00136669",
+      "path.npz": "9b8868b823cbdb02f1d04dc4fa092eeec4933f918efc951cbeb0ce9c344b7ec9",
+      "quant.npz": "26f5eac3ceb42e7b33407918197face6ae1adcb01d48731bded1ee77108b2c73",
+      "quant_mix.npz": "1d448c5e10450745c247f8f04ea33d20ce57d466a4dfe9abe3dd1ba26b40a3a7",
+      "rank.txt": "d7ea89ba706fe0c06ea7b0ef9b9b588d037412fc728db4933409d1b152456a62",
+      "settings.json": "f6a22f087442bde88f76a0ed798868f568dc3057a240379101c4a95d8152ac79",
+      "shallow.txt": "9dde644ae89e7e829d1420ad8f06657386e3cac4399b51d6fa2a37db9fc75398"
+    },
+    "unpacked_bytes": 103928486,
+    "view": "scaffold_disjoint"
+  }
+}

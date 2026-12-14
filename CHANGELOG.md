@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.0rc4
+
+- Combine the paired transfer model with a molecular classifier for both affinity and inhibition on a CPU. Use reference support to limit changes to the scores of rarely measured targets.
+- Report how much evidence each protein has for the selected task. Keep the earlier paired archive and both compact archives readable.
+- Add a verified archive registry entry and tests for the fitted weights and unsupported targets. The private model files remain separate.
+
+## 0.4.0rc3
+
+- Add the local model workspace for single molecules, molecular drawings, task selection, per-protein evidence, batch prediction and downloads.
+- Share a Python interface across the general compact ranking and the experimental affinity and inhibition tasks.
+- Add the paired CPU transfer scorer, model verification and CLI. Keep the compact reference and all numerical model files outside the code repository.
+- Report measured support for compact neural additions without changing their trained inputs.
+
+## 0.4.0rc2
+
+- Show the size of the bundle's protein pool in JSON and Python output. Document how the 2,637 shared identifiers relate to the smaller affinity references.
+- Check that each model respects its own protein pool. The pretrained resources and ranking method are unchanged.
+
+## 0.4.0rc1
+
+- Add `aigis compact` and `aigis.compact.CompactPredictor` for offline ranking of human protein targets from SMILES.
+- Install and verify a separate, versioned model ZIP without downloading weights. Keep the original reference bundle and predictor interfaces available.
+- Support batch inputs, JSON and CSV output, evidence fields and a worked example.
+- Add model integrity checks, numerical tests and optional tests with installed resources.
+
 ## 0.3.0 candidate
 
 - Preserve existing chemical APIs, presets, fingerprint caches and default predictions.

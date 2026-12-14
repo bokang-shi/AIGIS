@@ -8,6 +8,12 @@ from .config import PRESETS
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'compact':
+        from .compact.cli import main as compact_main
+        return compact_main(argv[1:])
+    if argv and argv[0] == 'transfer':
+        from .transfer.cli import main as transfer_main
+        return transfer_main(argv[1:])
     if argv and argv[0] == 'research':
         from .framework.cli import main as research_main
         return research_main(argv[1:])
@@ -24,6 +30,8 @@ def main(argv=None):
     info = commands.add_parser("index")
     info.add_argument("--reference", required=True)
     commands.add_parser("configurations")
+    commands.add_parser("compact", help="Pretrained CPU inference and compact model resources")
+    commands.add_parser("transfer", help="Research affinity and inhibition rankings with protein links")
     commands.add_parser("research", help="Opt-in evidence artifacts, graph construction, training and scoring")
     args = parser.parse_args(argv)
     try:

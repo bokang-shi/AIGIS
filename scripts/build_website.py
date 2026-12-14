@@ -12,7 +12,7 @@ def main():
         target = destination/subdirectory
         target.mkdir(parents=True,exist_ok=True)
         for p in (source/origin).rglob('*'):
-            if p.is_file():
+            if p.is_file() and p.name not in {'workbench.js', 'workbench.css'}:
                 relative = p.relative_to(source/origin)
                 (target/relative).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(p,target/relative)

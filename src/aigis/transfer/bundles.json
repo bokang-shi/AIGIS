@@ -1,0 +1,26 @@
+{
+  "transfer-paper-20261213": {
+    "view": "paper_and_scaffold_excluded",
+    "unpacked_bytes": 221540187,
+    "files": {
+      "settings.json": "df8ff7ad9839f6930a9ad02cfef33bb1a5655362169c2617365db43e57d40b21",
+      "A.npz": "a73964bf888a56b05d866ea03c4945c8a5a288368c7cbec5c0fa21ccebfa1161",
+      "I.npz": "b135a0404d15555dbe6b6092f65365f611c8c190374d37a3c655edde332798d1",
+      "proteins.npz": "dce5b61530b73d5071169e81774378772c1644582e75cb541a3760a8f444f772",
+      "models.npz": "cc2f3e757c926e9029c40d6c0e737d79d32c1a791a3d03fdd383dc165a54f6d8"
+    }
+  },
+  "transfer-fused34-01": {
+    "view": "paper_and_scaffold_excluded",
+    "unpacked_bytes": 517445310,
+    "files": {
+      "settings.json": "60f2df5a3426e378c655a912c03106b15b317254fa8638949d8088dd3bd549db",
+      "A.npz": "a73964bf888a56b05d866ea03c4945c8a5a288368c7cbec5c0fa21ccebfa1161",
+      "I.npz": "b135a0404d15555dbe6b6092f65365f611c8c190374d37a3c655edde332798d1",
+      "proteins.npz": "dce5b61530b73d5071169e81774378772c1644582e75cb541a3760a8f444f772",
+      "models.npz": "cc2f3e757c926e9029c40d6c0e737d79d32c1a791a3d03fdd383dc165a54f6d8",
+      "molecular_I.npz": "0edbc796d4ee49386c41c72a0118d00a38f92e13f4c756c3c99d713f6a4d7e15",
+      "molecular_A.npz": "153a616171f6957a75de495a35c3e9ba29c0b075b7843211138923f7a004a9aa"
+    }
+  }
+}
