@@ -19,7 +19,7 @@ Darkened green-grey borders are used where control boundaries need stronger cont
 
 ## Typography
 
-Body text uses local Calibri with self-hosted Carlito fallback. The overview wordmark and GUI headings use Calibri Light. The project pages use a local Georgia, Times or generic serif face for article and section headings. Carlito has no Light face, so its regular face is the documented fallback. SMILES, identifiers, code and numerical results use Consolas with self-hosted Cousine fallback. Font synthesis is disabled. No Microsoft font files or glyph outlines are distributed.
+Body text uses local Calibri with self-hosted Carlito fallback. Large headings and the live website wordmark use Calibri Light. Carlito has no Light face, so its regular face is the documented fallback. SMILES, identifiers, code and numerical results use Consolas with self-hosted Cousine fallback. Font synthesis is disabled. No Microsoft font files or glyph outlines are distributed.
 
 Computed styles and successful local FontFace loads verified Calibri, Calibri Light and Consolas. Forced Carlito and Cousine loads verified the open fallbacks. [Font provenance and notices](FONT_ASSETS.md) are unchanged. Standalone SVG text wordmarks require the named fonts in their viewer; the live site uses the loaded page font stack.
 
@@ -40,8 +40,8 @@ The favicon omits the fine helix/chemistry/network details, retaining the segmen
 
 ## Layout and components
 
-The masthead pairs the shield and wordmark with project navigation. The overview opens with the full name beside a comparison of two synthetic rankings. Selecting a molecule or following a target opens the same example in the walkthrough. Methods, software, research and installation pages include section links. The chemical benchmark uses labelled values alongside recall bars with a common zero baseline.
+The homepage pairs a prominent shield with the project name, full expansion and exact requested description. Horizontal academic navigation replaces the previous sidebar composition. The project overview and compact methods figure sit beside software access. Application previews use actual desktop/mobile synthetic views, followed by API, documentation and research status.
 
-The workspace is near-white with forest navigation, celadon secondary areas and sage boundaries. Tables remain dense, technical values use tabular monospace figures and wide tables scroll locally. Mobile rankings follow the molecule. On the public walkthrough, small screens group seven values under each target. Focus, selected navigation, hover, disabled and error states remain distinct. The application uses 17-pixel body text. The site uses 18-pixel body text and smaller labels for tables and secondary details.
+The workspace is near-white with forest navigation, celadon secondary areas and sage boundaries. Tables remain dense, technical values use tabular monospace figures and wide tables scroll locally. Mobile rankings follow the molecule. Focus, selected navigation, hover, disabled and error states remain distinct. Body text is 17 pixels; ordinary labels and controls are 15 pixels, with compact technical tables and secondary metadata.
 
 `design-tokens.css` is canonical. Existing scientific interfaces and resource requirements are unchanged. [Figure conventions](FIGURE_STYLE_GUIDE.md) extend this identity to future scientific reports. [Design history](DESIGN_HISTORY.md) records the preserved prior version. This review is not a formal accessibility certification.

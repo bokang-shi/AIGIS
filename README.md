@@ -1,85 +1,66 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="website/assets/brand/aigis-wordmark-inverse.svg">
-  <img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS" width="245">
-</picture>
+# AIGIS
 
-# AIGIS · Human protein target prediction
+<img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS molecular, protein and network shield logo" width="420">
 
-**Association-Informed Graph Integration and Scoring (AIGIS)** ranks possible human protein targets for a small molecule. Start with a SMILES string, choose a prediction task and inspect the evidence behind each result. AIGIS runs locally on a CPU through a browser, Python or the command line.
+Association-Informed Graph Integration and Scoring (AIGIS) ranks possible human protein targets for small molecules. Use the local browser app, Python API or command line to compare target hypotheses and inspect their chemical and protein evidence. The three prediction tasks run on a CPU.
 
-[Explore the website](https://bokang-shi.github.io/AIGIS/) · [Try aspirin in the demo](https://bokang-shi.github.io/AIGIS/demo/?example=aspirin) · [Installation](#install-and-run-the-demo) · [Methods](https://bokang-shi.github.io/AIGIS/methodology.html) · [Research](https://bokang-shi.github.io/AIGIS/research.html)
+**What you can run now.** This repository includes the inference software, tests and a synthetic demonstration. The trained models, reference measurements and protein data are separate from the public source. There is no public model download. You need an authorised model archive to predict targets for your own compounds.
 
-**What you can run.** The public repository includes the RC4 inference code, tests and three synthetic examples. The [browser walkthrough](https://bokang-shi.github.io/AIGIS/demo/) needs no installation. Predicting targets for your own compounds requires an authorised model archive. Model files and reference data are separate and have no public download.
+[Project website](https://bokang-shi.github.io/AIGIS/) | [Try the walkthrough](https://bokang-shi.github.io/AIGIS/demo/) | [Local prediction guide](docs/local-prediction.md) | [Resource and licence terms](LICENSING.md)
 
-## Explore a ranking
+## Try the demonstration
 
-In the [aspirin example](https://bokang-shi.github.io/AIGIS/demo/?example=aspirin), choose **Compare models** and then **Compare available models**. Target C moves from third to first. Open its [supporting evidence](https://bokang-shi.github.io/AIGIS/demo/?example=aspirin&target=C) to inspect two example ligands. Try [caffeine](https://bokang-shi.github.io/AIGIS/demo/?example=caffeine) or [lidocaine](https://bokang-shi.github.io/AIGIS/demo/?example=lidocaine) and export a CSV or JSON file.
-
-[![AIGIS browser walkthrough showing the aspirin structure and six synthetic ranked targets](website/assets/public-gui.jpg)](https://bokang-shi.github.io/AIGIS/demo/?example=aspirin)
-
-*The structures are real. The target names, scores, supporting evidence and network links in the walkthrough are illustrative.*
-
-## Choose a prediction mode
-
-| Task | Question | Eligible proteins |
-| --- | --- | --- |
-| General | Which targets should I investigate first? | Shortlist from 1,432 proteins with the scaffold reference or 1,493 with the compound reference |
-| Affinity | Which proteins might show binding activity in K<sub>i</sub> or K<sub>d</sub> measurements? | All 2,637 indexed proteins |
-| Inhibition | Which proteins might show activity in an IC<sub>50</sub> assay? | All 2,637 indexed proteins |
-
-![AIGIS RC4. General mode ranks a chemical and neural shortlist. The paired modes combine molecular evidence, assay records and protein relationships.](website/assets/architecture.svg)
-
-The general model looks for similar ligands, adds neural predictions and ranks candidates with tree models. The paired models also draw evidence from related proteins. They distinguish active measurements from weak ones and limit the influence of the molecular classifier when few measurements are available.
-
-A high rank suggests an experiment to prioritise. Scores do not estimate potency or binding probability. Of the 2,637 human proteins in the ChEMBL 34 index, 646 have no direct measurements in either restricted paired library. A missing record leaves the response unknown. [How to read the evidence](docs/local-prediction.md#read-the-evidence)
-
-## Install and run the demo
-
-Use Git and **64-bit Python 3.11**. Clone the repository, then choose the commands for your operating system.
+Use 64-bit Python 3.11. Clone the project and create an environment.
 
 ```bash
 git clone https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
+python -m venv .venv
 ```
 
-**Windows PowerShell**
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**macOS or Linux**
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-```
-
-Run the demo from the activated environment.
+Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Then run the following from the repository root.
 
 ```bash
 python -m pip install ".[gui]"
 aigis-gui --demo --open-browser
 ```
 
-Open [127.0.0.1:8770](http://127.0.0.1:8770/) if needed. Press Ctrl+C in the terminal to stop the server. The local demo uses the same synthetic data as the website.
+Open [localhost:8770](http://127.0.0.1:8770) if the browser does not launch. Select an example and explore its target list and supporting ligands. The walkthrough uses invented data and accepts only its example molecules. Press Ctrl+C in the terminal to stop.
 
-## Predict with your own molecules
+![Synthetic example in the AIGIS demonstration](website/assets/public-gui.jpg)
 
-The following example assumes you have the compact scaffold archive in the current directory. Install it once into a new folder. To use affinity or inhibition instead, follow the [paired model instructions](docs/local-prediction.md#install).
+## Choose a prediction task
+
+| Task | What AIGIS ranks | Reach of the supplied model format |
+| --- | --- | --- |
+| General | Targets suggested by chemical neighbours and neural predictions trained on affinity data | A shortlist drawn from 1,432 proteins with the scaffold reference or 1,493 with the compound reference |
+| Affinity | Proteins with evidence for activity in Ki or Kd assays | All 2,637 indexed human proteins |
+| Inhibition | Proteins with evidence for activity in IC50 assays | All 2,637 indexed human proteins |
+
+The paired model combines molecular predictions with evidence from related proteins. A protein's measured ligand counts limit how far the molecular model can change its score. Of the 2,637 proteins in the ChEMBL 34 index, 646 have no direct measurements in either restricted reference library. Interpret those predictions with particular care.
+
+Use a ranking to shortlist proteins for experimental follow-up, compare assay types or investigate which similar ligands support a target. A score gives a relative ordering. It does not estimate a binding probability or a concentration. Missing measurements are unknowns.
+
+## Run predictions with authorised archives
+
+In the activated environment, place the archives you have in the current directory. Install each archive once into a new folder.
 
 ```bash
 python -m pip install ".[gui,compact,transfer]"
 aigis compact install compact-scaffold-20261213.zip --model-dir ./models/general
+aigis transfer install transfer-fused34-01.zip --model-dir ./models/transfer
 aigis compact verify --model-dir ./models/general
-aigis-gui --compact ./models/general --open-browser
+aigis transfer verify --model-dir ./models/transfer
+aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 ```
+
+With one archive, omit the other model's install and verify commands and its launch argument. Paste a SMILES string, choose a task, then select **Predict targets**. Open a protein to inspect its evidence. For multiple structures, use **Batch** and export results as CSV or JSON.
 
 ### Command line
 
 ```bash
 aigis compact predict --model-dir ./models/general --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
+aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
 ```
 
 ### Python
@@ -87,42 +68,34 @@ aigis compact predict --model-dir ./models/general --smiles "CC(=O)Oc1ccccc1C(=O
 ```python
 from aigis.predictor import TargetPredictor
 
-model = TargetPredictor(compact_dir="./models/general")
-result = model.predict("CC(=O)Oc1ccccc1C(=O)O", task="general", top_k=10)
+predictor = TargetPredictor(compact_dir="./models/general", transfer_dir="./models/transfer")
+result = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", task="affinity", top_k=10)
 for hit in result["targets"]:
     print(hit["rank"], hit["symbol"], hit["accession"])
 ```
 
-For a series of compounds, reuse the model with `predict_many`. The [local guide](docs/local-prediction.md#batch-api-and-command-line) covers CSV input, endpoint selection and batch export. Use `aigis compact list` or `aigis transfer list` to inspect the supported archives without downloading them.
+The [local prediction guide](docs/local-prediction.md) covers batch input, the two assay endpoints and how scores are combined. The [compact guide](docs/compact.md) explains how the reference filters affect coverage.
 
-## How we evaluate rankings
+## Test and extend AIGIS
 
-The [interactive benchmark](https://bokang-shi.github.io/AIGIS/research.html#benchmark) compares the earlier **chemical presets** on 45 development drugs. At ten returned targets, the Morgan maximum and count settings recovered 62.58% and 62.12% of known targets on average. Their mean average precision was 0.4151 and 0.4464 respectively. The count setting put hits earlier on average while searching fewer ligands.
+```bash
+python -m pip install ".[gui,ml,compact,transfer]"
+python -m unittest discover -s tests -v
+```
 
-The presets change several choices together, including fingerprint radius and the number of ligands retrieved (*k*). The number of proteins returned (*K*) is a separate choice. These are development comparisons of the chemical engine. They do not estimate RC4 performance on new compounds.
+The public tests use synthetic inputs. Checks that require installed models skip automatically. See the [test instructions](docs/local-prediction.md#testing-the-installation) to run them with your own authorised resources.
 
-[Original preset results](validation/v010_regression_020.json) · [Refined count results](validation/refined_equivalence.json) · [Metric definitions](scripts/validate_equivalence.py)
+- [Chemical reference workflow](docs/gui.md) and [configuration](docs/configuration.md) for the earlier fingerprint baselines. The number of ligands retrieved, *k*, differs from the number of targets returned, *K*.
+- [Research interfaces](docs/research-framework.md) for aligned features and conventional rankers using your own evidence.
+- [Data preparation](docs/reference_data.md), [target alignment](docs/index_alignment.md) and [methodology](docs/methodology.md).
+- [Source distribution](docs/public-distribution.md), [change log](CHANGELOG.md) and [website](website/README.md).
 
-## Where to go next
+## Attribution
 
-| Goal | Guide |
-| --- | --- |
-| Compare reference coverage and exclusions | [Compact model](docs/compact.md) · [Paired scoring](docs/local-prediction.md#how-transfer-works) |
-| Run the earlier chemical engine | [Reference GUI](docs/gui.md) · [Presets](docs/configuration.md) · [Method provenance](docs/methodology.md) |
-| Prepare and align your own inputs | [Reference format](docs/reference_data.md) · [Target indices](docs/index_alignment.md) |
-| Study the original A/B/C/D feature combinations | [Framework](docs/research-framework.md) · [Research scope](https://bokang-shi.github.io/AIGIS/research.html#scope) |
-| Test or inspect a release | [Installation checks](docs/local-prediction.md#testing-the-installation) · [Distribution](docs/public-distribution.md) · [Change log](CHANGELOG.md) |
+AIGIS builds on research in ligand-based target prediction. For reproducibility, record the Git commit, archive identifier, task and requested target count.
 
-The larger offline ensemble, experimental adaptive transfer and kinase-selectivity studies are separate research work. They are not additional modes in the public application.
+- Peón et al. (2019). [MolTarPred](https://doi.org/10.1111/cbdd.13516).
+- He, Caba and Ballester (2025). [A precise comparison of molecular target prediction methods](https://doi.org/10.1039/D5DD00199D).
+- EMBL-EBI. [ChEMBL release 34](https://doi.org/10.6019/chembl.database.34).
 
-## Attribution and use
-
-To make a result traceable, cite **Bokang Shi, AIGIS**, the [repository](https://github.com/bokang-shi/AIGIS), software version and commit. Record the archive or chemical preset, reference exclusions, input structures, task and target count.
-
-### Related work and data
-
-- Peón et al. (2019). [MolTarPred](https://pubmed.ncbi.nlm.nih.gov/30916462/).
-- He, Caba and Ballester (2025). [A precise comparison of molecular target prediction methods](https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00199d). DOI 10.1039/D5DD00199D. [Authors’ code](https://github.com/the614/Compare-target-prediction-methods).
-- EMBL-EBI (2024). [ChEMBL database, release 34](https://doi.org/10.6019/CHEMBL.database.34).
-
-No software licence has been assigned to AIGIS. See [licensing and intellectual property](LICENSING.md) for the status of the code, dependencies and resources.
+No software licence has been assigned to AIGIS. The [licensing notes](LICENSING.md) explain the separate terms for dependencies and data.

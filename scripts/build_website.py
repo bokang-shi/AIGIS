@@ -26,16 +26,6 @@ def main():
     html = html.replace('data-backend="http"','data-backend="static"').replace('href="demo/','href="data/').replace('href="static/','href="assets/').replace('src="static/','src="assets/')
     html = html.replace('href="#page-heading" class="brand"','href="../index.html" class="brand"')
     html = html.replace('<a class="brand" href="#page-heading">','<a class="brand" href="../index.html">')
-    # The Pages walkthrough can open a named fixture and link back to its guide.
-    html = html.replace(
-        '</head>',
-        '<link rel="stylesheet" href="../assets/walkthrough.css">'
-        '<script defer src="../assets/open-example.js"></script></head>',
-    ).replace(
-        '<span>AIGIS application</span>',
-        '<span class="demo-help"><a href="../index.html">AIGIS</a> / '
-        '<a href="../documentation.html#demo">Demo guide</a></span>',
-    )
     (destination/'index.html').write_text(html,encoding='utf-8',newline='\n')
     (ROOT/'website/.nojekyll').touch()
     print('Static walkthrough synchronised from the installed GUI frontend.')

@@ -6,9 +6,7 @@ The approved green logo was supplied by the user and reconstructed as flat SVG g
 | --- | --- |
 | Approved logo reconstruction and variants | Clean vector interpretation of the supplied shield/helix/chemical/network design |
 | Favicon | Simplified shield/junction at small size |
-| Architecture figures | RC4 routes, with the public RDKit aspirin drawing and schematic fingerprint and protein symbols |
-| Interactive examples | The first six targets in the two public synthetic orders for each molecule |
-| Chemical benchmark | Development averages only, rounded from [three presets](validation/v010_regression_020.json) and [the count preset](validation/refined_equivalence.json) |
+| Architecture figures | Already public conceptual interfaces, recoloured using shared roles |
 | Application/site captures | Actual public synthetic examples only |
 | Social preview | Approved vector emblem and local-font raster rendering; no font files or outlines embedded |
 | Calibri/Calibri Light/Consolas | Local-only system requests; no proprietary font files distributed |

@@ -1,8 +1,4 @@
-# Chemical-engine validation
-
-These checks cover the original chemical presets. For the RC4 compact and paired predictors, see [installation checks](local-prediction.md#testing-the-installation). The [interactive benchmark](https://bokang-shi.github.io/AIGIS/research.html#benchmark) uses the 45-drug development summaries in the public files below. Retrieval size *k* counts ligands. Return size *K* counts proteins.
-
-At each cutoff, recall divides hits by the number of known targets for a drug. Precision divides hits by *K*. Average precision sums precision at the ranks of hits up to *K* and divides by the full number of known targets. The table reports the mean across eligible drugs. See [the scoring function](../scripts/validate_equivalence.py).
+# Numerical-equivalence validation
 
 ## Version 0.2 refined and regression checks
 
@@ -56,4 +52,4 @@ The completed run passed 300 query/configuration comparisons and 840 eligible-dr
 
 The synthetic `unittest` suite uses only explicitly synthetic references and checks valid/invalid inputs, the exact generator, Dice, support multiplicity, ties, k/K, empty/unsupported cases, query identity/salt/stereo/parent exclusions, unseen queries, CLI behavior, index mismatch and checksum corruption. A clean wheel installation with pinned dependencies passed all 19 tests, `pip check`, and a real-reference unseen-query API check.
 
-This establishes software equivalence to Phase II-C, not independent model validation, new scientific improvement or confirmed binding. These software checks do not establish that one preset is generally preferable. Re-run the equivalence command after any chemistry, data, exclusion, index or dependency change.
+This establishes software equivalence to Phase II-C, not independent model validation, new scientific improvement or confirmed binding. The strong-anchor difference remains uncertain, as reported in README. Re-run the equivalence command after any chemistry, data, exclusion, index or dependency change.
