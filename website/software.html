@@ -1,12 +1,132 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software | AIGIS</title><meta name="description" content="A computational framework for molecular target prediction integrating chemical similarity, biological networks and machine learning."><meta name="theme-color" content="#173d2d"><meta property="og:title" content="Software | AIGIS"><meta property="og:description" content="A computational framework for molecular target prediction integrating chemical similarity, biological networks and machine learning."><meta property="og:type" content="website"><meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://bokang-shi.github.io/AIGIS/software.html"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"></head><body class=""><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="index.html"><img src="assets/brand/aigis-mark.svg" alt=""><span>AIGIS</span></a><nav aria-label="Project"><a href="index.html">Project overview</a><a href="methodology.html">Methodology</a><a href="software.html" aria-current="page">Software</a><a href="documentation.html">Documentation</a><a href="research.html">Research</a><a href="demo/index.html">Web demonstration</a></nav><a class="source-link" href="https://github.com/bokang-shi/AIGIS">GitHub repository</a></div></header><main id="content"><header class="article-head"><h1>Software</h1><p class="lede">AIGIS provides local target ranking on a CPU. The public demonstration uses synthetic examples. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/local-prediction.md">Local prediction guide</a>.</p></header><article class="article"><h2>Public capabilities</h2><div class="table-scroll"><table><thead><tr><th>Component</th><th>Capabilities</th><th>Required resources</th></tr></thead><tbody><tr><td>General prediction</td><td>Shortlist from 1,432 or 1,493 human proteins</td><td>Compact model archive</td></tr><tr><td>Affinity and inhibition</td><td>Endpoint-specific rankings across 2,637 indexed proteins</td><td>Paired model archive</td></tr><tr><td>Chemical engine</td><td>Refined count, maximum similarity, AIGIS chemical default and MACCS anchor</td><td>A compatible external reference bundle</td></tr><tr><td>Graphical application</td><td>SMILES, molecular drawings, top-K, rankings, supporting ligands, batch, comparison and CSV/JSON</td><td>Python 3.11 and the gui dependency group</td></tr><tr><td>Static walkthrough</td><td>Three precomputed synthetic examples in the actual frontend</td><td>A modern browser; no Python server</td></tr><tr><td>Research framework</td><td>Aligned evidence artifacts, graphs, candidates and conventional training/loading</td><td>User-supplied compatible data; ml/biology extras as needed</td></tr><tr><td>A/B/C/D integration interfaces</td><td>Registration and provider interfaces; not bundled inference</td><td>A compatible feature provider and trained model, subject to disclosure and data licensing requirements</td></tr><tr><td>Pharmacological correction</td><td>Availability placeholder and extension contract</td><td>Separate complete inference provider and deployment model</td></tr></tbody></table></div><h2>Local installation</h2><pre><code>python -m pip install ".[gui]"
-python -m aigis.gui.cli --demo --open-browser
+<!doctype html>
+<html lang="en-GB">
+<head>
 
-# Chemical prediction with a configured reference
-python -m aigis.gui.cli --reference ./reference-bundle --open-browser</code></pre><p>The GUI binds to localhost on port 8770. It does not expose your computer as a public prediction service. Demo mode is an explicit choice and never a fallback for missing resources.</p><h2>Chemical reference API</h2><pre><code>from aigis import ChemicalPredictor
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using AIGIS · AIGIS</title>
+  <meta name="description" content="Choose between a public walkthrough and local prediction. The local application runs on a CPU and supports three prediction modes.">
+  <meta name="theme-color" content="#173d2d">
+  <meta property="og:title" content="Using AIGIS · AIGIS">
+  <meta property="og:description" content="Choose between a public walkthrough and local prediction. The local application runs on a CPU and supports three prediction modes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bokang-shi.github.io/AIGIS/software.html">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="article">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast" id="top">
+  <div class="wrap mast-inner">
+    <a class="brand" href="index.html"><img src="assets/brand/aigis-mark.svg" alt="" width="37" height="44">AIGIS</a>
+    <button class="menu" aria-controls="project-nav" aria-expanded="false" hidden>Menu</button>
+    <nav id="project-nav" aria-label="Project">
+      <a href="index.html">Overview</a>
+      <a href="methodology.html">Methods</a>
+      <a href="software.html" aria-current="page">Software</a>
+      <a href="research.html">Research</a>
+      <a href="documentation.html">Docs</a>
+      <a class="github" href="https://github.com/bokang-shi/AIGIS">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="demo-nav" href="demo/">Open demo <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="content">
+<header class="heading"><div class="wrap">
+  <p class="overline">AIGIS <span aria-hidden="true">/</span> Software</p>
+  <h1>Using AIGIS</h1>
+  <p class="standfirst">Choose between a public walkthrough and local prediction. The local application runs on a CPU and supports three prediction modes.</p>
+</div></header>
+<div class="wrap reading">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#access">Model access</a>
+    <a href="#models">Three modes</a>
+    <a href="#coverage">Protein coverage</a>
+    <a href="#interfaces">Local use</a>
+    <a href="#other">Research tools</a>
+  </nav>
+  <div class="story">
+    <section id="access">
+      <h2>What can I run?</h2>
+      <p><strong>In a browser, without installing anything</strong> you can explore three molecules, compare synthetic rankings, inspect ligand evidence and download the results. The examples use real molecular structures with invented target data.</p>
+      <p><strong>On your computer</strong> the source includes the local application, command line, Python API and tests. Running the three prediction modes on your own compounds requires authorised model archives. The archives are not available for public download.</p>
+      <div class="actions"><a class="primary" href="demo/?example=caffeine">Try caffeine in the demo <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="documentation.html#install">Install from source</a></div>
+    </section>
 
-with ChemicalPredictor("reference-bundle",
-                       configuration="moltarpred_refined") as predictor:
-    targets = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", top_k=10)
-    for target in targets:
-        print(target.rank, target.uniprot_accession,
-              target.chemical_evidence_score)</code></pre><p>For custom evidence, use <code>aigis.framework</code> and its documented target-order, schema, role and group contracts. The GUI's <code>PredictionBackend</code> protocol accepts a trusted provider factory supplied in Python. It does not import arbitrary code through a web request.</p><h2>Distribution</h2><p>The repository builds a normal wheel and source archive. CI retains review-build artifacts; these are not a PyPI publication or formal scientific release. Dependencies are installed separately. A Windows demo launcher is included, alongside a cross-platform Python launch command.</p><p>No native executable is required. Bundling Python, RDKit and large references would add substantial size and a separate redistribution review.</p><div class="actions"><a class="button" href="documentation.html">Installation and examples</a><a class="button secondary" href="https://github.com/bokang-shi/AIGIS">Browse source</a></div></article><footer class="site-footer"><p>AIGIS is maintained by Bokang Shi.</p><p><a href="https://github.com/bokang-shi/AIGIS">GitHub</a><a href="research.html#attribution">References</a><a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a></p></footer></main></body></html>
+    <section id="models">
+      <h2>Choose a prediction mode</h2>
+      <p>Each mode ranks proteins for one molecule. The score orders that particular list. It has no concentration units and does not give the probability of binding.</p>
+      <div class="mode-info" id="general">
+        <h3>General</h3>
+        <p>Start here to propose targets for experimental follow-up. The compact predictor combines neighbours in an affinity library with neural predictions, then uses tree models to rank the shortlist.</p>
+        <p class="small">Compact archive · <code>task="general"</code></p>
+      </div>
+      <div class="mode-info" id="affinity">
+        <h3>Affinity</h3>
+        <p>Use this when planning a binding experiment. AIGIS ranks proteins for recorded activity in K<sub>i</sub> or K<sub>d</sub> measurements. Inhibition data can add supporting evidence.</p>
+        <p class="small">Paired archive · <code>task="affinity"</code></p>
+      </div>
+      <div class="mode-info" id="inhibition">
+        <h3>Inhibition</h3>
+        <p>Use this when planning an inhibition assay. The model ranks proteins for activity in IC<sub>50</sub> measurements and can draw on affinity records. Assay conditions matter, so a target need not rank equally in both modes.</p>
+        <p class="small">Paired archive · <code>task="inhibition"</code></p>
+      </div>
+      <p>If a protein ranks highly for affinity but poorly for inhibition, look at the number of measurements in each library. A gap in experimental coverage can also explain the difference.</p>
+    </section>
+
+    <section id="coverage">
+      <h2>Which proteins can appear?</h2>
+      <p>The shared ChEMBL 34 index contains 2,637 mapped human single-protein targets. The general model can only propose proteins with affinity evidence in the selected reference. Its shortlist for one molecule is usually smaller still.</p>
+      <figure class="coverage">
+        <div><span>General · scaffold reference</span><strong>1,432</strong><span class="bar"><i style="width:54.30%"></i></span></div>
+        <div><span>General · compound reference</span><strong>1,493</strong><span class="bar"><i style="width:56.62%"></i></span></div>
+        <div><span>Affinity or inhibition</span><strong>2,637</strong><span class="bar"><i style="width:100%"></i></span></div>
+        <figcaption>Maximum eligible proteins by model, relative to the 2,637-protein index. These counts describe coverage, not predictive accuracy.</figcaption>
+      </figure>
+      <p>The scaffold reference excludes development molecules and the groups of molecules that share their core structures. The compound reference allows other members of those groups. Both filters were applied when the libraries were made. A new query can still match an installed record.</p>
+      <p>The paired model can score the entire index, but 646 proteins have no direct measurement in either restricted library. Inspect the evidence before choosing them for follow-up. Asking for more results cannot introduce a protein that sits outside a model’s candidate pool.</p>
+      <a class="text-link" href="https://github.com/bokang-shi/AIGIS/blob/main/docs/compact.md#choose-a-reference">Compare the two compact references →</a>
+    </section>
+
+    <section id="interfaces">
+      <h2>Using AIGIS locally</h2>
+      <p>For a single compound, paste its SMILES into the local browser app, select a task and open a result to inspect its supporting evidence. For a series, use batch input or reuse an instance of <code>TargetPredictor</code> in Python.</p>
+      <p>This example requires an <a href="documentation.html#models">installed compact model</a>. It prints a rank, gene symbol and UniProt accession for each returned protein.</p>
+      <div class="snippet">
+        <div class="snippet-label">Python · general</div>
+        <pre tabindex="0"><code>from aigis.predictor import TargetPredictor
+
+model = TargetPredictor(compact_dir="./models/general")
+result = model.predict("CC(=O)Oc1ccccc1C(=O)O", task="general", top_k=10)
+for hit in result["targets"]:
+    print(hit["rank"], hit["symbol"], hit["accession"])</code></pre>
+      </div>
+      <p>The <a href="documentation.html#commands">command line</a> also accepts files and exports CSV or JSON. The installed browser app sends requests to a local Python process. A CPU is sufficient.</p>
+    </section>
+
+    <section id="other">
+      <h2>Earlier tools and custom models</h2>
+      <p>The original fingerprint engine is still available as <code>ChemicalPredictor</code>. It uses a <a href="documentation.html#reference">chemical reference bundle</a>, separate from the compact and paired model files.</p>
+      <p>The <a href="documentation.html#extensions">research framework</a> supports aligned feature tables, supplied graphs and custom rankers. The original A/B/C/D configurations, larger offline ensemble and kinase experiments are described on the <a href="research.html#scope">research page</a>.</p>
+      <p class="small">Current source version · 0.4.0rc4 · <a href="https://github.com/bokang-shi/AIGIS/blob/main/CHANGELOG.md">Change log</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/public-distribution.md">Distribution details</a></p>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><strong>AIGIS</strong> <span>0.4.0rc4</span><p>Research software by <a href="https://github.com/bokang-shi">Bokang Shi</a></p></div>
+  <nav aria-label="Resources">
+    <a href="documentation.html#install">Installation</a>
+    <a href="research.html#attribution">References</a>
+    <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>
+    <a href="https://github.com/bokang-shi/AIGIS">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#top">Back to top ↑</a>
+  </nav>
+</div></footer>
+</body>
+</html>

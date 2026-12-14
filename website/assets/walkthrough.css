@@ -1,0 +1,56 @@
+/* Static walkthrough only. Desktop Python and the shared GUI assets are unchanged. */
+body[data-backend="static"] header .demo-help { font-size: 16px; color: var(--forest); }
+body[data-backend="static"] header .demo-help a { color: var(--forest); }
+aside a:focus-visible, aside button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+@media (min-width: 851px) {
+  aside { overflow-y: auto; display: flex; flex-direction: column; }
+  .aside-foot { position: static; padding-top: 28px; margin-top: auto; }
+}
+@media (max-width: 850px) {
+  aside { padding: 13px 16px 10px; }
+  aside .brand { display: inline-grid; }
+  aside .local { float: right; font-size: 11px; letter-spacing: .05em; margin-block: 16px; }
+  aside nav { clear: both; display: flex; flex-wrap: wrap; justify-content: flex-start; margin-top: 8px; gap: 2px; overflow: visible; }
+  aside nav button { padding: 8px 11px; font-size: 15px; min-height: 40px; }
+  aside nav button:focus-visible { outline-offset: -2px; }
+  header { gap: 10px; flex-wrap: wrap; padding-block: 10px; }
+  .table-wrap { overscroll-behavior-inline: contain; }
+  #tab-evidence { scroll-margin-top: 12px; }
+}
+@media (max-width: 440px) {
+  aside nav button { font-size: 14px; padding-inline: 7px; }
+  aside #edition { max-width: 108px; text-align: right; margin: 9px 0; }
+  body[data-backend="static"] header .demo-help { font-size: 15px; }
+}
+/* On phones group the same seven output fields under each target. */
+@media (max-width: 675px) {
+  #results-table table, #results-table tbody { display: block; }
+  #results-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  #results-table tbody tr {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    padding: 12px 4px; gap: 6px 10px; border-top: 1px solid var(--rule, #c0cebc);
+  }
+  #results-table tbody tr td { padding: 0; border: none; font: 15px/1.3 var(--font-interface); }
+  #results-table tbody tr:hover td { background: transparent; }
+  #results-table tbody tr td:nth-child(-n+2) { font-size: 16px; font-weight: 700; color: var(--forest); }
+  #results-table td:nth-child(1)::before { content: '#'; }
+  #results-table tbody tr td:nth-child(2) { flex: 1; }
+  #results-table tbody tr td:nth-child(3) { color: var(--muted); font-size: 14px; }
+  #results-table tbody tr td:nth-child(n+4) { border-top: 0; text-align: left; }
+  #results-table td:nth-child(n+4)::before {
+    display: block; font-size: 13px; color: var(--muted); font-family: var(--font-interface);
+  }
+  #results-table td:nth-child(4)::before { content: 'Score'; }
+  #results-table td:nth-child(5)::before { content: 'Chemical rank'; }
+  #results-table td:nth-child(6)::before { content: 'Integrated rank'; }
+  #results-table td:nth-child(7)::before { content: 'Ligands'; }
+  #results-table tbody tr::before { content: ""; order: 1; flex-basis: 100%; height: 0; }
+  #results-table td:nth-child(n+4) { order: 2; }
+  #compare-results th, #evidence-results th, #models-table th, #batch-results th { white-space: normal; }
+  #compare-results :is(th,td), #evidence-results :is(th,td), #models-table :is(th,td), #batch-results :is(th,td) {
+    padding: 9px 6px; overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 370px) {
+  #results-table tbody tr td:nth-child(n+4) { flex-basis: 43%; }
+}

@@ -1,21 +1,51 @@
 # Predict human protein targets locally
 
-Use this guide for AIGIS 0.4.0rc4 with an authorised copy of either model. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).
+Use this guide with Python 3.11 and an authorised model archive for AIGIS 0.4.0rc4. Both models run on a CPU. Once installed, they need no database server or network connection. The archives are separate from the source and have no public download.
+
+For a first look without model files, open the [synthetic walkthrough](https://bokang-shi.github.io/AIGIS/demo/?example=aspirin). It uses a different interface from the local model workbench.
+
+[Install](#install) · [Choose a task](#pick-the-prediction-task) · [Batch and API](#batch-api-and-command-line) · [Evidence](#read-the-evidence) · [Transfer calculation](#how-transfer-works) · [Tests](#testing-the-installation)
 
 ## Install
 
-From a new environment in the source directory, run the commands for the archive you received. Both can be installed in the same environment.
+Start with the [source checkout and activated environment](../README.md#install-and-run-the-demo). Install the prediction dependencies and list compatible bundles. These commands never fetch model files.
 
 ```bash
 python -m pip install ".[gui,compact,transfer]"
+aigis compact list
+aigis transfer list
+```
+
+Place each authorised ZIP in the working directory or pass its path. Install each model once into a fresh directory.
+
+**Compact model for general ranking**
+
+```bash
 aigis compact install compact-scaffold-20261213.zip --model-dir ./models/general
-aigis transfer install transfer-fused34-01.zip --model-dir ./models/transfer
 aigis compact verify --model-dir ./models/general
+```
+
+**Paired model for affinity and inhibition**
+
+```bash
+aigis transfer install transfer-fused34-01.zip --model-dir ./models/transfer
 aigis transfer verify --model-dir ./models/transfer
+```
+
+**Start the app** with the command matching your installation.
+
+```bash
+# Compact only
+aigis-gui --compact ./models/general --open-browser
+
+# Paired only
+aigis-gui --transfer ./models/transfer --open-browser
+
+# Both
 aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 ```
 
-For the wheel, replace the first line with `python -m pip install "./aigis-0.4.0rc4-py3-none-any.whl[gui,compact,transfer]"`. For a single archive omit the other model's install, verify and GUI argument. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
+If you were supplied with a release-candidate wheel, replace the source installation command with `python -m pip install "./aigis-0.4.0rc4-py3-none-any.whl[gui,compact,transfer]"`. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
 
 The launcher binds to `127.0.0.1` on port 8770. If the browser does not open, go to `http://127.0.0.1:8770`. Use `--port 8771` if needed. Press Ctrl+C in the terminal to stop. Requests stay on this computer. The last 24 jobs are available in memory while the app runs. Export results you want to keep. Resources are checked on startup. A mismatch stops inference.
 
@@ -29,7 +59,7 @@ Instead of giving model paths at each launch, set `AIGIS_COMPACT_DIR` and/or `AI
 | Affinity | Which proteins may have a reported active Ki or Kd measurement for the molecule? | All 2,637 indexed proteins |
 | Inhibition | Which proteins may have a reported active IC50 measurement? | All 2,637 indexed proteins |
 
-The three tasks do not estimate concentrations. They give relative rankings using retrospective ChEMBL 34 data. The transfer model also uses information on protein relationships. There is no claim that one method wins across all settings. A change in task, resource or number of targets can change the list.
+The tasks give relative rankings from retrospective ChEMBL 34 records. Do not read scores as concentrations or compare their magnitudes between tasks. The transfer model also uses information from related proteins.
 
 Start with one parent structure. Caffeine is the initial example, computed from the installed model. Paste a SMILES string, review its drawing and select **Predict targets**. A dot in the input indicates multiple fragments. The app retains your structure as entered. An identical Morgan fingerprint may reflect a reference compound or a collision. A close analogue can dominate a ranking.
 
@@ -45,6 +75,8 @@ aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smi
 aigis transfer predict --model-dir ./models/transfer --endpoint affinity --input molecules.csv --format csv --output affinity.csv
 python examples/transfer.py --model-dir ./models/transfer
 ```
+
+The Python example assumes both directories are installed. For just one model, pass only its directory and choose one of the tasks in `model.tasks`. See the [compact-only example](../README.md#python) or [paired-only example](https://bokang-shi.github.io/AIGIS/documentation.html#commands).
 
 ```python
 from aigis.predictor import TargetPredictor
@@ -82,4 +114,11 @@ The CPU implementation reproduces the reduced precision of the trained layers us
 
 ## Testing the installation
 
-Run `python -m unittest discover -s tests -v` from the source tree with the GUI, compact, transfer and ML extras installed. To run the optional live checks set `AIGIS_TEST_MODEL_DIR` to the installed compact directory and `AIGIS_TEST_TRANSFER_DIR` to the installed transfer directory. The CLI also provides `aigis compact list` and `aigis transfer list`. These commands describe supported files without fetching them.
+Run the public test suite from the source tree in a fresh Python 3.11 environment.
+
+```bash
+python -m pip install ".[gui,ml,compact,transfer]"
+python -m unittest discover -s tests -v
+```
+
+The public tests use synthetic inputs. Tests requiring model files skip unless explicitly configured. To run the optional live checks set `AIGIS_TEST_MODEL_DIR` to the installed compact directory and `AIGIS_TEST_TRANSFER_DIR` to the installed transfer directory. The CLI also provides `aigis compact list` and `aigis transfer list`. These commands describe supported files without fetching them.
