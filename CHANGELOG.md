@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0rc5
+
+- General now considers all 2,637 indexed human proteins when a compact bundle and `transfer-fused34-01` are installed together. The two assay-specific tasks retain their original scoring methods.
+- Use `aigis general predict` for single molecules or batches. In the local app, inspect compact rank and both sets of ligand evidence. Use `--compact-general` to return to the previous ranking.
+- Reuse the two ligand searches across both endpoints and evaluate the paired fingerprints with packed bit counts on CPU. Existing model archives work unchanged.
+
 ## 0.4.0rc4
 
 - Combine the paired transfer model with a molecular classifier for both affinity and inhibition on a CPU. Use reference support to limit changes to the scores of rarely measured targets.

@@ -15,6 +15,8 @@ def main(argv=None):
     source.add_argument('--config', type=Path, help='JSON with a reference path, relative to the JSON file')
     parser.add_argument('--compact', type=Path, help='Installed compact CPU model directory')
     parser.add_argument('--transfer', type=Path, help='Installed paired CPU model directory')
+    parser.add_argument('--compact-general', action='store_true',
+                        help='Use the original compact General ranking even with both bundles')
     parser.add_argument('--port', type=int, default=8770)
     parser.add_argument('--open-browser', action='store_true')
     args = parser.parse_args(argv)
@@ -38,7 +40,10 @@ def main(argv=None):
         if not (args.compact or args.transfer):
             parser.error('Supply --compact, --transfer, --reference, --config or --demo.')
     from .web import create_app
-    app = create_app(demo=args.demo, reference=reference, compact=args.compact, transfer=args.transfer)
+    if args.compact_general and not args.compact:
+        parser.error('--compact-general requires an installed compact model.')
+    app = create_app(demo=args.demo, reference=reference, compact=args.compact, transfer=args.transfer,
+                     general_mode='compact' if args.compact_general else 'auto')
     if args.open_browser:
         threading.Timer(1, lambda: webbrowser.open(f'http://127.0.0.1:{args.port}/')).start()
     app.run(host='127.0.0.1', port=args.port, debug=False, use_reloader=False, threaded=True)

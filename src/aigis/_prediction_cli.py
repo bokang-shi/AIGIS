@@ -1,4 +1,4 @@
-"""Local command line for both pretrained human-target rankers."""
+"""Local command line for general and endpoint-specific human-target rankers."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -90,6 +91,37 @@ def csv_text(rows: list[dict], transfer: bool) -> str:
                 "affinity_weak_similarity",
             ]
         )
+    if rows and rows[0].get("integration") == "integrated":
+        names.extend(
+            [
+                "candidate_count",
+                "candidate_universe_size",
+                "compact_candidate_count",
+                "reference_view",
+                "paired_reference_view",
+                "integration",
+                "score_type",
+                "chembl_target_id",
+                "compact_eligible",
+                "compact_rank",
+                "compact_contribution",
+                "paired_contribution",
+                "leading_endpoint",
+                "rank_without_messages",
+                "has_ligand_records",
+                "paired_ligand_records",
+                "link_accession",
+                "link_symbol",
+                "link_relation",
+                "link_similarity",
+            ]
+        )
+        names.extend(
+            f"{endpoint}_{response}_{field}"
+            for endpoint in ("affinity", "inhibition")
+            for response in ("positive", "weak")
+            for field in ("ligands", "closest_id", "similarity")
+        )
     writer = csv.DictWriter(f, fieldnames=names, lineterminator="\n")
     writer.writeheader()
     for result in rows:
@@ -107,28 +139,40 @@ def _json(value) -> str:
 
 def run(argv, kind, resources, predictor_type):
     transfer = kind == "transfer"
+    general = kind == "general"
     parser = argparse.ArgumentParser(
         prog=f"aigis {kind}",
-        description="Offline human-target predictions using a separate pretrained model bundle.",
+        description="Offline human-target predictions using verified local models.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser(
-        "list", help="List supported data bundles without downloading anything"
-    )
-    install = commands.add_parser(
-        "install", help="Install a local data-only model ZIP in a new directory"
-    )
-    install.add_argument("archive", type=Path)
-    check = commands.add_parser("verify", help="Verify all model checksums")
+    if not general:
+        commands.add_parser(
+            "list", help="List supported data bundles without downloading anything"
+        )
+        install = commands.add_parser(
+            "install", help="Install a local data-only model ZIP in a new directory"
+        )
+        install.add_argument("archive", type=Path)
+        check = commands.add_parser("verify", help="Verify all model checksums")
     query = commands.add_parser(
         "predict", help="Rank targets for one or more parent structures"
     )
-    for cmd in (install, check, query):
-        cmd.add_argument(
-            "--model-dir",
-            type=Path,
-            help=f"Model directory, defaults to AIGIS_{kind.upper()}_DIR",
-        )
+    if general:
+        for key in ("compact", "transfer"):
+            env = f"AIGIS_{key.upper()}_DIR"
+            query.add_argument(
+                f"--{key}-dir",
+                type=Path,
+                default=os.environ.get(env),
+                help=f"Installed {key} bundle, defaults to {env}",
+            )
+    else:
+        for cmd in (install, check, query):
+            cmd.add_argument(
+                "--model-dir",
+                type=Path,
+                help=f"Model directory, defaults to AIGIS_{kind.upper()}_DIR",
+            )
     source = query.add_mutually_exclusive_group(required=True)
     source.add_argument("--smiles", nargs="+", help="One or more quoted SMILES strings")
     source.add_argument(
@@ -177,7 +221,14 @@ def run(argv, kind, resources, predictor_type):
             else:
                 strings = args.smiles
                 ids = [str(i + 1) for i in range(len(strings))]
-            predictor = predictor_type(args.model_dir)
+            if general:
+                predictor = predictor_type(
+                    compact_dir=args.compact_dir,
+                    transfer_dir=args.transfer_dir,
+                    general_mode="integrated",
+                )
+            else:
+                predictor = predictor_type(args.model_dir)
             options = {"endpoint": args.endpoint} if transfer else {}
             results = predictor.predict_many(strings, top_k=args.top_k, **options)
             rows = [dict(id=i, **r) for i, r in zip(ids, results)]

@@ -14,7 +14,8 @@ class TargetPredictor:
     """Load verified bundles once, then choose the scientific question for each query.
 
     Explicit directories take precedence. With no paths, use AIGIS_COMPACT_DIR
-    and/or AIGIS_TRANSFER_DIR. No research split is selected at prediction time.
+    and/or AIGIS_TRANSFER_DIR. With a compact and a fused paired bundle, General
+    uses both. Pass general_mode="compact" to reproduce the compact ranking.
     """
 
     def __init__(
@@ -22,7 +23,10 @@ class TargetPredictor:
         *,
         compact_dir: str | Path | None = None,
         transfer_dir: str | Path | None = None,
+        general_mode: str = "auto",
     ):
+        if general_mode not in ("auto", "compact", "integrated"):
+            raise ValueError("general_mode must be auto, integrated or compact.")
         if compact_dir is None and transfer_dir is None:
             compact_dir = os.environ.get("AIGIS_COMPACT_DIR")
             transfer_dir = os.environ.get("AIGIS_TRANSFER_DIR")
@@ -30,6 +34,22 @@ class TargetPredictor:
             raise ValueError("Configure a compact or transfer model directory.")
         self.compact = CompactPredictor(compact_dir) if compact_dir else None
         self.transfer = TransferPredictor(transfer_dir) if transfer_dir else None
+        self.general = self.compact
+        self.general_mode = "compact" if self.compact else None
+        compatible = (
+            self.compact
+            and self.transfer
+            and self.transfer.info["bundle"] == "transfer-fused34-01"
+        )
+        if general_mode == "integrated" and not compatible:
+            raise ValueError(
+                "Integrated General requires compact and transfer-fused34-01 bundles."
+            )
+        if compatible and general_mode != "compact":
+            from ._general import IntegratedGeneral
+
+            self.general = IntegratedGeneral(self.compact, self.transfer)
+            self.general_mode = "integrated"
 
     @property
     def tasks(self) -> tuple[str, ...]:
@@ -43,7 +63,7 @@ class TargetPredictor:
                 "Choose an installed task from " + ", ".join(self.tasks) + "."
             )
         if task == "general":
-            return self.compact, {}
+            return self.general, {}
         return self.transfer, {"endpoint": task}
 
     def predict(self, smiles: str, *, task: str = "general", top_k: int = 10) -> dict:

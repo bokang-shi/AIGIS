@@ -33,11 +33,13 @@ Open [localhost:8770](http://127.0.0.1:8770) if the browser does not launch. Sel
 
 | Task | What AIGIS ranks | Reach of the supplied model format |
 | --- | --- | --- |
-| General | Targets suggested by chemical neighbours and neural predictions trained on affinity data | A shortlist drawn from 1,432 proteins with the scaffold reference or 1,493 with the compound reference |
+| General | Targets supported by the compact ranking, Ki/Kd and IC50 evidence, and links to related proteins | All 2,637 indexed human proteins with both models installed |
 | Affinity | Proteins with evidence for activity in Ki or Kd assays | All 2,637 indexed human proteins |
 | Inhibition | Proteins with evidence for activity in IC50 assays | All 2,637 indexed human proteins |
 
-The paired model combines molecular predictions with evidence from related proteins. A protein's measured ligand counts limit how far the molecular model can change its score. Of the 2,637 proteins in the ChEMBL 34 index, 646 have no direct measurements in either restricted reference library. Interpret those predictions with particular care.
+General uses one compact archive and `transfer-fused34-01`. The compact archive alone keeps the original shortlist of 1,432 eligible proteins under scaffold exclusion or 1,493 under compound exclusion. With both archives, a target outside that shortlist can enter the ranking through either assay model.
+
+Coverage describes which proteins can compete for a place in the list. The strength of evidence varies. Of the 2,637 proteins in the ChEMBL 34 index, 646 have no direct measurements in either paired reference library. Inspect the ligand counts and protein links before interpreting a prediction.
 
 Use a ranking to shortlist proteins for experimental follow-up, compare assay types or investigate which similar ligands support a target. A score gives a relative ordering. It does not estimate a binding probability or a concentration. Missing measurements are unknowns.
 
@@ -54,12 +56,14 @@ aigis transfer verify --model-dir ./models/transfer
 aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 ```
 
-With one archive, omit the other model's install and verify commands and its launch argument. Paste a SMILES string, choose a task, then select **Predict targets**. Open a protein to inspect its evidence. For multiple structures, use **Batch** and export results as CSV or JSON.
+Paste a SMILES string, choose a task, then select **Predict targets**. Open a protein to inspect its evidence. For multiple structures, use **Batch** and export results as CSV or JSON.
+
+To reproduce the original General ranking, add `--compact-general` to the launch command. With one archive, omit the other model's install and verify commands and its launch argument. The paired archive alone provides Affinity and Inhibition.
 
 ### Command line
 
 ```bash
-aigis compact predict --model-dir ./models/general --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
+aigis general predict --compact-dir ./models/general --transfer-dir ./models/transfer --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
 aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
 ```
 
@@ -69,7 +73,7 @@ aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smi
 from aigis.predictor import TargetPredictor
 
 predictor = TargetPredictor(compact_dir="./models/general", transfer_dir="./models/transfer")
-result = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", task="affinity", top_k=10)
+result = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", task="general", top_k=10)
 for hit in result["targets"]:
     print(hit["rank"], hit["symbol"], hit["accession"])
 ```

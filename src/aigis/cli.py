@@ -8,6 +8,10 @@ from .config import PRESETS
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'general':
+        from ._prediction_cli import run
+        from .predictor import TargetPredictor
+        return run(argv[1:], 'general', None, TargetPredictor)
     if argv and argv[0] == 'compact':
         from .compact.cli import main as compact_main
         return compact_main(argv[1:])
@@ -30,6 +34,7 @@ def main(argv=None):
     info = commands.add_parser("index")
     info.add_argument("--reference", required=True)
     commands.add_parser("configurations")
+    commands.add_parser("general", help="Integrated human target prediction from compact and paired models")
     commands.add_parser("compact", help="Pretrained CPU inference and compact model resources")
     commands.add_parser("transfer", help="Research affinity and inhibition rankings with protein links")
     commands.add_parser("research", help="Opt-in evidence artifacts, graph construction, training and scoring")

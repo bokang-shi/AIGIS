@@ -47,7 +47,8 @@ function state() {
 function updateTask() {
   if (!ready) return;
   const model = statusInfo.models.find(x => x.id === $("task").value);
-  const data = statusInfo.resources.installed[model.kind.toLowerCase()];
+  const key = model.kind === "Integrated" ? "transfer" : model.kind.toLowerCase();
+  const data = statusInfo.resources.installed[key];
   $("task-note").textContent = model.description;
   $("task-summary").textContent = model.kind + " model  ·  " + number(data.eligible) + " eligible human proteins";
 }
@@ -103,6 +104,15 @@ function draw() {
   }, 220);
 }
 function referenceLanes(data, row) {
+  if (data.integration === "integrated") {
+    // The paired libraries are disjoint. Compact affinity records can overlap
+    // the paired records, so they are shown separately in the evidence panel.
+    const merged = response => {
+      const a = row.evidence.affinity[response], i = row.evidence.inhibition[response];
+      return {ligands:a.ligands+i.ligands,similarity:Math.max(a.similarity||0,i.similarity||0)};
+    };
+    return {positive:merged("positive"),weak:merged("weak")};
+  }
   if (row.evidence) return row.evidence[data.model];
   return {positive:{ligands:row.affinity_positive_count,similarity:row.affinity_positive_similarity},
     weak:{ligands:row.affinity_weak_count,similarity:row.affinity_weak_similarity}};
@@ -139,7 +149,15 @@ function evidence(data, row, index) {
       message += "The strongest weighted link connected " + (link.symbol || link.accession) +
         " to this target by " + link.relation + " evidence.";
     } else message += "The selected senders had no direct link to this protein.";
-    if (!row.has_ligand_records) message += " The reference has no measured ligands for this protein.";
+    if (!row.has_ligand_records) message += " No ligand records are available here. This prediction relies on protein links.";
+    if (data.integration === "integrated") {
+      const old = row.compact_rank ? "Compact rank " + row.compact_rank :
+        (row.compact_eligible ? "Outside the compact shortlist" : "Outside the compact index");
+      const detail = old + ". The compact library contains " + number(row.affinity_positive_count) +
+        " active and " + number(row.affinity_weak_count) + " weak ligands. ";
+      const leading = row.leading_endpoint === "affinity" ? "Ki / Kd" : "IC50";
+      message = detail + (row.leading_endpoint ? leading + " supplied the stronger paired score. " : "") + message;
+    }
     if (data.integration === "support-weighted") {
       const n = row.evidence[data.model].positive.ligands;
       if (n === 0) message += " Without active examples for this task, the target keeps its scaled transfer score.";
@@ -197,7 +215,7 @@ function table(data, name) {
     use.setAttribute("href","#chevron");
     svg.setAttribute("aria-hidden","true");
     svg.append(use); end.append(svg);
-    const shown = data.integration === "support-weighted" ? row.score.toPrecision(3) : fixed(row.score);
+    const shown = ["support-weighted","integrated"].includes(data.integration) ? row.score.toPrecision(3) : fixed(row.score);
     tr.append(el("td",row.rank,"rank"),action,el("td",row.accession),el("td",shown,"number"),
               el("td",number(positive.ligands)+" / "+number(weak.ligands),"numeric-count"),sim,end);
     tr.addEventListener("click", () => {
@@ -209,7 +227,9 @@ function table(data, name) {
     body.append(tr);
   });
   document.querySelector(".scroll").scrollTop = 0;
-  $("interpretation").textContent = (data.model === "general" ? "Counts refer to Ki / Kd ligands." :
+  $("interpretation").textContent = data.integration === "integrated" ?
+    "Counts and similarity use the paired Ki / Kd and IC50 libraries. Select a target to see both sources and the compact rank. Scores are relative to this molecule." :
+    (data.model === "general" ? "Counts refer to Ki / Kd ligands." :
     "Counts refer to " + title + " ligands. Changing the target count can change the order.") +
     (data.integration === "support-weighted" ?
       " The score combines molecular and protein evidence. Use it to compare targets for this molecule." :
@@ -296,7 +316,7 @@ function installed(entries) {
   for (const [key,v] of Object.entries(entries)) {
     const c = el("article");
     const note = key === "compact" ?
-      "The general ranking first retrieves a list of plausible candidates and then ranks that list." :
+      "The compact model ranks candidates using affinity measurements and study evidence." :
       "The paired research model scores all 2,637 proteins. Of these, 646 have no direct ligand record in either library. Predictions for them are exploratory.";
     c.append(el("h3",key === "compact" ? "Compact CPU" : "Protein transfer"),
       el("code",v.bundle),el("p", number(v.ligands) + " ligands · " + number(v.eligible) + " eligible proteins"),

@@ -30,12 +30,21 @@ TASKS = {
 
 
 class WorkbenchBackend:
-    def __init__(self, compact=None, transfer=None):
-        self.predictor = TargetPredictor(compact_dir=compact, transfer_dir=transfer)
+    def __init__(self, compact=None, transfer=None, general_mode="auto"):
+        self.predictor = TargetPredictor(
+            compact_dir=compact, transfer_dir=transfer, general_mode=general_mode
+        )
 
     def models(self):
+        tasks = TASKS.copy()
+        if self.predictor.general_mode == "integrated":
+            tasks["general"] = (
+                "General target ranking",
+                "Integrated",
+                "Combines the compact ranking with affinity, inhibition and protein links.",
+            )
         return [
-            asdict(ModelSpec(k, TASKS[k][0], True, *TASKS[k][1:]))
+            asdict(ModelSpec(k, tasks[k][0], True, *tasks[k][1:]))
             for k in self.predictor.tasks
         ]
 
@@ -56,7 +65,12 @@ class WorkbenchBackend:
                 eligible=client._model.n,
                 ligands=sum(v["ligands"] for v in data.values()),
             )
-        return {"mode": "local", "protein_count": 2637, "installed": entries}
+        return {
+            "mode": "local",
+            "protein_count": 2637,
+            "installed": entries,
+            "general_mode": self.predictor.general_mode,
+        }
 
     def predict(self, smiles, model, top_k):
         started = time.perf_counter()

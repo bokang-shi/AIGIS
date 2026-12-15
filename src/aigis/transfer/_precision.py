@@ -15,5 +15,19 @@ def _bf16(x):
     return ((word + np.uint32(0x7FFF) + carry) & np.uint32(0xFFFF0000)).view(np.float32)
 
 
+# The same activation is evaluated millions of times when both readouts run.
+# All linear layers already round to BF16, so there are at most 65,536 inputs.
+def _activation_table():
+    x = (np.arange(65536, dtype=np.uint32) << 16).view(np.float32)
+    with np.errstate(invalid="ignore"):
+        return _bf16(x * expit(x))
+
+
+_SILU = _activation_table()
+
+
 def _silu(x):
-    return _bf16(x * expit(x))
+    words = np.asarray(x, dtype=np.float32).view(np.uint32)
+    if (words & 0xFFFF).any():
+        return _bf16(x * expit(x))
+    return _SILU[words >> 16]

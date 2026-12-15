@@ -1,4 +1,6 @@
-# Predict human protein targets on a CPU
+# Compact human target prediction on a CPU
+
+This guide covers the original compact ranking. To use the compact archive together with the paired model across all 2,637 indexed human proteins, see [integrated General](local-prediction.md#how-general-works).
 
 The compact predictor ranks human proteins for small molecules. It takes SMILES as input and returns protein identifiers, relative scores and evidence from similar reference ligands. You need one approved data bundle. Once the Python dependencies and the model are installed, prediction works offline without training, a database server or a GPU.
 
@@ -11,7 +13,7 @@ python -m pip install ".[compact]"
 aigis compact list
 ```
 
-If you received the release wheel, use `python -m pip install "./aigis-0.4.0rc4-py3-none-any.whl[compact]"` in place of the source install. The example script and test suite are included in the source distribution.
+If you received the release wheel, use `python -m pip install "./aigis-0.4.0rc5-py3-none-any.whl[compact]"` in place of the source install. The example script and test suite are included in the source distribution.
 
 ## Choose a reference
 

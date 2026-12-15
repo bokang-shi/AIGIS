@@ -11,11 +11,11 @@ import json
 from pathlib import Path
 
 import numpy as np
-from rdkit import DataStructs
 from scipy.special import expit, log_expit, softmax
 
-from .._molecule import KEYS, dice_scores, fingerprints
+from .._molecule import KEYS, fingerprints
 from ._adaptive import Classifier, adapt
+from ._dice import DiceIndex
 from ._precision import _bf16, _silu
 
 RELATIONS = (
@@ -83,14 +83,11 @@ class Reference:
         self.count = count
         with np.load(path, allow_pickle=False) as z:
             self.names = z["molecules"]
-            self.fps = [
-                [DataStructs.CreateFromBinaryText(row.tobytes()) for row in z[k]]
-                for k in KEYS
-            ]
+            self.fps = [DiceIndex(z[k]) for k in KEYS]
             self.lanes = {k: Lane(z[k], count) for k in ("positive", "weak")}
 
     def lookup(self, query):
-        s = dice_scores(query, self.fps)
+        s = np.array([db.scores(fp) for db, fp in zip(self.fps, query, strict=True)])
         joint = (s[0] + s[1] + s[3] + s[2]) * 0.25
         mixed = 0.70 * sum(
             w * row for w, row in zip([0.31, 0.20, 0.16, 0.18, 0.15], s)
@@ -247,13 +244,9 @@ class Engine:
             "similarity": round(float(link[r, c]), 6),
         }
 
-    def predict(self, smiles, endpoint, top_k):
-        query = fingerprints(smiles)
-        refs = {name: lib.lookup(query) for name, lib in self.banks.items()}
+    def score_endpoint(self, query, refs, endpoint):
+        """Score every protein, reusing the two ligand searches across endpoints."""
         second = "affinity" if endpoint == "inhibition" else "inhibition"
-        closest = float(max(row[1].max() for row in refs.values()))
-        if closest <= 0.0:
-            raise ValueError("No shared fingerprint features in this reference.")
         x, y = refs[endpoint][0], refs[second][0]
         z, off, mass = self.infer(x, y, endpoint)
         classifier = self.adaptive.get(endpoint)
@@ -275,8 +268,18 @@ class Engine:
                     coefficients=self.metadata["calibration"]["coefficients"],
                 )
 
-        b, utility, cost = assess(z)
-        off_b, off_u, _ = assess(off)
+        return assess(z), assess(off), mass, (np.abs(z - off) > 1e-6).any(axis=1)
+
+    def predict(self, smiles, endpoint, top_k):
+        query = fingerprints(smiles)
+        refs = {name: lib.lookup(query) for name, lib in self.banks.items()}
+        closest = float(max(row[1].max() for row in refs.values()))
+        if closest <= 0.0:
+            raise ValueError("No shared fingerprint features in this reference.")
+        classifier = self.adaptive.get(endpoint)
+        result, ablated, mass, _ = self.score_endpoint(query, refs, endpoint)
+        b, utility, cost = result
+        off_b, off_u, _ = ablated
         selected = order(b, utility, self.global_index, top_k)
         unlinked = order(off_b, off_u, self.global_index, top_k)
         off_ranks = {t: j for j, t in enumerate(unlinked, 1)}

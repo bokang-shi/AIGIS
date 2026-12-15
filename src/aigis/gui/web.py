@@ -64,7 +64,8 @@ def workbench_csv(result, kind):
         data = item['prediction']
         meta = {k: data[k] for k in ('model', 'bundle', 'canonical_smiles', 'requested_targets',
                                     'candidate_count', 'candidate_universe_size', 'closest_joint_similarity',
-                                    'weak_penalty', 'integration', 'score_type',
+                                    'weak_penalty', 'integration', 'score_type', 'compact_candidate_count',
+                                    'reference_view', 'paired_reference_view',
                                     'same_morgan2_as_reference', 'disconnected_input') if k in data}
         for target in data['results']:
             rows.append({'id': item['id'], **flatten(target), **meta})
@@ -78,7 +79,8 @@ def workbench_csv(result, kind):
     return stream.getvalue()
 
 
-def create_app(*, demo=False, reference=None, backend_factory=None, compact=None, transfer=None):
+def create_app(*, demo=False, reference=None, backend_factory=None, compact=None, transfer=None,
+               general_mode="auto"):
     local = bool(compact or transfer)
     if local and (demo or reference or backend_factory):
         raise ValueError('Choose one GUI mode at a time.')
@@ -100,7 +102,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
                 backend = backend_factory()
             elif local:
                 from .workbench import WorkbenchBackend
-                backend = WorkbenchBackend(compact, transfer)
+                backend = WorkbenchBackend(compact, transfer, general_mode)
             elif demo:
                 backend = DemoBackend()
             elif reference:

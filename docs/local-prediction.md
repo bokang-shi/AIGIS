@@ -1,6 +1,6 @@
 # Predict human protein targets locally
 
-Use this guide for AIGIS 0.4.0rc4 with an authorised copy of either model. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).
+Use this guide for AIGIS 0.4.0rc5 with authorised local model archives. Integrated General needs one compact archive and transfer-fused34-01. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).
 
 ## Install
 
@@ -15,7 +15,7 @@ aigis transfer verify --model-dir ./models/transfer
 aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 ```
 
-For the wheel, replace the first line with `python -m pip install "./aigis-0.4.0rc4-py3-none-any.whl[gui,compact,transfer]"`. For a single archive omit the other model's install, verify and GUI argument. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
+For the wheel, replace the first line with `python -m pip install "./aigis-0.4.0rc5-py3-none-any.whl[gui,compact,transfer]"`. For a single archive omit the other model's install, verify and GUI argument. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
 
 The launcher binds to `127.0.0.1` on port 8770. If the browser does not open, go to `http://127.0.0.1:8770`. Use `--port 8771` if needed. Press Ctrl+C in the terminal to stop. Requests stay on this computer. The last 24 jobs are available in memory while the app runs. Export results you want to keep. Resources are checked on startup. A mismatch stops inference.
 
@@ -25,7 +25,7 @@ Instead of giving model paths at each launch, set `AIGIS_COMPACT_DIR` and/or `AI
 
 | Task | Question | Candidate set |
 | --- | --- | --- |
-| General | Which human targets are plausible given the molecule and the reference studies? | A query-specific shortlist from the compact affinity pool |
+| General | Which proteins have the strongest combined support across assays? | All 2,637 indexed proteins with the compact and fused paired bundles |
 | Affinity | Which proteins may have a reported active Ki or Kd measurement for the molecule? | All 2,637 indexed proteins |
 | Inhibition | Which proteins may have a reported active IC50 measurement? | All 2,637 indexed proteins |
 
@@ -33,13 +33,25 @@ The three tasks do not estimate concentrations. They give relative rankings usin
 
 Start with one parent structure. Caffeine is the initial example, computed from the installed model. Paste a SMILES string, review its drawing and select **Predict targets**. A dot in the input indicates multiple fragments. The app retains your structure as entered. An identical Morgan fingerprint may reflect a reference compound or a collision. A close analogue can dominate a ranking.
 
-The compact model combines chemical evidence with neural proposals. The scaffold bundle has 1,432 eligible proteins. The compound bundle has 1,493. The model may return fewer than the requested number if it finds fewer candidates. The transfer model can score all indexed proteins. Of these, 646 have no direct record in either restricted library. Treat their rankings as exploratory. Many more human proteins lie outside this index.
+The original compact ranking is available with `--compact-general`, `aigis compact predict` or `TargetPredictor(..., general_mode="compact")`. It draws from 1,432 proteins under scaffold exclusion and 1,493 under compound exclusion. Compact alone, or paired with the earlier `transfer-paper-20261213` archive, still uses this ranking. A transfer archive alone enables only the two endpoint tasks. Check `model.general_mode` in Python, or the model name and eligible count in the app.
+
+## How General works
+
+With both current archives installed, General runs the original compact search and scores both endpoints for the same molecule. It weights the endpoint scores by the closeness of their reference ligands relative to the nearest active compact ligand. It discounts weak evidence and gives less weight to the affinity vote because the compact model already uses affinity data. The stronger endpoint contributes its full adjusted vote and the other contributes a quarter.
+
+Where compact has an output, General combines the compact score and rank with the paired contribution. If a protein has no compact output, the paired evidence stands on its own. There are no fixed places for new targets. A protein without paired ligand records needs a link from a donor selected for the molecule that changes the paired model's output. General omits unsupported candidates. The target budget only truncates the final ranking.
+
+Of the 2,637 indexed proteins, 646 have no records in either paired library. Some have records in the larger compact library. A prediction supported solely by links is exploratory. The index describes eligible targets and gives no guarantee about accuracy for each protein.
+
+In the General results, table counts and closest similarity refer to the two paired libraries. The evidence panel shows each separately, along with the original compact rank when available. In exports, `compact_eligible` distinguishes a missing output from a candidate that missed the compact shortlist. `compact_contribution` and `paired_contribution` add up to the relative score. Keep compact counts separate because the reference libraries overlap.
 
 ## Batch, API and command line
 
 In **Batch**, paste up to 100 lines, one molecule per line followed by an optional identifier, or import a plain-text `.smi` or `.txt` file. Choose a molecule after prediction to read its results. CSV and JSON downloads cover the entire batch, including errors. The browser sends the molecular strings to your local Python process. The command line accepts a CSV with a `smiles` column and optional `id`, or one unlabelled SMILES per line. It stops on an invalid input and writes only to new files.
 
 ```bash
+aigis general predict --compact-dir ./models/general --transfer-dir ./models/transfer --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
+aigis general predict --compact-dir ./models/general --transfer-dir ./models/transfer --input molecules.csv --format csv --output general.csv
 aigis compact predict --model-dir ./models/general --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
 aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
 aigis transfer predict --model-dir ./models/transfer --endpoint affinity --input molecules.csv --format csv --output affinity.csv
@@ -49,10 +61,10 @@ python examples/transfer.py --model-dir ./models/transfer
 ```python
 from aigis.predictor import TargetPredictor
 
-model = TargetPredictor(compact_dir="./models/general", transfer_dir="./models/transfer")
+model = TargetPredictor(compact_dir="./models/general", transfer_dir="./models/transfer", general_mode="integrated")
 print(model.tasks)
 single = model.predict("Cn1c(=O)c2c(ncn2C)n(C)c1=O")
-batch = model.predict_many(["CC(=O)Oc1ccccc1C(=O)O", "CCO"], task="inhibition", top_k=5)
+batch = model.predict_many(["CC(=O)Oc1ccccc1C(=O)O", "CCO"], task="general", top_k=5)
 for query in batch:
     for hit in query["targets"]:
         print(hit["symbol"], hit["rank"], hit["evidence"]["inhibition"])
