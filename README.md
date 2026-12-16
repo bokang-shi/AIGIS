@@ -2,9 +2,11 @@
 
 <img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS molecular, protein and network shield logo" width="420">
 
-Association-Informed Graph Integration and Scoring (AIGIS) ranks possible human protein targets for small molecules. Use the local browser app, Python API or command line to compare target hypotheses and inspect their chemical and protein evidence. The three prediction tasks run on a CPU.
+Association-Informed Graph Integration and Scoring (AIGIS) ranks possible human protein targets for small molecules. Use the local browser app, Python API or command line to compare target hypotheses and inspect their chemical and protein evidence. General, Affinity and Inhibition run on a CPU.
 
-**What you can run now.** This repository includes the inference software, tests and a synthetic demonstration. The trained models, reference measurements and protein data are separate from the public source. There is no public model download. You need an authorised model archive to predict targets for your own compounds.
+**RC6** adds a second model trained with ChEMBL and BindingDB patent data. You can compare its rankings with the original models, omit known targets from a shortlist and select two contrasting kinase assays. [How to use the optional model](docs/expanded.md).
+
+This repository includes the inference software, tests and a synthetic demonstration. The trained models, reference measurements and protein data are separate from the public source. There is no public model download. You need an authorised model archive to predict targets for your own compounds.
 
 [Project website](https://bokang-shi.github.io/AIGIS/) | [Try the walkthrough](https://bokang-shi.github.io/AIGIS/demo/) | [Local prediction guide](docs/local-prediction.md) | [Resource and licence terms](LICENSING.md)
 
@@ -37,7 +39,9 @@ Open [localhost:8770](http://127.0.0.1:8770) if the browser does not launch. Sel
 | Affinity | Proteins with evidence for activity in Ki or Kd assays | All 2,637 indexed human proteins |
 | Inhibition | Proteins with evidence for activity in IC50 assays | All 2,637 indexed human proteins |
 
-General uses one compact archive and `transfer-fused34-01`. The compact archive alone keeps the original shortlist of 1,432 eligible proteins under scaffold exclusion or 1,493 under compound exclusion. With both archives, a target outside that shortlist can enter the ranking through either assay model.
+The default General model uses one compact archive and `transfer-fused34-01`. The compact archive alone keeps the original shortlist of 1,432 eligible proteins under scaffold exclusion or 1,493 under compound exclusion. With both archives, a target outside that shortlist can enter the ranking through either assay model.
+
+The optional **expanded** model uses a different evidence filter. It can rank 2,487 proteins for General, 1,191 for Affinity and 1,740 for Inhibition. It adds patent measurements and scores only targets with direct support. The default models retain the wider candidate set.
 
 Coverage describes which proteins can compete for a place in the list. The strength of evidence varies. Of the 2,637 proteins in the ChEMBL 34 index, 646 have no direct measurements in either paired reference library. Inspect the ligand counts and protein links before interpreting a prediction.
 
@@ -59,6 +63,18 @@ aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 Paste a SMILES string, choose a task, then select **Predict targets**. Open a protein to inspect its evidence. For multiple structures, use **Batch** and export results as CSV or JSON.
 
 To reproduce the original General ranking, add `--compact-general` to the launch command. With one archive, omit the other model's install and verify commands and its launch argument. The paired archive alone provides Affinity and Inhibition.
+
+### Add the optional RC6 model
+
+Keep the existing two directories. If you have the separate expanded archive, install it once in a new directory.
+
+```bash
+python -m pip install ".[gui,compact,transfer,expanded]"
+aigis expanded install expanded-cbp23-01.zip --model-dir ./models/rc6-expanded
+aigis-gui --compact ./models/general --transfer ./models/transfer --expanded ./models/rc6-expanded --open-browser
+```
+
+Choose a task labelled **expanded** to change models. For kinase assay selection, open **Compare kinase pockets**. This tool compares aligned pocket positions independently of the molecule entered. The [expanded guide](docs/expanded.md) includes Python, batch and command-line examples.
 
 ### Command line
 
@@ -83,7 +99,7 @@ The [local prediction guide](docs/local-prediction.md) covers batch input, the t
 ## Test and extend AIGIS
 
 ```bash
-python -m pip install ".[gui,ml,compact,transfer]"
+python -m pip install ".[gui,ml,compact,transfer,expanded]"
 python -m unittest discover -s tests -v
 ```
 
@@ -101,5 +117,6 @@ AIGIS builds on research in ligand-based target prediction. For reproducibility,
 - Peón et al. (2019). [MolTarPred](https://doi.org/10.1111/cbdd.13516).
 - He, Caba and Ballester (2025). [A precise comparison of molecular target prediction methods](https://doi.org/10.1039/D5DD00199D).
 - EMBL-EBI. [ChEMBL release 34](https://doi.org/10.6019/chembl.database.34).
+- [BindingDB in 2024](https://doi.org/10.1093/nar/gkae1075). The expanded model uses filtered human protein measurements from patents through 2023.
 
 No software licence has been assigned to AIGIS. The [licensing notes](LICENSING.md) explain the separate terms for dependencies and data.

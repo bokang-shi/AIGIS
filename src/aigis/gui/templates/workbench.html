@@ -67,9 +67,15 @@
         <div><label for="count">Targets</label><input type="number" id="count" min="1" max="2637" required value="10"></div>
       </div>
       <p id="task-note"></p>
+      <div id="exclude-wrap" hidden>
+        <label for="exclude">Omit known targets <span>(optional)</span></label>
+        <input id="exclude" type="text" placeholder="Gene symbols or accessions" aria-describedby="exclude-note">
+        <small id="exclude-note">Omit from every list without changing the scores.</small>
+      </div>
       <button type="submit" id="run" disabled><span>Loading models…</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <p id="error" role="alert" hidden></p>
       <p class="locality">Calculations run locally on this computer.</p>
+      <button type="button" id="show-probes" aria-haspopup="dialog" hidden>Compare kinase pockets</button>
     </form>
     <div class="right">
       <div id="pending" role="status"><div class="spinner"></div><h2 id="working">Loading model resources…</h2><p id="work-note">The first prediction uses caffeine as an example.</p></div>
@@ -97,7 +103,7 @@
               <thead><tr>
                 <th scope="col" class="rank">Rank</th><th scope="col">Protein</th><th scope="col">UniProt</th>
                 <th scope="col" class="number">Score</th><th scope="col" class="numeric-count">Active / weak</th>
-                <th scope="col" class="sim">Closest active</th><th scope="col" class="end"><span class="sr-only">Inspect</span></th>
+                <th id="last-heading" scope="col" class="sim">Closest active</th><th scope="col" class="end"><span class="sr-only">Inspect</span></th>
               </tr></thead>
               <tbody id="targets"></tbody>
             </table>
@@ -110,6 +116,23 @@
   </div>
   <footer>Association-Informed Graph Integration and Scoring <span>Research software · Bokang Shi</span></footer>
 </main>
+<dialog id="probe-view" aria-labelledby="probe-title">
+  <div class="heading"><h2 id="probe-title">Compare kinase pockets</h2>
+    <button id="close-probes" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <p>Choose two kinases in one family. Find two other kinases whose binding pockets favour opposite members of the pair. This comparison uses the protein panel alone.</p>
+  <form id="probe-form">
+    <div class="choices">
+      <div><label for="probe-a">First kinase</label><input id="probe-a" value="EGFR" required></div>
+      <div><label for="probe-b">Second kinase</label><input id="probe-b" value="ERBB2" required></div>
+    </div>
+    <label for="probe-panel">Available assays (optional)</label>
+    <input id="probe-panel" placeholder="Leave blank for the full kinase panel">
+    <p>Use gene symbols or UniProt accessions, separated by spaces or commas.</p>
+    <button type="submit" id="select-probes">Find contrasting probes</button>
+  </form>
+  <div id="probe-result" role="status"></div>
+</dialog>
 <dialog id="resources" aria-labelledby="model-heading">
   <div class="heading"><h2 id="model-heading">Installed models</h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <div id="installed"></div>

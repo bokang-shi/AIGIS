@@ -30,9 +30,10 @@ TASKS = {
 
 
 class WorkbenchBackend:
-    def __init__(self, compact=None, transfer=None, general_mode="auto"):
+    def __init__(self, compact=None, transfer=None, general_mode="auto", expanded=None):
         self.predictor = TargetPredictor(
-            compact_dir=compact, transfer_dir=transfer, general_mode=general_mode
+            compact_dir=compact, transfer_dir=transfer, general_mode=general_mode,
+            expanded_dir=expanded
         )
 
     def models(self):
@@ -43,6 +44,16 @@ class WorkbenchBackend:
                 "Integrated",
                 "Combines the compact ranking with affinity, inhibition and protein links.",
             )
+        if self.predictor.expanded:
+            extra = {
+                "general": ("General", "Combines affinity, inhibition and broader activity records."),
+                "affinity": ("Affinity", "Ranks targets using Ki and Kd evidence."),
+                "inhibition": ("Inhibition", "Ranks targets using IC50 evidence."),
+            }
+            solo = not (self.predictor.compact or self.predictor.transfer)
+            for task, (label, note) in extra.items():
+                name = task if solo else ("expanded" if task == "general" else "expanded-" + task)
+                tasks[name] = (label + " · expanded", "Expanded", note)
         return [
             asdict(ModelSpec(k, tasks[k][0], True, *tasks[k][1:]))
             for k in self.predictor.tasks
@@ -65,6 +76,10 @@ class WorkbenchBackend:
                 eligible=client._model.n,
                 ligands=sum(v["ligands"] for v in data.values()),
             )
+        if self.predictor.expanded:
+            client = self.predictor.expanded
+            entries["expanded"] = dict(client.info, eligible=client.settings["eligible"],
+                                       training=client.settings["training"])
         return {
             "mode": "local",
             "protein_count": 2637,
@@ -72,9 +87,9 @@ class WorkbenchBackend:
             "general_mode": self.predictor.general_mode,
         }
 
-    def predict(self, smiles, model, top_k):
+    def predict(self, smiles, model, top_k, exclude=()):
         started = time.perf_counter()
-        obj = self.predictor.predict(smiles, task=model, top_k=top_k)
+        obj = self.predictor.predict(smiles, task=model, top_k=top_k, exclude=exclude)
         return {
             "model": model,
             "mode": "local prediction",

@@ -1,0 +1,14 @@
+{
+  "expanded-cbp23-01": {
+    "files": {
+      "member-0.npz": "179306fc1db044ee9caabdc88001d0fda24a196589bb020278abb5505bb5df05",
+      "member-1.npz": "525c43410b3b09bc3fd4b7040e5b56e11ccee656ee8ca13933c66aac42906134",
+      "member-2.npz": "5cd9ad5b3937e5c93300f4c311a160bd6b09ff090d0b2991626c767c4ee9ea79",
+      "pockets.npz": "8519bac5e17cebc91186eacfc4d0cd2368f4bc183723255a3fe7e514ce6a1358",
+      "settings.json": "bfbfb02ff90e3e998b7df10cecf7cbb87ae45d2c24d3887da221a5886467c350",
+      "targets.npz": "1543398f2abf1a100a6319e2fd0361b8c6e604c014a4a19812586932a120525d"
+    },
+    "unpacked_bytes": 246770685,
+    "view": "development_four_screen_exclusion"
+  }
+}

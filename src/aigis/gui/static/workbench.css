@@ -125,6 +125,16 @@ dialog::backdrop { background:#102c2060; }
 #dismiss svg { vertical-align:middle; width:22px; height:22px; }
 dialog h3 { margin-top:18px; }
 dialog p { font-size:16px; margin:.4em 0; }
+#exclude-wrap { margin:0 0 16px; }
+#exclude-wrap span, #exclude-note { font-weight:400; color:var(--dim); }
+#exclude-wrap input { margin:5px 0; }
+#show-probes { padding:9px 0 0; text-decoration:underline; text-underline-offset:3px; }
+#close-probes { padding:6px; }
+#probe-form .choices { grid-template-columns:1fr 1fr; margin-bottom:15px; }
+#probe-form input { margin-top:5px; }
+#select-probes { background:var(--leaf); color:white; font-weight:600; padding:10px 18px; border-radius:4px; margin:7px 0; }
+#probe-result { overflow-wrap:anywhere; }
+#probe-result h3 { margin-top:10px; }
 dialog code { font-size:14px; overflow-wrap:anywhere; }
 #installed article { border-top:1px solid var(--edge); margin-top:14px; }
 @media(min-width:1101px) and (min-height:780px) { #input-panel { position: sticky; top:22px; } }

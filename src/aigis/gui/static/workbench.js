@@ -33,6 +33,7 @@ function state() {
   $("run").disabled = busy || !ready;
   $("task").disabled = busy || !ready || statusInfo.models.length < 2;
   $("count").disabled = busy;
+  $("exclude").disabled = busy;
   $("run").querySelector("span").textContent = busy ? "Predicting…" : ready ?
     (batch ? "Predict batch" : "Predict targets") : "Loading models…";
   $("single").setAttribute("aria-pressed", String(!batch));
@@ -49,8 +50,11 @@ function updateTask() {
   const model = statusInfo.models.find(x => x.id === $("task").value);
   const key = model.kind === "Integrated" ? "transfer" : model.kind.toLowerCase();
   const data = statusInfo.resources.installed[key];
+  const task = model.id === "expanded" ? "general" : model.id.replace(/^expanded-/, "");
+  $("exclude-wrap").hidden = key !== "expanded";
+  const eligible = key === "expanded" ? data.eligible[task] : data.eligible;
   $("task-note").textContent = model.description;
-  $("task-summary").textContent = model.kind + " model  ·  " + number(data.eligible) + " eligible human proteins";
+  $("task-summary").textContent = model.kind + " model  ·  " + number(eligible) + " eligible human proteins";
 }
 function changed() {
   revision++;
@@ -104,6 +108,12 @@ function draw() {
   }, 220);
 }
 function referenceLanes(data, row) {
+  if (data.integration === "expanded") {
+    const tasks = data.task === "general" ? ["affinity","inhibition"] : [data.task];
+    const count = label => tasks.reduce((n, k) =>
+      n + row["chembl_" + k + "_" + label] + row["patent_" + k + "_" + label], 0);
+    return {positive:{ligands:count("active")}, weak:{ligands:count("weak")}};
+  }
   if (data.integration === "integrated") {
     // The paired libraries are disjoint. Compact affinity records can overlap
     // the paired records, so they are shown separately in the evidence panel.
@@ -135,7 +145,17 @@ function evidence(data, row, index) {
     field(label, matches, note);
   };
   let message;
-  if (row.evidence) {
+  if (data.integration === "expanded") {
+    for (const [name, sourceLabel] of [["chembl","ChEMBL 34"],["patent","BindingDB patents"]]) {
+      for (const [task, label] of [["affinity","Ki / Kd"], ["inhibition","IC50"]]) {
+        const key = name + "_" + task;
+        field(sourceLabel, number(row[key+"_active"]) + " / " + number(row[key+"_weak"]), label + " active / weak");
+      }
+    }
+    message = "Relative scores for this molecule: Ki / Kd " + row.affinity_mass.toPrecision(3) +
+      ", IC50 " + row.inhibition_mass.toPrecision(3) + ", broader activity " + row.broad_mass.toPrecision(3) +
+      ". General averages the three scores. Zero indicates no support in that component.";
+  } else if (row.evidence) {
     for (const [k, lanes] of Object.entries(row.evidence)) {
       const tag = k === "affinity" ? "Ki / Kd" : "IC50";
       source(tag + " active", lanes.positive);
@@ -182,11 +202,16 @@ function evidence(data, row, index) {
 function table(data, name) {
   const n = data.results.length;
   const prefix = name ? name + " · " : "";
-  const title = data.model === "general" ? "General" : data.model === "affinity" ? "Ki / Kd" : "IC50";
+  const expanded = data.integration === "expanded";
+  const task = expanded ? data.task : data.model;
+  const title = (task === "general" ? "General" : task === "affinity" ? "Ki / Kd" : "IC50") +
+    (expanded ? " · expanded" : "");
+  $("last-heading").textContent = expanded ? "Broad records" : "Closest active";
   const pool = number(data.candidate_count);
   $("summary").textContent = prefix + title + " · " + n + " of " + pool + " candidates · " + data.seconds.toFixed(2) + " s";
   $("summary").title = data.canonical_smiles;
   const alerts = [];
+  if (data.excluded_accessions?.length) alerts.push("Omitted from the list: " + data.excluded_accessions.join(", ") + ".");
   if (data.disconnected_input) alerts.push("This structure contains multiple fragments.");
   if (data.same_morgan2_as_reference) alerts.push("The reference contains an identical Morgan fingerprint. A close reference match can affect the order.");
   if (n < data.requested_targets) alerts.push("Only " + n + " candidates were retrieved.");
@@ -202,7 +227,8 @@ function table(data, name) {
     action.append(symbol);
     const {positive,weak} = referenceLanes(data,row);
     const sim = el("td",undefined,"sim");
-    if (positive.ligands) {
+    if (expanded) sim.textContent = number(row.broad_records);
+    else if (positive.ligands) {
       const bar = el("div",undefined,"meter"), m = el("meter");
       m.value = positive.similarity;
       m.setAttribute("aria-label","Mean active fingerprint similarity");
@@ -215,7 +241,7 @@ function table(data, name) {
     use.setAttribute("href","#chevron");
     svg.setAttribute("aria-hidden","true");
     svg.append(use); end.append(svg);
-    const shown = ["support-weighted","integrated"].includes(data.integration) ? row.score.toPrecision(3) : fixed(row.score);
+    const shown = ["support-weighted","integrated","expanded"].includes(data.integration) ? row.score.toPrecision(3) : fixed(row.score);
     tr.append(el("td",row.rank,"rank"),action,el("td",row.accession),el("td",shown,"number"),
               el("td",number(positive.ligands)+" / "+number(weak.ligands),"numeric-count"),sim,end);
     tr.addEventListener("click", () => {
@@ -227,7 +253,9 @@ function table(data, name) {
     body.append(tr);
   });
   document.querySelector(".scroll").scrollTop = 0;
-  $("interpretation").textContent = data.integration === "integrated" ?
+  $("interpretation").textContent = expanded ?
+    "Active and weak counts cover the selected endpoints. Broad records are additional ChEMBL associations. Scores rank targets for one molecule." :
+    data.integration === "integrated" ?
     "Counts and similarity use the paired Ki / Kd and IC50 libraries. Select a target to see both sources and the compact rank. Scores are relative to this molecule." :
     (data.model === "general" ? "Counts refer to Ki / Kd ligands." :
     "Counts refer to " + title + " ligands. Changing the target count can change the order.") +
@@ -273,6 +301,7 @@ async function run(initial = false) {
   state();
   try {
     const payload = {model: $("task").value, top_k: Number($("count").value)};
+    if (!$("exclude-wrap").hidden) payload.exclude = identifiers("exclude");
     if (batch) {
       payload.kind = "batch";
       const lines = $("batch-input").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
@@ -313,8 +342,17 @@ async function run(initial = false) {
 function installed(entries) {
   const container = $("installed");
   container.replaceChildren();
+  $("show-probes").hidden = !entries.expanded;
   for (const [key,v] of Object.entries(entries)) {
     const c = el("article");
+    if (key === "expanded") {
+      const a = v.eligible;
+      c.append(el("h3","Expanded model"),el("code",v.bundle),
+        el("p", "General " + number(a.general) + " · Affinity " + number(a.affinity) + " · Inhibition " + number(a.inhibition)),
+        el("p","Trained with ChEMBL 34 and BindingDB patent measurements through 2023. Only targets with supporting records are eligible."));
+      container.append(c);
+      continue;
+    }
     const note = key === "compact" ?
       "The compact model ranks candidates using affinity measurements and study evidence." :
       "The paired research model scores all 2,637 proteins. Of these, 646 have no direct ligand record in either library. Predictions for them are exploratory.";
@@ -362,6 +400,37 @@ $("examples").onchange = () => {
   if (v) { $("smiles").value = v; draw(); }
   changed();
   if (v && !busy && ready) run(true);
+};
+function identifiers(id) {
+  return $(id).value.split(/[,\s]+/).filter(Boolean);
+}
+$("exclude").oninput = changed;
+$("show-probes").onclick = () => $("probe-view").showModal();
+$("close-probes").onclick = () => $("probe-view").close();
+$("probe-form").oninput = () => $("probe-result").replaceChildren();
+$("probe-form").onsubmit = async (event) => {
+  event.preventDefault();
+  const holder = $("probe-result");
+  const panel = identifiers("probe-panel");
+  const fields = Array.from($("probe-form").elements);
+  const pct = x => (100*x).toFixed(1) + "%";
+  const name = x => x.symbol || x.accession;
+  const pair = {first:$("probe-a").value, second:$("probe-b").value, panel:panel.length ? panel : null};
+  fields.forEach(x => x.disabled = true);
+  holder.textContent = "Comparing aligned pockets…";
+  try {
+    const data = await request("/api/probes", pair);
+    const [a,b] = data.candidates.map(name);
+    holder.replaceChildren(el("h3","Pocket identity across " + number(data.eligible_probes) + " eligible assays"));
+    for (const r of data.probes) {
+      const row = el("p");
+      row.append(el("b",name(r) + " (" + r.accession + ")"),
+        document.createTextNode(" · " + pct(r.first_identity) + " with " + a + " and " + pct(r.second_identity) + " with " + b));
+      holder.append(row);
+    }
+    holder.append(el("p","These two assays favour opposite candidates by pocket identity. No binding measurement is inferred."));
+  } catch (ex) { holder.textContent = ex.message; }
+  finally { fields.forEach(x => x.disabled = false); }
 };
 $("count").oninput = changed;
 $("task").onchange = () => { changed(); updateTask(); };

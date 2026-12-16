@@ -122,10 +122,21 @@ def csv_text(rows: list[dict], transfer: bool) -> str:
             for response in ("positive", "weak")
             for field in ("ligands", "closest_id", "similarity")
         )
+    if rows and rows[0].get("integration") == "expanded":
+        names = [
+            "id", "bundle", "task", "parent_smiles", "rank", "symbol", "accession",
+            "chembl_target_id", "score", "affinity_mass", "inhibition_mass", "broad_mass",
+            "broad_records", "candidate_count", "candidate_universe_size", "integration",
+            "score_type", "reference_view", "disconnected_input", "excluded_accessions",
+        ]
+        names.extend(f"{source}_{endpoint}_{kind}" for source in ("chembl", "patent")
+                     for endpoint in ("affinity", "inhibition") for kind in ("active", "weak"))
     writer = csv.DictWriter(f, fieldnames=names, lineterminator="\n")
     writer.writeheader()
     for result in rows:
         common = {n: result[n] for n in names if n in result}
+        if "excluded_accessions" in common:
+            common["excluded_accessions"] = " ".join(common["excluded_accessions"])
         if common["id"].lstrip().startswith(("=", "+", "-", "@")):
             common["id"] = "'" + common["id"]
         for item in result["targets"]:
@@ -138,6 +149,7 @@ def _json(value) -> str:
 
 
 def run(argv, kind, resources, predictor_type):
+    expanded = kind == "expanded"
     transfer = kind == "transfer"
     general = kind == "general"
     parser = argparse.ArgumentParser(
@@ -194,6 +206,14 @@ def run(argv, kind, resources, predictor_type):
             choices=("affinity", "inhibition"),
             help="Rank by Ki/Kd affinity or IC50 inhibition evidence",
         )
+    if expanded:
+        query.add_argument("--task", choices=("general", "affinity", "inhibition"), default="general")
+        query.add_argument("--exclude", nargs="+", default=[], metavar="TARGET",
+                           help="Omit these known targets from each result")
+        probes = commands.add_parser("probes", help="Choose two contrasting kinase assays")
+        probes.add_argument("--model-dir", type=Path, help="Expanded model folder or AIGIS_EXPANDED_DIR")
+        probes.add_argument("--pair", nargs=2, required=True, metavar=("FIRST", "SECOND"))
+        probes.add_argument("--panel", nargs="+", help="Eligible assay targets, defaults to all covered kinases")
     args = parser.parse_args(argv)
     try:
         if args.command == "list":
@@ -209,6 +229,9 @@ def run(argv, kind, resources, predictor_type):
             )
         elif args.command == "verify":
             text = _json(resources.verify_model(args.model_dir))
+        elif args.command == "probes":
+            model = predictor_type(args.model_dir)
+            text = _json(model.probes(*args.pair, panel=args.panel))
         elif args.command == "install":
             text = _json(resources.install_model(args.archive, args.model_dir))
         else:
@@ -230,6 +253,8 @@ def run(argv, kind, resources, predictor_type):
             else:
                 predictor = predictor_type(args.model_dir)
             options = {"endpoint": args.endpoint} if transfer else {}
+            if expanded:
+                options = {"task": args.task, "exclude": args.exclude}
             results = predictor.predict_many(strings, top_k=args.top_k, **options)
             rows = [dict(id=i, **r) for i, r in zip(ids, results)]
             text = csv_text(rows, transfer) if args.format == "csv" else _json(rows)

@@ -43,6 +43,10 @@ The repository contains source code for the CPU inference algorithm and file dig
 
 The transfer archives combine ChEMBL-derived fingerprints and responses with numerical relationships from multiple protein resources. Before any redistribution, record the applicable versions, component terms and attribution for each source, including embeddings and structural inputs. Archive access and the rights to distribute derivative data or trained parameters are separate questions. The current bundle also includes fitted molecular classifiers and combination weights. This repository grants no access to these archives.
 
+## Expanded model and kinase panel
+
+The optional model uses filtered human ChEMBL 34 records, patent measurements curated by [BindingDB](https://doi.org/10.1093/nar/gkae1075) through 2023 and a separately prepared kinase pocket panel. The source distribution contains inference code and file digests only. It excludes weights, target counts by source, assay records, alignments and numerical pocket comparisons. Check the provenance and terms of each component before sharing any derived archive. The expanded Python dependencies are installed separately.
+
 ## Open fallback fonts
 
 The academic visual revision includes self-hosted Carlito Regular/Bold and Cousine Regular, under their exact SIL Open Font License 1.1 notices retained in `src/aigis/gui/static/fonts/` and copied to website assets. [FONT_ASSETS.md](FONT_ASSETS.md) records pinned upstream sources and file hashes. Calibri, Calibri Light and Consolas are local-only system font requests; no proprietary font files or glyph outlines are redistributed. These separate font licences do not assign a licence to AIGIS.

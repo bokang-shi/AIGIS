@@ -67,6 +67,9 @@ def workbench_csv(result, kind):
                                     'weak_penalty', 'integration', 'score_type', 'compact_candidate_count',
                                     'reference_view', 'paired_reference_view',
                                     'same_morgan2_as_reference', 'disconnected_input') if k in data}
+        if data.get('integration') == 'expanded':
+            meta.update(task=data['task'], parent_smiles=data['parent_smiles'],
+                        excluded_accessions=' '.join(data['excluded_accessions']))
         for target in data['results']:
             rows.append({'id': item['id'], **flatten(target), **meta})
     fields = list(dict.fromkeys(key for row in rows for key in row))
@@ -80,8 +83,8 @@ def workbench_csv(result, kind):
 
 
 def create_app(*, demo=False, reference=None, backend_factory=None, compact=None, transfer=None,
-               general_mode="auto"):
-    local = bool(compact or transfer)
+               general_mode="auto", expanded=None):
+    local = bool(compact or transfer or expanded)
     if local and (demo or reference or backend_factory):
         raise ValueError('Choose one GUI mode at a time.')
     app = Flask(__name__)
@@ -102,7 +105,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
                 backend = backend_factory()
             elif local:
                 from .workbench import WorkbenchBackend
-                backend = WorkbenchBackend(compact, transfer, general_mode)
+                backend = WorkbenchBackend(compact, transfer, general_mode, expanded=expanded)
             elif demo:
                 backend = DemoBackend()
             elif reference:
@@ -167,6 +170,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
             backend = holder['backend']
             model = data['model']
             k = data['top_k']
+            opts = {'exclude': data['exclude']} if data.get('exclude') else {}
             if kind == 'compare':
                 result = {m['id']: backend.predict(data['smiles'], m['id'], k)
                           for m in backend.models() if m['available']}
@@ -176,11 +180,11 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
                 result = []
                 for item in data['items']:
                     try:
-                        result.append({'id': item['id'], 'prediction': backend.predict(item['smiles'], model, k)})
+                        result.append({'id': item['id'], 'prediction': backend.predict(item['smiles'], model, k, **opts)})
                     except ValueError:
                         result.append({'id': item['id'], 'error': 'Invalid or unsupported SMILES string.'})
             else:
-                result = backend.predict(data['smiles'], model, k)
+                result = backend.predict(data['smiles'], model, k, **opts)
             with lock:
                 jobs[jobid].update(status='complete', result=result)
         except ValueError as error:
@@ -213,6 +217,20 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
         model = data.get('model', available[0])
         if model not in available:
             return jsonify(error='Model unavailable. Supply its compatible provider and trained artifacts separately.'), 422
+        if 'exclude' in data:
+            omitted = data['exclude']
+            if (not local or not isinstance(omitted, list) or len(omitted) > 2637 or
+                    any(not isinstance(k, str) or not 0 < len(k.strip()) <= 64 for k in omitted)):
+                return jsonify(error='Supply a list of known target identifiers.'), 400
+            if omitted:
+                predictor = holder['backend'].predictor
+                if not predictor.expanded or predictor._resolve(model)[0] is not predictor.expanded:
+                    return jsonify(error='Exclusions require an expanded task.'), 400
+                try:
+                    for identifier in omitted:
+                        predictor.expanded._resolve(identifier)
+                except ValueError as exc:
+                    return jsonify(error=str(exc)), 400
         def valid_smiles_string(x):
             return isinstance(x, str) and 0 < len(x.strip()) <= 4096
         if kind == 'batch':
@@ -244,6 +262,22 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
         with lock:
             result = dict(jobs[jobid]) if jobid in jobs else None
         return (jsonify(result), 200) if result else (jsonify(error='Job unavailable'), 404)
+
+    @app.post('/api/probes')
+    def select_probes():
+        if not expanded or not state['ready']:
+            return jsonify(error='Load the expanded bundle to compare kinases.'), 422
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(error='Supply two candidates and an optional list of available kinases.'), 400
+        panel = data.get('panel')
+        if panel is not None and (not isinstance(panel, list) or len(panel) > 424):
+            return jsonify(error='Provide a list of up to 424 kinase identifiers.'), 400
+        try:
+            planner = holder['backend'].predictor.expanded
+            return jsonify(planner.probes(data.get('first'), data.get('second'), panel=panel))
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
 
     @app.post('/api/structure')
     def structure():

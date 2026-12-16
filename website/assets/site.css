@@ -5,3 +5,33 @@
 @media(max-width:600px){.header-inner,main{padding-inline:20px}.site-header nav{gap:6px 18px}.site-header nav a{font-size:15px}.project-heading{grid-template-columns:1fr;position:relative;padding-top:25px;gap:0}.project-emblem{position:absolute;right:0;top:26px;width:84px;height:108px}.project-heading h1{font-size:62px;padding-right:95px;margin-bottom:18px}.project-name{font-size:22px;max-width:250px;min-height:56px;margin-bottom:19px}.project-description{font-size:18px;max-width:none}.project-meta{gap:5px 18px}.overview-grid{margin-top:25px;gap:24px}h2,.article h2{font-size:27px}.method-figure{padding:12px}.method-figure figcaption{font-size:14px}.quick-start{display:block;border-left:3px solid var(--sage);border-top:0;padding:0 0 0 18px}.quick-start h2{font-size:24px}.quick-start pre{font-size:14px}.use-grid{grid-template-columns:1fr;gap:14px}.application-section{margin-top:25px}.application-figure img{height:820px;object-fit:cover;object-position:center 55%}.article-head h1{font-size:36px}.lede{font-size:19px}.equations{grid-template-columns:1fr}.article .architecture{padding:8px}table{font-size:15px}.site-footer{display:block}.site-footer p{margin:0 0 10px}}
 /* Rendered refinement: the complete project name clears the tall shield on narrow screens. */
 @media(max-width:600px){.project-heading h1{margin-bottom:50px}.project-name{max-width:none;min-height:0}}
+
+#theme { font:inherit; color:var(--jade); background:none; border:0; padding:0;
+  text-decoration:underline; text-underline-offset:3px; }
+#theme[aria-pressed=true]::before { content:"[x] "; }
+@media screen {
+  html.terminal {
+    color-scheme:dark;
+    --porcelain:#0d1916; --panel:#14231f; --forest:#c9f5d0; --jade:#91ddb0;
+    --charcoal:#e1eee4; --muted:#adbfba; --celadon:#233931; --line:#3e594f;
+    --font-body:var(--font-technical); --font-interface:var(--font-technical);
+    --font-heading:var(--font-technical);
+  }
+  .terminal body { font-size:15px; overflow-wrap:anywhere; }
+  .terminal :is(.site-header,.skip,.method-figure,.application-figure,table,.callout,.equations) {
+    background:var(--panel);
+  }
+  .terminal :is(.project-emblem,.site-brand img,.method-figure picture,.method-figure img) {
+    background:#fff;
+  }
+  .terminal .site-header nav a { font-size:14px; }
+  .terminal :is(.source-link,.project-heading>*,.overview-grid>*,.equations>*) { min-width:0; }
+  .terminal .source-link { flex-shrink:0; }
+  .terminal table { font-size:14px; }
+  .terminal h1 { letter-spacing:normal; }
+  .terminal .site-footer p { line-height:2; }
+  .terminal .project-heading h1 { font-size:clamp(41px,6vw,70px); }
+}
+@media screen and (max-width:600px) {
+  .terminal .project-heading h1 { margin-bottom:76px; }
+}

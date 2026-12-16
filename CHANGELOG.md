@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0rc6 · 16 December 2026
+
+- Added optional CPU rankings trained with ChEMBL 34 and BindingDB patent data for General, Affinity and Inhibition. The original models keep their defaults and archives.
+- Added per-source counts, known-target exclusions and single and batch exports for the expanded model. The app, Python API and CLI also support selection of contrasting kinase assays from a supplied panel.
+- Added [installation and model switching](docs/expanded.md). Authorised archives are supplied separately. This research release makes no independent performance claim.
+
 ## 0.4.0rc5
 
 - General now considers all 2,637 indexed human proteins when a compact bundle and `transfer-fused34-01` are installed together. The two assay-specific tasks retain their original scoring methods.

@@ -1,6 +1,6 @@
 # Public distribution scope
 
-Version 0.4.0rc5 includes [integrated General](local-prediction.md#how-general-works), the [compact predictor](compact.md), [local browser app](local-prediction.md) and support-weighted transfer inference code. Model archives, reference measurements, numerical protein relationships and development predictions stay separate. An authorised model holder can use the browser, CLI and Python API. The synthetic GUI remains available without model files.
+Version 0.4.0rc6 includes [expanded prediction and pocket comparison](expanded.md), [integrated General](local-prediction.md#how-general-works), the [compact predictor](compact.md), [local browser app](local-prediction.md) and support-weighted transfer inference code. Model archives, reference measurements, numerical protein relationships and development predictions stay separate. An authorised model holder can use the browser, CLI and Python API. The synthetic GUI remains available without model files.
 
 Included: generic GUI/backend contracts, a public chemical-engine adapter, molecular input/rendering, tables, comparison, evidence and graph displays, batch/export, resource configuration, optional Flask dependencies, a localhost launcher, synthetic fixtures, a static project website and GitHub Actions workflows.
 
