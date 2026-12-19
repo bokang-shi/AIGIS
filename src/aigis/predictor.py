@@ -17,6 +17,7 @@ class TargetPredictor:
     and/or AIGIS_TRANSFER_DIR and AIGIS_EXPANDED_DIR. An expanded-only setup
     uses the regular task names. When combined with older bundles, choose
     expanded, expanded-affinity or expanded-inhibition explicitly.
+    Use task="fusion" with a fusion_dir or AIGIS_FUSION_DIR.
     With a compact and a fused paired bundle, General
     uses both. Pass general_mode="compact" to reproduce the compact ranking.
     """
@@ -28,15 +29,22 @@ class TargetPredictor:
         transfer_dir: str | Path | None = None,
         general_mode: str = "auto",
         expanded_dir: str | Path | None = None,
+        fusion_dir: str | Path | None = None,
     ):
         if general_mode not in ("auto", "compact", "integrated"):
             raise ValueError("general_mode must be auto, integrated or compact.")
-        if compact_dir is None and transfer_dir is None and expanded_dir is None:
+        if compact_dir is None and transfer_dir is None and expanded_dir is None and fusion_dir is None:
             compact_dir = os.environ.get("AIGIS_COMPACT_DIR")
             transfer_dir = os.environ.get("AIGIS_TRANSFER_DIR")
             expanded_dir = os.environ.get("AIGIS_EXPANDED_DIR")
-        if not compact_dir and not transfer_dir and not expanded_dir:
-            raise ValueError("Configure a compact, transfer or expanded model directory.")
+            fusion_dir = os.environ.get("AIGIS_FUSION_DIR")
+        if not any((compact_dir, transfer_dir, expanded_dir, fusion_dir)):
+            raise ValueError("Configure a compact, transfer, expanded or fusion model directory.")
+        self.fusion = None
+        if fusion_dir:
+            from .fusion import FusionPredictor
+
+            self.fusion = FusionPredictor(fusion_dir)
         self.expanded = None
         if expanded_dir:
             from .expanded import ExpandedPredictor
@@ -65,17 +73,22 @@ class TargetPredictor:
         standard = (("general",) if self.compact else ()) + (
             ("affinity", "inhibition") if self.transfer else ()
         )
-        if not self.expanded:
-            return standard
-        if not standard:
-            return ("general", "affinity", "inhibition")
-        return standard + ("expanded", "expanded-affinity", "expanded-inhibition")
+        if self.expanded:
+            if standard:
+                standard += ("expanded", "expanded-affinity", "expanded-inhibition")
+            else:
+                standard = ("general", "affinity", "inhibition")
+        return (("fusion",) if self.fusion else ()) + standard
 
     def _resolve(self, task, exclude=()):
         if task not in self.tasks:
             raise ValueError(
                 "Choose an installed task from " + ", ".join(self.tasks) + "."
             )
+        if task == "fusion":
+            if exclude:
+                raise ValueError("Exclusions require an expanded task.")
+            return self.fusion, {}
         if self.expanded and (task.startswith("expanded") or not (self.compact or self.transfer)):
             mode = "general" if task == "expanded" else task.removeprefix("expanded-")
             return self.expanded, {"task": mode, "exclude": exclude}

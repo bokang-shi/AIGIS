@@ -67,6 +67,8 @@ def workbench_csv(result, kind):
                                     'weak_penalty', 'integration', 'score_type', 'compact_candidate_count',
                                     'reference_view', 'paired_reference_view',
                                     'same_morgan2_as_reference', 'disconnected_input') if k in data}
+        if data.get('integration') == 'fusion':
+            meta.update(task=data['task'], parent_smiles=data['parent_smiles'])
         if data.get('integration') == 'expanded':
             meta.update(task=data['task'], parent_smiles=data['parent_smiles'],
                         excluded_accessions=' '.join(data['excluded_accessions']))
@@ -83,8 +85,8 @@ def workbench_csv(result, kind):
 
 
 def create_app(*, demo=False, reference=None, backend_factory=None, compact=None, transfer=None,
-               general_mode="auto", expanded=None):
-    local = bool(compact or transfer or expanded)
+               general_mode="auto", expanded=None, fusion=None):
+    local = bool(compact or transfer or expanded or fusion)
     if local and (demo or reference or backend_factory):
         raise ValueError('Choose one GUI mode at a time.')
     app = Flask(__name__)
@@ -105,7 +107,7 @@ def create_app(*, demo=False, reference=None, backend_factory=None, compact=None
                 backend = backend_factory()
             elif local:
                 from .workbench import WorkbenchBackend
-                backend = WorkbenchBackend(compact, transfer, general_mode, expanded=expanded)
+                backend = WorkbenchBackend(compact, transfer, general_mode, expanded=expanded, fusion=fusion)
             elif demo:
                 backend = DemoBackend()
             elif reference:

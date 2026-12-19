@@ -30,14 +30,20 @@ TASKS = {
 
 
 class WorkbenchBackend:
-    def __init__(self, compact=None, transfer=None, general_mode="auto", expanded=None):
+    def __init__(self, compact=None, transfer=None, general_mode="auto", expanded=None, fusion=None):
         self.predictor = TargetPredictor(
             compact_dir=compact, transfer_dir=transfer, general_mode=general_mode,
-            expanded_dir=expanded
+            expanded_dir=expanded, fusion_dir=fusion,
         )
 
     def models(self):
         tasks = TASKS.copy()
+        if self.predictor.fusion:
+            tasks["fusion"] = (
+                "Fusion",
+                "Fusion",
+                "Ranks candidates using broad associations, measured activity and similar ligands.",
+            )
         if self.predictor.general_mode == "integrated":
             tasks["general"] = (
                 "General target ranking",
@@ -61,6 +67,9 @@ class WorkbenchBackend:
 
     def resources(self):
         entries = {}
+        if self.predictor.fusion:
+            client = self.predictor.fusion
+            entries["fusion"] = dict(client.info, eligible=client.settings["eligible"])
         if self.predictor.compact:
             client = self.predictor.compact
             entries["compact"] = dict(

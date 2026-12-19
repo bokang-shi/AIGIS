@@ -21,10 +21,10 @@ def inputs(smiles):
         raise ValueError("Supply exactly one carbon-containing molecule.")
     parent = parents[0]
     if not 5 <= parent.GetNumHeavyAtoms() <= 110:
-        raise ValueError("The expanded model accepts 5 to 110 heavy atoms.")
+        raise ValueError("This model accepts 5 to 110 heavy atoms.")
     allowed = {1, 5, 6, 7, 8, 9, 14, 15, 16, 17, 33, 34, 35, 53}
     if any(a.GetAtomicNum() not in allowed for a in parent.GetAtoms()):
-        raise ValueError("The parent contains an element outside the expanded model's scope.")
+        raise ValueError("The parent contains an element outside this model's scope.")
     canonical = Chem.MolToSmiles(parent)
     bits = np.zeros((5, 2048), np.float32)
     for row, fp in zip(bits, fingerprints(canonical), strict=True):

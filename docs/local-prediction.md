@@ -1,6 +1,8 @@
 # Predict human protein targets locally
 
-Use this guide for AIGIS 0.4.0rc6 with authorised local model archives. Integrated General needs one compact archive and transfer-fused34-01. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).
+For the combined ranking in RC7, follow the [Fusion guide](fusion.md). Fusion can run on its own or alongside the original tasks.
+
+Use this guide for AIGIS 0.4.0rc7 with authorised local model archives. Integrated General needs one compact archive and transfer-fused34-01. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).
 
 The steps below reproduce the original three tasks. For ChEMBL and BindingDB rankings, target exclusions or kinase assay selection, see [the optional expanded model](expanded.md). You can install it alone or alongside these models.
 
@@ -17,7 +19,7 @@ aigis transfer verify --model-dir ./models/transfer
 aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
 ```
 
-For the wheel, replace the first line with `python -m pip install "./aigis-0.4.0rc6-py3-none-any.whl[gui,compact,transfer]"`. For a single archive omit the other model's install, verify and GUI argument. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
+For the wheel, replace the first line with `python -m pip install "./aigis-0.4.0rc7-py3-none-any.whl[gui,compact,transfer]"`. For a single archive omit the other model's install, verify and GUI argument. The compact model can also use the [compound-excluded development resource](compact.md). The folder name `general` is a convenience. Each bundle retains its original reference exclusions.
 
 The launcher binds to `127.0.0.1` on port 8770. If the browser does not open, go to `http://127.0.0.1:8770`. Use `--port 8771` if needed. Press Ctrl+C in the terminal to stop. Requests stay on this computer. The last 24 jobs are available in memory while the app runs. Export results you want to keep. Resources are checked on startup. A mismatch stops inference.
 
@@ -96,4 +98,4 @@ The CPU implementation reproduces the reduced precision of the trained layers us
 
 ## Testing the installation
 
-Run `python -m unittest discover -s tests -v` from the source tree with the GUI, compact, transfer, expanded and ML extras installed. To run the optional live checks set `AIGIS_TEST_MODEL_DIR` to the installed compact directory and `AIGIS_TEST_TRANSFER_DIR` to the installed transfer directory. The CLI also provides `aigis compact list`, `aigis transfer list` and `aigis expanded list`. These commands describe supported files without fetching them.
+Run `python -m unittest discover -s tests -v` from the source tree with the GUI, compact, transfer, expanded, fusion and ML extras installed. To run the optional live checks set `AIGIS_TEST_MODEL_DIR` to the installed compact directory and `AIGIS_TEST_TRANSFER_DIR` to the installed transfer directory. The CLI also provides `aigis compact list`, `aigis transfer list`, `aigis expanded list` and `aigis fusion list`. These commands describe supported files without fetching them. Set `AIGIS_TEST_FUSION_DIR` to run the Fusion test with its own archive.

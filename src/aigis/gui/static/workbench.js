@@ -54,7 +54,8 @@ function updateTask() {
   $("exclude-wrap").hidden = key !== "expanded";
   const eligible = key === "expanded" ? data.eligible[task] : data.eligible;
   $("task-note").textContent = model.description;
-  $("task-summary").textContent = model.kind + " model  ·  " + number(eligible) + " eligible human proteins";
+  $("task-summary").textContent = model.kind + " model  ·  " + number(eligible) +
+    (key === "fusion" ? " indexed human proteins" : " eligible human proteins");
 }
 function changed() {
   revision++;
@@ -108,6 +109,9 @@ function draw() {
   }, 220);
 }
 function referenceLanes(data, row) {
+  if (data.integration === "fusion") {
+    return {positive:{ligands:row.assay_active},weak:{ligands:row.assay_weak}};
+  }
   if (data.integration === "expanded") {
     const tasks = data.task === "general" ? ["affinity","inhibition"] : [data.task];
     const count = label => tasks.reduce((n, k) =>
@@ -145,7 +149,17 @@ function evidence(data, row, index) {
     field(label, matches, note);
   };
   let message;
-  if (data.integration === "expanded") {
+  if (data.integration === "fusion") {
+    field("Broad rank", row.broad_rank == null ? "No records" : number(row.broad_rank),
+      number(row.broad_records) + " reference associations");
+    field("General rank", number(row.general_rank), "Before combining the two rankings");
+    field("Measured activity", number(row.assay_active) + " / " + number(row.assay_weak),
+      "Active / weak endpoint records");
+    field("Closest match", fixed(row.closest_active), "Highest mean Dice for a positive record");
+    message = row.stage === "reranked" ?
+      "The broad model had a weight of " + (100 * row.broad_weight).toFixed(1) + "% in one part of the ranking. The final score also uses assay evidence and support for less studied proteins." :
+      "This protein falls outside the first 64 candidates. Its position follows the initial nomination order.";
+  } else if (data.integration === "expanded") {
     for (const [name, sourceLabel] of [["chembl","ChEMBL 34"],["patent","BindingDB patents"]]) {
       for (const [task, label] of [["affinity","Ki / Kd"], ["inhibition","IC50"]]) {
         const key = name + "_" + task;
@@ -203,10 +217,11 @@ function table(data, name) {
   const n = data.results.length;
   const prefix = name ? name + " · " : "";
   const expanded = data.integration === "expanded";
+  const fusion = data.integration === "fusion";
   const task = expanded ? data.task : data.model;
-  const title = (task === "general" ? "General" : task === "affinity" ? "Ki / Kd" : "IC50") +
+  const title = fusion ? "Fusion" : (task === "general" ? "General" : task === "affinity" ? "Ki / Kd" : "IC50") +
     (expanded ? " · expanded" : "");
-  $("last-heading").textContent = expanded ? "Broad records" : "Closest active";
+  $("last-heading").textContent = fusion ? "Closest match" : expanded ? "Broad records" : "Closest active";
   const pool = number(data.candidate_count);
   $("summary").textContent = prefix + title + " · " + n + " of " + pool + " candidates · " + data.seconds.toFixed(2) + " s";
   $("summary").title = data.canonical_smiles;
@@ -228,6 +243,7 @@ function table(data, name) {
     const {positive,weak} = referenceLanes(data,row);
     const sim = el("td",undefined,"sim");
     if (expanded) sim.textContent = number(row.broad_records);
+    else if (fusion) sim.textContent = fixed(row.closest_active);
     else if (positive.ligands) {
       const bar = el("div",undefined,"meter"), m = el("meter");
       m.value = positive.similarity;
@@ -241,7 +257,7 @@ function table(data, name) {
     use.setAttribute("href","#chevron");
     svg.setAttribute("aria-hidden","true");
     svg.append(use); end.append(svg);
-    const shown = ["support-weighted","integrated","expanded"].includes(data.integration) ? row.score.toPrecision(3) : fixed(row.score);
+    const shown = row.score == null ? "—" : ["support-weighted","integrated","expanded","fusion"].includes(data.integration) ? row.score.toPrecision(3) : fixed(row.score);
     tr.append(el("td",row.rank,"rank"),action,el("td",row.accession),el("td",shown,"number"),
               el("td",number(positive.ligands)+" / "+number(weak.ligands),"numeric-count"),sim,end);
     tr.addEventListener("click", () => {
@@ -253,7 +269,9 @@ function table(data, name) {
     body.append(tr);
   });
   document.querySelector(".scroll").scrollTop = 0;
-  $("interpretation").textContent = expanded ?
+  $("interpretation").textContent = fusion ?
+    "Counts include Ki, Kd and IC50 records. A close match can also come from broader ChEMBL associations. Select a protein to compare ranks." :
+    expanded ?
     "Active and weak counts cover the selected endpoints. Broad records are additional ChEMBL associations. Scores rank targets for one molecule." :
     data.integration === "integrated" ?
     "Counts and similarity use the paired Ki / Kd and IC50 libraries. Select a target to see both sources and the compact rank. Scores are relative to this molecule." :
@@ -345,6 +363,13 @@ function installed(entries) {
   $("show-probes").hidden = !entries.expanded;
   for (const [key,v] of Object.entries(entries)) {
     const c = el("article");
+    if (key === "fusion") {
+      c.append(el("h3","Fusion"),el("code",v.bundle),
+        el("p",number(v.eligible)+" indexed human proteins"),
+        el("p","Broad ChEMBL associations and measured activity from ChEMBL and BindingDB patents. The model reranks 64 candidates locally."));
+      container.append(c);
+      continue;
+    }
     if (key === "expanded") {
       const a = v.eligible;
       c.append(el("h3","Expanded model"),el("code",v.bundle),

@@ -122,6 +122,14 @@ def csv_text(rows: list[dict], transfer: bool) -> str:
             for response in ("positive", "weak")
             for field in ("ligands", "closest_id", "similarity")
         )
+    if rows and rows[0].get("integration") == "fusion":
+        names = [
+            "id", "bundle", "task", "parent_smiles", "rank", "symbol", "accession",
+            "chembl_target_id", "score", "stage", "broad_rank", "general_rank",
+            "closest_active", "broad_weight", "broad_records", "assay_active", "assay_weak",
+            "candidate_count", "candidate_universe_size", "integration",
+            "score_type", "reference_view", "disconnected_input",
+        ]
     if rows and rows[0].get("integration") == "expanded":
         names = [
             "id", "bundle", "task", "parent_smiles", "rank", "symbol", "accession",

@@ -8,6 +8,10 @@ from .config import PRESETS
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'fusion':
+        from .fusion import FusionPredictor, resources
+        from ._prediction_cli import run
+        return run(argv[1:], 'fusion', resources, FusionPredictor)
     if argv and argv[0] == 'expanded':
         from .expanded import ExpandedPredictor, resources
         from ._prediction_cli import run
@@ -38,6 +42,7 @@ def main(argv=None):
     info = commands.add_parser("index")
     info.add_argument("--reference", required=True)
     commands.add_parser("configurations")
+    commands.add_parser("fusion", help="Rank targets from broad and measured evidence")
     commands.add_parser("expanded", help="Optional ChEMBL and patent rankings and kinase probe selection")
     commands.add_parser("general", help="Integrated human target prediction from compact and paired models")
     commands.add_parser("compact", help="Pretrained CPU inference and compact model resources")

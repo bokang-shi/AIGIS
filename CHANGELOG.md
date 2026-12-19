@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0rc7 · 19 December 2026
+
+- Added [Fusion](docs/fusion.md) to the local app, command line and Python API. It considers 2,637 human proteins and reranks 64 candidates using broad associations, measured responses and evidence from related proteins.
+- Fusion exports each candidate’s two initial ranks, the strength of the closest ligand match, assay counts and the broad weight in the mixture. Candidates below position 64 keep their proposal order and have no fitted score.
+- The new model has its own offline archive. Previous models, commands and package tags remain available. Trained resources are supplied separately.
+
 ## 0.4.0rc6 · 16 December 2026
 
 - Added optional CPU rankings trained with ChEMBL 34 and BindingDB patent data for General, Affinity and Inhibition. The original models keep their defaults and archives.

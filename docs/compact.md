@@ -13,7 +13,7 @@ python -m pip install ".[compact]"
 aigis compact list
 ```
 
-If you received the release wheel, use `python -m pip install "./aigis-0.4.0rc6-py3-none-any.whl[compact]"` in place of the source install. The example script and test suite are included in the source distribution.
+If you received the release wheel, use `python -m pip install "./aigis-0.4.0rc7-py3-none-any.whl[compact]"` in place of the source install. The example script and test suite are included in the source distribution.
 
 ## Choose a reference
 

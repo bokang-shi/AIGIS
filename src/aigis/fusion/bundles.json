@@ -1,0 +1,39 @@
+{
+  "fusion-bg-01": {
+    "files": {
+      "B-bits.npy": "8fe7f6568897f39154bbd058e75beda89fe3eecfd6883158f21d49e662357fa2",
+      "B-counts.npy": "f5887af2347fa43942c4914db56767966d73c5b48fb5acd4f63fb5ad6612c46d",
+      "B.npz": "342696ba8e8507c182c62025d72922c8b6dc31b2250fea6d8ee6a24aaf9b76f8",
+      "C-bits.npy": "4b23dc1835c362b58f3f73519867f6fc40111f242a1849aa965273a0a5fd7698",
+      "C-counts.npy": "94781ee45261960667aed3e99a1fd1d03efbac8488e1fae50b1e5d7f00328cf0",
+      "C.npz": "3103d9dc9a4f608ef3460b3e1a02f0ed71311729cee568e6d9686a16884ef3b3",
+      "P23-bits.npy": "53323fcb29df2e180469a50abec0ff4fe69f4080464b936a70bc6e635fc08895",
+      "P23-counts.npy": "21edc9f890fefef31234c2280481533886baab37ae9c4e150b6240e321ee78d2",
+      "P23.npz": "9275ae5e474ed8bca33f6206c3a7557f880f16f91ad48790b94060498d7a64c3",
+      "W-bits.npy": "f715a728b9f8cdfd1abf608e0fd42db0af5c57b4eb2ee572d584f5fa2f535cfd",
+      "W-counts.npy": "c44850a5ecf40b60e0dcd0d696a803dd82b82a053fe7cdd53fdb9e9b580e1909",
+      "W.npz": "5315ed41101725d8cc2b9fb1c3d9e48bcce6d9414e3f8816927f199a100411bc",
+      "head-condition.txt": "8acca63cc64a938b0231037a57c9d1204a7db6d2bd7e043bef99b25a0da5dc45",
+      "head-lambda.txt": "dbd49edc29d8ecdaf3ca7f1cd2720e3a3241b5a58bcfd25d8f55afc3a2809103",
+      "head-teacher_general.txt": "1d41bd97c2828ea2877524eeb342ed8595a056716fb7e61b78980cae0172d86a",
+      "head-time_rank.txt": "1f7911ca4cd2c5404c7ede72359ad9553f4b13817a513908c5f15f582a617ad9",
+      "head-time_response.txt": "8f244879d014e01144ebd060f516b95213a2da44084597caeeff9cdc11144112",
+      "head-weak.txt": "ee54603597b5c5193e657fad90154867949e578924ec86703f0966a9d8848b2f",
+      "head-within.txt": "e6a5ee8be198dbb967623a27e94a034373b02bbbff75b91b597eab31c7248096",
+      "links.npz": "d500a5a205b96475f5e2fbc4660ef111e7689eb7b03bfb22ddea87dcbc37af04",
+      "member-0.npz": "179306fc1db044ee9caabdc88001d0fda24a196589bb020278abb5505bb5df05",
+      "member-1.npz": "525c43410b3b09bc3fd4b7040e5b56e11ccee656ee8ca13933c66aac42906134",
+      "member-2.npz": "5cd9ad5b3937e5c93300f4c311a160bd6b09ff090d0b2991626c767c4ee9ea79",
+      "settings.json": "63c3d07460242640e3eb49137f1e967ced274fbb3322f0c650111e42041fa8ad",
+      "targets.npz": "1543398f2abf1a100a6319e2fd0361b8c6e604c014a4a19812586932a120525d",
+      "wide-0.npz": "403a5a5833bee9ca509bad7ab31c46af742ac74ed8405535edcd702f8330477c",
+      "wide-1.npz": "5b9fb0dbbb1a22d3f97266f8893ea6e182799c8c3a224e2d113ef4253d4be6f9",
+      "wide-2.npz": "10d74e5da407cb08387a67d27876ae6e0b0b030e52691c92d41ad6ce0afae5e4",
+      "wide-3.npz": "a006fe522fc395653a9b0a592070b76514138b2a9ef588b0abdac4eddfe08d6d",
+      "wide-4.npz": "bb9c047e14a9ca7d83908be381bff51bc0dec20bc5d9b30621a9bf7e931ac4fe",
+      "wide-5.npz": "464527e768a1a878715bf19f9389ab2a060ad3eaea794f1a03f309a865dab0b1"
+    },
+    "unpacked_bytes": 3776648320,
+    "view": "broad34-assays-patent23"
+  }
+}

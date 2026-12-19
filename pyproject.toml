@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "0.4.0rc6"
+version = "0.4.0rc7"
 description = "AIGIS: modular research framework for chemical, biological and pharmacological target evidence"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -13,6 +13,7 @@ dependencies = ["numpy==1.26.4", "rdkit==2024.3.4"]
 
 [project.optional-dependencies]
 compact = ["scipy==1.17.1", "lightgbm==4.6.0", "threadpoolctl>=3.1,<4"]
+fusion = ["scipy==1.17.1", "lightgbm==4.6.0", "threadpoolctl>=3.1,<4"]
 expanded = ["scipy==1.17.1", "threadpoolctl>=3.1,<4"]
 transfer = ["scipy==1.17.1", "threadpoolctl>=3.1,<4"]
 gui = ["Flask>=3.1,<4"]
@@ -38,5 +39,6 @@ where = ["src"]
 "aigis.compact" = ["bundles.json"]
 "aigis.transfer" = ["bundles.json"]
 "aigis.expanded" = ["bundles.json"]
+"aigis.fusion" = ["bundles.json"]
 aigis = ["configs/*.json"]
 "aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "static/fonts/*/*.woff2", "static/fonts/*/OFL.txt", "demo/*.json", "demo/*.svg"]

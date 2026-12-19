@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install '.[gui,ml,compact,transfer,expanded]' build
+      - run: python -m pip install '.[gui,ml,compact,transfer,expanded,fusion]' build
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build_website.py
       - run: python scripts/check_website.py

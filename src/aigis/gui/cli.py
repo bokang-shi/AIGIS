@@ -15,6 +15,7 @@ def main(argv=None):
     source.add_argument('--config', type=Path, help='JSON with a reference path, relative to the JSON file')
     parser.add_argument('--compact', type=Path, help='Installed compact CPU model directory')
     parser.add_argument('--transfer', type=Path, help='Installed paired CPU model directory')
+    parser.add_argument('--fusion', type=Path, help='Installed Fusion CPU model directory')
     parser.add_argument('--expanded', type=Path, help='Installed optional expanded CPU model directory')
     parser.add_argument('--compact-general', action='store_true',
                         help='Use the original compact General ranking even with both bundles')
@@ -33,18 +34,19 @@ def main(argv=None):
             reference = (args.config.resolve().parent / value).resolve()
         except (OSError, ValueError, KeyError, TypeError) as error:
             parser.error('Invalid launch configuration: ' + str(error))
-    if (args.demo or reference) and (args.compact or args.transfer or args.expanded):
+    if (args.demo or reference) and (args.compact or args.transfer or args.expanded or args.fusion):
         parser.error('Choose local bundles, a separate reference or demo mode.')
-    if not args.demo and reference is None and not (args.compact or args.transfer or args.expanded):
+    if not args.demo and reference is None and not (args.compact or args.transfer or args.expanded or args.fusion):
         args.compact = os.environ.get('AIGIS_COMPACT_DIR')
         args.transfer = os.environ.get('AIGIS_TRANSFER_DIR')
+        args.fusion = os.environ.get('AIGIS_FUSION_DIR')
         args.expanded = os.environ.get('AIGIS_EXPANDED_DIR')
-        if not (args.compact or args.transfer or args.expanded):
-            parser.error('Supply --compact, --transfer, --expanded, --reference, --config or --demo.')
+        if not (args.compact or args.transfer or args.expanded or args.fusion):
+            parser.error('Supply --compact, --transfer, --expanded, --fusion, --reference, --config or --demo.')
     from .web import create_app
     if args.compact_general and not args.compact:
         parser.error('--compact-general requires an installed compact model.')
-    app = create_app(demo=args.demo, reference=reference, compact=args.compact, transfer=args.transfer, expanded=args.expanded,
+    app = create_app(demo=args.demo, reference=reference, compact=args.compact, transfer=args.transfer, expanded=args.expanded, fusion=args.fusion,
                      general_mode='compact' if args.compact_general else 'auto')
     if args.open_browser:
         threading.Timer(1, lambda: webbrowser.open(f'http://127.0.0.1:{args.port}/')).start()
