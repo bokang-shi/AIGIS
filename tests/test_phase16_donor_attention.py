@@ -72,3 +72,23 @@ class TestAttention(unittest.TestCase):
             y = apply_attention(net, args, self.fields, mu, sd, batch=4)
             self.assertTrue(torch.isfinite(x).all())
             torch.testing.assert_close(x, y, atol=1.0e-5, rtol=1.0e-5)
+
+    def test_linear_control(self):
+        args = (self.x, self.b, self.logit, self.scales)
+        idx = torch.arange(11)
+        net, mu, sd = fit_preference(
+            args,
+            self.fields,
+            idx.numpy() % 2,
+            idx.numpy() // 3,
+            idx.numpy() % 3,
+            steps=2,
+            hidden=0,
+            population=0.65,
+            preference=0.20,
+            penalty=0.035,
+        )
+        self.assertEqual(sum(p.numel() for p in net.parameters()), 16 * 47)
+        self.assertTrue(
+            torch.isfinite(apply_attention(net, args, self.fields, mu, sd)).all()
+        )

@@ -140,3 +140,28 @@ molecule and protein exclusions when constructing their features.
 These modules are separate research components. Running the series predictor
 above does not automatically enable them. The tests under
 `tests/test_phase16_*.py` contain small synthetic examples.
+
+### Target sets and biological transfer
+
+Fit `profile_kernel.GlobalKernel.learn` once per permitted reference split.
+It takes a sparse binary ligand-by-protein matrix and batches of row indices
+and packed fingerprint bytes. The two global searches use a centred cosine
+score and a bit frequency ratio. `extend` keeps the local nominations and
+adds candidates from both searches. Apply the final prediction budget after
+reranking this union.
+
+The size-conditioned model learns how to distribute probability over
+unordered target sets. `profile_size_fit` learns the relative target scores.
+`profile_distribution` models how many records a molecule may have.
+`profile_size_order.moments` combines the two. The actual number of records
+for a query is never an inference input. For an extra evidence channel,
+`profile_reweight.fit` learns the adjustment on held training predictions.
+Its joint setting updates the probabilities of the latent states as well as
+the targets within each state.
+
+For related proteins, `exchange.Exchange` pairs reference compounds with
+opposite preferences. The optional PyTorch `contrast_reader.Reader` learns
+how strongly to weight their differences. `programme_model.ProgrammeModel`
+separates the probability that a target was measured from the response
+conditional on measurement. Its reference protein axis must stay in the
+same order during fitting and prediction.

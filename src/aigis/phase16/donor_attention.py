@@ -141,6 +141,8 @@ def fit_preference(
     population=0.25,
     preference=0.58,
     penalty=0.02,
+    hidden=16,
+    draw_steps=None,
 ):
     """Fit the candidate-dependent extension on permitted reference rows only.
 
@@ -156,13 +158,17 @@ def fit_preference(
 
     x, s, logit, sd = inputs
     device = x.device
+    if draw_steps is None:
+        draw_steps = steps
     if (
         steps < 1
+        or draw_steps < steps
+        or hidden < 0
         or min(population, preference, 1.0 - population - preference, penalty) < 0
     ):
         raise ValueError("Invalid loss proportions or update count.")
     torch.manual_seed(seed)
-    net = DonorAttention(x.size(1)).to(device)
+    net = DonorAttention(x.size(1), hidden=hidden).to(device)
     optimiser = torch.optim.AdamW(
         net.parameters(), lr=0.012, weight_decay=0.016, fused=device.type == "cuda"
     )
@@ -172,16 +178,18 @@ def fit_preference(
     p = torch.sigmoid(logit)
     previous = p * s[:, 0] + (1.0 - p) * s[:, 1]
     n, k = 768, 224
-    rows = [torch.randint(0, len(x), (steps, n), device=device)]
+    rows = [torch.randint(0, len(x), (draw_steps, n), device=device)]
     for axis in (molecule, protein):
         pairs = _pairs(np.asarray(axis), labels)
         if pairs is None:
             raise ValueError("Both compound and receptor labels need mixed groups.")
         a, b, mass = pairs
         w = torch.as_tensor(mass, device=device, dtype=torch.float32)
-        j = torch.multinomial(w, steps * k, replacement=True).reshape(steps, k)
+        j = torch.multinomial(w, draw_steps * k, replacement=True).reshape(
+            draw_steps, k
+        )
         rows.extend(torch.as_tensor(v, device=device)[j] for v in (a, b))
-    for q in torch.cat(rows, dim=1):
+    for q in torch.cat(rows, dim=1)[:steps]:
         optimiser.zero_grad(set_to_none=True)
         subset = [tuple(a[q] for a in row) for row in panels]
         value, _ = net(x[q], s[q], logit[q], subset, sd)
