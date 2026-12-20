@@ -41,6 +41,29 @@ for row in one["targets"]:
 
 The series spans the entire input to one call. `batch_size` controls encoding memory. It does not define the scientific series. Neighbour search compares all pairs in blocks.
 
+## Optional historical and multi-step evidence
+
+Use `HistorySeriesPredictor` when the labelled reference library is available and eligible. It runs the fitted Phase XV `specific_witness` rule on each molecule. Up to 14 additional targets come from the reference library. An explicit series can add another 24 targets, for at most 70 nominees. Independent inference uses the original historical rule, including its dose ordering.
+
+```python
+from aigis.phase16 import HistorySeriesPredictor, Transfer
+
+p = HistorySeriesPredictor(
+    os.environ["AIGIS_ROOT"],
+    native=os.environ["AIGIS_NATIVE"],
+    nomination_python=os.environ["AIGIS_NOMINATION_PYTHON"],
+    series_native=os.environ["AIGIS_SERIES_NATIVE"],
+    heads=os.environ["AIGIS_SERIES_HEADS"],
+    witness_dir=os.environ["AIGIS_WITNESS"],
+    history_policy=os.environ["AIGIS_HISTORY_POLICY"],
+    transfer=Transfer(horizon=48, response=3.0),
+)
+```
+
+`AIGIS_WITNESS` points to the private fitted witness directory. The separate policy JSON needs `version` 1, `anchor` set to `specific_witness`, `coeff` as the two rows of 32 fitted history-series coefficients and `dose` as a nonnegative number. A training library must exclude the held molecules, study groups and date ranges required by the comparison.
+
+The optional `transfer` argument works with either predictor. Leave it out for direct-neighbour scoring. When supplied, it changes only `predict_series`. It propagates predictions through a sparse graph of related molecules. Edge strengths use molecular similarity, predicted common series membership and overlap of the local neighbourhoods. Repeated multiplication removes paths ending at the starting fingerprint and retains up to 160 destinations per row. The algorithm reads fixed donor predictions throughout. A second term uses the difference between predicted active and weak evidence divided by their sum plus a positive smoothing constant. Set `response=0` to remove this term. Setting `confidence="dense"` reduces the contribution from poorly supported neighbourhoods. The horizon counts graph steps, not targets, compounds or training epochs.
+
 ## Fitting the additional heads
 
 Use `aigis.phase16.training.fit_receivers` and `fit_edges` with cross-fitted backbone predictions on the historical training rows. The receivers use the 32 candidates per row and historical protein support counts. Provide separate disjoint sparse positive and weak matrices aligned to the 2,637-column human index. Unmeasured pairs have neither entry. The edge fit additionally takes packed fingerprints (five rows of 256 bytes per compound), grouping labels, a complete 48-neighbour training graph and the compiled `SeriesKernel`. Form graphs wholly within the eligible partitions. The component label supplies training supervision only. Never build a training graph through evaluation compounds.

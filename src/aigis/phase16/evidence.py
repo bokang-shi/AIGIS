@@ -231,8 +231,13 @@ def contrasts(ids, z, graphs):
 
 
 def series_design(z, aug, ref, graph, probs, delta, graphs, kernel):
-    ids = z["ids"]
-    base = np.stack([z["prior"], z["initial"]], -1)
+    with_history = "history_ids" in z
+    ids = z["history_ids"] if with_history else z["ids"]
+    base = (
+        z["history_logits"]
+        if with_history
+        else np.stack([z["prior"], z["initial"]], -1)
+    )
     n, b = aug.shape
     s = ids.shape[1]
     f = np.zeros((n, b, 32), "f")
@@ -250,7 +255,7 @@ def series_design(z, aug, ref, graph, probs, delta, graphs, kernel):
     put(0, "admit", pad0[:, :, 0], 100.0)
     put(1, "rank", pad0[:, :, 1], 100.0)
     put(2, "extra", np.broadcast_to(np.arange(b) >= s, aug.shape))
-    mag = 420.0
+    mag = 45.0 if with_history else 420.0
     e = kernel.message(aug, ref, graph, probs["measure"], mass=mag, gate="sqrt")
     # Two laws of transfer. Conditional activity and co-measurement lead to different profiles.
     v = probs["risk"]
@@ -276,7 +281,7 @@ def series_design(z, aug, ref, graph, probs, delta, graphs, kernel):
         ["purity", "risk", "switch", "active", "observed", "other", "xe", "leader"]
     ):
         put(k + 15, key, delta[key])
-    put(23, "response", z["measured"])
+    put(23, "response", z["history_response"] if with_history else z["measured"])
     put(24, "paper", lit * e[:, :, 1])
     put(25, "concentration", e[:, :, 1] ** 2 * 0.25)
     if graphs is not None:

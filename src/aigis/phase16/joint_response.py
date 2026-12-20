@@ -194,7 +194,12 @@ def rdkit_descriptors(smiles: str):
 
 
 def chemical_kernel(
-    ligands: Ligands, source_ids, query_ids=None, descriptor_weight=0.32
+    ligands: Ligands,
+    source_ids,
+    query_ids=None,
+    descriptor_weight=0.32,
+    autocorrelation_fraction=0.65,
+    radial_scale=1.0,
 ):
     """Drug similarities against unique sorted source molecule IDs.
 
@@ -203,8 +208,13 @@ def chemical_kernel(
     """
     r = np.unique(np.asarray(source_ids, dtype=int))
     q = r if query_ids is None else np.asarray(query_ids, dtype=int)
-    if not 0.0 <= descriptor_weight <= 1.0:
-        raise ValueError("descriptor_weight must lie in [0, 1]")
+    if (
+        not 0.0 <= descriptor_weight <= 1.0
+        or not 0.0 <= autocorrelation_fraction <= 1.0
+        or radial_scale <= 0.0
+        or not len(r)
+    ):
+        raise ValueError("Invalid reference set, kernel weight or radial scale")
     total = np.zeros((len(q), len(r)), dtype=float)
     for j in range(5):
         view = ligands.fingerprints[:, j]
@@ -217,15 +227,22 @@ def chemical_kernel(
     total += 0.23 * 0.56 * _rbf(p[q], p[r])
     total += 0.23 * 0.44 * _tanimoto(ligands.maccs[q], ligands.maccs[r])
     total *= 1.0 - descriptor_weight
-    for view, weight in ((ligands.autocorrelation, 0.65), (ligands.atom_summary, 0.35)):
+    for view, weight in (
+        (ligands.autocorrelation, autocorrelation_fraction),
+        (ligands.atom_summary, 1.0 - autocorrelation_fraction),
+    ):
         v = _standardize(view, r, 5.0)
-        total += descriptor_weight * weight * _rbf(v[q], v[r])
+        total += descriptor_weight * weight * _rbf(v[q], v[r]) ** radial_scale
     return total
 
 
 def _signature(regions, mode):
     z = _unit(regions)
-    z = _unit(z - z.mean(0))
+    deviation = z - z.mean(0)
+    z = _unit(deviation)
+    if mode == "adaptive":
+        size = np.linalg.norm(deviation, axis=1, keepdims=True)
+        z = z / np.sqrt(np.clip(size / (size.mean() + 1.0e-5), 0.12, 8.0))
     left, right = np.zeros_like(z), np.zeros_like(z)
     bands = [(1, 1.0)] if mode == "adjacent" else [(1, 1.0), (2, 0.5), (4, 0.25)]
     for gap, weight in bands:
@@ -237,7 +254,9 @@ def _signature(regions, mode):
     return z, right - left
 
 
-def directional_kernel(regions: Sequence[np.ndarray]):
+def directional_kernel(
+    regions: Sequence[np.ndarray], *, adaptive_weight=0.0, octave_only=False
+):
     """Compare ordered regional protein embeddings without forming huge outer products.
 
     A protein is represented by consecutive region vectors, for example
@@ -247,7 +266,18 @@ def directional_kernel(regions: Sequence[np.ndarray]):
     """
     n = len(regions)
     result = np.zeros((n, n), dtype=float)
-    for mode, weight in (("octave", 0.66), ("adjacent", 0.18), ("tangent", 0.16)):
+    if not 0.0 <= adaptive_weight <= 1.0:
+        raise ValueError("adaptive_weight must lie in [0, 1]")
+    modes = (
+        [("octave", 1.0)]
+        if octave_only
+        else [("octave", 0.66), ("adjacent", 0.18), ("tangent", 0.16)]
+    )
+    modes = [(name, w * (1.0 - adaptive_weight)) for name, w in modes]
+    modes.append(("adaptive", adaptive_weight))
+    for mode, weight in modes:
+        if not weight:
+            continue
         terms = [_signature(z, mode) for z in regions]
         table = np.empty((n, n), dtype=float)
         for j, (u, v) in enumerate(terms):
@@ -260,6 +290,21 @@ def directional_kernel(regions: Sequence[np.ndarray]):
         norm[ok] = 1.0 / np.sqrt(scale[ok])
         result += weight * table * norm[:, None] * norm[None, :]
     return result
+
+
+def regional_means(states):
+    """Pool one vector per residue into consecutive regions near 24 residues.
+
+    Supply residue states after overlap averaging and special-token removal.
+    """
+    v = np.asarray(states, dtype=np.float64)
+    if v.ndim != 2 or not len(v):
+        raise ValueError("Expected a non-empty residue-by-feature matrix")
+    n = max(1, round(len(v) / 24))
+    group = np.arange(len(v)) * n // len(v)
+    out = np.zeros((n, v.shape[1]), dtype=np.float64)
+    np.add.at(out, group, v)
+    return out / np.bincount(group)[:, None]
 
 
 @dataclass(frozen=True)
@@ -291,6 +336,88 @@ class Posterior:
             out[sl] = kernel @ self.beta + self.intercept
         return out
 
+    def counterfactual(
+        self,
+        drug_similarity,
+        protein_similarity,
+        drug_kernel,
+        protein_kernel,
+        drug_clusters,
+        protein_clusters,
+        *,
+        batch=192,
+    ):
+        """Compare each pair with training-entity replacements of either endpoint.
+
+        Clusters and training kernels follow the sorted ID order in this object.
+        No other test pairs are used. An intercept common to all pairs is
+        removed to keep the decomposition independent of the outcome mean.
+        """
+        x = np.asarray(drug_similarity)
+        p = np.asarray(protein_similarity)
+        d, t = len(self.drug_ids), len(self.protein_ids)
+        if (
+            x.ndim != 2
+            or p.ndim != 2
+            or len(x) != len(p)
+            or x.shape[1] != d
+            or p.shape[1] != t
+            or batch < 1
+        ):
+            raise ValueError("Expected query-to-source kernel matrices")
+        U, V = np.asarray(drug_kernel), np.asarray(protein_kernel)
+        if U.shape != (d, d) or V.shape != (t, t):
+            raise ValueError("Incorrect training kernel shape")
+        if len(drug_clusters) != d or len(protein_clusters) != t:
+            raise ValueError("Incorrect source cluster vector length")
+        A = np.zeros((d, t), dtype=self.beta.dtype)
+        np.add.at(A, (self.rows_drug, self.rows_protein), self.beta)
+        scores = {}
+        for start in range(0, len(x), batch):
+            sl = slice(start, start + batch)
+            F, P = x[sl], p[sl]
+            W = F @ A
+            direct = np.sum(W * P, axis=1)
+            values = {"f": direct}
+            for side, refs, obs, cluster in (
+                ("ligand", F, (P @ A.T) @ U, drug_clusters),
+                ("protein", P, W @ V, protein_clusters),
+            ):
+                values.update(_statistics(side, direct, refs, obs, cluster))
+            for key, value in values.items():
+                scores.setdefault(key, np.zeros(len(x)))[sl] = value
+        return scores
+
+
+def _statistics(side, direct, similarity, values, cluster):
+    from scipy.special import logsumexp, softmax
+
+    _, index, counts = np.unique(cluster, return_inverse=True, return_counts=True)
+    mass = 1.0 / counts[index]
+    mass /= mass.sum()
+    mean = values @ mass
+    sd = np.sqrt(np.clip(((values - mean[:, None]) ** 2) @ mass, 0.00000025, None))
+    output = {
+        "global": values.mean(1),
+        "balanced": mean,
+        "std": sd,
+        "max": values.max(1),
+        "min": values.min(1),
+        "distance": similarity.max(1),
+        "density": similarity.mean(1),
+        "exposure": logsumexp(12.0 * similarity, axis=1) - np.log(len(cluster)),
+        "high": np.quantile(values, 0.95, axis=1),
+        "low": np.quantile(values, 0.05, axis=1),
+        "rank": (values < direct[:, None]) @ mass,
+        "delta": direct - mean,
+        "z": (direct - mean) / (0.045 + sd),
+        "signal": direct / (0.045 + sd),
+    }
+    for name, scale in (("distant", -5.0), ("local", 7.0), ("near", 28.0)):
+        weights = softmax(scale * similarity + np.log(mass), axis=1)
+        output[name] = (values * weights).sum(1)
+    return {side + "_" + k: v for k, v in output.items()}
+
 
 def fit(
     drug,
@@ -303,6 +430,7 @@ def fit(
     drug_correction=0.60,
     protein_correction=0.40,
     nuisance=0.30,
+    protein_nuisance=0.0,
     ridge=0.002,
     batch=320,
     dtype=np.float64,
@@ -324,6 +452,7 @@ def fit(
         or ridge <= 0
         or shrinkage < 0
         or nuisance < 0
+        or protein_nuisance < 0
         or batch < 1
     ):
         raise ValueError("Invalid training data or regularisation")
@@ -340,6 +469,8 @@ def fit(
         sl = slice(j, j + batch)
         block = X[d[sl, None], d] * T[p[sl, None], p]
         block += (d[sl, None] == d) * (nuisance / n_d[d])
+        if protein_nuisance:
+            block += (p[sl, None] == p) * (protein_nuisance / n_p[p])
         covariance[sl] = block
     covariance.flat[:: n + 1] += ridge
     factor = cho_factor(covariance.T, lower=True, overwrite_a=True)

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 
-def selected_features(packet, primary, fingerprints):
+def selected_features(packet, primary, fingerprints, witness=None):
     """Recover the two rankers' common 32 anchored candidates before any peer input."""
     from ..phase15._stack.development import response_inputs
     from ..phase15.witness.history import Candidates
@@ -22,6 +22,10 @@ def selected_features(packet, primary, fingerprints):
             [inputs["dist" + k] for k in ("B", "C", "P23", "W")]
         ).astype("f"),
     )
+    if witness is not None:
+        from .historical import history_features
+
+        z.update(history_features(table, witness))
     return z
 
 
@@ -41,6 +45,7 @@ class SeriesPredictor:
         nomination_python,
         series_native=None,
         w_cache=None,
+        transfer=None,
         device="cuda:0",
         threads=2,
     ):
@@ -63,9 +68,10 @@ class SeriesPredictor:
             raise RuntimeError("The full molecular stack needs CUDA")
         if self.device.index is None:
             self.device = torch.device("cuda", torch.cuda.current_device())
+        self.witness = None
         self.axis = catalogue(self.root)
         self.heads = EvidenceModel(
-            Path(heads), series_native or native, threads=threads
+            Path(heads), series_native or native, threads=threads, transfer=transfer
         )
         with torch.cuda.device(self.device), matmul("high"):
             self.encoder = molecular.MolecularEngine(
@@ -93,7 +99,7 @@ class SeriesPredictor:
             packet, primary = self.stack.rank(
                 m, q, t, h, data, evidence, bio, mol, development=True
             )
-            selected = selected_features(packet, primary, five)
+            selected = selected_features(packet, primary, five, self.witness)
             return (
                 selected,
                 five,
@@ -176,3 +182,27 @@ class SeriesPredictor:
     def predict_series(self, smiles, *, batch_size=128):
         """Predictions depend on the entire supplied series, independent of encoding chunks."""
         yield from self._predict(self._blocks(smiles, batch_size), True)
+
+
+class HistorySeriesPredictor(SeriesPredictor):
+    """Use the fitted historical reference library for both individual and series inputs.
+
+    For a single structure this follows specific_witness exactly. Series inference adds
+    up to 24 candidates from peer predictions and uses a separately fitted history policy.
+    """
+
+    def __init__(self, root, *, history_policy, witness_dir=None, **options):
+        from .historical import read_policy
+
+        coeff, beta = read_policy(history_policy)
+        super().__init__(root, **options)
+
+        from ..phase15._stack.nominations import top14
+        from ..phase15.witness import Witness
+
+        self.witness = Witness(
+            self.root, device=self.device, directory=witness_dir, supply=top14
+        )
+        self.heads.use_history = True
+        self.heads.weights["series"] = coeff
+        self.heads.dose.update(single=5.0, series=beta)
