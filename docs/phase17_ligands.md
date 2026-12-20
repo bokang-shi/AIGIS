@@ -1,0 +1,99 @@
+# Local chemical support for candidate ranking
+
+These routines take structure-derived neighbours and training annotations as inputs. No examples of proprietary structures or fitted parameters are included. The caller supplies aligned training banks, reference annotations and query encodings. The fitting subdirectory includes the first-stage molecular experts, 64-target retrieval, calibration and masked-set training. The kernel and block deletion routines also work independently of the neural model.
+
+## Build and test
+
+Use the supported project Python version, NumPy, SciPy, PyTorch and LightGBM. For GCC on Linux, compile from the repository root and put the shared libraries in a fresh temporary directory. OpenMP is optional.
+
+~~~sh
+src=src/aigis/phase17/ligands
+lib=$(mktemp -d)
+g++ -O3 -std=c++17 -fPIC -shared -fopenmp "$src/gram17.cpp" -o "$lib/gram17.so"
+g++ -O3 -std=c++17 -fPIC -shared "$src/projection17.cpp" -o "$lib/projection17.so"
+g++ -O3 -std=c++17 -fPIC -shared "$src/conditional17.cpp" -o "$lib/conditional17.so"
+g++ -O3 -std=c++17 -fPIC -shared -fopenmp "$src/fitting/search.cpp" -o "$lib/search17.so"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export SEARCH17_LIBRARY="$lib/search17.so"
+export GRAM17_LIBRARY="$lib/gram17.so"
+export PROJECTION17_LIBRARY="$lib/projection17.so"
+export RESPONSE17_LIBRARY="$lib/conditional17.so"
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_phase17_ligands*.py' -v
+~~~
+
+For MinGW on Windows use DLL filenames and set the four library variables to their full paths. The tests use generated arrays and compare the block operation with direct matrix solves. Avoid CPU-specific optimisation flags when distributing compiled libraries.
+
+## A portable feature calculation
+
+For N queries, D candidate ligands and T target hypotheses, supply uint8 packed query fingerprints q [N,5,256], reference fingerprints x [N,D,5,256], donor IDs ids [N,D], and a binary array A [N,D,T] indicating which ligands are annotated active at each target. All donors must be eligible under the intended training policy. If the same ligand occurs in both retrieval lists its first occurrence is used for the local solve.
+
+~~~python
+import os
+import numpy as np
+from aigis.phase17.ligands.support17 import Gram, unique, weights
+from aigis.phase17.ligands.projection17 import Projection
+
+def project(q, x, ids, A):
+    fingerprint = Gram(os.environ["GRAM17_LIBRARY"], threads=1)
+    deletion = Projection(os.environ["PROJECTION17_LIBRARY"])
+    g = fingerprint(np.concatenate((q[:, None], x), axis=1))
+    keep = unique(ids)
+    dual, residual = weights(g, keep)
+    fields = deletion(g, A, keep)
+    return dual, residual, fields
+~~~
+
+The current model takes the first 96 neighbours by mean Dice and 48 more from a search restricted to ligands with at least five recorded targets. A batch of 24–64 queries keeps peak memory modest. The C++ routines accept at most 511 reference ligands per query.
+
+**What the fields mean.** For each ligand pair, average the binary Dice coefficient over the five fingerprints. Raise entries to power 2 or 8. Call the resulting query-to-donor vector k, the donor matrix K and the regularised matrix G = K + λI. The two λ values are 0.12 and 0.08. Let B = inverse(G) and a = Bk. For a candidate target t, S is the set of observed active training ligands for t. Each power produces eight fields.
+
+1. Chemical support using S alone, k[S]ᵀ inverse(G[S,S]) k[S].
+2. Support lost after removing all of S, a[S]ᵀ inverse(B[S,S]) a[S].
+3. Support from S beyond its single strongest member.
+4. Log determinant of G[S,S] plus log determinant of B[S,S].
+5. Sum of the individual deletion costs a[i]²/B[i,i] over S.
+6. Log of one plus the joint deletion cost divided by residual kernel variance.
+7. Joint deletion cost divided by support from S alone.
+8. Joint cost minus the summed individual costs.
+
+A high value in field 1 means S contains relevant chemistry. A low value in field 2 means the other eligible donors could largely account for it as well. These fields capture redundancy. They do not imply experimental validation. A tree learner can take all 16 fields directly. The neural model uses the asinh scaling in added17.coverage.
+
+**Measured contrasts.** conditional17.Interpolate takes a second Gram matrix, active and weak flags of shape [N,D,T] and a training-only smoothed active fraction of shape [N,T]. Both-zero flags mean unobserved. For each target the solve uses only its active and weak measurements. Preserve duplicate removal before passing a measurement bank. The result has shape [N,T,12].
+
+**Profile inference.** geometry17.retrieve streams fitted embedding views through a caller-supplied reference reader. query17.MoleculePanel and query17.Responses specify all array shapes for the two profiles. Passing trusted fitted payloads to query17.member reconstructs the corresponding network. query17.order averages the four marginal probabilities and applies a 50% update to standardised admission and display scores. The secondary conditional gate is available with policy='conditional'. profile_kernel17.loss implements the masked-set objective. This package has no blind labels, hard-coded assay names or reference data and does not download any resources.
+
+## Training the complete mixed-catalogue predictor
+
+The public entry point is aigis.phase17.ligands.fitting.pipeline. The runnable example test_phase17_ligands_fitting.StaticTests.test_full_calibration_and_inference generates small arrays, replaces only the four large first-stage logit networks with deterministic fixtures and fits all three committee heads and four profile replicas before ranking new queries. The supporting tests check the nearest-neighbour scan, learned representation geometry and positive-set loss separately.
+
+**Inputs.** References use a canonical sorted binary CSR active-association matrix. Keep training ligands in the same order as their packed uint8 matrix [n, 5, 256]. Each 2,048-bit row is packed little-endian. In order, the RDKit views are radius-2 Morgan, radius-2 feature Morgan, RDKit paths up to length 6, atom pairs with chirality and topological torsions with chirality. A supplementary bank has separate active and weak CSR indicators and its own fingerprints. Both banks share the target axis. Remove evaluation structures, co-reports and disallowed sources before fitting. Optional per-query masks exclude additional co-reports during supplementary retrieval.
+
+Reference embeddings are callbacks mapping an array of zero-based ligand rows to frozen graph and text activations. Supply their matching probe vectors. All-zero vectors indicate an unavailable ligand embedding. The two graph and text views use CheMeleon and MoLFormer activations respectively. Their pretrained weights, chemical data and protein annotations are external inputs. For biological transfer use a target-to-protein position vector, with -1 for unmapped entries, and aligned, zero-diagonal matrices named seq, family, mf, pathway, physical and esm in that order. Unmapped targets may still be retrieved from ligand evidence.
+
+**Procedure.** First fit experts on historical molecules. Then construct their held-chemistry calibration slates and fit the final ranking heads. The inputs named y_cal and folds below are available only while fitting. Precompute fitting.encoders.moments and fitting.encoders.projection on eligible reference rows. The graph metric uses regularised whitening. The text metric learns associations across distinct scaffold groups with a bounded generalised eigenspectrum. When refitting on an expanded reference for inference, retain the fitted metric projections and estimate new centring moments from the expanded training bank. Assign empty scaffolds by connectivity using fitting.encoders.series_groups.
+
+~~~python
+from aigis.phase17.ligands.fitting.pipeline import Engine, Libraries, fit_experts, fit_rankers
+import os
+
+libraries = Libraries(*[os.environ[name + "_LIBRARY"]
+                        for name in ("SEARCH17", "GRAM17", "PROJECTION17", "RESPONSE17")])
+experts = fit_experts(reference.bits, reference.associations, device=device)
+engine = Engine(reference, experts, libraries, device=device, workers=1)
+inputs = engine.prepare(x_cal, vectors_cal, exclude=co_report_mask)
+full = engine.propose(inputs)
+core = engine.propose(inputs, fit_profile=True)
+model = fit_rankers(full, core, y_cal, folds, device=device)
+
+# The evaluation bank and four molecular experts can be refit on all permitted rows.
+final_engine = Engine(final_reference, final_experts, libraries, device=device)
+top10 = final_engine.predict(x_new, vectors_new, model, exclude=co_report_mask_new)
+~~~
+
+For structure-only queries with no shared study identifiers the masks may be omitted. A mask callable takes a query row and candidate donor indices, and returns one Boolean per donor, with True meaning excluded. The class References in fitting/pipeline.py documents the required training arrays. The response reference is optional. Use the same evidence policy at calibration and prediction. Bulk workloads should process ligand banks in blocks using fitting.search.Scanner and fitting.training.fit_profiles with a sharded reader. The in-memory interface above favours small calibration sets. Keep the query model and reference masks aligned.
+
+**What is learned.** Two parents share a 10,240-input and 2,048-unit first layer. One has a residual 640-unit head and the other a 768-unit head. Two descendants adapt these parents with a masked denominator, so a second recorded target of the same molecule does not compete against its first. All four predict one logit per catalogue entry. The independent catalogue scan combines five Dice views and whole-library target statistics. Partial cosine similarity uses 192 unrestricted and 64 densely annotated witnesses for each embedding. Fine retrieval uses the first 24 from each view and density class. Their scores and chemical support fields are inputs to the profile model.
+
+The three LightGBM heads fit count recovery, a precision/recall/MCC utility and LambdaRank. The measured variant supplies 401 fields to the committee instead of 340. The profile model always trains on the core slate with the same 88 aligned fields and, when supplied, the local active and weak measurements. Its four group-held replicas use a conditional set likelihood on populations of randomly hidden and revealed candidate labels. At inference all nominees are unknown. In measured mode both stages see the expanded slate. No test pharmacology, calibration membership or true query degree are required for prediction.
+
+Each of the four networks can be restored with fitting.molecular.restore from a trusted state dictionary. Training configuration is in fitting.molecular.RECIPES, fitting.committee.RECIPES and fitting.training.configuration. For full-data out-of-sample predictions, use one fixed group definition, with each calibration molecule excluded from every base fit making its training features. Use fitting.committee.train_and_predict and the held profile for that fold when reporting out-of-fold calibration performance. Keep the full refitted committee and mean of four profiles for new chemistry. Record matching catalogue positions and feature order with every saved model.
