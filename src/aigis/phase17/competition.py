@@ -120,6 +120,28 @@ def exchange(slots, scores, *, protect=4, cost=0.46, limit=3):
 class Challenge:
     estimators: tuple
     mode: str
+    primary: tuple = ()
+    objective: str = "standard"
+
+    @property
+    def cost(self):
+        return 0.19 if self.objective == "response" else 0.46
+
+    def with_primary(self, models, *, objective="response"):
+        """Adjust the competition only, leaving the first four positions protected."""
+        if (
+            self.mode != "balanced"
+            or objective not in ("response", "credit")
+            or not models
+        ):
+            raise ValueError("Use a balanced challenge with primary-target fits")
+        if len({model.fold for model in models}) != 1:
+            raise ValueError("All primary fits must exclude the same fold")
+        if any(set(m.names) != set(self.estimators[0].feature_name()) for m in models):
+            raise ValueError("Incompatible primary-target features")
+        self.primary = tuple(models)
+        self.objective = objective
+        return self
 
     @classmethod
     def load(cls, folder, mode="balanced"):
@@ -149,7 +171,38 @@ class Challenge:
             predict(m, x, rows, self.mode if not k else "binary")
             for k, m in enumerate(self.estimators)
         ]
-        return project(slate, heads, pos, values)
+        utility = project(slate, heads, pos, values)
+        if self.primary:
+            ids = np.take_along_axis(slate.ids, pos, axis=1)
+            state = np.mean([m.score(x, ids) for m in self.primary], axis=0)
+            return reconcile(utility, pos, state, self.objective)
+        return utility
+
+
+def reconcile(utility, positions, state, objective):
+    """Update utility only within the original competing pool.
+
+    Credit assigns equal total mass to every query with active evidence.
+    Response also favours a positive label conditional on measurement.
+    """
+    if state.shape != (*positions.shape, 5) or not np.isfinite(state).all():
+        raise ValueError("Supply aligned probabilities")
+    active, _, credit, _, conditional = np.log(state.clip(1.0e-8, 1.0)).transpose(
+        2, 0, 1
+    )
+    if objective == "credit":
+        priority = credit
+    elif objective == "response":
+        priority = 0.55 * active + 0.45 * credit + 0.60 * conditional
+    else:
+        raise ValueError("Use response or credit")
+    before = np.take_along_axis(utility, positions, 1)
+    gain = priority - before
+    revised = utility.copy()
+    revised[np.arange(len(gain))[:, None], positions] += 0.36 * (
+        gain - np.median(gain[:, 5:14], 1, keepdims=True)
+    )
+    return revised
 
 
 def other_votes(encoded, reference, history, ids):

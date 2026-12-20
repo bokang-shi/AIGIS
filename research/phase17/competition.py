@@ -295,7 +295,8 @@ def recall(net, panel, device):
     return arrays
 
 
-def run(assets, panel, sources, packed, cache, dest, holdout, device, mode):
+def training_data(assets, panel, sources, packed, cache, dest, holdout, device, mode):
+    """Regenerate the shared conditioning panel once for one held group."""
     import torch
 
     from aigis.phase17.ensemble import network
@@ -339,7 +340,17 @@ def run(assets, panel, sources, packed, cache, dest, holdout, device, mode):
         z.append(history_study.contrasts(idx, sim, slate.ids[v]))
     outcomes = tuple(np.concatenate(b) for b in zip(*z, strict=True))
     fields, y, n = prepare(slate, q, fold, k, batch.article, ref, history, outcomes)
-    del slate
+    from aigis.phase17.competition import nominate
+
+    slots, _ = nominate(slate, batch.article[q])
+    target = np.take_along_axis(slate.ids, slots, axis=1)
+    return fields, y, n, q, target
+
+
+def run(assets, panel, sources, packed, cache, dest, holdout, device, mode):
+    fields, y, n, _, _ = training_data(
+        assets, panel, sources, packed, cache, dest, holdout, device, mode
+    )
     train(dest, fields, y, n, mode=mode)
 
 

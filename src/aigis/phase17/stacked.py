@@ -151,7 +151,12 @@ class Stack:
             if utility is not None:
                 from .competition import exchange
 
-                loc = exchange(result.admission_slots, utility)
+                challenger = getattr(self.transfer, "challenge", None)
+                loc = exchange(
+                    result.admission_slots,
+                    utility,
+                    cost=getattr(challenger, "cost", 0.46),
+                )
                 return Ranking(
                     np.take_along_axis(slate.ids, loc, 1),
                     result.before,
