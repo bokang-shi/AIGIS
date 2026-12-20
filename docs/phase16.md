@@ -218,3 +218,48 @@ both molecular and receptor groups disjoint in joint cold-start comparisons.
   using four passes through the same frozen estimator. `profile_carry` applies
   a score correction only to eligible candidates. These operations measure
   model dependence on an input. They cannot establish a physical interaction.
+
+## Measuring transfer under evidence exclusions
+
+`masked_profiles.ProfileCounts` keeps a count of the bits present in the
+active ligands of each target. Start from a reference excluding the training
+pseudoqueries. For a query with a withheld study, pass the same excluded rows
+to the local search and to `ProfileCounts.masked`. Replace the affected
+cosines, log likelihood ratios and support counts before nominating targets.
+Exclude zero-support columns from both calibration and selection. The global
+unlabelled bit metric is fixed within each training split.
+
+`class_transfer.pool` shrinks the relative exposure scores of a fixed receptor
+catalogue towards the mean score of each family. The count rule retains a
+fraction 2/(m+1) of the deviation from the mean for a family of m proteins.
+Each query is independent. The positive slope leaves the order of proteins
+within a family unchanged.
+
+## Molecular attention
+
+`molecular_views.ViewModel` is a separate molecular estimator. It accepts
+five packed fingerprint arrays per molecule, a 2,048-element graph embedding,
+a 768-element chemical language embedding and a Boolean availability vector
+for each embedding. Use finite placeholders and false masks for missing views.
+Six attention pools operate on a whole-fingerprint token, five fingerprint
+tokens and the two molecular embedding tokens. The six result heads use
+the same target axis and ordering as `phase15.molecular.models.activate`.
+Attention weights describe the model's weighting, not a causal effect.
+
+```python
+import torch
+from aigis.phase16.molecular_views import ViewModel
+
+model = ViewModel(checkpoint["config"], len(targets))
+model.load_state_dict(checkpoint["state"], strict=True)
+model.eval()
+with torch.inference_mode():
+    logits, _, attention, latent = model(
+        packed, graph, graph_ok, language, language_ok, details=True
+    )
+```
+
+Supply the fitted checkpoint, ordered catalogue and features from the same
+run. The graph mean, language mean and language scale are model buffers.
+This module does not change the fitted series predictor. Its output can be
+evaluated separately before choosing whether to replace a molecular channel.

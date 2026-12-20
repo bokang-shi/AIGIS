@@ -1,7 +1,6 @@
 import unittest
 
 import numpy as np
-
 from aigis.phase16 import ligand_exposure as ex
 
 
