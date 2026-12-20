@@ -104,3 +104,39 @@ For the last two routes the model then adjusts the scores using the difference b
 To fit this selector, calculate the four predictions on held groups within training data. Compare changes in utility on the same molecules and keep all presentations of a group together. Use `profiles.comparison_inputs`, `selection.fit_comparison` and `selection.write_selector` to build a separate selector directory. Record which utility, grouping and seeds produced each fit.
 
 For strict CUDA replay set `CUBLAS_WORKSPACE_CONFIG=:4096:8` before starting Python and call `torch.use_deterministic_algorithms(True)` before creating the predictor. Keep the GPU, library versions and encoding batch size fixed. Small floating-point changes can affect nearly tied predictions.
+
+## Learning how reported targets occur together
+
+The mixed-catalogue predictor can rank sets of targets as well as individual
+proteins. Train `profile_sets.ProfileMixture` on candidate sets from held-out
+training groups. It predicts several possible target profiles for a molecule
+and estimates the probability of each. `profile_predictor.rank_profiles`
+combines these predictions with an earlier committee. Keep the candidate
+order identical for every array in `Slate` and `Pair`.
+
+For a fixed set of ten, `profile_ranking.moments` calculates contributions to
+expected average precision from individual targets and pairs. Use
+`optimal_order` to find a permutation, or `profile_utility.decisions` to
+trade off expected precision and average precision. Set membership here
+means a recorded association. The number of records can depend on how
+extensively a compound was studied.
+
+`profile_direct.direct` accepts a profile odds ratio of one for ordinary
+single-molecule use. The optional `profile_cohort.leave_one_out` uses
+unlabelled neighbours to estimate how often broad profiles occur in the
+query collection. Report this option separately as it depends on the batch.
+
+## Response and transfer
+
+`local_response.contrastive_response` compares a pair of measured-response
+predictions with historical ligand evidence. Keep the first-minus-second
+target convention for every margin. `response_visibility` and
+`conditional_null` separate expected measurement from evidence of activity.
+Use `adaptive_bridge.train_bridge` to fit a transfer rule on held-out training
+predictions. The optional PyTorch `donor_attention` module weights individual
+donors. Fit these models on training records only and retain the same
+molecule and protein exclusions when constructing their features.
+
+These modules are separate research components. Running the series predictor
+above does not automatically enable them. The tests under
+`tests/test_phase16_*.py` contain small synthetic examples.
