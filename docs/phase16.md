@@ -165,3 +165,34 @@ how strongly to weight their differences. `programme_model.ProgrammeModel`
 separates the probability that a target was measured from the response
 conditional on measurement. Its reference protein axis must stay in the
 same order during fitting and prediction.
+
+## Molecular response and independent donor evidence
+
+The optional PyTorch models accept packed binary fingerprints (five sets of
+2,048 bits, least significant bit first within each byte), the corresponding
+2,048-dimensional graph embedding and a Boolean vector marking valid graph
+embeddings. Each returns a tensor of shape [molecules, 6, targets]. The first
+three heads estimate recorded activity, observation and conditional response.
+The other three provide source and endpoint adjustments. A checkpoint must
+retain the fitted graph mean and the exact training target order.
+
+- `chemical_states.ChemicalStates` learns a latent distribution for each
+  compound and target. Its multisite readout averages conditional response
+  probabilities with learned measurement weights. These states have no
+  assigned physical binding poses. Setting `contexts=0` gives the direct head.
+- `protein_routes.Facet` uses the direct head and a matrix with one descriptor
+  row per receptor. It chooses the balance of fingerprint and graph evidence
+  independently for each of the three main heads at every compound and target.
+  Pass `explain=True` to inspect the mixing weights and residual logits.
+  Setting `bio=0` retains learned receptor keys and drops the descriptor
+  contribution. Missing graph embeddings contribute zero to the graph route.
+
+For reference-based scoring, `profile_neighbourhood.Regimes` derives expert
+weights from donor similarities. The training conditions can hide donors
+from the same publication or restrict the nearest available analogue.
+Prediction uses the same ordinary search for every expert.
+`profile_relay.Relay` transfers evidence through protein links while excluding
+a compound from the indirect path if it directly measured the candidate.
+`switch_transfer` provides PyTorch modules for pairwise response contrasts.
+These components are separate research alternatives. They do not change
+the default predictor or require any private predictors for their tests.
