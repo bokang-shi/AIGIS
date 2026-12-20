@@ -29,6 +29,10 @@ class Ranking:
 def decide(slate, raw, *, policy, dose_solver=None):
     """Select ten by admission and then apply the optional within-ten dose ordering."""
     e, p = blend(slate, raw, *recipe(policy))
+    return finish(slate, e, p, dose_solver)
+
+
+def finish(slate, e, p, dose_solver=None):
     prior, ix, score = select(slate.ids, e, p)
     chosen = (
         prior if dose_solver is None else np.asarray(dose_solver(prior.copy(), score))
@@ -57,6 +61,7 @@ class Stack:
         self.threads = threads
         recipe(policy)
         self.policy = policy
+        self.transfer = None
 
     @classmethod
     def load(cls, manifest, *, device="cuda", threads=2):
@@ -118,6 +123,9 @@ class Stack:
         )
         slate = stitched(batch, self.history, neighbors, result, supply=supply)
         pred = self.calibrator.score(slate, threads=self.threads)
+        if self.transfer is not None:
+            e, p = self.transfer(slate, batch, graph, language, pred)
+            return finish(slate, e, p, dose_solver)
         return decide(slate, pred, policy=self.policy, dose_solver=dose_solver)
 
 
@@ -161,9 +169,19 @@ class Predictor:
             self.branches = branches.Branches(threads)
             self.proposal = cascade.CandidateStack(threads)
             self.base = cascade.RankStack(threads, device=self.device, development=True)
+            self.manifest = Path(manifest).resolve()
             self.model = Stack.load(manifest, device=self.device, threads=threads)
         if not np.array_equal(self.axis.both.values, self.model.history.eligible):
             raise ValueError("Wrong nomination catalogue")
+
+    def with_memory(self, development, library):
+        """Enable ligand and study retrieval against the same history as the fitted model."""
+        from .memory import Transfer
+
+        self.model.transfer = Transfer.load(
+            self.model, self.root, self.manifest, development, library
+        )
+        return self
 
     def _score(self, smiles):
         import torch
