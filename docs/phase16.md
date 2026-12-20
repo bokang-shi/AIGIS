@@ -1,0 +1,50 @@
+# Full-capacity prediction with a molecular series
+
+The Phase XVI Python API accepts a single molecule, independent queries or an unlabelled series. Use `predict_many` when the other molecules in a job have no scientific connection. Use `predict_series` when, for example, a set of analogues came from one synthesis programme. Changing the molecules in that series can change a result. A benchmark that allows one query at a time requires the independent mode.
+
+## Running the model
+
+Prepare the GPU and nomination environments and the Phase XV resources as in the [root instructions](../README.md#run-the-research-model). Use the same GPU environment and a separate private directory for the Phase XVI heads. Set `AIGIS_SERIES_HEADS` to that directory. The directory must contain `heads.json`, `graphs.npz`, seven receiver files and five edge models. The loader checks the SHA-256 digests in the manifest. The trained models and licensed data are held separately.
+
+Build the extra native kernel once in a fresh directory.
+
+```bash
+export AIGIS_SERIES_NATIVE="$WORK/native-series"
+python -m aigis.phase16.compile "$AIGIS_SERIES_NATIVE"
+```
+
+```python
+import os
+from aigis.phase16 import SeriesPredictor
+
+p = SeriesPredictor(
+    os.environ["AIGIS_ROOT"],
+    native=os.environ["AIGIS_NATIVE"],
+    nomination_python=os.environ["AIGIS_NOMINATION_PYTHON"],
+    series_native=os.environ["AIGIS_SERIES_NATIVE"],
+    heads=os.environ["AIGIS_SERIES_HEADS"],
+)
+queries = ["CC(=O)Oc1ccccc1C(=O)O", "O=C(O)c1ccccc1O"]
+one = p.predict(queries[0])
+independent = list(p.predict_many(queries))
+joint = list(p.predict_series(queries))
+for row in one["targets"]:
+    print(row["rank"], row["gene"], row["uniprot"])
+```
+
+## How targets enter the list
+
+1. The Phase XV backbone computes the molecular and reference evidence for each SMILES. It nominates 32 distinct candidates in the shared human catalogue.
+2. Seven local models assess the evidence for each candidate. The independent policy combines those features with the original scores.
+3. In series mode the model finds up to 48 neighbours by centred cosine similarity in the learned molecular representation. It excludes self matches and identical first fingerprints. Five pair models estimate shared study or series membership, measurement, activity, conditional agreement and risk of transferring weak evidence. They see predicted scores and molecular features. They do not receive the supplied molecules' experimental outcomes. Neighbours can nominate up to 24 additional targets. Queries without an eligible neighbour fall back to the individual policy.
+4. Separate linear combinations of 32 features score admission and ordering. The highest ten admission scores determine membership. The priority score establishes an initial order. Quantitative dose evidence can change their order. Both scores are ranking values. They do not represent probabilities or measured affinities.
+
+The series spans the entire input to one call. `batch_size` controls encoding memory. It does not define the scientific series. Neighbour search compares all pairs in blocks.
+
+## Fitting the additional heads
+
+Use `aigis.phase16.training.fit_receivers` and `fit_edges` with cross-fitted backbone predictions on the historical training rows. The receivers use the 32 candidates per row and historical protein support counts. Provide separate disjoint sparse positive and weak matrices aligned to the 2,637-column human index. Unmeasured pairs have neither entry. The edge fit additionally takes packed fingerprints (five rows of 256 bytes per compound), grouping labels, a complete 48-neighbour training graph and the compiled `SeriesKernel`. Form graphs wholly within the eligible partitions. The component label supplies training supervision only. Never build a training graph through evaluation compounds.
+
+The two policy matrices each have shape 2 × 32. Select these and the dose weights on development folds, then call `aigis.phase16.heads.write_heads` to assemble the frozen private directory. Keep each fit in a new directory. A subsequent refit on a larger reference bank is a different model.
+
+The mixed-catalogue, joint cold-start and measured-response modules implement separate research comparisons. Calling `SeriesPredictor` does not run these auxiliary experiments. The original Phase XV predictor and its resource paths remain available.

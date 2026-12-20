@@ -2,14 +2,14 @@
 
 <img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS" width="340">
 
-**Association-Informed Graph Integration and Scoring** ranks human proteins for a small molecule. The main branch develops the full Phase XV predictor. It runs two molecular and ligand-retrieval ensembles, expands their candidate lists using protein relationships and molecular encoders, then learns which targets to admit and how to order them.
+**Association-Informed Graph Integration and Scoring** ranks human proteins for a small molecule. The full research predictor supports independent queries and an optional [molecular series model](docs/phase16.md). It runs two molecular and ligand-retrieval ensembles, expands their candidate lists using protein relationships and molecular encoders, then learns which targets to admit and how to order them.
 
 **Research version 0.5.0.dev15** takes SMILES as input and returns ten ranked proteins with gene symbols, UniProt accessions and ChEMBL IDs. The underlying human index has 2,637 entries. The two preserved Phase XV policies select from the 2,117 entries eligible for the shared evaluation.
 
 | Choose | Purpose | Evidence |
 |---|---|---|
-| `leader` | Reproduce the strongest observed public benchmark configuration | MAP@10 of 0.71464 on 80,526 active-bearing ChEMBL 36 queries |
-| `specific_witness` (default) | Use the latest development method with local measured responses and quantitative dose comparisons | The four-fold development version reached 0.74279 on 18,164 active-bearing queries. The final fit uses the full development history and awaits independent evaluation. |
+| `leader` | Reproduce the strongest Phase XV public benchmark configuration | MAP@10 of 0.71464 on 80,526 active-bearing ChEMBL 36 queries |
+| `specific_witness` (default) | Use the Phase XV development method with local measured responses and quantitative dose comparisons | The four-fold development version reached 0.74279 on 18,164 active-bearing queries. The final fit uses the full development history and awaits independent evaluation. |
 | `both` | Return two separate rankings for each structure | Both use the same expensive molecular and retrieval passes. |
 
 The two MAP values describe different experiments. On the same development molecules, `leader` scored 0.68850. See [benchmark definitions and results](research/benchmark/README.md) and the [architecture](docs/phase15.md).

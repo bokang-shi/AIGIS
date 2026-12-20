@@ -11,10 +11,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install '.[gui,ml,compact,transfer,expanded,fusion]' build
-      - name: Check Phase XV launchers and native code
+      - name: Check research launchers and native code
         run: |
           aigis-xv --help
           python -m aigis.phase15.compile "$RUNNER_TEMP/aigis-native"
+          python -m aigis.phase16.compile "$RUNNER_TEMP/aigis-series"
           bash -n research/hpc/predict.pbs
           bash -n research/hpc/refit.pbs
       - run: python -m unittest discover -s tests -v
