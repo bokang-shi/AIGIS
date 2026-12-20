@@ -194,6 +194,7 @@ class Transfer:
     device: object
     witness: object = None
     challenge: object = None
+    local: object = None
 
     @classmethod
     def load(cls, stack, root, index, development, library, *, challenge=None):
@@ -264,7 +265,7 @@ class Transfer:
             challenge=challenge,
         )
 
-    def compute(self, slate, batch, graph, language, model):
+    def compute(self, slate, batch, graph, language, model, *, source=None):
         encoded = molecular_views(
             self.net,
             batch.fp,
@@ -284,7 +285,16 @@ class Transfer:
             votes = other_votes(encoded, self.embeddings, self.history, slate.ids)
             votes["multiview"] = chem
             utility = self.challenge.utility(slate, batch.article, model, votes, sign)
-        if self.witness is not None:
+        if self.local is not None:
+            if self.witness is None or source is None:
+                raise ValueError(
+                    "Local pharmacology requires a witness and source probabilities"
+                )
+            scores, delta = self.local.apply(batch, slate, self.witness, source)
+            pair = self.local.anchor(
+                slate, batch.article, model, chem, sign, scores, delta
+            )
+        elif self.witness is not None:
             from .anchored import anchor_votes, live_witness
 
             votes = live_witness(batch, slate, self.witness)

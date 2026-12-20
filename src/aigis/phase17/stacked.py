@@ -116,7 +116,15 @@ class Stack:
         )
 
     def predict(
-        self, batch, graph, language, *, supply=None, neighbors=None, dose_solver=None
+        self,
+        batch,
+        graph,
+        language,
+        *,
+        supply=None,
+        neighbors=None,
+        dose_solver=None,
+        source=None,
     ):
         """Given pre-pair candidates and frozen ligand vectors, regenerate the full panel."""
         from .ensemble import outputs
@@ -131,7 +139,14 @@ class Stack:
         slate = stitched(batch, self.history, neighbors, result, supply=supply)
         pred = self.calibrator.score(slate, threads=self.threads)
         if self.transfer is not None:
-            e, p, utility = self.transfer.compute(slate, batch, graph, language, pred)
+            e, p, utility = self.transfer.compute(
+                slate,
+                batch,
+                graph,
+                language,
+                pred,
+                **({} if source is None else {"source": source}),
+            )
             result = finish(slate, e, p, dose_solver)
             if utility is not None:
                 from .competition import exchange
@@ -219,6 +234,21 @@ class Predictor:
         self.model.transfer.witness = witness
         return self
 
+    def with_local(self, directory, coefficients, *, policy="supported", fold=-1):
+        """Use the seven local pharmacology models after the history scorer."""
+        from .local import Local
+
+        if self.model.transfer is None or self.model.transfer.witness is None:
+            raise ValueError("Load memory and the historical witness first")
+        self.model.transfer.local = Local.load(
+            directory,
+            coefficients,
+            policy=policy,
+            fold=fold,
+            threads=self.model.threads,
+        )
+        return self
+
     def _score(self, smiles):
         import torch
 
@@ -248,7 +278,7 @@ class Predictor:
                 )
 
             return self.model.predict(
-                batch, x.graph, x.text, supply=top14, dose_solver=dose
+                batch, x.graph, x.text, supply=top14, dose_solver=dose, source=packet[6]
             )
 
     def predict(self, smiles):
