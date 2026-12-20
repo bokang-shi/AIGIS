@@ -196,3 +196,25 @@ a compound from the indirect path if it directly measured the candidate.
 `switch_transfer` provides PyTorch modules for pairwise response contrasts.
 These components are separate research alternatives. They do not change
 the default predictor or require any private predictors for their tests.
+
+## Interpreting donors and assay coverage
+
+Use the following functions with source and target orders fixed at fitting time.
+All controls act on historical reference information or the fitted scores. Keep
+both molecular and receptor groups disjoint in joint cold-start comparisons.
+
+- `ligand_exposure` transfers the distribution of ligands measured on each
+  receptor. A positive difference may reflect assay selection. Use
+  `aligned_transfer` to compare receptor-aligned profiles to the same
+  profiles with the protein identities shuffled.
+- `signed_response` evaluates how reallocating donor weight would change a
+  prediction. Compute training features in held groups with the corresponding
+  pairs removed, then fit the calibration on those features. At inference,
+  supply cross-similarities to the reference and the fitted calibration.
+- `profile_rewire` swaps destinations in a directed graph within user-supplied
+  groups. It preserves source weights and node degrees. Report the fraction
+  of edges that actually changed when using narrow groups.
+- `profile_knockout` apportions changes from two biological input channels
+  using four passes through the same frozen estimator. `profile_carry` applies
+  a score correction only to eligible candidates. These operations measure
+  model dependence on an input. They cannot establish a physical interaction.
