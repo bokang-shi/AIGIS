@@ -13,6 +13,10 @@ g++ -O3 -std=c++17 -fPIC -shared -fopenmp "$src/gram17.cpp" -o "$lib/gram17.so"
 g++ -O3 -std=c++17 -fPIC -shared "$src/projection17.cpp" -o "$lib/projection17.so"
 g++ -O3 -std=c++17 -fPIC -shared "$src/conditional17.cpp" -o "$lib/conditional17.so"
 g++ -O3 -std=c++17 -fPIC -shared -fopenmp "$src/fitting/search.cpp" -o "$lib/search17.so"
+g++ -O3 -std=c++17 -fPIC -shared -fopenmp "$src/assay/blocked_doses.cpp" -o "$lib/dose17.so"
+g++ -O3 -std=c++17 -fPIC -shared "$src/assay/order_pair.cpp" -o "$lib/order17.so"
+export LIGAND_DOSE_LIBRARY="$lib/dose17.so"
+export LIGAND_ORDER_LIBRARY="$lib/order17.so"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export SEARCH17_LIBRARY="$lib/search17.so"
 export GRAM17_LIBRARY="$lib/gram17.so"
@@ -21,7 +25,7 @@ export RESPONSE17_LIBRARY="$lib/conditional17.so"
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_phase17_ligands*.py' -v
 ~~~
 
-For MinGW on Windows use DLL filenames and set the four library variables to their full paths. The tests use generated arrays and compare the block operation with direct matrix solves. Avoid CPU-specific optimisation flags when distributing compiled libraries.
+For MinGW on Windows use DLL filenames and set the library variables to their full paths. The tests use generated arrays and compare the block operation with direct matrix solves. Avoid CPU-specific optimisation flags when distributing compiled libraries.
 
 ## A portable feature calculation
 
@@ -118,3 +122,46 @@ The five fingerprint channels, graph and language tokens pass through the multi-
 For calibration, generate held-group scores four ways on the same targets. Use both auxiliary views, graph alone, language alone and fingerprints alone. The graph and language keyword arguments of model.predict mask those views independently. Pass their candidate logits in that order to view_fusion.Interventions. Its effects method separates the contributions of each view and returns their non-additive contrast.
 
 CandidateScores holds the existing admission scores, display scores and protected positions. Build fields with the same mode on calibration and prediction data. The prior control omits external scores. The paired mode compares the full and fingerprint-only logits. The resolved mode also sees the graph and language contributions separately. The permuted control breaks their candidate alignment. Fit the correction on held calibration records only. Each swap of a recorded and an unreported target is weighted by the change in retrieval and average precision at the chosen budget. At inference, pass the predicted correction to CandidateScores.order and gather target IDs at the returned positions.
+
+## Measured pharmacological response
+
+The assay module scores each target from historical dose measurements. It can run independently of the mixed-catalogue classifier. A comparison asks which of two tested proteins responded to a lower concentration of the same compound. An unreported protein supplies no evidence of weak activity.
+
+Build separate reference, calibration and evaluation sets. Assign molecules as groups, remove shared study or chemical series where required, and retain the same target index in all sets. Use authorised high-confidence measurements with compatible units. The data preparation, study identities, model weights and reference records stay outside this package.
+
+The input event dictionary contains aligned NumPy arrays sorted by donor, doc, kind, endpoint and target. These five columns contain non-negative integer identifiers. Code assay kind as binding or functional and use endpoint values 0, 1, 2, 3 in the order Ki, Kd, IC50, EC50. Activity is log10 concentration in nM. The bound code is 0, 1, 2, 3 or 4 for equality, strict upper bound, inclusive upper bound, strict lower bound or inclusive lower bound. Calibrate on compounds associated with one study each. In the code below, calibration donor IDs index the rows of calibration_fp.
+
+~~~python
+import os
+import numpy as np
+from aigis.phase17.ligands.assay.blocked_dose import BlockedDoses, blocked_sources
+from aigis.phase17.ligands.assay.comparison import ProfileScore, panels
+from aigis.phase17.ligands.assay.dose_ranking import reordered, tournament
+
+bank = BlockedDoses(
+    os.environ["LIGAND_DOSE_LIBRARY"], reference_events, n_targets,
+    reference_fp, reference_ids,
+)
+rows, targets, tasks = panels(calibration_events)
+exclude = blocked_sources(calibration_studies, reference_studies)
+x = bank(calibration_fp, rows, targets, exclude=exclude)
+model = ProfileScore.fit(x, tasks, channel="views_thresholds")
+
+q = np.repeat(np.arange(len(candidate_ids)), candidate_ids.shape[1])
+blocked = blocked_sources(query_studies, reference_studies)
+z = bank(query_fp, q, candidate_ids.ravel(), exclude=blocked)
+response = model.predict(z).reshape(candidate_ids.shape)
+density = z[:, -1, 0, 1].reshape(candidate_ids.shape)
+change = tournament(response, density)
+ordered_ids = reordered(candidate_ids, display, change, coefficient)
+~~~
+
+Supply five packed fingerprint views of shape [molecules, 5, 256] in the same order throughout. Each study matrix is a Boolean SciPy sparse incidence matrix with one row per ligand and the same study columns. Exclusions remove all evidence from a shared source before calculating maxima and sums. A new molecule without any shared studies can omit the exclude argument. For large batches, process independent blocks of queries and remap their row indices locally.
+
+For each candidate, the kernel searches all eligible donor ligands measured on that protein. It computes five Dice similarities and their mean. For each view and evidence type it records the maximum, the sum of eighth powers and the sum of twenty-fourth powers. The main profile uses seven channels for a total of 126 features. These are measured exposure, active at or below 1,000 nM, weak at or above 10,000 nM, activity at or below 1, 10 or 100 nM, and activity above 100 nM. Repeated records must agree at a threshold within the same donor, study, assay kind, endpoint and target. Repeating the same evidence category for that ligand and protein cannot increase its weight.
+
+The comparator learns a shared score by minimising regularised logistic losses for two within-study tasks. One contrasts measured active and weak responses. The other compares exactly measured concentrations separated by at least a factor of ten, accepting replicates within a factor of two. Each task receives the same total weight, each study the same share within its task, and each ligand the same share within its study. The resulting score is an ordering utility. It does not estimate a concentration.
+
+Channel controls include views_observed for measurement support alone, views_window for exact Ki, IC50 or EC50 values from 10 through 10,000 nM, views_free for the same values with no lower floor, and views_direct for measured active and weak evidence. The window controls retain exposure and alter the membership channel only.
+
+For fixed-budget reranking, supply the original display scores in descending order and choose the trade-off coefficient on a separate calibration set. The tournament gives an unsupported target no comparative vote. It preserves membership and changes only the order. The order_pair module optionally solves a fixed-membership expected average precision and preference objective by dynamic programming. The opposed module tests a separate training objective for different ligands with opposite measured preferences.
