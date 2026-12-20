@@ -11,10 +11,8 @@ import time
 from pathlib import Path
 
 import numpy as np
-import torch
 
 from aigis.phase15.molecular.assets import sha256
-from aigis.phase17.ensemble import network, outputs
 from aigis.phase17.rotation import Allocation
 from aigis.phase17.slates import Slate, stitched
 from research.phase17.historical import load_search, original, partition
@@ -29,6 +27,8 @@ def votes(group):
 
 
 def collect(sources, job, device):
+    from aigis.phase17.ensemble import network
+
     return {
         name: [network(path, device, expected_fold=key) for key, path in family]
         for name, family in files(sources, job).items()
@@ -52,6 +52,8 @@ def files(sources, job):
 
 
 def blocks(models, recipient, donors, neighbors, query, raw, device, block=192):
+    from aigis.phase17.ensemble import outputs
+
     for j in range(0, len(query), block):
         rows = np.arange(j, min(j + block, len(query)))
         z = query[rows]
@@ -227,6 +229,8 @@ def gather(out, fold, groups, training=True):
 
 
 def main():
+    import torch
+
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ["assets", "development", "models", "lookups", "out"]:
         p.add_argument("--" + arg, type=Path, required=True)
