@@ -97,3 +97,24 @@ For structure-only queries with no shared study identifiers the masks may be omi
 The three LightGBM heads fit count recovery, a precision/recall/MCC utility and LambdaRank. The measured variant supplies 401 fields to the committee instead of 340. The profile model always trains on the core slate with the same 88 aligned fields and, when supplied, the local active and weak measurements. Its four group-held replicas use a conditional set likelihood on populations of randomly hidden and revealed candidate labels. At inference all nominees are unknown. In measured mode both stages see the expanded slate. No test pharmacology, calibration membership or true query degree are required for prediction.
 
 Each of the four networks can be restored with fitting.molecular.restore from a trusted state dictionary. Training configuration is in fitting.molecular.RECIPES, fitting.committee.RECIPES and fitting.training.configuration. For full-data out-of-sample predictions, use one fixed group definition, with each calibration molecule excluded from every base fit making its training features. Use fitting.committee.train_and_predict and the held profile for that fold when reporting out-of-fold calibration performance. Keep the full refitted committee and mean of four profiles for new chemistry. Record matching catalogue positions and feature order with every saved model.
+
+## Optional multi-view membership model
+
+The view_training and view_fusion modules are separate experiments. Calling Engine.predict alone still uses the original ligand committee.
+
+Start from one permitted association reference. Group chemical series on its training rows, with unique fallback IDs for missing scaffolds. Each target column must have one consistent meaning in the CSR matrix, model checkpoint and candidate IDs. Supply packed fingerprints and frozen float32 graph and text vectors. The vector widths are 2,048 and 768. All-zero vectors mark an unavailable view. Only valid training rows contribute to the moments used for each view.
+
+~~~python
+from aigis.phase17.ligands.view_training import ViewBank, ViewRecipe, fit_views
+
+training = ViewBank(bits, graph, text)
+model = fit_views(training, recorded_csr, series_ids, ViewRecipe())
+query = ViewBank(query_bits, query_graph, query_text)
+logits = model.predict(query, slice(None))
+~~~
+
+The five fingerprint channels, graph and language tokens pass through the multi-view attention encoder. A learned gate mixes three contextual residuals into the 640-dimensional molecular representation. A fresh head returns one logit per catalogue entry. Targets with no training support cannot enter the output. Other records for the same ligand are excluded when contrasting its recorded target against unreported alternatives. The reverse term also distinguishes the ligand from other molecules for that target, with lower weight per repeated chemical series. Set reverse to zero in ViewRecipe for the direct-only control. These scores measure retrieval of recorded associations.
+
+For calibration, generate held-group scores four ways on the same targets. Use both auxiliary views, graph alone, language alone and fingerprints alone. The graph and language keyword arguments of model.predict mask those views independently. Pass their candidate logits in that order to view_fusion.Interventions. Its effects method separates the contributions of each view and returns their non-additive contrast.
+
+CandidateScores holds the existing admission scores, display scores and protected positions. Build fields with the same mode on calibration and prediction data. The prior control omits external scores. The paired mode compares the full and fingerprint-only logits. The resolved mode also sees the graph and language contributions separately. The permuted control breaks their candidate alignment. Fit the correction on held calibration records only. Each swap of a recorded and an unreported target is weighted by the change in retrieval and average precision at the chosen budget. At inference, pass the predicted correction to CandidateScores.order and gather target IDs at the returned positions.

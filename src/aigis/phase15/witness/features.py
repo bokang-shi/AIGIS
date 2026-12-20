@@ -102,7 +102,14 @@ def _evidence(history, target, frequencies):
 
 
 def candidates(
-    batch, history, neighbors, *, excluded_fold=-1, forced_ids=None, supply=None
+    batch,
+    history,
+    neighbors,
+    *,
+    excluded_fold=-1,
+    forced_ids=None,
+    supply=None,
+    extra=None,
 ):
     """A training fold also excludes its held-out donor rows from every training feature."""
     allowed = tuple(history.fold[b.ids] != excluded_fold for b in neighbors)
@@ -124,6 +131,24 @@ def candidates(
         target[:, :32], batch.core
     ):
         raise ValueError("Invalid nominee coordinates")
+    if extra is not None:
+        # Expand before computing any candidate-dependent evidence. The original
+        # witness policy continues to receive 46 columns when extra is absent.
+        extra = np.asarray(extra)
+        if (
+            extra.ndim != 2
+            or len(extra) != len(target)
+            or extra.dtype.kind not in "iu"
+            or np.any(extra < -1)
+            or np.any(extra >= TARGETS)
+        ):
+            raise ValueError("Invalid supplementary candidates")
+        if not history.eligible[extra[extra >= 0]].all():
+            raise ValueError("Extra proteins must be eligible")
+        target = np.column_stack((target, extra.astype(np.int16)))
+        sorted_ids = np.sort(target, axis=1)
+        if ((np.diff(sorted_ids, axis=1) == 0) & (sorted_ids[:, 1:] >= 0)).any():
+            raise ValueError("Duplicate supplementary candidate")
     loc = np.full((len(batch), TARGETS), -1, np.int32)
     loc[batch.q, batch.t] = np.arange(len(batch.t), dtype=np.int32)
     loc = np.take_along_axis(loc, target, axis=1)
