@@ -16,6 +16,7 @@ from aigis.phase15.molecular.assets import sha256
 from aigis.phase17.rotation import Allocation
 from aigis.phase17.slates import Slate, stitched
 from research.phase17.historical import load_search, original, partition
+from research.phase17.residuals import read_panel, save_panel
 
 
 def votes(group):
@@ -79,7 +80,16 @@ def inner_rows(test_fold, groups):
 
 
 def write_cache(
-    sources, development, asset_root, lookups, out, job, device="cuda", min_free=0
+    sources,
+    development,
+    asset_root,
+    lookups,
+    out,
+    job,
+    device="cuda",
+    min_free=0,
+    *,
+    relative=None,
 ):
     t = time.monotonic()
     directory = Path(out) / f"group{job}"
@@ -94,6 +104,8 @@ def write_cache(
             k: [sha256(v) for _, v in vs] for k, vs in files(sources, job).items()
         },
     }
+    if relative is not None:
+        config["reference"] = relative
     spec = directory / "identity.json"
     if spec.exists():
         if json.loads(spec.read_text(encoding="utf8")) != config:
@@ -141,17 +153,7 @@ def write_cache(
                     raise ValueError("Feature columns changed")
                 raw.ids[idx] = panel.ids
                 raw.x[idx] = panel.x
-            tmp = path.with_suffix(".writing")
-            # Keep all predictions in their original float32 format. Store column-major for compression.
-            with tmp.open("wb") as f:
-                np.savez_compressed(
-                    f,
-                    ids=raw.ids,
-                    query=query[I],
-                    names=np.array(raw.names),
-                    x=np.ascontiguousarray(raw.x.transpose(2, 0, 1)),
-                )
-            tmp.rename(path)
+            save_panel(path, query[I], raw, relative=relative)
             del raw
         record = {
             "fold": g,
@@ -185,10 +187,7 @@ def read_part(out, job, fold):
         raise ValueError(
             f"Missing or inconsistent prediction for group {job} fold {fold}"
         )
-    with np.load(file, allow_pickle=False) as z:
-        return z["query"], Slate(
-            z["ids"], tuple(z["names"].tolist()), z["x"].transpose(1, 2, 0)
-        )
+    return read_panel(file)
 
 
 def gather(out, fold, groups, training=True):
@@ -236,6 +235,9 @@ def main():
         p.add_argument("--" + arg, type=Path, required=True)
     p.add_argument("--group", type=int, nargs="+", choices=range(10), required=True)
     p.add_argument("--device", default="cuda")
+    p.add_argument(
+        "--reference", help="Sibling run with full cache and the same feature names"
+    )
     p.add_argument("--min-free-gib", type=float, default=0.0)
     p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
@@ -252,6 +254,7 @@ def main():
             k,
             args.device,
             args.min_free_gib * 2**30,
+            relative=args.reference,
         )
 
 
