@@ -8,10 +8,11 @@ import numpy as np
 from aigis.phase15.witness.history import History, default_location
 from aigis.phase15.witness.retrieval import Neighbors, search
 from aigis.phase17.rotation import Allocation
-from research.witness.development import load, native_search
 
 
 def original(root, development):
+    from research.witness.development import load
+
     anchor = default_location(root).parent / "development_anchor.npz"
     if not anchor.is_file():
         raise FileNotFoundError("Supply the previous pre-pair anchor")
@@ -71,6 +72,8 @@ def load_search(path, train, query):
 
 
 def build(root, development, out, native=None, folds=range(4)):
+    from research.witness.development import native_search
+
     sources, h = original(root, development)
     handle = native_search(native) if native else None
     Path(out).mkdir(parents=True, exist_ok=True)
