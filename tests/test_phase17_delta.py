@@ -44,6 +44,19 @@ class CacheTest(unittest.TestCase):
                 save_panel(dest("other"), q[::-1], first, relative="base")
             with self.assertRaises(ValueError):
                 save_panel(dest("third"), q, latest, relative="new")
+            reduced = Slate(latest.ids, ("c", "a"), latest.x[:, :, [2, 0]].copy())
+            subset = dest("subset")
+            save_panel(subset, q, reduced, relative="base")
+            _, decoded = read_panel(subset)
+            self.assertEqual(decoded.names, reduced.names)
+            self.assertEqual(decoded.x.tobytes(), reduced.x.tobytes())
+            with self.assertRaises(ValueError):
+                save_panel(
+                    dest("missing"),
+                    q,
+                    Slate(reduced.ids, ("c", "absent"), reduced.x),
+                    relative="base",
+                )
             with ref.open("ab") as f:
                 f.write(b"changed")
             with self.assertRaises(ValueError):

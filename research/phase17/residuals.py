@@ -53,15 +53,29 @@ def transform(slate, reference, *, difference=None):
     """Reversible on all float32 bit patterns. Only one column is aligned at a time."""
     if slate.x.dtype != np.float32 or reference.x.dtype != np.float32:
         raise TypeError("Expected native float32")
-    ix = align(reference, slate.ids, slate.names)
+    if len(slate.names) == len(reference.names):
+        columns = range(len(slate.names))
+    else:
+        if (
+            len(set(slate.names)) != len(slate.names)
+            or len(set(reference.names)) != len(reference.names)
+            or not set(slate.names).issubset(reference.names)
+        ):
+            raise ValueError("No matching reference for some columns")
+        columns = [reference.names.index(k) for k in slate.names]
+    ix = align(
+        reference,
+        slate.ids,
+        reference.names if len(slate.names) < len(reference.names) else slate.names,
+    )
     rows = np.arange(len(ix))[:, None]
     shape = (len(slate.names), 4, *ix.shape)
     if difference is None:
         delta = np.empty(shape, dtype=np.uint8)
     elif difference.shape != shape or difference.dtype != np.uint8:
         raise ValueError("Invalid delta layout")
-    for i in range(len(slate.names)):
-        ref = reference.x[:, :, i].view(np.uint32)
+    for i, source in enumerate(columns):
+        ref = reference.x[:, :, source].view(np.uint32)
         mask = ref[rows, ix]
         mask[ix < 0] = 0
         if difference is None:
