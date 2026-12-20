@@ -101,6 +101,10 @@ def measured_rows(assets, ref, packed, device):
     with np.load(assets.mol / "mapping.npz", allow_pickle=False) as x:
         cross = {k: x[k] for k in ("cidx", "pat", "raw", "graph", "language")}
     n = len(cross["raw"])
+    if not np.isin(ref[ref < n], cross["cidx"]).all():
+        raise ValueError(
+            "A historical molecule lacks the required endpoint feature mapping"
+        )
     if ref[-1] >= n + len(cross["pat"]) or len(packed) != n + len(cross["pat"]):
         raise ValueError("Bad historical ligand indexing")
     graph = torch.empty((len(ref), 2048), device=device)

@@ -10,7 +10,13 @@ from aigis.phase15.witness.retrieval import Neighbors, search
 from aigis.phase17.rotation import Allocation
 
 
-def original(root, development):
+def original(root, development, *, archive=True):
+    candidate = Path(development).with_name("historical_candidates.npz")
+    if archive and candidate.is_file():
+        from research.phase17.freeze import unpack
+
+        return unpack(candidate, development)
+
     from research.witness.development import load
 
     anchor = default_location(root).parent / "development_anchor.npz"

@@ -30,8 +30,16 @@ def votes(group):
 def collect(sources, job, device):
     from aigis.phase17.ensemble import network
 
+    protein = None
+    if "descriptors" in sources:
+        from aigis.phase17.bound import descriptors
+
+        protein = descriptors(sources["descriptors"], sources.get("key", "global_mean"))
     return {
-        name: [network(path, device, expected_fold=key) for key, path in family]
+        name: [
+            network(path, device, expected_fold=key, protein=protein)
+            for key, path in family
+        ]
         for name, family in files(sources, job).items()
     }
 
@@ -48,7 +56,10 @@ def files(sources, job):
         for v in arms:
             for j in votes(job):
                 task = Allocation.by_pair(j, v["seed"], v["arm"])
-                out[name].append((j, Path(v["folder"]) / task.name / "final.pt"))
+                folder = Path(v["folder"]) / task.name
+                if "variant" in v:
+                    folder /= v["variant"]
+                out[name].append((j, folder / "final.pt"))
     return out
 
 
@@ -104,6 +115,11 @@ def write_cache(
             k: [sha256(v) for _, v in vs] for k, vs in files(sources, job).items()
         },
     }
+    if "descriptors" in sources:
+        config["protein"] = {
+            "sha256": sha256(sources["descriptors"]),
+            "key": sources.get("key", "global_mean"),
+        }
     if relative is not None:
         config["reference"] = relative
     spec = directory / "identity.json"

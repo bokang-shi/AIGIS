@@ -118,6 +118,7 @@ def fields(cols, ablation):
         "attention_",
         "state_",
         "adjust_",
+        "programme_",
         "sequence_",
     )
     return [
@@ -130,10 +131,10 @@ def fields(cols, ablation):
             or ablation == "molecule"
             and k.startswith(core)
             or ablation == "no_update"
-            and not k.startswith(("adjust_", "mol_", "graph_"))
+            and not k.startswith(("adjust_", "programme_", "mol_", "graph_"))
             or ablation == "responses"
             and (
-                not k.startswith("adjust_")
+                not k.startswith(("adjust_", "programme_"))
                 or k.endswith(("_dose", "_shift", "_profile", "_lane"))
             )
         )

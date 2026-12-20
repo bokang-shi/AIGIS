@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N aigis17
+# Resource requests and array limits are supplied by research.phase17.campaign.
+set -euo pipefail
+umask 077
+: "${WORK:?Private work root}" "${CAMPAIGN:?Choose campaign}" "${STAGE:?Choose stage}"
+if [[ -n "${AIGIS_SETUP:-}" ]]; then
+    source "$AIGIS_SETUP"
+fi
+cd "${AIGIS_SOURCE:-$WORK/AIGIS}"
+export PYTHONPATH="$PWD/src:$PWD" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export AIGIS_ROOT="${AIGIS_ROOT:-$WORK/resources}"
+export AIGIS_NATIVE="${AIGIS_NATIVE:-$WORK/native}"
+export AIGIS_NOMINATION_PYTHON="$WORK/nomination/bin/python"
+python="$WORK/gpu/bin/python"
+case "$STAGE" in
+    refit|render|inductive|learn)
+        "$python" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()'
+        ;;
+    lookup|heads|export|metrics|collate) ;;
+    *) echo "Unknown stage" >&2; exit 2 ;;
+esac
+exec "$python" -B -u -m research.phase17.campaign run "$CAMPAIGN" \
+    --stage "$STAGE" --index "${PBS_ARRAY_INDEX:-1}"

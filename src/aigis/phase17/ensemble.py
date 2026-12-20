@@ -12,8 +12,16 @@ from .predictor import tensors
 from .slates import summarize
 
 
-def network(path, device, expected_fold=None):
+def network(path, device, expected_fold=None, *, protein=None):
     state = torch.load(Path(path), weights_only=True, map_location="cpu", mmap=True)
+    if "programme" in state:
+        from .bound import Bound
+
+        if protein is None:
+            raise ValueError("Supply descriptors for a receptor programme")
+        return Bound.from_checkpoint(
+            state, protein, device, fold=expected_fold, targets=TARGETS
+        )
     meta = state.get("manifest")
     if expected_fold is not None:
         if meta is None or meta["fold"] != expected_fold:
@@ -34,6 +42,8 @@ def network(path, device, expected_fold=None):
 
 @torch.inference_mode()
 def outputs(versions, packed, graph, language, eligible, device):
+    from .bound import Bound
+
     args = tensors(packed, graph, language, device)
     result = {}
     for name, members in versions.items():
@@ -41,7 +51,9 @@ def outputs(versions, packed, graph, language, eligible, device):
             raise ValueError("Empty molecular expert set")
         responses = []
         for model in members:
-            if isinstance(model, ViewModel):
+            if isinstance(model, Bound):
+                y = model(*args)
+            elif isinstance(model, ViewModel):
                 y = model(*args)[0]
             else:
                 y = model.out(model.representations(*args[:3]))

@@ -78,6 +78,14 @@ def export(assets, panel, sources, weights, folder, *, policy="independent"):
         "learner": resource(index),
         "heads": heads,
     }
+    if "descriptors" in fit:
+        protein = resource(fit["descriptors"])
+        protein["key"] = fit.get("key", "global_mean")
+        if {k: protein[k] for k in ("sha256", "key")} != expected.get("protein"):
+            raise ValueError("Protein references differ from fitting")
+        metadata["protein"] = protein
+    elif "protein" in expected:
+        raise ValueError("Missing receptor descriptor file")
     path = dest / f"{policy}.json"
     if path.exists():
         if json.loads(path.read_text(encoding="utf8")) != metadata:

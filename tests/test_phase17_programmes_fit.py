@@ -60,6 +60,23 @@ class FitState(unittest.TestCase):
             torch.testing.assert_close(v, m)
             for k, p in direct.state_dict().items():
                 torch.testing.assert_close(p, seen.state_dict()[k], atol=0.0, rtol=0.0)
+            from aigis.phase17.bound import Bound
+
+            item = torch.load(path, weights_only=True, map_location="cpu")
+            candidate = Bound.from_checkpoint(item, desc.numpy(), "cpu", targets=6)
+            with torch.inference_mode():
+                observed = candidate(*bank.inputs(slice(0, 2)))
+                expected = direct(
+                    *bank.inputs(slice(0, 2)), descriptors=desc, support=m
+                )
+                torch.testing.assert_close(observed, expected)
+                torch.testing.assert_close(
+                    candidate.readouts(*bank.inputs(slice(0, 2)))[0], observed
+                )
+            with self.assertRaises(ValueError):
+                Bound.from_checkpoint(item, desc.numpy()[::-1], "cpu")
+            with self.assertRaises(ValueError):
+                Bound.from_checkpoint(item, desc.numpy(), "cpu", fold=3)
             other_axis = torch.randn(8, 16)
             scores = seen.score_external(bank.inputs(slice(0, 2)), other_axis)
             self.assertEqual(tuple(scores.shape), (2, 6, 8))

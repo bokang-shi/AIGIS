@@ -86,6 +86,11 @@ class Stack:
             or np.any(hist.bank != 0)
         ):
             raise ValueError("Incorrect reference cohort")
+        protein = None
+        if "protein" in d:
+            from .bound import descriptors
+
+            protein = descriptors(verify(d["protein"]), d["protein"]["key"])
         models = {}
         for family, values in d["models"].items():
             models[family] = []
@@ -96,7 +101,9 @@ class Stack:
 
                     if d["excluded"] not in Allocation.by_pair(key).pair:
                         raise ValueError("The trained expert saw the evaluation fold")
-                models[family].append(network(verify(v), device, expected_fold=key))
+                models[family].append(
+                    network(verify(v), device, expected_fold=key, protein=protein)
+                )
         index = verify(d["learner"])
         for row in d["heads"]:
             if verify(row).parent.resolve() != index.parent.resolve():
