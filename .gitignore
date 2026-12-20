@@ -35,3 +35,23 @@ htmlcov/
 *.log
 .DS_Store
 Thumbs.db
+
+# Private research resources, compilers and scheduler output
+*.safetensors
+*.pt
+*.pth
+*.lgb
+*.joblib
+*.npy.*
+*.so
+*.pyd
+*.dll
+*.partial
+*.jsonl
+*.tar
+*.tar.*
+*.o[0-9]*
+*.e[0-9]*
+*.parquet
+/resources/
+/private/

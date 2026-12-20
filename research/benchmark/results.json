@@ -1,0 +1,213 @@
+{
+  "public_replay": {
+    "release": "ChEMBL 36",
+    "queries": 107869,
+    "shared_human_targets": 2117,
+    "positive_queries": 80526,
+    "designated": "flagship",
+    "highest_map": "leader",
+    "results": [
+      {
+        "model": "leader",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 90192,
+        "hit1": 0.675955592,
+        "recall": 0.823868064,
+        "map": 0.714643031,
+        "ECFP4096_lt035": 0.484091803,
+        "New_scaffold": 0.691040394
+      },
+      {
+        "model": "uniform",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 90163,
+        "hit1": 0.674900032,
+        "recall": 0.824066796,
+        "map": 0.713686363,
+        "ECFP4096_lt035": 0.480042017,
+        "New_scaffold": 0.689832768
+      },
+      {
+        "model": "first_stage",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 90085,
+        "hit1": 0.675719643,
+        "recall": 0.822451551,
+        "map": 0.71346771,
+        "ECFP4096_lt035": 0.486108915,
+        "New_scaffold": 0.689885627
+      },
+      {
+        "model": "flagship",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 90059,
+        "hit1": 0.664766659,
+        "recall": 0.823214837,
+        "map": 0.706313867,
+        "ECFP4096_lt035": 0.454508388,
+        "New_scaffold": 0.679843274
+      },
+      {
+        "model": "swap",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 88625,
+        "hit1": 0.664369272,
+        "recall": 0.809739909,
+        "map": 0.704371009,
+        "ECFP4096_lt035": 0.459211653,
+        "New_scaffold": 0.684399934
+      },
+      {
+        "model": "wide_rank",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 82776,
+        "hit1": 0.655800611,
+        "recall": 0.750636561,
+        "map": 0.670387172,
+        "ECFP4096_lt035": 0.399589395,
+        "New_scaffold": 0.668265623
+      },
+      {
+        "model": "aigis_expand",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 85036,
+        "hit1": 0.582283983,
+        "recall": 0.771436423,
+        "map": 0.633520653,
+        "ECFP4096_lt035": 0.341341593,
+        "New_scaffold": 0.597194394
+      },
+      {
+        "model": "rc6_replay",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 79032,
+        "hit1": 0.548704766,
+        "recall": 0.7211862,
+        "map": 0.59096079,
+        "ECFP4096_lt035": 0.271540112,
+        "New_scaffold": 0.545820711
+      },
+      {
+        "model": "ppb3_mean",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 70055,
+        "hit1": 0.507314408,
+        "recall": 0.629348589,
+        "map": 0.528524982,
+        "ECFP4096_lt035": 0.179778674,
+        "New_scaffold": 0.49493657
+      },
+      {
+        "model": "ppb3_max",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 69179,
+        "hit1": 0.490686238,
+        "recall": 0.622710907,
+        "map": 0.515554311,
+        "ECFP4096_lt035": 0.170691489,
+        "New_scaffold": 0.482631113
+      },
+      {
+        "model": "ppb4_max",
+        "n": 80526,
+        "pairs": 109324,
+        "hits": 68375,
+        "hit1": 0.47562278,
+        "recall": 0.621476077,
+        "map": 0.505021806,
+        "ECFP4096_lt035": 0.182177562,
+        "New_scaffold": 0.470328223
+      }
+    ]
+  },
+  "development_oof": {
+    "folds": 4,
+    "reported": "dev_specific_witness",
+    "results": [
+      {
+        "model": "leader",
+        "cohort": "pool",
+        "queries": 21856,
+        "positives": 18164,
+        "associations": 23253,
+        "hits": 18481,
+        "MAP10": 0.6884991907,
+        "Hit1": 0.6430301696,
+        "R10": 0.8117404004,
+        "weak_per_query": 0.3534956076,
+        "sparse_n": 1273,
+        "sparse_hits": 756
+      },
+      {
+        "model": "co_dp",
+        "cohort": "pool",
+        "queries": 21856,
+        "positives": 18164,
+        "associations": 23253,
+        "hits": 18585,
+        "MAP10": 0.7020788303,
+        "Hit1": 0.6572891434,
+        "R10": 0.8157055085,
+        "weak_per_query": 0.3499267936,
+        "sparse_n": 1273,
+        "sparse_hits": 823
+      },
+      {
+        "model": "dev_performance_oof",
+        "cohort": "pool",
+        "queries": 21856,
+        "positives": 18164,
+        "associations": 23253,
+        "hits": 19180,
+        "MAP10": 0.738157685,
+        "Hit1": 0.6973133671,
+        "R10": 0.8438085336,
+        "weak_per_query": 0.350704612,
+        "sparse_n": 1273,
+        "sparse_hits": 1009
+      },
+      {
+        "model": "dev_specific_witness",
+        "cohort": "pool",
+        "queries": 21856,
+        "positives": 18164,
+        "associations": 23253,
+        "hits": 19249,
+        "MAP10": 0.7427908322,
+        "Hit1": 0.7030940322,
+        "R10": 0.8472872224,
+        "weak_per_query": 0.3531753294,
+        "sparse_n": 1273,
+        "sparse_hits": 1013
+      },
+      {
+        "model": "dev_benefit",
+        "cohort": "pool",
+        "queries": 21856,
+        "positives": 18164,
+        "associations": 23253,
+        "hits": 19095,
+        "MAP10": 0.7416196008,
+        "Hit1": 0.7029839242,
+        "R10": 0.8417540162,
+        "weak_per_query": 0.3116306735,
+        "sparse_n": 1273,
+        "sparse_hits": 974
+      }
+    ]
+  },
+  "fulldata_refit": {
+    "independent_result": null,
+    "temporal_result": null
+  }
+}

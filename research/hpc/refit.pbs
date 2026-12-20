@@ -1,0 +1,41 @@
+#!/bin/bash
+#PBS -N aigis15fit
+#PBS -l select=1:ncpus=4:mem=64gb
+#PBS -l walltime=04:00:00
+set -euo pipefail
+umask 077
+cd "${PBS_O_WORKDIR:?Submit from a private directory}"
+: "${WORK:?Choose a private work directory}" "${STAGE:?Select a ranker stage}"
+if [[ -n "${AIGIS_SETUP:-}" ]]; then
+    source "$AIGIS_SETUP"
+fi
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export AIGIS_ROOT="${AIGIS_ROOT:-$WORK/resources}"
+export AIGIS_NATIVE="${AIGIS_NATIVE:-$WORK/native}"
+export AIGIS_NOMINATION_PYTHON="$WORK/nomination/bin/python"
+case "$STAGE" in
+    setnet|message|switch)
+        python="$WORK/gpu/bin/python"
+        "$python" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()'
+        ;;
+    source|dense|graph|boost|decision|compete|duels)
+        python="$WORK/fit/bin/python"
+        ;;
+    *)
+        echo 'Unknown ranker stage' >&2
+        exit 2
+        ;;
+esac
+"$python" -m aigis.phase15.resources verify "$AIGIS_ROOT" --sizes-only
+"$python" -m aigis.phase15.resources verify "$AIGIS_ROOT" --profile training --sizes-only
+out="$WORK/fits/${PBS_JOBID:?Missing PBS job ID}"
+args=("$AIGIS_ROOT" "$STAGE" "${RESUME_FROM:-$out}")
+if [[ -n "${ARM:-}" ]]; then
+    args+=(--arm "$ARM")
+fi
+if [[ -n "${RESUME_FROM:-}" ]]; then
+    args+=(--resume)
+fi
+"$python" -m aigis.phase15.train "${args[@]}"

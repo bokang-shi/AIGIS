@@ -1,0 +1,732 @@
+{
+  "format": 1,
+  "modules": {
+    "adaptive15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/adaptive15.py",
+      "functions": {
+        "PREF": 8,
+        "ROOT": 9,
+        "benchdev": 16,
+        "fixed": 12,
+        "recipe": 10,
+        "signals": 32
+      },
+      "implementation": "src/aigis/phase15/_stack/adaptive15.py",
+      "sha256_original": "8ec136989889e5868fe36d7b07e14d7e66fae84c44139eb9d4d14b5ac21a1b5d"
+    },
+    "align15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/align15.py",
+      "functions": {
+        "base_feats": 34,
+        "origin": 43,
+        "prefix": 42
+      },
+      "implementation": "src/aigis/phase15/_stack/align15.py",
+      "sha256_original": "6fd9a1a6f306a8593cc5593d96585994fafde2eb330725a5975758471a31644c"
+    },
+    "anchor15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/anchor15.py",
+      "functions": {
+        "order10": 3
+      },
+      "implementation": "src/aigis/phase15/_stack/anchor15.py",
+      "sha256_original": "7fc5d8b4267489f67cc5a55d3c8ff85eeece50db134962932d3357964368a481"
+    },
+    "backbone15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/backbone15.py",
+      "functions": {
+        "boost_pred": 14,
+        "boosting": 8,
+        "get_old": 58,
+        "learned": 30,
+        "linearize": 17,
+        "loadsets": 37,
+        "sets": 48
+      },
+      "implementation": "src/aigis/phase15/_stack/backbone15.py",
+      "sha256_original": "450638d71385b73f38b604add84211987252a58a9175b0f56e718e5f4b5e6eae"
+    },
+    "base15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/base15.py",
+      "functions": {
+        "basic": 38,
+        "classes": 44,
+        "rival": 8,
+        "targets": 46
+      },
+      "implementation": "src/aigis/phase15/_stack/base15.py",
+      "sha256_original": "14588eacf36bb0fc665f8a7ada7293a68837319a73997afd2d5924e2b9db3336"
+    },
+    "boost15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/boost15.py",
+      "functions": {
+        "BOT": 6,
+        "Rows": 43,
+        "arrange": 7,
+        "do_train": 103,
+        "fullchunks": 11,
+        "initial": 25,
+        "score_part": 96,
+        "setup": 50,
+        "signals": 18
+      },
+      "implementation": "src/aigis/phase15/_stack/boost15.py",
+      "sha256_original": "687674af67f33200283ce61ddcbdbdf26219bc13571ca624545f3a7c45cc9d44"
+    },
+    "bridge14": {
+      "file": "architecture_optimisation/phase14_2026-12-19/experiments/bridge14.py",
+      "functions": {
+        "layout": 97,
+        "roles": 4
+      },
+      "implementation": "src/aigis/phase15/_stack/bridge14.py",
+      "sha256_original": "fddb1544317010c5413a110470ac037cb91c4a0b7e460badb04f14f93f3bbcae"
+    },
+    "broadbank": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadbank.py",
+      "functions": {
+        "PUB": 9,
+        "SPLIT": 10,
+        "T": 11,
+        "both": 56,
+        "matrix": 54,
+        "table0": 13
+      },
+      "implementation": "src/aigis/phase15/_stack/broadbank.py",
+      "sha256_original": "2230fc7db50e2e1e6120cad35549b4d717e562bd9363e5545e0747e4df12624d"
+    },
+    "broadcontext": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadcontext.py",
+      "functions": {
+        "more": 31,
+        "profile": 12
+      },
+      "implementation": "src/aigis/phase15/_stack/broadcontext.py",
+      "sha256_original": "093a43471a181ac8ce7eecd0a8fc805056041ac3270a196d3ac7cd56548e2b43"
+    },
+    "broaddeploy": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broaddeploy.py",
+      "functions": {
+        "masks": 40,
+        "orderbank": 57,
+        "prepare": 6,
+        "score0": 15
+      },
+      "implementation": "src/aigis/phase15/_stack/broaddeploy.py",
+      "sha256_original": "6f07ecb0b9b59c813ab27d8dde78b82dbd1be97ff2d005e2329d4e49fad06ed2"
+    },
+    "broadeval": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadeval.py",
+      "functions": {
+        "controls": 67
+      },
+      "implementation": "src/aigis/phase15/_stack/broadeval.py",
+      "sha256_original": "81c81e1168390a4341600880d8ed2dd1cf5797fbbe715ae7306be6e0db076a46"
+    },
+    "broadfields": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadfields.py",
+      "functions": {
+        "K": 8,
+        "add": 32,
+        "amino": 99,
+        "candidates": 136,
+        "coreids": 79,
+        "entropy": 17,
+        "fingerprint": 19,
+        "loadbank": 48,
+        "log": 15,
+        "norm": 13,
+        "peak": 29,
+        "primary": 34,
+        "sample": 112,
+        "structural": 87,
+        "top": 9,
+        "torchfields": 53
+      },
+      "implementation": "src/aigis/phase15/_stack/broadfields.py",
+      "sha256_original": "849225c989a0f0c4ea5015ed5c7ab2e43e118874cf7c701783cfb814a419e7a9"
+    },
+    "broadlearn": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadlearn.py",
+      "functions": {
+        "features": 13,
+        "forecast": 114,
+        "initial": 81,
+        "plan": 38,
+        "root": 128
+      },
+      "implementation": "src/aigis/phase15/_stack/broadlearn.py",
+      "sha256_original": "4b251ae351c630cb58888421514a3f8f8c47005282d03f922548de7ee77f38f3"
+    },
+    "broadlinks": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadlinks.py",
+      "functions": {
+        "meta": 12,
+        "resources": 57,
+        "transfer": 65
+      },
+      "implementation": "src/aigis/phase15/_stack/broadlinks.py",
+      "sha256_original": "21bdcb621f5016f51d2777c8e710e0f97c1d2d2c7017049896f16465b0fe64ae"
+    },
+    "broadmodel": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadmodel.py",
+      "functions": {
+        "Model": 37,
+        "folder": 108,
+        "load": 186,
+        "score": 63
+      },
+      "implementation": "src/aigis/phase15/_stack/broadmodel.py",
+      "sha256_original": "ed86c0ea644a3ef4afddd6e9c52c9411f5200940c3f26b3aec60ab7fac69504b"
+    },
+    "broadselect": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/broadselect.py",
+      "functions": {
+        "LOCK": 5,
+        "assemble": 23,
+        "relative": 17
+      },
+      "implementation": "src/aigis/phase15/_stack/broadselect.py",
+      "sha256_original": "b500ecaa8c2f8e2b43676c88dfbc4f1129e6f4a0d036e09777750e266310d736"
+    },
+    "combine": {
+      "file": "architecture_optimisation/phase14_2026-12-19/experiments/combine.py",
+      "functions": {
+        "BN": 8,
+        "BO": 7,
+        "GN": 9,
+        "GO": 7,
+        "fields": 49,
+        "gethits": 37,
+        "label23": 12,
+        "load23": 24
+      },
+      "implementation": "src/aigis/phase15/_stack/combine.py",
+      "sha256_original": "5a87473b149c019ba03b19833c6c867a594d6fbea4c31dc64c0e4f5bd7133d9c"
+    },
+    "combine15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/combine15.py",
+      "functions": {
+        "anchor": 16,
+        "blend": 8,
+        "compose": 68,
+        "inputs15": 107,
+        "new_base": 56,
+        "oldview": 31,
+        "oldwide": 37,
+        "previous": 28,
+        "projected": 21,
+        "radials": 48,
+        "sourcep": 6
+      },
+      "implementation": "src/aigis/phase15/_stack/combine15.py",
+      "sha256_original": "c1926bba586d68d5c69f9f48cf89468776ab7cf146b934e3bd54e9b22babf471"
+    },
+    "context15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/context15.py",
+      "functions": {
+        "BHEADS": 12,
+        "CON": 10,
+        "DHEADS": 13,
+        "appear": 114,
+        "attention": 70,
+        "baseline": 14,
+        "bottom": 24,
+        "dev": 108,
+        "matrix": 122,
+        "mfilter": 127,
+        "relations": 59,
+        "shared": 56,
+        "train": 132
+      },
+      "implementation": "src/aigis/phase15/_stack/context15.py",
+      "sha256_original": "2dacd27cb2f4d78d3307513848e685b687c27cb2b8728b27088deb2e6f74be09"
+    },
+    "coords15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/coords15.py",
+      "functions": {
+        "add": 16,
+        "extra": 24,
+        "propose": 61,
+        "sparsefeat": 41
+      },
+      "implementation": "src/aigis/phase15/_stack/coords15.py",
+      "sha256_original": "668d1ef33ef4145810a49e839c78182e3b38b57a2a066ed2e8e3ae1cade4c678"
+    },
+    "datafiles": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/datafiles.py",
+      "functions": {},
+      "implementation": "src/aigis/phase15/_stack/datafiles.py",
+      "sha256_original": "7dfaca48eaae68d1e267253ae359f8cf6413b4251f8b0be42f3216bfe067d614"
+    },
+    "decision15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/decision15.py",
+      "functions": {
+        "DEC": 4,
+        "fields2": 20,
+        "fit": 59,
+        "history_rows": 43,
+        "init": 52,
+        "prep": 47,
+        "rankwise": 5,
+        "reference": 17
+      },
+      "implementation": "src/aigis/phase15/_stack/decision15.py",
+      "sha256_original": "f84a5bef88e5b18670404b2290132dd732d75611621b624ff09f4ed0439b6dd0"
+    },
+    "directheads": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/directheads.py",
+      "functions": {
+        "Multi": 60,
+        "SEED": 17,
+        "decode": 52,
+        "member": 40,
+        "path": 34,
+        "predict": 55
+      },
+      "implementation": "src/aigis/phase15/_stack/directheads.py",
+      "sha256_original": "a5a8a56b1cb3e1dae0111cb6c3a37713a3cbeb22095602dbb589b54ccd4af3c4"
+    },
+    "duel15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/duel15.py",
+      "functions": {
+        "DU": 7,
+        "HTTP": 9,
+        "RAW": 8,
+        "compare": 79,
+        "fit": 99,
+        "fit_examples": 61,
+        "packbase": 10,
+        "pairs": 27,
+        "span": 54
+      },
+      "implementation": "src/aigis/phase15/_stack/duel15.py",
+      "sha256_original": "1ff67fd303ee8b5583b5fc25e43e59e83abeb0aaaf676f35a58e74cc7e495e8e"
+    },
+    "evaluate15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/evaluate15.py",
+      "functions": {
+        "panelids": 5
+      },
+      "implementation": "src/aigis/phase15/_stack/evaluate15.py",
+      "sha256_original": "70fa8ae5adf5481c071e6dec5620a30358de5aa6fe85742f6ac2f8f872bbd6a9"
+    },
+    "expert15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/expert15.py",
+      "functions": {
+        "KEYS": 8,
+        "loadwide": 9,
+        "scores_w": 20
+      },
+      "implementation": "src/aigis/phase15/_stack/expert15.py",
+      "sha256_original": "629aebe5dff2a37f1e81d57a21dc6d3ee213d66c07b76bbb4dc17b7cea2f992b"
+    },
+    "extension15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/extension15.py",
+      "functions": {
+        "EX": 3,
+        "layout_extend": 4,
+        "rare_design": 12
+      },
+      "implementation": "src/aigis/phase15/_stack/extension15.py",
+      "sha256_original": "263a6845a189b02541d5b53ae7035dcd931052d80f26bc0b93a015d51334a6cc"
+    },
+    "fuse15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/fuse15.py",
+      "functions": {
+        "ARMS": 8,
+        "CUES": 7,
+        "HEADS": 9,
+        "devmat": 51,
+        "paths": 47,
+        "transformed": 10
+      },
+      "implementation": "src/aigis/phase15/_stack/fuse15.py",
+      "sha256_original": "341e30adee44e5d9bfd197edc62eb6059d5594bbec5436cdf448a0298090615b"
+    },
+    "growth": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/growth.py",
+      "functions": {
+        "supported": 6
+      },
+      "implementation": "src/aigis/phase15/_stack/growth.py",
+      "sha256_original": "4dc254ffcf1900530e6b1b11bf1df709710452b6c83eea229324150d541eda3e"
+    },
+    "heads15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/heads15.py",
+      "functions": {
+        "SE": 6,
+        "basedata": 8,
+        "matcols": 19,
+        "params": 21,
+        "source_model": 41,
+        "srcfeatures": 25
+      },
+      "implementation": "src/aigis/phase15/_stack/heads15.py",
+      "sha256_original": "55bc7702aa7f0351db503fb1ae15ca056de5ea0bc5cba97bc6cdef5b41a2abed"
+    },
+    "hybrid15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/hybrid15.py",
+      "functions": {
+        "XROOT": 5,
+        "chunks": 61,
+        "combine_rows": 22,
+        "mrg": 57
+      },
+      "implementation": "src/aigis/phase15/_stack/hybrid15.py",
+      "sha256_original": "2631301cd9549933464a7b1ca1dc8ebe9f6037f22c90379f22b41c767e94e260"
+    },
+    "ladder15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/ladder15.py",
+      "functions": {
+        "BIOR": 11,
+        "TAGSET": 10,
+        "arb": 22,
+        "load_dev": 12
+      },
+      "implementation": "src/aigis/phase15/_stack/ladder15.py",
+      "sha256_original": "72a684cfc127c2fc72f33ec91eb928c3b1f313b8626c7ccd7af1eeb01199eb94"
+    },
+    "learned15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/learned15.py",
+      "functions": {},
+      "implementation": "src/aigis/phase15/_stack/learned15.py",
+      "sha256_original": "cd0f9599ca0ebb009034cb7b1c5983e974063681571f082375e58c598b16757b"
+    },
+    "library36": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/library36.py",
+      "functions": {
+        "hits": 43
+      },
+      "implementation": "src/aigis/phase15/_stack/library36.py",
+      "sha256_original": "bd5302676c11ec99e8d730dc818cad419eed412fea67ce854a52a9420339e171"
+    },
+    "listnet": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/listnet.py",
+      "functions": {
+        "Donors": 55,
+        "NMSG": 9,
+        "Rank": 90,
+        "graph": 11,
+        "needs": 118,
+        "predict": 124,
+        "relation": 16,
+        "restore": 119,
+        "scale": 51
+      },
+      "implementation": "src/aigis/phase15/_stack/listnet.py",
+      "sha256_original": "aaea4150402609d9bcd831e2299908098ff6d856c18e075dcb73b9f95b630aab"
+    },
+    "near15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/near15.py",
+      "functions": {
+        "FN": 4,
+        "enriched": 73,
+        "evidence": 45,
+        "readnear": 100
+      },
+      "implementation": "src/aigis/phase15/_stack/near15.py",
+      "sha256_original": "0e90be0f6e36b2504abe95d5980f80287491799a893ea2b093db4d1d0af300f5"
+    },
+    "opengrid15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/opengrid15.py",
+      "functions": {
+        "families": 6,
+        "grids": 7,
+        "train": 49
+      },
+      "implementation": "src/aigis/phase15/_stack/opengrid15.py",
+      "sha256_original": "a80f2ebbb42d2faacdedb268d36f5c00c28013d3a949949c7c53d4da5dd92eeb"
+    },
+    "poolview15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/poolview15.py",
+      "functions": {
+        "PVIEW": 6,
+        "aggregate": 39,
+        "history": 34,
+        "subtype": 7,
+        "view": 62,
+        "viewdata": 96
+      },
+      "implementation": "src/aigis/phase15/_stack/poolview15.py",
+      "sha256_original": "7c3c3c93341162669348446ed8b422ea63b0949bfbe536c7bda84bb541f405af"
+    },
+    "portable_select": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portable_select.py",
+      "functions": {
+        "PUBLIC": 11,
+        "broad0": 26,
+        "direct": 99,
+        "features0": 14
+      },
+      "implementation": "src/aigis/phase15/_stack/portable_select.py",
+      "sha256_original": "5548b386fb455299de8e1d72c21f7e189a9256f902775559b0f1ad221c6ea1ab"
+    },
+    "portbank": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portbank.py",
+      "functions": {
+        "KIND": 16,
+        "N": 15,
+        "PORT": 14,
+        "T": 15,
+        "banks": 24,
+        "graph": 46,
+        "local": 69,
+        "logp": 93,
+        "molecules": 27,
+        "neural": 59,
+        "observations": 34,
+        "protein": 52,
+        "read0": 22,
+        "rows": 98,
+        "select96": 94,
+        "uv": 92
+      },
+      "implementation": "src/aigis/phase15/_stack/portbank.py",
+      "sha256_original": "4f875144f49b901ef5431a9c37d0e0bde0900b1fe2babf6fab92859c4933bcd2"
+    },
+    "portdeploy": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portdeploy.py",
+      "functions": {
+        "NAMES": 9,
+        "applygate": 35,
+        "decision": 30,
+        "gatecoef": 33,
+        "infer": 48,
+        "neuralnet": 114,
+        "packed": 41,
+        "scatter": 58,
+        "table0": 63,
+        "trees": 47
+      },
+      "implementation": "src/aigis/phase15/_stack/portdeploy.py",
+      "sha256_original": "fa7494f2597bb0504711f224d53b4e1733908546664979cffeffbcc551a01f33"
+    },
+    "portfolio15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/portfolio15.py",
+      "functions": {
+        "branches": 5,
+        "factors": 19,
+        "hard_scores": 16
+      },
+      "implementation": "src/aigis/phase15/_stack/portfolio15.py",
+      "sha256_original": "94695d121103acbbacb07012ffcb28baf7bb713efbed316c1ca7586b447d5a01"
+    },
+    "portlearn": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portlearn.py",
+      "functions": {
+        "estimate": 104,
+        "folders": 8,
+        "grab": 95,
+        "loadmodel": 99,
+        "path0": 33,
+        "subset": 15
+      },
+      "implementation": "src/aigis/phase15/_stack/portlearn.py",
+      "sha256_original": "0cd681fe6425d83a055544d466656294382ef7a2e38d9bc2531051c07701e8b1"
+    },
+    "portmix": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portmix.py",
+      "functions": {
+        "default": 52,
+        "estimate0": 50,
+        "matrix0": 19,
+        "trees0": 48
+      },
+      "implementation": "src/aigis/phase15/_stack/portmix.py",
+      "sha256_original": "4df2d5d7ed6832ce2182c9cf8a2b6c3d3e5f8af61e7da243ee7790fc78c429fc"
+    },
+    "portprefs": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/portprefs.py",
+      "functions": {
+        "PAIR": 9,
+        "descriptors": 10
+      },
+      "implementation": "src/aigis/phase15/_stack/portprefs.py",
+      "sha256_original": "a74ce77d12f3e48399724e8d0670f3c54c6fb6655f468c178e50aacaab09f5ee"
+    },
+    "prospect15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/prospect15.py",
+      "functions": {
+        "Message": 78,
+        "RADKEYS": 13
+      },
+      "implementation": "src/aigis/phase15/_stack/prospect15.py",
+      "sha256_original": "00d456d8969d90527395cea73f798754865fd67bf4b0d6c0712d5c6721b23cf6"
+    },
+    "publicfit": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/publicfit.py",
+      "functions": {
+        "FITS": 14,
+        "decode": 19,
+        "folder": 70,
+        "inference": 77,
+        "make": 66,
+        "recover": 163,
+        "ten": 18,
+        "wide": 21
+      },
+      "implementation": "src/aigis/phase15/_stack/publicfit.py",
+      "sha256_original": "9257fa6021888b34440a6f366abd8c29f24eceed40b1936a36ac89200b3b2e4e"
+    },
+    "radial": {
+      "file": "architecture_optimisation/phase15_2026-12-19/molecular/radial.py",
+      "functions": {
+        "components": 24,
+        "radial": 42,
+        "split_field": 9
+      },
+      "implementation": "src/aigis/phase15/_stack/radial.py",
+      "sha256_original": "fa7c3ace7684ed5fed84517dafd0d34825202e14966679475df2d1ecc8813eea"
+    },
+    "rapid": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/rapid.py",
+      "functions": {
+        "LUT": 8,
+        "counts": 9,
+        "layer": 11,
+        "make": 18,
+        "pack": 23,
+        "restore": 39,
+        "round0": 14,
+        "search": 42,
+        "view": 16
+      },
+      "implementation": "src/aigis/phase15/_stack/rapid.py",
+      "sha256_original": "1ae969f4b2758cf81000bafd98809ffe36f0db9375fc5492300bbad4da63be61"
+    },
+    "receptor15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/receptor15.py",
+      "functions": {
+        "features": 41,
+        "state": 29,
+        "staticextra": 37
+      },
+      "implementation": "src/aigis/phase15/_stack/receptor15.py",
+      "sha256_original": "c172c5a47529999b751806d6c74c33753831b2af745b5aaa0fe98e665619d9b0"
+    },
+    "relset15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/relset15.py",
+      "functions": {
+        "Arbitration": 82,
+        "KEYS": 13,
+        "N": 14,
+        "ROOT": 12,
+        "additions": 50,
+        "annotation": 61,
+        "config": 15,
+        "cost": 137,
+        "fit": 169,
+        "graphbank": 32,
+        "infer": 162,
+        "molecular_top": 44
+      },
+      "implementation": "src/aigis/phase15/_stack/relset15.py",
+      "sha256_original": "9e84919cf32cd13a02a14a7868c73b7c5825be05c2ca7b3c63804e5f95ed1642"
+    },
+    "routes": {
+      "file": "architecture_optimisation/phase14_2026-12-19/experiments/routes.py",
+      "functions": {
+        "input_data": 25,
+        "label34": 5
+      },
+      "implementation": "src/aigis/phase15/_stack/routes.py",
+      "sha256_original": "88f0fdcc505b206dba6bfaa34658acafc5400bcb4185a6107aded3f50a4d175d"
+    },
+    "routes15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/routes15.py",
+      "functions": {
+        "policy": 8,
+        "projections": 12,
+        "scores": 10,
+        "spec": 6
+      },
+      "implementation": "src/aigis/phase15/_stack/routes15.py",
+      "sha256_original": "94ac6bdb4ada981298faaa1a8d1714d6a5d37355ef1c6acc531a31bc559a8c53"
+    },
+    "search15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/search15.py",
+      "functions": {
+        "ST": 3
+      },
+      "implementation": "src/aigis/phase15/_stack/search15.py",
+      "sha256_original": "d392ad22d94b9a2e93169605571ad9aba39a98f0de4cc12b0c824a2687bc0b8f"
+    },
+    "setnet15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/setnet15.py",
+      "functions": {
+        "Attentive": 79,
+        "SN": 8,
+        "SetNet": 92,
+        "columns": 39,
+        "configs": 16,
+        "fit": 157,
+        "gpu": 27,
+        "pointer": 56,
+        "predict": 154,
+        "preprocess": 28,
+        "scaler": 145,
+        "train_loss": 125,
+        "training": 62
+      },
+      "implementation": "src/aigis/phase15/_stack/setnet15.py",
+      "sha256_original": "e33a6889753468b5505aac70574cee3208e21dcf46cf204f0fb86498a1834be6"
+    },
+    "space14": {
+      "file": "architecture_optimisation/phase14_2026-12-19/experiments/space14.py",
+      "functions": {
+        "D0": 9,
+        "F": 7,
+        "O": 7,
+        "P": 7,
+        "W": 7,
+        "common": 40,
+        "read": 24,
+        "two": 13,
+        "u0": 12
+      },
+      "implementation": "src/aigis/phase15/_stack/space14.py",
+      "sha256_original": "31ac5bb375684bd2cd5ffee5cfa1388a896dfaeeaabec90c51ebeec3d37925e8"
+    },
+    "special15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/special15.py",
+      "functions": {
+        "extend": 75
+      },
+      "implementation": "src/aigis/phase15/_stack/special15.py",
+      "sha256_original": "c3fba28a713641cabff8bdf3bdf5cafa8c8d5998c13ce6cd8b8ebe2e0eedb3f2"
+    },
+    "studywide": {
+      "file": "architecture_optimisation/phase13_2026-12-18/competition/studywide.py",
+      "functions": {
+        "EVID": 5,
+        "additional": 76,
+        "load": 72
+      },
+      "implementation": "src/aigis/phase15/_stack/studywide.py",
+      "sha256_original": "d22eee7443d3ddfa95d0c0c30b461857aab4cfdd21da250500f0d3aeb94230cc"
+    },
+    "switch15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/switch15.py",
+      "functions": {
+        "Exchange": 27,
+        "SW": 5,
+        "Switcher": 48,
+        "config": 6,
+        "cost": 88,
+        "fit": 124
+      },
+      "implementation": "src/aigis/phase15/_stack/switch15.py",
+      "sha256_original": "d16de7edd426e19fc7a9df493ec923b189873e057d33a240a4e325982f81400f"
+    },
+    "transfer15": {
+      "file": "architecture_optimisation/phase15_2026-12-19/fusion/transfer15.py",
+      "functions": {
+        "Mixer": 38
+      },
+      "implementation": "src/aigis/phase15/_stack/transfer15.py",
+      "sha256_original": "8e7b3482e59f1747ca1d66c2540898c0c426aa0f2f638b59402239f53335a9ca"
+    }
+  },
+  "scope": "Selected ranking and fitting definitions from the private Phase XIII to XV source archive. Line numbers refer to the original files. Integration, runtime paths and the public module layout have changed."
+}

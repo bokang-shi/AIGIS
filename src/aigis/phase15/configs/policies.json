@@ -1,0 +1,341 @@
+{
+  "version": "0.5.0.dev15",
+  "development_date": "2026-12-20",
+  "reference_date": "2026-12-19",
+  "target_axis": 2637,
+  "shared": 2117,
+  "output_size": 10,
+  "folds": 4,
+  "fingerprints": {
+    "width": 2048,
+    "order": [
+      "MorganR2",
+      "FeatureMorganR2",
+      "RDKitPath6",
+      "AtomPairChiral",
+      "TorsionChiral"
+    ]
+  },
+  "broad": {
+    "archive_catalogue": 7546,
+    "nominees": [
+      "wide_rank",
+      "wide_fixed",
+      "wide_hybrid",
+      "wide_deep"
+    ],
+    "tile": 192,
+    "nets": [
+      "competitive_7153",
+      "views_7153",
+      "reverse_7153",
+      "wide_7105",
+      "margin_7105",
+      "prior_7105"
+    ],
+    "sets": [
+      "lbase_8641_32",
+      "ldense_8641_32",
+      "lflat_8641_32",
+      "lgraph_8641_24",
+      "lhot_8641_32"
+    ],
+    "models": [
+      "gactive_2261_1125",
+      "gdeep_2261_1000",
+      "gentry_2261_1125",
+      "gnoedge_2261_1125",
+      "gpositive_2261_1125",
+      "gprot_2261_1125",
+      "grow_2261_1125",
+      "noedges_2063_210",
+      "plain_2063_210",
+      "sbase_2261_1125",
+      "sbio_2261_1125",
+      "sboost_2261_1225",
+      "sdeep_2261_1000",
+      "sdose_2261_1125",
+      "slate_2261_1300",
+      "small_2063_210",
+      "spaper_2261_1125",
+      "ssource_2261_1125",
+      "whole_2063_210"
+    ],
+    "cache": "v2",
+    "era": "all"
+  },
+  "general": {
+    "variants": [
+      "cb",
+      "expanded",
+      "fastdecision"
+    ],
+    "seeds": [
+      3401,
+      3402,
+      3403
+    ],
+    "tile": 160,
+    "nominees": [
+      "aigis_expand",
+      "fixed_expand",
+      "rc6_replay",
+      "expand_local",
+      "aigis_cb",
+      "cb_replay"
+    ]
+  },
+  "molecular": {
+    "fusion01": {
+      "width": 1536,
+      "hidden": 512,
+      "drop": 0.34,
+      "mode": "adaptive",
+      "mask": 0.17,
+      "gain": 1,
+      "skip": 0.34,
+      "share": 0.25,
+      "noise": 0.04,
+      "feature_dropout": 0.11,
+      "mass": 0.08,
+      "margin": 0.56,
+      "reverse": 0.19,
+      "pair": 0.7,
+      "gap": 0.85,
+      "observation": 0.56,
+      "response": 1.75,
+      "union": 0.16,
+      "powers": 0.065,
+      "bs": 1536,
+      "epochs": 19,
+      "lr": 0.0028,
+      "decay": 0.025,
+      "seed": 1501
+    },
+    "joint": {
+      "name": "shared",
+      "main": 1536,
+      "gwidth": 896,
+      "latent": 512,
+      "drop": 0.34,
+      "graphdrop": 0.11,
+      "viewdrop": 0.13,
+      "inputdrop": 0.044,
+      "lr": 0.00245,
+      "wd": 0.026,
+      "cycles": [
+        13,
+        6
+      ],
+      "batch": 1152,
+      "seed": 201175,
+      "inv": 0.095,
+      "reverse": 0.28,
+      "measured": 0.32,
+      "within": 0.32,
+      "prior": 0.1,
+      "margin": 0.48,
+      "penalty": 0.08,
+      "domains": 0.5,
+      "gradient": 3.0
+    },
+    "coupled": {
+      "tag": "coupled",
+      "source": "competitive",
+      "seed": 7153,
+      "seed_fit": 1917601,
+      "width": 1024,
+      "d": 512,
+      "drop": 0.31,
+      "b": 1344,
+      "steps": 12,
+      "lr": 0.00245,
+      "wd": 0.031,
+      "tau": 0.41,
+      "pair": 0.45,
+      "reverse": 0.21,
+      "active": 0.86,
+      "graph": 0.54,
+      "prop": 0.32,
+      "preference": 0.43,
+      "analogue": 0.065,
+      "missing": 0.18,
+      "lift": 0.22,
+      "boost": 0.1
+    },
+    "hard": {
+      "tag": "hard",
+      "source": "competitive",
+      "seed": 7153,
+      "seed_fit": 1961419,
+      "width": 1280,
+      "d": 640,
+      "drop": 0.35,
+      "b": 1344,
+      "steps": 13,
+      "lr": 0.0021,
+      "wd": 0.031,
+      "tau": 0.65,
+      "pair": 0.93,
+      "reverse": 0.21,
+      "active": 0.67,
+      "graph": 0.32,
+      "prop": 0.32,
+      "preference": 0.55,
+      "analogue": 0.1,
+      "missing": 0.24,
+      "lift": 0.22,
+      "boost": 0.18
+    }
+  },
+  "rank_stack": {
+    "source": [
+      "origin"
+    ],
+    "dense": [
+      "pooled",
+      "broad",
+      "lead",
+      "article",
+      "mixed",
+      "interest",
+      "rival",
+      "coverage",
+      "penalty",
+      "conditional"
+    ],
+    "graph": [
+      "article",
+      "broad",
+      "coverage",
+      "interest",
+      "lead"
+    ],
+    "setnet": [
+      "attend",
+      "linear",
+      "generalise",
+      "joint",
+      "pharm",
+      "focused"
+    ],
+    "boost": [
+      "adaptive",
+      "patent",
+      "paper",
+      "head",
+      "broad",
+      "mixed",
+      "selectivity",
+      "coverage",
+      "horizon",
+      "observation",
+      "priority",
+      "support",
+      "rank",
+      "protect",
+      "complement",
+      "pure",
+      "late"
+    ],
+    "decision": [
+      "best",
+      "first",
+      "weak",
+      "paper",
+      "front",
+      "select",
+      "ramp",
+      "focus",
+      "recorded",
+      "measured",
+      "full"
+    ],
+    "compete": [
+      "front",
+      "budget",
+      "last",
+      "debate",
+      "screen",
+      "panel"
+    ],
+    "message": [
+      "complete",
+      "first",
+      "respond",
+      "entry",
+      "budget"
+    ],
+    "switch": [
+      "precision",
+      "threshold",
+      "cold",
+      "wide",
+      "conditional"
+    ],
+    "duels": [
+      "admit_hard",
+      "short_ordinary"
+    ]
+  },
+  "leader": {
+    "selector": "policies/roof.json",
+    "entry": "overall__primary",
+    "status": "Highest MAP in the previously observed public replay. The designated primary was co_dp."
+  },
+  "specific_witness": {
+    "base": "adaptive/pinnacle.json",
+    "branch": "primary",
+    "selector": "pure_global",
+    "parents": [
+      "ascent",
+      "summit",
+      "crossing",
+      "relay"
+    ],
+    "selection_seeds": [
+      72271,
+      4829
+    ],
+    "heads": 12,
+    "donor": {
+      "arm": "donor",
+      "width": 112,
+      "relation": 32,
+      "groups": 4,
+      "layers": 1,
+      "drop": 0.19,
+      "edge": 0.18,
+      "lr": 0.00245,
+      "decay": 0.097,
+      "epochs": 13,
+      "batch": 224,
+      "prior": 0.68,
+      "budget": 0.31,
+      "front": 0.78,
+      "match": 0.38,
+      "vs": 0.45,
+      "weak": 1.42,
+      "distant": 0.27,
+      "seed": 58241,
+      "use": "link",
+      "weigh": [
+        1.0,
+        2.0,
+        1.7
+      ],
+      "factor": 0.46
+    },
+    "dose": {
+      "variant": "count",
+      "beta": 5.0,
+      "cohort": "23"
+    },
+    "query_cohort": "23",
+    "status": "Full-history fit for new molecules, no independent performance estimate."
+  },
+  "release_history": {
+    "version": "v0.4.0rc7",
+    "commit": "0c57e665655b0a78593f4b43f9e981c67af96b74"
+  }
+}

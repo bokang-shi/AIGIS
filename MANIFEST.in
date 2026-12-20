@@ -20,3 +20,6 @@ include FONT_ASSETS.md
 
 include FIGURE_STYLE_GUIDE.md DESIGN_HISTORY.md
 recursive-include website *.png
+
+recursive-include src/aigis/phase15 *.cpp *.json
+recursive-include research *.py *.cpp *.md *.sh *.pbs *.json

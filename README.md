@@ -1,138 +1,67 @@
 # AIGIS
 
-<img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS molecular, protein and network shield logo" width="420">
+<img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS" width="340">
 
-Association-Informed Graph Integration and Scoring (AIGIS) ranks possible human protein targets for small molecules. Use the local browser app, Python API or command line to compare target hypotheses and inspect their chemical and protein evidence. All four prediction tasks run on a CPU.
+**Association-Informed Graph Integration and Scoring** ranks human proteins for a small molecule. The main branch develops the full Phase XV predictor. It runs two molecular and ligand-retrieval ensembles, expands their candidate lists using protein relationships and molecular encoders, then learns which targets to admit and how to order them.
 
-**RC7** adds [Fusion](docs/fusion.md). It brings together broad target associations and measured activity, then reranks 64 candidates for each molecule. Open any prediction in the app to see the two initial ranks, assay counts and the weight given to the broad evidence. The [RC6 expanded models](docs/expanded.md) and the original tasks still work with their own archives.
+**Research version 0.5.0.dev15** takes SMILES as input and returns ten ranked proteins with gene symbols, UniProt accessions and ChEMBL IDs. The underlying human index has 2,637 entries. The two preserved Phase XV policies select from the 2,117 entries eligible for the shared evaluation.
 
-This repository includes the inference software, tests and a synthetic demonstration. The trained models, reference measurements and protein data are separate from the public source. There is no public model download. You need an authorised model archive to predict targets for your own compounds.
+| Choose | Purpose | Evidence |
+|---|---|---|
+| `leader` | Reproduce the strongest observed public benchmark configuration | MAP@10 of 0.71464 on 80,526 active-bearing ChEMBL 36 queries |
+| `specific_witness` (default) | Use the latest development method with local measured responses and quantitative dose comparisons | The four-fold development version reached 0.74279 on 18,164 active-bearing queries. The final fit uses the full development history and awaits independent evaluation. |
+| `both` | Return two separate rankings for each structure | Both use the same expensive molecular and retrieval passes. |
 
-[Project website](https://bokang-shi.github.io/AIGIS/) | [Try the walkthrough](https://bokang-shi.github.io/AIGIS/demo/) | [Local prediction guide](docs/local-prediction.md) | [Resource and licence terms](LICENSING.md)
+The two MAP values describe different experiments. On the same development molecules, `leader` scored 0.68850. See [benchmark definitions and results](research/benchmark/README.md) and the [architecture](docs/phase15.md).
 
-## Try the demonstration
+## Run the research model
 
-Use 64-bit Python 3.11. Clone the project and create an environment.
-
-```bash
-git clone https://github.com/bokang-shi/AIGIS.git
-cd AIGIS
-python -m venv .venv
-```
-
-Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Then run the following from the repository root.
+Use Python 3.11, an NVIDIA CUDA GPU with bfloat16 support, and a C++17 compiler with OpenMP. The repository contains inference, refitting code, tests, configuration and file digests. **Prediction requires the private model and reference archive.** There is no automatic download. The commands below use Bash in a checked-out repository. Choose private paths for the four variables.
 
 ```bash
-python -m pip install ".[gui]"
-aigis-gui --demo --open-browser
+export WORK=/path/to/private/work
+export ARCHIVES=/path/to/authorised/archives
+export AIGIS_ROOT="$WORK/resources"
+export AIGIS_NATIVE="$WORK/native"
+
+python3.11 -m venv "$WORK/gpu"
+python3.11 -m venv "$WORK/nomination"
+export AIGIS_NOMINATION_PYTHON="$WORK/nomination/bin/python"
+"$AIGIS_NOMINATION_PYTHON" -m pip install '.[nomination]'
+source "$WORK/gpu/bin/activate"
+python -m pip install '.[phase15]'
+python -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()'
+python -m aigis.phase15.compile "$AIGIS_NATIVE"
+python -m aigis.phase15.resources restore "$AIGIS_ROOT" "$ARCHIVES/resources-inference.zip"
 ```
 
-Open [localhost:8770](http://127.0.0.1:8770) if the browser does not launch. Select an example and explore its target list and supporting ligands. The walkthrough uses invented data and accepts only its example molecules. Press Ctrl+C in the terminal to stop.
-
-![Synthetic example in the AIGIS demonstration](website/assets/public-gui.jpg)
-
-## Choose a prediction task
-
-| Task | What AIGIS ranks | Reach of the supplied model format |
-| --- | --- | --- |
-| Fusion | A short list based on broad associations, active and weak assay records and related proteins | 2,637 indexed human proteins, with the first 64 reranked |
-| General | Targets supported by the compact ranking, Ki/Kd and IC50 evidence, and links to related proteins | All 2,637 indexed human proteins with both models installed |
-| Affinity | Proteins with evidence for activity in Ki or Kd assays | All 2,637 indexed human proteins |
-| Inhibition | Proteins with evidence for activity in IC50 assays | All 2,637 indexed human proteins |
-
-Use **Fusion** for a combined ranking. Its own archive contains all the resources it needs. Choose **Affinity** or **Inhibition** for a specific assay type.
-
-The default General model uses one compact archive and `transfer-fused34-01`. The compact archive alone keeps the original shortlist of 1,432 eligible proteins under scaffold exclusion or 1,493 under compound exclusion. With both archives, a target outside that shortlist can enter the ranking through either assay model.
-
-The optional **expanded** model uses a different evidence filter. It can rank 2,487 proteins for General, 1,191 for Affinity and 1,740 for Inhibition. It adds patent measurements and scores only targets with direct support. The default models retain the wider candidate set.
-
-The size of the index and the number of proteins with recorded activity differ. Fusion has a positive annotation for 2,530 of the 2,637 proteins across its references. The strength of evidence varies. Of the 2,637 proteins in the ChEMBL 34 index, 646 have no direct measurements in either paired reference library. Inspect the ligand counts and protein links before interpreting a prediction.
-
-Use a ranking to shortlist proteins for experimental follow-up, compare assay types or investigate which similar ligands support a target. A score gives a relative ordering. It does not estimate a binding probability or a concentration. Missing measurements are unknowns.
-
-## Run predictions with authorised archives
-
-In the activated environment, place each authorised archive in the current directory. Install it once into a new folder. The release candidates can run side by side.
-
-### Fusion (RC7)
+The separate nomination interpreter preserves the original ordering of tied candidates in NumPy 1.26.4. The GPU model uses NumPy 2.4.6. Install a CUDA-enabled PyTorch 2.9.1 build compatible with your driver. For an existing resource tree run `python -m aigis.phase15.resources verify "$AIGIS_ROOT"` instead of restoring it again. Use a fresh directory for each build and restore.
 
 ```bash
-python -m pip install ".[gui,fusion]"
-aigis fusion install fusion-bg-01.zip --model-dir ./models/rc7
-aigis fusion verify --model-dir ./models/rc7
-aigis-gui --fusion ./models/rc7 --open-browser
+aigis-xv --configuration both --smiles 'CC(=O)Oc1ccccc1C(=O)O'
+aigis-xv --configuration specific_witness --input "$WORK/queries.smi" \
+  --output "$WORK/predictions.jsonl" --threads 4 --batch-size 128
 ```
 
-To make one prediction from the terminal, run `aigis fusion predict --model-dir ./models/rc7 --smiles "CC(=O)Oc1ccccc1C(=O)O"`. See the [Fusion guide](docs/fusion.md) for the Python API, batch input, score interpretation and how to switch versions.
-
-### General, Affinity and Inhibition
-
-```bash
-python -m pip install ".[gui,compact,transfer]"
-aigis compact install compact-scaffold-20261213.zip --model-dir ./models/general
-aigis transfer install transfer-fused34-01.zip --model-dir ./models/transfer
-aigis compact verify --model-dir ./models/general
-aigis transfer verify --model-dir ./models/transfer
-aigis-gui --compact ./models/general --transfer ./models/transfer --open-browser
-```
-
-Paste a SMILES string, choose a task, then select **Predict targets**. Open a protein to inspect its evidence. For multiple structures, use **Batch** and export results as CSV or JSON.
-
-To reproduce the original General ranking, add `--compact-general` to the launch command. With one archive, omit the other model's install and verify commands and its launch argument. The paired archive alone provides Affinity and Inhibition.
-
-### Add the optional RC6 model
-
-Keep the existing two directories. If you have the separate expanded archive, install it once in a new directory.
-
-```bash
-python -m pip install ".[gui,compact,transfer,expanded]"
-aigis expanded install expanded-cbp23-01.zip --model-dir ./models/rc6-expanded
-aigis-gui --compact ./models/general --transfer ./models/transfer --expanded ./models/rc6-expanded --open-browser
-```
-
-Choose a task labelled **expanded** to change models. For kinase assay selection, open **Compare kinase pockets**. This tool compares aligned pocket positions independently of the molecule entered. The [expanded guide](docs/expanded.md) includes Python, batch and command-line examples.
-
-### Command line
-
-```bash
-aigis general predict --compact-dir ./models/general --transfer-dir ./models/transfer --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
-aigis transfer predict --model-dir ./models/transfer --endpoint inhibition --smiles "CC(=O)Oc1ccccc1C(=O)O" --top-k 10
-```
-
-### Python
+Supply one SMILES per line, without a header. Each JSON line corresponds to one input in its original order. `rank` gives the final order. The admission and priority scores are relative. A dose comparison can change the final order without changing the ten selected proteins. Use a new output filename for each run.
 
 ```python
-from aigis.predictor import TargetPredictor
+import os
+from aigis.phase15 import Predictor
 
-predictor = TargetPredictor(compact_dir="./models/general", transfer_dir="./models/transfer")
-result = predictor.predict("CC(=O)Oc1ccccc1C(=O)O", task="general", top_k=10)
-for hit in result["targets"]:
-    print(hit["rank"], hit["symbol"], hit["accession"])
+model = Predictor(os.environ["AIGIS_ROOT"], configuration="both")
+result = model.predict("CC(=O)Oc1ccccc1C(=O)O")
+for policy, targets in result["configurations"].items():
+    print(policy, [(row["rank"], row["gene"]) for row in targets])
 ```
 
-The [local prediction guide](docs/local-prediction.md) covers batch input, the two assay endpoints and how scores are combined. The [compact guide](docs/compact.md) explains how the reference filters affect coverage.
+## Reproduce and extend
 
-## Test and extend AIGIS
+- [Training and reproduction](research/README.md) explains which private inputs each refit consumes and how to replay the archived models.
+- [Imperial HPC](research/hpc/README.md) provides PBS jobs for inference and selected training stages.
+- [Selected configurations](src/aigis/phase15/configs/policies.json), [inference manifest](src/aigis/phase15/configs/inference.json) and [additional training manifest](src/aigis/phase15/configs/training.json) identify the preserved resources. Keep data, fitted parameters and per-query results outside the checkout.
+- Run `python -m unittest discover -s tests -p 'test_xv*.py' -v` for checks with synthetic inputs. See [licensing and data access](LICENSING.md).
 
-```bash
-python -m pip install ".[gui,ml,compact,transfer,expanded,fusion]"
-python -m unittest discover -s tests -v
-```
+## Earlier software
 
-The public tests use synthetic inputs. Checks that require installed models skip automatically. See the [test instructions](docs/local-prediction.md#testing-the-installation) to run them with your own authorised resources.
-
-- [Chemical reference workflow](docs/gui.md) and [configuration](docs/configuration.md) for the earlier fingerprint baselines. The number of ligands retrieved, *k*, differs from the number of targets returned, *K*.
-- [Research interfaces](docs/research-framework.md) for aligned features and conventional rankers using your own evidence.
-- [Data preparation](docs/reference_data.md), [target alignment](docs/index_alignment.md) and [methodology](docs/methodology.md).
-- [Source distribution](docs/public-distribution.md), [change log](CHANGELOG.md) and [website](website/README.md).
-
-## Attribution
-
-AIGIS builds on research in ligand-based target prediction. For reproducibility, record the Git commit, archive identifier, task and requested target count.
-
-- Peón et al. (2019). [MolTarPred](https://doi.org/10.1111/cbdd.13516).
-- He, Caba and Ballester (2025). [A precise comparison of molecular target prediction methods](https://doi.org/10.1039/D5DD00199D).
-- EMBL-EBI. [ChEMBL release 34](https://doi.org/10.6019/chembl.database.34).
-- [BindingDB in 2024](https://doi.org/10.1093/nar/gkae1075). The expanded model uses filtered human protein measurements from patents through 2023.
-
-No software licence has been assigned to AIGIS. The [licensing notes](LICENSING.md) explain the separate terms for dependencies and data.
+[RC7 Fusion](docs/rc7-recovery.md) is the archived CPU release with a local browser interface. Its [tagged instructions](https://github.com/bokang-shi/AIGIS/blob/v0.4.0rc7/README.md), [walkthrough](https://bokang-shi.github.io/AIGIS/demo/) and separate resource manifest remain available. The research command is `aigis-xv`. The earlier `aigis` and `aigis-gui` commands retain their original behaviour.

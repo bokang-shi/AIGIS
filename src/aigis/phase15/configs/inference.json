@@ -1,0 +1,4356 @@
+{
+  "role": "inference",
+  "format": 1,
+  "files": [
+    {
+      "path": "phase11/2026-12-12/pursuit/molecules/CheMeleon/chemeleon_mp.pt",
+      "bytes": 34859448,
+      "sha256": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651"
+    },
+    {
+      "path": "phase11/2026-12-12/pursuit/molecules/CheMeleon/encoded/layer6.npy",
+      "bytes": 2534555776,
+      "sha256": "2e0dc2a12b1301423ec9eaa5194caf4fcba1e08b3e7e037e672d3752c316dc3c"
+    },
+    {
+      "path": "phase11/2026-12-12/pursuit/molecules/MoLFormer/model.safetensors",
+      "bytes": 187248784,
+      "sha256": "0795977fe7192c4acdaf052f0e8464af57bc4bb59211271c5e61aaba2637b9c6"
+    },
+    {
+      "path": "phase11/2026-12-12/pursuit/molecules/MoLFormer/tokenizer.json",
+      "bytes": 54010,
+      "sha256": "3df1f2219653c44fac9fa03b7f788b372eb2544ecc176737bb9aca8411b471a5"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CBP_3401/final.npz",
+      "bytes": 75808613,
+      "sha256": "f1474c463833a9183f49a007c2a0505722304df6385517f890968f278e323a41"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CBP_3402/final.npz",
+      "bytes": 75810738,
+      "sha256": "5272103dfab352472c5002b81d4f28b1643ece16e774a528db219dd11efc3284"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CBP_3403/final.npz",
+      "bytes": 75805805,
+      "sha256": "2a2304d18941348afe6af5bc7955e970fcd41b07c5ea92aee99b5e746f9016fb"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CB_3401/final.npz",
+      "bytes": 75734353,
+      "sha256": "fa685ad0ff454cd74e4a32056085c3c2ed58dab2b2f229fba5d47072d5f2eb0a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CB_3402/final.npz",
+      "bytes": 75728665,
+      "sha256": "b8590f677ce06b3ed5e270b95eb415eeae3c09b8533c7889fd3ea5fe117dd098"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/fits/dm_clean_CB_3403/final.npz",
+      "bytes": 75736155,
+      "sha256": "faec23a1d9819779d6e844ec6fba1e19fbd0316d69446b793fb786116cabfcd7"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/000000.npz",
+      "bytes": 15044284,
+      "sha256": "f330b01c41f3d6f3c6d9dd377212c577b35c2c2a351c3633fb8300a25b2da45a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/002048.npz",
+      "bytes": 15016422,
+      "sha256": "6d9cbd0c05b00a0909bf88623fe9ad39adfc13b6a98cc8ff9d90e025df582ee9"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/004096.npz",
+      "bytes": 15107359,
+      "sha256": "20ff73b662ab4bf5694fb48e6da16277f3edf3ef9010ab1f84f803e408307263"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/006144.npz",
+      "bytes": 15546982,
+      "sha256": "c4bbd00832c57a0684c9becd5674eb0a75da7ab835d021f63d94504f6cc4d58d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/008192.npz",
+      "bytes": 15208455,
+      "sha256": "8fb8a80bdbc54a1cfa652c012a3bded2d05ac6ac0828df091602a837bc84a87a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/010240.npz",
+      "bytes": 15106891,
+      "sha256": "a8deaa1272afc27dba55bc1eb20735b1341d481dd028be495c5842f8e31fb9b9"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/012288.npz",
+      "bytes": 15279116,
+      "sha256": "2315a60a01ea3733a828a3b0558fbe40c309b803ad45656a6d9d1347ea3a1be1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/014336.npz",
+      "bytes": 15193087,
+      "sha256": "2e02a9ef99ac5e538e5dd85cfe5ec5cdd7ce07fbd152307b51076911e340297e"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/016384.npz",
+      "bytes": 15125577,
+      "sha256": "749a384771d4c20aad8ddf6181634bb47051104ce1e2e3e8f7f67e3ebae763f6"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/018432.npz",
+      "bytes": 15038391,
+      "sha256": "cedfd2f038e717680979827952ef1f2cbf955db09ae3696caca7ae4a8e9b65e2"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/020480.npz",
+      "bytes": 15274169,
+      "sha256": "207876c159a0d7234f612cc8cd01e626f2a090c56b0989890afdccd388e19e1c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/022528.npz",
+      "bytes": 15387207,
+      "sha256": "243ef54ed1ff26dc9f7e94b5fcf81dd4c03253622c13e07fd036808baa0716c4"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/024576.npz",
+      "bytes": 15035367,
+      "sha256": "9d7897aecb17197e64b8ef8f2d8b40be4acb864bc3dae069ee5a533afbd91afc"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/026624.npz",
+      "bytes": 14849973,
+      "sha256": "d127df60a4b45f3d6222b01f9c548822a4f7c6fb1932e6075b4d03b9d396b9bc"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/028672.npz",
+      "bytes": 14808234,
+      "sha256": "32a50c8beb121b291df98eb291fbef9c1e405493ba1a342e333706493888eccf"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/030720.npz",
+      "bytes": 15116356,
+      "sha256": "e954f313520fefaede59c8936bd5dc04adee1976da1114d5f9ca22a66efaeb90"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/032768.npz",
+      "bytes": 15108612,
+      "sha256": "d6734f63384f419149ca3382740029ba09dc23e5ce8a034d393226a595a2aedc"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/034816.npz",
+      "bytes": 15316268,
+      "sha256": "3b990168e412cd1d4d92aa55bd3ab8721c4b955bd7110d6399dc90ba3525f24a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/036864.npz",
+      "bytes": 15242714,
+      "sha256": "451fd343ef41c98c0109b40d6032195e35e51b912314138961abecfb08ac3190"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/038912.npz",
+      "bytes": 14646679,
+      "sha256": "0aad3dcbbc53dd220475b1bd01911011b81589d00b5cf0a5766acdfda9a68ad4"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/040960.npz",
+      "bytes": 15053407,
+      "sha256": "9c5f1f69c21020e5c43b97db3ae86b036e75fff859bd85b1b568d1f09a2cfe63"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/043008.npz",
+      "bytes": 15366910,
+      "sha256": "5eda807c5145232d4541e6a47bfdf0e21ba9b2371b03c697719bc31960d6cd31"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/045056.npz",
+      "bytes": 14891141,
+      "sha256": "0e7639b7fb44b866733c564dbeac3e340d48a3a3a2233afe17defce78cfc5a80"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/047104.npz",
+      "bytes": 15162360,
+      "sha256": "accf41d2f7e3b6cf75a82da196e1d88974009963acf0b41db5f689c972fc6903"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/049152.npz",
+      "bytes": 15374654,
+      "sha256": "7ae879cc0d97ec4e8b40fba92c0fbd6cffc5977e7b17299fe28a387d5b1a1a34"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/051200.npz",
+      "bytes": 15129591,
+      "sha256": "235249cd695f0e57ad16aa6e2ce5d556bb645dcb754b4e4fec9ee15039d18859"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/053248.npz",
+      "bytes": 15171393,
+      "sha256": "93523efba118fa07f560deb5bbd64d09fed186d25c3c786e308be47500268f66"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/055296.npz",
+      "bytes": 15123977,
+      "sha256": "b9eac6b44efba7f4b0aa853c9c73bf6dbc571a82cf6b4c5b70a3edac69525977"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/057344.npz",
+      "bytes": 14818221,
+      "sha256": "d7abe53b98cde3c0942c8aba7197e96b8ae17de246a6cac4f5463c084db777ec"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/059392.npz",
+      "bytes": 15422691,
+      "sha256": "754fd9a78c01966785cadc48e98216a6260823068023e304aed80b8a909b828a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/061440.npz",
+      "bytes": 14865098,
+      "sha256": "beb404209f221d83e9337a5b2eaaf37346f50c07e7e0d4c5963bdf9a43f9b6d6"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/063488.npz",
+      "bytes": 14789808,
+      "sha256": "e4b30e8c6b1ee77313408f08d2860403d88aadb104a0e56864c5d82222f17981"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/065536.npz",
+      "bytes": 15266782,
+      "sha256": "9e24d7c7b15979b4b5469fe64f60446afed5074ced65e5192d6f32265e6e8a3d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/067584.npz",
+      "bytes": 15168224,
+      "sha256": "4463406d602b2704d7fd982c8e41c7caebbfebee61986fc7f9e581fa484a05d1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/069632.npz",
+      "bytes": 15328106,
+      "sha256": "327108b1787384ccbb82ae91be00f52ce21aceaec5658e339011758223ec68b5"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/071680.npz",
+      "bytes": 14984850,
+      "sha256": "360d816aedbf5ef7bf7634c898e4de7a44b1b7a01265c5e33408140d6ae63551"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/073728.npz",
+      "bytes": 14762590,
+      "sha256": "a09a7185643899c4ef3fce74aac6d6d0e50a00c8402cb0e6085561bb0c270b76"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/075776.npz",
+      "bytes": 15280064,
+      "sha256": "49d4384d660e78e0470c2e72c7d506aa428f120425dec22d0df180fd96110552"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/077824.npz",
+      "bytes": 15361896,
+      "sha256": "7f64a17451b2d18d3ebd3a4a0d6bf06cc6e8fe9e68a652294365c00f5ece1df5"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/079872.npz",
+      "bytes": 14950490,
+      "sha256": "73129628503e0f03c4dae01ceefef6c9d7c67b64e20afbe1123a64c061ac2cb4"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/081920.npz",
+      "bytes": 14553161,
+      "sha256": "4b37fc9a9bf4175a025f15b2dc5c2b59c793bd0f8a6ca05f5d0c074df9486a5c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/083968.npz",
+      "bytes": 14967613,
+      "sha256": "80b7974008c73eb602a68d4b141f859e92b499e79b2d2305c238ca437b5a647a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/086016.npz",
+      "bytes": 15384455,
+      "sha256": "8eb2394ce641b3ed06ea44b1e56aa0378154358ed6910db1a347d5fc7cecc50c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/088064.npz",
+      "bytes": 15146781,
+      "sha256": "c8ee3abcbc1434a2c6beab9e2bde5fdabf52bf8adbd381faf8e949a672dfd58e"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/090112.npz",
+      "bytes": 15064559,
+      "sha256": "90894c78a77d7bbbc9703eb4900f948a5b0305692ab272ccaa196ec40aae299d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/092160.npz",
+      "bytes": 14747690,
+      "sha256": "2bc1934c48941be43f142bc0f06be9cc3f3a0a4e5a2eeb616fadf247a1fab093"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/094208.npz",
+      "bytes": 14894577,
+      "sha256": "495979372082c1b810131c69ae80e3c94ae67b44ccbb56c5dafd73cb947d0eab"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/096256.npz",
+      "bytes": 14898667,
+      "sha256": "77af7407795b6f22d9d6f1b27deabd9ae7879701b19b44e5a2a1061297b919aa"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/098304.npz",
+      "bytes": 14871377,
+      "sha256": "65efad977f0157ecc25ee87d174645e3cf0e54be73ccb225ca475afeb074d2c7"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/100352.npz",
+      "bytes": 15090675,
+      "sha256": "864210f0fc4e3c9179071c785e64e159c7ce484e504191810b5af7a112ea1bc2"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/102400.npz",
+      "bytes": 15135731,
+      "sha256": "894e704f1e71f5446ab4e81c69e971949cd9fd40b0537c4a626bd481697215bc"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/104448.npz",
+      "bytes": 14951719,
+      "sha256": "ed17f7796341d70c1f4b1e7cb3396893b3b3b03b9cdfd67747e7b20babef9d2f"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/106496.npz",
+      "bytes": 14852498,
+      "sha256": "bfbd8e7f36ca64d7c027ed23be32fb279f345a5f331f7f7ee391027780479610"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/108544.npz",
+      "bytes": 15261823,
+      "sha256": "f6c02d553951a75854835a85b86bc730ff451aacaaf0cdd4fd3173f8111710f0"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/110592.npz",
+      "bytes": 15209471,
+      "sha256": "41c2947f458e97990eb178d55e2b34d09cddfb5490fb6f4b9517719a1796ac10"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/112640.npz",
+      "bytes": 14693816,
+      "sha256": "9e2383aa074ad38751a1778cdff5698d5af88f8dc1602b7937d50f235eb3d953"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/114688.npz",
+      "bytes": 15154341,
+      "sha256": "359dd26b921375fa6e9afd112afd0aa2a12574bc0e4f5289215b741df3ab1e5d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/116736.npz",
+      "bytes": 14483978,
+      "sha256": "d21ad8b99887c5f45d2923fcf906bb274e4f4931a05ec727b21ff98bc3d5849d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/118784.npz",
+      "bytes": 14998573,
+      "sha256": "ea697f535403e30aa92ae912900368706ca249b3dad6d776992ea2b4187ae38e"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/120832.npz",
+      "bytes": 15127734,
+      "sha256": "832b44fcbae111577a252aa335ad90f62b8764178dc56b9e8e7b1b51db72be6e"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/122880.npz",
+      "bytes": 15430675,
+      "sha256": "dfcc4eb01240596d044f11f12e51b46ba0a8b8a306e000a74c39ed89a9f4254a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/124928.npz",
+      "bytes": 15094569,
+      "sha256": "adb61068e53f0fee9cf3b464967305787db4856e6959993fae80781da3cc376d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/126976.npz",
+      "bytes": 14843918,
+      "sha256": "ded48fc4b2349db62d07cf6e8dac69a173d6dbe51b74e38cc823886265bb2e4c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/129024.npz",
+      "bytes": 15278753,
+      "sha256": "9ff87afaa36fb3702e4550fe7890cf73d5f3d6f3e2aeadaff312017de7c90ed1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/131072.npz",
+      "bytes": 15209694,
+      "sha256": "152ad97a5a18ea07ce99cd6ed166e8b64a06bdf6a72f1091cb599d24790f9257"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/133120.npz",
+      "bytes": 15131731,
+      "sha256": "8a16d4c5d47e954afb1f3c47da96ba39c46f190d84511055927b336fc1db7086"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/135168.npz",
+      "bytes": 15175476,
+      "sha256": "79381ce795173403052f648e3b266d44559f61e40fdca6cc5f3297dc671bd7a9"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/137216.npz",
+      "bytes": 15542737,
+      "sha256": "fe9ae1528e43efa47fd5791530f7e0ba8bc8f9e3e2cc18f51b92dd885e7f838a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/139264.npz",
+      "bytes": 15581169,
+      "sha256": "143d21f74b825c3758ee49c9505a84331b224064a2e038cb503f2884dc13be50"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/141312.npz",
+      "bytes": 15011041,
+      "sha256": "50c65a92f3fc0fc43c382bd15bfafe85f188d90089a2128cf030f66520970b15"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/143360.npz",
+      "bytes": 15280103,
+      "sha256": "0cae99d24b2ca909b2002dc2b16e8eb9b74d49235182c401d39f7c4829381a25"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/145408.npz",
+      "bytes": 15111122,
+      "sha256": "afbdb623239d06c0ba1e7c6d8673d617c42cd0f6a2e6c94646babfc6fd381ea2"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/147456.npz",
+      "bytes": 14714085,
+      "sha256": "9d04307d35fbc5b296d8ed5e5ef4decdadc45d43713e405571d5b016235a84f3"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/149504.npz",
+      "bytes": 15565348,
+      "sha256": "398aa3372dbf1e32a5d4ab3148ed552384b6cfff46d7ae8e8795ed012ab26842"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/151552.npz",
+      "bytes": 15268107,
+      "sha256": "48469cc7d9f6e38aca9e6b93934105288b26b3dc146fc4b61bd74fff0a2f2090"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/153600.npz",
+      "bytes": 15296285,
+      "sha256": "40567c9007e6679026781706c0a97d0f466188348898439df97d4df4eb45e368"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/155648.npz",
+      "bytes": 15060350,
+      "sha256": "9f84ced7d55d6ae9ca23183ab120769f4e35f6969d1b3d2505abcdefa14319eb"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/157696.npz",
+      "bytes": 14626238,
+      "sha256": "3feb2ca53be32ab46e3e15ce5d97ad481ad6b7bf4e96c4a81623cfbd47a30661"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/159744.npz",
+      "bytes": 14922851,
+      "sha256": "2e0981a1525c56547af2126a982009c23453ad5cc7fe65b2c59dc8d9fc2b2a08"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/161792.npz",
+      "bytes": 15647720,
+      "sha256": "00b681050144756cf836e20c223f86c9db189c98e2945595ddfaddfb4ef70668"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/163840.npz",
+      "bytes": 14800073,
+      "sha256": "dc0f9cd6c1cfdec2e501f6fc14c825adfe593f21c2bbda63c5393334a677b34d"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/165888.npz",
+      "bytes": 15574272,
+      "sha256": "2831f2d18eac2475bed9c1c9cf8db042a81788627f42425b827315fd7729ea17"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/167936.npz",
+      "bytes": 15083278,
+      "sha256": "e3fc95177939ee086bcbf603860ccbcf1e8b520343dd73a87df05778444bea88"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/169984.npz",
+      "bytes": 15441697,
+      "sha256": "cfcf5c2a45f2a347fc2b90c2d481cc36201a03ef79d9d608e335a9c695845e1c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/172032.npz",
+      "bytes": 15090146,
+      "sha256": "c9f82c51520c1710f2ce6c1b50a6014d6796f92430c51da5434105b522984448"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/174080.npz",
+      "bytes": 15305386,
+      "sha256": "b9829b7a0091e5b4d5d533b7f819f6acb8e6cca282e2b9379b55761cab40a3d3"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/176128.npz",
+      "bytes": 15271485,
+      "sha256": "af6deffffce44a99489060fe3bcff2f706453d081ce7f18700c01b4de2c0392f"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/178176.npz",
+      "bytes": 15668559,
+      "sha256": "621caff846fb03d58fa4592f592f19d373eff9be882855ced25b72a726b905ef"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/180224.npz",
+      "bytes": 14966951,
+      "sha256": "2657821460604b4667ae8eaf6a1fcf325472c134e4388b863555dbf28a3ab50b"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/182272.npz",
+      "bytes": 15231227,
+      "sha256": "49d8f8d072e09e3b626dbf73dfa99b1583e5ade4895f25b25c375535663aee3c"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/184320.npz",
+      "bytes": 14896559,
+      "sha256": "f39f9967bbc63dc2589f224685b5384baef0b796579d21414963bba7762145f8"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/186368.npz",
+      "bytes": 15049838,
+      "sha256": "3a0d5adcda1888e1d8e4f0cc33054f0fd166a3cdba935e57d5e03aa5081e20d7"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/188416.npz",
+      "bytes": 15448583,
+      "sha256": "cd0c3aa4116429629c2208565e8072db1cf3c83a8c0c6ab0ff8a2e71c46ab463"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/190464.npz",
+      "bytes": 15025967,
+      "sha256": "3d5b90bcc804d73aa25282b105f24f6acd0986115745eacd5ff5b5d6d4cbdbed"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/192512.npz",
+      "bytes": 14811856,
+      "sha256": "444b2ee6d657d7d11c741d8e99e6e1e7490fa92894216d927a38c382685e4398"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/194560.npz",
+      "bytes": 15194794,
+      "sha256": "f6127a7ab6a238cf77a112985ce92e9fb584dc3aefda04fb35645ebf356253f7"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/196608.npz",
+      "bytes": 13606978,
+      "sha256": "49e9593d3f49ea3459ec66651a56bc59fe21401227c884ff9af3f85f7bcaa1fd"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/198656.npz",
+      "bytes": 14961490,
+      "sha256": "de897da8d54b14b410bb86850aca685c68121e3b66dbb5fde9fe1ab6d8e8c2f1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/200704.npz",
+      "bytes": 14973992,
+      "sha256": "47a09f72c5a3e374460967cf31a8fc1176c3d3f959f48c78d3966b67903d3923"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/202752.npz",
+      "bytes": 15052441,
+      "sha256": "9e3f5d934e3ac9e1c81db98f0839426a7d34c3ccc860257a3852aa0d99011607"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/204800.npz",
+      "bytes": 15801857,
+      "sha256": "5b41736a9f19a7f629100b4c581261f124f402bac89a171c4e4bf26d2911449a"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/206848.npz",
+      "bytes": 14966861,
+      "sha256": "808f23ab8def1b00183d512f88e605a5309b743a21914fd576f3971cc93311a1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/208896.npz",
+      "bytes": 14820577,
+      "sha256": "a4f7c851b50ca049ce979e0ffc2a82992bd30bb7049516df2797da30f7684020"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/210944.npz",
+      "bytes": 15142518,
+      "sha256": "61755e9f5c254c54191e897a32cd68f2469609d41425fc3b06f69f98a9282e41"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/212992.npz",
+      "bytes": 15175749,
+      "sha256": "23175c274d4e7acae677fe0f5b8044560a431f8800a3ac6e373c743423973707"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/215040.npz",
+      "bytes": 15893527,
+      "sha256": "1262643ab143d01912dd9396b73980bc4f9a41d327b7b86b64d5f706e7790a5f"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/217088.npz",
+      "bytes": 15265697,
+      "sha256": "f4c297206df021c1418c7053af288e16b56f098f407aa83df790418d5191d3e5"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/219136.npz",
+      "bytes": 15029184,
+      "sha256": "3f224fd3ded9b0381e801ad6014c3db69032e4a566956ee97f98b3a9ac60296f"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/221184.npz",
+      "bytes": 15153757,
+      "sha256": "802163cb33bd3283e7dd3afe02a8d74d212f1d266dd3f683ccb28d846442de55"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/223232.npz",
+      "bytes": 14969521,
+      "sha256": "e86a6914949b65b3356834d0aa2f4233127cae47975eb86f6d6564ab918aeea7"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/225280.npz",
+      "bytes": 15381920,
+      "sha256": "32b86f76c570c12886f8e767de9cc726d43d38f9d21e45601599f75b458d8118"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/227328.npz",
+      "bytes": 15263749,
+      "sha256": "276542f8f106e627eba6b13a753d6991a3410c973c6bc95a8776e5dd7d9e3901"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/229376.npz",
+      "bytes": 14727544,
+      "sha256": "0b88e1f7a6e6e7fa9044e22a1928e560dd60059be12a6c598b5239bc284b22b1"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/231424.npz",
+      "bytes": 15111298,
+      "sha256": "1ba5338302692feb231fea793a68805dec553fefaa7757e250472af0e68b84f2"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/233472.npz",
+      "bytes": 14671067,
+      "sha256": "0b9a8339b8258b440ca5c3d95f544669e681f3822f93ab750fc8a225940994b2"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/235520.npz",
+      "bytes": 15486005,
+      "sha256": "d1a208ae45bba49076cdcc21ad12ad4e18b6e6d4990ce4244689bd109129ecdb"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/237568.npz",
+      "bytes": 14919892,
+      "sha256": "4d20a8c8a5427d82406b24922b20f8b7f3b60185bd641c20e26a4d92f7367649"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/239616.npz",
+      "bytes": 15338544,
+      "sha256": "39502f3b338cc2f8b62c96c875561963cd0ca6a87cda29e805ef89a8374af9f8"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/represent/vectors/241664.npz",
+      "bytes": 15206565,
+      "sha256": "d2b44eccce23e00eba8d42689050d90fc9e098de6c6b180ba99cd27386066307"
+    },
+    {
+      "path": "phase12_expansion_2026-12-16/wide_views/biological.npz",
+      "bytes": 76653387,
+      "sha256": "ad944a8eb558622665e3a79fbdc89b069dae9c75c214e9765585d6659a113594"
+    },
+    {
+      "path": "phase13_2026-12-18/analogues/indices/B.npz",
+      "bytes": 3265883,
+      "sha256": "fe466120f2b5d88b0a6f63ab928bc64e5138c5ebd507fe760657a3c4ddfc3da4"
+    },
+    {
+      "path": "phase13_2026-12-18/analogues/indices/C.npz",
+      "bytes": 2047731,
+      "sha256": "6e8a877d7ab657fc9104c0a7ac570bad22119a919cfc357de584d85c866c37fd"
+    },
+    {
+      "path": "phase13_2026-12-18/analogues/indices/P23.npz",
+      "bytes": 1345817,
+      "sha256": "9103c1981be833ca454bb031c4129311484acb6d122eebab81dc59d7eb4f93be"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/external/17628968/TARGETCLASSIFICATION_2nd.txt",
+      "bytes": 739080,
+      "sha256": "8415d01f0a7c2f4878a8f7260e6a92376c83b7d02be9c048e3551c7a8d5337b7"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/all/links.npz",
+      "bytes": 86824908,
+      "sha256": "8b8c34f7e6a0e2c0c19fafcf66b5bade80e3ca98296c8870a026b7b754da6fd8"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/all/matrix.npy",
+      "bytes": 1529057408,
+      "sha256": "eef6885d97f80f447a4207695fe218ea8e215d0064c37d57ac3e98fc903d9865"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/all/shape.npz",
+      "bytes": 28670530,
+      "sha256": "cda192f230d554877899039c199bf1e157611357fac573ac6d3595222872e579"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/frozen.json",
+      "bytes": 7026,
+      "sha256": "66c365009395c50551f1d64affbc2d38f6cde4b05eb93ca809924add004abee1"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/competitive_7153/model.pt",
+      "bytes": 150521813,
+      "sha256": "91b3170f42be8fcc122f049ee6d73c541f0016a48d7f962e3a73773546adb816"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/margin_7105/model.pt",
+      "bytes": 101537489,
+      "sha256": "be255b0eb5ad7f97dd5cd6bf5b794d574f07c86dbcf26a60cd32d5a653a5f4eb"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/prior_7105/model.pt",
+      "bytes": 101537489,
+      "sha256": "0c769391f42806be7962b80c3dd6039e88f08d28098feab7b44fcd587eebf869"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/reverse_7153/model.pt",
+      "bytes": 108525393,
+      "sha256": "cc428190446a984feed72ba06992739b5aa40a89653cabfe6d08d929297df453"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/views_7153/model.pt",
+      "bytes": 111826005,
+      "sha256": "658f0f276972fd9b5e7762caf269e5901e686d6f90324853033a69bb5b14df06"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/models/all/wide_7105/model.pt",
+      "bytes": 113439569,
+      "sha256": "6fde8e22407dc7db42f56cec4a7634ca578f6deac347bb6a92c0bb97fbf851e8"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/parts.npz",
+      "bytes": 28611110,
+      "sha256": "0696569bedbf747a6bf363e10b189b32686a2ad78fb4f0239a22c975dd70f0d7"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gactive_2261_1125.lgb",
+      "bytes": 6923762,
+      "sha256": "8c54d97620bf292c90eb08fa33efd07946a5ac2327f50d0b2fee37f7600fc859"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gdeep_2261_1000.lgb",
+      "bytes": 13492444,
+      "sha256": "988f5d68a0fbfb7a174655b61e9bc275237c8632fdb637f0b675fdbd9e18ffbc"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gentry_2261_1125.lgb",
+      "bytes": 6942002,
+      "sha256": "d78309703c783fae1ef96d46e3805759a99eeee5028dd60a82d87edcb89d2aae"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gnoedge_2261_1125.lgb",
+      "bytes": 6926142,
+      "sha256": "6b2c557ac9067a0f101bdaea545977a9704521638f64360fe6456063680c38a9"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gpositive_2261_1125.lgb",
+      "bytes": 6882915,
+      "sha256": "ebbcf076117a17d86a5d78c511d1ae154f6d3695d01c9ae1b4a6510171fd4c03"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_gprot_2261_1125.lgb",
+      "bytes": 6955236,
+      "sha256": "8111b0f41cae6b98fe6fedbe5f06789b91eba2139862f971a686cebcf9ab98ed"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_grow_2261_1125.lgb",
+      "bytes": 6954343,
+      "sha256": "2f727772e2ff8de3075d97f40d16faab32c76bf0a67645ab30709477fead2b78"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_noedges_2063_210.lgb",
+      "bytes": 644714,
+      "sha256": "e04fc511b5a46424288186e6264daf80960c6c13cd6385d406973ce4da339535"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_plain_2063_210.lgb",
+      "bytes": 643174,
+      "sha256": "976e36e93424e36f35049c20f60cbc9d6505cc14404c0cf4637338f065b774e7"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_sbase_2261_1125.lgb",
+      "bytes": 6944635,
+      "sha256": "7e46933ef56dfb9218dad47467e110e50c447480c83027792fc9f7ca3dc6eb68"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_sbio_2261_1125.lgb",
+      "bytes": 6965299,
+      "sha256": "081175830c9354b3f1260447b3355fe62f442412f59c7e9fcc06f9d57db071bd"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_sboost_2261_1225.lgb",
+      "bytes": 26504581,
+      "sha256": "07c52f36afab50440807d64866cbd4b5c62d2193219b19d6c86a3924c9427850"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_sdeep_2261_1000.lgb",
+      "bytes": 13507564,
+      "sha256": "cc74b77ad71bc0273647f4905377af2a72b7359d73c1f8dbda1a83f93c6b425d"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_sdose_2261_1125.lgb",
+      "bytes": 6959086,
+      "sha256": "9860f924f5be61ae9f1276dec93d5faba6e0534d9adc202b5975bcdad34074da"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_slate_2261_1300.lgb",
+      "bytes": 15871389,
+      "sha256": "8f0104e560a2cc91eebe064e69b1b7cad6ff5cc5d073f67c03126aa77410f99e"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_small_2063_210.lgb",
+      "bytes": 377106,
+      "sha256": "d5bd3fbf553d7b91969e29492c25bba578914bf3ce26f0ce3381f847d770e591"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_spaper_2261_1125.lgb",
+      "bytes": 6959006,
+      "sha256": "6ba292c7c68d50d56112ee43c9c11545df76e50f3f252ffb8d4b1eadfdbf600b"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_ssource_2261_1125.lgb",
+      "bytes": 6961452,
+      "sha256": "adb7940b60e87ae31c09b4d4dc6c72fd49b460a9ac307f71294372ce4d005620"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/ranker/v2/model_whole_2063_210.lgb",
+      "bytes": 647433,
+      "sha256": "3ae7f209f4dac55d5442d6f011ee30cbf78fe7b1a7708ce768a8655dd278f955"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/sets/lbase_8641_32.pt",
+      "bytes": 214461,
+      "sha256": "2686fd9dcb76d072125bd4280b6589fe61a8defac3f2a26dd157c7b2f4b0f883"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/sets/ldense_8641_32.pt",
+      "bytes": 1626061,
+      "sha256": "10ad4aae3627e9750d673b37fab02a11d47408c1ff790582f4e629f0a69fa251"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/sets/lflat_8641_32.pt",
+      "bytes": 470594,
+      "sha256": "519f31269183a647b2a6d3ef1ca9843c819c7a114d81a031a2652cb2f3b86dd5"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/sets/lgraph_8641_24.pt",
+      "bytes": 470641,
+      "sha256": "ebbb6700a02209829b71d00b83cb6afa366f2f3cd26d21d7a8b6fac751e5b05f"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/sets/lhot_8641_32.pt",
+      "bytes": 726529,
+      "sha256": "187489599cc4f247e6195e1ea13955bf4607a90cb6cad9c5892de08c908da82b"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/support/evidence_all.npz",
+      "bytes": 291938172,
+      "sha256": "a7ae8586dd95caf9cd8f14d08f2aee7b7c72cf9a14daa9410058ca9b93d4f20a"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/table.npz",
+      "bytes": 41482292,
+      "sha256": "747daf37c580315c6788dc733d359b70d2bc8c3cbc05446cce363e650f49f019"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/breadth/weak.npz",
+      "bytes": 5968090,
+      "sha256": "f05b68a8a3eb2a844c89cb8ab6150645bfe0f9777d6bef3ec68fe15aba0e7636"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/B/matrix.npy",
+      "bytes": 527339648,
+      "sha256": "c163a3f2fb00998b6476745f05553d83c025867e282079e9b5dfa3ebbd6baeed"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/B/shape.npz",
+      "bytes": 8240176,
+      "sha256": "2282560e5a26d23eb9433d49fc0ab6d08e160498b5bb52786a8f658abcff5615"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/C/matrix.npy",
+      "bytes": 315617408,
+      "sha256": "ca4d742cbb8bc5677504dc84687983dd25767e5165fcea6f5ed170d0583ae7be"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/C/shape.npz",
+      "bytes": 4932016,
+      "sha256": "6532703861760724387f2c89837459ddaae915f1fab7ca6382cd9dc23e6df1eb"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/P23/matrix.npy",
+      "bytes": 300134528,
+      "sha256": "6c88ae0cfab5ea4200da80b710e3101428871016a8f0405223be00f63d2ac21d"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/local/P23/shape.npz",
+      "bytes": 4690096,
+      "sha256": "be43e31d6873601f21f2a1e9d8ede0e561c42f2be056163216c88a7e503c041a"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/cb/models/human/activity_7013.txt",
+      "bytes": 142742,
+      "sha256": "4d7fa2aecac7996559cb26b8e7db7ac5645aa8e559840dd3af865551bb7f4f19"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/cb/models/human/list_7013.txt",
+      "bytes": 254805,
+      "sha256": "aa1c2e05b0e21fba62b5841d2539c2d0bdb7721b55ef70525f25a3e51edac41d"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/cb/models/human/price_7013.txt",
+      "bytes": 254550,
+      "sha256": "f3ce299283fc5842e462acc9aed2216c2978f4ee25158281857e0f01d88635a4"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/cb/models/human/seen_7013.txt",
+      "bytes": 254954,
+      "sha256": "68d8cf2ca1c0afe4be800fe51280677159a291bb894b24e345c3e15d09fc3f3a"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/correction/cb_full.npz",
+      "bytes": 34574,
+      "sha256": "07425ec12b88f54fe59c24949aa459af8838136c9b2eb99b0153be4ac94f5a50"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/correction/cb_global.npz",
+      "bytes": 19534,
+      "sha256": "2a1bf240133f7b78c0533a8c816856f1bbd101288009d82a3a60f88d587bd389"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/correction/expand_full.npz",
+      "bytes": 39054,
+      "sha256": "2ef026176c42ae649523042e8363592168554ae9d76ff0d823fdf428ce205868"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/correction/expand_global.npz",
+      "bytes": 23630,
+      "sha256": "00b2aeb75d5557d94cac3e6a596ba03970ffcfd5b394fd8e062384a8d93ba43a"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/expand/models/human/activity_7013.txt",
+      "bytes": 144078,
+      "sha256": "8dedaf3e9dafb5b07325c2be27db1da38ac3772fd01f19225a9fb4bbe937bbc9"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/expand/models/human/list_7013.txt",
+      "bytes": 255974,
+      "sha256": "0a09a036b5f3fb1c7f4c5c53b09c8a9457a7c11f7e844722533953bb4713c3dd"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/expand/models/human/price_7013.txt",
+      "bytes": 255913,
+      "sha256": "d0763d332aa0f471c7ac6d0877c3737e9adca58b16e5b14fab7d066eee5829a8"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/portable/expand/models/human/seen_7013.txt",
+      "bytes": 256441,
+      "sha256": "08f82ef4ca033b03a24fb60bb42b4960e6e61fd95a9b87a72142e29f8bfe50d4"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/ppb36/axes.tsv",
+      "bytes": 146798,
+      "sha256": "ac43e52d0b7d3bb5333cc9f14018ae96e1a656adf691f88028c7dd16128f2862"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/public_fits/B/balanced_8251/best.pt",
+      "bytes": 71508989,
+      "sha256": "22245eef05423ce2c2eb1794fea6a78f5cc860419978fdfe618377702d3ab0b4"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/public_fits/B/five_8251/best.pt",
+      "bytes": 49480701,
+      "sha256": "130a5db302a72a1c9045cab97df38c1b1e60576664dc5fe09850141588bba25b"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/public_fits/B/ppb_8251/best.pt",
+      "bytes": 15485681,
+      "sha256": "5c291b376666bd437051f19452ad5c34f8d987dc18a555c2fed381654ebe7b8c"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/study_context/C.npz",
+      "bytes": 28498712,
+      "sha256": "d27e2c38d0de2a5ae3e48de10912ba3498ef73bc3ce48ad13cbd43d347a431c5"
+    },
+    {
+      "path": "phase13_2026-12-18/competition/outputs/study_context/P23.npz",
+      "bytes": 24226664,
+      "sha256": "3110a1301f08d316bd26c076f1cb7b8f3e31315f4e3f05dc18f128ef6ea25912"
+    },
+    {
+      "path": "phase13_2026-12-18/fits/route_fastdecision_3401/final.npz",
+      "bytes": 75999462,
+      "sha256": "bca4755212fcdcda651570a85466f5f7cbaa7920d4be9a8f06cadd4716ce4e3b"
+    },
+    {
+      "path": "phase13_2026-12-18/fits/route_fastdecision_3402/final.npz",
+      "bytes": 75999024,
+      "sha256": "92651973a95bfc4a0ce21afac55110987a6261c690a83044df8d4420b0739af4"
+    },
+    {
+      "path": "phase13_2026-12-18/fits/route_fastdecision_3403/final.npz",
+      "bytes": 75998493,
+      "sha256": "001f4ba0c241f5466132b66f3e2c2754837e373597604d594b4b3703c1088f07"
+    },
+    {
+      "path": "phase13_2026-12-18/regime/combined/all.npz",
+      "bytes": 81968,
+      "sha256": "4c8aa46fe8769cc4694dff6772d838aa78e452e52d82054937470f16b3c2eac5"
+    },
+    {
+      "path": "phase15_2026-12-19/biological/anchor_23.npz",
+      "bytes": 634165,
+      "sha256": "297fd591d8828ea0f1fb1410d01f7af9a5c375b1a8ae883ada596e084a5037d1"
+    },
+    {
+      "path": "phase15_2026-12-19/biological/frozen_offsets.json",
+      "bytes": 294,
+      "sha256": "c9b3c307b9d7cb652fc42fe325e27e184aaa7927ec5ea97eb7f9c5f9e2dfcc7c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adapt/coupled/all/model.pt",
+      "bytes": 54160724,
+      "sha256": "4de746df05d9c128cd4f358293625abdb02e982a26c965e3b1b64c322b9022a7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adapt/hard/all/model.pt",
+      "bytes": 69206356,
+      "sha256": "f1475277cd0928117e60e76a17106e87179779d09b6de83860bc4965d0b78d79"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/ascent.json",
+      "bytes": 5847,
+      "sha256": "04505c3a86c13dbf1672ce3e942ac754cddb42b20bfc2cbaabd2054aea1f4f7c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/crossing.json",
+      "bytes": 4054,
+      "sha256": "318e6c6b4785101711fed93f1500f1e51f890b3ba2360ac9bf2460936e2265f7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/pinnacle.json",
+      "bytes": 3590,
+      "sha256": "e2031b10e51c645aff559b2ce96021b15f021639b57d951e38b42d29600a2a60"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/relay.json",
+      "bytes": 4393,
+      "sha256": "5004990932d7dede9d655a691c25a168946f9c67250b408179dfb4e8686478ee"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/summit.json",
+      "bytes": 5992,
+      "sha256": "2cdbe7b20d053783ac726055fff6f17b3e3e8c46b8904b9399666844ef390825"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/adaptive/summit_spec.json",
+      "bytes": 291,
+      "sha256": "d104a5d0cca633e3e4fb7a50afb671173e9a9c872a36115b0a37de540291b724"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/adaptive/fold0.lgb",
+      "bytes": 318107,
+      "sha256": "567ff1bb0b15c2523cfdfefd213f5aed25817a3bbe15d67ad2519cc6a384120a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/adaptive/fold1.lgb",
+      "bytes": 317781,
+      "sha256": "befd0468ae71db4e5705b0f3467e2de2a65b66d8a5956094f4b6ec8518ca6b6b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/adaptive/fold2.lgb",
+      "bytes": 318033,
+      "sha256": "9ab97aaeb0dd42c705fd4dd4b71f20cfc4c7ecd8e28dbdc3f65fd9192a819f74"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/adaptive/fold3.lgb",
+      "bytes": 318115,
+      "sha256": "c14284aa924e84dc3b79112014591781fd921ea122c2599a435c215c851c8e09"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/broad/fold0.lgb",
+      "bytes": 172270,
+      "sha256": "6c41c69c3b708da830c03728c396cdd10ed50238aafd190ed19321759c05974d"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/broad/fold1.lgb",
+      "bytes": 172661,
+      "sha256": "f0fdb38e5a5f842fa9482301a4a4413d021549868efaff25fa265c1c7860f2ff"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/broad/fold2.lgb",
+      "bytes": 172612,
+      "sha256": "9a926e030cc9ce3d80988a96647d77f4f95272b08aa6344598f8d114aa789400"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/broad/fold3.lgb",
+      "bytes": 172403,
+      "sha256": "5770308940a62fbd7c9312bfd5f53a557c3146b560669fd4217518b602e541c3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/complement/fold0.lgb",
+      "bytes": 253008,
+      "sha256": "3e064722754ebdbdf115d1636bc790e389c5541a384f020dd2e3a25af1585ecf"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/complement/fold1.lgb",
+      "bytes": 253105,
+      "sha256": "d228decb337d5557517a77d316377f3c2b898167a82a5c8f9eb7a58e0de34993"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/complement/fold2.lgb",
+      "bytes": 253083,
+      "sha256": "3901d9132ba107d9606cf1e1e43e303681520da0e1232553436b6c4f740723f8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/complement/fold3.lgb",
+      "bytes": 252839,
+      "sha256": "9a1b2645166f87c658439dae563131719c83316c6f6f44f915866f6bd7969a57"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/coverage/fold0.lgb",
+      "bytes": 450464,
+      "sha256": "d70852791162a05d2a92079b60072535fb5400489c611216073fb7ca5378e99a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/coverage/fold1.lgb",
+      "bytes": 450663,
+      "sha256": "86316ebfed3e6963983fbd3bd42f3092d8772b0d9b9195986624216d84e433b6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/coverage/fold2.lgb",
+      "bytes": 450822,
+      "sha256": "c59146e442fd935e3bb6e083d15bc2832605af055d9583599cf995ca1b0fcc95"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/coverage/fold3.lgb",
+      "bytes": 450378,
+      "sha256": "70a10bc0dde673b3ab5f03f1d4cca324e2d5cf780da892009b443f82c85d314b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/head/fold0.lgb",
+      "bytes": 225205,
+      "sha256": "dc379b50c279ce163fc001ab82b9ddf83f9e0142a760cd152fcd1d0b6672352b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/head/fold1.lgb",
+      "bytes": 225181,
+      "sha256": "4541adeb65bd37c94f6e7957823939d1a7ae7867b22da790de75f87b47a04e3a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/head/fold2.lgb",
+      "bytes": 225095,
+      "sha256": "c6897d7572d391f0a58d5b49f9122d47984051a47ef3e0b5759006fa367dd481"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/head/fold3.lgb",
+      "bytes": 225036,
+      "sha256": "c30f46720ebcc47a78bd9e72db65876c396d77dd75b64cee5b26a981d2a26009"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/horizon/fold0.lgb",
+      "bytes": 116902,
+      "sha256": "7fc60ae7f45e9be6dc1211a10748a2360d834cec4a30f92c10051f121c07b968"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/horizon/fold1.lgb",
+      "bytes": 116857,
+      "sha256": "2c9fef2dfb0fc907d1f5dc3f670e12eb8703eebcb011e1a4e7f4099f21950bf3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/horizon/fold2.lgb",
+      "bytes": 116747,
+      "sha256": "d9c304c0eea87b61fe6502ce86ee7907918af56d665fc60eef48bfb8eddfebd4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/horizon/fold3.lgb",
+      "bytes": 116768,
+      "sha256": "a641f3a11fcf25f746b0cbc53d04a272a6bbceb00cb85eff481a517cacf5448a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/late/fold0.lgb",
+      "bytes": 296003,
+      "sha256": "0a68e26bcb82e494f3dd2772e100574ab684615e089f7a782d12ae42372acded"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/late/fold1.lgb",
+      "bytes": 295865,
+      "sha256": "6a4574e3405c0f9f84dce3ea4a77448dbbead79c0bf602bcaa6286644675c985"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/late/fold2.lgb",
+      "bytes": 296122,
+      "sha256": "711d3d389545919856e53bfdc93d805884f840ef406508dc87a59fe976e0fc6f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/late/fold3.lgb",
+      "bytes": 295686,
+      "sha256": "a914778558902609c7a311096e501cf33e945fb7f2257f8ad17c5eefa42ac078"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/mixed/fold0.lgb",
+      "bytes": 434413,
+      "sha256": "1a72b1d91f58fdce74d7192c86cf31c4aa2702d4ebd6c865be21bec39f72f6af"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/mixed/fold1.lgb",
+      "bytes": 434520,
+      "sha256": "b4b9c88fb0b244f57758db70987b0d94595ef67f7e1cda9a32fe4a173a98729f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/mixed/fold2.lgb",
+      "bytes": 434801,
+      "sha256": "b07d55a0788b90dc38cf7b417956190b6e6a270d4bdd42b7c8a593eafaaa1a8f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/mixed/fold3.lgb",
+      "bytes": 434153,
+      "sha256": "232b3defaf68e3b03e7896c2dd19b5a475423c10a20c698588b7e745a3cdb7a8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/observation/fold0.lgb",
+      "bytes": 347636,
+      "sha256": "350624add35de85d427f451bf8e405240ee0bb9ab84dacadef50bb205ddb3c79"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/observation/fold1.lgb",
+      "bytes": 347844,
+      "sha256": "8c27c68c187f06938f5e8c3683d97f174ddfa884e9299a91ac459f68b69f1b84"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/observation/fold2.lgb",
+      "bytes": 348023,
+      "sha256": "417f008282f2d35268a7c2de4184dfb905f45d70c2af1b93753667e287ba06c8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/observation/fold3.lgb",
+      "bytes": 347794,
+      "sha256": "f7230d47dd81382d6a15ba94bd0a2750f942f5e1eb45fa8b25b6588b3befc64a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/paper/fold0.lgb",
+      "bytes": 136575,
+      "sha256": "28abe2efb319441788185fde9b8dcea1b425847a41726d31615c2588008cb7c6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/paper/fold1.lgb",
+      "bytes": 136501,
+      "sha256": "c23d5e2b89d528f6c919db96d67efe6ccfeaa01fb99aa13fc3716c11d6c7a3ff"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/paper/fold2.lgb",
+      "bytes": 136530,
+      "sha256": "500ad42f0b0591985dee55b07c0c50927eecb9dc172841751f0423b9fab45dea"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/paper/fold3.lgb",
+      "bytes": 136681,
+      "sha256": "8d86ec461c2059365392c64c43da77b61fbfc72cd2e21653a93565a8e1188db2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/patent/fold0.lgb",
+      "bytes": 347284,
+      "sha256": "28f1c75904714bf388ae6c651af69be97f4825c63c1f0770446fe6f7fe575a5e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/patent/fold1.lgb",
+      "bytes": 347227,
+      "sha256": "d17222f58535c0aa0e011c3dcffd773d5812487d33fe1d943d255e2040e363c2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/patent/fold2.lgb",
+      "bytes": 347651,
+      "sha256": "c4f6a47a6aa35ed019fe3c79b5250abb0c8042598f8b4be890054b5d4519bea8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/patent/fold3.lgb",
+      "bytes": 347345,
+      "sha256": "918beb7f183901b3fed5925de2f04271804d7a9d6e0787d772b75243a73749e3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/priority/fold0.lgb",
+      "bytes": 266729,
+      "sha256": "5e1e4573fd9380294b70735150522ac79626117ae5414dd7587bd08638819c3f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/priority/fold1.lgb",
+      "bytes": 266525,
+      "sha256": "a175fd4c9999ec7e6f53beb349b3a2baa0f5f5890aa9818d386bf3ccee022e38"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/priority/fold2.lgb",
+      "bytes": 266528,
+      "sha256": "0b268e863419dece6b4f088a8e36ada46c1a7c20bc19b0dbd7f2945d27eb00b3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/priority/fold3.lgb",
+      "bytes": 266531,
+      "sha256": "56b6f74fa483c089b477f24fcf00d8ec6d93a82a4f4a8ee6bdf8154c24c077b0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/protect/fold0.lgb",
+      "bytes": 266574,
+      "sha256": "43e294f1f10a5e9b8547ad5532c287bbdc0c84c7b1dd17bd95985ee79ed6c003"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/protect/fold1.lgb",
+      "bytes": 266730,
+      "sha256": "f64fe04f31a74d446bba13954101cd323dfab87daa3c6487fdf869c98c816ec2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/protect/fold2.lgb",
+      "bytes": 266705,
+      "sha256": "99629f8dd12522aae5d9ee0a4124d6d6d838616b46f69c516f90a0a37501bfff"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/protect/fold3.lgb",
+      "bytes": 266446,
+      "sha256": "300952e5dfbd6c45516f41fe7f25735748f6a69bba17d14516243b399317bcaa"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/pure/fold0.lgb",
+      "bytes": 328823,
+      "sha256": "54928a514cb989b5c6cb07d77577f05579f3593233cf45ef2735f6ee9a98a03f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/pure/fold1.lgb",
+      "bytes": 328791,
+      "sha256": "8e5c4499c0d05c996f9cdbf635a8b067fdf488756f6dd8891b54e02bae16d041"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/pure/fold2.lgb",
+      "bytes": 328716,
+      "sha256": "0e157f3551bbbbceeb27e191bdcbbec04a04fe9708a6d890ddccafe0ea8ec2f7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/pure/fold3.lgb",
+      "bytes": 328396,
+      "sha256": "35c3792b9790b4ac2dfcc14026a0039825b0d991a4d0c461a1903ac75a30e090"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/rank/fold0.lgb",
+      "bytes": 266946,
+      "sha256": "62a0edae3091475f3f8d726bcb709d3363cba3763508a408921a7c60641a8dc2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/rank/fold1.lgb",
+      "bytes": 267155,
+      "sha256": "a6b513f1b4b0c770bdf2c7b2f5c3d83ebde4ad2f1699061d5c581b3140f04807"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/rank/fold2.lgb",
+      "bytes": 267080,
+      "sha256": "d84d9598bfc6c0e85b8fd8d15e4b437c86e042cef28c81a50bd66e6f4b87b900"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/rank/fold3.lgb",
+      "bytes": 266724,
+      "sha256": "f166d97fa5bdad40119cdf9c00a6c788b88cb609bee4d4658f9bb9d6a10399cc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/selectivity/fold0.lgb",
+      "bytes": 194335,
+      "sha256": "f683f709f1043f29671041ab1d4517140c29668df1052801418749c90116f3a6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/selectivity/fold1.lgb",
+      "bytes": 194519,
+      "sha256": "ff23d4316c3d896ee99b027f2552baea1abe05499cb36091e3aa44d93e585f28"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/selectivity/fold2.lgb",
+      "bytes": 194204,
+      "sha256": "21c219569be551cf8a21660bccf47cc601271dbefd81199af23a8e7e137c97e2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/selectivity/fold3.lgb",
+      "bytes": 193301,
+      "sha256": "dbf65dd4d4c5bfbfe7c306ecaf78eb9dfd6e9c309b545ca6a1700bfa13029eac"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/support/fold0.lgb",
+      "bytes": 266361,
+      "sha256": "6a9a9fb5b1d2e36dfb78742b2d3beba99215a6b41328f349c982804d0d616a06"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/support/fold1.lgb",
+      "bytes": 266299,
+      "sha256": "b9b0c769c9e9aa54f11bc736517d7f3b3b03b5a278f41e47ef9bff90f240dc51"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/support/fold2.lgb",
+      "bytes": 266159,
+      "sha256": "08fcee8740ba3e09405d5dad2eeaed1dd0b236c3a14886333ffd67262eca92d8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/boost/support/fold3.lgb",
+      "bytes": 266140,
+      "sha256": "805b48ec385108198e53272dce3faebe9f01e11f57df55d5efe02bb886ce75ea"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/budget/fold0.lgb",
+      "bytes": 116612,
+      "sha256": "0b939ee037af8677ce8ed9a7b4704670fbc3f9fa4b88069a9408abba515404c2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/budget/fold1.lgb",
+      "bytes": 116660,
+      "sha256": "02839c7eac89ed791c0a5c5a0c44ad7294a85cf14ad57c4a8e09eae91832f3ad"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/budget/fold2.lgb",
+      "bytes": 116824,
+      "sha256": "99cd0d13917739f035b0d4595058038b6c13c80062e3a254e781d8818e65754a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/budget/fold3.lgb",
+      "bytes": 116643,
+      "sha256": "a701731fde75f42b934baf5c9c62b5c05ddac9c2c3eaf3c5f0e9d843d277b948"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/debate/fold0.lgb",
+      "bytes": 149771,
+      "sha256": "9131a5b89fedf10acf9ee2c8304a21eef423519009bc730eeaf3fc6773ad6f91"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/debate/fold1.lgb",
+      "bytes": 149837,
+      "sha256": "cefaee8010216ce9c72277a9baf7d1d8b53ec1c4f8f71154abbd3c9aa2e7a711"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/debate/fold2.lgb",
+      "bytes": 149985,
+      "sha256": "96c361ef13137be6dc2f8acde3a9f81cb8f16134c04df682cdf2f2b762a5743b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/debate/fold3.lgb",
+      "bytes": 149570,
+      "sha256": "8b811af667f232d1b9754c1da8ecca03d4935048190b8f51e60ab2090f133822"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/front/fold0.lgb",
+      "bytes": 115833,
+      "sha256": "4dccf4a5e74a0a63d843b82137d9ced57f4c0be16922b9ff0edfa973e2d27141"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/front/fold1.lgb",
+      "bytes": 115995,
+      "sha256": "bc22d4e43d8ef1e8367cc4ec2bd145bfc5a1f2b3f9eec5e7a3beed3c5d4b9f69"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/front/fold2.lgb",
+      "bytes": 115803,
+      "sha256": "061510e19313e86697794ace8d0c93df7de62d3deda177ae319bc34dc8d70f31"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/front/fold3.lgb",
+      "bytes": 115786,
+      "sha256": "b16ad99fddb192371943434b84660022fbb57b62276a415cedf6f6b5c8939a65"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/last/fold0.lgb",
+      "bytes": 116560,
+      "sha256": "7c10a50a4d6166b6760441be01f459be62cf99d7ceaa51df38dbb6978600ee15"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/last/fold1.lgb",
+      "bytes": 116591,
+      "sha256": "116eaf51dfa22e1807ac911f7c1f5c36f4cac117fc006a4898c3efe448b5a5b4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/last/fold2.lgb",
+      "bytes": 116725,
+      "sha256": "5c2db7e6981a09482aadb65257d9977c91085d051c3699c76cad8458bea17a35"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/last/fold3.lgb",
+      "bytes": 116378,
+      "sha256": "9f313d590dd54085dfe50ed849e89375dcbc6492af261bc9798bcfb98eb0f87f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/panel/fold0.lgb",
+      "bytes": 115346,
+      "sha256": "f67275df137532a53ee6cf747c646d5e40e557385131d6276d484082c6fd14d0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/panel/fold1.lgb",
+      "bytes": 115279,
+      "sha256": "f5d9d5179feec8c97d3cc9e18f68a75a89dce710bc3438b72f84b6ca569f678a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/panel/fold2.lgb",
+      "bytes": 115322,
+      "sha256": "6b9866d536cb06424cd06cf402d61554b9ddd5298a8b6d0ac9d9fa75f785416f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/panel/fold3.lgb",
+      "bytes": 115519,
+      "sha256": "6f9bba54081b54cf52ac612ea1e6598c477821f889ffb5a62286160fd4bb0df8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/screen/fold0.lgb",
+      "bytes": 83299,
+      "sha256": "19ab1e8c03134c613e5e5980f08441efc6503215e15b26cdbacd64cb8103f991"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/screen/fold1.lgb",
+      "bytes": 83440,
+      "sha256": "0033bc247e596c239b39ca9988ac87d9fa7a7c51be80cec0f939ae1528ce1765"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/screen/fold2.lgb",
+      "bytes": 83611,
+      "sha256": "c9a8bc21935c0219bdd905b8808f3ac07bedefae506997463a6ba321e38084ec"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/compete/screen/fold3.lgb",
+      "bytes": 83553,
+      "sha256": "73d7c7367cf69f74e371dfaf56079a4e6b00ac1e68749e685d0945b1e283bff6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/best/fold0.lgb",
+      "bytes": 157377,
+      "sha256": "29bdcf7f9e0f8d439c797fe210edb2b084dfb940dd082471a062cd4b7a8ef765"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/best/fold1.lgb",
+      "bytes": 157244,
+      "sha256": "477744847ab655d27aab1f393a9445b51ff51d13505da601d06a938399a4ce9b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/best/fold2.lgb",
+      "bytes": 157151,
+      "sha256": "ccac6f9282ec6e26950cb177818d5f087b0c0dea2703ecc8a654a7fc198e4b55"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/best/fold3.lgb",
+      "bytes": 157206,
+      "sha256": "f7ce78a7c0e2fb2393b9799a87f7ddb0d60d408a15cb83bb5d3742a31b06868c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/first/fold0.lgb",
+      "bytes": 155871,
+      "sha256": "7e9f4dcd9aaf79f364ee398547b845000d502242ae8dab85552712595e32d5cb"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/first/fold1.lgb",
+      "bytes": 155944,
+      "sha256": "d686fcf1c6b3b96ac1f3c21e77fb5a74bbdbe708c21361c1c5d425988e4c55ef"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/first/fold2.lgb",
+      "bytes": 155911,
+      "sha256": "06b41ae8acbe78fc3e88143cfaefd9d63c87b33e6179eb08938d072fd84f45d3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/first/fold3.lgb",
+      "bytes": 155696,
+      "sha256": "ca346cb16182cbdf85a861c363ccb1bee32637a3d26a27924d76c9ec5d73ac85"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/focus/fold0.lgb",
+      "bytes": 129618,
+      "sha256": "2383b9e3a1d66b0182685fdf7816bcb2791bfa01c5c903d84883b3db02fed37e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/focus/fold1.lgb",
+      "bytes": 129272,
+      "sha256": "85962476f2d6a8d4f08cec58493e9d5e74bf9a5d92f3acc1523bdfc73c88520a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/focus/fold2.lgb",
+      "bytes": 129464,
+      "sha256": "8be1f60ddc0939683fbd7e7ee6f78b6fa536c67cc126f01802bbb7ed1be829fd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/focus/fold3.lgb",
+      "bytes": 129501,
+      "sha256": "878c33143cd35ccebaefa1d7716d65c2d2b70acb990e90aa990b2ed1a809a918"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/front/fold0.lgb",
+      "bytes": 99553,
+      "sha256": "15cc543aae1ed0bd59e16ee5ccc1f6034d94fd90bea94a3e654511b12238181e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/front/fold1.lgb",
+      "bytes": 99350,
+      "sha256": "9c51209431a967286e8813706ce53e08da38eae083811997b9e93f553c5c01d3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/front/fold2.lgb",
+      "bytes": 99545,
+      "sha256": "2a3d19959cbfdcfc88e6e6c4abe151263ac551d5ca7399d735f40e658abf2e7d"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/front/fold3.lgb",
+      "bytes": 99380,
+      "sha256": "a546b6f63f89fb66397a18ca8068d9b79f8c44dfad8059e3c62c0352d30b2b60"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/full/fold0.lgb",
+      "bytes": 252138,
+      "sha256": "3c44ddf320939fbec1687246647923942a34ad0c974ef74c50158078e887a7cd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/full/fold1.lgb",
+      "bytes": 251782,
+      "sha256": "74a60b616797ca9ab5c5a8d6cf55f7e65816e1daa04642586e0f50cb86bae05a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/full/fold2.lgb",
+      "bytes": 251725,
+      "sha256": "9c2321065580eec45a1054787678ca8cd8e39fd0119151b426ffec223ff6f94e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/full/fold3.lgb",
+      "bytes": 251613,
+      "sha256": "20e44b0b0a1ae33abd59294681c914f1396294aa5e35cc1065566f49e9739382"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/measured/fold0.lgb",
+      "bytes": 143025,
+      "sha256": "f2568764db9efb1d7296661acecefdc87348829bf9f314ce7865481daa9af7a2"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/measured/fold1.lgb",
+      "bytes": 142987,
+      "sha256": "6e7e172b9395b56a291341ce763e3ac709564017718b0f68ea237845381cea81"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/measured/fold2.lgb",
+      "bytes": 142920,
+      "sha256": "0e8c1c3eb1226192f3473f362efbe9243e5afd0ad76ce5b6e8edb779b60099ff"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/measured/fold3.lgb",
+      "bytes": 142729,
+      "sha256": "44dc0a30bcd79f5908ecd146cdedbc28e433c9aa26cb92067dcda9e16fcd4247"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/paper/fold0.lgb",
+      "bytes": 71956,
+      "sha256": "6c386ef2a2b362b6b27daf6a39f95965a733708a18f0a2a50ee05193486ffaaa"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/paper/fold1.lgb",
+      "bytes": 72074,
+      "sha256": "e1e03464336f8e210ab911de7c3e6b9db94069627b9b4b0c157126c8c38642ca"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/paper/fold2.lgb",
+      "bytes": 71983,
+      "sha256": "1980a6315a14381ff5100257bde3f392e6153fbeb12e7c4dcea2a42e08afa401"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/paper/fold3.lgb",
+      "bytes": 71998,
+      "sha256": "eb70ad8d4b868b32973d94c1aff16a3e6519b8cbd5e95208126bc3f6246ce896"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/ramp/fold0.lgb",
+      "bytes": 217669,
+      "sha256": "0aae8b81243377d038f7eaf5e26d24d9fae0c4f7408c2d1f1496dba2d982c435"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/ramp/fold1.lgb",
+      "bytes": 217018,
+      "sha256": "9546c0f7b2b47e045cc76242f88600f0b70138f565ea330550233d20bd298c72"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/ramp/fold2.lgb",
+      "bytes": 217933,
+      "sha256": "8e44a18e5c9fedff564397574dd428f182c718c4ca2d51593ac72ee7e073f454"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/ramp/fold3.lgb",
+      "bytes": 217917,
+      "sha256": "10d7a0c483649be794f896ca8e9eee82666d0eca90400fa72f225c3f0d8b6b01"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/recorded/fold0.lgb",
+      "bytes": 176820,
+      "sha256": "256784877a71324681765cda32b9af2fe2de1fa3ad4f8f94808521c08fa4bb21"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/recorded/fold1.lgb",
+      "bytes": 176889,
+      "sha256": "60c3b7f90218479c526689a6446e77a6c74864a1b7a88ea818da269f135d5197"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/recorded/fold2.lgb",
+      "bytes": 176775,
+      "sha256": "5c4d87c71e717f85332af436f43b709b54c2c5c3d239ec2be6c5d56524fbddec"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/recorded/fold3.lgb",
+      "bytes": 176791,
+      "sha256": "654efa9fb6acfc899c3876e2b3ff87e81db362b3931f5e7ca205a9f3f6505820"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/select/fold0.lgb",
+      "bytes": 98780,
+      "sha256": "bd49efdd095fb2ff53cb8f82e2cdb9597bd42eb6bcc1b491a516e5fc2b3fb2c0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/select/fold1.lgb",
+      "bytes": 98376,
+      "sha256": "91b223ef0ba8bde14d95a4f3c78d7047a71db22615bda5568ff0a059f409e48c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/select/fold2.lgb",
+      "bytes": 98557,
+      "sha256": "9d3457e03eae0ea0f7ed68eebdf16eacf76b7be8d8f3a12691edea3b36cb3745"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/select/fold3.lgb",
+      "bytes": 98565,
+      "sha256": "86d4683d8b76235c7dc87eefe9a66cf66533236a27e31cd96a1c25f8a1b59f3c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/weak/fold0.lgb",
+      "bytes": 98674,
+      "sha256": "b20aea8904da65621808c103bc7f2075afbaf5f751d5ac47c8d8c0b3304899c7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/weak/fold1.lgb",
+      "bytes": 98488,
+      "sha256": "036880ffad7237144a6d4ce592643f7c9efe35e9de0340aee5052f2220b5f6fc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/weak/fold2.lgb",
+      "bytes": 98706,
+      "sha256": "19fc4266d896b40bfb910cecb019b1dc1e5e4f3a1fd588ceb9470c3ed0d803fc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/decision/stacked/weak/fold3.lgb",
+      "bytes": 98574,
+      "sha256": "b755a22c99e5bd5144a9fc3aad122d7f8e2d26375dd1eda2c35f0413d81816fa"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/admit_hard/fold0.lgb",
+      "bytes": 106295,
+      "sha256": "37aa8bdc6b802066d046e59c16ab1cf841dc04d5a48e19233190155693df4a3b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/admit_hard/fold1.lgb",
+      "bytes": 105674,
+      "sha256": "7cc0f8c54678d7c2036b0e797306604c9c637167567e7683d153bee9006b8d50"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/admit_hard/fold2.lgb",
+      "bytes": 105911,
+      "sha256": "7676b36223b6264c516319710ab0827a9de17163ecff85f19efa8860434f8384"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/admit_hard/fold3.lgb",
+      "bytes": 105751,
+      "sha256": "6b8bfc5c6e5079bcebc2395f7681429fdb6b199c164e3203a1509b6ebdf133d7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/short_ordinary/fold0.lgb",
+      "bytes": 123797,
+      "sha256": "3298dffdcc4b205e036ba5e3302db58a161ae0a06b89a119b3f6c532e3169fcc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/short_ordinary/fold1.lgb",
+      "bytes": 124476,
+      "sha256": "a6335edfcec31e62b9d92958419e84733b446aa3e2c091289d6f1f49f0a75408"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/short_ordinary/fold2.lgb",
+      "bytes": 124345,
+      "sha256": "ea3378d23c25352809ef820c323cd0d40a44622037f6f58810c0eb923e23d218"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/duels/short_ordinary/fold3.lgb",
+      "bytes": 124392,
+      "sha256": "02aa38eb25ee317b9acbfbf76e47fdfa00602d715820d1e35495612aea3934e5"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/heads/source_0.lgb",
+      "bytes": 512915,
+      "sha256": "84f983c220de8f32543b33e0466e324bd6b01ea01bd26aa61c02302d011b5dc4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/heads/source_1.lgb",
+      "bytes": 512567,
+      "sha256": "d71bfe7b16b368831c1b6586f3ffdae42de77ce9594144fb135954a01bba76fe"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/heads/source_2.lgb",
+      "bytes": 512776,
+      "sha256": "829ab5b14d6ca574f5bed1c0a8b770b132d62397c7df2bc423a0c66f379551e3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/heads/source_3.lgb",
+      "bytes": 512456,
+      "sha256": "1333ba2715184fd3e5089d75c778159cd2c386a16ebea5f827e758fe1d7dc5b7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/joint/shared/all/cycle1.pt",
+      "bytes": 113582745,
+      "sha256": "272dfa44174813f888c99fa87f69192ac2800c275fe52b175e6b338c9d6123a0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/budget/fold0.pt",
+      "bytes": 167652,
+      "sha256": "3c4471f0fe966ec170ed8ace4a5effc61bfb530852989167a5d61c9c5ce69a32"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/budget/fold1.pt",
+      "bytes": 167652,
+      "sha256": "9d674ddeefd8eda9795418dcfe7c707250d1a60946482e6ec4df2323d9bfb5ae"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/budget/fold2.pt",
+      "bytes": 167652,
+      "sha256": "97d204a1ae53a1269b8abceff1cd69df21e5bac21639cfd23e414f15cd74d4dd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/budget/fold3.pt",
+      "bytes": 167652,
+      "sha256": "8635ab81da3009a1c294eed060cb1a9ef2726da278855027e50f82133c751681"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/complete/fold0.pt",
+      "bytes": 167652,
+      "sha256": "02f22469a070c631f7908e9146dc33c42a297f79be47369bc91cf7aecd4d8f04"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/complete/fold1.pt",
+      "bytes": 167652,
+      "sha256": "b34408140a642ea6121fff47c33425fdaead9ff6c6d3298c01a4ee268f76d6e9"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/complete/fold2.pt",
+      "bytes": 167652,
+      "sha256": "8bfa79d847f368f453417ac69e915c36374ebf1a2bc2b5490591dc00e0a6b962"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/complete/fold3.pt",
+      "bytes": 167652,
+      "sha256": "303cafbe2c883fb23bff028e2114e9d627857679bb8402ae49d3e171002b5f08"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/entry/fold0.pt",
+      "bytes": 233060,
+      "sha256": "a9edd7dfdaa65b8f328e71741081553eca0d7753b91e3e0d09a7024191ef9d12"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/entry/fold1.pt",
+      "bytes": 233060,
+      "sha256": "e1436ee1829759c8f3d66a2192f675fd6bcd7c075460a61baa5c7ccbded5d128"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/entry/fold2.pt",
+      "bytes": 233060,
+      "sha256": "b096fab6347defc2dbb3f9358ee3bc3d2aefd7312e405596d5e9dc7f074811b0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/entry/fold3.pt",
+      "bytes": 233060,
+      "sha256": "bcc1f3238747f6e919df0dd1ae9334b2e6ae5787cffe5b0f28a860a56b733372"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/first/fold0.pt",
+      "bytes": 233060,
+      "sha256": "ab4501c71cafaa98af9d8804e4c93e2c71dbc6da514c1ed453d0341b11cd43d1"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/first/fold1.pt",
+      "bytes": 233060,
+      "sha256": "d49f17b5b1f6d93f17b5b670fc7690cdd86bf20da6e13771c745c8cf6cdb3600"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/first/fold2.pt",
+      "bytes": 233060,
+      "sha256": "daef94acf36f3d7226c1cb6cc2f7271de8f4082838416817fe15b73884ddd430"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/first/fold3.pt",
+      "bytes": 233060,
+      "sha256": "2f32775c8f723710772e228f6cfdc3a83c946968dd65e4150aa62587f3680c7b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/respond/fold0.pt",
+      "bytes": 310756,
+      "sha256": "13bdc1a260df0f76c07a22ee5c9b6f1f84d839c9249041371f48109d78cb2d0b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/respond/fold1.pt",
+      "bytes": 310756,
+      "sha256": "6bb4267945be733b78bb2b5269dc0f56bea38dc4417f98e61a35ada64aebd7fb"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/respond/fold2.pt",
+      "bytes": 310756,
+      "sha256": "f83b9d5f147e30c0d5be4506d0b4808c82505ec207569c2c123ad84ca15a0d21"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/message/respond/fold3.pt",
+      "bytes": 310756,
+      "sha256": "f68fa37ef240546bdca775f875aeb7ee55f622a568964d0abfd2aac194cbd9a4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/article_0.lgb",
+      "bytes": 117346,
+      "sha256": "828494648542601c1cfeb0d2066900ce17eb4d7a237d75202ce8a470fd779d9f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/article_1.lgb",
+      "bytes": 117449,
+      "sha256": "a31d67aa9476f485ba84cd257b6e61917186294c33ca84ce4f40dc719133562b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/article_2.lgb",
+      "bytes": 117346,
+      "sha256": "6513193617e48823a4f0d90ff6f13b5279f50083b8498826f5a7d60084fd58b3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/article_3.lgb",
+      "bytes": 117443,
+      "sha256": "bea12e9517cba4226a0d3888f6735d85c074ee7c8bbd620a51ee36c70f6632fd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/broad_0.lgb",
+      "bytes": 143296,
+      "sha256": "2200f739cb3925fd8e1276818f2c616560dadcc3161fd62e02b226b97b9f2bbf"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/broad_1.lgb",
+      "bytes": 143365,
+      "sha256": "fdeb0cd018bef74bb1cf0bd5fde88297d29a29b620eb9adf705cee5922853d16"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/broad_2.lgb",
+      "bytes": 143381,
+      "sha256": "021f2eb429c8d36e5bf4dc1e44571d783f8129b216fe08c76b111a0251352975"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/broad_3.lgb",
+      "bytes": 143394,
+      "sha256": "5134ebdbf5eea0f0f85e52affa270694b91e4b5cb40d0170dfae849078278107"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/conditional_0.lgb",
+      "bytes": 129845,
+      "sha256": "0767fc495b75a6ee14a94f28964a4cc8a3c6f41ad633011bd58d408331f347dc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/conditional_1.lgb",
+      "bytes": 129778,
+      "sha256": "aaa73e28a8676938c9b3e6533a01026e9d897c1cf3832b25f570dea63c1d67e3"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/conditional_2.lgb",
+      "bytes": 129838,
+      "sha256": "68917bd5a3ed744138860ec8adce33e37523f166a241493766474b1f3df13069"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/conditional_3.lgb",
+      "bytes": 129804,
+      "sha256": "adcbff242a66757d12b0f7df1707a3cbdbcaa54973d70b16c5c49088a30d533b"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/coverage_0.lgb",
+      "bytes": 272732,
+      "sha256": "2013df0bb77c0cd7071dd0b6d8b5c81a09118844c544a508dbd28de9710011eb"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/coverage_1.lgb",
+      "bytes": 273003,
+      "sha256": "47a9ec00ce5e4f1f17f3180af670f5084f0c0a2cf2e154727e74104be1bd8bcb"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/coverage_2.lgb",
+      "bytes": 273129,
+      "sha256": "80c15827529e7b72260fc7a7692e958b9ac32602cc845d3ab2ca5f6502208994"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/coverage_3.lgb",
+      "bytes": 272511,
+      "sha256": "4e2a4c35067d98166b7fdd3fe654f7ea3e9dbab4232a7f7f1b28eb094577fc21"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/interest_0.lgb",
+      "bytes": 196214,
+      "sha256": "c33edae546325ad297dcb1715573293716e0b1f4bbd373647c3cdba326133e6e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/interest_1.lgb",
+      "bytes": 196086,
+      "sha256": "febc00f1097869b7a32c4d2cea0ffc92c8f0327c57eec8ef7d1fd4f145c08142"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/interest_2.lgb",
+      "bytes": 196194,
+      "sha256": "e6c7dcdaa24dea1d2561548946a273c933fc5a0e6e6956a7b8f40f71aa4d4a62"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/interest_3.lgb",
+      "bytes": 195942,
+      "sha256": "838c672c9457ba0f4bc040cc2d748dd76ac9afda9e938dde4bbde6ef62e82490"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/lead_0.lgb",
+      "bytes": 181895,
+      "sha256": "63f8625a232cb7bd90d1c383d8b6afad79799b7f3a639b3468e8702f1f6c2097"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/lead_1.lgb",
+      "bytes": 181700,
+      "sha256": "9a80581ad4562013331fda2cb7594f909292d288e55cda39bca28f8d7affb9d9"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/lead_2.lgb",
+      "bytes": 181974,
+      "sha256": "6f188507633d5a05c841c21eb73c6573a31cf670a240b81780a186f110c2cac7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/lead_3.lgb",
+      "bytes": 181691,
+      "sha256": "b47625b7375ddeeeede2aff07862556274480e75d6e69bf9e2c679649f6d1fa6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/mixed_0.lgb",
+      "bytes": 221122,
+      "sha256": "bf93a3c69409264042b81190df7540388224735adcdde3f20bba3f2c06a564b5"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/mixed_1.lgb",
+      "bytes": 221130,
+      "sha256": "b384b766e73a1522b3403f72121a544b3e43f377bb77c6315561676153ccdc23"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/mixed_2.lgb",
+      "bytes": 221365,
+      "sha256": "fb123b41390dd7cd5f6f9782615513a04aaa22022de55e360b451434f51fa559"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/mixed_3.lgb",
+      "bytes": 220867,
+      "sha256": "6001983fc1f5124706478913458f515c3c4d6fbfc52110e0aaec6031c6aeb969"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/penalty_0.lgb",
+      "bytes": 221589,
+      "sha256": "fba3d71acf40712ca8b96020454535599cfaafc737597d2ee1010da582d48b23"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/penalty_1.lgb",
+      "bytes": 221720,
+      "sha256": "19c18793627c144828b35ba329b0dd68bbfab520e31a3dbc98946c05424695da"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/penalty_2.lgb",
+      "bytes": 221957,
+      "sha256": "434ad6b56896f491fc45b375f4edb1a2770e4a4911231611c9b2135f2051a027"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/penalty_3.lgb",
+      "bytes": 221725,
+      "sha256": "635522ac027d37edd6b130170d02441eef3d7a8550c3abfc4bdafa431bd2af67"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/pooled_0.lgb",
+      "bytes": 317836,
+      "sha256": "aaf1853dad5ccab2986d39a215b237b85d1887596080e4895ed959843816a5ff"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/pooled_1.lgb",
+      "bytes": 318057,
+      "sha256": "74307695ff94067f28103855ab9f43d92c947da63d8941a8536192112b73cd6f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/pooled_2.lgb",
+      "bytes": 318217,
+      "sha256": "7e48c37f07c96b33ec37e6d4869e301a78951274a652ea03ed0d2b5c9591d079"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/pooled_3.lgb",
+      "bytes": 317608,
+      "sha256": "a80d40652325bab0cd0889276ccd12a66285c04214efed3f3544041a25086256"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/rival_0.lgb",
+      "bytes": 222318,
+      "sha256": "b76f847998e2e639c2fa34c53c91ccb3d8f894705e23c9f132a45bfba8c27b4a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/rival_1.lgb",
+      "bytes": 222395,
+      "sha256": "96c6330185cd0be7b0679cdd3cf62c9e3629ecf368fb8112a165082480ffc594"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/rival_2.lgb",
+      "bytes": 222604,
+      "sha256": "48d1d48de5afa7c05351e083fbdc6e3809c25eb6f8cfd2f9fe9f801e702646df"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/dense/rival_3.lgb",
+      "bytes": 222414,
+      "sha256": "f740ac31c1b891c0e9af4014c5d36f540a9b5af466d6c34e7cb22af5a72afc84"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/article_0.lgb",
+      "bytes": 114221,
+      "sha256": "9b24db3df7c038829416d756a1573443bc18d4931d1fa358cb16930f0139921e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/article_1.lgb",
+      "bytes": 114286,
+      "sha256": "dd73a37a1ce4b0fc2fd8a107e267db7131bb05631a7afd4ba6f7005ea8e3e006"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/article_2.lgb",
+      "bytes": 114300,
+      "sha256": "0b29d0244f690203aed9ed34548f92abe47d4e9cce6c48d38457fdb334fe4475"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/article_3.lgb",
+      "bytes": 114482,
+      "sha256": "79b9a555ac0551c1e64d4db08e919dc478b2c309107a7a4b944b3b640de98373"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/broad_0.lgb",
+      "bytes": 140225,
+      "sha256": "1c017e2728ba7561ed8bc5f9c559162ffaef9715baa640ecec5a8c5a50b11880"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/broad_1.lgb",
+      "bytes": 140101,
+      "sha256": "0f0028f0bb24604c53f96f7316e72db0d632bdcca87cdd319f883b5d406f4f9a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/broad_2.lgb",
+      "bytes": 140077,
+      "sha256": "ae96d7fa65bdf30c12b8c861229650ed3731dbbe266b2518eb2b22524542d3bf"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/broad_3.lgb",
+      "bytes": 140257,
+      "sha256": "8092299b0546d5e5e7b4b09338d3b427a7f340790ade2c6f0962b04f3b036679"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/coverage_0.lgb",
+      "bytes": 269196,
+      "sha256": "52db3a30c881d35c20c1babe043d2fac5627b74db1adafe235b879411fa2c103"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/coverage_1.lgb",
+      "bytes": 269272,
+      "sha256": "44d9eeb69dd5a309dad200eb711b127d498f046b30ae426ad975c7ccf51e29ca"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/coverage_2.lgb",
+      "bytes": 269486,
+      "sha256": "0879a5928ebd957687a28331cfad00c00930073dba406dab002731077ace4b82"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/coverage_3.lgb",
+      "bytes": 269070,
+      "sha256": "db250eeafe429908dbd3f4cfdbf38de93b1cdd6261e914231dbf2ac27d973032"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/interest_0.lgb",
+      "bytes": 192676,
+      "sha256": "1806da32155fa3bf698604040b887d9578600f284ded15201401e404fcc113ee"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/interest_1.lgb",
+      "bytes": 192780,
+      "sha256": "9d319ba934cf2154e869d6d702470cd2473947f31692901ebe96c6d2469900fd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/interest_2.lgb",
+      "bytes": 192867,
+      "sha256": "6e364b4783517b45209d8ca245e3c5ae65731846699f94bb3e224cc7af73f641"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/interest_3.lgb",
+      "bytes": 192634,
+      "sha256": "5db4ffaf5a2bbd6f452ba8d25195079732f1d90d270dc7fc7241304215540bbd"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/lead_0.lgb",
+      "bytes": 178572,
+      "sha256": "1154754d7747bed020c66e442029332b914d3dbfd8db9d0afd0982c7dd44a025"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/lead_1.lgb",
+      "bytes": 178249,
+      "sha256": "67b2de713514bd3ef8df83d234a05bafd8a74d9e1f84f6dc7eacb57db71839a6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/lead_2.lgb",
+      "bytes": 178420,
+      "sha256": "82b5f471a0a99e4d56678b6408692a08ccc93f1558eaa5c23d91d33431901529"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/open/graph/lead_3.lgb",
+      "bytes": 178273,
+      "sha256": "4eccd49a1580dba8c8136215609e77dbdde9d9211fdabc57eedf019a4969ed87"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/policies/combined.json",
+      "bytes": 21604,
+      "sha256": "38dad1c44cce03571bd62bb50198f1358dda0d94b321c4b0c97196e1c433ffab"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/policies/combined_inputs.json",
+      "bytes": 84,
+      "sha256": "324e7d96083fb9214e6bf7b15d46a686cdedd8c4e0bff449729ab4492378b99c"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/policies/kernel.json",
+      "bytes": 24427,
+      "sha256": "4a1d77d1f75e25f45014e7acbf11e8f2fb7c708040b5a93feaeed63bae4ed291"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/policies/roof.json",
+      "bytes": 32844,
+      "sha256": "ead9b8e9f1eb7e5dc6bbb7a0f08a94df18f8b332158c6c8ffc40d5c9d93757e1"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/attend/fold_0.pt",
+      "bytes": 1190837,
+      "sha256": "eae4523dc869c78398a1c69f01b1dfd59c0b7e3035902d46d1bc8359736390af"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/attend/fold_1.pt",
+      "bytes": 1190837,
+      "sha256": "8b20a836a5ef75c2ef1f51903213acc933b5d12d334b988abe66baf951d7e953"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/attend/fold_2.pt",
+      "bytes": 1190837,
+      "sha256": "997e52935ef4508fefb76112e23214b8bb9aacbb7d6cccf1a7454617d13b0169"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/attend/fold_3.pt",
+      "bytes": 1190837,
+      "sha256": "a5e56e265d74b3fde5fcfeff0446f66e9946688eff5aafa546c718b6740423c8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/focused/fold_0.pt",
+      "bytes": 1190837,
+      "sha256": "c38ae5b49a3c1ba102d5aab22dee94cd85809e3d457a451b0a492ea487917d04"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/focused/fold_1.pt",
+      "bytes": 1190837,
+      "sha256": "2fbfca5110233fb9a78ab079582fffc0dcf4401d3b3e27348e11039757fa1313"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/focused/fold_2.pt",
+      "bytes": 1190837,
+      "sha256": "0b4addb5e32f2f662d787d391e0b86f2ed038f04ab5abdaff51f10ac7132d8cc"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/focused/fold_3.pt",
+      "bytes": 1190837,
+      "sha256": "cbdcf23fa92888c7c749201bd18a3b576bc026f30e76f339d7855d8b9e3789aa"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/generalise/fold_0.pt",
+      "bytes": 2863493,
+      "sha256": "32373e188c39eefd4764ae04a0ce6b5c73e351201825c58583efd180d1e8c885"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/generalise/fold_1.pt",
+      "bytes": 2863493,
+      "sha256": "50ed9dbd8a72d989177044fc3eea0e604ccba4311cfa58572d8cf3845ea8ea58"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/generalise/fold_2.pt",
+      "bytes": 2863493,
+      "sha256": "de28883055c9c2309bb00d9b1cfe542cc03278409f6a8a5734769b021fa15653"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/generalise/fold_3.pt",
+      "bytes": 2863493,
+      "sha256": "89f58b56d754be401dc85f5d3af4f0f84e0e00475bc4c6ae98d296eb0cf95131"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/joint/fold_0.pt",
+      "bytes": 1671989,
+      "sha256": "16325d4b4b976ec68800301ca363866797144cec077418908607b67592c27703"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/joint/fold_1.pt",
+      "bytes": 1671989,
+      "sha256": "468bdc0aa03469b8cbe9c8a64ff1f101eb3cc906e355b21b14d791efdbfa3af0"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/joint/fold_2.pt",
+      "bytes": 1671989,
+      "sha256": "0a9ee0ad02636ab7212bdf811c3d9062e3240a9730161bc85488b952d469ceda"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/joint/fold_3.pt",
+      "bytes": 1671989,
+      "sha256": "6623859b500b66baec96346bdc9fe702bd2f0275169151c438839f730ce7055e"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/linear/fold_0.pt",
+      "bytes": 361253,
+      "sha256": "d814052356b31cef5c6ba5ae67e3f8af45bda24e0f578393dcd2887ca85ec464"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/linear/fold_1.pt",
+      "bytes": 361253,
+      "sha256": "4084634f89064319a8ea02142f4b740e7e553e01d8bd7015b47f932dff6dc846"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/linear/fold_2.pt",
+      "bytes": 361253,
+      "sha256": "af4641c3a50d583ee3f5ce593afca3d1c99b9bf32f3f567c6c5311e64ae273b7"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/linear/fold_3.pt",
+      "bytes": 361253,
+      "sha256": "02bb80a94421891aaae1b73647e9be7fb068de15d6f4bf9fd29f64d2282ec66f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/pharm/fold_0.pt",
+      "bytes": 1190837,
+      "sha256": "6326dd34b1ba22bd52df717d560b8e7cb09f77288e104361cf3db5b98b422f21"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/pharm/fold_1.pt",
+      "bytes": 1190837,
+      "sha256": "6731d741e0f95a333ef4f115db36d3f46da5fc852c7fb5b79c5075e7322b0bfa"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/pharm/fold_2.pt",
+      "bytes": 1190837,
+      "sha256": "e033dfc43b6da0e933169cdf5a7b4730df6d20f122c6ef148b437b8c4e556d4f"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/setnet/pharm/fold_3.pt",
+      "bytes": 1190837,
+      "sha256": "fa733df29bd7a33ba58b8a03f86983173e6a0df95c99204e1e38b7bfbe1f8767"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/cold/fold0.pt",
+      "bytes": 667309,
+      "sha256": "1aef8f51b89ff6eeab9ae742ddf86d9f191193f44044a0728977c3a4e7dd0149"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/cold/fold1.pt",
+      "bytes": 667309,
+      "sha256": "b7bdc368a3cceec698d29802717f7d155bb834515d9c2c0ffae5ac768fab330a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/cold/fold2.pt",
+      "bytes": 667309,
+      "sha256": "b661e0e9c3ece58fa55fb3002ee5a58d1ebcd6c54ff1de2ffc62e53df9449022"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/cold/fold3.pt",
+      "bytes": 667309,
+      "sha256": "4ac3d277dcf8540ea401a145b90c37bc230a5942ddb025f8e4bca0603b5af8f4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/conditional/fold0.pt",
+      "bytes": 667309,
+      "sha256": "501a90209a44e4f650b598ae678b90e565205e4ef60544827957ed9706355af8"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/conditional/fold1.pt",
+      "bytes": 667309,
+      "sha256": "cc67200d0cda5c5cd845b7961cc282ffa1c1f1f6323604ef9a1b24c3e8d20194"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/conditional/fold2.pt",
+      "bytes": 667309,
+      "sha256": "7d98244a1b523dbfcbfc109ec0e4fc63cdbc1244bc79082c0af60d25ad868568"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/conditional/fold3.pt",
+      "bytes": 667309,
+      "sha256": "d2ef60faed2f9b2db88833d7f2c6b34220551edbe9062c04359cbd8967068c37"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/precision/fold0.pt",
+      "bytes": 850541,
+      "sha256": "cd2c98b2eec946926576661fe46a7cf9e7b7b7e2292a266c6d9056525ee8bad6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/precision/fold1.pt",
+      "bytes": 850541,
+      "sha256": "ee7beac5667021377374aa8bec4aa24889db381fced3a657b1c3012b2163f23a"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/precision/fold2.pt",
+      "bytes": 850541,
+      "sha256": "d7885c5c1c1467b4be339d5b83dd4199828a859e24db55477dea02804eb9b325"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/precision/fold3.pt",
+      "bytes": 850541,
+      "sha256": "f4f5445033b9f4a17e3e510a3334f9aa2c0e2038103b444f8086fde1349184ec"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/threshold/fold0.pt",
+      "bytes": 850541,
+      "sha256": "6553314d1721327171dc5879738e7c8aacd8021898846f2a9ca238161ba1c334"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/threshold/fold1.pt",
+      "bytes": 850541,
+      "sha256": "4e96f578d6d4290a7a85402ec0450cfcd13424116f0ed8e9ab10ac7142f8db5d"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/threshold/fold2.pt",
+      "bytes": 850541,
+      "sha256": "265209979d03db052f1004fe37fa188a2cde2d6a57bb7bac70930edd184f20b6"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/threshold/fold3.pt",
+      "bytes": 850541,
+      "sha256": "f1eec3f3afd52d1c21ef6ba215f668e03354060830b08fac148dfce8057571be"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/wide/fold0.pt",
+      "bytes": 2309489,
+      "sha256": "9f3e7d31b4065be2318369fe6652ca7f5069c19accb9c92b63cb3e4ad2c0050d"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/wide/fold1.pt",
+      "bytes": 2309489,
+      "sha256": "3514da95d2c6e11ac9325952467c540fc9965c32f27c9675c3fbab41da00abf4"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/wide/fold2.pt",
+      "bytes": 2309489,
+      "sha256": "e7afb5b4e73a6888a42181ab561defc128bd757046c5c66a67e104c037bf5887"
+    },
+    {
+      "path": "phase15_2026-12-19/fusion/switch/wide/fold3.pt",
+      "bytes": 2309489,
+      "sha256": "5963797358ad3a9b392162cef6f7d571d83e1955be7ccb2a01bace8388bbf35a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/fusion01/model.pt",
+      "bytes": 117805551,
+      "sha256": "96cb618fc5ac2c7883122d00b67b97f7c5baddc8bf17e845b7897a27a7c63b1d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/mapping.npz",
+      "bytes": 29992722,
+      "sha256": "483f20daf10499ca4730b64947d4df2d3ba8afe4f73f596230546297b54a6e91"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/000000.npz",
+      "bytes": 283016,
+      "sha256": "c57f314870fa0369538b680f7b3a2ab705d386e385eee03bc0e1ae5aeb280dde"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/002048.npz",
+      "bytes": 275038,
+      "sha256": "9701a6c8e8d4b535a5a9ddf0871f4857a5dd450f87d56498964d91406833be9c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/004096.npz",
+      "bytes": 300209,
+      "sha256": "402c1a1df8bed14c66ae673b1435fa40b61af5c109728bd77d0209d6d676de5e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/006144.npz",
+      "bytes": 310774,
+      "sha256": "af380b5039374e35429fa7f8ca92a558121419d13a45e7d8cbe988e0f31fe362"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/008192.npz",
+      "bytes": 326627,
+      "sha256": "f8d7390c7af285b95c78278ee8d5c25ff6aec4a819b4a8dc16451cad46bbc288"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/010240.npz",
+      "bytes": 311057,
+      "sha256": "91ea5199ee96440493d8f45eabda6a10a5324a2a9829bf5aefbd628805800bdf"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/012288.npz",
+      "bytes": 308765,
+      "sha256": "881448f3aa9c2cd9ada79aaa50bc1c1b5043e17e86428b263c3a00178d588f91"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/014336.npz",
+      "bytes": 314670,
+      "sha256": "94162222475ad298be01c8aad0215bd8561a983aa9c554dd9a145de2275762ef"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/016384.npz",
+      "bytes": 287173,
+      "sha256": "ea3252ec374eecc4fac05c17be7d0ad4f24dcbec9f5dfa6ef4ce455ce3e36424"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/018432.npz",
+      "bytes": 304438,
+      "sha256": "8700cc879e8b113aa6ba4762004b352bbeab142ab7c849c6d5c2063f67f88cad"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/020480.npz",
+      "bytes": 307635,
+      "sha256": "922ef952051c1822ffed11622c3cdb229fac257a73ba0fbb127bf783246b4676"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/022528.npz",
+      "bytes": 309019,
+      "sha256": "ecce91c79b829307fb40fde8d608311fc2b23cdbcd1c24cd0fd00e8fbc0c8af7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/024576.npz",
+      "bytes": 311269,
+      "sha256": "312a00e271e1445009847f0c120d9d795be36abc2868b1b181aef1788becb087"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/026624.npz",
+      "bytes": 312813,
+      "sha256": "5ee2a9c7c08f27a2adae4b9f7ed665fc659652d27167a939d6e2d2d782ba573c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/028672.npz",
+      "bytes": 306837,
+      "sha256": "05d2acd45e72887c0dbb4ccc791dbd6f00fbf754b5d0db55ba37d1255376ab6c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/030720.npz",
+      "bytes": 324616,
+      "sha256": "008a5e2b1481525f51988533bb32ce1ac6667df0dd934b526efce7bf7b44bba8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/032768.npz",
+      "bytes": 306074,
+      "sha256": "d291bff0113e3ff0848174a5f0f3014ac8b18314328c220dc0b92007db76e7e9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/034816.npz",
+      "bytes": 316514,
+      "sha256": "970e3aabd92cfa250e6be578c7abe190c6b034dbd4a88b46ab81d71cc31afd9c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/036864.npz",
+      "bytes": 308876,
+      "sha256": "44447514da2c8a38fa08f769019e5a12a4cb57e0973301fccf88fdf6d991df10"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/038912.npz",
+      "bytes": 308645,
+      "sha256": "a9153034dc620be12f2777f9c11899e28aea94904ff08e9336925ef5d86034bd"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/040960.npz",
+      "bytes": 311060,
+      "sha256": "e9d360926a7dfc5c1f3f950a97f87fa49ef13768245b9464cb3159234235c871"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/043008.npz",
+      "bytes": 306239,
+      "sha256": "47bf2bae874bef989eb2da14b299c22b8d887c52cd5f9ca49c5cdaa45798734a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/045056.npz",
+      "bytes": 309446,
+      "sha256": "a3c1742fd8ed238c303ff9ba49e9afb218369e181e51a34b87252ed1ec05f60d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/047104.npz",
+      "bytes": 309388,
+      "sha256": "6368492595d2e9ef43a921121d1cf9de8274faa876773b5d8add837c2b122d41"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/049152.npz",
+      "bytes": 309728,
+      "sha256": "88d03dc03f857f8e498518f634d7061b2b5e847ddd4c0f03b3ee4e745699d4c2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/051200.npz",
+      "bytes": 297010,
+      "sha256": "9d565a74e47588dee0d1babc3ceddc378cb15584a36347ed6e6ed86aadab9f0e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/053248.npz",
+      "bytes": 311852,
+      "sha256": "d8b30895d55c298b74d0391c90ec8e3d32135756a47414c653ed039ce406062d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/055296.npz",
+      "bytes": 303855,
+      "sha256": "3570e74ce8022d34808d4c48227311b324c9b1ea5a32a3ae31a104083650d6fe"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/057344.npz",
+      "bytes": 290933,
+      "sha256": "17be20a7a3caa4b113d19e8ae9ac7f9ecc41779a67ff9e4e6d8df4638823b02b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/059392.npz",
+      "bytes": 303129,
+      "sha256": "ebea80f3a8f7ec088373fece2f5304a5dc6a14107647abb6aceaaac8c6e87b13"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/061440.npz",
+      "bytes": 314475,
+      "sha256": "c141b99010e59dae1935b09458b5cfcf7bee5ca9303831752a678ea26ea9b7f8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/063488.npz",
+      "bytes": 308790,
+      "sha256": "0513de3b42c8f048c7ac3c9f98c4d12c17c618f6a5fa6737fc5413cdb86060ba"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/065536.npz",
+      "bytes": 337770,
+      "sha256": "35484d91b98b81154760dc1a60a50533546e1eec83d2af839577faab68fec0aa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/067584.npz",
+      "bytes": 305335,
+      "sha256": "2a9443da886d10f039fa80425083a826b33dab774301ab2ca4a2f3cf1eb30017"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/069632.npz",
+      "bytes": 312275,
+      "sha256": "28e9d173ea36160de89e93ac6649fa07b93f781ac8224a96712e074b07f9cba6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/071680.npz",
+      "bytes": 308352,
+      "sha256": "2fc1321999245d0b0f57f3bacd74b035456bab835d1862d797d3323aca0fc1fe"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/073728.npz",
+      "bytes": 311612,
+      "sha256": "3bfdcb52ba4629827cbf1b6285432a6900c0a24908634a6e87c9fe2b746c9b3f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/075776.npz",
+      "bytes": 297681,
+      "sha256": "9d7b2f83915f304e022b273e49466265110001f5a2a3efc5b6759f39a3099796"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/077824.npz",
+      "bytes": 301629,
+      "sha256": "d3b3dd2bc5a84bbf72c889e7fc3fb976cf8c811d952a9d178b20fb3298ee45e7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/079872.npz",
+      "bytes": 317618,
+      "sha256": "19685a80f1e9585b390811153c4b46033d15d1571871a18a311a406d4a7d5ff8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/081920.npz",
+      "bytes": 304164,
+      "sha256": "39d4cb94adaf367835bb117d487b1ccb0eec6e007642b232c9273b65cf287d32"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/083968.npz",
+      "bytes": 299356,
+      "sha256": "4dd34e78a27409e1baec945d9c41f546a6e779c5debcedae7c716c19ad88e531"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/086016.npz",
+      "bytes": 325232,
+      "sha256": "d2b7caaa522036008332bdf414d1ab39a68a51deefae4b5b7f2047e5c6da57e0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/088064.npz",
+      "bytes": 319494,
+      "sha256": "4b2455e66f198b8e06a5ba772b50744fec2c19129a0086c6f86104cebc94979f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/090112.npz",
+      "bytes": 314376,
+      "sha256": "d3b77aa8bc16d536f456d6e60ba0060ae519f391cdf7a52efe46e5d7582e08de"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/092160.npz",
+      "bytes": 328906,
+      "sha256": "95f51c4574c64fc17d7280c8afb3e54d3bb6339a4f410eaf9ef8001c7c9c2784"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/094208.npz",
+      "bytes": 312769,
+      "sha256": "5728c578b19eba5940cefe58654d79ac00df5a4a614d96479ce666dc00abe7fb"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/096256.npz",
+      "bytes": 302379,
+      "sha256": "58ed3026b160b4c81e426268af0f274cbf5ba07ac07544bf0d1e71d4591d6d49"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/098304.npz",
+      "bytes": 293004,
+      "sha256": "d813f8cc60a559f658012ec2dcca7398ccf6ecb4f0a1ce8027881c95a37d3485"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/100352.npz",
+      "bytes": 309900,
+      "sha256": "f76bf7ed7d3173e322e530af0ba33525ef0dacf1d58de5caa029486fadab4048"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/102400.npz",
+      "bytes": 312142,
+      "sha256": "73156fe5dbabc13a88f8b5fa9f8114889be7f5866e67f1b387dd1cbb79dc3099"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/104448.npz",
+      "bytes": 299596,
+      "sha256": "5e52637e946610641ff143b1678b5e94fbb2c1840e9108fb14f6e623c722b23e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/106496.npz",
+      "bytes": 314734,
+      "sha256": "4be061e0a6453aa99ea3e46c103f922a06bb19c886d1f0275d16b8b747113f69"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/108544.npz",
+      "bytes": 299374,
+      "sha256": "345ca9918f706018eb717c1b729c096f64fb13bc45512ac097014b84f33ebe72"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/110592.npz",
+      "bytes": 304350,
+      "sha256": "308c427a63c1606a9c6612e8b31b741d7b78b5d92be695a758dd9c97d59165cc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/112640.npz",
+      "bytes": 300525,
+      "sha256": "27546430083fbf1c2b8f9d8d95f020c6c0739deb294daaad10390e6fe1db6a3f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/114688.npz",
+      "bytes": 307504,
+      "sha256": "d6db9d7c67afe8126a7a760c4a6e1ce012cf1c7d1396b53cc9b73ebef38bcf79"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/116736.npz",
+      "bytes": 321332,
+      "sha256": "a996eb64698b3c24760a91c31f6abe27bd748f454271402ec71ff4d069ac7b5a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/118784.npz",
+      "bytes": 294359,
+      "sha256": "55f067a4327dd5f224f37008887fbdfcb61fcdf6ecdb193018aaa32d53eee1a9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/120832.npz",
+      "bytes": 320740,
+      "sha256": "0851b459f2deb64d46d58c75003c4450677eda6815b59a1bac32379b501765be"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/122880.npz",
+      "bytes": 321583,
+      "sha256": "ccc0253a95a598c4570cec01141589f0ff4dbbe41e368c1fb41b95cf6c0b1991"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/124928.npz",
+      "bytes": 301805,
+      "sha256": "5b4ab401703bf7f0866f8bfeb9a692138dda9eae4f39a368eff2033ffd45b2a3"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/126976.npz",
+      "bytes": 310400,
+      "sha256": "0b31059317db64913cfde3912b716eb68c1244de0748ee9d75b2c8c390e0116c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/129024.npz",
+      "bytes": 313973,
+      "sha256": "174d54b1a81a30a984c8e8fb009dced1e1056d07b3720a33fa5f37015986dde5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/131072.npz",
+      "bytes": 307266,
+      "sha256": "bbf03705763f70e07423a06aa57a63f33f1cb5f1d511be299579c3c87164e4ce"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/133120.npz",
+      "bytes": 305362,
+      "sha256": "307ff2668833fd58209e2e0a6e0c281dba387f395960437519af95eb15b0bc9a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/135168.npz",
+      "bytes": 314058,
+      "sha256": "92cd55043d5ba5a7e6b4678d21f2193015a86382724f301a698729bbee1abbd9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/137216.npz",
+      "bytes": 303012,
+      "sha256": "dca651c7fba0d59f40c81d1fa35e6c3088948c24c1c586e0ccffb19dc7de2641"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/139264.npz",
+      "bytes": 297830,
+      "sha256": "e371a2c51d356e3acac330e708abfc0b3047826e878e0c00afce8d25485b076d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/141312.npz",
+      "bytes": 315930,
+      "sha256": "da9d8cd64d05da986f405bc0749d5d59b2b83244011ead5f79dd9970436d155e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/143360.npz",
+      "bytes": 297373,
+      "sha256": "81bd409a5dede3527da57079f137b7310dcf48b97f2d9fafaefdd9285fcd242f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/145408.npz",
+      "bytes": 312490,
+      "sha256": "e5c9d8d213eef90053be04ec92228b1294ec22ca240379803c79c8f575a0c416"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/147456.npz",
+      "bytes": 297245,
+      "sha256": "71da20f79822671b2909961a1fd15dd5c03889e8f93595a435060d1dfbe4fefe"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/149504.npz",
+      "bytes": 324560,
+      "sha256": "d062f5b452bde9e41a1c6a2448321facfb3324617d36f2cfb03ca7558161963d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/151552.npz",
+      "bytes": 323375,
+      "sha256": "208346cd892e4d77eaf32b3b9b8677316f4f6a960bd07d6f40309a3d2c8f74f6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/153600.npz",
+      "bytes": 315786,
+      "sha256": "3e1c93e5aac9dd4ffd275b4f5709568164cea578ba74012547a5001f7e677698"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/155648.npz",
+      "bytes": 296169,
+      "sha256": "075e1d58fef44dd952e75e0b56f090e4ae6b64030fc6eea04e57172361d3c619"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/157696.npz",
+      "bytes": 317904,
+      "sha256": "bfa2374f29dba93ddc30d16217fe840f7667680998c9e981ed10ef9218ae1b5f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/159744.npz",
+      "bytes": 295901,
+      "sha256": "98444b9a6328b669d61839676c47cb49d8cf887f59d87f0970ba6791d2bc511e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/161792.npz",
+      "bytes": 300470,
+      "sha256": "ae5afb18662356b59cdd7e42d655657957d89f6dec384f383c3ad232765ff53b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/163840.npz",
+      "bytes": 307587,
+      "sha256": "15133b1c5547f8eec9e82cfb7c6e5e6d24f308f074cb540cbafc32398607467d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/165888.npz",
+      "bytes": 321208,
+      "sha256": "3ebaa6be5c6dccb8e8a9d99468a114c26a3b6993475935e86dd2ccca6c5276db"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/167936.npz",
+      "bytes": 304399,
+      "sha256": "b73a0cb9046981aa8e4b4c880ac21f962a25b0d9b6347f3644d6a30fe2cd1665"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/169984.npz",
+      "bytes": 327390,
+      "sha256": "dd71038c7ed0db9fa5fee9d91ac5ea7415fb52cf34ea1cddff7bb82b9abbd87a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/172032.npz",
+      "bytes": 309541,
+      "sha256": "b90801839c229a08128d8b53d6b412eb4307cd9ce153f1234ad02561663d1716"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/174080.npz",
+      "bytes": 301618,
+      "sha256": "b6e81a1fe8ae7d2a849e0c716eae301eba5e932228879961ae773c5326f9b2bc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/176128.npz",
+      "bytes": 303199,
+      "sha256": "a41ff2bcd450e242da47c3d308fc0babe5a9a97289791548d4688352542aa9c2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/178176.npz",
+      "bytes": 324679,
+      "sha256": "b09d2e0725a91a1b4d14073ba53fdbba907575e38b41b60372371b94eed88943"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/180224.npz",
+      "bytes": 307795,
+      "sha256": "a9358519eb39e842d4a95f8180def9d8a34fcf7e0f3eb1b080050299221ce3ed"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/182272.npz",
+      "bytes": 306279,
+      "sha256": "ff7000541ef9cd7ae9847ebfe175db9cdc68e336011399c4c62935d06acc2255"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/184320.npz",
+      "bytes": 310517,
+      "sha256": "23627b54110dfb4f5912aa767a92a3ac06902d9dc3de528aaf30876b5e75b7ff"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/186368.npz",
+      "bytes": 291584,
+      "sha256": "3cfc7ef89e0c7c3a81b0974fce7735b13e0aed686a59c58ae34fa99bd61c678f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/188416.npz",
+      "bytes": 331418,
+      "sha256": "4e3a0e18f1d7e1afa074c33dc45ccb7c747c70bf3218910fa4989d7fe919c45d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/190464.npz",
+      "bytes": 311343,
+      "sha256": "72b5760d09c21e3d0bfd07ef4b0f11970977d7a282587a4c699f93bd87194c7d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/192512.npz",
+      "bytes": 295012,
+      "sha256": "a15e5fae427f16faab7783b7b408bb7ba1f8cd95c2d08c3690bec613775d3bd5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/194560.npz",
+      "bytes": 287606,
+      "sha256": "8d3f5ae7242dfd2a77d6aa403a83bbe7fa8b80bcbdd9ce819c1335bf0a3fb28e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/196608.npz",
+      "bytes": 289212,
+      "sha256": "4599fe32936f196b72e67fd0613e344699f38b151787b76c2f7f0bdf2f7bfd42"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/198656.npz",
+      "bytes": 312871,
+      "sha256": "0381b136bcc202b81d3cb3732c7cbe52d05af65de92db05947595ef8dc81df99"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/200704.npz",
+      "bytes": 296152,
+      "sha256": "f5bae03a51c3e005a1be4230e02d76fcb33c4cbc72d887b008cdd6979904ba83"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/202752.npz",
+      "bytes": 294357,
+      "sha256": "d2a81d3d182bce7e90390e4394db83ffab75b9e12b21197d4a58f1c608fe8ba6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/204800.npz",
+      "bytes": 291559,
+      "sha256": "ca2ad94002d1ebfae74453ca499d152549634d4916066e189a6a566690eb8c3e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/206848.npz",
+      "bytes": 290919,
+      "sha256": "2f8188c0e456495b2c0e176d55be45e46c537d543006cdcef9193ec597b2a0b9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/208896.npz",
+      "bytes": 290831,
+      "sha256": "76163fb766fb5e006a83a49082cdce1e5cf5dd4d18cf2971ef1239550a446c68"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/210944.npz",
+      "bytes": 286533,
+      "sha256": "4b810d32bbc886319b215eb442d4dace1edfc87833bb0a6f0a7744b79e184b44"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/212992.npz",
+      "bytes": 286213,
+      "sha256": "9ccfea666fdf8e3af4828665d2d0ef13759d253143399bdb2e8d48b9cfeca289"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/215040.npz",
+      "bytes": 297176,
+      "sha256": "8174276a3636c28b5dee48c72f027afb74693eb29ec0c467477082d84eb2a34c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/217088.npz",
+      "bytes": 309733,
+      "sha256": "d031ccdb8c1c958e5ffeb4c59935cd37e6092545c2205622f406ab926138922d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/219136.npz",
+      "bytes": 296238,
+      "sha256": "5c2b971ff7af9e9c5b874a04b2293a1c5521d1acfcfea9c75f9c7ccd628c80b0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/221184.npz",
+      "bytes": 291169,
+      "sha256": "b9150f2d5c8bbe927bc8d4f863ec4ca7a4a493f3674568f6c9aa995d14e4f34b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/223232.npz",
+      "bytes": 287996,
+      "sha256": "65565780c05ac1389e63176f686e3f7f49eb347f8b7f6cb6ff7c2a2a02311f1a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/225280.npz",
+      "bytes": 291740,
+      "sha256": "b21a9b10e8b1d7ac8c1f3d1815262aa5a727c5924d3868e0d26039193a792d3c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/227328.npz",
+      "bytes": 284128,
+      "sha256": "02dbb325e65cebfbd6252c61d56cb7c6cffc576673e3c0b148e8fa091db84a45"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/229376.npz",
+      "bytes": 287120,
+      "sha256": "ea7ee50d05adf49951d15fde26d07b916e30864d8a1c56fe5f45d2884c80d349"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/231424.npz",
+      "bytes": 289519,
+      "sha256": "1c7f800f6e86503a0339c66e06177e7bf22e232734c574c1323e567848ab68fa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/233472.npz",
+      "bytes": 320851,
+      "sha256": "24797110b47b542ab02f778b2d4b0c8a7d12de83dee780680aebb63a107b85fd"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/235520.npz",
+      "bytes": 289225,
+      "sha256": "c728ba3b61f598eb3f724699a516a697b11340c6180b2719c4200124195eb189"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/237568.npz",
+      "bytes": 289630,
+      "sha256": "b0c03715b016bb9c398b7ac67f5397ccd8d27c65e8be345b54f4834dc4489c62"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/239616.npz",
+      "bytes": 286843,
+      "sha256": "666908f24fcf7b5181327d0c1e8a76a690a981d00884fa6795a705b5c2e7d0b0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/241664.npz",
+      "bytes": 292460,
+      "sha256": "e1d0b6126aaf3cdc4a901c9d462eb33f3fda9b4cf1a52b597e47994d41aa0156"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/243712.npz",
+      "bytes": 286972,
+      "sha256": "bfc6ca5385fbb7fb7624ac8c3efa9830424a2ad1bea2553b9955f493947b32eb"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/245760.npz",
+      "bytes": 287543,
+      "sha256": "e90c44c6274ffb30141584e21b873bc2700d5ed6384b6386ed78d4ebf96df1ab"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/247808.npz",
+      "bytes": 285939,
+      "sha256": "1b579647636298d3325f93eca2776f4a9a6ae60adc4a8aa8cfecdf9353088870"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/249856.npz",
+      "bytes": 318423,
+      "sha256": "c4d208621ceecf6b2b77cf32f6a69fd7cb3fb283b2a7c063aa090c32e78bc979"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/251904.npz",
+      "bytes": 294341,
+      "sha256": "2347d50451611032bb5ea47e1215b01365caa53002ea54dc8a4871476685e6d4"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/253952.npz",
+      "bytes": 294301,
+      "sha256": "8a5af1193d14c18b3d732779386b275a42cc4128f879d1fb62ca75fd22efd14b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/256000.npz",
+      "bytes": 286729,
+      "sha256": "7d3906b3e68f90e0f64590a1574e8cdda405b7e0442b54fe9712ef79ed9390ff"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/258048.npz",
+      "bytes": 290097,
+      "sha256": "912f774fd247a23927804080ba3a02a0c38b7bd871dc768ba899006a9cfa31bd"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/260096.npz",
+      "bytes": 287992,
+      "sha256": "85460c83eeed1eb5492f2f623018ea25ddcc59d1dae89dc9aed8ed295284e25d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/262144.npz",
+      "bytes": 287714,
+      "sha256": "7c009af82cdbccc5e7c0ad96e24467e9b43b693a432fbcd49daa52a2a9193950"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/264192.npz",
+      "bytes": 288016,
+      "sha256": "fc45ea70fc98d47b0b1b6ca31331daad9b7039dbec596301e27ce76785156cf4"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/266240.npz",
+      "bytes": 312375,
+      "sha256": "4ea3ca1310ffb0d6ea1c0712be1ea42b9d04ae11805002415c3db39cb52a5c21"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/268288.npz",
+      "bytes": 299595,
+      "sha256": "6b65bc77f7f3a0984422f469451770de0951b872ca5764e310aaefdb2f8c3c36"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/270336.npz",
+      "bytes": 295216,
+      "sha256": "a98f83c7142b09b7ef64efcd1b2a0565067989c915c8d293b89cf4886d6439f8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/272384.npz",
+      "bytes": 286378,
+      "sha256": "1d60e5fb21801cc230528e660005c5ca9cfeb4e9144b07f33810393d214db65c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/274432.npz",
+      "bytes": 288584,
+      "sha256": "618951cb063cdb7d39f06a0c05c7ae4fb3f88cfa76c9afed160d1c9aeb1d95d2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/276480.npz",
+      "bytes": 287072,
+      "sha256": "8a759be8a219010d16af08258d980ae3ecbfc32936ddd5b39924a01baea456cb"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/278528.npz",
+      "bytes": 285409,
+      "sha256": "485597e0a8aa45557473fbf52f68983f31a9cb883e16192fbfb1c0e0bb829201"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/280576.npz",
+      "bytes": 284270,
+      "sha256": "65b77db36538ee65381b5e54d87afd423d03893c46ab3d922b939acb95249e63"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/282624.npz",
+      "bytes": 304921,
+      "sha256": "ee994ac5906abcf25741bfcb96cefae898490f40eb361c1d06f08b1ee0ad1a80"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/284672.npz",
+      "bytes": 302167,
+      "sha256": "4c6625f5708be651a4a1900247948ffea1b72f96c60580ded01ca0fe17860661"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/286720.npz",
+      "bytes": 291944,
+      "sha256": "2ba6d9915e87ad9236dc46f08ad8b1b21471cecfbac8f5924dfe901d54720cb5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/288768.npz",
+      "bytes": 286998,
+      "sha256": "b0caae7c24cfa56db114ff502c9f1a6951de00ee8f8428c3674c170c78208491"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/290816.npz",
+      "bytes": 289146,
+      "sha256": "2c359ebf7be99a304db3264879aa5a6bcce72a30d6fe35d13db9700b5268c152"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/292864.npz",
+      "bytes": 291839,
+      "sha256": "3116951a955eb169222ccadf44020772c8a9b535b3ef87c0b6f47020cf800afa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/294912.npz",
+      "bytes": 286277,
+      "sha256": "54effbcd5174e9a47fea6e1cc2262ca7bf04d1dd409dab7bf18f8e5a713d4b38"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/296960.npz",
+      "bytes": 284903,
+      "sha256": "ea2ee381d233a41056b8bad96984b685baec2847b644a83809060495b9db90cb"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/299008.npz",
+      "bytes": 303729,
+      "sha256": "2c993c11d747d441749d8256206e67d10dd57d2495ff1a884560caf17e596818"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/301056.npz",
+      "bytes": 304230,
+      "sha256": "130a3dc9f8a0397fc1fb8ef28b9ae646710bed970907157cb99da49c6d3f2c4d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/303104.npz",
+      "bytes": 293134,
+      "sha256": "90e7e144420c1d813a6f03658c29d9904720e5e5baa23535d3e426e25b1e419f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/305152.npz",
+      "bytes": 288519,
+      "sha256": "adcd80c2aa0b7b102b5a49e5a62fe2b72a54a553d7025ccd3d4ad65dda8bf026"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/307200.npz",
+      "bytes": 286164,
+      "sha256": "d7eb23a02af41e46152449dd08c3d9a60737bc405fed3a7c7b7a7b1e246e99a1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/309248.npz",
+      "bytes": 289077,
+      "sha256": "e0c136e49f1ca2723088cf9104596d6475f8a32f4b1632ca4a151b4152e42f7a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/311296.npz",
+      "bytes": 286595,
+      "sha256": "0b46adb8eda2566f653f66bdb3346105f0a19bbdfba151c3317c6b1cf0d9b7e9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/313344.npz",
+      "bytes": 284953,
+      "sha256": "3befcd6ff883c3d391f3b5ad5a8bd9031a7fbf9ef825c49610eaf70e5fcb8b4e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/315392.npz",
+      "bytes": 304536,
+      "sha256": "a0cd79fc9add4583dbf168416479b47972f478ce59ee8ca0674a2863ca1d4b5c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/317440.npz",
+      "bytes": 302763,
+      "sha256": "7616cc955cf0373d31764c9b1afde4f379601257a1411af51ef38c76fa3469b0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/319488.npz",
+      "bytes": 293972,
+      "sha256": "32b687d81df7a469b8ae30540707b2a3efa394d0de401d7f32facb44598d8b75"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/321536.npz",
+      "bytes": 287172,
+      "sha256": "68bde5c04bd3645630eb6481bb1d983a78b2fab97f8c580395412091c5ca14b2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/323584.npz",
+      "bytes": 289347,
+      "sha256": "088cc22dd90d46c5974aa56d39e32adf504f06dfa71334d1504e4025da0f7769"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/325632.npz",
+      "bytes": 284471,
+      "sha256": "72e9182f9acc7cf80d0db57e7f9ff64bd245cb49972b81cd6ffd5528e200341d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/327680.npz",
+      "bytes": 270548,
+      "sha256": "0cada73be8fea8cc7744ec7937589f411e110e57f2eecd13366d39c0c45171b7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/329728.npz",
+      "bytes": 281451,
+      "sha256": "b396756f1eec66cfafbcadccf5993321b7f734075c81757e1cfa5c0cb8f09cc7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/331776.npz",
+      "bytes": 288990,
+      "sha256": "7e4cd6bec8682fe39e7cfb7ee63430e166932a2a9012fd27ad1c0f58f2864daa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/333824.npz",
+      "bytes": 294035,
+      "sha256": "8e9c9d6782b221181b04204d5aff7e18005be3b60425f4bbcf191f0cded75a24"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/335872.npz",
+      "bytes": 300620,
+      "sha256": "745158081268c8b7e665dad2e0b4b99da40937d4ef08a2b45532ec51cfbba194"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/337920.npz",
+      "bytes": 293521,
+      "sha256": "95a329911564e6106ef2899b1069477d83acec6fb8d67a5e283b74f40493c920"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/339968.npz",
+      "bytes": 303486,
+      "sha256": "65cb401acd7d9885796fb1d9cbd0f7a53952f5ffe8b8136b74bace1146649220"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/342016.npz",
+      "bytes": 301571,
+      "sha256": "f8ff858b7bbace857e1bf6baf26df21525387f82d1a48907af1a3bae40b35055"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/344064.npz",
+      "bytes": 314410,
+      "sha256": "a0ee9bf5b49bcdeb95237a8332040f376b742516c8a9554281a7866b566fb85e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/346112.npz",
+      "bytes": 305308,
+      "sha256": "7a435a454655124f6bd828122824fc0cf51646bcff51ff42f98c23430605ae70"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/348160.npz",
+      "bytes": 303577,
+      "sha256": "4856abaaa5bbf4b9199be60069e11eaf9070788f28f8930a4343f8d73e7f8aac"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/350208.npz",
+      "bytes": 301236,
+      "sha256": "a215f82046619caee532ca3bbdec7aaaf965477edcda72f09f3078d0e168a81b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/352256.npz",
+      "bytes": 302021,
+      "sha256": "a6f2ad46246fa87a77b75989d5f689c13e55ce2068bd35832f909b0a524afafc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/354304.npz",
+      "bytes": 309400,
+      "sha256": "e8ff29b702342090d8754755340900c9ba89bb650bd2741d3a32ea90aca18c57"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/356352.npz",
+      "bytes": 292984,
+      "sha256": "7b9233a0084d1d4b1b18ac018e7363fb6b483563ac11d3e617f3aded217cf63a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/358400.npz",
+      "bytes": 307897,
+      "sha256": "c2f0dbf93691e19db00d0762f84095020636c2ba722221e2425826d721163894"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/360448.npz",
+      "bytes": 296020,
+      "sha256": "e6bbfea007978c3e11baa1ddae56bce0609838a7d1dbb1e98b50b4af1cf69cc7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/362496.npz",
+      "bytes": 285491,
+      "sha256": "1045687de75e19a9786fb645ce0b538bbfe9e74b69e8755016a21f68d8249ae2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/364544.npz",
+      "bytes": 291764,
+      "sha256": "ae7da340bf99a936078bd87577304c7e343ee08888648692ceff52c231bd74d1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/366592.npz",
+      "bytes": 322270,
+      "sha256": "ffce337a89c0943f1fedd56f65f13d287ab8372d4ddb2dff5bb1f5841fff147a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/368640.npz",
+      "bytes": 317573,
+      "sha256": "e3939c2d13a844b55bb7caccc3fc7a60045d60d88e4fcf4050cec0b6c35161bf"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/370688.npz",
+      "bytes": 297951,
+      "sha256": "ff00bd377c7a6b472aab3235fd57f1e29440a006c6d013f64fc6d4bc34b26ea7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/372736.npz",
+      "bytes": 305294,
+      "sha256": "17d007ff05c3f025f26208e7526e8600d4cd1a8bf5cc55ebc7057d24825d15b5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/374784.npz",
+      "bytes": 294548,
+      "sha256": "868f8fde4ad863fd97c17c7e15e20a6f1d69c4ecf9b647e49928a4f59d54ca6b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/376832.npz",
+      "bytes": 325794,
+      "sha256": "50a1566982c44c4fc10f50cd5d683d60bbc71cefbde2089bfa1063fc4c3222b0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/378880.npz",
+      "bytes": 303587,
+      "sha256": "f6d89b8fa702b7b57fafc64b26f75cf5b4663832ee43032b18ce37ee8a9fec9b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/380928.npz",
+      "bytes": 308880,
+      "sha256": "dd15eaa1cbc96560ba254cb9c916286189002ee1733aea612e1d80f5efac2a3a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/382976.npz",
+      "bytes": 305728,
+      "sha256": "ad2809523831cc9a2ed4ba61026cabe42f32b683ff1e0c5e05aa9674a8d3bfff"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/385024.npz",
+      "bytes": 297948,
+      "sha256": "81df4a9ccf9b878d82e650f5781715488492142a2b97827ae6b8b13f1d001ddc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/387072.npz",
+      "bytes": 284457,
+      "sha256": "5290b2d54087236a731eda44d98ec12190df49d22d1d7791148532cda3a87e45"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/389120.npz",
+      "bytes": 300629,
+      "sha256": "f432b15ba6cd6b2cdf8df834fb7592f443218a9252b829e4b93ba06334834695"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/391168.npz",
+      "bytes": 322263,
+      "sha256": "ce282eafa63e6ddb0dbe8b60cdea071169df2b848c955d108294bdb227acc15d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/393216.npz",
+      "bytes": 294203,
+      "sha256": "5f1ab1d5559918beb4da2b0cd9b2044989d1953acc8d42077d75fb1db1049ed0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/395264.npz",
+      "bytes": 290904,
+      "sha256": "577144c431d8b0a4a33d0091ef5a62b7bc551e3a7045b13a2e0db92cb48cd23e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/397312.npz",
+      "bytes": 329412,
+      "sha256": "73db8abb1a70c15b720807048465183f3caa09d801899825b255cb1c12d9ceb5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/399360.npz",
+      "bytes": 297934,
+      "sha256": "a1147819dca48677f967a2e38ff34c511ddd80c74f0752154706d94971000968"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/401408.npz",
+      "bytes": 302485,
+      "sha256": "27078eee301239cc793732a2e6a23ac72294fe8d17cc12e49377b96a83b26f63"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/403456.npz",
+      "bytes": 295486,
+      "sha256": "79a2396c4b41bec1f7c67d1a173e747f773cf1095920d7be59546859c653ad27"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/405504.npz",
+      "bytes": 310783,
+      "sha256": "f198748e18593e9d21db0d7030dfa4699eed98edd8c78d42398698cf03423983"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/407552.npz",
+      "bytes": 308533,
+      "sha256": "65f31752b66545cef8ea728e0fe7195f029361f8febbdb1a7a8c44edfbea0ab9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/409600.npz",
+      "bytes": 300669,
+      "sha256": "e7f93e4e4e55fdca7941300f941433dc806bd6ad618339e5980424cd320f3127"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/411648.npz",
+      "bytes": 301670,
+      "sha256": "83ae64ce22360e6f685bb6d2552405db46cf631ff678ef37c7024ecc2851d13c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/413696.npz",
+      "bytes": 319479,
+      "sha256": "4f1f9b1b1ff984668673c98311ce0f4769e441c4955d8438eebc1a5107ad0779"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/415744.npz",
+      "bytes": 344683,
+      "sha256": "c37d1f0877e5f4aa352530914177ce9a4fa742a4397b206b9c35891eabd7b453"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/417792.npz",
+      "bytes": 281929,
+      "sha256": "da86153db5b7f4c0f8c52c08bec804b17de2c1d3db7b1b798b9a96e7f8093453"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/419840.npz",
+      "bytes": 272900,
+      "sha256": "dd1b261d9ac128819b11e2597294e219b3874e719a4180d6f4c9312aa0dc40a5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/421888.npz",
+      "bytes": 272399,
+      "sha256": "76a0261d024c77a3f4c7c791798333b227d4dbdf1e44350d6db4642e86e3c57d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/423936.npz",
+      "bytes": 274682,
+      "sha256": "8d2131933348d20d92f1d249c016b790b9ba441687ae66ad8199e7c6950a2982"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/425984.npz",
+      "bytes": 285523,
+      "sha256": "0808f5778a3cb5d8de932fc9d41f8fddd7c7f958dc07fc1005fc8cc2a4f99a9b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/428032.npz",
+      "bytes": 303870,
+      "sha256": "a5d725fc02687abe8446ea9a5c05cb1d894d0d8bfed8d4d5422cfeae90e840cc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/430080.npz",
+      "bytes": 312016,
+      "sha256": "5c3694fb1856f97151d99cb53f2dedf4b6dba301622e1139bb370a3764e0a752"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/432128.npz",
+      "bytes": 309968,
+      "sha256": "4922b33d9a11f03ee371ae835ee226d667d19058c011d83e7e86bc05db369731"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/434176.npz",
+      "bytes": 304206,
+      "sha256": "4996882d3b39095ebb7eb66ab12feb5be6f6bcbcbc1c9aeed36ec7151c6fe986"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/436224.npz",
+      "bytes": 304930,
+      "sha256": "b89e9252806a03262faa6d5753d110e2e79d3a18def77b686915c050ea1bf876"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/438272.npz",
+      "bytes": 293694,
+      "sha256": "d39ff70e154c91961c6275f11d102424c15127a50c8e47600fa90114750c7130"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/440320.npz",
+      "bytes": 319784,
+      "sha256": "21005cefe09620c381b2d01b2387cea8ff0dd84aa234bae71a5d632eddf94e63"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/442368.npz",
+      "bytes": 302878,
+      "sha256": "72c46b8d9cf6e738d8f28d60fb76144ff2d620a80eb04057cf24e5c864ce33c7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/444416.npz",
+      "bytes": 307952,
+      "sha256": "0c572e4bd29371a8eaadf84b7ac6935399bf33d6c58f0f0562ca58fb75dee5c8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/446464.npz",
+      "bytes": 310176,
+      "sha256": "2fe8f103448737c0d9f8ce0a4ad97cc3d51ada9233282598a4117af392ac691a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/448512.npz",
+      "bytes": 305306,
+      "sha256": "b6468d5c819731bbb98c0734fc5ddef28a9b42a8354ff5d3a3c295549ad493ac"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/450560.npz",
+      "bytes": 300444,
+      "sha256": "5f4754911f8cd3702a56441a92a773b7eb084a5902172120e89fe9ac1d2bee6e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/452608.npz",
+      "bytes": 310927,
+      "sha256": "964a3559b0986afe05564d76429e39cd945425ad66027ffc2d0b7c82f90e0907"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/454656.npz",
+      "bytes": 304891,
+      "sha256": "7e7f767d5c1f6626f328d5fe7628d813ca75e23a31c3d2d19236fb0171739efa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/456704.npz",
+      "bytes": 303166,
+      "sha256": "0a1200727d9983eb787463028927a08951a95aacd827c30cb957e15f7f2f55d9"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/458752.npz",
+      "bytes": 309052,
+      "sha256": "42fddc2bbe35d4e22e4055ba62156ca32bd6b53fe9f6c3961a1d04792befb606"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/460800.npz",
+      "bytes": 334478,
+      "sha256": "09d356e41412a15adec38fa199836ab92eb561d22f7c0b2f2f223258101edfe1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/462848.npz",
+      "bytes": 315989,
+      "sha256": "0f7c58dd9c63bff3a99cb1ff874c3f91cebd7ed2f4abd9cadecff641940f0e97"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/464896.npz",
+      "bytes": 339834,
+      "sha256": "7c513f2fa4fb755d673f18d1ca522e40118a37b47f6c30d1e54dc3ab6b5c474f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/466944.npz",
+      "bytes": 312534,
+      "sha256": "6cbdd7fe3ed7906735cbbaf4ac0aa4666ce8bcfb1e68516ca74957cb4faa7ba4"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/468992.npz",
+      "bytes": 343560,
+      "sha256": "bcf24a779bac8904dbf71ed1b740100e3e54b367b4411612d171e45e005613f6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/471040.npz",
+      "bytes": 351437,
+      "sha256": "8dda85d9fe2e737f3c316f305da064e860fc04d3b429f827e18b761abe37f41a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/473088.npz",
+      "bytes": 321534,
+      "sha256": "dcc80547775fa6d57cf2108ef3c95132ccec886f303e2c7321c08d7b2b87fdea"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/475136.npz",
+      "bytes": 328843,
+      "sha256": "ae144171fc7eab34c65753b8112c7901fafb5f9e7841bcb96491bc65716daf87"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/477184.npz",
+      "bytes": 315580,
+      "sha256": "2d1cab8a3e9513cac4ab91ae72435e0e7d9543efe71afbc84e5672736e3deec2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/479232.npz",
+      "bytes": 310346,
+      "sha256": "a0f7c949208a0569435b4c373483e38128d60b68bfc3968e8ae4146a187bdf01"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/481280.npz",
+      "bytes": 333769,
+      "sha256": "ec92e79abb3b23b2b67c945548d16c7e4c9f2dd7374d54f4c265f1c9313208c3"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/483328.npz",
+      "bytes": 308388,
+      "sha256": "32ac9fd3b6e378ae28a728fd147dbb624297517c4ac0f6eb1b69d355aa6de708"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/485376.npz",
+      "bytes": 318497,
+      "sha256": "dc7a996bd8b7b2e7f08dc7240d98f4c4fac6b1e4432227b55957ecc1f7922c96"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/487424.npz",
+      "bytes": 317286,
+      "sha256": "ca6d2c38ade4e3f2727b175ad8e4ff9107a44b161aec1d375819f7afca30ff9d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/489472.npz",
+      "bytes": 320835,
+      "sha256": "a60dfbc537d991bb7e63f8baba04a0dcc315d37ba984e046c3be19491ac70cfa"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/491520.npz",
+      "bytes": 316442,
+      "sha256": "4cbfd5777b9f29561b89c8fecd4575b6b60cc3066c750a3ee08875dc1e19d73c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/493568.npz",
+      "bytes": 329516,
+      "sha256": "32edb1c3c014cf37351c80cd015cbc4309479ef59f19353d8025fe9b3ea1ec6f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/495616.npz",
+      "bytes": 304547,
+      "sha256": "9d7dbd9bae8e86e7cc43c07d378fb172ae3250a4c62a4c303d925ffa3f51e308"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/497664.npz",
+      "bytes": 314688,
+      "sha256": "13a82f0323d8a44911486fbb4b67703ba95f2d4906b11fccabaab188cab8023b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/499712.npz",
+      "bytes": 307853,
+      "sha256": "ec76a6c6b535a7cf8c559aa6bf8682c09c38bc98bf84373eb74e9a8d28f266cd"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/501760.npz",
+      "bytes": 307700,
+      "sha256": "3a34cfaf97882e5c39c4505220ce95fc41d1e777e3b6f4e4b26910b4e5859545"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/503808.npz",
+      "bytes": 309278,
+      "sha256": "41c280015b74ad365e89c89b9dfc1f9309106009b98833a4ac0b95d585f8b61f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/505856.npz",
+      "bytes": 312824,
+      "sha256": "45d39f8aafb9f09b1ceabfe5df861f58d7d34c852355122dd97ba47e0cabb2c7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/507904.npz",
+      "bytes": 314502,
+      "sha256": "1c8b64ec9bc82b85c632dc6617aee7fe48e906d9b55f0fb104664260bf20a3ee"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/509952.npz",
+      "bytes": 326935,
+      "sha256": "5341cb6351a9c95ef6495c2c8cfeb3f38973993e42b42abf6c8b8205c5fa6c3d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/512000.npz",
+      "bytes": 328564,
+      "sha256": "bb88b405a4a0b1dfceee41b5773127309ef706ef114f275302ff166d14813394"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/514048.npz",
+      "bytes": 333532,
+      "sha256": "493de9497bfc63f166110fa4ec40e8db30ab19e56a1e8bd5319f09d7fd94b129"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/516096.npz",
+      "bytes": 301269,
+      "sha256": "8aa18f712a5755ab1ad23786c978ce63c6ead6c6ea179eadbb79334a7019db2c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/518144.npz",
+      "bytes": 310545,
+      "sha256": "75dac80d5dd5b6a4e6b33300714d005ec8789f5dbebaf24299a3988be44ae727"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/520192.npz",
+      "bytes": 326940,
+      "sha256": "fa8d1e2d6fcd99c6cb38fe0e030f166e874189ecc17a966518b9c18aa4cdf055"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/522240.npz",
+      "bytes": 317490,
+      "sha256": "d3ddb9ef975e7e8a21af708998ec996795d474b2e2d77586349513b7258970b6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/524288.npz",
+      "bytes": 300114,
+      "sha256": "dca1dd93a174ab3e3550c6f480518fbb1ff799c823a3de630a15cc8222e1200f"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/526336.npz",
+      "bytes": 293399,
+      "sha256": "d9340d1ccce34e056db5c0e9a2a4ba8387957aa512b46c08677d9d9c66b7c155"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/528384.npz",
+      "bytes": 295251,
+      "sha256": "cfb81bc2115e338bf5df5b1c071ae1fd703790ce63661a08f167097bcc199757"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/530432.npz",
+      "bytes": 308355,
+      "sha256": "8ed5b3d5e3183a1937aabde1360a9422a66d4912f32436eccf232f18e6bea499"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/532480.npz",
+      "bytes": 306732,
+      "sha256": "6940d75f68800d7f115abd64217b15d2b622954a74b37a6f6dae51b7434de22a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/534528.npz",
+      "bytes": 306405,
+      "sha256": "e9f41281fdf809050693413aec88f17f780340dd3efd94e7ce2f081f9a4b890d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/536576.npz",
+      "bytes": 359679,
+      "sha256": "780a652cc2eceb7cc554da6adde1e881907c7a61e45af12f5b679116a8012010"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/538624.npz",
+      "bytes": 377988,
+      "sha256": "a24d7b356aa302ce2726bbda50cbcfc455a4a3b64cb7e32662780a23e8d6c8e5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/540672.npz",
+      "bytes": 382481,
+      "sha256": "15d20e48bf7baebacd3e3c5a7cfbab410eeb22d725f52eab2c7506ce2fd2c0a7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/542720.npz",
+      "bytes": 379554,
+      "sha256": "f8aab0b598e9b936421540c76bc366147b35f05ef6b424c3730364b02fe4acf0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/544768.npz",
+      "bytes": 379949,
+      "sha256": "16de276a66495ab9f11e5d13a5329f36a96931af24835639dee3b9e3d8e3d390"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/546816.npz",
+      "bytes": 379057,
+      "sha256": "9733955ff57c3579ee534c01c228f94664620dde2c2a924d6eb9fae18ea60a98"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/548864.npz",
+      "bytes": 378668,
+      "sha256": "a800b0970607e348d838dce663720cdc665a3760383cb720be73ed8cfb492375"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/550912.npz",
+      "bytes": 379270,
+      "sha256": "3c20c6e614956f3906feb06a7385c2d338b8f92a5fb422c352a2f11d076c7cc0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/552960.npz",
+      "bytes": 381272,
+      "sha256": "784d6d762aa1b87745b0b46f18fe9d3e20bcb7dcd97570e28172955e73074a4a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/555008.npz",
+      "bytes": 377364,
+      "sha256": "6ff24f17ae721996f80ffd661e72c45d3105e32a7aee4e31f185748a34f6b59d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/557056.npz",
+      "bytes": 381485,
+      "sha256": "4ae5badf3917e3d45aab1a9370cb33ca72759e7e8b3aef1cc6c887c2003adba8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/559104.npz",
+      "bytes": 376327,
+      "sha256": "5b8925a0b26b79eb4f8e6a84888004ec09baa0e3a6821ce2cdd5680ce000ffd6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/561152.npz",
+      "bytes": 376762,
+      "sha256": "22ede766648540a023def3ec3a65bb39e2db81b0de4acf7f6d9ebd048ac945f0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/563200.npz",
+      "bytes": 381421,
+      "sha256": "c4fdfcb9b3e668ec7a6686f077e2dbc95b0a84e7cbf7eca3c23841e9df43ef15"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/565248.npz",
+      "bytes": 378976,
+      "sha256": "1e501fae98a794115283922fb6654d173cbd89cdb35a894b42d8ae5af07b2258"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/567296.npz",
+      "bytes": 380941,
+      "sha256": "2e24ec0ce31d5f39d25ec795c6c2d36d5bbdfb923ed55426e65da2b9fcde74b8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/569344.npz",
+      "bytes": 382276,
+      "sha256": "3104831c1dfd811e085ab9a0ae343a38a2aa5d58666832edbaf685b674a62fbf"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/571392.npz",
+      "bytes": 378558,
+      "sha256": "2123d4627f3a3c77911a54838493a9457ffc58aad167ae8bc01c48e3aca94b1b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/573440.npz",
+      "bytes": 380368,
+      "sha256": "d345d04e23a7b24a3296f11566dc891632ca0b614ee3085ca994ed5ac622c079"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/575488.npz",
+      "bytes": 378220,
+      "sha256": "cd5f912e3a7a870f78d3e25c0a40c3a6c7b6a287976d9b049d2f29f25bba13a0"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/577536.npz",
+      "bytes": 380839,
+      "sha256": "ef9705cd3c0c6679f8c205b9e3e8bf570994da6183728b85b79b0e5790b4ba14"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/579584.npz",
+      "bytes": 378486,
+      "sha256": "62a213f729668ccadb8fb3248b547466c3153fa123eae1029a3f620c16edeb98"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/581632.npz",
+      "bytes": 381659,
+      "sha256": "2f55e6e4050ce54aca3ee1956f886b8176c7b07d04d836ff890dc240a520f928"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/583680.npz",
+      "bytes": 378677,
+      "sha256": "4b9a9c9b67317ebea6902b6ff148126211189b4e9270c75156f351f1ec5f8c95"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/585728.npz",
+      "bytes": 379962,
+      "sha256": "e442f141a0640d5f9a4cbb313a657b1d0bcdbff443e1e98ce0dcd1cbd1ea55f7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/587776.npz",
+      "bytes": 378027,
+      "sha256": "3435266a8da211fcacb2d4ec991f4911e4a5b7bff83a6790ed9ef4a55ec027c6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/589824.npz",
+      "bytes": 380034,
+      "sha256": "09364adc86b9c4f1f531aafd38d97c23dd877e9491fb58551da2535277d1b0f1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/591872.npz",
+      "bytes": 381891,
+      "sha256": "496835486745b04a36e92bd04765d5bf8cbe25247dfad5937c68680c0a403964"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/593920.npz",
+      "bytes": 356034,
+      "sha256": "f15ec4fc41997a58e551649559d315eba33d0fdf6bf8ea683c59fd2aafdaee49"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/595968.npz",
+      "bytes": 352474,
+      "sha256": "8890198c3ead1b3810e41a07a5cfa6af0886f44e50e77a9fe2e5b685d9444398"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/598016.npz",
+      "bytes": 353606,
+      "sha256": "78453f4a3f19e4c77f390a262b48f8855976aca610fddd91ef5129af052a6d84"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/600064.npz",
+      "bytes": 351369,
+      "sha256": "81e128ab9fa5c2cb44d37765a935e41beaa3f87166e65f4f38351c2746bf89c2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/602112.npz",
+      "bytes": 354539,
+      "sha256": "cf40a9592562d0220b46353ece86c21b262f4b549d5c02b7660d40b2f54632db"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/604160.npz",
+      "bytes": 353555,
+      "sha256": "06158447bca1b3fdc5663a4090d3179f16996195a11759334f287c3687233b85"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/606208.npz",
+      "bytes": 354006,
+      "sha256": "341842e53cdaf34311077b9afeaf1c2119461a2ccf7bcd3cdd4aebdd90f6688c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/608256.npz",
+      "bytes": 352977,
+      "sha256": "98eaac2c8668f0b8e7105a8120486ebbec4ed3c4ac13c65d45ada540893f8ca3"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/610304.npz",
+      "bytes": 362686,
+      "sha256": "062cca8a6ae52df17920a9a6ff4623c2f822d1825a44803a51656455254d235c"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/612352.npz",
+      "bytes": 373466,
+      "sha256": "0df3ae0ce581023191f87f689f690eb9e55c3a3a4ac5013c6992fc01fe756f65"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/614400.npz",
+      "bytes": 370065,
+      "sha256": "a1ab0b8066500b578221bcc3738b5192f7f01bb368c3a4bf2d7082492bdf1ed2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/616448.npz",
+      "bytes": 373458,
+      "sha256": "bb9c642d75926038405be24c022bf8314a93d105cdb035529fc6f6b71ac909f2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/618496.npz",
+      "bytes": 346099,
+      "sha256": "4f6f7380f0f1ccc3c24f3b65ebcdc383ed0e732c9265b3314565d0f4bf522717"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/620544.npz",
+      "bytes": 350688,
+      "sha256": "a277dd73d274f092a357507c3e6a7256bab8221746c54e18a1eac88f9d0e3f3e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/622592.npz",
+      "bytes": 353730,
+      "sha256": "cea7472cce561837323facd1365ced95795faa4de133eeb2051a8c84072c37f4"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/624640.npz",
+      "bytes": 355410,
+      "sha256": "2ceee9fc0e2a33f1a166dbda780219e74a44c0253a1a21ea1f8cb12b8b1e9602"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/626688.npz",
+      "bytes": 364282,
+      "sha256": "3bcd25671472c2ceaba5fb7f677fa283ad184b97601da91cf98500044d4d6461"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/628736.npz",
+      "bytes": 364566,
+      "sha256": "7f1418f14de19282ce849bd5ebe5e03742c1de61a0ea5958c0c2a281ce001643"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/630784.npz",
+      "bytes": 356250,
+      "sha256": "09cc537504ac4371f5d7b184c53d5695e2965ea4378867bc68ecdb8106f9faa1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/632832.npz",
+      "bytes": 347427,
+      "sha256": "299fa16fe9ec3428312f21fb896d26e6fae0e3c5c3536fd5091b567b75d94127"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/634880.npz",
+      "bytes": 351640,
+      "sha256": "b7e19c7b72d5308f96004242c56f4935cccb649b9ba4c1564f825858b8f37a86"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/636928.npz",
+      "bytes": 349212,
+      "sha256": "82fb18f23aa7fee293d1ef52d075d76316f6e994aa9988a6d7e82f4bfb633f99"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/638976.npz",
+      "bytes": 352491,
+      "sha256": "2b4d444cd979261d50b4c514e95e8e249b88bd73f7c095891c9a45df098849db"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/641024.npz",
+      "bytes": 343821,
+      "sha256": "1dcce9e2ce0a25c996a7a3e526f908240fa41e1f98f257e92f8e0e042de10f4b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/643072.npz",
+      "bytes": 354307,
+      "sha256": "ecb04b0791587ecd5c9293b1ed62003f089fca638889ee6fe881b33edc56ba0e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/645120.npz",
+      "bytes": 354590,
+      "sha256": "d7c3faa3f836254e2ecfdcaeb2ba8f670e31966a6cf8209c6de3cdba5e2cae65"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/647168.npz",
+      "bytes": 352963,
+      "sha256": "6137eed678e846740e0346e9c212b6dd7a673fb6a2fbec03a0602d5d3ff46fe6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/649216.npz",
+      "bytes": 356298,
+      "sha256": "4ffc201310175bca5adc83f79284b1ffced1c27b87973481243fce5d50739333"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/651264.npz",
+      "bytes": 355759,
+      "sha256": "e27721fcac68ae5c72310b5cb73165b14e13ad9ec97adc67eae7df230afde44a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/653312.npz",
+      "bytes": 355363,
+      "sha256": "12a5ec45cecdf461b791cac8399e5bdd559bd8e0680e26f4e966ffc706d9a4a1"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/655360.npz",
+      "bytes": 355087,
+      "sha256": "1816295fdc5612badd131451bcd362d52cd1270228174a829908a7999c4c203b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/657408.npz",
+      "bytes": 359869,
+      "sha256": "5e9c364d0ca5aba1c473bbe21d3c4d63e04f6251fa09309b9a28d7fedd778842"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/659456.npz",
+      "bytes": 356651,
+      "sha256": "7a223bd13eff4e435b1df7b81ef2f7758202013cfa514bd68b4e8f9203093ce3"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/661504.npz",
+      "bytes": 359000,
+      "sha256": "35a19a0ba3bb5ad652667ba571fe095da05103b55514ec3c23ad36ab887d166e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/663552.npz",
+      "bytes": 360427,
+      "sha256": "c7777e98fec7d759b8b5ef6456c5f8437c1da7d155b36b59f6e921f19afa124a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/665600.npz",
+      "bytes": 360332,
+      "sha256": "b9aabfd54df2fe31f3e779fc97f83fb36874c060ba0ab137677758de007a2316"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/667648.npz",
+      "bytes": 355562,
+      "sha256": "5913c28f873dfff2c8f5cb254a0ce7d1d0574b4ff274590f828644b6c3a1badc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/669696.npz",
+      "bytes": 355203,
+      "sha256": "5fbcf6e0c87648db289441712ed6e5d9b0501962a7367950a4da258772c58407"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/671744.npz",
+      "bytes": 357101,
+      "sha256": "dcdbf5e82d6d5b45199517a1c3f8db59b9119965c2754da14eae5b068f1f297b"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/673792.npz",
+      "bytes": 355631,
+      "sha256": "80c1912b5b99c002074d90590a663d908546f6f8a44e6d4996b809990f88e949"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/675840.npz",
+      "bytes": 346907,
+      "sha256": "5c7dabd009f76648fd26f7dcb5d424098c59b1d206cc3d5e7ad4473f5028125d"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/677888.npz",
+      "bytes": 354568,
+      "sha256": "f4511da2b055398feb89a0bfbfe91b21a21b5ee918415bc512082e87d9c65a38"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/679936.npz",
+      "bytes": 359684,
+      "sha256": "8160b6bfbe09528f7d3ea5a8ff69555bc02d122bcb941126c157c743d66b5bdc"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/681984.npz",
+      "bytes": 351502,
+      "sha256": "3fbc415eed13cf3343e23f7b424a3eba5501e2222d1bb6ee9dc2fa1af3674c28"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/684032.npz",
+      "bytes": 360099,
+      "sha256": "ee47df95e52dacc672b366e9d86d7d8f15cf2a9828edbec44fbb522104308662"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/686080.npz",
+      "bytes": 362597,
+      "sha256": "19d18dc2a961c88af1a07a35d16c7d5cd37397e75a1ec98f73eabc2ec1433808"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/688128.npz",
+      "bytes": 365223,
+      "sha256": "36f7863b868b662b83a776e86602f43718b39f75d196401d1111f11c6efbec82"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/690176.npz",
+      "bytes": 361751,
+      "sha256": "16d7c056a3f5a314ab72b4c1ca3c2d251f6790287358231abe1eb7d094a84f90"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/692224.npz",
+      "bytes": 362540,
+      "sha256": "47c6b630cab49f42cbcbfe7ca87dd6369436b579e905b87198c6d0bec0a31953"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/694272.npz",
+      "bytes": 366886,
+      "sha256": "66044109c507d7aeb4e9fc4a08e30203673e8a07ed91340e9d24c651125a10a6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/696320.npz",
+      "bytes": 364229,
+      "sha256": "9e1fb382276726d0810f9249003867da2909209d614f74a6bb8869d9a1aebe06"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/698368.npz",
+      "bytes": 353545,
+      "sha256": "912cd6a7e91dcedaa7e4917763c5bc8488592d5d8db37526678b0e8e8dbf88fb"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/700416.npz",
+      "bytes": 362519,
+      "sha256": "094c2124142209f1ae17220febf1341c987870620138d2a39673a51758883c93"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/702464.npz",
+      "bytes": 358870,
+      "sha256": "01dc136d8bd70ab3faaea36d53163c361abae18497530814db6f2082cc86be84"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/704512.npz",
+      "bytes": 362399,
+      "sha256": "f021f3d8f76d5a5090b095ef3ac07b7334c397d26fb97e4594ba3b2d743045d8"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/706560.npz",
+      "bytes": 359276,
+      "sha256": "ee684132bcf8d2f749824271eeaa659b1ac87f42412e870d5de46a7a03a94970"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/708608.npz",
+      "bytes": 355278,
+      "sha256": "6487c6a6f10bbf85ec4681582a9429596169f7729145cf1ec54b84aad0f2f0d5"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/710656.npz",
+      "bytes": 385397,
+      "sha256": "e38b06d3b6396a64a1ba6b2693937b6e3f603541ee592c1adfbb9569f004d455"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/712704.npz",
+      "bytes": 386675,
+      "sha256": "e2afb85ed39b1331db9b9ca08b6e61b1ed7a845e4b1aecba4763e5aadf5038ef"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/714752.npz",
+      "bytes": 384149,
+      "sha256": "13e106a082217268f7d4af8b478b08077f170aa887dcb3097f104add11689d21"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/716800.npz",
+      "bytes": 383654,
+      "sha256": "d80471c7d8b4826dc2c2e9ce004d440ffc862be394c7bd945132f7555f2c12d7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/718848.npz",
+      "bytes": 381760,
+      "sha256": "8d47387ac1a2677e2a481da8c5597fec0b1e1540d6beec9a51c22b87931a3a91"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/720896.npz",
+      "bytes": 377335,
+      "sha256": "8537231ff0fd336893fa27e007dcb90bd5956ec43e4e62224d00a744ddc402ac"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/722944.npz",
+      "bytes": 376201,
+      "sha256": "26c00ec20ca69b4d7e0a104d5ba4c57109372d058723ab70cc697bc564c4692e"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/724992.npz",
+      "bytes": 372314,
+      "sha256": "d2f42d185e6fac5f029a5d263083b93dce92b34e7f428eb4bcf4320c4264cee3"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/727040.npz",
+      "bytes": 373704,
+      "sha256": "37fc2dae62a4980ece964cfc8e318aecf15eaa9843014a5455983dd578bf7498"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/729088.npz",
+      "bytes": 371969,
+      "sha256": "ffbd0b236b84a4df503498e84ec054d6e65e406a0191509391dfaffb6b4c4bdf"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/731136.npz",
+      "bytes": 375692,
+      "sha256": "2ba6c952ddbe763e61f457b96fe79d6d99c7dff10597e1a9546646ecfb5e2284"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/733184.npz",
+      "bytes": 344577,
+      "sha256": "88aa8c4d0d32a9df9ea6095d9c9bcdba13c3ea8e94ee1998d9900a277ee8aa5a"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/735232.npz",
+      "bytes": 361741,
+      "sha256": "068d93047ac56e66eaa7172eb3292493d1388a33297d294bc046d2c7c2c702f2"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/737280.npz",
+      "bytes": 363010,
+      "sha256": "9fb61745464a0b0ebd00e2a74d9600d346c28a8821b699e28c7b1442c62cdfe6"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/739328.npz",
+      "bytes": 361072,
+      "sha256": "a25165cb4a0aeaaf68714f4972e945adbbdce3ac93dd80069b8aae4aa453c965"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/741376.npz",
+      "bytes": 340427,
+      "sha256": "b7216e8b1ec451205e68f0a75b621fb5a4bcf5262d05146bb2b2790e485570d7"
+    },
+    {
+      "path": "phase15_2026-12-19/molecular/w_input/observations.npz",
+      "bytes": 24537943,
+      "sha256": "2ebda1ffe99d1f97d694d13f05ed4beb4098c236d5ecae39c49d9219c1286986"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/locked_portable.json",
+      "bytes": 5869,
+      "sha256": "742ffc11c826344baa55c988542c9c23e63f9282785e91b7ad6aba60f7bf0d54"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/log_source_counts.npy",
+      "bytes": 224,
+      "sha256": "3c7e37ca316c43a2cd49f0b6de6e38bb74a5e95d9d1a749ab75e452b037465df"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/donor.pt",
+      "bytes": 651993,
+      "sha256": "eb403195023c380ccf08384d57e73ee7fe348e3e13d258c92ad846030c288388"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_first.lgb",
+      "bytes": 261720,
+      "sha256": "b07644156cd493edf25b0c3eecac262f31d9a9c3e6fdebbb3dfc629f9808eca8"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_lambda.lgb",
+      "bytes": 182342,
+      "sha256": "a92b87bd03d0f08359a0a8b8da3e6bb4ae88ddae4c04f5a9761e36aefe436fa0"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_middle.lgb",
+      "bytes": 244723,
+      "sha256": "a8cf9ddacb76f675f2903e7a5643a8ffcbf7e7adcacc3458be27c116ff6472cc"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_prior.lgb",
+      "bytes": 148295,
+      "sha256": "73f81d0a44ee273602318267b44ecabdf741155de9790df42c66deda509f68d0"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_record.lgb",
+      "bytes": 226092,
+      "sha256": "bee961cd279ed9420d4697b0e42497082527e3c1afb6c7d96dd7f953676632b2"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_response.lgb",
+      "bytes": 98243,
+      "sha256": "b57d0e14167856337cedf16c74873ae72218455eb26876c30bf7bdc934b92079"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_support.lgb",
+      "bytes": 168227,
+      "sha256": "902fca874e8332d82f1db9b96515c03aef56b659b82e084d30a49b06aad058d7"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/family_with_bio.lgb",
+      "bytes": 244126,
+      "sha256": "99fa4473b04d4e789526d4205bf8c3c432ec6d0c2f9759b7fe316d532332cf96"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/history.npz",
+      "bytes": 30810665,
+      "sha256": "8ece33c3e916b17dcbffc28f8af22f2b77bf83f988b28b75d6369531ea86cbfc"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/margin_active.lgb",
+      "bytes": 177089,
+      "sha256": "a2813bf79c09a42af4d145e2081cb8bbcd32eeb373e2ff4543dfb1ddcf67bb48"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/margin_late.lgb",
+      "bytes": 150313,
+      "sha256": "c052474573b29aeba279fce4e85a7dc54082c5bf40f1d170e25278803bca44f3"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/margin_plain.lgb",
+      "bytes": 176683,
+      "sha256": "6323bd48b9ca383e4666202da0fe32ef5327771b042bcd21ce84bbcad09140f3"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/margin_response.lgb",
+      "bytes": 77491,
+      "sha256": "404b73bf35a252d5382d7bbb5818825106184ab30c138a33f560b74684ce3448"
+    },
+    {
+      "path": "phase15_promotion_2026-12-20/witness/full/model.json",
+      "bytes": 3340,
+      "sha256": "bd1d27a59f90585d241ba025c1ea6d4c7434221efb389194807355bba0d500e2"
+    }
+  ]
+}

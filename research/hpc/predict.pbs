@@ -1,0 +1,57 @@
+#!/bin/bash
+#PBS -N aigis15
+#PBS -l select=1:ncpus=4:mem=64gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=02:00:00
+set -euo pipefail
+umask 077
+cd "${PBS_O_WORKDIR:?Submit from a private directory}"
+: "${WORK:?Choose a private work directory}" "${INPUT:?Choose a SMILES file}"
+if [[ -n "${AIGIS_SETUP:-}" ]]; then
+    source "$AIGIS_SETUP"
+fi
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export AIGIS_ROOT="${AIGIS_ROOT:-$WORK/resources}"
+export AIGIS_NATIVE="${AIGIS_NATIVE:-$WORK/native}"
+export AIGIS_NOMINATION_PYTHON="$WORK/nomination/bin/python"
+gpu="$WORK/gpu/bin/python"
+run="$WORK/runs/${PBS_JOBID:?Missing PBS job ID}"
+mkdir -p "$WORK/runs"
+mkdir "$run"
+test -s "$INPUT"
+test -x "$AIGIS_NOMINATION_PYTHON"
+"$gpu" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(); print(torch.__version__, torch.cuda.get_device_name(0))'
+"$AIGIS_NOMINATION_PYTHON" -c 'import numpy, aigis; assert numpy.__version__ == "1.26.4" and aigis.__version__ == "0.5.0.dev15"'
+"$gpu" -m aigis.phase15.resources verify "$AIGIS_ROOT" --sizes-only
+args=(--configuration "${POLICY:-both}" --threads 4 --device cuda:0
+      --batch-size "${BATCH:-128}" --input "$INPUT" --output "$run/predictions.jsonl")
+if [[ -n "${W_CACHE:-}" ]]; then
+    args+=(--w-cache "$W_CACHE")
+fi
+"$gpu" -m aigis.phase15 "${args[@]}"
+"$gpu" - "$INPUT" "$run/predictions.jsonl" "${POLICY:-both}" <<'PY'
+import json, sys
+from itertools import zip_longest
+from pathlib import Path
+
+source, output, policy = sys.argv[1:]
+expected = {"leader", "specific_witness"} if policy == "both" else {policy}
+n = 0
+with Path(source).open(encoding="utf-8-sig") as f, Path(output).open(encoding="utf-8") as g:
+    for n, (molecule, line) in enumerate(zip_longest(f, g), 1):
+        if molecule is None or not line:
+            raise ValueError("Input and output lengths differ")
+        row = json.loads(line)
+        if row["query_number"] != n or row["smiles"] != molecule.strip():
+            raise ValueError(f"Input mismatch at row {n}")
+        if set(row["configurations"]) != expected:
+            raise ValueError(f"Policy mismatch at row {n}")
+        for hits in row["configurations"].values():
+            if [h["rank"] for h in hits] != list(range(1, 11)) or len({h["uniprot"] for h in hits}) != 10:
+                raise ValueError(f"Invalid ranking at row {n}")
+if not n:
+    raise ValueError("No query records")
+print(f"Verified {n} molecules for {policy}")
+PY
+printf 'Verified output in %s\n' "$run"

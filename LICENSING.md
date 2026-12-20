@@ -1,5 +1,13 @@
 # Licensing and intellectual-property status
 
+## Phase XV research resources
+
+Public materials include project-authored source, refitting recipes, aggregate benchmark results, file lengths and digests. The repository does not distribute fitted models, raw assay data, protein annotations, query-level outputs, model-tokenizer files or pretrained encoder weights. Each private input retains its source terms. Permission to publish the implementation does not establish permission to redistribute those assets. The software reads authorised local resources and has no model-download fallback.
+
+The Phase XV extra also uses PyTorch, LightGBM, safetensors, tokenizers and newer scientific Python packages. See [pyproject.toml](pyproject.toml) for the separate environments. The earlier package review below covers the versions listed in that review.
+
+## Earlier software and dependencies
+
 The AIGIS inference source is public. No software licence has been assigned to AIGIS. Public access does not grant redistribution rights over the code, fitted models or underlying data. Dependency and font licences apply to the respective components.
 
 The archived `the614/Compare-target-prediction-methods` checkout at commit `736477318c1f26299c7696d7eb94d393596f0732` contains no explicit LICENSE/LICENCE/COPYING file, and no licence grant was found in its README. Public source availability is not assumed to permit relicensing. AIGIS does not copy those upstream implementation files. It consolidates the project's own Phase II-C generator, retrieval, maximum-evidence and ranking code, with provenance in [the methodology document](docs/methodology.md). This does not settle possible derivation or institutional ownership questions; retain the research record and obtain the necessary review.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0.dev15 · Phase XV research development
+
+- Added the full SMILES-to-target path for `leader` and `specific_witness`, with joint molecular features, retrieval, biological transfer, learned candidate selection and quantitative response comparisons.
+- Added private resource manifests, component refits, replay tools, [benchmark summaries](research/benchmark/README.md) and [PBS jobs](research/hpc/README.md).
+- Preserved the separate [RC7 CPU release](docs/rc7-recovery.md) and its existing commands.
+
 ## 0.4.0rc7 · 19 December 2026
 
 - Added [Fusion](docs/fusion.md) to the local app, command line and Python API. It considers 2,637 human proteins and reranks 64 candidates using broad associations, measured responses and evidence from related proteins.
