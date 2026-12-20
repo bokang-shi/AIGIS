@@ -77,6 +77,8 @@ class ViewModel(nn.Module):
 
     Forward returns (six output tensors stacked over targets, alignment loss).
     With details=True it also returns token weights and a shared representation.
+    With context=True return logits, alignment, common representation,
+    the final contextual tokens and the corresponding presence mask.
     Preserve each fitted normalisation buffer and the training target order.
     Use in evaluation mode for inference.
     """
@@ -175,7 +177,8 @@ class ViewModel(nn.Module):
                 loss = loss + ((z.logsumexp(1) - z[loc, loc]) * m).sum() / q
         return loss / 6.0
 
-    def forward(self, packed, g, valid, text, has_text, details=False):
+    def encode_views(self, packed, g, valid, text, has_text):
+        """Compute the shared representation and tokens before any target readout."""
         n = len(packed)
         c = self.c
         if (
@@ -238,6 +241,13 @@ class ViewModel(nn.Module):
         for layer in self.shared:
             m = m + 0.55 * layer(m)
         common = self.finish(m)
+        return common, v, mean, extra, x, use, w
+
+    def forward(self, packed, g, valid, text, has_text, details=False, *, context=False):
+        c = self.c
+        common, v, mean, extra, x, use, w = self.encode_views(
+            packed, g, valid, text, has_text
+        )
         delta = self.local(v - mean[:, None])
         heads = common[:, None] + c["residual"] * delta
         y = (
@@ -246,6 +256,8 @@ class ViewModel(nn.Module):
         )
         main, offset = y.chunk(2, 2)
         y = torch.cat((main, offset), 1)
+        if context:
+            return y, extra, common, x, use
         if details:
             return y, extra, w, common
         return y, extra
