@@ -25,7 +25,7 @@ class Transfer:
     def __post_init__(self):
         if self.horizon not in (3, 6, 12, 24, 48, 96):
             raise ValueError("Use a supported horizon of three times a power of two")
-        if self.confidence not in ("full", "local", "dense"):
+        if self.confidence not in ("full", "local", "dense", "target"):
             raise ValueError("Unknown neighbourhood confidence rule")
         if self.sharpening not in ("initial", "recursive"):
             raise ValueError("Unknown sharpening rule")
@@ -177,6 +177,8 @@ class Exchange:
         self.direct, self.long, self.trust, self.support = operators(
             graph, edges["component"], edges["measure"], _signature(packed), config
         )
+        direct_mass = (edges["component"] * edges["measure"] * (graph[0] >= 0)).sum(1)
+        self.coverage = -np.expm1(-direct_mass / 10.0)
         history = base_ids.shape[1] == 46
         self.mass, self.scale = (45.0, 2.0) if history else (420.0, 5.0)
         p, t, v = donor(base_ids, base)
@@ -189,7 +191,11 @@ class Exchange:
             for key in ("active", "weak")
         )
 
-    def update(self, sl, ids):
+    def update(self, sl, ids, *, confidence=None):
+        if confidence is None:
+            confidence = self.config.confidence
+        if confidence not in ("full", "local", "dense", "target"):
+            raise ValueError("Unknown neighbourhood confidence rule")
         trust = self.trust[sl, None]
         gate = self.support[sl, None]
         a, b = self.direct[sl], self.long[sl]
@@ -207,9 +213,22 @@ class Exchange:
         directional = (
             self.config.response * relayed * (pos - neg) / (pos + neg + 1.0 / self.mass)
         )
-        if self.config.confidence != "full":
+        if confidence == "target":
+            # The effective number of donors with some predicted evidence for
+            # this target discounts a lone strong vote in a large group.
+            observed = self.marginals[0] + self.marginals[1]
+            pred = _values(b, observed, ids)
+            second = _values(b.multiply(b), observed.multiply(observed), ids)
+            effective = np.minimum(neff, pred**2 / second.clip(1.0e-9))
+            repeats = -np.expm1(-np.maximum(0.0, effective - 1.0) / 6.0)
+            mass = self.coverage[sl, None]
+            signed = (delta + directional[:, :, None]) - delta
+            return (mass**2)[:, :, None] * delta + (1.5 * repeats * (mass**1.5) * gate)[
+                :, :, None
+            ] * signed
+        if confidence != "full":
             directional *= gate
         delta += directional[:, :, None]
-        if self.config.confidence == "dense":
+        if confidence == "dense":
             delta *= (1.0 - np.exp(-np.maximum(0.0, neff - 1.0) / 8.0))[:, :, None]
         return delta

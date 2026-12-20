@@ -71,3 +71,36 @@ Use `aigis.phase16.training.fit_receivers` and `fit_edges` with cross-fitted bac
 The two policy matrices each have shape 2 × 32. Select these and the dose weights on development folds, then call `aigis.phase16.heads.write_heads` to assemble the frozen private directory. Keep each fit in a new directory. A subsequent refit on a larger reference bank is a different model.
 
 The mixed-catalogue, joint cold-start and measured-response modules implement separate research comparisons. Calling `SeriesPredictor` does not run these auxiliary experiments. The original Phase XV predictor and its resource paths remain available.
+
+## Choosing how much information to share
+
+`AdaptiveSeriesPredictor` chooses a route for each submitted molecule. It needs the same resources as `HistorySeriesPredictor`, a second policy file and a directory containing `selection.json` and the associated comparison models. Set the environment variables below to the relevant private files or directories.
+
+```python
+import os
+from aigis.phase16 import AdaptiveSeriesPredictor
+
+model = AdaptiveSeriesPredictor(
+    os.environ["AIGIS_ROOT"],
+    native=os.environ["AIGIS_NATIVE"],
+    nomination_python=os.environ["AIGIS_NOMINATION_PYTHON"],
+    series_native=os.environ["AIGIS_SERIES_NATIVE"],
+    heads=os.environ["AIGIS_SERIES_HEADS"],
+    history_policy=os.environ["AIGIS_HISTORY_POLICY"],
+    protection_policy=os.environ["AIGIS_PROTECTION_POLICY"],
+    selector=os.environ["AIGIS_SELECTOR"],
+    witness_dir=os.environ["AIGIS_WITNESS"],
+)
+for result in model.predict_series(queries):
+    print(result["route"], result["centred"], result["targets"][0]["gene"])
+```
+
+The four alternatives use the individual ranking, one-step evidence transfer, indirect transfer with confidence estimated for each target, or a more selective transfer policy. The same molecule can take a different route in a different series. Independent calls still use the individual ranking.
+
+For each pair of alternatives, a classifier estimates which ranking is more useful. Its inputs describe molecular similarity, agreement between proposed rankings and the neighbourhood's predicted target profiles. The default decision combines the worst predicted pairwise margin with 0.15 times their sum. This discourages routes that are likely to lose badly against any one alternative.
+
+For the last two routes the model then adjusts the scores using the difference between transferred evidence and a chemically weighted neighbourhood. This reduces the reward for a target that already ranks highly among chemically similar molecules. Pass `centred=False` to omit this step. The decision itself always uses the four original proposals. The final dose step reorders only the ten selected proteins.
+
+To fit this selector, calculate the four predictions on held groups within training data. Compare changes in utility on the same molecules and keep all presentations of a group together. Use `profiles.comparison_inputs`, `selection.fit_comparison` and `selection.write_selector` to build a separate selector directory. Record which utility, grouping and seeds produced each fit.
+
+For strict CUDA replay set `CUBLAS_WORKSPACE_CONFIG=:4096:8` before starting Python and call `torch.use_deterministic_algorithms(True)` before creating the predictor. Keep the GPU, library versions and encoding batch size fixed. Small floating-point changes can affect nearly tied predictions.
