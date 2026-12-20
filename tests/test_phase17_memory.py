@@ -39,6 +39,43 @@ def make_slate():
 
 
 class MemoryTest(unittest.TestCase):
+    def test_anchored_replay(self):
+        from types import SimpleNamespace
+
+        from aigis.phase17.anchored import anchor_votes, live_witness
+
+        s = make_slate()
+        values = np.concatenate(
+            (np.tile(s.x, (1, 4, 1)), np.zeros((2, 72, 1), "f")), axis=-1
+        )
+        values[:, :, s.names.index("anchor")] = np.linspace(4, -4, 72)
+        s = Slate(
+            np.broadcast_to(np.arange(72), (2, 72)).copy(),
+            s.names + ("mol_condensed",),
+            values,
+        )
+        s.ids[:, 44:46] = -1
+        h = {
+            k: np.zeros((2, 72), "f")
+            for k in ("active", "observed", "conditional", "weak", "residual", "rank")
+        }
+        empty = np.zeros_like(h["active"])
+        report = empty.copy()
+        report[0, 8] = 1.0
+        evidence = (report, empty)
+        probs = np.array([0.11, 0.69])
+        archive = np.random.default_rng(175).normal(size=(2, 46, 2)).astype("f")
+        a, b = anchor_votes(s, probs, h, evidence, evidence, archive)
+        m, n = anchor_votes(s, probs, h, (empty, empty), (empty, empty), archive)
+        self.assertGreater(a[0, 8], m[0, 8])
+        self.assertGreater(b[0, 8], n[0, 8])
+        np.testing.assert_array_equal(a[1], m[1])
+        np.testing.assert_array_equal(b[1], n[1])
+        with self.assertRaises(ValueError):
+            anchor_votes(s, probs, h, evidence, evidence, archive[:, :31])
+        with self.assertRaises(ValueError):
+            live_witness(SimpleNamespace(fold=np.array([1])), s, None)
+
     def test_gated_evidence(self):
         s = make_slate()
         x, _y, a = prior(s, np.array([0.0, 0.7]))

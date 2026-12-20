@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 
-def witness_block(batch, model):
+def witness_block(batch, model, *, forced_ids=None):
     """Return the full candidate panel, including the response margin before selection."""
     from ..phase15.witness.features import candidates, families
     from ..phase15.witness.messages import MessageBank
@@ -16,7 +16,10 @@ def witness_block(batch, model):
     history = model.history
     neighbors = search(batch, history)
     panel = families(
-        candidates(batch, history, neighbors, supply=model.supply), history
+        candidates(
+            batch, history, neighbors, supply=model.supply, forced_ids=forced_ids
+        ),
+        history,
     )
     reader = MessageBank(history, model.device, neighbors[0].ids)
     donor = model.reader.predict(panel, reader.messages(batch, panel))

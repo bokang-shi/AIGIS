@@ -131,8 +131,20 @@ class Stack:
         slate = stitched(batch, self.history, neighbors, result, supply=supply)
         pred = self.calibrator.score(slate, threads=self.threads)
         if self.transfer is not None:
-            e, p = self.transfer(slate, batch, graph, language, pred)
-            return finish(slate, e, p, dose_solver)
+            e, p, utility = self.transfer.compute(slate, batch, graph, language, pred)
+            result = finish(slate, e, p, dose_solver)
+            if utility is not None:
+                from .competition import exchange
+
+                loc = exchange(result.admission_slots, utility)
+                return Ranking(
+                    np.take_along_axis(slate.ids, loc, 1),
+                    result.before,
+                    np.take_along_axis(e, loc, 1),
+                    np.take_along_axis(p, loc, 1),
+                    loc,
+                )
+            return result
         return decide(slate, pred, policy=self.policy, dose_solver=dose_solver)
 
 
@@ -181,13 +193,30 @@ class Predictor:
         if not np.array_equal(self.axis.both.values, self.model.history.eligible):
             raise ValueError("Wrong nomination catalogue")
 
-    def with_memory(self, development, library):
+    def with_memory(self, development, library, *, competition=None):
         """Enable ligand and study retrieval against the same history as the fitted model."""
         from .memory import Transfer
 
         self.model.transfer = Transfer.load(
-            self.model, self.root, self.manifest, development, library
+            self.model,
+            self.root,
+            self.manifest,
+            development,
+            library,
+            challenge=competition,
         )
+        return self
+
+    def with_witness(self, directory):
+        """Use the historical ensemble on new queries only, after enabling memory."""
+        from aigis.phase15.witness.predict import Witness
+
+        if self.model.transfer is None:
+            raise ValueError("Enable the molecular donor library first")
+        witness = Witness(self.root, directory=directory, device=self.device)
+        if not np.array_equal(witness.history.eligible, self.model.history.eligible):
+            raise ValueError("Training and witness prediction catalogues differ")
+        self.model.transfer.witness = witness
         return self
 
     def _score(self, smiles):
@@ -229,6 +258,7 @@ class Predictor:
         rows = []
         for j, t in enumerate(rank.ids[0]):
             label = self.axis.iloc[int(t)]
+            previous = np.flatnonzero(rank.before[0] == t)
             rows.append(
                 {
                     "rank": j + 1,
@@ -236,7 +266,7 @@ class Predictor:
                     "chembl_target": label.target,
                     "uniprot": label.accession,
                     "gene": label.symbol,
-                    "before_dose": 1 + int(np.flatnonzero(rank.before[0] == t)[0]),
+                    "before_dose": 1 + int(previous[0]) if previous.size else None,
                     "entry": float(rank.entry[0, j]),
                     "priority": float(rank.priority[0, j]),
                 }

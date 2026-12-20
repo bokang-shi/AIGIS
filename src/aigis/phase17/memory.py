@@ -20,7 +20,7 @@ from .neighbours import retrieve
 from .studies import advance, measured_library
 
 
-def molecular_views(net, fp, graph, language, device):
+def molecular_views(net, fp, graph, language, device, *, extra=False):
     """Four views: shared embedding, graph, language and target belief."""
     import torch
     from torch.nn import functional as F
@@ -29,7 +29,7 @@ def molecular_views(net, fp, graph, language, device):
 
     with torch.inference_mode():
         x, g, valid, t, ok = tensors(fp, graph, language, device)
-        common, v, mean, *_ = net.encode_views(x, g, valid, t, ok)
+        common, v, mean, _, tokens, *_ = net.encode_views(x, g, valid, t, ok)
         delta = net.local(v - mean[:, None])
         heads = common[:, None] + net.c["residual"] * delta
         score = (
@@ -37,13 +37,22 @@ def molecular_views(net, fp, graph, language, device):
             + net.bias
         )
         activity, _, response = score.chunk(2, dim=-1)[0].unbind(1)
-        return (
+        views = (
             F.normalize(common.float(), dim=1),
             F.normalize(g - net.mu, dim=1) * valid[:, None],
             F.normalize((t - net.text_mean) / net.text_std, dim=1) * ok[:, None],
             F.normalize(
                 F.softmax(0.54 * (activity + F.logsigmoid(response)), 1).sqrt(), dim=1
             ),
+        )
+
+        if not extra:
+            return views
+        return (
+            *views,
+            F.normalize(heads[:, 2].float(), dim=1),
+            F.normalize(delta[:, 2].float(), dim=1),
+            F.normalize(tokens[:, 1:6].mean(1).float(), dim=1),
         )
 
 
@@ -183,9 +192,11 @@ class Transfer:
     studies: object
     packed: np.ndarray
     device: object
+    witness: object = None
+    challenge: object = None
 
     @classmethod
-    def load(cls, stack, root, index, development, library):
+    def load(cls, stack, root, index, development, library, *, challenge=None):
         """Load the exact outer-training donor subset and rebuild the memory in RAM."""
         import torch
 
@@ -236,6 +247,7 @@ class Transfer:
                 graph[j : j + 384],
                 language[j : j + 384],
                 stack.device,
+                extra=challenge is not None,
             )
             for j in range(0, len(idx), 384)
         ]
@@ -243,13 +255,43 @@ class Transfer:
         del blocks
         packed = np.load(library, mmap_mode="r", allow_pickle=False)
         return cls(
-            history, net, ref, measured_library(root, len(packed)), packed, stack.device
+            history,
+            net,
+            ref,
+            measured_library(root, len(packed)),
+            packed,
+            stack.device,
+            challenge=challenge,
         )
 
-    def __call__(self, slate, batch, graph, language, model):
-        encoded = molecular_views(self.net, batch.fp, graph, language, self.device)
-        idx, sim = search(encoded, self.embeddings)
+    def compute(self, slate, batch, graph, language, model):
+        encoded = molecular_views(
+            self.net,
+            batch.fp,
+            graph,
+            language,
+            self.device,
+            extra=self.challenge is not None,
+        )
+        idx, sim = search(encoded[:4], self.embeddings[:4])
         chem = support(idx, sim, self.history.pos, self.history.neg, slate.ids)
         i, v = retrieve(batch.fp, self.packed, device=self.device)
         sign = self.studies.contrasts(i, v, slate.ids)
-        return decide(slate, batch.article, model, chem, sign)
+        utility = None
+        if self.challenge is not None:
+            from .competition import other_votes
+
+            votes = other_votes(encoded, self.embeddings, self.history, slate.ids)
+            votes["multiview"] = chem
+            utility = self.challenge.utility(slate, batch.article, model, votes, sign)
+        if self.witness is not None:
+            from .anchored import anchor_votes, live_witness
+
+            votes = live_witness(batch, slate, self.witness)
+            pair = anchor_votes(slate, batch.article, model, chem, sign, votes)
+        else:
+            pair = decide(slate, batch.article, model, chem, sign)
+        return (*pair, utility)
+
+    def __call__(self, slate, batch, graph, language, model):
+        return self.compute(slate, batch, graph, language, model)[:2]

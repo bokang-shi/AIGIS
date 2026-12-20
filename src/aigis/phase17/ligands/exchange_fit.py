@@ -6,7 +6,7 @@ import numpy as np
 
 from .challenger import conditional_derivatives
 
-VARIANTS = ("chemistry", "binary", "conditioned")
+VARIANTS = ("chemistry", "binary", "conditioned", "balanced")
 
 
 def feature_names(columns, mode):
@@ -49,8 +49,18 @@ def fit(columns, rows, membership, available, mode, *, seed=17107, rounds=80):
         ref = membership[rows]
         ok = available[rows]
 
+        per_query = None
+        if mode == "balanced":
+            # Total diagonal curvature at the uniform set distribution.
+            length = ok.sum(1).astype(float)
+            positives = (ref * ok).sum(1).astype(float)
+            curvature = positives * (length - positives) / length
+            per_query = (curvature.mean() / curvature)[:, None]
+
         def likelihood(logits, dataset):
             g, h = conditional_derivatives(logits.reshape(ref.shape), ref, ok)
+            if per_query is not None:
+                g, h = g * per_query, h * per_query
             return g.ravel(), h.ravel()
 
         params["objective"] = likelihood
