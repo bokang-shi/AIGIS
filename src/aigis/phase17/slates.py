@@ -96,7 +96,7 @@ class Slate:
         return self.x[:, :, self.names.index(name)]
 
 
-def stitched(batch, history, neighbors, versions, *, width=26):
+def stitched(batch, history, neighbors, versions, *, width=26, supply=None):
     """Recompute measured, unmeasured and receptor evidence for the expanded set."""
     if neighbors is None:
         neighbors = search(batch, history)
@@ -107,7 +107,7 @@ def stitched(batch, history, neighbors, versions, *, width=26):
         len(history),
         np.exp(12.0 * (bank.value - 0.5)),
     )
-    historical = prior._supply(batch, history, freq)
+    historical = prior._supply(batch, history, freq, supply=supply)
     if not versions:
         raise ValueError("At least one molecular distribution required")
     masses = [v[0] for v in versions.values()]
