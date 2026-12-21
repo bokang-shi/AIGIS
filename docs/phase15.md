@@ -1,5 +1,7 @@
 # Phase XV research architecture
 
+This page describes the preserved parent predictors and Phase XV ranking policies. See the [canonical architecture](architecture.md) for the current six stages, interfaces and selected configuration.
+
 The entry point is [Predictor._batch](../src/aigis/phase15/predictor.py). A request for `both` runs the expensive common stages once and returns two ranked lists. Each model has its own rules for admission and ordering. Its coefficients and training data live in a private, hash-pinned resource tree.
 
 ```mermaid

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1670" height="1220" viewBox="0 0 1670 1220" role="img" aria-labelledby="title description">
+  <title id="title">How AIGIS selects ten proteins</title>
+  <desc id="description">The later development route combines Broad and General, reference ligand retrieval, molecular view attention and biological transfer into 72 slots. The base ranking and a competition score meet only after dose ordering. The first four ranks are protected.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g id="background">
+      <rect x="0" y="0" width="1670" height="1220" stroke="none" stroke-width="1.8" fill="#ffffff"/>
+    </g>
+    <g id="heading">
+      <text x="35" y="49" fill="#173d2d" font-size="35" font-weight="700" text-anchor="start">How AIGIS selects ten proteins</text>
+      <text x="1635" y="47" fill="#46594f" font-size="21" font-weight="400" text-anchor="end">Phase XVII  /  Refitted standalone path</text>
+      <polyline points="35,69 1635,69" fill="none" stroke="#173d2d" stroke-width="2.0" stroke-linejoin="round"/>
+    </g>
+    <g id="stage-labels">
+      <text x="36" y="144" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">1</text>
+      <text x="78" y="129.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Molecular</text>
+      <text x="78" y="155.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">representation</text>
+      <text x="36" y="287" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">2</text>
+      <text x="78" y="272.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Prediction and</text>
+      <text x="78" y="298.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">ligand evidence</text>
+      <text x="36" y="496" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">3</text>
+      <text x="78" y="481.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Protein-aware</text>
+      <text x="78" y="507.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">nominations</text>
+      <text x="36" y="778" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">4</text>
+      <text x="78" y="763.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Admission</text>
+      <text x="78" y="789.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">and ranking</text>
+      <text x="36" y="1030" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">5</text>
+      <text x="78" y="1015.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Selectivity</text>
+      <text x="78" y="1041.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">and exchange</text>
+      <text x="36" y="1161" fill="#36785b" font-size="28" font-weight="700" text-anchor="start">6</text>
+      <text x="78" y="1159.35" fill="#202923" font-size="21" font-weight="700" text-anchor="start">Output</text>
+      <polyline points="35,206.5 251,206.5" fill="none" stroke="#b9cbbf" stroke-width="1.3" stroke-linejoin="round"/>
+      <polyline points="35,382.5 251,382.5" fill="none" stroke="#b9cbbf" stroke-width="1.3" stroke-linejoin="round"/>
+      <polyline points="35,628 251,628" fill="none" stroke="#b9cbbf" stroke-width="1.3" stroke-linejoin="round"/>
+      <polyline points="35,895 251,895" fill="none" stroke="#b9cbbf" stroke-width="1.3" stroke-linejoin="round"/>
+      <polyline points="35,1086.5 251,1086.5" fill="none" stroke="#b9cbbf" stroke-width="1.3" stroke-linejoin="round"/>
+    </g>
+    <g id="encoded-inputs">
+      <rect x="277" y="94" width="1357" height="82" stroke="#6a8073" stroke-width="1.8" fill="#ffffff"/>
+      <text x="303" y="130" fill="#173d2d" font-size="25" font-weight="700" text-anchor="start">Parse SMILES</text>
+      <text x="303" y="158" fill="#46594f" font-size="18.8" font-weight="400" text-anchor="start">Keep fragment with most heavy atoms</text>
+      <polygon points="684,135 672,140.4 672,129.6" fill="#46594f"/>
+      <polyline points="641,135 674,135" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <text x="714" y="130" fill="#202923" font-size="24" font-weight="700" text-anchor="start">Five 2,048-bit fingerprints</text>
+      <text x="714" y="158" fill="#46594f" font-size="20" font-weight="400" text-anchor="start">Packed as 5 × 256 bytes</text>
+      <polyline points="1075,110 1075,161" fill="none" stroke="#b9cbbf" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="1116" y="130" fill="#202923" font-size="24" font-weight="700" text-anchor="start">CheMeleon and MoLFormer</text>
+      <text x="1116" y="158" fill="#46594f" font-size="20" font-weight="400" text-anchor="start">2,048 graph and 768 language values</text>
+    </g>
+    <g id="parent-scores-and-multiview">
+      <polygon points="490,213 484.6,201 495.4,201" fill="#46594f"/>
+      <polyline points="490,177 490,203" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="944,213 938.6,201 949.4,201" fill="#46594f"/>
+      <polyline points="944,177 944,203" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="1409,213 1403.6,201 1414.4,201" fill="#46594f"/>
+      <polyline points="1409,177 1409,203" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="215" width="426" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="490.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Broad</text>
+      <text x="490.0" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">192 mean-Dice neighbours</text>
+      <text x="490.0" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">32 Morgan neighbours</text>
+      <text x="490.0" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Broad target catalogue</text>
+      <rect x="731" y="215" width="426" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="944.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">General</text>
+      <text x="944.0" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">128 neighbours in each of</text>
+      <text x="944.0" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">three reference libraries</text>
+      <text x="944.0" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Active and weak evidence</text>
+      <rect x="1185" y="215" width="449" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="1409.5" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Molecular ensemble</text>
+      <text x="1409.5" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Eight tokens, two mixing layers</text>
+      <text x="1409.5" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Attention and chemical states</text>
+      <text x="1409.5" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Six channels × 2,637 proteins</text>
+    </g>
+    <g id="candidate-construction">
+      <polygon points="490,382 484.6,370 495.4,370" fill="#36785b"/>
+      <polyline points="490,342 490,372" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="944,382 938.6,370 949.4,370" fill="#36785b"/>
+      <polyline points="944,342 944,372" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="1409,382 1403.6,370 1414.4,370" fill="#36785b"/>
+      <polyline points="1409,342 1409,372" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="384" width="880" height="85" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
+      <text x="717.0" y="420.16" fill="#173d2d" font-size="24" font-weight="700" text-anchor="middle">Project onto 2,117 eligible human proteins</text>
+      <text x="717.0" y="448.64" fill="#46594f" font-size="21" font-weight="400" text-anchor="middle">Weight parent rankings, transfer evidence and score sparse targets</text>
+      <polygon points="717,502 711.6,490 722.4,490" fill="#36785b"/>
+      <polyline points="717,470 717,492" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="504" width="880" height="84" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
+      <text x="717.0" y="539.32" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Keep 32 proteins and add up to 14 from reference ligands</text>
+      <text x="717.0" y="568.14" fill="#46594f" font-size="21" font-weight="400" text-anchor="middle">Combine two preliminary ranks, then search reference molecules</text>
+      <rect x="1185" y="384" width="449" height="204" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
+      <text x="1409.5" y="440.82" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">26 new molecular nominees</text>
+      <text x="1409.5" y="468.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Normalise within eligible targets</text>
+      <text x="1409.5" y="494.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Interleave the pooled list and</text>
+      <text x="1409.5" y="520.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">the individual model groups</text>
+      <text x="1409.5" y="546.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Skip repeats and occupied slots</text>
+      <polygon points="1183,546 1171,551.4 1171,540.6" fill="#36785b"/>
+      <polyline points="1158,546 1173,546" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="717,622 711.6,610 722.4,610" fill="#36785b"/>
+      <polyline points="717,589 717,612" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="1409,622 1403.6,610 1414.4,610" fill="#36785b"/>
+      <polyline points="1409,589 1409,612" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="624" width="1357" height="54" stroke="#173d2d" stroke-width="1.8" fill="#e3ebe1"/>
+      <text x="955.5" y="659" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">72 aligned slots  |  Mask empty slots and update protein graph features for the query</text>
+    </g>
+    <g id="admission-and-exchange-utility">
+      <polygon points="717,710 711.6,698 722.4,698" fill="#46594f"/>
+      <polyline points="717,679 717,700" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="1409,710 1403.6,698 1414.4,698" fill="#46594f"/>
+      <polyline points="1409,679 1409,700" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="712" width="880" height="88" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="717.0" y="749.82" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Six fitted scores per candidate</text>
+      <text x="717.0" y="777.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Active record, observation, conditional response, weak record, residual and rank</text>
+      <polygon points="1183,756 1171,761.4 1171,750.6" fill="#46594f"/>
+      <polyline points="1158,756 1173,756" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="717,831 711.6,819 722.4,819" fill="#46594f"/>
+      <polyline points="717,801 717,821" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="833" width="880" height="105" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="717.0" y="866.32" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Adjust the previous scores using local support and study contrasts</text>
+      <text x="717.0" y="893.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Admit ten by entry score, then sort those ten by priority</text>
+      <text x="717.0" y="919.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">New molecular nominees are scored relative to the cutoff</text>
+      <rect x="1185" y="712" width="449" height="226" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
+      <text x="1409.5" y="766.82" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Competition for lower ranks</text>
+      <text x="1409.5" y="794.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Rescore 22 prior candidates</text>
+      <text x="1409.5" y="820.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">and all 26 molecular additions.</text>
+      <text x="1409.5" y="846.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Estimate testing and activity</text>
+      <text x="1409.5" y="872.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">conditional on measurement.</text>
+      <text x="1409.5" y="898.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Keep fallback scores elsewhere.</text>
+    </g>
+    <g id="refinement">
+      <polygon points="717,972 711.6,960 722.4,960" fill="#46594f"/>
+      <polyline points="717,939 717,962" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <polygon points="1409,972 1403.6,960 1414.4,960" fill="#46594f"/>
+      <polyline points="1409,939 1409,962" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="974" width="655" height="103" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
+      <text x="604.5" y="1006.3199999999999" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Reorder the ten admitted targets</text>
+      <text x="604.5" y="1033.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">45 pairwise comparisons, dose weight 4.5</text>
+      <text x="604.5" y="1059.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Minimise the total inversion cost</text>
+      <polygon points="991,1025 979,1030.4 979,1019.6" fill="#36785b"/>
+      <polyline points="933,1025 981,1025" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="993" y="974" width="641" height="103" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
+      <text x="1313.5" y="1006.3199999999999" fill="#173d2d" font-size="23" font-weight="700" text-anchor="middle">Apply the competition scores</text>
+      <text x="1313.5" y="1033.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Protect ranks 1 to 4. Replace up to three lower</text>
+      <text x="1313.5" y="1059.8" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">targets when the score gain exceeds 0.46.</text>
+    </g>
+    <g id="final-output">
+      <polygon points="1313,1111 1307.6,1099 1318.4,1099" fill="#46594f"/>
+      <polyline points="1313,1078 1313,1101" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
+      <rect x="277" y="1113" width="1357" height="69" stroke="none" stroke-width="1.8" fill="#e3ebe1"/>
+      <text x="306" y="1156" fill="#173d2d" font-size="24" font-weight="700" text-anchor="start">Ten distinct proteins</text>
+      <text x="1601" y="1155" fill="#202923" font-size="22" font-weight="400" text-anchor="end">Use the returned rank. Entry and priority describe the earlier decision.</text>
+    </g>
+  </g>
+</svg>

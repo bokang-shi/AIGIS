@@ -1,5 +1,7 @@
 # Full-capacity prediction with a molecular series
 
+This page describes the optional molecular Series mode and its independent controls. See the [canonical architecture](architecture.md) for the current six stages, interfaces and selected configuration.
+
 The Phase XVI Python API accepts a single molecule, independent queries or an unlabelled series. Use `predict_many` when the other molecules in a job have no scientific connection. Use `predict_series` when, for example, a set of analogues came from one synthesis programme. Changing the molecules in that series can change a result. A benchmark that allows one query at a time requires the independent mode.
 
 ## Running the model

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIGIS protein candidate v1",
+  "description": "Logical stage 3 to 4 handoff for a valid candidate. Implementations may store aligned tensors. Padding is never a candidate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "query_id", "uniprot", "axis_id", "protein_index", "scorer_id",
+    "eligible", "scores", "ligand_evidence", "support", "protein_features"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "query_id": { "$ref": "#/$defs/key" },
+    "uniprot": { "$ref": "#/$defs/key" },
+    "axis_id": { "$ref": "#/$defs/key" },
+    "protein_index": { "type": ["integer", "null"], "minimum": 0 },
+    "scorer_id": { "$ref": "#/$defs/key" },
+    "eligible": { "type": "boolean" },
+    "scores": {
+      "description": "Named, model-specific query-protein scores. Additional numerical channels are allowed. An absent channel is unavailable.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": { "type": "number" }
+    },
+    "ligand_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direct_active", "direct_weak", "donor_active", "donor_weak"],
+      "properties": {
+        "direct_active": { "$ref": "#/$defs/signal" },
+        "direct_weak": { "$ref": "#/$defs/signal" },
+        "donor_active": { "$ref": "#/$defs/signal" },
+        "donor_weak": { "$ref": "#/$defs/signal" }
+      }
+    },
+    "support": {
+      "description": "Counts on eligible training records. Zero denotes known absence. Null denotes unknown support.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["active_ligands", "weak_ligands", "donor_count"],
+      "properties": {
+        "active_ligands": { "$ref": "#/$defs/count" },
+        "weak_ligands": { "$ref": "#/$defs/count" },
+        "donor_count": { "$ref": "#/$defs/count" }
+      }
+    },
+    "protein_features": {
+      "description": "References to versioned feature banks or rows. These are identifiers, never private file paths. The links share the donor axis.",
+      "type": "object",
+      "required": ["sequence", "embedding", "donor_axis", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "sequence": { "$ref": "#/$defs/feature" },
+        "embedding": { "$ref": "#/$defs/feature" },
+        "donor_axis": { "$ref": "#/$defs/feature" },
+        "links": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/key" },
+          "additionalProperties": { "$ref": "#/$defs/key" }
+        }
+      },
+      "if": { "properties": { "links": { "minProperties": 1 } } },
+      "then": { "properties": { "donor_axis": { "$ref": "#/$defs/key" } } }
+    }
+  },
+  "if": { "properties": { "protein_index": { "type": "null" } } },
+  "then": {
+    "properties": {
+      "scores": { "required": ["protein_conditioned"] },
+      "protein_features": {
+        "anyOf": [
+          { "properties": { "sequence": { "$ref": "#/$defs/key" } } },
+          { "properties": { "embedding": { "$ref": "#/$defs/key" } } },
+          { "properties": { "links": { "minProperties": 1 } } }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "key": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "feature": { "anyOf": [{ "$ref": "#/$defs/key" }, { "type": "null" }] },
+    "signal": { "type": ["number", "null"] },
+    "count": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

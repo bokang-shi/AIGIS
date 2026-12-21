@@ -1,5 +1,7 @@
 # Reproducing Phase XV
 
+These instructions cover the Phase XV fits. For grouped molecular refits, see the [Phase XVII runbook](hpc/phase17.md). See the [canonical architecture](../docs/architecture.md) for the current six stages, interfaces and selected configuration.
+
 The package supports inference on a new structure, replay of saved development predictions and refitting selected models. These need different resources. The [architecture](../docs/phase15.md) traces inference and the [catalogue of selected models](../src/aigis/phase15/configs/policies.json) fixes the recipes.
 
 ## Data and environments
