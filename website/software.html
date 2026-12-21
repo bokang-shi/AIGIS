@@ -2,14 +2,15 @@
 <header class="article-head"><h1>Software</h1><p class="lede">The repository contains the research implementation, fitting procedures and configuration definitions. Fitted parameters and reference data are held separately.</p></header>
 <article class="article">
 <h2>Prediction modes</h2>
+<p>Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention.</p>
 <div class="table-scroll"><table><thead><tr><th>Mode</th><th>Inputs</th><th>Use</th></tr></thead><tbody>
-<tr><td><a href="https://github.com/bokang-shi/AIGIS/blob/main/src/aigis/phase17/stacked.py">Standalone</a></td><td>One SMILES string at a time and stored references</td><td>Rank proteins independently for each query.</td></tr>
-<tr><td><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Molecular series</a></td><td>A set of related unlabelled molecules and fitted series models</td><td>Share evidence between analogues and propose additional targets.</td></tr>
+<tr><td><a href="https://github.com/bokang-shi/AIGIS/blob/main/src/aigis/phase17/stacked.py">Independent Prediction</a></td><td>Each molecule and stored chemical and biological evidence</td><td>Rank proteins independently for each query.</td></tr>
+<tr><td><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Joint Prediction</a></td><td>The same stored evidence and related, unlabelled query molecules</td><td>Share evidence between queries and propose additional targets.</td></tr>
 </tbody></table></div>
 <h2>Working with the source</h2>
-<p>Start with the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#implementation-map">implementation map</a>. The standalone interface uses a fitted manifest to connect molecular models, historical evidence and ranking functions. Matching a saved development result requires the corresponding fitted components and score corrections.</p>
+<p>Start with the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#implementation-map">implementation map</a>. The Independent Prediction interface uses a fitted manifest to connect molecular models, historical evidence and ranking functions. Matching a saved development result requires the corresponding fitted components and score corrections.</p>
 <p>The <a href="https://github.com/bokang-shi/AIGIS/blob/main/research/hpc/phase17.md">grouped refit procedure</a> describes how to produce molecular predictions and refit downstream models. See <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">licensing and data access</a> for resource restrictions.</p>
-<h2>Demonstration and earlier releases</h2>
-<p>The <a href="demo/index.html">public demonstration</a> uses synthetic examples. You can also <a href="documentation.html#install">run it locally</a>. For the earlier CPU application, installation commands and saved configuration names, see the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">historical guide</a>.</p>
+<h2>Demonstration</h2>
+<p>The <a href="demo/index.html">public demonstration</a> uses synthetic examples. For new molecules, see <a href="documentation.html#reference">model and data requirements</a>.</p>
 </article>
 <footer class="site-footer"><p>AIGIS is maintained by Bokang Shi.</p><p><a href="https://github.com/bokang-shi/AIGIS">GitHub</a><a href="research.html#attribution">References</a><a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a><button type="button" id="theme" hidden aria-pressed="false">Terminal theme</button></p></footer></main></body></html>

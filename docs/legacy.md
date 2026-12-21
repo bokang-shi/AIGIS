@@ -3,7 +3,7 @@
 This guide preserves earlier AIGIS commands, fitted configurations and results. For the six stages used in current research, see [Architecture v1.0](architecture.md) and the [glossary of historical names](architecture.md#glossary-of-historical-names).
 
 - [Reproduce the earlier rankings](#preserved-phase-xv-policies) with the original configuration keys. The public benchmark and the local measured-evidence comparison used different evaluation sets.
-- [Set up the earlier research environment](#run-the-research-model) for archived predictions or the molecular series components that use these resources.
+- [Set up the earlier research environment](#run-the-research-model) for archived predictions or Joint Prediction components that use these resources.
 - [Restore the earlier software](#earlier-software) for local inference or the browser interface.
 
 ## Preserved Phase XV policies

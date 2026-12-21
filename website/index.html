@@ -3,11 +3,11 @@
 <section class="project-overview">
 <h2>Project overview</h2>
 <p>Given a molecule as a SMILES string, AIGIS returns ten ranked human proteins with gene symbols, UniProt accessions and ChEMBL identifiers.</p>
-<p>Use standalone prediction for a single molecule or independent queries. If the molecules are related analogues, optional molecular series prediction can also draw on evidence from the other unlabelled structures.</p>
+<p><strong>Independent Prediction</strong> scores each molecule independently using stored chemical and biological evidence. <strong>Joint Prediction</strong> also shares evidence between related, unlabelled query molecules.</p>
 </section>
 <section class="method-summary">
 <h2>How AIGIS predicts targets</h2>
-<p>The broad association predictor searches a wide chemical library. The measured-endpoint predictor uses active and weak measurements. Multiview molecular attention can identify additional candidates. Protein relationships and historical ligand evidence help determine which targets to rank.</p>
+<p>Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention. Protein relationships and historical ligand evidence help determine which targets to rank.</p>
 <figure class="method-figure"><a href="assets/aigis-architecture.svg"><img src="assets/aigis-architecture.svg" alt="Six stages from a molecular structure through ligand evidence, protein candidates, ranking and dose comparisons to ten targets"></a>
 <figcaption><a href="methodology.html">Explore the six stages</a> or <a href="assets/aigis-architecture.svg">open the full-size diagram</a>.</figcaption></figure>
 </section></div>
@@ -21,15 +21,15 @@
 <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_Architecture_v1.0.pdf">Architecture v1.0 (PDF)</a></p>
 </section></div>
 <section class="application-section"><h2>Example target ranking</h2>
-<p>The browser demonstration shows how to inspect a molecule, compare predicted targets and read the supporting evidence. It uses fixed examples from the earlier graphical interface.</p>
+<p>The browser demonstration shows how to inspect a molecule, compare ranked targets and read the supporting evidence.</p>
 <figure class="application-figure"><a href="assets/public-gui.jpg"><picture><source media="(max-width:650px)" srcset="assets/public-gui-mobile.jpg"><img src="assets/public-gui.jpg" alt="The AIGIS graphical application displaying an aspirin structure and explicitly synthetic target rankings" loading="lazy"></picture></a><figcaption>These application views display synthetic demonstration data. <a href="documentation.html#workflow">How to read the example</a>.</figcaption></figure></section>
 <div class="use-grid">
 <section><h2>Interpreting a prediction</h2><p>One score selects the ten targets. A second sets their initial order. Paired measurements can reorder the list before a final review of the lower ranks. Read the returned rank directly.</p></section>
 <section><h2>Documentation</h2><ul class="quick-links">
 <li><a href="documentation.html#reference">Model and reference data</a></li>
 <li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md">Architecture and equations</a></li>
-<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Molecular series prediction</a></li>
-<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">Earlier configurations and releases</a></li>
+<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Joint Prediction</a></li>
+<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">Legacy documentation</a></li>
 </ul></section></div>
 <section class="research-status"><h2>Research status</h2>
 <p>Architecture v1.0 fixes the six stages and their interfaces. Full retraining, independent validation and extension to the human proteome remain open. <a href="research.html">Research and evaluation</a>.</p></section>

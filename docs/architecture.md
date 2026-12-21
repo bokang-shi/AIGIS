@@ -4,11 +4,13 @@
 
 AIGIS ranks human proteins for a small molecule. It uses the molecule's structure, the targets of similar compounds, relationships between proteins and measured responses. It first chooses ten targets, then refines their order.
 
-**Research status.** The selected standalone configuration combines adapted multiview models with historical ligand evidence and a final review of lower ranks. The six stages are frozen. Full retraining, independent validation and proteome expansion remain open.
+**Independent Prediction** scores each molecule independently using stored chemical and biological evidence. **Joint Prediction** also shares evidence between related, unlabelled query molecules.
 
-![Six-stage AIGIS workflow from one SMILES to ten ranked human proteins](figures/aigis-architecture.svg)
+**Research status.** The six stages are frozen. The selected configuration uses adapted molecular models. Full retraining, independent validation and proteome expansion remain open.
 
-*Figure 1. Standalone prediction.* The broad association predictor and measured-endpoint predictor propose targets. Multiview molecular attention can identify additional candidates. A single query can draw on stored reference ligands.
+![Shared six-stage AIGIS architecture for Independent Prediction and Joint Prediction](figures/aigis-architecture.svg)
+
+*Figure 1. Shared prediction architecture.* Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention. The candidate counts shown are for Independent Prediction.
 
 ## What the freeze covers
 
@@ -20,7 +22,7 @@ The six stages define the responsibilities, information flow and interfaces of A
 
 ![Two complementary predictors and multiview molecular attention feed a 72-slot candidate table, followed by selection, dose ordering and lower-rank review](figures/aigis-inference.svg)
 
-*Figure 2. Standalone prediction for the later development cohort.* The 48 candidates rescored on the right already occupy slots in the 72-slot table. They can change the final list after dose ordering. Molecular series prediction, the optional latent primary-target model and experiments on unseen proteins are outside this diagram.
+*Figure 2. Independent Prediction for the later development cohort.* The 48 candidates rescored on the right already occupy slots in the 72-slot table. They can change the final list after dose ordering. Joint Prediction, the optional latent primary-target model and experiments on unseen proteins are outside this diagram.
 
 ## 1. Molecular input and representation
 
@@ -80,7 +82,7 @@ The table has **72 slots**. Mask empty slots and exclude duplicates. Recompute s
 
 Six LightGBM models estimate recorded activity, observation, activity among measured pairs, measured weakness, a correction to the prior score and a within-query ranking. Only measured pairs train the conditional-response head. An unreported interaction supplies no weak-response label.
 
-For standalone prediction, AIGIS centres each score on its tenth-best valid value. It combines recorded activity, observation plus conditional response, the residual and the rank estimate. The direct weight on predicted weakness is zero. Weak evidence still enters through ligand votes, the conditional fit and response corrections.
+For Independent Prediction, AIGIS centres each score on its tenth-best valid value. It combines recorded activity, observation plus conditional response, the residual and the rank estimate. The direct weight on predicted weakness is zero. Weak evidence still enters through ligand votes, the conditional fit and response corrections.
 
 Local support and molecular confidence control how far to move from the historical scores. New candidates start relative to the cutoff. Entry falls by 0.45 times a support-weighted penalty when predicted response falls short of the recording signal. Priority adds 0.08 times the signed active-versus-weak signal on the cyclic part of the measurement graph and 0.68 times a positive study and compound contrast. The latter has more influence for distant queries. The model takes the ten highest entry scores and sorts those ten by priority. This separation lets a protein enter on strong evidence without forcing it to rank first.
 
@@ -117,17 +119,17 @@ The selected development result combines predictions from several held-out group
 
 | Route | Status and scope |
 | --- | --- |
-| Selected standalone configuration | Adapted molecular models supply candidates for admission, dose ordering and lower-rank review. The later 18,324 molecules follow Figure 2 across four held-out groups. The earlier 3,532 use a study-based priority adjustment without paired dose ordering. |
-| Single-molecule prediction | The Python interface takes one SMILES and one fitted manifest. Attach historical retrieval, local measured evidence and the required ranking corrections explicitly. The default constructor alone cannot reproduce the pooled result. |
-| Optional molecular series | Related unlabelled queries can transfer evidence and suggest extra candidates. The composition of the series matters. Its fitted rules and candidate counts can differ from Figure 2. |
+| Independent Prediction | Adapted molecular models supply candidates for admission, dose ordering and lower-rank review. The later 18,324 molecules follow Figure 2 across four held-out groups. The earlier 3,532 use a study-based priority adjustment without paired dose ordering. |
+| Single-query Python interface | The Python interface takes one SMILES and one fitted manifest. Attach historical retrieval, local measured evidence and the required ranking corrections explicitly. The default constructor alone cannot reproduce the pooled result. |
+| Joint Prediction | Related queries can contribute evidence and nominate extra targets. The result depends on the group of molecules supplied. Fitted ranking rules and candidate counts can differ from Figure 2. |
 | Full molecular refit | The full refit trains new weights from scratch. At the freeze, two of six fits and two of ten prediction groups were complete. Fit three was saved after epoch 1 of 18. Rebuild the remaining predictions and refit downstream scoring before comparing it with the selected model. |
-| Experimental extensions | Primary-target distributions, receptor-conditioned molecular readouts and unseen-protein scoring exist as separate implementations. None is required for the selected standalone result. |
+| Experimental extensions | Primary-target distributions, receptor-conditioned molecular readouts and unseen-protein scoring exist as separate implementations. None is required for the selected Independent Prediction result. |
 
 **Molecular fitting.** Four development groups give six distinct pairs of excluded groups. Each adapted fit starts from a historical checkpoint and trains for five epochs with seven historical rows per new training row. For a held-out group, three eligible adapted fits contribute alongside two historical attention-family fits and two chemical-state fits. Six separately adapted ablation fits serve as controls. Nested predictions feed downstream training without using the held group's labels.
 
-**Optional context.** In the molecular series interface, `predict_many` keeps queries independent. `predict_series` can use up to 48 related neighbours and nominate up to 24 additional targets. The later series comparison also transferred study contrasts. Its scores apply to the supplied library.
+**Choosing the mode.** In the [Python interface](phase16.md), `predict_many` performs Independent Prediction. For Joint Prediction, `predict_series` can use up to 48 related neighbours and nominate up to 24 additional targets. The later comparison also transferred study contrasts. Its scores apply to the supplied library.
 
-**Access and reproducibility.** The repository supplies algorithms and fitting code. Prediction requires authorised model weights, histories and assay libraries. The [historical commands and releases](legacy.md) use earlier configurations. Independent evaluation of the selected configuration remains pending.
+**Access and reproducibility.** The repository supplies algorithms and fitting code. Prediction requires authorised model weights, histories and assay libraries. Independent evaluation of the selected configuration remains pending.
 
 ## Glossary of historical names
 
@@ -136,18 +138,17 @@ The selected development result combines predictions from several held-out group
 | `Broad` | Stage 2 broad association predictor using the wider target catalogue and reference ligands. |
 | `General` | Stage 2 measured-endpoint predictor combining human protein evidence from three libraries. |
 | `B`, `C`, `P23` | Broad ChEMBL associations, quantitative ChEMBL records and BindingDB patent records through 2023, respectively. |
-| `Leader`, `leader` | Phase XV benchmark policy in `aigis-xv`. Its scores help form the current core candidate set. |
+| `Leader`, `leader` | Historical benchmark ranking policy. Its scores help form the current core candidate set. |
 | `Specific Witness`, `specific_witness` | Phase XV policy that checks local measured outcomes. It contributes to the historical single-query scores. |
 | `Pinnacle`, `pinnacle` | Preliminary ranking that supplies the starting scores for the local measured-evidence policy. |
 | `solo` | The earlier independent-query admission and priority scores used as the starting point for later corrections. |
 | `views`, `ablate` | Molecular attention fit and matched control. The control is used for comparisons. |
 | `adapt_views` | Warm-start molecular training and the associated downstream refit. This name alone does not select a final ranking policy. |
 | `capture`, `balance`, `selection` | The adjusted pre-exchange list, its balanced competition rule and the resulting development row, respectively. |
-| `Balanced` and `Adaptive` in Series | A fixed ranking policy and a query-dependent policy choice for a supplied molecular series. These are separate from the standalone exchange rule. |
+| `Balanced` and `Adaptive` | A fixed ranking rule and a query-dependent choice of rule for Joint Prediction. These are distinct from the exchange rule in Independent Prediction. |
 | `full_views` | Pending full training and refitting under the same six-stage architecture. |
-| `Series` | Optional use of related, unlabelled inputs. Ordinary independent batching keeps queries separate. |
+| `standalone`, `Series` | Stored identifiers for Independent Prediction and Joint Prediction, respectively. Batching independent queries does not enable evidence sharing. |
 | `primary`, `both_response` | An optional latent primary-target model and a research combination using that model with local score corrections. |
-| `RC7 Fusion` | Preserved lightweight distribution. The selected research configuration has its own fitted assets. |
 
 **Reading a result.** Record the catalogue, cohort, mode, fit manifest and policy alongside each metric. The selected result is `adapt_views / selection / standalone / pooled`. In `adapt_views / both_response / standalone / later`, a local correction and an optional latent primary-target model change the decision.
 
@@ -199,4 +200,4 @@ The stages describe each component's role. At runtime the broad association and 
 
 **Trace the selected research result.** The private development scripts use `coupled17.assemble` for the prior update, `joint_policy17.axes` for study contrasts, `balance_test17.run` for the dose-ordered incumbent and exchange, and `endpool17.run` to join the later and earlier cohorts. The selection is the `balance` array of `capture.npz`. The separate `applied_law17` comparisons exercise alternative policies. The private replay and its saved predictions are required to reproduce the pooled result exactly.
 
-For detailed implementation notes see the [earlier predictor configurations](phase15.md), [molecular series mode](phase16.md), [optional primary-target distribution](phase17-primary-targets.md) and [grouped refit procedure](../research/hpc/phase17.md). These describe components and experiments within the architecture.
+See the [predictor implementation](phase15.md), [Joint Prediction](phase16.md), [optional primary-target distribution](phase17-primary-targets.md) and [grouped refit procedure](../research/hpc/phase17.md) for details. [Legacy documentation](legacy.md).

@@ -1,8 +1,10 @@
-# Molecular series prediction
+# Joint Prediction
 
-The optional molecular series mode uses relationships among unlabelled molecules supplied together. It shares molecular and reference-ligand evidence with the [six-stage AIGIS architecture](architecture.md). The fitted series models below have their own candidate budgets and ranking rules.
+Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention. See [Architecture v1.0](architecture.md) for the shared stages. The fitted configurations below have their own candidate budgets and ranking rules.
 
-The Python interface accepts a single molecule, independent queries or an unlabelled series. Use `predict_many` when the other molecules in a job have no scientific connection. Use `predict_series` when, for example, a set of analogues came from one synthesis programme. Changing the molecules in that series can change a result. A benchmark that allows one query at a time requires the independent mode.
+**Independent Prediction** scores each molecule independently using stored chemical and biological evidence. Use `predict_many` for unrelated queries or evaluations that require one molecule at a time.
+
+**Joint Prediction** also shares evidence between related, unlabelled query molecules. Use `predict_series` for a set of analogues from one synthesis programme, for example. Changing the set can change a result.
 
 ## Running the model
 
@@ -36,16 +38,16 @@ for row in one["targets"]:
 
 ## How targets enter the list
 
-1. The standalone component of the series model computes the molecular and reference evidence for each SMILES. It nominates 32 distinct candidates in the shared human catalogue.
+1. The model first computes the molecular and reference evidence for each SMILES. It nominates 32 distinct candidates in the shared human catalogue.
 2. Seven local models assess the evidence for each candidate. The independent policy combines those features with the original scores.
-3. In series mode the model finds up to 48 neighbours by centred cosine similarity in the learned molecular representation. It excludes self matches and identical first fingerprints. Five pair models estimate shared study or series membership, measurement, activity, conditional agreement and risk of transferring weak evidence. They see predicted scores and molecular features. They do not receive the supplied molecules' experimental outcomes. Neighbours can nominate up to 24 additional targets. Queries without an eligible neighbour fall back to the individual policy.
+3. In Joint Prediction, the model finds up to 48 neighbours by centred cosine similarity in the learned molecular representation. It excludes self matches and identical first fingerprints. Five pair models estimate shared study or series membership, measurement, activity, conditional agreement and risk of transferring weak evidence. They see predicted scores and molecular features. They do not receive the supplied molecules' experimental outcomes. Neighbours can nominate up to 24 additional targets. Queries without an eligible neighbour fall back to the individual policy.
 4. Separate linear combinations of 32 features score admission and ordering. The highest ten admission scores determine membership. The priority score establishes an initial order. Quantitative dose evidence can change their order. Both scores are ranking values. They do not represent probabilities or measured affinities.
 
 The series spans the entire input to one call. `batch_size` controls encoding memory. It does not define the scientific series. Neighbour search compares all pairs in blocks.
 
 ## Optional historical and multi-step evidence
 
-Use `HistorySeriesPredictor` when the labelled reference library is available and eligible. It applies the earlier local measured-evidence rule (`specific_witness`) to each molecule. Up to 14 additional targets come from the reference library. An explicit series can add another 24 targets, for at most 70 nominees. Independent inference uses the original historical rule, including its dose ordering.
+Use `HistorySeriesPredictor` when the labelled reference library is available and eligible. It applies the earlier local measured-evidence rule (`specific_witness`) to each molecule. Up to 14 additional targets come from the reference library. An explicit series can add another 24 targets, for at most 70 nominees. Independent Prediction uses the original historical rule, including its dose ordering.
 
 ```python
 from aigis.phase16 import HistorySeriesPredictor, Transfer
@@ -72,7 +74,7 @@ Use `aigis.phase16.training.fit_receivers` and `fit_edges` with cross-fitted bac
 
 The two policy matrices each have shape 2 × 32. Select these and the dose weights on development folds, then call `aigis.phase16.heads.write_heads` to assemble the frozen private directory. Keep each fit in a new directory. A subsequent refit on a larger reference bank is a different model.
 
-The mixed-catalogue, joint cold-start and measured-response modules implement separate research comparisons. Calling `SeriesPredictor` does not run these auxiliary experiments. The [earlier standalone predictor and its resource paths](legacy.md) remain available.
+The mixed-catalogue, joint cold-start and measured-response modules implement separate research comparisons. Calling `SeriesPredictor` does not run these auxiliary experiments. See [legacy documentation](legacy.md) for earlier resource paths.
 
 ## Choosing how much information to share
 
@@ -97,7 +99,7 @@ for result in model.predict_series(queries):
     print(result["route"], result["centred"], result["targets"][0]["gene"])
 ```
 
-The four alternatives use the individual ranking, one-step evidence transfer, indirect transfer with confidence estimated for each target, or a more selective transfer policy. The same molecule can take a different route in a different series. Independent calls still use the individual ranking.
+The four alternatives use the individual ranking, one-step evidence transfer, indirect transfer with confidence estimated for each target, or a more selective transfer policy. The same molecule can take a different route in a different series. Independent Prediction keeps the individual ranking.
 
 For each pair of alternatives, a classifier estimates which ranking is more useful. Its inputs describe molecular similarity, agreement between proposed rankings and the neighbourhood's predicted target profiles. The default decision combines the worst predicted pairwise margin with 0.15 times their sum. This discourages routes that are likely to lose badly against any one alternative.
 
@@ -139,7 +141,7 @@ predictions. The optional PyTorch `donor_attention` module weights individual
 donors. Fit these models on training records only and retain the same
 molecule and protein exclusions when constructing their features.
 
-These modules are separate research components. Running the series predictor
+These modules are separate research components. Using Joint Prediction as shown
 above does not automatically enable them. The tests under
 `tests/test_phase16_*.py` contain small synthetic examples.
 
@@ -263,5 +265,6 @@ with torch.inference_mode():
 
 Supply the fitted checkpoint, ordered catalogue and features from the same
 run. The graph mean, language mean and language scale are model buffers.
-This module does not change the fitted series predictor. Its output can be
-evaluated separately before choosing whether to replace a molecular channel.
+The shared architecture includes multiview attention. Running this example alone
+does not change the fitted models used for Joint Prediction. A change to a molecular
+channel requires the corresponding downstream fits.

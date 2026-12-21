@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" role="img" aria-labelledby="title description">
   <title id="title">AIGIS target prediction</title>
-  <desc id="description">AIGIS combines broad associations, measured endpoints and multiview molecular attention for one molecule. Protein relationships and historical ligands help nominate candidates. Admission selects ten. Dose comparisons order them before a final check of lower ranks.</desc>
+  <desc id="description">Independent Prediction and Joint Prediction share six stages. AIGIS combines broad associations, measured endpoints and multiview molecular attention for one molecule. Protein relationships and historical ligands help nominate candidates. Admission selects ten. Dose comparisons order them before a final check of lower ranks.</desc>
   <g font-family="Arial, Helvetica, sans-serif">
     <g id="background">
       <rect x="0" y="0" width="1440" height="840" stroke="none" stroke-width="1.8" fill="#ffffff"/>
     </g>
     <g id="heading">
       <text x="35" y="49" fill="#173d2d" font-size="35" font-weight="700" text-anchor="start">AIGIS target prediction</text>
-      <text x="1405" y="47" fill="#46594f" font-size="21" font-weight="400" text-anchor="end">Standalone prediction for one molecule</text>
+      <text x="1405" y="47" fill="#46594f" font-size="21" font-weight="400" text-anchor="end">Shared architecture  /  Independent Prediction candidate counts</text>
       <polyline points="35,69 1405,69" fill="none" stroke="#173d2d" stroke-width="2.0" stroke-linejoin="round"/>
     </g>
     <g id="stage-labels">
@@ -116,7 +116,7 @@
       <text x="1358" y="760" fill="#202923" font-size="22" font-weight="400" text-anchor="end">Gene symbol, UniProt accession and ChEMBL ID</text>
     </g>
     <g id="scope">
-      <text x="35" y="823" fill="#46594f" font-size="20" font-weight="400" text-anchor="start">Standalone prediction uses stored references. Molecular series mode also uses related, unlabelled queries.</text>
+      <text x="35" y="823" fill="#46594f" font-size="19" font-weight="400" text-anchor="start">Independent Prediction uses stored chemical and biological evidence. Joint Prediction also shares evidence across related, unlabelled queries.</text>
     </g>
   </g>
 </svg>

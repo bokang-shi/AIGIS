@@ -2,29 +2,19 @@
 <header class="article-head"><h1>Documentation</h1><p class="lede">Explore a synthetic example, follow a prediction through the six stages or identify the resources needed for a research run.</p></header>
 <article class="article">
 <h2 id="install">Try the demonstration</h2>
-<p>Open the <a href="demo/index.html">web demonstration</a> to explore three fixed examples. For a local copy of the same demonstration, use Python 3.11 and the commands for your operating system.</p>
-<pre><code>git clone https://github.com/bokang-shi/AIGIS.git
-cd AIGIS
-python -m venv .venv
-
-# Windows PowerShell
-.venv\Scripts\python -m pip install ".[gui]"
-.venv\Scripts\python -m aigis.gui.cli --demo --open-browser
-
-# macOS / Linux
-.venv/bin/python -m pip install ".[gui]"
-.venv/bin/python -m aigis.gui.cli --demo --open-browser</code></pre>
+<p>Open the <a href="demo/index.html">web demonstration</a> to explore three fixed examples without installing software.</p>
 <h2 id="reference">Research models and reference data</h2>
-<p>For a new molecule, the <a href="https://github.com/bokang-shi/AIGIS/blob/main/src/aigis/phase17/stacked.py">standalone Python interface</a> needs a fitted manifest, trained models, reference ligands and measurement histories. The public repository supplies the implementation and resource definitions. Model files and data must be obtained separately under their applicable terms.</p>
-<p>Follow the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#implementation-map">implementation map</a> for the required components. For earlier command-line examples and the archived local application, see <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">historical configurations and releases</a>.</p>
+<p>For a new molecule, the <a href="https://github.com/bokang-shi/AIGIS/blob/main/src/aigis/phase17/stacked.py">Independent Prediction interface</a> needs a fitted manifest, trained models, reference ligands and measurement histories. The public repository supplies the implementation and resource definitions. Model files and data must be obtained separately under their applicable terms.</p>
+<p>Follow the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#implementation-map">implementation map</a> for the required components.</p>
 <h2 id="workflow">Read a target ranking</h2>
 <p>In the demonstration, select a molecule and inspect its ranked proteins and supporting evidence. For the research predictor, use the final rank when comparing targets. Dose comparisons can change the order after the model computes its admission and priority scores.</p>
-<p>Use standalone prediction for unrelated molecules, even when processing them together. Choose <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">molecular series prediction</a> when sharing evidence between related analogues is appropriate.</p>
+<p><strong>Independent Prediction</strong> scores each molecule independently using stored chemical and biological evidence. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Joint Prediction</a> also shares evidence between related, unlabelled query molecules.</p>
+<p>Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention.</p>
 <h2 id="demo">What the browser shows</h2>
 <p>The public examples contain synthetic scores, targets and links. The browser displays these stored records. It does not run the research model on submitted structures.</p>
 <h2 id="extensions">Protein evidence and extensions</h2>
 <p>The <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/protein-candidate-v1.schema.json">candidate interface</a> keeps protein identity, ligand evidence, biological relationships and eligibility aligned. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#protein-interface-and-expansion">Scoring proteins outside the fixed catalogue</a> is experimental.</p>
 <h2 id="troubleshooting">Choosing the right instructions</h2>
-<p>If you only have the repository, start with the demonstration. If you have fitted resources, match your manifest to the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#what-runs-today">research configuration</a> or the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md#earlier-software">archived release</a> that produced it.</p>
+<p>For a new prediction, match the fitted manifest to the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md#what-runs-today">research configuration</a> that produced it. For other versions, see the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">legacy documentation</a>.</p>
 </article>
 <footer class="site-footer"><p>AIGIS is maintained by Bokang Shi.</p><p><a href="https://github.com/bokang-shi/AIGIS">GitHub</a><a href="research.html#attribution">References</a><a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a><button type="button" id="theme" hidden aria-pressed="false">Terminal theme</button></p></footer></main></body></html>
