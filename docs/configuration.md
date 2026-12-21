@@ -1,5 +1,7 @@
 # Chemical configuration reference
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 `ChemicalPredictor(reference_path, configuration=...)` accepts a preset name, `ChemicalConfig`, dictionary or JSON path. Unknown fields, unsupported combinations and invalid values fail explicitly. A custom configuration uses exactly the requested generator and components; it has no implied scientific performance validation.
 
 | Field | Supported values / meaning |

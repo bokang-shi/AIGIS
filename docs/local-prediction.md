@@ -1,5 +1,7 @@
 # Predict human protein targets locally
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 For the combined ranking in RC7, follow the [Fusion guide](fusion.md). Fusion can run on its own or alongside the original tasks.
 
 Use this guide for AIGIS 0.4.0rc7 with authorised local model archives. Integrated General needs one compact archive and transfer-fused34-01. The models run entirely on a CPU. You need Python 3.11 and the matching model ZIP. Each ZIP stays outside the source distribution. A normal installation reads no ChEMBL server, downloads no weights and needs no account. To try the interface without a model, run the [synthetic demonstration](gui.md).

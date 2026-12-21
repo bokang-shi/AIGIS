@@ -1,5 +1,7 @@
 # Expanded prediction and kinase assay selection
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 The optional RC6 model adds measurements from BindingDB patents through 2023 to ChEMBL 34. Use it for a second ranking of proteins with direct evidence. The default [integrated model](local-prediction.md) also transfers evidence to related proteins and covers the full 2,637-protein index. The models use different training exclusions, evidence and score scales. Compare their ranks and support for particular targets. An improvement in independent accuracy has yet to be established.
 
 ## Install and switch models

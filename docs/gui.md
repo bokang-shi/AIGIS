@@ -1,5 +1,7 @@
 # Public graphical application
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 For live prediction with a compact or paired model, use the [local prediction guide](local-prediction.md). This page describes the original reference-based GUI and synthetic demonstration.
 
 The optional GUI reuses the original AIGIS workspace design while separating generic application code from scientific providers. It is a local application, not a public-hosting server.

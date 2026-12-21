@@ -1,10 +1,12 @@
 # Fusion for human target prediction
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 Fusion is the combined ranking in AIGIS 0.4.0rc7. It uses one authorised archive and runs locally on a CPU. It accepts a SMILES string and returns a ranked list of human proteins. Use this list to choose targets to investigate. A score describes a position in a shortlist and cannot tell you a concentration or the probability that a ligand will bind.
 
 ## Install once
 
-Use 64-bit Python 3.11 in a fresh virtual environment. Follow the [environment setup](../README.md#try-the-demonstration) and run these commands from the repository root.
+Use 64-bit Python 3.11 in a fresh virtual environment. Follow the [environment setup](https://github.com/bokang-shi/AIGIS/blob/v0.4.0rc7/README.md#try-the-demonstration) and run these commands from the repository root.
 
 ```bash
 python -m pip install ".[gui,fusion]"

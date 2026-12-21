@@ -12,8 +12,6 @@ Open http://127.0.0.1:8771/ . No Node dependencies or static generator are neede
 
 ## GitHub Pages
 
-After review, merge the public upgrade PR into main. In repository Settings > Pages > Build and deployment, choose **GitHub Actions** as the source. If necessary, check Actions is enabled and the github-pages environment permits main. The Deploy project website workflow runs for changes to site/app source and can be dispatched on main. It uploads only `website/`, with pages:write and id-token:write scoped to deployment. It never runs the Flask backend.
+The Deploy project website workflow publishes `website/` from `main`. The demo uses fixed synthetic records. It does not run Python inference or serve a fitted research model.
 
-Wait for a successful deployment and then verify https://bokang-shi.github.io/AIGIS/ and /demo/ . A configured workflow or local screenshot is not evidence that the public URL has been deployed. The review branch does not auto-deploy itself; no main merge is performed by this work package.
-
-All fixture targets, scores and graph edges are synthetic. The frontend offers fixture lookup and display, not arbitrary-SMILES Python inference. Real inference requires the separately installed GUI and an external reference.
+The [six-stage architecture](../docs/architecture.md) is the reference for the site. Keep `assets/aigis-architecture.svg` and `assets/aigis-inference.svg` identical to their [documentation originals](../docs/figures/). The [historical guide](../docs/legacy.md) preserves earlier installation and prediction examples.

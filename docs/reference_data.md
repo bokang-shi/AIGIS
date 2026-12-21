@@ -1,5 +1,7 @@
 # Reference data and reconstruction
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 ## Version 0.2 fingerprint-only migration
 
 The data/identity/index contract is unchanged. Existing schema-1 references remain supported, including the original MACCS/R3 caches. The refined preset needs Morgan radius2/2048, bond types enabled, chirality disabled. A missing exact custom fingerprint may be generated in memory, but the recommended large-reference migration is a **schema-2 overlay**, containing only a manifest and the new R2 byte cache:

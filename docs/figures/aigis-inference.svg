@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1670" height="1220" viewBox="0 0 1670 1220" role="img" aria-labelledby="title description">
   <title id="title">How AIGIS selects ten proteins</title>
-  <desc id="description">The later development route combines Broad and General, reference ligand retrieval, molecular view attention and biological transfer into 72 slots. The base ranking and a competition score meet only after dose ordering. The first four ranks are protected.</desc>
+  <desc id="description">For the later cohort, AIGIS combines broad associations, measured endpoints, ligand retrieval, multiview molecular attention and protein evidence in 72 slots. The base ranking and a competition score meet only after dose ordering. The first four ranks are protected.</desc>
   <g font-family="Arial, Helvetica, sans-serif">
     <g id="background">
       <rect x="0" y="0" width="1670" height="1220" stroke="none" stroke-width="1.8" fill="#ffffff"/>
     </g>
     <g id="heading">
       <text x="35" y="49" fill="#173d2d" font-size="35" font-weight="700" text-anchor="start">How AIGIS selects ten proteins</text>
-      <text x="1635" y="47" fill="#46594f" font-size="21" font-weight="400" text-anchor="end">Phase XVII  /  Refitted standalone path</text>
+      <text x="1635" y="47" fill="#46594f" font-size="21" font-weight="400" text-anchor="end">Standalone prediction for the later development cohort</text>
       <polyline points="35,69 1635,69" fill="none" stroke="#173d2d" stroke-width="2.0" stroke-linejoin="round"/>
     </g>
     <g id="stage-labels">
@@ -55,17 +55,17 @@
       <polygon points="1409,213 1403.6,201 1414.4,201" fill="#46594f"/>
       <polyline points="1409,177 1409,203" fill="none" stroke="#46594f" stroke-width="2.1" stroke-linejoin="round"/>
       <rect x="277" y="215" width="426" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
-      <text x="490.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Broad</text>
-      <text x="490.0" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">192 mean-Dice neighbours</text>
+      <text x="490.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Broad association predictor</text>
+      <text x="490.0" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">192 neighbours by mean Dice</text>
       <text x="490.0" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">32 Morgan neighbours</text>
-      <text x="490.0" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Broad target catalogue</text>
+      <text x="490.0" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Wider ChEMBL catalogue</text>
       <rect x="731" y="215" width="426" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
-      <text x="944.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">General</text>
+      <text x="944.0" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Measured-endpoint predictor</text>
       <text x="944.0" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">128 neighbours in each of</text>
       <text x="944.0" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">three reference libraries</text>
       <text x="944.0" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Active and weak evidence</text>
       <rect x="1185" y="215" width="449" height="126" stroke="#6a8073" stroke-width="1.85" fill="#ffffff"/>
-      <text x="1409.5" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Molecular ensemble</text>
+      <text x="1409.5" y="246.16000000000003" fill="#202923" font-size="24" font-weight="700" text-anchor="middle">Multiview molecular attention</text>
       <text x="1409.5" y="273.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Eight tokens, two mixing layers</text>
       <text x="1409.5" y="299.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Attention and chemical states</text>
       <text x="1409.5" y="325.3" fill="#46594f" font-size="20" font-weight="400" text-anchor="middle">Six channels × 2,637 proteins</text>
@@ -79,7 +79,7 @@
       <polyline points="1409,342 1409,372" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
       <rect x="277" y="384" width="880" height="85" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>
       <text x="717.0" y="420.16" fill="#173d2d" font-size="24" font-weight="700" text-anchor="middle">Project onto 2,117 eligible human proteins</text>
-      <text x="717.0" y="448.64" fill="#46594f" font-size="21" font-weight="400" text-anchor="middle">Weight parent rankings, transfer evidence and score sparse targets</text>
+      <text x="717.0" y="448.64" fill="#46594f" font-size="21" font-weight="400" text-anchor="middle">Weight donor rankings, transfer evidence and score sparse targets</text>
       <polygon points="717,502 711.6,490 722.4,490" fill="#36785b"/>
       <polyline points="717,470 717,492" fill="none" stroke="#36785b" stroke-width="2.1" stroke-linejoin="round"/>
       <rect x="277" y="504" width="880" height="84" stroke="#36785b" stroke-width="1.85" fill="#f3f7f4"/>

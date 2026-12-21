@@ -1,6 +1,6 @@
-# Phase XV research architecture
+# Historical research configurations (Phase XV)
 
-This page describes the preserved parent predictors and Phase XV ranking policies. See the [canonical architecture](architecture.md) for the current six stages, interfaces and selected configuration.
+This page describes the earlier broad association and measured-endpoint predictors and their ranking policies. The original identifiers match saved configurations and benchmark records. See [historical commands](legacy.md) for reproduction and [Architecture v1.0](architecture.md) for the current six stages.
 
 The entry point is [Predictor._batch](../src/aigis/phase15/predictor.py). A request for `both` runs the expensive common stages once and returns two ranked lists. Each model has its own rules for admission and ordering. Its coefficients and training data live in a private, hash-pinned resource tree.
 

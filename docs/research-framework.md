@@ -1,5 +1,7 @@
 # Research framework
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 The optional `aigis.framework` namespace provides explicit evidence and model interfaces.
 The chemical constructor, presets, retrieval, ranking and JSON output retain their previous behaviour.
 These interfaces do not establish a new predictor or an independently validated improvement.

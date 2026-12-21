@@ -2,76 +2,36 @@
 
 <img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS" width="340">
 
-**Association-Informed Graph Integration and Scoring** ranks human proteins for a small molecule. The full research predictor supports independent queries and an optional [molecular series model](docs/phase16.md). It runs two molecular and ligand-retrieval ensembles, expands their candidate lists using protein relationships and molecular encoders, then learns which targets to admit and how to order them.
+**Association-Informed Graph Integration and Scoring** ranks human protein targets for a small molecule. Given a SMILES string, AIGIS combines predictions from the molecular structure with measurements from similar ligands and evidence from related proteins. It returns ten targets with gene symbols, UniProt accessions and ChEMBL identifiers.
 
-## Current architecture
+[Architecture v1.0](docs/architecture.md) · [Architecture PDF](docs/AIGIS_Architecture_v1.0.pdf) · [Detailed flowchart](docs/figures/aigis-inference.svg) · [Project website](https://bokang-shi.github.io/AIGIS/)
 
-The [canonical AIGIS architecture](docs/architecture.md) defines six stages, the selected Phase XVII research configuration and the [protein candidate interface](docs/protein-candidate-v1.schema.json). See the [overview](docs/figures/aigis-architecture.svg) and [technical flowchart](docs/figures/aigis-inference.svg).
+## How AIGIS predicts targets
 
-The working standalone model uses the warm-start multiview fits (`adapt_views`) and the `selection` ranking policy. The full retraining and downstream comparison (`full_views`) remain open. The [Phase XVII Python predictor](src/aigis/phase17/stacked.py) requires a fitted manifest and authorised private assets. The development result combines multiple held-out fits.
+![Six stages from molecular structure to ten ranked human protein targets](docs/figures/aigis-architecture.svg)
 
-## Preserved Phase XV policies
+1. **Molecular input and representation.** RDKit identifies the parent molecule. Five fingerprints, a molecular graph embedding and a chemical language embedding describe its structure.
+2. **Molecular prediction and reference-ligand evidence.** The broad association predictor searches a wide chemical library. The measured-endpoint predictor uses active and weak measurements. Multiview molecular attention learns how much weight to give each representation for a given molecule.
+3. **Protein-aware candidate generation.** AIGIS transfers evidence between related proteins and adds candidates supported by historical ligands or molecular predictions. The current standalone configuration considers up to 72 candidates.
+4. **Evidence integration, candidate admission and ranking.** The model estimates how likely a pair is to have been measured and how likely it is to be active if measured. One score selects ten proteins. A second sets their initial order.
+5. **Pharmacological refinement and selectivity.** Paired dose measurements help order the ten targets. A final comparison can replace up to three lower-ranked proteins while protecting the first four.
+6. **Ranked protein-target output.** Read the returned ranks in order. The scores express relative evidence for this query and have no units of binding affinity.
 
-The **0.5.0.dev15** command below runs the Phase XV policies. It takes SMILES as input and returns ten ranked proteins with gene symbols, UniProt accessions and ChEMBL IDs. The underlying human index has 2,637 entries. The two preserved Phase XV policies select from the 2,117 entries eligible for the shared evaluation.
+## Choosing a prediction mode
 
-| Choose | Purpose | Evidence |
-|---|---|---|
-| `leader` | Reproduce the strongest Phase XV public benchmark configuration | MAP@10 of 0.71464 on 80,526 active-bearing ChEMBL 36 queries |
-| `specific_witness` (default) | Use the Phase XV development method with local measured responses and quantitative dose comparisons | The four-fold development version reached 0.74279 on 18,164 active-bearing queries. The final fit uses the full development history and awaits independent evaluation. |
-| `both` | Return two separate rankings for each structure | Both use the same expensive molecular and retrieval passes. |
+**Standalone** scores each molecule independently against stored references. Use it for one molecule or a batch of unrelated queries.
 
-The two MAP values describe different experiments. On the same development molecules, `leader` scored 0.68850. See [benchmark definitions and results](research/benchmark/README.md) and the [Phase XV implementation](docs/phase15.md).
+**[Molecular series](docs/phase16.md)** also uses relationships among unlabelled queries, such as analogues from one synthesis programme. Changing the series can change a prediction. Report these results separately from standalone predictions.
+
+## Research status
+
+Architecture v1.0 fixes the six stages and their interfaces. The selected development configuration uses adapted molecular models. Full retraining and independent validation are pending. The human catalogue has 2,637 entries, of which 2,117 were eligible for the matched comparison. [Scoring proteins outside the catalogue](docs/architecture.md#protein-interface-and-expansion) remains experimental.
 
 ## Run the research model
 
-These instructions run the two preserved Phase XV policies. For the current research path, see [What runs today](docs/architecture.md#what-runs-today).
+The [standalone Python interface](src/aigis/phase17/stacked.py) needs a fitted manifest, model weights, reference libraries and measurement histories. The repository supplies source code and configuration definitions. Access to fitted assets and data is separate. The [browser demonstration](https://bokang-shi.github.io/AIGIS/demo/) illustrates the output using synthetic examples.
 
-Use Python 3.11, an NVIDIA CUDA GPU with bfloat16 support, and a C++17 compiler with OpenMP. The repository contains inference, refitting code, tests, configuration and file digests. **Prediction requires the private model and reference archive.** There is no automatic download. The commands below use Bash in a checked-out repository. Choose private paths for the four variables.
-
-```bash
-export WORK=/path/to/private/work
-export ARCHIVES=/path/to/authorised/archives
-export AIGIS_ROOT="$WORK/resources"
-export AIGIS_NATIVE="$WORK/native"
-
-python3.11 -m venv "$WORK/gpu"
-python3.11 -m venv "$WORK/nomination"
-export AIGIS_NOMINATION_PYTHON="$WORK/nomination/bin/python"
-"$AIGIS_NOMINATION_PYTHON" -m pip install '.[nomination]'
-source "$WORK/gpu/bin/activate"
-python -m pip install '.[phase15]'
-python -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()'
-python -m aigis.phase15.compile "$AIGIS_NATIVE"
-python -m aigis.phase15.resources restore "$AIGIS_ROOT" "$ARCHIVES/resources-inference.zip"
-```
-
-The separate nomination interpreter preserves the original ordering of tied candidates in NumPy 1.26.4. The GPU model uses NumPy 2.4.6. Install a CUDA-enabled PyTorch 2.9.1 build compatible with your driver. For an existing resource tree run `python -m aigis.phase15.resources verify "$AIGIS_ROOT"` instead of restoring it again. Use a fresh directory for each build and restore.
-
-```bash
-aigis-xv --configuration both --smiles 'CC(=O)Oc1ccccc1C(=O)O'
-aigis-xv --configuration specific_witness --input "$WORK/queries.smi" \
-  --output "$WORK/predictions.jsonl" --threads 4 --batch-size 128
-```
-
-Supply one SMILES per line, without a header. Each JSON line corresponds to one input in its original order. `rank` gives the final order. The admission and priority scores are relative. A dose comparison can change the final order without changing the ten selected proteins. Use a new output filename for each run.
-
-```python
-import os
-from aigis.phase15 import Predictor
-
-model = Predictor(os.environ["AIGIS_ROOT"], configuration="both")
-result = model.predict("CC(=O)Oc1ccccc1C(=O)O")
-for policy, targets in result["configurations"].items():
-    print(policy, [(row["rank"], row["gene"]) for row in targets])
-```
-
-## Reproduce and extend
-
-- [Training and reproduction](research/README.md) explains which private inputs each refit consumes and how to replay the archived models.
-- [Imperial HPC](research/hpc/README.md) provides PBS jobs for inference and selected training stages.
-- [Selected configurations](src/aigis/phase15/configs/policies.json), [inference manifest](src/aigis/phase15/configs/inference.json) and [additional training manifest](src/aigis/phase15/configs/training.json) identify the preserved resources. Keep data, fitted parameters and per-query results outside the checkout.
-- Run `python -m unittest discover -s tests -p 'test_xv*.py' -v` for checks with synthetic inputs. See [licensing and data access](LICENSING.md).
-
-## Earlier software
-
-[RC7 Fusion](docs/rc7-recovery.md) is the archived CPU release with a local browser interface. Its [tagged instructions](https://github.com/bokang-shi/AIGIS/blob/v0.4.0rc7/README.md), [walkthrough](https://bokang-shi.github.io/AIGIS/demo/) and separate resource manifest remain available. The research command is `aigis-xv`. The earlier `aigis` and `aigis-gui` commands retain their original behaviour.
+- [What runs today](docs/architecture.md#what-runs-today) explains the difference between a fresh query and the pooled development result.
+- [Implementation map](docs/architecture.md#implementation-map), [candidate schema](docs/protein-candidate-v1.schema.json) and [grouped refit procedure](research/hpc/phase17.md) trace the model from inputs to fitted scores.
+- The [historical guide](docs/legacy.md) lists earlier benchmarks, installation commands and recovery instructions.
+- [Licensing and data access](LICENSING.md) describes the terms for code and external resources.

@@ -2,25 +2,25 @@
 
 **Version 1.0 · 21 December 2026** · [Implementation reviewed at 71e1670](https://github.com/bokang-shi/AIGIS/tree/71e1670d0a8e0a6ff3adbb65cad98979c3f3d8c6)
 
-AIGIS ranks human proteins for a query molecule. It combines what the structure predicts with the targets of similar compounds, relationships between proteins and measured responses. It first chooses a set of targets, then decides their order.
+AIGIS ranks human proteins for a small molecule. It uses the molecule's structure, the targets of similar compounds, relationships between proteins and measured responses. It first chooses ten targets, then refines their order.
 
-**Working configuration.** The Phase XVII development reference is `adapt_views` with the `selection` policy. It uses a refitted molecular ensemble, historical ligand evidence and a final review of lower ranks. The full retraining run, `full_views`, is incomplete. Training can improve the modules within the frozen structure.
+**Research status.** The selected standalone configuration combines adapted multiview models with historical ligand evidence and a final review of lower ranks. The six stages are frozen. Full retraining, independent validation and proteome expansion remain open.
 
 ![Six-stage AIGIS workflow from one SMILES to ten ranked human proteins](figures/aigis-architecture.svg)
 
-*Figure 1. Standalone inference.* Broad and General are complementary predictors. Molecular attention supplies another way to nominate targets. A stored reference ligand can support a prediction even when no other query is supplied.
+*Figure 1. Standalone prediction.* The broad association predictor and measured-endpoint predictor propose targets. Multiview molecular attention can identify additional candidates. A single query can draw on stored reference ligands.
 
 ## What the freeze covers
 
-The six numbered stages below define the system. Their responsibilities, information flow and interfaces are stable. Broad and General remain complementary predictors in stage 2. Molecular attention and biological transfer stay within the six stages. Dimensions, candidate budgets, retrieval depths, model widths, losses and coefficients can change. Preserve each fitted configuration for reproducibility.
+The six stages define the responsibilities, information flow and interfaces of AIGIS. Stage 2 combines both predictors with multiview molecular attention. Protein evidence informs candidate generation and ranking. Dimensions, candidate budgets, retrieval depths, model widths, losses and coefficients can change. Preserve each fitted configuration for reproducibility.
 
 **Structural changes need explicit project-owner approval.** Before adding a stage, removing a core module, changing an interface or replacing this workflow, describe the proposed change, expected benefit, evidence, compatibility impact and comparison plan. Keep the approved architecture in force until that proposal is accepted.
 
 ## Technical flow
 
-![Detailed path from two parent predictors and multiview scores through 72 slots, ten admissions, dose ordering and protected exchange](figures/aigis-inference.svg)
+![Two complementary predictors and multiview molecular attention feed a 72-slot candidate table, followed by selection, dose ordering and lower-rank review](figures/aigis-inference.svg)
 
-*Figure 2. Later development cohort of the selected model.* The 48 candidates rescored in the lower-right branch already occupy slots in the 72-slot table. This branch can change membership after dose ordering. Series, the optional latent primary-target model and experiments on unseen proteins are outside this diagram.
+*Figure 2. Standalone prediction for the later development cohort.* The 48 candidates rescored on the right already occupy slots in the 72-slot table. They can change the final list after dose ordering. Molecular series prediction, the optional latent primary-target model and experiments on unseen proteins are outside this diagram.
 
 ## 1. Molecular input and representation
 
@@ -38,13 +38,13 @@ The two Morgan fingerprints use radius 2, one with feature invariants. RDKit pat
 
 ## 2. Molecular prediction and reference-ligand evidence
 
-**Molecular representations and reference libraries → parent rankings, ligand matches and molecular scores.**
+**Molecular representations and reference libraries → two target rankings, ligand matches and molecular scores.**
 
-**Broad** searches the wider ChEMBL 34 library. It combines neural and tree predictions with 192 neighbours ranked by mean Dice similarity across the five views and a separate list of 32 Morgan neighbours. Its original 7,546-target catalogue includes entries beyond human proteins.
+**Broad association predictor.** The search spans the wider ChEMBL 34 library. It combines neural and tree predictions with 192 neighbours ranked by mean Dice similarity across the five views and a separate list of 32 Morgan neighbours. Its original 7,546-target catalogue includes entries beyond human proteins.
 
-**General** retrieves 128 neighbours from each of three libraries. These contain broad ChEMBL associations (`B`), quantitative ChEMBL records (`C`) and BindingDB patent measurements through 2023 (`P23`). It uses measured active and weak outcomes alongside molecular models and source-dependent corrections. These neighbour counts are retrieval depths, denoted by `k`. The final target budget `K` is ten.
+**Measured-endpoint predictor.** AIGIS retrieves 128 neighbours from each of three libraries covering broad ChEMBL associations, quantitative ChEMBL records and BindingDB patent measurements through 2023. It uses measured active and weak outcomes alongside molecular models and source-dependent corrections. These neighbour counts are retrieval depths, denoted by `k`. The final target budget `K` is ten.
 
-**Molecular attention** forms eight tokens from the joint fingerprint, five separate fingerprints, graph and language views. The attention network has 45.9 million parameters, 256 values per token, two mixing layers and eight attention heads. It masks unavailable views. Learned pooling produces three role-specific representations feeding target-specific outputs. The attention weights vary by molecule and role. They do not constitute a separate attention query for every protein.
+**Multiview molecular attention.** The model forms eight tokens from the joint fingerprint, five separate fingerprints, graph and language views. The attention network has 45.9 million parameters, 256 values per token, two mixing layers and eight attention heads. It masks unavailable views. Learned pooling produces three role-specific representations feeding target-specific outputs. The attention weights vary by molecule and role. They do not constitute a separate attention query for every protein.
 
 The ensemble includes attention models, chemical-state models and adapted attention fits. Each emits six channels over 2,637 proteins. They describe activity, observation, response conditional on observation and three offsets. Within each group the model averages normalised target scores for nomination and retains log scores, response margins and spread for ranking. This preserves disagreement that a single pooled score would hide.
 
@@ -52,14 +52,14 @@ The ensemble includes attention models, chemical-state models and adapted attent
 
 **Rankings, protein links and reference evidence → a table of eligible candidates.**
 
-**Align the parent rankings.** Map Broad into the 2,637-entry human catalogue before combining the branches. The matched evaluation admits 2,117 shared proteins.
+**Align the rankings.** Map the wider target catalogue into the 2,637-entry human catalogue before combining the two predictors. The matched evaluation admits 2,117 shared proteins.
 
-**Transfer evidence.** Use the first ten proteins from each parent as donors. W and G denote the best Morgan Tanimoto match in Broad and across General's three libraries, respectively.
+**Transfer evidence.** Use the first ten proteins from each predictor as donors. W is the best Morgan Tanimoto match in the broad association library. G is the best match across the three measured-endpoint libraries. The broad association weight is alpha.
 
 ```text
 alpha = 0.17 + 0.66 × sigmoid(9 × (W - G))
-General weight = 1 - alpha
-Within-parent donor weight is proportional to rank^(-1.44)
+Measured-endpoint weight = 1 - alpha
+Within each predictor, donor weight is proportional to rank^(-1.44)
 ```
 
 Equal matches split the donor weight evenly. This query-dependent gate applies to graph nominations only. Links use sequence, protein embeddings, domains, function, pathways, physical interactions and assay history. A separate rule proposes sparsely measured targets.
@@ -67,20 +67,20 @@ Equal matches split the donor weight evenly. This query-dependent gate applies t
 | Operation | Current rule | Result |
 | --- | --- | --- |
 | Form the core | Merge proposals and rank by two preliminary admission signals | 32 proteins |
-| Retrieve historical support | Search 128 chemical neighbours and 128 chemistry-plus-profile neighbours | Up to 14 additions |
+| Integrate historical ligand evidence | Search 128 chemical neighbours and 128 chemistry-plus-profile neighbours | Up to 14 additions |
 | Add molecular candidates | Interleave the pooled and group rankings, skipping occupied and ineligible IDs | 26 additions |
 
-The core favours the better of two zero-based ranks by minimising `min(r1,r2) + 0.125 × log(1 + r1 + r2)`. The chemical similarity search supplies positive votes for the 14 additions. Both searches provide features and exclude exact Morgan matches, the query fold and its group.
+To form the core, minimise `min(r1,r2) + 0.125 × log(1 + r1 + r2)`. This favours the better of two zero-based ranks. Chemical similarity supplies positive votes for up to 14 additions. Both searches supply features and exclude exact Morgan matches, the query fold and its group.
 
 The table has **72 slots**. Mask empty slots and exclude duplicates. Recompute structural and functional graph messages for the query using activity, observation and the contrast between active and weak responses.
 
 ## 4. Evidence integration, candidate admission and ranking
 
-**Candidate table → ten provisional choices, their scores and a lower-rank challenge score.**
+**Candidate table → ten provisional choices, their scores and a score for reviewing lower ranks.**
 
 Six LightGBM models estimate recorded activity, observation, activity among measured pairs, measured weakness, a correction to the prior score and a within-query ranking. Only measured pairs train the conditional-response head. An unreported interaction supplies no weak-response label.
 
-The independent blend centres each score on its tenth-best valid value. It combines recorded activity, observation plus conditional response, the residual and the rank estimate. The direct weak-head coefficient is zero. Weak evidence still enters through ligand votes, the conditional fit and response corrections.
+For standalone prediction, AIGIS centres each score on its tenth-best valid value. It combines recorded activity, observation plus conditional response, the residual and the rank estimate. The direct weight on predicted weakness is zero. Weak evidence still enters through ligand votes, the conditional fit and response corrections.
 
 Local support and molecular confidence control how far to move from the historical scores. New candidates start relative to the cutoff. Entry falls by 0.45 times a support-weighted penalty when predicted response falls short of the recording signal. Priority adds 0.08 times the signed active-versus-weak signal on the cyclic part of the measurement graph and 0.68 times a positive study and compound contrast. The latter has more influence for distant queries. The model takes the ten highest entry scores and sorts those ten by priority. This separation lets a protein enter on strong evidence without forcing it to rank first.
 
@@ -107,36 +107,38 @@ Keep the first four post-dose positions. Compare up to three of the lowest-utili
 
 **Final ordered identifiers and scores → ten distinct ranked proteins per molecule.**
 
-The public Phase XVII wrapper returns `rank`, `protein_index`, `chembl_target`, `uniprot`, `gene`, `before_dose`, `entry` and `priority`. The index is zero-based and meaningful only with its catalogue. Rank is one-based. A late replacement has no `before_dose` position. Read the returned rank directly. Sorting the two intermediate scores again can undo the final decision.
+The single-molecule Python interface returns `rank`, `protein_index`, `chembl_target`, `uniprot`, `gene`, `before_dose`, `entry` and `priority`. The index is zero-based and meaningful only with its catalogue. Rank is one-based. A late replacement has no `before_dose` position. Read the returned rank directly. Sorting the two intermediate scores again can undo the final decision.
 
 **Illustrative example.** A protein initially at rank 6 can move to rank 4 through dose evidence and become protected. An unselected candidate can subsequently enter at rank 8 if its utility is 1.10 and the displaced candidate scores 0.60. That 0.50 gain clears the threshold. These numbers illustrate the rule. The scores have no units of affinity.
 
 ## What runs today
 
-There are two ways to inspect the implementation. Use the saved, grouped research predictions to identify the selected result. Use the public source to follow the operations on a new structure. They share modules, but the choice of fitted policies matters.
+The selected development result combines predictions from several held-out groups. The Python interface uses one fitted configuration for a new molecule. Matching the development result requires the same fitted components and scoring rules.
 
 | Route | Status and scope |
 | --- | --- |
-| Selected standalone research configuration | `adapt_views`, `capture` and balanced exchange, reported as `selection`. The later 18,324 molecules use the path in Figure 2 across four held-out development groups. The earlier 3,532 use the historical route with a study-based priority adjustment and no paired dose step. |
-| Single-query Python path | `phase17.stacked.Predictor.predict` takes one SMILES and one fitted manifest. Memory, witness, local and challenge layers are attached explicitly. The bare constructor does not reproduce the selected pooled result. |
-| Optional Series input | The user supplies related unlabelled molecules. Neighbours can transfer evidence and suggest extra candidates. Composition matters. Independent batching does not enable Series. Its fitted policies and candidate counts can differ from Figure 2. |
-| Full molecular refit | `full_views` trains new weights from scratch. At the freeze, two of six fits and two of ten prediction groups were complete. Fit three was saved after epoch 1 of 18. Rebuild the remaining predictions and refit downstream scoring before comparing it with the selected model. |
+| Selected standalone configuration | Adapted molecular models supply candidates for admission, dose ordering and lower-rank review. The later 18,324 molecules follow Figure 2 across four held-out groups. The earlier 3,532 use a study-based priority adjustment without paired dose ordering. |
+| Single-molecule prediction | The Python interface takes one SMILES and one fitted manifest. Attach historical retrieval, local measured evidence and the required ranking corrections explicitly. The default constructor alone cannot reproduce the pooled result. |
+| Optional molecular series | Related unlabelled queries can transfer evidence and suggest extra candidates. The composition of the series matters. Its fitted rules and candidate counts can differ from Figure 2. |
+| Full molecular refit | The full refit trains new weights from scratch. At the freeze, two of six fits and two of ten prediction groups were complete. Fit three was saved after epoch 1 of 18. Rebuild the remaining predictions and refit downstream scoring before comparing it with the selected model. |
 | Experimental extensions | Primary-target distributions, receptor-conditioned molecular readouts and unseen-protein scoring exist as separate implementations. None is required for the selected standalone result. |
 
 **Molecular fitting.** Four development groups give six distinct pairs of excluded groups. Each adapted fit starts from a historical checkpoint and trains for five epochs with seven historical rows per new training row. For a held-out group, three eligible adapted fits contribute alongside two historical attention-family fits and two chemical-state fits. Six separately adapted ablation fits serve as controls. Nested predictions feed downstream training without using the held group's labels.
 
-**Optional context.** In the Phase XVI Series implementation, `predict_many` keeps queries independent. `predict_series` can use up to 48 related neighbours and nominate up to 24 additional targets. The later Series comparison also transferred study contrasts. Its scores belong to the supplied library setting.
+**Optional context.** In the molecular series interface, `predict_many` keeps queries independent. `predict_series` can use up to 48 related neighbours and nominate up to 24 additional targets. The later series comparison also transferred study contrasts. Its scores apply to the supplied library.
 
-**Deployment boundary.** The `aigis-xv` command runs the earlier Phase XV policies. The archived RC7 distribution also remains separate. The research repository provides algorithms and fitting code. Authorised model weights, histories and assay libraries are required for real inference. The reported aggregate measures development performance across several fitted models.
+**Access and reproducibility.** The repository supplies algorithms and fitting code. Prediction requires authorised model weights, histories and assay libraries. The [historical commands and releases](legacy.md) use earlier configurations. Independent evaluation of the selected configuration remains pending.
 
 ## Glossary of historical names
 
 | Historical identifier | Meaning in the six-stage model |
 | --- | --- |
-| `Broad` | Stage 2 predictor using the wider historical target catalogue and reference ligands. |
-| `General` | Stage 2 predictor combining human-target evidence across libraries. |
-| `Leader`, `leader` | Preserved Phase XV ranking policy. Its scores help form the current core candidate set. |
+| `Broad` | Stage 2 broad association predictor using the wider target catalogue and reference ligands. |
+| `General` | Stage 2 measured-endpoint predictor combining human protein evidence from three libraries. |
+| `B`, `C`, `P23` | Broad ChEMBL associations, quantitative ChEMBL records and BindingDB patent records through 2023, respectively. |
+| `Leader`, `leader` | Phase XV benchmark policy in `aigis-xv`. Its scores help form the current core candidate set. |
 | `Specific Witness`, `specific_witness` | Phase XV policy that checks local measured outcomes. It contributes to the historical single-query scores. |
+| `Pinnacle`, `pinnacle` | Preliminary ranking that supplies the starting scores for the local measured-evidence policy. |
 | `solo` | The earlier independent-query admission and priority scores used as the starting point for later corrections. |
 | `views`, `ablate` | Molecular attention fit and matched control. The control is used for comparisons. |
 | `adapt_views` | Warm-start molecular training and the associated downstream refit. This name alone does not select a final ranking policy. |
@@ -147,7 +149,7 @@ There are two ways to inspect the implementation. Use the saved, grouped researc
 | `primary`, `both_response` | An optional latent primary-target model and a research combination using that model with local score corrections. |
 | `RC7 Fusion` | Preserved lightweight distribution. The selected research configuration has its own fitted assets. |
 
-**Reading a result.** Record the catalogue, cohort, mode, fit manifest and policy alongside each metric. For example, `adapt_views / selection / standalone / pooled` and `adapt_views / both_response / standalone / later` identify different predictions. In the second case a local correction and optional latent primary-target model change the decision.
+**Reading a result.** Record the catalogue, cohort, mode, fit manifest and policy alongside each metric. The selected result is `adapt_views / selection / standalone / pooled`. In `adapt_views / both_response / standalone / later`, a local correction and an optional latent primary-target model change the decision.
 
 **Reading the counts.** A protein catalogue specifies which identifiers a model can address. An eligibility mask limits which identifiers can compete. A nomination budget limits the candidates carried forward. The output budget specifies how many appear in the result. For this configuration the corresponding numbers are 2,637, 2,117, up to 72 and 10.
 
@@ -177,24 +179,24 @@ These decisions belong within stages 3 to 5. Full-proteome ranking remains unval
 
 ## Implementation map
 
-The stage numbers describe responsibilities. At runtime the parent models make a preliminary ranking before the additional molecular models propose candidates. The final admission and selectivity decisions come later.
+The stages describe each component's role. At runtime the broad association and measured-endpoint predictors produce preliminary rankings. Additional molecular models then propose candidates before final admission and pharmacological refinement.
 
 | Operation | Source and entry point |
 | --- | --- |
 | Parse and encode | [structures](../src/aigis/phase15/molecular/encoders.py), [fingerprints](../src/aigis/_molecule.py) and [MolecularEngine.encode](../src/aigis/phase15/molecular/engine.py) |
-| Run both parents | [Branches.retrieve and nominate](../src/aigis/phase15/_stack/branches.py), [library36.hits](../src/aigis/phase15/_stack/library36.py) and [MolecularEngine.predict](../src/aigis/phase15/molecular/engine.py) |
+| Run both predictors | [Branches.retrieve and nominate](../src/aigis/phase15/_stack/branches.py), [library36.hits](../src/aigis/phase15/_stack/library36.py) and [MolecularEngine.predict](../src/aigis/phase15/molecular/engine.py) |
 | Generate proposals | [GraphNominator and _donors](../src/aigis/phase15/biology/_graph.py), [GatedTransfer](../src/aigis/phase15/biology/_transfer.py), [CandidateStack and RankStack](../src/aigis/phase15/_stack/cascade.py) |
-| Form the historical core | [response_inputs](../src/aigis/phase15/_stack/development.py), [Candidates.build](../src/aigis/phase15/witness/history.py), [search](../src/aigis/phase15/witness/retrieval.py) and [_supply](../src/aigis/phase15/witness/features.py) |
+| Integrate historical ligands | [response_inputs](../src/aigis/phase15/_stack/development.py), [Candidates.build](../src/aigis/phase15/witness/history.py), [search](../src/aigis/phase15/witness/retrieval.py) and [_supply](../src/aigis/phase15/witness/features.py) |
 | Add molecular proposals | [ViewModel.encode_views](../src/aigis/phase16/molecular_views.py), [ChemicalStates](../src/aigis/phase16/chemical_states.py), [outputs](../src/aigis/phase17/ensemble.py) and [summarize, nominate and stitched](../src/aigis/phase17/slates.py) |
 | Fit and combine evidence | [Calibrator, blend and select](../src/aigis/phase17/calibration.py), [Transfer.compute](../src/aigis/phase17/memory.py) and [StudyCentres.contrasts](../src/aigis/phase17/studies.py) |
 | Refine and return | [order and solve](../src/aigis/phase15/molecular/dose.py), [nominate, project and exchange](../src/aigis/phase17/competition.py), [Stack.predict and Predictor.predict](../src/aigis/phase17/stacked.py) |
 | Train and export | [Allocation](../src/aigis/phase17/rotation.py), [fit](../src/aigis/phase17/refit.py), [nested predictions](../research/phase17/nested.py), [train_fold](../research/phase17/layers.py), [export](../research/phase17/export.py) |
 | Optional routes | [SeriesPredictor](../src/aigis/phase16/predictor.py), [Local](../src/aigis/phase17/local.py), [Primary](../src/aigis/phase17/primary.py) and [ExternalRanking](../src/aigis/phase17/protein/external_ranking.py) |
 
-**Follow a fresh query.** In `aigis.phase17.stacked`, start at `Predictor.predict` and follow `_score` to `Stack.predict`. The manifest supplies the donor history, molecular checkpoints and calibration heads. When configured, `with_memory` enables historical retrieval and accepts a competition scorer. `with_witness` requires memory. `with_local` also requires the witness. Attaching `Challenge.with_primary` changes the competition objective. This option is separate from the selected balanced exchange.
+**Follow a fresh query.** Follow `aigis.phase17.stacked.Predictor.predict` through `_score` to `Stack.predict`. The manifest supplies donor history, molecular checkpoints and calibration heads. `with_memory` enables historical retrieval and accepts a competition scorer. `with_witness` adds local measured evidence and requires `with_memory`. `with_local` requires `with_witness`. Attaching `Challenge.with_primary` changes the competition objective and is separate from the selected lower-rank review.
 
-**What has been checked.** The fold-zero manifest was exercised from SMILES to ranked output with memory, witness and the balanced competition scorer. The local and primary-target variants were also checked on saved candidate panels. Reproducing the selected policy on fresh SMILES still requires matching the historical score corrections and verifying the resulting ranks.
+**What has been checked.** The fold-zero manifest ran from SMILES to ranked output with historical retrieval, local measured evidence and the selected competition scorer. Local corrections and primary-target variants were checked on saved candidate panels. For new SMILES, the historical score corrections still need to be matched and the resulting ranks verified.
 
 **Trace the selected research result.** The private development scripts use `coupled17.assemble` for the prior update, `joint_policy17.axes` for study contrasts, `balance_test17.run` for the dose-ordered incumbent and exchange, and `endpool17.run` to join the later and earlier cohorts. The selection is the `balance` array of `capture.npz`. The separate `applied_law17` comparisons exercise alternative policies. The private replay and its saved predictions are required to reproduce the pooled result exactly.
 
-For detailed implementation notes see the [parent models](phase15.md), [Series mode](phase16.md), [optional primary-target distribution](phase17-primary-targets.md) and [grouped refit procedure](../research/hpc/phase17.md). These describe components and experiments within the architecture.
+For detailed implementation notes see the [earlier predictor configurations](phase15.md), [molecular series mode](phase16.md), [optional primary-target distribution](phase17-primary-targets.md) and [grouped refit procedure](../research/hpc/phase17.md). These describe components and experiments within the architecture.

@@ -1,5 +1,7 @@
 # Compact human target prediction on a CPU
 
+> **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
+
 This guide covers the original compact ranking. To use the compact archive together with the paired model across all 2,637 indexed human proteins, see [integrated General](local-prediction.md#how-general-works).
 
 The compact predictor ranks human proteins for small molecules. It takes SMILES as input and returns protein identifiers, relative scores and evidence from similar reference ligands. You need one approved data bundle. Once the Python dependencies and the model are installed, prediction works offline without training, a database server or a GPU.
