@@ -47,6 +47,30 @@ class ReviewFiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "validation"):
             self.execute()
 
+    def test_admission_only_requires_explicit_boolean_and_keeps_the_leader(self):
+        with np.load(self.folder / "scores.npz", allow_pickle=False) as archive:
+            scores = dict(archive)
+        scores["adapted_attention"][0, 1] = 11
+        scores["full_set"][0, 1] = 2
+        self.spec["scores"] = self.save("changed", **scores)
+        self.spec["rerank"] = False
+        np.testing.assert_array_equal(self.execute(), self.prior)
+        self.spec["rerank"] = "false"
+        with self.assertRaisesRegex(ValueError, "Boolean"):
+            self.execute()
+        self.spec["rerank"] = True
+        with self.assertRaisesRegex(ValueError, "reference"):
+            self.execute()
+        del self.spec["expected"]
+        self.assertEqual(self.execute()[0, 0], 1)
+
+    def test_reject_outcomes_in_score_packet(self):
+        with np.load(self.folder / "scores.npz", allow_pickle=False) as archive:
+            scores = dict(archive)
+        self.spec["scores"] = self.save("extra", **scores, outcomes=np.ones((2, 48)))
+        with self.assertRaisesRegex(ValueError, "Unexpected score fields"):
+            self.execute()
+
     def test_group_and_output_guards(self):
         self.spec.update(
             mode="joint",

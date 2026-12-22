@@ -1,6 +1,8 @@
 # Imperial HPC runbook
 
-The [Imperial job guide](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/getting-started/running-your-first-job/) describes PBS Pro submissions. The [GPU guide](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/gpu-jobs/) and [job sizing guidance](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/job-sizing-guidance/) give the available device names and job sizes. These templates request one node per job. They have been checked locally. A first run on the cluster is still required.
+The [Imperial job guide](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/getting-started/running-your-first-job/) describes PBS Pro submissions. The [GPU guide](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/gpu-jobs/) and [job sizing guidance](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/job-sizing-guidance/) give the available device names and job sizes. The grouped molecular campaign and the two-bank development review have run under PBS. Check the resource settings against your queue before using any template.
+
+For the current checkpoint see [two-bank inference and recovery](review.md). Keep the source revision, reference libraries, fitted weights, input manifests, prediction orders, diagnostics and logs in persistent project storage. Use scratch for replaceable caches, staging and temporary work. Submit intensive work to the scheduler. A submitted job must be able to finish after the submitting client disconnects.
 
 ## Prepare a private workspace
 

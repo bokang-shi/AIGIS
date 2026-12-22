@@ -1,5 +1,7 @@
 # Grouped multiview and protein refits
 
+The six full molecular fits completed on the grouped development cohort. Preserve their manifests alongside the adapted reference. See [benchmark results](../../docs/pre-proteome.md) and [two-bank review and replay](review.md). The protein expansion remains a [proposal](../../docs/proteome-plan.md).
+
 Use the environments and private resource tree in the [Imperial runbook](README.md).
 Run from the repository root. The research commands use this checkout, including
 the top-level research directory. They require NumPy, SciPy, pandas, LightGBM,

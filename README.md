@@ -27,13 +27,18 @@ Both modes use the same six-stage AIGIS architecture, including the broad associ
 
 ## Research status
 
-Architecture v1.0 fixes the six stages and their interfaces. The selected development configuration uses adapted molecular models. Full retraining and independent validation are pending. The human catalogue has 2,637 entries, of which 2,117 were eligible for the matched comparison. [Scoring proteins outside the catalogue](docs/architecture.md#protein-interface-and-expansion) remains experimental.
+Architecture v1.0 fixes the six stages and their interfaces. All six full molecular fits are complete. A [two-bank review](docs/pre-proteome.md) combines their evidence with the adapted models inside stages 4 and 5. The original prediction path remains available. Independent evaluation is pending.
+
+On grouped development data the fitted review raised Independent Prediction MAP@10 from 0.751925 to 0.753735. In Joint Prediction the largest library setting reached 0.791596 against 0.791518 for its strongest previous ranking. Both gains were sensitive to the fitted weights. The most consistent improvements after refitting involved lower-rank admission and smaller query libraries. See the [benchmark and limitations](docs/pre-proteome.md#what-survived-refitting).
+
+The catalogue has 2,637 entries with 2,117 eligible in the matched comparison. The [reviewed human proteome plan](docs/proteome-plan.md) describes future work.
 
 ## Run the research model
 
 The [Independent Prediction interface](src/aigis/phase17/stacked.py) needs a fitted manifest, model weights, reference libraries and measurement histories. The repository supplies source code and configuration definitions. Access to fitted assets and data is separate. The [browser demonstration](https://bokang-shi.github.io/AIGIS/demo/) illustrates the output using synthetic examples.
 
 - [What runs today](docs/architecture.md#what-runs-today) explains the difference between a fresh query and the pooled development result.
+- [Run or replay the review](research/hpc/review.md) covers private fitted assets, the original predictor, storage and recovery.
 - [Implementation map](docs/architecture.md#implementation-map), [candidate schema](docs/protein-candidate-v1.schema.json) and [grouped refit procedure](research/hpc/phase17.md) trace the model from inputs to fitted scores.
 - [Licensing and data access](LICENSING.md) describes the terms for code and external resources.
 

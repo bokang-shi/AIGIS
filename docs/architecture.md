@@ -6,7 +6,7 @@ AIGIS ranks human proteins for a small molecule. It uses the molecule's structur
 
 **Independent Prediction** scores each molecule independently using stored chemical and biological evidence. **Joint Prediction** also shares evidence between related, unlabelled query molecules.
 
-**Research status.** The six stages are frozen. The selected configuration uses adapted molecular models. Full retraining, independent validation and proteome expansion remain open.
+**Research status, 22 December 2026.** The six stages and their interfaces remain frozen. The full molecular refit is complete. The [pre-proteome checkpoint](pre-proteome.md) adds an optional two-bank review inside stages 4 and 5. The diagrams and the original architecture PDF describe the configuration at the freeze. Independent evaluation and [proteome expansion](proteome-plan.md) remain open.
 
 ![Shared six-stage AIGIS architecture for Independent Prediction and Joint Prediction](figures/aigis-architecture.svg)
 
@@ -105,6 +105,12 @@ For the 48 rescored candidates, the first term in utility balances each query's 
 
 Keep the first four post-dose positions. Compare up to three of the lowest-utility remaining selections with the strongest unselected candidates. A challenger must improve utility by **more than 0.46**. Accepted challengers fill vacated positions in descending utility order. The model does not run dose ordering again.
 
+### Two-bank review
+
+The adapted bank still supplies the candidate set. The full bank supplies an additional view of the same molecule. Stage 4 matches the two 48-candidate panels by target ID and uses an explicit availability indicator. Stage 5 refines the ten selected targets. It can promote a supported alternative to first place, then admit at most two challengers at ranks 6–10. Entry and priority stay attached to their original protein in the adapted slate. The final order is authoritative.
+
+Independent Prediction uses one row at a time. Joint Prediction starts with two existing rankings for the supplied library and uses up to 16 neighbours for the optional review. It excludes the same molecule and matching first fingerprints. This neighbourhood is separate from upstream retrieval. The [review rules](pre-proteome.md#how-the-review-works) require no query outcomes.
+
 ## 6. Ranked protein-target output
 
 **Final ordered identifiers and scores → ten distinct ranked proteins per molecule.**
@@ -119,11 +125,11 @@ The selected development result combines predictions from several held-out group
 
 | Route | Status and scope |
 | --- | --- |
-| Independent Prediction | Adapted molecular models supply candidates for admission, dose ordering and lower-rank review. The later 18,324 molecules follow Figure 2 across four held-out groups. The earlier 3,532 use a study-based priority adjustment without paired dose ordering. |
+| Independent Prediction | The reference uses adapted molecular models. The optional review combines both banks on 18,324 later molecules across four outer folds. The earlier 3,532 retain the study-based adjustment without paired dose ordering. |
 | Single-query Python interface | The Python interface takes one SMILES and one fitted manifest. Attach historical retrieval, local measured evidence and the required ranking corrections explicitly. The default constructor alone cannot reproduce the pooled result. |
 | Joint Prediction | Related queries can contribute evidence and nominate extra targets. The result depends on the group of molecules supplied. Fitted ranking rules and candidate counts can differ from Figure 2. |
-| Full molecular refit | The full refit trains new weights from scratch. At the freeze, two of six fits and two of ten prediction groups were complete. Fit three was saved after epoch 1 of 18. Rebuild the remaining predictions and refit downstream scoring before comparing it with the selected model. |
-| Experimental extensions | Primary-target distributions, receptor-conditioned molecular readouts and unseen-protein scoring exist as separate implementations. None is required for the selected Independent Prediction result. |
+| Full molecular refit | Six of six fits completed. Its standalone pooled MAP@10 was 0.751581. The adapted reference scored 0.751925. The review uses the full bank for additional evidence. |
+| Optional components | Latent primary-target distributions contribute to the two-bank review. Receptor-conditioned readouts for unseen proteins remain separate. |
 
 **Molecular fitting.** Four development groups give six distinct pairs of excluded groups. Each adapted fit starts from a historical checkpoint and trains for five epochs with seven historical rows per new training row. For a held-out group, three eligible adapted fits contribute alongside two historical attention-family fits and two chemical-state fits. Six separately adapted ablation fits serve as controls. Nested predictions feed downstream training without using the held group's labels.
 
@@ -196,8 +202,8 @@ The stages describe each component's role. At runtime the broad association and 
 
 **Follow a fresh query.** Follow `aigis.phase17.stacked.Predictor.predict` through `_score` to `Stack.predict`. The manifest supplies donor history, molecular checkpoints and calibration heads. `with_memory` enables historical retrieval and accepts a competition scorer. `with_witness` adds local measured evidence and requires `with_memory`. `with_local` requires `with_witness`. Attaching `Challenge.with_primary` changes the competition objective and is separate from the selected lower-rank review.
 
-**What has been checked.** The fold-zero manifest ran from SMILES to ranked output with historical retrieval, local measured evidence and the selected competition scorer. Local corrections and primary-target variants were checked on saved candidate panels. For new SMILES, the historical score corrections still need to be matched and the resulting ranks verified.
+**What has been checked.** The original fold-zero interface ran from SMILES to ranked output with historical retrieval, local measured evidence and the competition scorer. The new review is enabled explicitly with `with_refinement`. See [verification and recovery](../research/hpc/review.md) for the boundaries of the fresh-query and saved-score checks.
 
-**Trace the selected research result.** The private development scripts use `coupled17.assemble` for the prior update, `joint_policy17.axes` for study contrasts, `balance_test17.run` for the dose-ordered incumbent and exchange, and `endpool17.run` to join the later and earlier cohorts. The selection is the `balance` array of `capture.npz`. The separate `applied_law17` comparisons exercise alternative policies. The private replay and its saved predictions are required to reproduce the pooled result exactly.
+**Trace the development result.** The reference combines a prior update, study contrasts, dose ordering and lower-rank competition. The [review](../src/aigis/phase17/refinement.py) consumes those orders and fitted scores. The [file interface](../research/phase17/review.py) checks the input hashes and can verify the exact ordered output. Pooling also requires the unchanged earlier cohort. Authorised private assets are necessary for numerical reproduction.
 
 See the [predictor implementation](phase15.md), [Joint Prediction](phase16.md), [optional primary-target distribution](phase17-primary-targets.md) and [grouped refit procedure](../research/hpc/phase17.md) for details. [Legacy documentation](legacy.md).
