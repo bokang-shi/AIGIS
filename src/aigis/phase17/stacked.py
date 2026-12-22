@@ -48,6 +48,22 @@ def finish(slate, e, p, dose_solver=None):
     )
 
 
+def _review(slate, e, p, dose_solver, utility, challenger):
+    result = finish(slate, e, p, dose_solver)
+    if utility is None:
+        return result
+    from .competition import exchange
+
+    loc = exchange(result.admission_slots, utility, cost=getattr(challenger, "cost", 0.46))
+    return Ranking(
+        np.take_along_axis(slate.ids, loc, 1),
+        result.before,
+        np.take_along_axis(e, loc, 1),
+        np.take_along_axis(p, loc, 1),
+        loc,
+    )
+
+
 class Stack:
     """A single fitted assessment route. Supply previous broad and general fields in memory."""
 
@@ -115,6 +131,20 @@ class Stack:
             hist, models, learner, device=device, policy=d["policy"], threads=threads
         )
 
+    def _panel(self, batch, graph, language, *, supply=None, neighbors=None):
+        from .ensemble import outputs
+
+        if not isinstance(batch, Candidates):
+            raise TypeError("Expected a Broad-General candidate table")
+        if not np.all(self.history.eligible[batch.t]):
+            raise ValueError("Target outside the shared selection axis")
+        result = outputs(
+            self.models, batch.fp, graph, language, self.history.eligible, self.device
+        )
+        slate = stitched(batch, self.history, neighbors, result, supply=supply)
+        pred = self.calibrator.score(slate, threads=self.threads)
+        return slate, pred
+
     def predict(
         self,
         batch,
@@ -127,17 +157,7 @@ class Stack:
         source=None,
     ):
         """Given pre-pair candidates and frozen ligand vectors, regenerate the full panel."""
-        from .ensemble import outputs
-
-        if not isinstance(batch, Candidates):
-            raise TypeError("Expected a Broad-General candidate table")
-        if not np.all(self.history.eligible[batch.t]):
-            raise ValueError("Target outside the shared selection axis")
-        result = outputs(
-            self.models, batch.fp, graph, language, self.history.eligible, self.device
-        )
-        slate = stitched(batch, self.history, neighbors, result, supply=supply)
-        pred = self.calibrator.score(slate, threads=self.threads)
+        slate, pred = self._panel(batch, graph, language, supply=supply, neighbors=neighbors)
         if self.transfer is not None:
             e, p, utility = self.transfer.compute(
                 slate,
@@ -147,24 +167,7 @@ class Stack:
                 pred,
                 **({} if source is None else {"source": source}),
             )
-            result = finish(slate, e, p, dose_solver)
-            if utility is not None:
-                from .competition import exchange
-
-                challenger = getattr(self.transfer, "challenge", None)
-                loc = exchange(
-                    result.admission_slots,
-                    utility,
-                    cost=getattr(challenger, "cost", 0.46),
-                )
-                return Ranking(
-                    np.take_along_axis(slate.ids, loc, 1),
-                    result.before,
-                    np.take_along_axis(e, loc, 1),
-                    np.take_along_axis(p, loc, 1),
-                    loc,
-                )
-            return result
+            return _review(slate, e, p, dose_solver, utility, getattr(self.transfer, "challenge", None))
         return decide(slate, pred, policy=self.policy, dose_solver=dose_solver)
 
 
@@ -210,6 +213,7 @@ class Predictor:
             self.base = cascade.RankStack(threads, device=self.device, development=True)
             self.manifest = Path(manifest).resolve()
             self.model = Stack.load(manifest, device=self.device, threads=threads)
+            self._refinement = None
         if not np.array_equal(self.axis.both.values, self.model.history.eligible):
             raise ValueError("Wrong nomination catalogue")
 
@@ -225,6 +229,7 @@ class Predictor:
             library,
             challenge=competition,
         )
+        self._refinement = None
         return self
 
     def with_witness(self, directory):
@@ -252,6 +257,18 @@ class Predictor:
             fold=fold,
             threads=self.model.threads,
         )
+        return self
+
+    def with_refinement(self, index, development, library, *, rerank=True):
+        """Enable the two-bank review. Use rerank=False for lower-rank admission alone."""
+        from .panel_review import PanelReview
+
+        self._refinement = PanelReview(self, index, development, library, rerank=rerank)
+        return self
+
+    def without_refinement(self):
+        """Return to the original single-bank predictor without reloading its assets."""
+        self._refinement = None
         return self
 
     def _score(self, smiles):
@@ -282,7 +299,8 @@ class Predictor:
                     self.root, five, ids, score, cohort="23", variant="count", beta=4.5
                 )
 
-            return self.model.predict(
+            scorer = self.model if self._refinement is None else self._refinement
+            return scorer.predict(
                 batch, x.graph, x.text, supply=top14, dose_solver=dose, source=packet[6]
             )
 

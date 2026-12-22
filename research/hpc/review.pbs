@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N aigis-review
+#PBS -l select=1:ncpus=4:mem=12gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+: "${WORK:?Choose a persistent private project root}" "${REVIEW_INDEX:?Set the review JSON path}"
+: "${PBS_JOBID:?Submit this script through PBS}"
+if [[ -n "${AIGIS_SETUP:-}" ]]; then
+    source "$AIGIS_SETUP"
+fi
+cd "${AIGIS_SOURCE:-$WORK/AIGIS}"
+export PYTHONPATH="$PWD/src:$PWD" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export TMPDIR="${AIGIS_SCRATCH:-${EPHEMERAL:?Set a scratch directory}/aigis}/$PBS_JOBID"
+dest="${AIGIS_RESULTS:-$WORK/runs}/$PBS_JOBID"
+mkdir -p "$TMPDIR" "$dest"
+exec > "$dest/review.log" 2>&1
+py="${AIGIS_REVIEW_PYTHON:-$WORK/gpu/bin/python}"
+sha256sum "$REVIEW_INDEX" > "$dest/input.sha256"
+"$py" -B -u -m research.phase17.review "$REVIEW_INDEX" "$dest/ranking.part"
+mv "$dest/ranking.part" "$dest/ranking.npz"
+sha256sum "$dest/ranking.npz" > "$dest/output.sha256"
