@@ -75,7 +75,9 @@ The established balanced extended route also improved, from 0.791332 to 0.791442
 
 ## Verification and interpretation
 
-The public calculation reproduced all 8,978,760 ordered positions from saved scores across one independent and 48 joint comparisons. Recomputing all independent candidate scores from fitted weights on CPU changed 25 of 183,240 positions across 13 queries. All reported recovery, rank and measured-preference metrics were unchanged. Hardware-sensitive near ties make stored scores and output digests important.
+The public calculation reproduced all 8,978,760 ordered positions from saved scores across one independent and 48 joint comparisons. The separate admission-only replay also matched its expected digest. Reloading the fitted candidate models and rescoring all four folds on an NVIDIA L40S reproduced all 183,240 Independent Prediction positions. The largest absolute difference across the nine intermediate score arrays was below 0.000002.
+
+CPU rescoring changed 25 of 183,240 positions across 13 queries. All reported recovery, rank and measured-preference metrics were unchanged. Hardware-sensitive near ties make stored scores and output digests important. These checks start from stored candidate features or scores. They do not reproduce the original training process.
 
 ### What survived refitting
 

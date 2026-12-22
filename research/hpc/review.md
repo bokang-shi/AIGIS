@@ -65,6 +65,10 @@ The [file reader](../phase17/review.py) expects the following [N,48] keys. Prefi
 
 For Joint Prediction, keep the library partition fixed. Splitting one library into arbitrary batches changes its neighbours. The common earlier cohort bypasses the review and is reattached only for the pooled benchmark. No outcome arrays belong in the replay files.
 
+### Recompute a fitted fold
+
+For the recorded weight reload, the fitting environment used Python 3.11, NumPy 1.26.4, PyTorch 2.9.1 and LightGBM 4.6.0. Use the stored held-out candidate features in their original order and match both banks on query ID. Set `torch.set_float32_matmul_precision("high")`, use four threads and score on one L40S in consecutive batches of 256 queries within each fold. Use the final short batch as is. Pass each batch's prior ten identifiers to `Evidence.independent` and compare ordered IDs after restoring the query order. The [benchmark](../../docs/pre-proteome.md#verification-and-interpretation) records the GPU and CPU checks separately.
+
 ## Fresh Independent Prediction
 
 Run this example on an allocated GPU with the [full inference setup](README.md). Each name below is a path from the private asset registry. Use a consistent excluded fold for the two bank manifests, the competition heads and the fitted review. Choose the local fit appropriate for fresh queries. The supported example uses `fold=-1` for the local correction.
