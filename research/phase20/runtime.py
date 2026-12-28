@@ -14,7 +14,9 @@ ACQUISITION = "acquisition-projected"
 ACQUISITION_MANIFEST = "f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f"
 ISOLATED = "acquisition-isolated"
 ISOLATED_MANIFEST = "d424cf57ec592cf299496f7cd221524ae87097713e557a994e7dea90f4a9f360"
-ACQUISITION_ENGINES = (ACQUISITION, ISOLATED)
+TILED = "acquisition-tiled"
+TILED_MANIFEST = "13fa6454a807baafdce5a812ba3b35e176a53077d84529ef8f90a3cccbfbf165"
+ACQUISITION_ENGINES = (ACQUISITION, ISOLATED, TILED)
 POPULATION_ENGINES = ("population", "population-projected", *ACQUISITION_ENGINES)
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -34,16 +36,21 @@ def acquisition(engine=ACQUISITION):
     release = _manifest("acquisition.json", ACQUISITION_MANIFEST)
     if release["base_sha256"] != POPULATION_MANIFEST:
         raise ValueError("Reconstruction requires the approved population encoder.")
-    if engine == ISOLATED:
-        revision = _manifest("isolated.json", ISOLATED_MANIFEST)
-        if revision["parent"] != ACQUISITION_MANIFEST:
+    chain = []
+    if engine in (ISOLATED, TILED):
+        chain.append(("isolated.json", ISOLATED_MANIFEST, ACQUISITION_MANIFEST))
+    if engine == TILED:
+        chain.append(("tiled.json", TILED_MANIFEST, ISOLATED_MANIFEST))
+    if engine not in ACQUISITION_ENGINES:
+        raise ValueError("Unknown acquisition engine.")
+    for filename, pin, parent in chain:
+        revision = _manifest(filename, pin)
+        if revision["parent"] != parent:
             raise ValueError("Mismatched acquisition code.")
         if release["native"].keys() & revision["native"].keys():
             raise ValueError("Replacement of a verified acquisition dependency.")
         release["native"].update(revision["native"])
         release["session"] = revision["service"] + ".Session"
-    elif engine != ACQUISITION:
-        raise ValueError("Unknown acquisition engine.")
     return release
 
 

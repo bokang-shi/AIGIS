@@ -207,14 +207,17 @@ class Contract(unittest.TestCase):
             self.assertFalse(root.exists())
 
     def test_acquisition_service_chain(self):
-        from .runtime import ISOLATED, acquisition
+        from .runtime import ISOLATED, TILED, acquisition
 
         with self.assertRaises(ValueError):
             acquisition("unregistered")
         self.assertEqual(acquisition(ISOLATED)["session"], "acquisition_fields20.Session")
         self.assertEqual(acquisition()["session"], "acquisition_live20.Session")
-        with installation(ISOLATED) as home:
+        self.assertEqual(acquisition(TILED)["session"], "acquisition_tile20.Session")
+        with installation(TILED) as home:
             for caller, callee, field in (
+                ("acquisition_tile20", "acquisition_fields20", "PREVIOUS"),
+                ("acquisition_tile20", "capture_search20", "REFERENCE"),
                 ("acquisition_fields20", "acquisition_reader20", "SOURCE"),
                 ("acquisition_reader20", "acquisition_live20", "SOURCE"),
                 ("acquisition_reader20", "witness_partition20", "READER"),

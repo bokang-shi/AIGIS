@@ -13,6 +13,7 @@ The switches in this note are for a trusted operator comparing research builds. 
 | `population-projected` | Same corrected molecular encoder as `population` | Group deterministic fingerprint work with the corrected encoder and source checks |
 | `acquisition-projected` | Corrected population encoder with complete admission evidence | Rebuild historical donor, ordinal and finite-reference contrasts before ranking |
 | `acquisition-isolated` | Same molecular encoder and admission model | Isolate neural votes and two batch-sensitive chemistry operations, sharing reference projections |
+| `acquisition-tiled` | Same isolated H implementation | Convert each historical donor block once. Multiply each query separately |
 
 Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
@@ -104,15 +105,22 @@ For an operator testing numerical stability, use `--molecular-engine acquisition
 
 A direct comparison on 22 entries localized residual numeric differences to a neural reader and two historical calculations. H evaluates the reader, study-neighbour lookup and finite-reference scoring one molecule at a time. It continues to share the reference bank and grouped fingerprint projections. Joint Prediction still sees the supplied library. In particular, processing a molecule alone is a different Joint Prediction request.
 
-The [private integration receipts](native/evidence/service_isolated.json) cover one signed molecular packet consumed by six CPU profiles. In the two subsequent runs the harness checked every exported rank and protein accession against F, the response status, and all available margins within 0.00001.
+The [private integration receipts](native/evidence/service_isolated.json) cover one signed molecular packet consumed by six CPU profiles. In the three subsequent runs the harness checked every exported rank and protein accession against F, the response status, and all available margins within 0.00001.
 
 | CPU service | Profiles × entries | Ranked positions checked | Elapsed seconds |
 | --- | ---: | ---: | ---: |
 | F, original reference | 6 × 22 | 1,320 reference | 383.33 |
 | F, including sensitivity | 6 × 22 | 1,320 identical | 484.71 |
 | H, including sensitivity | 6 × 22 | 1,320 identical | 691.89 |
+| H, tiled, including sensitivity | 6 × 22 | 1,320 identical | 412.58 |
 
 These elapsed times include the verification harness and profile comparisons. They exclude the earlier encoding pass. The runs had different host conditions and provide no controlled throughput estimate. The comparison is to fresh F on this packet. Agreement with the historical research archive and with other GPU calculations requires separate checks.
+
+#### Reusing converted historical data
+
+For a faster isolated service, use `--molecular-engine acquisition-tiled` at both steps. The [tiled manifest](native/tiled.json) adds a single module to H. In blocks of 8,192 historical rows, convert the stored half precision matrix to single precision once and use a fresh one-row matrix product for every query. Keep the original half precision result boundary. No query contributes to the evaluation of another. As with H, an explicitly requested Joint Prediction is evaluated later on the approved library.
+
+In a separate warm run of the underlying Independent Prediction call, 22 rows took 177.32 seconds with tiling, 466.36 with H and 2,374.27 without the projected kernels. All three produced the same packet digest. Of 94 compared fields, all matched for the original order, reversal and an extension to 54 rows. All 89 comparable Independent fields matched for a singleton. This checks a specific deployment and device. The 4,581-row comparison of F against the historical archive has a different purpose and still shows 16 changed first choices.
 
 ### Optional library sensitivity
 

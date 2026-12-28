@@ -1,0 +1,16 @@
+{
+  "input": "Use the same molecular packet and verified installation as acquisition-isolated.",
+  "method": "acquisition-isolated-blocks",
+  "native": {
+    "acquisition_tile20.py": {
+      "archived_source": "57defee77bd5f4918be4623e5c3cbfd5bffc008151563cbc46a4cc7f52b71603",
+      "bytes": 4405,
+      "sha256": "58611e59dae4a15a24e2181a09f4dabde58d147aeebb65a69051cd31d43bec8b",
+      "terminal_lfs": 1
+    }
+  },
+  "parent": "d424cf57ec592cf299496f7cd221524ae87097713e557a994e7dea90f4a9f360",
+  "purpose": "Reuse conversion of each donor block across rows. Keep every matrix product and score separate.",
+  "service": "acquisition_tile20",
+  "source_change": "Bind PREVIOUS to the packaged single-query implementation."
+}
