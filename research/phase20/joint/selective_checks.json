@@ -1,0 +1,349 @@
+{
+  "archived_orders": false,
+  "cases": {
+    "blocked": {
+      "batch": 1,
+      "blocked": 1,
+      "inputs": 1,
+      "issued": 0,
+      "mode": "Independent Prediction",
+      "objective": "balanced",
+      "response_margins": 0,
+      "seconds": 41.302,
+      "slots": 0,
+      "voters": null
+    },
+    "extended": {
+      "batch": 4,
+      "blocked": 10,
+      "inputs": 26,
+      "issued": 16,
+      "mode": "Joint Prediction",
+      "objective": "balanced",
+      "response_margins": 0,
+      "seconds": 51.111,
+      "slots": 160,
+      "voters": 12
+    },
+    "fallback": {
+      "batch": 1,
+      "blocked": 1,
+      "inputs": 2,
+      "issued": 1,
+      "mode": "Joint Prediction",
+      "objective": "balanced",
+      "response_margins": 0,
+      "seconds": 39.796,
+      "slots": 10,
+      "voters": 1
+    },
+    "joint": {
+      "batch": 16,
+      "blocked": 8,
+      "inputs": 22,
+      "issued": 14,
+      "mode": "Joint Prediction",
+      "objective": "balanced",
+      "response_margins": 140,
+      "seconds": 96.556,
+      "slots": 140,
+      "voters": 12
+    },
+    "main": {
+      "batch": 16,
+      "blocked": 8,
+      "inputs": 22,
+      "issued": 14,
+      "mode": "Independent Prediction",
+      "objective": "balanced",
+      "response_margins": 140,
+      "seconds": 79.786,
+      "slots": 140,
+      "voters": null
+    },
+    "reversed": {
+      "batch": 5,
+      "blocked": 10,
+      "inputs": 26,
+      "issued": 16,
+      "mode": "Independent Prediction",
+      "objective": "balanced",
+      "response_margins": 0,
+      "seconds": 50.31,
+      "slots": 160,
+      "voters": null
+    },
+    "selective": {
+      "batch": 16,
+      "blocked": 8,
+      "inputs": 22,
+      "issued": 14,
+      "mode": "Independent Prediction",
+      "objective": "selective",
+      "response_margins": 140,
+      "search": {
+        "additional": 0,
+        "initial": 639,
+        "kernel": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+        "protected": 3
+      },
+      "seconds": 82.069,
+      "slots": 140,
+      "voters": null
+    },
+    "selective_expanded": {
+      "batch": 7,
+      "blocked": 10,
+      "inputs": 26,
+      "issued": 16,
+      "mode": "Independent Prediction",
+      "objective": "selective",
+      "response_margins": 0,
+      "search": {
+        "additional": 0,
+        "initial": 734,
+        "kernel": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+        "protected": 3
+      },
+      "seconds": 53.143,
+      "slots": 160,
+      "voters": null
+    },
+    "selective_one": {
+      "batch": 1,
+      "blocked": 0,
+      "inputs": 1,
+      "issued": 1,
+      "mode": "Independent Prediction",
+      "objective": "selective",
+      "response_margins": 0,
+      "search": {
+        "additional": 0,
+        "initial": 45,
+        "kernel": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+        "protected": 3
+      },
+      "seconds": 41.956,
+      "slots": 10,
+      "voters": null
+    },
+    "singleton": {
+      "batch": 1,
+      "blocked": 0,
+      "inputs": 1,
+      "issued": 1,
+      "mode": "Independent Prediction",
+      "objective": "balanced",
+      "response_margins": 0,
+      "seconds": 43.182,
+      "slots": 10,
+      "voters": null
+    }
+  },
+  "changes": 14,
+  "evaluation": {
+    "checker": "fd27d66340ee997475c076776728928432f2ffd98bbd219cf5c04b97f2028276",
+    "ledger": [
+      {
+        "active1": 8607,
+        "active10": 13723,
+        "hit1": 0.5882714783678491,
+        "map10": 0.6399890396471776,
+        "order": "protein",
+        "positive": 14631,
+        "recall10": 0.767730292171547,
+        "total": 18323,
+        "weak1": 1340,
+        "weak10": 6714
+      },
+      {
+        "active1": 8607,
+        "active10": 13728,
+        "hit1": 0.5882714783678491,
+        "map10": 0.6401254181150585,
+        "order": "screened",
+        "positive": 14631,
+        "recall10": 0.7674426608863762,
+        "total": 18323,
+        "weak1": 1340,
+        "weak10": 6414
+      },
+      {
+        "active1": 8607,
+        "active10": 13728,
+        "hit1": 0.5882714783678491,
+        "map10": 0.6401254181150585,
+        "order": "exact",
+        "positive": 14631,
+        "recall10": 0.7674426608863762,
+        "total": 18323,
+        "weak1": 1340,
+        "weak10": 6414
+      }
+    ],
+    "paired": [
+      {
+        "base": "protein",
+        "cases_changed": 944,
+        "delta": 0.00013637846788105046,
+        "groups": 1050,
+        "high": 0.0008876105272883578,
+        "low": -0.0006148535915262569,
+        "metric": "map10"
+      },
+      {
+        "base": "protein",
+        "cases_changed": 220,
+        "delta": 0.00027288107842602196,
+        "groups": 1322,
+        "high": 0.003877848782069906,
+        "low": -0.0033320866252178625,
+        "metric": "active10"
+      },
+      {
+        "base": "protein",
+        "cases_changed": 447,
+        "delta": -0.016372864705561315,
+        "groups": 1322,
+        "high": -0.007968051998991206,
+        "low": -0.024777677412131424,
+        "metric": "weak10"
+      },
+      {
+        "base": "screened",
+        "cases_changed": 0,
+        "delta": 0.0,
+        "groups": 1050,
+        "high": 0.0,
+        "low": 0.0,
+        "metric": "map10"
+      },
+      {
+        "base": "screened",
+        "cases_changed": 0,
+        "delta": 0.0,
+        "groups": 1322,
+        "high": 0.0,
+        "low": 0.0,
+        "metric": "active10"
+      },
+      {
+        "base": "screened",
+        "cases_changed": 0,
+        "delta": 0.0,
+        "groups": 1322,
+        "high": 0.0,
+        "low": 0.0,
+        "metric": "weak10"
+      }
+    ],
+    "previous": "9bfbc080f2749ea055f19f3f74501ae2a825e444a9c76e6b24504285d73e4816",
+    "rows": 3,
+    "slots": 7,
+    "source": "93195ce7bab097341f9f7a36999c49d37ec4020a648854cc3aa37dec4b4f1b19"
+  },
+  "evaluation_sha256": "86256acdb16cfef1e3696ac8dc446863bd3892b2a62330f5c940018505accbd8",
+  "first": 11,
+  "labels": false,
+  "old_verified": 7,
+  "omitted_roles": {
+    "checker": "487ff1486002fba2eb728a601bd84e6f3c31a2e4c6572a2e213ea5d2adc109fb",
+    "comparisons": [
+      {
+        "additional": 8,
+        "checked_slots": 45810,
+        "complete_scans": 33872,
+        "first_three_matches": 13743,
+        "lists_differing": 0,
+        "omitted": 0,
+        "positions_differing": 0,
+        "primary": 204892,
+        "rows": 4581
+      },
+      {
+        "additional": 0,
+        "checked_slots": 45820,
+        "complete_scans": 33872,
+        "first_three_matches": 13746,
+        "lists_differing": 0,
+        "omitted": 1,
+        "positions_differing": 0,
+        "primary": 197697,
+        "rows": 4582
+      },
+      {
+        "additional": 0,
+        "checked_slots": 45800,
+        "complete_scans": 33872,
+        "first_three_matches": 13740,
+        "lists_differing": 0,
+        "omitted": 2,
+        "positions_differing": 0,
+        "primary": 199936,
+        "rows": 4580
+      },
+      {
+        "additional": 561,
+        "checked_slots": 45800,
+        "complete_scans": 33872,
+        "first_three_matches": 13740,
+        "lists_differing": 3,
+        "omitted": 3,
+        "positions_differing": 7,
+        "primary": 201858,
+        "rows": 4580
+      }
+    ],
+    "labels": false,
+    "orders": {
+      "0": "ee2d91e5efe7a6c70ed7a40f78d3ab5feab54e8dc82292a957df697a84972caa",
+      "1": "6de399bf4ad50801ee2e70b8203adb5520ccf8aca6d4daa1da3304bbf628cb06",
+      "2": "927015bdb828252bf4030b04b8a9087b9e6bb6f7c80b0981cbeb18fa72b609c6",
+      "3": "eecc39b983dea0f1ce482feec036b5d76494891264c9f6c551a9111e4a3f7172"
+    },
+    "receivers": 18323,
+    "registered": "9bfbc080f2749ea055f19f3f74501ae2a825e444a9c76e6b24504285d73e4816"
+  },
+  "program": "62a3fb60c6cffdda94b1cbcb862c8f786237c5cafff425e18ec61a1f7cd4314c",
+  "selective_changes": 14,
+  "sources": {
+    "research/phase19/response/__init__.py": "1ecc904749c15b7ca624a439486808c6427ecc9adef0407774ed54aa02063554",
+    "research/phase19/response/chemistry.py": "7f22127352ee3a264300df60e7a5217627242777cae6eb67427b57952ca2f544",
+    "research/phase19/response/model.py": "1c7ad4a7ec84f2d7592f10df7662b3167bd4c6fc67a9fe81d32e2ae5582e1b00",
+    "research/phase19/response/weights.json": "43de6c092ffb503a471157128df5e12c4c0627743de1d0a9f9e59ad177411b74",
+    "research/phase20/__main__.py": "fc1a4135107ea759249565fb529813c7fdd25c671e77c74caa30753bac859aa0",
+    "research/phase20/backends.py": "dcc359d625ac1e852224f729f3b4e311697e39736035997b15deeeb3976f680b",
+    "research/phase20/closest20.cpp": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+    "research/phase20/direct.py": "c824ec736bdb102b1ff680e3e42e648f5c906f9d8d26d33a5293b51d6e829839",
+    "research/phase20/extensions.py": "b0870669d218ad25af81e081905356d0c6781588a1a9f5303c91cee2341c577a",
+    "research/phase20/interface.py": "9f4b8e63478b19cd6f99db26903b95b1d86d0de43e6e894cdfa120c39a9ce7a6",
+    "research/phase20/joint/ballot_fields20.py": "d4267f02834ec348f2b26622b863e6f81eb8ce107b1c1f2348827fd1bf9cf19f",
+    "research/phase20/joint/ballot_live20.py": "05e818128c2d8ca18e8c2dde673fb8e3725c9e1621248b96e7a71936330bd5c7",
+    "research/phase20/joint/ballot_rank20.py": "da078d91eb8dd4f524cc20f14b7bfab951ffbd19f8d7c3babdee86c169c247d6",
+    "research/phase20/joint/check.py": "ffe2554a8da733651a4f84e1b23f7c886d9f193446f69fc119a70ecf45488c41",
+    "research/phase20/joint/conditional_control20.py": "5a92e650845f13c060df6f2b09100fa97e282309afe62047607a209e22055df1",
+    "research/phase20/joint/conditional_geometry20.cpp": "85aa134546e9701529c0ce5370e230c9ec63f092843d6b77f0dd49227f66608e",
+    "research/phase20/joint/conditional_geometry20.py": "8f46aae6c4143505352a8de47138b2d45022924fc0f20126db5c538b73de6b55",
+    "research/phase20/joint/context_kernel20.cpp": "9cfa5dce5eca92e2aa41e821ff920ecaace02503964bd56b91c0f77c18855c17",
+    "research/phase20/joint/context_kernel20.py": "2e734a4585ade05597d78285564e3db21670bb2e607ed8ae911077cdd2755a1e",
+    "research/phase20/joint/forecast_service20.py": "e0585b4df6c0fbb26c725f54a5664f8e270072d35f360a9c1da62d33aec02521",
+    "research/phase20/joint/full_vote20.py": "bb12677e569d32f3a2bac1248ad14a14625908333beb5d45c884aaaef5105b11",
+    "research/phase20/joint/library_graph19.py": "05d4fb1281ac6a1591f293f7376c02e85dcb65b2e8c8e95feb6d2f1ca23185de",
+    "research/phase20/joint/manifest.json": "0360cc8a1dcdad64ca7c250e0cdda352cdc4b9d9b32c261dbbf3c7fa6b901b21",
+    "research/phase20/joint/pair_service20.py": "c6c512408bc7426b6231b5b77589696a1f191846c0422f3cc4b09b2363aab8e4",
+    "research/phase20/joint/peer_interest20.py": "f6fad75df82c93de0babbde3fd73e35752308eff838a62be8548ab2d4f36cb62",
+    "research/phase20/joint/peer_weight20.py": "2e0d4b87eba93dc7c6d3cf6e8babd53e10a539e8c5eca664b6fc9f48288fd1fb",
+    "research/phase20/joint/roster20.py": "959881b089cb03deabee730a573ebcd32f9ab75bd734212b490caaf420a3acc2",
+    "research/phase20/joint/shared_target20.py": "c887511e88b52d5948cc56612a85679d900fc10ee0b553b8b3cbe85a6bd5e4e9",
+    "research/phase20/molecules.py": "42c96ace4dce92b7754241a8a9f2dddf18eb8636eb5c990cc5cb09a1d010ed7b",
+    "research/phase20/priority.py": "75b7a87a6da4c212044379cbb59f4233e07be77875a3612d86aa4969acaa9328",
+    "research/phase20/response/__init__.py": "b63870191df1a5c555806827edf845522c5e7f1bd0d05c971acc5e0e15cd5c35",
+    "research/phase20/response/model.py": "c0b7f9bcbee374820ac3a0e07717e8539f80dc7af6737de90096e5f134aaf9cd",
+    "research/phase20/response/weights.json": "e13b239ed4c4dea1d23b15a72b9f05ff7d78fc8b9ca51ff5ba31ac0f613fee75",
+    "research/phase20/reviewed.py": "3b2b12d500467a1df3a1618c0fd5866d877a14c8ed28d6d98a5397fe109244e1",
+    "research/phase20/runtime.py": "743afb92532bb673987a58a727013a45e2035319a2b8029a085f0cc439a1c3d4",
+    "research/phase20/selectivity.py": "b005814c82acdce2b19554d22dfa49a4bf8316dcd6728d85195cfed7152bf6a5"
+  },
+  "supplied_flags": false,
+  "verification": "a1a8d53d43c7e92557e71b40869f49583eccb63dd3208d97154a656cec64c7d8"
+}

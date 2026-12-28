@@ -21,10 +21,31 @@ GUARD = "9af0a88f7f5147def0729f7f37cc22bac85df1b156ac22b1f566f5795160c77c"
 SCHEMA = "aigis-research-direct-20.1"
 
 
+class DirectRequest(Request):
+    """Make the extra objective available only to this explicit private route."""
+    @property
+    def route(self):
+        if self.objective == "selective":
+            return "historical_neighbours"
+        return super().route
+
+    @classmethod
+    def parse(cls, payload: dict, *, chemistry_python=None):
+        if type(payload) is not dict or payload.get("objective") != "selective":
+            return super().parse(payload, chemistry_python=chemistry_python)
+        if payload.get("mode") != INDEPENDENT or payload.get("coverage") != "established":
+            raise ValueError("Selective molecular ordering requires established Independent Prediction.")
+        normal = super().parse(dict(payload, objective="balanced"), chemistry_python=chemistry_python)
+        return replace(normal, objective="selective", raw_sha256=digest(encode(payload)))
+
+
 def check_profile(request: Request):
+    if (request.coverage == "established" and request.mode == INDEPENDENT
+            and request.objective == "selective" and isinstance(request, DirectRequest)):
+        return
     if (request.coverage != "established" or request.objective != "balanced"
             or request.mode not in (INDEPENDENT, JOINT)):
-        raise ValueError("This research route supports only balanced established ranking.")
+        raise ValueError("This research route supports balanced established ranking or a selective molecular order.")
 
 
 def axis(path: Path, order):
@@ -119,6 +140,8 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
     joint = req.mode == JOINT
     effective = joint and stamp["voters"] > 1
     action = "shared_reports" if effective else "individual_protein"
+    if req.objective == "selective":
+        action = "historical_neighbours"
     rows = []
     for key, order in zip(issued.ids, orders, strict=True):
         rows.append(dict(query_id=key, identity_alert=False, applied=action,
@@ -165,10 +188,18 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
         f = molecule.offer(fp, raw, neutral, approved, role="mean", batch=batch)
         if (f.use & ~approved).any() or not np.array_equal(f.positions, np.flatnonzero(f.use)):
             raise ValueError("Invalid identity decisions.")
-        order, voters = [], 0
+        order, voters, audit = [], 0, None
         if len(f.positions):
             scores = app.origin.controls.direct(f.head, f.names, f.posterior)["protein"]
             order = f.axis[app.origin.controls.propose(scores)]
+            if request.objective == "selective":
+                from .selectivity import Neighbours, KERNEL
+                engine = Neighbours(molecule.scanner.sc)
+                idx, audit = engine.rank(f.fp, f.posterior, f.names)
+                audit.update(kernel=KERNEL, protected=3)
+                chosen = f.axis[idx]
+                np.testing.assert_array_equal(chosen[:, :3], order[:, :3])
+                order = chosen
             if joint:
                 comparison = library.apply(f)
                 np.testing.assert_array_equal(comparison.orders["molecular"], order)
@@ -177,6 +208,8 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
                     molecular=app.FORECAST, shared=app.BINDING if joint else None,
                     voters=voters if joint else None, role="mean", submitted=request.size,
                     approved=len(f.positions), procedure="direct-protein-v1")
+    if request.objective == "selective":
+        evidence.update(procedure="direct-selective-v1", search=audit)
     return deliver_rows(request, f.positions, order, names, evidence, scorer)
 
 
@@ -193,7 +226,7 @@ def main():
     parser.add_argument("--response-python")
     parser.add_argument("--response-config", type=Path)
     args = parser.parse_args()
-    request = Request.parse(checked_json(args.request.read_bytes()))
+    request = DirectRequest.parse(checked_json(args.request.read_bytes()))
     check_profile(request)
     worker = ResponseWorker(args.response_python, args.response_config) if request.response else None
     result = predict(request, args.mapping, threads=args.threads, batch=args.batch, scorer=worker)
