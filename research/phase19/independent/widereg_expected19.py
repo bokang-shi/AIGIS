@@ -1,0 +1,77 @@
+"""Role proof and order hashes. No measurements."""
+SERVICE="96c959e24e5def9258a48e16b8d23b4fa9cbe04636c004ab12b7317461a3f8c5"
+CHOICES='bb05cef6ec4b1d619a8bc7b8274e8a4d466bd8f0b5456da58e3cd7bf70be35a3'
+EXPECTED={
+ "112": {
+  "identities": "accf949c09ff35cbad580fcc5fdec0fe25c6dbfc5c66534b0734f231cd016f7d",
+  "orders": {
+   "admit_true": "b66376bba8c6a9fcb9e7867e4efe9c005b045e7dd167d19fc5932b987d257313",
+   "alternative_as_is": "05c3d4dd53b1c799bcca46fe3b5fdd6b773abea3185f9070c569fe654858f7cd",
+   "alternative_as_is_admitted": "059f45cdbb65590bc506b6a6189ac829b401b11050fda217157a859617119696",
+   "alternative_as_is_native": "44f5bb8ed78e2e00302850d4edd062f219039ffea9e20b7ebfd27cd553dd6125",
+   "alternative_dominance": "05c3d4dd53b1c799bcca46fe3b5fdd6b773abea3185f9070c569fe654858f7cd",
+   "alternative_dominance_admitted": "059f45cdbb65590bc506b6a6189ac829b401b11050fda217157a859617119696",
+   "alternative_dominance_native": "44f5bb8ed78e2e00302850d4edd062f219039ffea9e20b7ebfd27cd553dd6125",
+   "graph": "acd3b143d8c8b6713ef024097869c4f324f5e28de129ecc0b12061f0e444b62f",
+   "graph_admitted__guarded": "baab4cb100d73319c10d0761cd85829128b1c99889e39fee403f8cfe10c7afd5",
+   "graph_native__guarded": "f8ac843677202c93e8dd56d3ba275e41a07ec8eab110d216e25d77f92ada994c",
+   "neutral_as_is": "2a1fc98687ae6e1a1e40ab82352810db56accb99d430c9b67562151e37790994",
+   "neutral_as_is_admitted": "c37e4144a60564497e10e5b98bf2434e0f1a097ffc311e1dd11a62a34a425aec",
+   "neutral_as_is_native": "b93786a3aebb04a4185baec32520b9900636767f32853ed407be5e44df87f120",
+   "neutral_dominance": "2f27b9f1e7366932477445c39129b65d191ec6d51dcf8f6554299ff4982d824d",
+   "neutral_dominance_admitted": "22a6f4e4bf4519ff6389dfb7e74f98e101e0968996d15aa4d27770cca42350e1",
+   "neutral_dominance_native": "af02a49c089a4289a0bd4bd7ff4ee16c49c6f41d56406e56aa9b90fe912aae60",
+   "paired_distant": "907f6fcdba1b6831b4467d6d7b8feec8dd68661802a8c2e1cbdfa48962ecced5",
+   "paired_dominated_admitted": "883451d8a378619a71561e133b7252f1729bf3ecd8b0c972f879e8e71d40e56a",
+   "paired_dominated_native": "fd35a7ed32672e6d82de4f0c6f1d105c1dec05cecbad9a3081d9b93be633539f",
+   "permuted_as_is": "6511491f635772a9de0132e5e427580307c0565d0b3a924b40b5adb6a380c497",
+   "permuted_as_is_admitted": "7759d84ab86b4cf09f585e2be5fe3201b3bc43e8a2502cd99084d97e3043de0a",
+   "permuted_as_is_native": "aaba08fbc9bc632c54677b535fa4771f09ac365277697c666277127756da4d8d",
+   "permuted_dominance": "024ebae661263f1592616e5876c2345d4aeada2ddfe378fb961df9f182bee284",
+   "permuted_dominance_admitted": "775fd7bc5e2bccd76b17fe6cf0fe573d04cad2c748d527a2ace549c66576abd1",
+   "permuted_dominance_native": "f6d2ba77bfb27365b65c2cbe74f38f2d9122b99ef92da1d6a43cc837fc9b04b2",
+   "registered_as_is": "32126c461492271cb9be6da4c95d42f0dae78de984d4be4405e0bf2538c0e0ff",
+   "registered_as_is_admitted": "9188fb3990de311d3e7718d5c57ff0965a209d77c6b8f75a6ee9dc6892fcbec9",
+   "registered_as_is_native": "b231aee42d093cd38ccd408fcb80f422ac5b217b83b5c1abd2ec5e8daeac9817",
+   "registered_dominance": "d694aeb64c886686a03fe93587057f7b3fdc5aa3cbd86637a9d7f9dcf61b7692",
+   "registered_dominance_admitted": "1c6dd70d74dde54444b7ef593c22531b00e926b89e40df4647f90cd79040a7f1",
+   "registered_dominance_native": "c1bef408bc5803022c5b64d05af19d74a50b841461b9d825f1f1cc724288bd7d"
+  }
+ },
+ "54": {
+  "identities": "c4e19e861ea33be1df64a180fde0d5be66ced2e442e028d922978d89084301df",
+  "orders": {
+   "admit_true": "fb6215446cdb95d9d4ec266b0e01ea168bed120d0f47344d4f5eafdcebb98ee9",
+   "alternative_as_is": "0432e7007ef529af9ef5d57dddec10411f2add3a005dce0e6f6fd823cca456b6",
+   "alternative_as_is_admitted": "f3e032cde6b4d67d33b8dd728cb2c36eedb4a06ee78256720b420ba4cf8cbd4b",
+   "alternative_as_is_native": "5b2890a47318921004aa6b4b92682dccc2c689dc596e4224d4245b1c95d71e6f",
+   "alternative_dominance": "0432e7007ef529af9ef5d57dddec10411f2add3a005dce0e6f6fd823cca456b6",
+   "alternative_dominance_admitted": "f3e032cde6b4d67d33b8dd728cb2c36eedb4a06ee78256720b420ba4cf8cbd4b",
+   "alternative_dominance_native": "5b2890a47318921004aa6b4b92682dccc2c689dc596e4224d4245b1c95d71e6f",
+   "graph": "3ae1945854a34ab1910ca7dab6074274597863b7cd86b03c1d73d6a81955478a",
+   "graph_admitted__guarded": "3d3c099efe631efc4117d102679c85780af0ee3ef79a753056124bf0a6554ecf",
+   "graph_native__guarded": "948e14ca57dff72da4f98050bf1b91ed8cd6e394d5522efdd931240256cd727a",
+   "neutral_as_is": "309afa1e9c4775a9b7d494c7eb7030403a2a4f74a3626a3064ec76cd1aef69d1",
+   "neutral_as_is_admitted": "9e3f2e6fff8130435eee6c3345fa427ef8ed1958a67673139bb22f654dc1859d",
+   "neutral_as_is_native": "0829211476b88bb48a58ba0ea7dcf738056ecf37bcceef0e42b9041255384cdd",
+   "neutral_dominance": "309afa1e9c4775a9b7d494c7eb7030403a2a4f74a3626a3064ec76cd1aef69d1",
+   "neutral_dominance_admitted": "9e3f2e6fff8130435eee6c3345fa427ef8ed1958a67673139bb22f654dc1859d",
+   "neutral_dominance_native": "0829211476b88bb48a58ba0ea7dcf738056ecf37bcceef0e42b9041255384cdd",
+   "paired_distant": "3d77eda1aed9396988498c47104f6a934becbabb19e26f232164ab616b290ba6",
+   "paired_dominated_admitted": "eb7b3053b2f7436d19bbe236042fdc5c73220f1ac33732eca5cdd0c568e7770c",
+   "paired_dominated_native": "6d7d957096a57242eb66a22ce72b950eda2464fb2d14dd473cb48b1ac4489cd1",
+   "permuted_as_is": "caf84594f5aed50c67a7b14213db3a6e3536589a9f3cf4c6fa60d968b774a319",
+   "permuted_as_is_admitted": "b40de8dea7795dcff238abc5add89d71cde37cad953d61e96804feb048f477a1",
+   "permuted_as_is_native": "d62c3d063ed18f6fdb4a12549fd51e74724275380492b8bdd936120b47a5686d",
+   "permuted_dominance": "caf84594f5aed50c67a7b14213db3a6e3536589a9f3cf4c6fa60d968b774a319",
+   "permuted_dominance_admitted": "b40de8dea7795dcff238abc5add89d71cde37cad953d61e96804feb048f477a1",
+   "permuted_dominance_native": "d62c3d063ed18f6fdb4a12549fd51e74724275380492b8bdd936120b47a5686d",
+   "registered_as_is": "fa42563aee3a05e98b542a3cb9c2c7cef346a3187ceb1eed8974b18034a7a881",
+   "registered_as_is_admitted": "0a5c440cfc1a28f01e18e319b3e1ebaf33d6887f3471cce9a5eaf2e855e4b892",
+   "registered_as_is_native": "7ec72b33c3dbae9fba6c2f76374d1f6466fbab64f2e6699292cd4b12a2410d74",
+   "registered_dominance": "fa42563aee3a05e98b542a3cb9c2c7cef346a3187ceb1eed8974b18034a7a881",
+   "registered_dominance_admitted": "0a5c440cfc1a28f01e18e319b3e1ebaf33d6887f3471cce9a5eaf2e855e4b892",
+   "registered_dominance_native": "7ec72b33c3dbae9fba6c2f76374d1f6466fbab64f2e6699292cd4b12a2410d74"
+  }
+ }
+}

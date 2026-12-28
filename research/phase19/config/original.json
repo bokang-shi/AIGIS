@@ -1,0 +1,64 @@
+{
+  "benchmark_sha256": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+  "independent": {
+    "registered_dominance": {
+      "active": 19564,
+      "active_first": 13375,
+      "map10": 0.7692051507844784,
+      "order_sha256": "884c807c675154c98a958059db190f05e45c89a7280b88a2271c92351d2eff81",
+      "weak": 7879,
+      "weak_first": 1466
+    },
+    "registered_dominance_admitted": {
+      "active": 19548,
+      "active_first": 13375,
+      "map10": 0.7690952995787093,
+      "order_sha256": "1038c8d065bb12f8fbadd2b7cfef186db85ca102070375f05555f79f079996d3",
+      "weak": 7662,
+      "weak_first": 1466
+    },
+    "registered_dominance_native": {
+      "active": 19533,
+      "active_first": 13375,
+      "map10": 0.769004041097779,
+      "order_sha256": "c22f0c1e0639ed4fe6617db4e496c0b1bd0c85670b0850b14bed70c8c2c00401",
+      "weak": 7548,
+      "weak_first": 1466
+    }
+  },
+  "input_sha256": {
+    "independent/widereg/live/cpu.npz": "a63e621aca3a88c1942446b82141a90f9c59bb43d27da5aa8bbd6498987ec693",
+    "joint/ballot/early.npz": "e6278c79e227bf67ffcdcdcebe47775fd7fb2beddb9f609f026f4508b3970fac",
+    "joint/ballot/later.npz": "77a3e73758eb90738d74421162fee00725faa9b746abc34900b2c7b36769bd2f",
+    "joint/ballot_renewal/paired/part0.npz": "efc775fd7291719a7b8dcf1263b0eb179161bd97e5406213f83aab9f66f6cf80",
+    "joint/ballot_renewal/paired/part1.npz": "133261023ef2b6e20375a498b5e69ce665bf82424894a7104479e1a2f09038d1",
+    "joint/ballot_renewal/paired/part2.npz": "e1496b8e7346b89c703352fd66f93005b64c4d62d141532bd4983b8e0a716251",
+    "joint/ballot_renewal/paired/part3.npz": "bc8c8b4a8e663f1966cf7ef24941a9d4e1539b90af0239d87f329ac582ac853c"
+  },
+  "joint": {
+    "confirmed_prefix": {
+      "active": 20222,
+      "active_first": 14311,
+      "map10": 0.8103128014063319,
+      "order_sha256": "e469ca873dbdcf3af2912d47638d770728a0b9d43c36af8638536c4f8b4c2793",
+      "weak": 8543,
+      "weak_first": 1642
+    },
+    "old_union": {
+      "active": 20219,
+      "active_first": 14315,
+      "map10": 0.810448878611199,
+      "order_sha256": "ba1ab03e543bdd7324e1e9c00e66177cfe309aea5fb5b180f8c57fc8c483f750",
+      "weak": 8540,
+      "weak_first": 1673
+    },
+    "previous_prefix": {
+      "active": 20222,
+      "active_first": 14301,
+      "map10": 0.8100100046655259,
+      "order_sha256": "5e274878be0e19be83f2fb290198d7c4dbc48109ec5dc41d9759418b681dd7b8",
+      "weak": 8543,
+      "weak_first": 1642
+    }
+  }
+}
