@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="702" viewBox="0 0 1060 702" role="img" aria-labelledby="title description">
+<title id="title">Temporal protein effects depend on model training</title>
+<desc id="description">The same 1,593 supported targets compete for each of 21,395 eligible later queries across four studies. Aligned model minus the stated comparator. MAP@10 uses 17,810 positive queries in 258 groups.
+Intervals resample groups within the same 2025 window. They condition on the fitted seeds and study design.</desc>
+<rect width="1060" height="702" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="33" fill="#007366" font-weight="700" font-size="14" text-anchor="start">AIGIS     /     DEVELOPMENT EVIDENCE</text>
+<text x="30" y="70" fill="#132E42" font-weight="700" font-size="28" text-anchor="start">Temporal protein effects depend on model training</text>
+<text x="30" y="99" fill="#456279" font-weight="400" font-size="17" text-anchor="start">The same 1,593 supported targets compete for each of 21,395 eligible later queries across four studies.</text>
+<text x="30" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="start">Fit and comparator</text>
+<text x="305" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Seeds</text>
+<text x="559.0" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="middle">Paired change in MAP@10</text>
+<text x="1028" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Change  [95% interval]</text>
+<rect x="20" y="144" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="254" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="364" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="474" width="1020" height="55" fill="#F4F8F9"/>
+<line x1="352.0" y1="144" x2="352.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="352.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.12</text>
+<line x1="403.75" y1="144" x2="403.75" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="403.75" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.1</text>
+<line x1="455.5" y1="144" x2="455.5" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="455.5" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.08</text>
+<line x1="507.25" y1="144" x2="507.25" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="507.25" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.06</text>
+<line x1="559.0" y1="144" x2="559.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="559.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.04</text>
+<line x1="610.75" y1="144" x2="610.75" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="610.75" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.02</text>
+<line x1="662.5" y1="144" x2="662.5" y2="584" stroke="#456279" stroke-width="1.8"/>
+<text x="662.5" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="714.25" y1="144" x2="714.25" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="714.25" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.02</text>
+<line x1="766.0" y1="144" x2="766.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="766.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.04</text>
+<text x="30" y="177" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Dense · chemistry</text>
+<text x="305" y="177" fill="#456279" font-weight="400" font-size="16" text-anchor="end">3</text>
+<line x1="467.38" y1="172" x2="692.6" y2="172" stroke="#365C99" stroke-width="3"/>
+<line x1="467.38" y1="167" x2="467.38" y2="177" stroke="#365C99" stroke-width="2"/>
+<line x1="692.6" y1="167" x2="692.6" y2="177" stroke="#365C99" stroke-width="2"/>
+<circle cx="590.67" cy="172" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="177" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">−0.0278  [−0.0754, +0.0116]</text>
+<text x="30" y="232" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Dense · reassigned</text>
+<text x="305" y="232" fill="#456279" font-weight="400" font-size="16" text-anchor="end">3</text>
+<line x1="393.01" y1="227" x2="634.97" y2="227" stroke="#AC471A" stroke-width="3"/>
+<line x1="393.01" y1="222" x2="393.01" y2="232" stroke="#AC471A" stroke-width="2"/>
+<line x1="634.97" y1="222" x2="634.97" y2="232" stroke="#AC471A" stroke-width="2"/>
+<circle cx="523.63" cy="227" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="232" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">−0.0537  [−0.1042, −0.0106]</text>
+<text x="30" y="287" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Anchored · chemistry</text>
+<text x="305" y="287" fill="#456279" font-weight="400" font-size="16" text-anchor="end">3</text>
+<line x1="668.15" y1="282" x2="751.6" y2="282" stroke="#007366" stroke-width="3"/>
+<line x1="668.15" y1="277" x2="668.15" y2="287" stroke="#007366" stroke-width="2"/>
+<line x1="751.6" y1="277" x2="751.6" y2="287" stroke="#007366" stroke-width="2"/>
+<circle cx="706.88" cy="282" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="287" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0172  [+0.0022, +0.0344]</text>
+<text x="30" y="342" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Anchored · reassigned</text>
+<text x="305" y="342" fill="#456279" font-weight="400" font-size="16" text-anchor="end">3</text>
+<line x1="672.73" y1="337" x2="760.55" y2="337" stroke="#007366" stroke-width="3"/>
+<line x1="672.73" y1="332" x2="672.73" y2="342" stroke="#007366" stroke-width="2"/>
+<line x1="760.55" y1="332" x2="760.55" y2="342" stroke="#007366" stroke-width="2"/>
+<circle cx="714.11" cy="337" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="342" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0199  [+0.0040, +0.0379]</text>
+<text x="30" y="397" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Repeat · chemistry</text>
+<text x="305" y="397" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5</text>
+<line x1="646.48" y1="392" x2="719.38" y2="392" stroke="#365C99" stroke-width="3"/>
+<line x1="646.48" y1="387" x2="646.48" y2="397" stroke="#365C99" stroke-width="2"/>
+<line x1="719.38" y1="387" x2="719.38" y2="397" stroke="#365C99" stroke-width="2"/>
+<circle cx="680.44" cy="392" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="397" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0069  [−0.0062, +0.0220]</text>
+<text x="30" y="452" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Repeat · reassigned</text>
+<text x="305" y="452" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5</text>
+<line x1="657.59" y1="447" x2="712.57" y2="447" stroke="#365C99" stroke-width="3"/>
+<line x1="657.59" y1="442" x2="657.59" y2="452" stroke="#365C99" stroke-width="2"/>
+<line x1="712.57" y1="442" x2="712.57" y2="452" stroke="#365C99" stroke-width="2"/>
+<circle cx="683.68" cy="447" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="452" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0082  [−0.0019, +0.0194]</text>
+<text x="30" y="507" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Penalty · chemistry</text>
+<text x="305" y="507" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5</text>
+<line x1="660.35" y1="502" x2="717.14" y2="502" stroke="#365C99" stroke-width="3"/>
+<line x1="660.35" y1="497" x2="660.35" y2="507" stroke="#365C99" stroke-width="2"/>
+<line x1="717.14" y1="497" x2="717.14" y2="507" stroke="#365C99" stroke-width="2"/>
+<circle cx="685.69" cy="502" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="507" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0090  [−0.0008, +0.0211]</text>
+<text x="30" y="562" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Penalty · reassigned</text>
+<text x="305" y="562" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5</text>
+<line x1="669.05" y1="557" x2="724.32" y2="557" stroke="#007366" stroke-width="3"/>
+<line x1="669.05" y1="552" x2="669.05" y2="562" stroke="#007366" stroke-width="2"/>
+<line x1="724.32" y1="552" x2="724.32" y2="562" stroke="#007366" stroke-width="2"/>
+<circle cx="693.58" cy="557" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="562" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0120  [+0.0025, +0.0239]</text>
+<line x1="30" y1="627" x2="1028" y2="627" stroke="#DCE5E9" stroke-width="1"/>
+<text x="30" y="654" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Aligned model minus the stated comparator. MAP@10 uses 17,810 positive queries in 258 groups.</text>
+<text x="30" y="677" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Intervals resample groups within the same 2025 window. They condition on the fitted seeds and study design.</text>
+</g>
+</svg>

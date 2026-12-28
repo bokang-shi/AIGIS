@@ -21,7 +21,7 @@ GROUPS = {
     "biology.": ("tables",),
     "competition.": ("evidence", "record"),
     "crossed.": ("graph_tables",),
-    "joint.": ("extension_evidence", "library_evidence", "pair_training", "supplied_controls",
+    "joint.": ("extension_evidence", "library_evidence", "pair_training", "signal_evidence", "supplied_controls",
                "tanimoto_evidence"),
     "manuscript.": ("panels",),
     "ranking.": ("ranking",),

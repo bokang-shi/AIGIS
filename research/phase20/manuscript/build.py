@@ -160,12 +160,56 @@ def crossed(dest):
         legend=("Design contrast", "Pairs", "Paired AUROC difference"), decimals=4)
 
 
+def signal(dest):
+    proof = json.loads((SOURCE / "joint/signal_evidence.json").read_bytes())
+    points, data = [], []
+    for label, arm in (("Protein", "annotated"), ("With assay", "aligned")):
+        r = single(proof["contrasts"]["late_whole"], arm=arm,
+                   control="permuted" if arm == "annotated" else "shuffled")
+        n = proof["scores"]["late_whole"][arm]["positive"]
+        for mode, title in (("independent", "Independent"), ("joint", "Joint"), ("interaction", "Difference")):
+            effect = r[mode]
+            data.append(dict(arm=arm, control=r["control"], contrast=mode, positive=n, **effect))
+            values = [effect[k] for k in ("delta", "low", "high")]
+            color = TEAL if values[1] > 0 else RUST if values[2] < 0 else BLUE
+            points.append((label + " · " + title, f"{n:,}", *values, color))
+    table(dest / "alignment.tsv", data)
+    svg(dest / "alignment.svg", "Protein alignment before and after library voting",
+        "Hold receptor support and the peer model fixed. Vary protein identity in the incoming molecular scores.",
+        points, [-.010, -.0075, -.005, -.0025, 0, .0025, .005, .0075, .010],
+        "Difference subtracts the Independent contrast from the Joint contrast in each group. The same 18,323 queries recur.\n"
+        "All four held roles vote separately. The common peer model can use protein evidence in every condition.",
+        legend=("Molecular signal", "Positive", "Paired change in MAP@10"), decimals=4)
+
+
+def calendar(dest):
+    points, data = [], []
+    for study, title, seeds in (("dense_a", "Dense", 3), ("anchored_a", "Anchored", 3),
+                                ("repeat_a", "Repeat", 5), ("opposed_a", "Penalty", 5)):
+        rows = read(f"transfer/evidence/{study}/effects.tsv")
+        for base, label in (("chemical", "chemistry"), ("permuted", "reassigned")):
+            r = single(rows, method="full", base=base, scope="eligible")
+            data.append(dict(study=study, seeds=seeds, **r))
+            values = [float(r[k]) for k in ("delta", "lo", "hi")]
+            color = TEAL if values[1] > 0 else RUST if values[2] < 0 else BLUE
+            points.append((title + " · " + label, str(seeds), *values, color))
+    table(dest / "calendar.tsv", data)
+    svg(dest / "calendar.svg", "Temporal protein effects depend on model training",
+        "The same 1,593 supported targets compete for each of 21,395 eligible later queries across four studies.",
+        points, [-.12, -.10, -.08, -.06, -.04, -.02, 0, .02, .04],
+        "Aligned model minus the stated comparator. MAP@10 uses 17,810 positive queries in 258 groups.\n"
+        "Intervals resample groups within the same 2025 window. They condition on the fitted seeds and study design.",
+        legend=("Fit and comparator", "Seeds", "Paired change in MAP@10"), decimals=4)
+
+
 def generate(dest):
     dest.mkdir(exist_ok=True, parents=True)
     transfer(dest)
     relay(dest)
     crossed(dest)
-    paths = [dest / f"{stem}.{ext}" for stem in ("distance", "libraries", "double_exclusion")
+    signal(dest)
+    calendar(dest)
+    paths = [dest / f"{stem}.{ext}" for stem in ("distance", "libraries", "double_exclusion", "alignment", "calendar")
              for ext in ("tsv", "svg")]
     files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     put(dest / "hashes.json", json.dumps(files, indent=2, sort_keys=True) + "\n")

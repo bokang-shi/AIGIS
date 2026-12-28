@@ -57,3 +57,5 @@ The released source manifest has SHA-256 `0360cc8a1dcdad64ca7c250e0cdda352cdc4b9
 - The [fixed Original benchmark](FIXED_ORIGINAL.md) chooses between a protected first-choice rule and a rank vote according to library composition.
 - The [supplied-list model](SET_EVIDENCE.md) measures the benefit of adding AIGIS library evidence to a list of ten. It includes external molecular predictions and matched smaller libraries.
 - The [two-model comparison](ENSEMBLE_EVIDENCE.md) exchanges evidence from two chemistry estimates. Read the [single-model study](TANIMOTO_EVIDENCE.md) first for the raw-input history and controls.
+
+See the [protein alignment study](SIGNAL_EVIDENCE.md) for the matched molecular inputs before and after voting. The [study design](SIGNAL_TRANSFER.md) specifies which parts of the model remain fixed.

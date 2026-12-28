@@ -18,7 +18,7 @@ class ProposedPanels(unittest.TestCase):
             digest = (folder / "hashes.json").read_bytes()
             self.assertEqual((trial / "hashes.json").read_bytes(), digest)
             files = json.loads(digest)
-            self.assertEqual(len(files), 6)
+            self.assertEqual(len(files), 10)
             for name, sha in files.items():
                 target = trial / name
                 self.assertEqual(target.read_bytes(), (folder / name).read_bytes())

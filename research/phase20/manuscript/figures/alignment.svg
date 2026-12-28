@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="592" viewBox="0 0 1060 592" role="img" aria-labelledby="title description">
+<title id="title">Protein alignment before and after library voting</title>
+<desc id="description">Hold receptor support and the peer model fixed. Vary protein identity in the incoming molecular scores. Difference subtracts the Independent contrast from the Joint contrast in each group. The same 18,323 queries recur.
+All four held roles vote separately. The common peer model can use protein evidence in every condition.</desc>
+<rect width="1060" height="592" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="33" fill="#007366" font-weight="700" font-size="14" text-anchor="start">AIGIS     /     DEVELOPMENT EVIDENCE</text>
+<text x="30" y="70" fill="#132E42" font-weight="700" font-size="28" text-anchor="start">Protein alignment before and after library voting</text>
+<text x="30" y="99" fill="#456279" font-weight="400" font-size="17" text-anchor="start">Hold receptor support and the peer model fixed. Vary protein identity in the incoming molecular scores.</text>
+<text x="30" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="start">Molecular signal</text>
+<text x="305" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Positive</text>
+<text x="559.0" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="middle">Paired change in MAP@10</text>
+<text x="1028" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Change  [95% interval]</text>
+<rect x="20" y="144" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="254" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="364" width="1020" height="55" fill="#F4F8F9"/>
+<line x1="352.0" y1="144" x2="352.0" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="352.0" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.01</text>
+<line x1="403.75" y1="144" x2="403.75" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="403.75" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.0075</text>
+<line x1="455.5" y1="144" x2="455.5" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="455.5" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.005</text>
+<line x1="507.25" y1="144" x2="507.25" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="507.25" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.0025</text>
+<line x1="559.0" y1="144" x2="559.0" y2="474" stroke="#456279" stroke-width="1.8"/>
+<text x="559.0" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="610.75" y1="144" x2="610.75" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="610.75" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.0025</text>
+<line x1="662.5" y1="144" x2="662.5" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="662.5" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.005</text>
+<line x1="714.25" y1="144" x2="714.25" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="714.25" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.0075</text>
+<line x1="766.0" y1="144" x2="766.0" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="766.0" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.01</text>
+<text x="30" y="177" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Protein · Independent</text>
+<text x="305" y="177" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="578.93" y1="172" x2="720.1" y2="172" stroke="#007366" stroke-width="3"/>
+<line x1="578.93" y1="167" x2="578.93" y2="177" stroke="#007366" stroke-width="2"/>
+<line x1="720.1" y1="167" x2="720.1" y2="177" stroke="#007366" stroke-width="2"/>
+<circle cx="649.51" cy="172" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="177" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0044  [+0.0010, +0.0078]</text>
+<text x="30" y="232" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Protein · Joint</text>
+<text x="305" y="232" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="459.76" y1="227" x2="629.24" y2="227" stroke="#365C99" stroke-width="3"/>
+<line x1="459.76" y1="222" x2="459.76" y2="232" stroke="#365C99" stroke-width="2"/>
+<line x1="629.24" y1="222" x2="629.24" y2="232" stroke="#365C99" stroke-width="2"/>
+<circle cx="544.5" cy="227" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="232" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">−0.0007  [−0.0048, +0.0034]</text>
+<text x="30" y="287" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Protein · Difference</text>
+<text x="305" y="287" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="378.58" y1="282" x2="529.4" y2="282" stroke="#AC471A" stroke-width="3"/>
+<line x1="378.58" y1="277" x2="378.58" y2="287" stroke="#AC471A" stroke-width="2"/>
+<line x1="529.4" y1="277" x2="529.4" y2="287" stroke="#AC471A" stroke-width="2"/>
+<circle cx="453.99" cy="282" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="287" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">−0.0051  [−0.0087, −0.0014]</text>
+<text x="30" y="342" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">With assay · Independent</text>
+<text x="305" y="342" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="555.96" y1="337" x2="686.1" y2="337" stroke="#365C99" stroke-width="3"/>
+<line x1="555.96" y1="332" x2="555.96" y2="342" stroke="#365C99" stroke-width="2"/>
+<line x1="686.1" y1="332" x2="686.1" y2="342" stroke="#365C99" stroke-width="2"/>
+<circle cx="621.03" cy="337" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="342" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0030  [−0.0001, +0.0061]</text>
+<text x="30" y="397" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">With assay · Joint</text>
+<text x="305" y="397" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="485.42" y1="392" x2="683.2" y2="392" stroke="#365C99" stroke-width="3"/>
+<line x1="485.42" y1="387" x2="485.42" y2="397" stroke="#365C99" stroke-width="2"/>
+<line x1="683.2" y1="387" x2="683.2" y2="397" stroke="#365C99" stroke-width="2"/>
+<circle cx="584.31" cy="392" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="397" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0012  [−0.0036, +0.0060]</text>
+<text x="30" y="452" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">With assay · Difference</text>
+<text x="305" y="452" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="453.0" y1="447" x2="591.56" y2="447" stroke="#365C99" stroke-width="3"/>
+<line x1="453.0" y1="442" x2="453.0" y2="452" stroke="#365C99" stroke-width="2"/>
+<line x1="591.56" y1="442" x2="591.56" y2="452" stroke="#365C99" stroke-width="2"/>
+<circle cx="522.28" cy="447" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="452" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">−0.0018  [−0.0051, +0.0016]</text>
+<line x1="30" y1="517" x2="1028" y2="517" stroke="#DCE5E9" stroke-width="1"/>
+<text x="30" y="544" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Difference subtracts the Independent contrast from the Joint contrast in each group. The same 18,323 queries recur.</text>
+<text x="30" y="567" fill="#456279" font-weight="400" font-size="15" text-anchor="start">All four held roles vote separately. The common peer model can use protein evidence in every condition.</text>
+</g>
+</svg>

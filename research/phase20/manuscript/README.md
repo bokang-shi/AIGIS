@@ -23,7 +23,13 @@
 | Objective | Same scores, targets and first three | Weak-evidence penalty | Gains, losses, rank shifts and measured-pair preference |
 | Generalisation | Identical exclusions within each task | Pair scorer or candidate policy | Both held endpoints and strong established distractors |
 
-## Rebuild the three panels
+## Two tests of generalisation
+
+[Panel D](figures/alignment.svg) asks how [protein alignment](../joint/SIGNAL_EVIDENCE.md) contributes to the same molecular forecasts before and after full-library voting. Plot the paired interaction directly. The peer model is fixed and can use the protein prior throughout. The much smaller marginal contribution after voting motivates a full factorial refit.
+
+[Panel E](figures/calendar.svg) compares [four training designs](../transfer/README.md) on the same supported 2025 queries. Include the loss in the original dense experiment and both fresh five-seed checks. A gain against reassignment alone is weaker evidence than a gain against both controls that persists in integrated retrieval.
+
+## Rebuild the five panels
 
 Use Python 3.11+ and the standard library in an LF checkout. From the repository root run
 
@@ -32,4 +38,4 @@ python -B research/phase20/manuscript/build.py path/to/new-figure-directory
 python -B -m unittest research.phase20.manuscript.test_panels
 ```
 
-Each SVG has a companion TSV. The script reads only the committed summaries and writes [SHA-256 digests](figures/hashes.json) for the six outputs. Intervals describe the indicated grouped samples or repeated partitions. They do not include the uncertainty from development selection. For a submission, add the final raw-input reference flows, target-support distributions, stage losses and method-matched prospective results. None of these plots is a reserved evaluation.
+Each SVG has a companion TSV. The script reads only the committed summaries and writes [SHA-256 digests](figures/hashes.json) for the ten outputs. Intervals describe the indicated grouped samples or repeated partitions. They do not include the uncertainty from development selection. For a submission, add the final raw-input reference flows, target-support distributions, stage losses and method-matched prospective results. None of these plots is a reserved evaluation.
