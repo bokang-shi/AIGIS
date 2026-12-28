@@ -11,11 +11,43 @@ import numpy as np
 with patch.dict(os.environ, XX=".", SCR="."):
     import base20
     import coldmetric
+    import contrast_panels20
+    import regime20
     import cluster19
     import preference_set20 as pairs
     from series20 import calibrate
 
 ROOT = Path(__file__).resolve().parent / "evidence"
+
+
+class TestPanelControls(TestCase):
+    def test_historical_groups_only(self):
+        z = dict(drug=np.array([1, 2, 2, 3, 3, 3, 3, 7]),
+                 dc=np.array([0, 1, 1, 2, 2, 2, 2, 8]),
+                 t=np.array([0, 2, 3, 7, 8, 9, 10, 1]),
+                 tc=np.array([0, 2, 2, 7, 7, 8, 8, 0]))
+        fit = np.arange(7)
+        groups = regime20.strata(z, fit, 1)
+        np.testing.assert_array_equal(groups["breadth"], [0, 1, 1, 2, 2, 2, 2])
+        np.testing.assert_array_equal(groups["scope"], [0, 1, 1, 2, 2, 2, 2])
+        for array in z.values():
+            array[7] = array[0]
+        for name, again in regime20.strata(z, fit, 1).items():
+            np.testing.assert_array_equal(again, groups[name])
+
+    def test_matched_number_of_draws(self):
+        score = {}
+        for k in range(6):
+            for m in regime20.GAMMA:
+                for suffix in ("", "_swap", "_add", "_mixed", "_chem"):
+                    score[f"{k}_{m}{suffix}"] = np.array([k, k + 1.])
+                if k < 3:
+                    score[f"{k}_{m}_shuf"] = score[f"{k}_{m}"]
+        result = contrast_panels20.build(score)
+        np.testing.assert_allclose(result["three_real"], [.5, 1.0])
+        np.testing.assert_allclose(result["six_real"], [1.25, 1.75])
+        for name in ("difference_receptor", "difference_stratum", "difference_interaction"):
+            np.testing.assert_array_equal(result[name], np.zeros(2))
 
 
 class TestSplit(TestCase):

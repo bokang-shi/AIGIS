@@ -12,11 +12,22 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STUDIES = ("series_a", "trails_a", "coexposure_a", "trails_b", "compromise_a",
-           "examples_a", "preferences_a")
+           "examples_a", "preferences_a", "location_a", "regime_a",
+           "regime_location_a", "integration_a", "panel_controls_a")
+BINDING_ONLY = {"regime_location_a", "integration_a", "panel_controls_a"}
 MEASURES = ("auroc", "ap", "within_drug", "within_protein")
 COLUMNS = ("n", "positive", *MEASURES, "pairs_drug", "pairs_protein")
 BASELINES = ("reference", "midpoint")
 SELECT = {
+    "panel_controls_a": ("three_shuffled", "six_real", "six_exchanged", "six_drugs", "six_additive",
+                         "six_attenuated", "difference_receptor", "difference_beyond_chem",
+                         "difference_interaction", "difference_stratum", "selective", "selective_add"),
+    "location_a": ("uncentred", "full_mixed", "exchange_centre", "reinstate", "strong"),
+    "regime_a": ("binary", "repeat_composition", "relabel", "receptor_swap", "reweighted"),
+    "regime_location_a": ("partial_mix", "null_drug", "real_partial", "new_pair", "marginal_gain"),
+    "integration_a": ("bank_aligned", "bank_counterfactual", "bank_permuted", "bank_chemical",
+                      "bank_additive", "wide", "conditional_mixture", "bank_weak_prior",
+                      "marginal_gain", "partial_mix"),
     "compromise_a": ("aligned_independent", "aligned_both_conditional", "shuffled_independent"),
     "examples_a": ("aligned_increment", "joint", "shuffled", "shuffled_plus", "molecule_plus"),
     "preferences_a": ("sequence", "aligned", "reassigned", "joint_contrasts"),
@@ -47,6 +58,8 @@ def take(root, dest):
     effects = []
     for study in STUDIES:
         for tag, expected in [("bindingdb", 14928), ("biosnap", 9766)]:
+            if study in BINDING_ONLY and tag != "bindingdb":
+                continue
             path = root / study / "report" / tag
             stamp = path / "verified.json"
             cert = json.loads(stamp.read_bytes())
@@ -55,9 +68,19 @@ def take(root, dest):
             for name in ("summary.tsv", "comparisons.tsv", "support.tsv", "seeds.tsv"):
                 if digest(path / name) != cert["files"][name]:
                     raise ValueError(f"Table changed in {study} on {tag}")
-            for name, code in cert["code"].items():
+            source = dict(cert["code"])
+            if study in BINDING_ONLY or study in ("location_a", "regime_a"):
+                protocol = cert["protocol"]
+                module = protocol.get("source", protocol)
+                if not module or not any(k.endswith(".md") for k in module):
+                    raise ValueError("Missing protocol manifest")
+                for name, code in module.items():
+                    if name in source and source[name] != code:
+                        raise ValueError("Conflicting source versions")
+                    source[name] = code
+            for name, code in source.items():
                 if Path(name).name != name or digest(HERE / name) != code:
-                    raise ValueError("Changed metric source")
+                    raise ValueError(f"Changed study source {name}")
             key = f"{study}/report/{tag}"
             assets[key] = {
                 "receipt": digest(stamp),
