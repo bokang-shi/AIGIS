@@ -1,0 +1,31 @@
+{
+ "checked": 3168,
+ "comparison": "bd8ddc20d5f6f22b00fd297e1cbd759a7bae2fae93039426e489cec40c91014e",
+ "elapsed": 45.53002728393767,
+ "margins": 6912,
+ "mean": {
+  "repeated": {
+   "margins": 13824,
+   "offers": 4096,
+   "ranks": 2240
+  },
+  "reversed": {
+   "margins": 6912,
+   "offers": 2048,
+   "ranks": 1120
+  },
+  "single": {
+   "margins": 432,
+   "offers": 128,
+   "ranks": 70
+  }
+ },
+ "measured": false,
+ "relay": "3147a25cf22deaaa9cc63e1b4987ae96dda50584921ce5c6d503773dd06512e4",
+ "rows": 16,
+ "rss_mib": 2486,
+ "script": "b0dd01acab89ccbdd9311803d68672ec7a3852ca6f6866b63c6c4c5ec9bb4bd5",
+ "service": "39e8bc068bf6854bd32df8b4d9a607b03e60a237b47228f0e6e92e86d8ba3522",
+ "signature": "237f9c22ac1dab9d7c10c3df4e1f642408338620cf759a2f6d1c50257d970c1e",
+ "vetoed": 2
+}

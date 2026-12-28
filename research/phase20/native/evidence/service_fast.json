@@ -1,0 +1,58 @@
+{
+ "base": "service_h.json",
+ "base_sha256": "f90a248caa98311e70ad842762c8ce24e15a1b80e68d3c3943ab03e11d1fd720",
+ "cpu_method": "acquisition-resident-donors",
+ "existing": "tiled",
+ "extra_reference_bytes": 10841288628,
+ "features": "Same deterministic E encoding and immutable historical models as H",
+ "inherited": [
+  "witness_partition20.py",
+  "acquisition_reader20.py",
+  "acquisition_fields20.py",
+  "acquisition_tile20.py"
+ ],
+ "native": {
+  "acquisition_fast20.py": {
+   "bytes": 1176,
+   "sha256": "4454bc515410672be3d67d7bd0d0d85ad7c11416898955c4d00789b0974e1cdd",
+   "terminal_lfs": 2
+  },
+  "fixed_views20.py": {
+   "bytes": 4598,
+   "sha256": "db8d1590cf38abb83b7de69db3cc04adba8c6ca6b05a269440db6f19fbd07ec5",
+   "terminal_lfs": 2
+  },
+  "packed_intersection20.cpp": {
+   "bytes": 1792,
+   "sha256": "7a376fa5216de9e6286eacffcb8c66719e34b96cc35de9d6b03aeccd3260750b",
+   "terminal_lfs": 2
+  },
+  "packed_service20.py": {
+   "bytes": 9132,
+   "sha256": "082d0c676620c63c8fa2b25c7d67d75af7fc78ef07ebe225b275297a53f4a8ee",
+   "terminal_lfs": 2
+  }
+ },
+ "observed_peak_mib": 41246,
+ "private_packet_sha256": "cf08837ce93e57ea44646edf23472061ed623dcec9ad2e3660dec5872e8a45f3",
+ "registration": {
+  "nPackedA": [
+   "9bc94ad0e138a2b6",
+   "346082.pbs-8",
+   "27d9168fe05aea931c52d8e30462eb555f5fe96c15aeed491d74002aa7087a48"
+  ],
+  "nQuickH": [
+   "483d86ff5a541d49",
+   "346112.pbs-8",
+   "27d8fcc29c84df0aba1dc36dcead79294f82581f2bfdff79e7d18e9e86ecfd82"
+  ],
+  "nStaticA": [
+   "f994c5020b48596e",
+   "346035.pbs-8",
+   "9578c1d2b51839afe8efddd5c1ffef72c420422ca9abb16ae995ba19a0994590"
+  ]
+ },
+ "resources": "Linux CPU, OpenMP g++17, executable temporary storage, 12 software threads",
+ "scope": "Verified private examples. H retains the mixed development calibration.",
+ "worker": "acquisition_fast20.Session"
+}

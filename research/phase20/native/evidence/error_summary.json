@@ -1,0 +1,48 @@
+{
+ "alerts": [
+  1,
+  14
+ ],
+ "carrier": "b32de55e807b00669c1bffd6f344e847ff738b653cb72e8d757f0bb5d21e2a5f",
+ "earlier": "48c10d95e5479cd449c9ddcd20ab13b50562cfd1557ca7cdc543624a19300529",
+ "fit": "4c36163b12ef731cf8a8f721666e55cfa70e4be7ad415cce7c4cfad2c22aeb4a",
+ "issued": "bd8ddc20d5f6f22b00fd297e1cbd759a7bae2fae93039426e489cec40c91014e",
+ "measures": "development only",
+ "methods": [
+  "single",
+  "competition",
+  "rarity",
+  "active",
+  "exposure",
+  "conditional",
+  "product",
+  "protein",
+  "target_rotated",
+  "rate",
+  "assigned",
+  "rotated",
+  "count",
+  "assigned96",
+  "rotated96",
+  "count96"
+ ],
+ "packet": "0923cb6dbc62dd3b682c7d0afa28ec7515ce35fb150cdefcf097cce78cff669f",
+ "plan": "28130d29b196efddfbd79c4e9d28fb4604c6496179ff29cc06bfdcbd4d4067c9",
+ "previous": "97053f6d1f15feb00deca75f1adc46da54bc7009673024174fe948f81ecc39ab",
+ "role_count": 4,
+ "scope": [
+  18323,
+  3518
+ ],
+ "script": "44549de0f7d0c568b6ff7f091276486668eb1a0611343b316fd958d5a0bb6c80",
+ "tables": {
+  "extension": "66d71cc1d67f62072c56bd003752d5e1830422e2cb17699636f024d94b1cc994",
+  "folds": "f1b6e449338e31595e97307a37ce9a7adf02bde5dcc1aa4f9d6984c932d30404",
+  "metrics": "ecf98dd9c20bf981e39be9c7f0e8375e407b50dc1a0babdb790ec08fe549baa2",
+  "paired": "06ce223abbfb57335db5a390606fad15985adcc71db332a7edf263936f97441e",
+  "pool": "f017ee9d6dff191a10ed55d73d2cbf188cb5d37191b687dc6074ca73a4cab4ae",
+  "subsets": "71c1ace4b6184a48bad0e92452a3a0d1ff6730743f7a61a42918caba90341d36"
+ },
+ "tuned_here": false,
+ "weights": "d40ea30bf78bcd93a96547aa787abb0e4c002ffc01c8372f81658434b59c8a39"
+}

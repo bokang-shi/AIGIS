@@ -1,0 +1,14 @@
+{
+  "checks": 48,
+  "earlier": "78b8a9e17be6b3e11a9f2b224e112d61ee7f045e2174209f074017d67e6e45a4",
+  "elapsed": 56.1535884058103,
+  "folds": {
+    "0": "56b1d80a3d83ecb38ad59528267b4f21dd5f4d2e8cb65627795e2f11df306f39",
+    "1": "c5cae7156aafbf34e332f1157deda20dcb31f3543483d9e5ec88761b10ee1a34",
+    "2": "6666f9c40ac8600fb85bff5e54c070027bd37d29ffdfaa3943f9cb27f77722dd",
+    "3": "e520895b81855773eb704eff82cd4e9bf9b9b9d48981af842c6cb97bd456a4f5"
+  },
+  "memory_mib": 2314,
+  "threads": 20,
+  "weights": "4beea93ef22947b42f4e3991d4ed15b55d5ca715665ad3962e7fca4b30d93bf5"
+}

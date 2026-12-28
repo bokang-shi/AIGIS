@@ -1,0 +1,146 @@
+{
+  "anchors": {
+    "assignment": "f715eb1d781ede276beab7fe8f798e9485bf6597b919a836460dd2c1138ebf87",
+    "controls": "41333f9037890838417ef10170606e09d1f284637b15232d67b342e79636fbd4",
+    "kernels": {
+      "annotation": {
+        "correction": 1.0031555390239576e-05,
+        "hash": "8e63515b6f09fee4b165a3a5dff54119c2fdf6f620df3bfc3e9ec2cb7fc20cf3",
+        "minimum": -3.15553902395748e-08
+      },
+      "biology": {
+        "correction": 0.0,
+        "hash": "8d797b203187e30de2e4e707d95cb0284440949e134ea88a80fd8718813f4f72",
+        "minimum": 0.01966523773630479
+      },
+      "matched": {
+        "count_log_gap": [
+          0.008888947417245774,
+          0.14008994567357103,
+          0.4045266889957815
+        ],
+        "hash": "ed76c74426b582d993ddda8ae26145cca54ed685f917cc1c0891cc567a648dad",
+        "moved": 2114
+      },
+      "null_union": {
+        "hash": "2752360b6714fe1a750fdb27c2b6336b4002ad82ac25d5ad3ee1a9d5ddfb003e"
+      },
+      "panel": {
+        "correction": 0.0,
+        "hash": "5ac58e113a04563f01508784b1760a42acb410ab7132b4ce359ba1972cfb9c46",
+        "minimum": 0.014792275541890533
+      },
+      "reassigned": {
+        "count_log_gap": [
+          0.034656933809043444,
+          0.22757749167147875,
+          0.5426606611043245
+        ],
+        "hash": "d9cddf4314b3e33a30948bb888ea2c9e56b2fdd479254cfc27439b422d1a3547",
+        "moved": 2114
+      },
+      "sequence": {
+        "correction": 9.980809854704468e-06,
+        "hash": "fc9e0b9c67a051ceebf53c87ac68ed41d0b27bbf4933c1a7e31db593259ac187",
+        "minimum": 1.9190145295533152e-08
+      },
+      "union": {
+        "hash": "e88ec4e38c9ab484c5e8a70c8011639e7841136cddcc102b7c4e666565c421e2"
+      }
+    },
+    "no_exposure": 1,
+    "no_sign": 13,
+    "primary": "d8bc3d067e3e84083cb73d1f0e8a76622810c8f187b17068278ab6ea08d3712a"
+  },
+  "assignment": "bace85681aeb6a9346ab5aee88865aa5a98ad81e14ac85f89bbed9533ad8251b",
+  "basis": "2e7a65ffc200f18bbc5ab08940b9d1b7ba72785ec1feb71b88d1df003b1ba313",
+  "cases": 794027,
+  "census": "de2eb42e298608411fedaa61c3e5dc918fc04498adc4c5e5a5aaa52b08ffec9b",
+  "cohort": "6b17848de3b3278399d2d03cb50907dc880efbc30508e832a07a92a94cb0c613",
+  "column": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+  "earlier_source": "e3abb731e0a04ef97f0dc4a5dfc46b5d07ad1b909ca28f30cc770a5cd471d1cb",
+  "expressions": "69cbbae4ff0c6716ed6ed3979e7e1da6b4b1772be48287ea4391b6eb8152e21a",
+  "features": "77aa3ac1488bb59e1882548df654cab63f11df9362cce5d1da7c7e1567d5cc78",
+  "groups": "1082194aaf15c2dc1ee44b88a45ffb304acb57a572707c6eda393e11abe309df",
+  "labels": 0,
+  "memory_mib": 6689,
+  "module": "b8fbbf1da0127ccba04ad3a480bd0b6c2d2905caab7b574ae1a528aef6b9a91e",
+  "pilot": "a474e683b45e048d6196c3ad229e46eba9523ba5065fdea3169760e9a1e57feb",
+  "plan": "0237e533aab04712842d2bdbe11337fcb0668dec90180c6cd4f932c19e14c276",
+  "proof": {
+    "combined": "f6c6d086638344f6a1756001fcc597bedadf62d626d4256b5ae85361a6160e80",
+    "ligand": {
+      "ample": 1911,
+      "eligible": 2116,
+      "ids": "fbb1f22426ee1597020877c1dee10e40d2ebf276ff3c089e1649e22c031bfaf5",
+      "max_error": 1.3811078836134527e-08,
+      "sets": 108,
+      "test": "4ecdd01bb3cb2866e5c05ac2d5a014014b7ed73ec19bd44b91852c131a1901c7"
+    },
+    "models": {
+      "conditional": 100,
+      "consensus": 100,
+      "direct": 83,
+      "exposure": 100,
+      "independent": 83,
+      "moved": 83,
+      "panel": 100,
+      "protein": 100,
+      "relocated": 100,
+      "reverse": 83,
+      "scrambled": 100,
+      "signed_null": 100
+    },
+    "protein": {
+      "biology": {
+        "comparisons": 12,
+        "err": 5.551115123125783e-16,
+        "own_signal_change": 4.440892098500626e-16,
+        "paired_error": 5.551115123125783e-16
+      },
+      "matched": {
+        "comparisons": 12,
+        "err": 4.440892098500626e-16,
+        "own_signal_change": 4.440892098500626e-16,
+        "paired_error": 4.440892098500626e-16
+      },
+      "null_union": {
+        "comparisons": 12,
+        "err": 2.220446049250313e-16,
+        "own_signal_change": 1.6653345369377348e-16,
+        "paired_error": 2.7755575615628914e-16
+      },
+      "panel": {
+        "comparisons": 12,
+        "err": 5.551115123125783e-17,
+        "own_signal_change": 8.326672684688674e-17,
+        "paired_error": 5.551115123125783e-17
+      },
+      "union": {
+        "comparisons": 12,
+        "err": 4.440892098500626e-16,
+        "own_signal_change": 2.220446049250313e-16,
+        "paired_error": 3.3306690738754696e-16
+      }
+    },
+    "reordered": "fbb1e9ea911c799a360101de49e2d5401d702a10a2323e28f5e405bf189e9d89",
+    "single": "faa982e04cc2c6af8e6aaa23979d92f3de68aaad6e2cf49fa68643bd43560f2f"
+  },
+  "roles": [
+    876,
+    882,
+    880,
+    880
+  ],
+  "rows": 3518,
+  "screens": 14,
+  "seconds": 236.82583526382223,
+  "shape": [
+    3518,
+    2117,
+    215
+  ],
+  "solvers": "14d443fa42f9d1fe4f0580b447886362e96df9895c0bc362dcd2571ae2e01b37",
+  "threads": 22,
+  "worker": "796052f4eab4d43bb76ab44088ac8f66935742918aa8a2c10aa3ec34e4edc65a"
+}

@@ -1,0 +1,19 @@
+{
+  "blocked": true,
+  "checks": {
+    "repeat": {
+      "dense": 63510,
+      "ranks": 850
+    },
+    "reverse": {
+      "dense": 50808,
+      "ranks": 680
+    },
+    "single": {
+      "dense": 12702,
+      "ranks": 170
+    }
+  },
+  "model": "mean",
+  "reference": "1338d0639ecbcc6d5e7a7735f2218ae6daf9a4ac317b7fcfb72266b18770ef92"
+}

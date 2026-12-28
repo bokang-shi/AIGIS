@@ -1,0 +1,35 @@
+{
+  "service": "paired_decisions20.py",
+  "sha256": "c57ede70a99f6e9d1c31916939d1185c404293b146ae1644b1beff81846630b7",
+  "shared_runtime": {
+    "manifest": "peer_runtime/manifest.json",
+    "sha256": "8295ebc658c409d67498c7120047e1ee8a67018d7c4ca4d11722191cbd28d12f"
+  },
+  "earlier": {
+    "policy": "Independent historical protein posterior",
+    "api": "early_posterior20.Earlier",
+    "source": {
+      "early_kernel20.py": "b8fbbf1da0127ccba04ad3a480bd0b6c2d2905caab7b574ae1a528aef6b9a91e",
+      "early_posterior20.py": "c37d995ba632855d1b203732e998214f96b7e87dcff1d424315564bd46f6eef9"
+    },
+    "model": "4beea93ef22947b42f4e3991d4ed15b55d5ca715665ad3962e7fca4b30d93bf5",
+    "bank": "2e7a65ffc200f18bbc5ab08940b9d1b7ba72785ec1feb71b88d1df003b1ba313",
+    "private_history_code": "e3abb731e0a04ef97f0dc4a5dfc46b5d07ad1b909ca28f30cc770a5cd471d1cb",
+    "private_solver_code": "14d443fa42f9d1fe4f0580b447886362e96df9895c0bc362dcd2571ae2e01b37",
+    "call": "predict_earlier"
+  },
+  "later": {
+    "policy": "Joint shared-report vote over later protein posteriors",
+    "api": "pair_service20.Library",
+    "model": "3347a99b1c14535fd18a581aa3c8fad4d87322aa3be971a975c1fb485a2d9bf1",
+    "bank": "e8dd7a0cd6a449aa48e52d096b4e3b3d74d2487a55c246cd43925de600a53926",
+    "call": "predict_later"
+  },
+  "guards": [
+    "Use distinct isolated workers and the corresponding clock's approved identity mask",
+    "Retain approved positions and raw original receptor IDs",
+    "One complete supplied library per inference call",
+    "Use role mean for new inputs and one matching omitted role for archived development comparisons",
+    "No historical query IDs or outcomes in the inference API"
+  ]
+}

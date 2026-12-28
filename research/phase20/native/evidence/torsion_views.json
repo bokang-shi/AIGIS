@@ -1,0 +1,93 @@
+{
+ "alterations": {
+  "early": {
+   "bits": [
+    0,
+    0,
+    0,
+    63846,
+    41651
+   ],
+   "by_view": [
+    0,
+    0,
+    0,
+    888,
+    888
+   ],
+   "bytes": [
+    0,
+    0,
+    0,
+    41549,
+    30154
+   ],
+   "cases": 888,
+   "groups": [
+    207,
+    207,
+    247,
+    227
+   ],
+   "total": 3518
+  },
+  "late": {
+   "bits": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "by_view": [
+    0,
+    0,
+    0,
+    0,
+    8
+   ],
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    15
+   ],
+   "cases": 8,
+   "groups": [
+    0,
+    3,
+    1,
+    4
+   ],
+   "total": 18323
+  }
+ },
+ "forecasts": [
+  "023fb5749a550aaba66893b41fa014fafa4c270b142c18b9a2062495fcd48521",
+  [
+   "2325b0665f8ae8227f220499c11923bf59beef57d9d8877c9b2014dc8400fc11",
+   "5e3668062a960fd8589c683b0213fb3c6ffc976e52996cc982dda2219790cd39",
+   "5e1600c1bb61573e223c2b198786f1e3eb8dc5c623d3a0aeedb60550dc661431",
+   "a9abc7166419d614e441dccd9ced9c86cb136a7a79584fc294402539e6f08042"
+  ]
+ ],
+ "inputs": [
+  "e9792b6a0bf496880d3b60713ca945acb5bd00f3b95ca232be33d728770dd840",
+  "7ecaa5ba131c9701b6067ae297c62b9d1ce6720f874f6000047421f12c1f3b18"
+ ],
+ "labels": 0,
+ "private": "26c27accac59a5090687e33246bdd33e0a003fe11b924c92e014e3e4a6fe6ca3",
+ "smiles": [
+  "474a5fb1ad5b0ca79a43e068ec5a3aaeb94d4f709a4158d62caa3490e5e52c2c",
+  "e296372a90ddca031797eb800895bd14387d4ecf704e1969ae6e0bfe6f440157"
+ ],
+ "source": "9ee495fa77495cafb082e17bb5dc328768d81de0e69b4087b1bb8f3d3a822f8d",
+ "views": [
+  "r2",
+  "feat",
+  "path",
+  "pairs",
+  "torsion"
+ ]
+}

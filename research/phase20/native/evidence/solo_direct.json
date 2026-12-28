@@ -1,0 +1,59 @@
+{
+  "alias_alerts": 1,
+  "checked": 183230,
+  "elapsed": 52.560552585404366,
+  "eligible": 2117,
+  "engine": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+  "fitted": false,
+  "inputs": "e296372a90ddca031797eb800895bd14387d4ecf704e1969ae6e0bfe6f440157",
+  "issued": "0c7440bebb52422b4812682df80ead714baad3326179a8b1ea11a8dbc9ac27d3",
+  "labels": false,
+  "later": 18323,
+  "memory_mb": 755,
+  "methods": [
+    "direct",
+    "protein",
+    "scrambled",
+    "consensus",
+    "relocated",
+    "panel",
+    "biology",
+    "shuffled",
+    "separate",
+    "panel_mix",
+    "panel_control"
+  ],
+  "old_proposals": false,
+  "packet": "cd206ff2241716ce85b0facc9ba6deb71e29ab3b051ef9254f7c4589ce7cbfa9",
+  "plan": "d8289b8e5afe6ef50f7e0226dfbb2e1fdb904efb5082d46698ff18dccaa74217",
+  "roles": {
+    "0": {
+      "dense": "c7a5d2c5494f7ba7bab1f4d4fbc9ebc353613e3a7ac79036619c4c5941664e2e",
+      "earlier": "ce9d77bcf25397850fbe21e611adcd1078680178591f9814696406c6eecb941f",
+      "receipt": "2325b0665f8ae8227f220499c11923bf59beef57d9d8877c9b2014dc8400fc11",
+      "rows": 4581
+    },
+    "1": {
+      "dense": "9fb9631cdd2be4a36ba8d029041c163977a88b8742a3640064a04b1511da9f5e",
+      "earlier": "db259aa667ca4f84111cfe116f2ee0263b17c1f81526345c5898ab2eeabf8220",
+      "receipt": "5e3668062a960fd8589c683b0213fb3c6ffc976e52996cc982dda2219790cd39",
+      "rows": 4582
+    },
+    "2": {
+      "dense": "259a81ec651ba88ef7bd3ef82eaa622ab1c341e576b2de312d8fa00269f6e90d",
+      "earlier": "8b69acb9e57ca5ea6dec8276a98f0bc4f8897dc55b6460f2ede87e256c1c2a40",
+      "receipt": "5e1600c1bb61573e223c2b198786f1e3eb8dc5c623d3a0aeedb60550dc661431",
+      "rows": 4580
+    },
+    "3": {
+      "dense": "97919cfccfc2fa96ff6c55c618193f62e2ebf7d08ece4483c610d4f94824e67f",
+      "earlier": "900d35131997a0ce78945790c457ee064934526cb2021ed6b85a3624d9479e77",
+      "receipt": "a9abc7166419d614e441dccd9ced9c86cb136a7a79584fc294402539e6f08042",
+      "rows": 4580
+    }
+  },
+  "sender": false,
+  "service": "4c861de85f2825ff761b5e15d5c080ae88a4853b098947d3a7a2e0c1ac0ef78b",
+  "weights": "e8dd7a0cd6a449aa48e52d096b4e3b3d74d2487a55c246cd43925de600a53926",
+  "worker": "93de1c98cd1169357db6d24913eb617c87d29877f7783b8cdf0bf17ea2fb5296"
+}

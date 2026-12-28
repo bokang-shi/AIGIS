@@ -1,0 +1,24 @@
+{
+  "algorithm": "reports, followed by one non-returning transfer per speaker",
+  "history": "Original later only",
+  "schema": "raw receptor IDs, one [10] row per approved position",
+  "model": "3347a99b1c14535fd18a581aa3c8fad4d87322aa3be971a975c1fb485a2d9bf1",
+  "paired": "862a7b1769f5a5ab37bf8d7144650374314ef12d3d6299c66bd06cd7b9666f0b",
+  "implementation": "relay_runtime20.apply",
+  "sources": {
+    "two_step20.py": "c8d5e3482b254ff33e155a80ded5979a793a184af34cefba46efaaf306d8d294",
+    "relay_runtime20.py": "2f652f572cde18d7024257d07f1e0420a9ef2db1c6ad50f380a21fac3f3637bd"
+  },
+  "issues": {
+    "signed_supplies": [
+      "jIndirect",
+      "345995.pbs-8",
+      "b1974c50925859d070b859ad7acc5fd63ed37fd1b7c4a61917d8adbc0bb7ef37"
+    ],
+    "paired_read": [
+      "jIndirectR",
+      "346009.pbs-8",
+      "488d72565a6f219d5d1a89b4b3b37f0a6a38235396a9cdc387b07ffb29383c81"
+    ]
+  }
+}

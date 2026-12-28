@@ -1,0 +1,35 @@
+{
+ "active": 18149,
+ "alerts": 15,
+ "compared": 26,
+ "early": 3518,
+ "engine": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+ "external_validation": false,
+ "fit_here": false,
+ "late": 18323,
+ "main": "protein",
+ "packet": "cd206ff2241716ce85b0facc9ba6deb71e29ab3b051ef9254f7c4589ce7cbfa9",
+ "primary_earlier": "assigned",
+ "prior": "2725c67aeef9a41c3af571c2ac086f20462485986062ead637c6af263773c7dc",
+ "raw": "8d6d9d2e1ea89feb7dac472678b42c436e09307f1a0038c0835cc67860e84eb9",
+ "rules": [
+  "direct",
+  "protein",
+  "scrambled",
+  "consensus",
+  "relocated",
+  "panel",
+  "biology",
+  "shuffled",
+  "separate",
+  "panel_mix",
+  "panel_control"
+ ],
+ "tables": {
+  "folds": "19d4d5923ba281e3fe830dab68c6ebfc5d5c68dab31cbdc539a5e309154d5384",
+  "metrics": "e6328c66f8f20a248e02294600c33bbed3b4b48baf1bc2a43afc8783a9232b76",
+  "paired": "4b25c84cae380b22a8e74d2e5185e9433b632796abd9cb268b6e7690ae710e0d"
+ },
+ "target_mask": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "worker": "f29127c230eaee79250fdf0572a4297e47fa7099f7884e4ed762e8f5a6f939ef"
+}

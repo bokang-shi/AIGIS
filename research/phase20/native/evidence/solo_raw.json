@@ -1,0 +1,38 @@
+{
+  "blocked_count": 2,
+  "checks": {
+    "duplicate": 3520,
+    "one": 110,
+    "reverse": 1760
+  },
+  "confirmed": 1760,
+  "controls": [
+    "direct",
+    "protein",
+    "scrambled",
+    "consensus",
+    "relocated",
+    "panel",
+    "biology",
+    "shuffled",
+    "separate",
+    "panel_mix",
+    "panel_control"
+  ],
+  "earlier_weights": false,
+  "elapsed": 57.75434225611389,
+  "fresh": "mean",
+  "implementation": "4c861de85f2825ff761b5e15d5c080ae88a4853b098947d3a7a2e0c1ac0ef78b",
+  "issued": "7891e1a1c68f05330299f348e5d31c8abe3c485cae7208ac4f35a9510bdb3862",
+  "labels": 0,
+  "parent": "8d6d9d2e1ea89feb7dac472678b42c436e09307f1a0038c0835cc67860e84eb9",
+  "roles": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "rows": 16,
+  "stage": "nSoloDirect/2de787c116a08603/345477.pbs-8",
+  "test": "6c2c55fd3ca4a70bfa8a4b81b46948fb94a3a0e0b2c91fe928a6dc71a8494bfa"
+}
