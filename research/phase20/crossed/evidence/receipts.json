@@ -95,6 +95,14 @@
     "records": 96,
     "summary": "4f1ed75eaf3b630805da3939f549496d18dbb07ea5922080bf2442baea455b3b"
   },
+  "profile_a/report/bindingdb": {
+    "forecasts": "a725fb9d90c02bfef39e925620c3a176d49c922acbad7db7885441f531ca111f",
+    "paired": "72dc062feba918676258854c76d90bdcad6e5c13cc7e1c80c93cf0c22b3cee20",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "2cfd5f86404d96b8047fac27882baae2537224d554c9ed730217bdd94af0e602",
+    "records": 96,
+    "summary": "1b41285e4ab2beef8ae54323b611bff55f33d53e08e20768159b982eab12ad12"
+  },
   "regime_a/report/bindingdb": {
     "forecasts": "4e2c981432f526be195a93d4b94c079508ad07d2934dd541e69de175e3b66b48",
     "paired": "1447194bc1091d300456259a3961c98bc09b00d5a6f77f994a8a286effda2aef",
@@ -119,6 +127,14 @@
     "records": 96,
     "summary": "e8945e858058b9f643d33ece6fb416640dd2db51fa9d94612ca4d57f763a2e1c"
   },
+  "repeat_profiles_a/report/bindingdb": {
+    "forecasts": "039752216805aad29c20dfad4363e622731d5a86a4beb82a1242d74a0a5e89af",
+    "paired": "444436774dff78616eb79a0c7789c43a642a1229bba56918a1d24f8fadb39d2b",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "3a9ed0c7425b40f92296a59e5dccc992e91a576d07a205dc037ae1355c9deb96",
+    "records": 96,
+    "summary": "e2f2510d7c30ca1148a86365e20e3a221f4e5e7853fd18bdb95bc58a47bc4d9c"
+  },
   "series_a/report/bindingdb": {
     "forecasts": "81d91a99235af260fe2b74fafbb25ae7e87762b1c4706be05f65a9d4ba1f3e50",
     "paired": "d2a362116ff8ac114578ebd557b850008b035fcadba5af6792f21465757ff80b",
@@ -134,6 +150,14 @@
     "receipt": "8de6cf1f98afe1c0858e687533d965c635725170c9c5d3654aed8574efa9d473",
     "records": 96,
     "summary": "14ff25286e9e4c8031919bdd1d0ce46e1a8e91805f291c0dda1273f7d7d6f6f9"
+  },
+  "shape_a/report/bindingdb": {
+    "forecasts": "9d63dec1a8421ef7068200ebfca87cd0901f48c9a49623c84566399556e79eff",
+    "paired": "c6a15f8d935e2ec00919d051ab50c3c4bea0d109d3b121958c0fa1d11ef2239e",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "f4168482a606974fc3983af3b48580f0a488d24caf1f7e6109707f92c0bea30e",
+    "records": 96,
+    "summary": "fe2a45495a2d3675aa5deab66d0247a7c7a0ae7afa86ecf859291911a5849c11"
   },
   "trails_a/report/bindingdb": {
     "forecasts": "bf05396e8ff32c62e8e2798cd69ddd6a58f91de6acda5d91d0825d12254a7020",

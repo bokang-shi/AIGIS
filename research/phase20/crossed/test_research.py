@@ -13,11 +13,49 @@ with patch.dict(os.environ, XX=".", SCR="."):
     import coldmetric
     import contrast_panels20
     import regime20
+    import shape20
+    import dependence20
     import cluster19
     import preference_set20 as pairs
     from series20 import calibrate
 
 ROOT = Path(__file__).resolve().parent / "evidence"
+
+
+class TestGeometry(TestCase):
+    def test_average_over_only_the_historical_side(self):
+        rng = np.random.default_rng(2047)
+        a = rng.normal(size=(9, 7))
+        b = rng.normal(size=(4, 7))
+        b[1] = 0.
+        beta = rng.normal(size=(21, 3))
+        mu = rng.normal(size=(21,))
+        grid = shape20.design(np.repeat(a, len(b), axis=0), np.tile(b, (len(a), 1)))
+        reference = ((grid - mu) @ beta).reshape(len(a), len(b), -1)
+        for axis in (0, 1):
+            got = dependence20.project(a, b, beta, mu, axis == 0)
+            np.testing.assert_allclose(got, reference.mean(axis), rtol=1.e-9, atol=1.e-9)
+
+    def test_historical_scaling_and_missing_view(self):
+        x = np.random.default_rng(513).normal(size=(80, 11))
+        keep = np.arange(70)
+        present = np.ones(len(x), bool)
+        present[[5, 75]] = False
+        a = shape20.features(x, keep, present)
+        x[73:] *= 100.
+        x[5] = 40.
+        b = shape20.features(x, keep, present)
+        np.testing.assert_array_equal(a[:73], b[:73])
+        np.testing.assert_array_equal(a[~present], np.zeros((2, 11)))
+
+    def test_receptor_shift_leaves_ligand_preference_fixed(self):
+        with (ROOT / "estimates.tsv").open() as handle:
+            rows = {r["method"]: r for r in csv.DictReader(handle, delimiter="\t")
+                    if r["study"] == "repeat_profiles_a"}
+        for name in ("replicated", "no_t5", "concordant", "double_reduction"):
+            self.assertEqual(rows[name]["role"], "primary" if name == "replicated" else "exploratory")
+            self.assertAlmostEqual(float(rows[name]["within_protein"]),
+                                   float(rows["wide"]["within_protein"]), places=8)
 
 
 class TestPanelControls(TestCase):

@@ -13,12 +13,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STUDIES = ("series_a", "trails_a", "coexposure_a", "trails_b", "compromise_a",
            "examples_a", "preferences_a", "location_a", "regime_a",
-           "regime_location_a", "integration_a", "panel_controls_a")
-BINDING_ONLY = {"regime_location_a", "integration_a", "panel_controls_a"}
+           "regime_location_a", "integration_a", "panel_controls_a",
+           "shape_a", "profile_a", "repeat_profiles_a")
+BINDING_ONLY = {"regime_location_a", "integration_a", "panel_controls_a",
+                "shape_a", "profile_a", "repeat_profiles_a"}
 MEASURES = ("auroc", "ap", "within_drug", "within_protein")
 COLUMNS = ("n", "positive", *MEASURES, "pairs_drug", "pairs_protein")
 BASELINES = ("reference", "midpoint")
 SELECT = {
+    "shape_a": ("raw_shape", "raw_flat", "add_masked", "add_permuted", "bank_integrated",
+                "add_moved", "add_flat", "add_decoy", "add_displacement", "add_fusion", "add_relocated"),
+    "profile_a": ("uncovered_protein", "uncovered_pair", "intact_protein", "masked_protein", "wide",
+                  "ordered_pair", "ordered_residual", "bank_integrated", "shuffled_protein", "only_difference"),
+    "repeat_profiles_a": ("no_t5", "concordant", "extension", "ordered", "exposed", "sequence_only",
+                          "conditional_alternate", "thinned", "double_reduction", "traditional",
+                          "with_mask", "with_structure", "wide", "bank_integrated", "moved",
+                          "uncovered_protein"),
     "panel_controls_a": ("three_shuffled", "six_real", "six_exchanged", "six_drugs", "six_additive",
                          "six_attenuated", "difference_receptor", "difference_beyond_chem",
                          "difference_interaction", "difference_stratum", "selective", "selective_add"),
