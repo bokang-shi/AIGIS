@@ -1,0 +1,41 @@
+# Protein information, molecular distance and measured weak returns
+
+**The largest gain from the aligned protein posterior came on chemistry distant from a historical active at the correct receptor.** The same intervention admitted additional weak interactions. Record both effects before choosing a screening policy.
+
+## Where did biological information help?
+
+Evaluate each molecule with the matching historical bank. The earlier and later cohorts contribute 3,518 and 18,323 eligible molecules after the overlap guard. Of these, 18,149 have at least one measured active target. For each reported interaction we calculate the maximum primary-fingerprint Tanimoto to a historical active for that target. Receptors without an active precedent have their own stratum. The stratum uses the target label after scoring, so a service cannot use this criterion to decide which predictions to issue.
+
+| Comparison on the same population | Direct | Aligned | Paired change with 95% study interval |
+|---|---:|---:|---:|
+| All positive queries, MAP@10 | .642543 | .652460 | +.009917 [.00175, .01808] |
+| Below .30, 5,266 active records, returned at ten | 1,168 | 1,572 | +7.67 pp [1.54, 13.81] |
+| Below .30, 5,907 weak records, returned at ten | 707 | 999 | +4.94 pp [.88, 9.00] |
+| Below .30, 3,402 queries with one active, MAP@10 | .169665 | .201532 | +.031867 [.000821, .062914] |
+
+The last comparison spans 665 study groups and 377 proteins. For the 5,266 active records, 464 entered and 60 left. The net 404 accounts for most of the overall gain of 442 active returns. The aligned posterior also exceeds the support-matched reassignment (.641742 pooled MAP@10). The control retains historical activity, chemistry and receptor identity. This isolates correspondence with the protein representation in this prediction route. It does not remove every form of biological or assay information from AIGIS. With no prior active, the count of recovered actives stayed at 42 of 49. That small stratum is different from a strict held-protein experiment.
+
+See the [study definition](SUPPORT.md), [record ledger](evidence/support/records.tsv) and [single-active ledger](evidence/support/single.tsv). The additive AP contribution and subgroup MAP have different denominators. A record can belong to several analyses. Never sum rows across stratification schemes.
+
+## Is weak exclusion transferable?
+
+| Fixed context | Intervention | MAP@10 before → after | Active change at ten | Weak change at ten |
+|---|---|---:|---:|---:|
+| Aligned posterior, pooled | Historical neighbours and consensus | .652460 → .652551 | −4 | −324 |
+| Compressed correction, later | Same-molecule preference | .653781 → .653635 | 0 | −301 |
+| Compressed Joint, later | Same-molecule preference on ranks | .702971 → .700244 | −182 | −755 |
+| Compressed Joint, later | Separate nearest neighbours on ranks | .702971 → .702641 | −49 | −575 |
+| Historical slate, pooled | Neighbour challenge | .771435 → .771186 | −31 | −494 |
+
+All five protect the first three. In the second row, **77 active associations entered and 77 left**. Preference within measured mixed-sign cases increased from .790696 to .792739, a change of +.002043 [.000422, .003665]. The Joint ordering loses actives even with the same nominal penalty. Its rank spacing approximates an unavailable margin. Ask about the cost of false leads and missed targets before adopting the intervention. A weak interaction here is an observed assay label. Unmeasured interactions are a third category.
+
+* [Historical analogue study](GATE.md) and [all policies](evidence/gate/ledger.tsv) describe the original screen. The optional [selective implementation](../selectivity.py) closes the shortlist boundary with a score bound. Its later held replay is in [the worker notes](../DIRECT.md).
+* [Within-molecule comparisons](CONTRAST.md) include [gross movement](evidence/contrast/results.tsv) and [grouped changes](evidence/contrast/effects.tsv). A paired witness has both measurements for one historical molecule, which does not establish identical experimental conditions.
+* [Fixed transfer](FIXED.md) and [slate results](evidence/fixed/ledger.tsv) use a separate 21,856-molecule population with inherited calibration. Keep that table separate from the 21,841 eligible direct forecasts.
+* The [measured-only sign study](../admission/SEATING_RESULTS.md) preserves historical support under an independent family of controls. The [double-exclusion comparisons](../crossed/README.md) address unfamiliar proteins and compounds.
+
+## Reproduction
+
+Run `python -m unittest research.phase20.biology.test_tables` at the repository root to verify every public table against its receipt and recalculate the changes above. The Python and C++ files are archived research implementations. Repeating the private study requires the corresponding molecular banks, exact omitted-role forecasts, authenticated historical input receipts and earlier research environment. The archived private runner mounted them at `XX`, `XIX`, `WORK` and `SCR`. Run each proposal step in a new study directory, seal its order and only then run the corresponding reader. Reuse the recorded study identifiers only to read completed results. Neither this directory nor the checkout supplies those data.
+
+All results are retrospective development comparisons. Intervals account for clustering within each analysis. They do not account for model selection across the programme.
