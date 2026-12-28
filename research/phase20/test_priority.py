@@ -61,3 +61,21 @@ class PriorityTest(unittest.TestCase):
         for key, v in [("coverage", "reviewed"), ("mode", JOINT), ("route", "balanced")]:
             with self.assertRaises(ValueError):
                 priority.available(SimpleNamespace(**{**r, key: v}))
+
+    def test_extended_gallery_overlap(self):
+        from .extensions import describe_individual, REGISTERED
+        examples = [dict(identity_alert=False, applied="agreement", evidence={},
+                         targets=[dict(evidence={})]) for _ in range(5)]
+        choice = SimpleNamespace(eligible=[True, False, False, True, True])
+        describe_individual(examples, choice)
+        self.assertEqual(examples[2]["applied"], REGISTERED)
+        self.assertTrue(examples[2]["identity_alert"])
+        self.assertFalse(examples[2]["evidence"]["extra_ranking_eligible"])
+        self.assertFalse(examples[0]["identity_alert"])
+        self.assertEqual(examples[0]["applied"], "agreement")
+        pkt = SimpleNamespace(native=self.ids, blocked=self.blocked, components={"registered": (None, self.value)})
+        priority.attach(examples, pkt, self.order, {})
+        self.assertIsNone(examples[2]["targets"][0]["evidence"]["lead_priority"])
+        examples[0]["identity_alert"] = True
+        with self.assertRaises(ValueError):
+            describe_individual(examples, choice)

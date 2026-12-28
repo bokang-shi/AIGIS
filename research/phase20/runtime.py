@@ -10,7 +10,9 @@ from .interface import checked_json, digest, write_new
 SOURCE_MANIFEST = "10e2c323e9bccb7c88308369f68c7485908e1f2931e1d285d3bdd29c4aa21eab"
 POPULATION_DISTRIBUTION = "6cf16730dec793f05401d06bcdec41be3fab4b3e6696a2e1e18d2df4ab13e44d"
 POPULATION_MANIFEST = "c043b967ff2ccbc2a7a1efd7d7f9add4710ce4e315551118e0fb74e1b31de1d3"
-POPULATION_ENGINES = ("population", "population-projected")
+ACQUISITION = "acquisition-projected"
+ACQUISITION_MANIFEST = "f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f"
+POPULATION_ENGINES = ("population", "population-projected", ACQUISITION)
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -23,6 +25,13 @@ def _manifest(name, expected):
 
 def population():
     return _manifest("population.json", POPULATION_MANIFEST)
+
+
+def acquisition():
+    release = _manifest("acquisition.json", ACQUISITION_MANIFEST)
+    if release["base_sha256"] != POPULATION_MANIFEST:
+        raise ValueError("Reconstruction requires the approved population encoder.")
+    return release
 
 
 def _release_bytes(path: Path, content: bytes, actual: dict, release: dict) -> bytes:
@@ -65,4 +74,14 @@ def installation(engine="batch"):
                 content = _release_bytes(original, content, files, release)
             target.parent.mkdir(mode=0o700, exist_ok=True)
             write_new(target, content)
+        if engine == ACQUISITION:
+            extra = acquisition()
+            for name in extra["native"]:
+                if Path(name).name != name or name in release["native"]:
+                    raise ValueError("Unexpected additional module.")
+                original = ROOT / "phase20/native" / name
+                raw = original.read_bytes()
+                if raw != raw.rstrip(b"\n") + b"\n":
+                    raise ValueError("Unexpected repository line endings.")
+                write_new(base / "native" / name, _release_bytes(original, raw, files, extra))
         yield base / "native"

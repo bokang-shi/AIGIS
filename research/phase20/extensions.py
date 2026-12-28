@@ -187,3 +187,14 @@ def describe_library(rows, result):
         elif not active:
             row["applied"] = REGISTERED
         row["evidence"].update(vote_eligible=bool(eligible), library_used=bool(active))
+
+
+def describe_individual(rows, decision):
+    """Propagate the extra historical fingerprint veto to all optional evidence."""
+    for row, allowed in zip(rows, decision.eligible, strict=True):
+        if row["identity_alert"] and allowed:
+            raise ValueError("An optional ranking tried to bypass the native identity guard.")
+        row["evidence"]["extra_ranking_eligible"] = bool(allowed)
+        if not allowed:
+            row["identity_alert"] = True
+            row["applied"] = REGISTERED

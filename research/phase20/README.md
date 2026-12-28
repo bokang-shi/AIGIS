@@ -34,7 +34,7 @@ The established axis has 2,117 eligible targets within the 2,637-index historica
 
 These operating points are development options. Selective does not assert calibrated confidence. Joint effects depend on the composition of the library. Rows without sufficient peer evidence can fall back to Independent Prediction. Rows with an identity alert retain the installed guard and suppress the response margin. Report the actual applied policy for every molecule.
 
-A trusted worker can compare three molecular algorithms, including a reconstruction of the historical proposal populations, a faster implementation of strict CPU inference, and optional rankings for receptor agreement, measurement reporting and adaptive Joint Prediction. See [established catalogue details](ESTABLISHED.md) for the request constraints, evidence and operator commands. The application request and default policies stay the same.
+A trusted operator can compare batch and strict molecular inference, a faster CPU implementation, restored proposal populations and a reconstruction of the historical acquisition calculation. Optional rankings cover receptor agreement, measurement reporting and adaptive Joint Prediction. See [established catalogue details](ESTABLISHED.md) for the request constraints, evidence and operator commands. The application request and default policies stay the same.
 
 ## Prepare a request
 

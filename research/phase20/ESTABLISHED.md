@@ -1,6 +1,6 @@
 # Established catalogue · from a structure to a ranked list
 
-The two switches in this note are for a trusted operator comparing research builds. A request contains the chemical structures and the operating point. It cannot supply either switch or an installation path. Keep the catalogue, earlier/later split, training roles, source period, molecular algorithm and final ranking policy in every comparison.
+The switches in this note are for a trusted operator comparing research builds. A request contains the chemical structures and the operating point. It cannot supply either switch or an installation path. Keep the catalogue, earlier/later split, training roles, source period, molecular algorithm and final ranking policy in every comparison.
 
 ## Molecular inference
 
@@ -11,6 +11,7 @@ The two switches in this note are for a trusted operator comparing research buil
 | `projected` | Same width-one molecular encoder as `singleton` | Group deterministic fingerprint searches. Keep neural and memory projections separate for each compound. Validate CPU source versions in addition to the strict checks. |
 | `population` | Rebuild the proposal populations used by the source classifiers and recover their historical tensor dimensions | Width-one CPU inference with the corrected encoder and source checks |
 | `population-projected` | Same corrected molecular encoder as `population` | Group deterministic fingerprint work with the corrected encoder and source checks |
+| `acquisition-projected` | Corrected population encoder with complete admission evidence | Rebuild historical donor, ordinal and finite-reference contrasts before ranking |
 
 Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
@@ -64,6 +65,37 @@ The corrected projected path completed all six established profiles on those 22 
 | Joint, adaptive | 2 | 1 | 7 | 21 |
 
 A small change at the molecular stage can change the messages that one molecule sends to others. Revalidate Joint Prediction on the actual library when moving between these versions. The table compares execution paths with the same inputs and the same ranking profiles. It conveys no information about which set of predictions is more accurate.
+
+### Reconstructing evidence for admission
+
+Use `--molecular-engine acquisition-projected` for both commands to keep the corrected width-one encoder and apply the historical acquisition calculation to newly computed evidence. The CPU stage now constructs the donor and study views, the ordinal dose features and the comparison against the finite reference population. It recomputes the 46 inputs to the prior for each proposal. No application can select a held role, provide an identifier to retrieve an old prediction, or nominate an expected answer.
+
+Install the complete private population worker first. A Linux CPU worker needs a C++17 compiler available as `g++`, OpenMP and a private executable temporary directory. Set **both** trusted paths below in the worker environment. They are not request fields.
+
+| Variable | Required contents |
+|---|---|
+| `AIGIS_NATIVE_REFERENCE` | `summary.json`, `centres.npz`, `graph.npy` and `learn.npy` from the same historical reference projection |
+| `AIGIS_NATIVE_PRIOR` | `scales.json` and `ordinal.npz` for the full history |
+
+The [extension manifest](native/acquisition.json) pins the additions, source versions and the required base manifest. Its SHA-256 is `f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f`. Keep the data read-only. Start a clean interpreter for each worker. Preserve the signed digest of the molecular packet and the engine name in the operator's ledger. The molecular calculation is shared with the population engine. The downstream methods differ. A change in admission can change all later ranking fields, so record the complete engine in every comparison.
+
+Agreement, reporting and adaptive library ranking also inspect historical fingerprint overlap. Any row suppressed by their additional check stays on the guarded ranking and has no optional response disclosure or follow-up priority. Check the eligibility flag before interpreting any additional evidence. A fingerprint overlap flag is a reason to withhold a score. It does not prove that two supplied structures are identical.
+
+### Checks of admission and ordering
+
+On 326 omitted-role development structures, we held the corrected molecular inputs fixed and compared registered dominance to its archived order. Each column counts differences against the same archive. “Positions” counts individual slots in the delivered ten. An order change can occur without a membership change.
+
+| Upstream computation | Positions out of 3,260 | Changed orders | Changed sets | Changed leaders |
+|---|---:|---:|---:|---:|
+| Corrected proposal populations | 1,209 | 269 | 124 | 19 |
+| Plus reconstructed ordinal features | 525 | 170 | 54 | 10 |
+| Plus full acquisition calculation | 133 | 40 | 16 | 1 |
+
+The last row agrees on all 54 first targets from the original engineering comparison. Twelve of those 54 orders still differ, including four with changed membership. On the full 326 the updated method preserved all 50 historical entries from outside the original candidate shortlist. Four of the 221 rows with identical upstream nomination sequences still changed membership. The one remaining leader change was among rows with the same nominees in a different order. It would be incorrect to infer exact parity or a change in retrieval accuracy. The held path uses development-selected parameters, reads zero activity outcomes for this comparison and remains ineligible for independent validation.
+
+The fresh application test instead supplied 22 canonical inputs (20 distinct) to the full-history installation. The six CPU profiles used a single signed molecular packet. All profiles returned ten targets per input, accepted aliases consistently and preserved their output checks. Agreement, reporting and adaptive Joint Prediction each withheld 80 of 220 optional response scores after the combined overlap check. The other three profiles used their own registered eligibility rules. The run took 383.33 seconds for the six profiles together in a 20-core allocation, excluding the upstream molecular encoder. This is a functional check on one small request. It supplies neither a cold-start throughput estimate nor a performance score.
+
+The [aggregate evidence](native/evidence/acquisition.json) can be regenerated using `python native/summarize_checks.py "$HISTORICAL_STAGES" "$SERVICE_VERIFICATION" new.json` from this folder. The script accepts only the two recorded input digests and exports counts, execution time and provenance. Input structures, molecule addresses, model arrays and predicted targets stay private.
 
 ## Ranking
 

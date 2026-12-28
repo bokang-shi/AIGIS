@@ -11,7 +11,8 @@ import uuid
 
 from .interface import Request, JOINT, checked_json, digest, write_new
 from . import reviewed, extensions, priority
-from .runtime import POPULATION_ENGINES, POPULATION_MANIFEST, population
+from .runtime import (ACQUISITION, ACQUISITION_MANIFEST, POPULATION_ENGINES,
+                      POPULATION_MANIFEST, acquisition, population)
 
 
 REVIEWED_BUNDLES = {
@@ -172,8 +173,10 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         rankings = ["registered"] * len(requests)
     for item, rule in zip(requests, rankings, strict=True):
         extensions.allowed(item, rule)
-        if lead_priority:
+        if lead_priority and item.route == "recovery":
             priority.available(item)
+    if lead_priority and not any(r.route == "recovery" for r in requests):
+        raise ValueError("No recovery profile for lead priority.")
     if any(other.ids != req.ids or other.smiles != req.smiles or other.coverage != req.coverage
            for other in requests[1:]):
         raise ValueError("Cannot share work across different inputs.")
@@ -181,7 +184,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         raise ValueError("Wrong target axis.")
     _, signature, _ = encoder(engine)
     corrected = engine in POPULATION_ENGINES
-    projected = engine in ("projected", "population-projected")
+    full = engine == ACQUISITION
+    projected = full or engine in ("projected", "population-projected")
     singleton = corrected or engine in ("projected", "singleton")
     if corrected:
         release = population()
@@ -201,18 +205,31 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         prefix = validate_bridge(req, folder, receipt_sha256)
     check_release(runtime / "serve20.py", CPU)
     check_release(runtime / "contract20.py", CONTRACT)
+    more = ()
+    if full:
+        extension = acquisition()
+        for name, item in extension["native"].items():
+            check_release(runtime / name, item["sha256"])
+        for key in ("AIGIS_NATIVE_REFERENCE", "AIGIS_NATIVE_PRIOR"):
+            root = Path(os.getenv(key, ""))
+            if not root.is_absolute() or not root.is_dir():
+                raise RuntimeError("Install the verified reference and prior before using reconstruction.")
+        more = tuple(Path(n).stem for n in extension["native"] if n.endswith(".py"))
     isolated = ("serve20", "contract20", "deterministic20", "panel_support20",
                 "panel_tiles20", "projected_service20", "population_service20", "population_projected20")
-    if any(m in sys.modules for m in isolated):
+    if any(m in sys.modules for m in isolated + more):
         raise RuntimeError("Launch a clean isolated worker.")
     sys.path.insert(0, str(runtime))
     module = ("projected_service20" if projected else "deterministic20") if singleton else "serve20"
     if corrected:
         module = release["projected" if projected else "standard"]
+    if full:
+        module = "acquisition_live20"
     service = importlib.import_module(module)
     if corrected and (service.POPULATION != "expert448" or service.ALGORITHM != release["algorithm"]):
         raise RuntimeError("Unknown molecular calculation.")
-    if projected and service.CPU_METHOD != "cpu-scalar-view-support-v1":
+    expected_method = "reconstructed-acquisition-complete" if full else "cpu-scalar-view-support-v1"
+    if projected and service.CPU_METHOD != expected_method:
         raise RuntimeError("Unexpected CPU projection method.")
     contract = sys.modules["contract20"]
     if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in (service, contract, sys.modules["serve20"])):
@@ -226,6 +243,10 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         raise ValueError("Canonical inputs no longer match the submitted molecules.")
     session = service.Session(dict(mode="frozen", fold=None, threads=threads, local_policy="historical"))
     packet, orders = session.predict(inputs)
+    if full:
+        imported = [sys.modules[m] for m in more if m in sys.modules]
+        if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in imported):
+            raise RuntimeError("Ambiguous reconstruction code.")
     results = []
     joint = session.joint(packet, orders) if any(
         r.mode == JOINT and k == "registered" for r, k in zip(requests, rankings, strict=True)
@@ -260,16 +281,16 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         if projected:
             projected_source = release["native"]["population_projected20.py"]["sha256"] if corrected else PROJECTED
             stamp.update(projected_service=projected_source, cpu_method=service.CPU_METHOD)
+        if full:
+            stamp.update(acquisition=ACQUISITION_MANIFEST,
+                         acquisition_service=extension["native"]["acquisition_live20.py"]["sha256"])
         if rule == "adaptive":
             stamp["ranking"] = vote
             extensions.describe_library(rows, library)
         if rule in changes:
             stamp["ranking"] = change.metadata
-            for row, allowed in zip(rows, change.eligible, strict=True):
-                row["evidence"]["extra_ranking_eligible"] = bool(allowed)
-                if not allowed:
-                    row["applied"] = extensions.REGISTERED
-        if lead_priority:
+            extensions.describe_individual(rows, change)
+        if lead_priority and item.route == "recovery":
             priority.attach(rows, packet, order, stamp)
         results.append((rows, stamp))
     return results

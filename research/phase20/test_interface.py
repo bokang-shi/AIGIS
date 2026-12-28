@@ -169,7 +169,7 @@ class Contract(unittest.TestCase):
     def test_population_worker_layout(self):
         from .__main__ import parser
         from .backends import encoder
-        from .runtime import population, POPULATION_ENGINES
+        from .runtime import acquisition, population, ACQUISITION, POPULATION_ENGINES
 
         release = population()
         self.assertEqual(release["algorithm"], "proposal-populations-singleton-v1")
@@ -185,12 +185,23 @@ class Contract(unittest.TestCase):
             with installation(engine) as root:
                 for kind in ("native", "independent"):
                     folder = root.parent / kind
-                    self.assertEqual({p.name for p in folder.iterdir()}, set(release[kind]))
-                    for name, record in release[kind].items():
+                    records = release[kind].copy()
+                    if kind == "native" and engine == ACQUISITION:
+                        records.update(acquisition()[kind])
+                    self.assertEqual({p.name for p in folder.iterdir()}, set(records))
+                    for name, record in records.items():
                         file = folder / name
                         self.assertEqual(reviewed.sha(file), record["sha256"])
                         self.assertEqual(file.stat().st_size, record["bytes"])
-                        compile(file.read_bytes(), file.name, "exec")
+                        if file.suffix == ".py":
+                            compile(file.read_bytes(), file.name, "exec")
+                        else:
+                            import shutil
+                            import subprocess
+                            self.assertIn(name, {"capture_bits20.cpp", "capture_ordinal20.cpp"})
+                            if shutil.which("g++"):
+                                subprocess.run(["g++", "-std=c++17", "-fopenmp", "-fsyntax-only", str(file)],
+                                               check=True, timeout=45)
                 self.assertEqual(encoder(engine)[1], reviewed.sha(root / "population_encode20.py"))
                 self.assertFalse((root / "held20.py").exists())
             self.assertFalse(root.exists())
