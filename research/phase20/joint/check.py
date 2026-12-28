@@ -19,7 +19,7 @@ def verify(path,expected,*,lf=False):
     return path
 
 
-def check(folder,*,assets=False):
+def check(folder,*,assets=False,instantiate=True):
     if not __debug__:
         raise RuntimeError('Please enable Python assertions')
     root=Path(folder).resolve()
@@ -46,7 +46,7 @@ def check(folder,*,assets=False):
                 if Path(module.__file__).resolve()!=root/name:
                     raise ImportError(f'Another {name} is already loaded')
         pair=importlib.import_module('pair_service20')
-        if assets:
+        if assets and instantiate:
             pair.Library(Path(os.environ['XX']),threads=1)
     finally:
         sys.path.pop(0)

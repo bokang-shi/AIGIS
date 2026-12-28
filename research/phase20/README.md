@@ -2,6 +2,8 @@
 
 Use this directory to prepare a chemical library, run an installed research model and audit its output. The single request format covers both target axes. The [Phase XIX record](../phase19/README.md) and [Phase XVIII archive](../phase18/README.md) describe their original experiments. Production follows a separate release process.
 
+A [standalone CPU launcher](DIRECT.md) scores the established catalogue directly from molecular input. It includes an identity check, explicit withholding and optional response evidence. It has a separate experimental output schema.
+
 ## What the model returns
 
 Each query receives ten distinct human protein accessions in rank order. The optional measured-response field attaches supporting information after ranking. It never changes membership or order. A missing endpoint margin says why it is absent. In particular, no observed response for a nominated protein is implied by a rank.
