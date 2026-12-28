@@ -1,0 +1,21 @@
+{
+  "CZ/inputs/bindingdb.npz": "6140de30c8c0d34880be13cc5dc4dae1d90f4b4071ff817bd3c89681982db67e",
+  "CZ/inputs/bindingdb_intrinsic.npz": "342cff915e5261e2f4015eaacfeb511d0cc25656e7e4e7b52dd217f9951643d0",
+  "CZ/inputs/biosnap.npz": "6296af6bd1222a351eaea12b827cd7c4298dbdce014371c6ce573f8f9042b11b",
+  "CZ/inputs/biosnap_intrinsic.npz": "efb938130925b550c8667b0086210a8acac21bc99255f70dae4819ff2685baa1",
+  "XIX/inputs/chemistry/bindingdb_molformer.npz": "415d4131229939b918f65ebb54b86568ee63445d3537d331b8d6fd90affb41ca",
+  "XIX/inputs/chemistry/biosnap_molformer.npz": "9eedf5074742dc85206784e5e28d90c014dd7302d90c1f60d0b11a62a1447dab",
+  "XIX/workstation/results/crossed/nearby01/report/bindingdb/verified.json": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+  "XIX/workstation/results/crossed/nearby01/report/biosnap/verified.json": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+  "XVIII/inputs/registry/full/axis.npz": "e6c37e9d4c7f170a8a3fed7fbb15290e3703990c23ef0f3f8bf4f40418d8b2ad",
+  "XVIII/inputs/registry/full/embeddings.npz": "9a13eb984bf59c00e07048b4c20d596c6b6f4f8cd66554cf6378ccff56e20ab9",
+  "XVIII/inputs/registry/full/esm.npy": "47db9ba7b56444138754f18e8b6c28e0da475e8bd240b04778aaf0a15bb4211d",
+  "XVIII/inputs/registry/full/esm_cavity.npy": "6a086c9c71ddf0c1454a2b02825528c7b6ee6292e098a690c56c4e31037383d7",
+  "XVIII/inputs/registry/full/esm_cavity_control.npy": "184e78fc7e9cae96279bcfb7c6bc720f81b7d2c7f224ad9eda98d3b77b4ba23e",
+  "XVIII/inputs/registry/full/esm_domain.npy": "ef2e27e2ccd94dad9d65d0e4a6c5cc9703de26b0e4ebfdaa4895c885eb19b97a",
+  "XX/crossed/axes_a/bindingdb.json": "38f8cc7deba28e89a042bb090648743e542a3c3819e5962a27050875d541da5a",
+  "XX/crossed/axes_a/biosnap.json": "7ce137c843c5962ea461bed9c8617c8cf047dd5b6264b3b55dee3a7e8ea60c57",
+  "XX/releases/7f85aea06df107f0/crossed/catalogue_rows.json": "abf0a217b87725e782ce22afddefd7285c6f550bee1e28af00aad51279af9c1e",
+  "XX/releases/7f85aea06df107f0/crossed/intrinsic.json": "ca8f275bf2f555ad358fefb8565ec04550fe95e1084d215abbb8e139ccdbed91",
+  "XX/releases/7f85aea06df107f0/crossed/sets.json": "ab918b915b72e6c03c51abd9a1597812ff2a9b2200e4fdb61015383c6cea7ca2"
+}

@@ -1,0 +1,113 @@
+"""Small synthetic regression cases and public aggregate checks. No private data."""
+import csv
+import json
+import os
+from pathlib import Path
+from unittest import TestCase, main
+from unittest.mock import patch
+
+import numpy as np
+
+with patch.dict(os.environ, XX=".", SCR="."):
+    import base20
+    import coldmetric
+    import cluster19
+    import preference_set20 as pairs
+    from series20 import calibrate
+
+ROOT = Path(__file__).resolve().parent / "evidence"
+
+
+class TestSplit(TestCase):
+    def test_exclude_both_partitions(self):
+        row, col = np.indices((4, 4)).reshape(2, -1)
+        z = dict(drug=row, t=col, dc=row, tc=col)
+        for cell in range(16):
+            train, test = base20.cut(4 * row + col, cell)
+            self.assertEqual(len(train), 9)
+            np.testing.assert_array_equal(test, [cell])
+            base20.disjoint(z, train, test)
+            with self.assertRaises(AssertionError):
+                base20.disjoint(z, np.setdiff1d(np.arange(16), test), test)
+
+    def test_no_receiving_labels_in_memory(self):
+        rng = np.random.default_rng(9274)
+        features = {k: rng.normal(size=(144, 144)).astype("f")
+                    for k in pairs.DCH + pairs.PCH}
+        ids = np.arange(96)
+        held = np.arange(96, 130)
+        drugs = np.r_[ids, ids, held]
+        proteins = np.r_[ids, np.roll(ids, -3), held]
+        z = dict(drug=drugs, t=proteins, dc=drugs, tc=proteins,
+                 y=np.r_[np.ones(96), np.zeros(96 + len(held))])
+        train, test = np.arange(192), np.arange(192, 226)
+        values, _ = pairs.local(features, z, train, test, 45774)
+        z["y"][test] = 1
+        repeated, _ = pairs.local(features, z, train, test, 45774)
+        self.assertIn("aligned", values)
+        self.assertIn("reassigned", values)
+        for name, pair in values.items():
+            for x, y in zip(pair, repeated[name], strict=True):
+                self.assertEqual(len(x), len(held))
+                self.assertTrue(np.isfinite(x).all())
+                np.testing.assert_array_equal(x, y)
+
+
+class TestMetrics(TestCase):
+    def test_ties(self):
+        y = np.array([0, 1, 1, 0])
+        x = np.column_stack([y, np.ones(4), 1 - y]).astype(float)
+        auc, ap = coldmetric.curves(y, x)
+        np.testing.assert_allclose(auc, [1, .5, 0])
+        np.testing.assert_allclose(ap, [1, .5, .5])
+        np.testing.assert_allclose(cluster19.influence(y, x).sum(0), 0, atol=1e-9)
+
+    def test_macro_and_micro(self):
+        y = np.array([1, 0, 1, 0, 0, 0])
+        x = np.array([3, 1, 0, 1, 1, 1], float)[:, None]
+        ids = np.array([0, 0, 1, 1, 1, 1])
+        np.testing.assert_allclose(coldmetric.axis_pairs(y, x, ids).ravel(), [.5, .25])
+        shifted = x + np.where(ids == 1, 10., 0.)[:, None]
+        np.testing.assert_array_equal(coldmetric.axis_pairs(y, x, ids),
+                                      coldmetric.axis_pairs(y, shifted, ids))
+
+    def test_weighted_solve(self):
+        w = np.array([[9., 8.], [6., 10.], [4., 12.]])
+        b = np.array([[7., 3.], [2., 3.], [1., 6.]])
+        coef, loc, gap = calibrate(np.eye(3), w, b)
+        self.assertLess(gap, 1.e-4)
+        residual = 3 * coef + w / (1 + np.exp(-(coef + loc))) - b
+        np.testing.assert_allclose(residual, 0, atol=1.e-4)
+
+
+class TestEvidence(TestCase):
+    def test_aggregates(self):
+        with (ROOT / "estimates.tsv").open() as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        values = {(x["study"], x["cohort"], x["method"]): x for x in rows}
+        self.assertEqual(len(rows), len(values))
+        anchors = {"bindingdb": (14928, .693958), "biosnap": (9766, .840591)}
+        receipts = json.loads((ROOT / "receipts.json").read_text())
+        for key, entries in receipts.items():
+            study, _, dataset = key.split("/")
+            value = values[study, dataset, "midpoint"]
+            n, point = anchors[dataset]
+            self.assertEqual(int(value["n"]), n)
+            self.assertAlmostEqual(float(value["auroc"]), point, places=6)
+            for k in ("receipt", "parent", "forecasts", "paired", "summary"):
+                self.assertRegex(entries[k], r"^[0-9a-f]{64}$")
+        with (ROOT / "paired.tsv").open() as handle:
+            for r in csv.DictReader(handle, delimiter="\t"):
+                left = values[r["study"], r["cohort"], r["method"]]
+                ref = values.get((r["study"], r["cohort"], r["reference"]))
+                if ref is None:
+                    ref = values["compromise_a", r["cohort"], r["reference"]]
+                metric = r["metric"]
+                diff = float(left[metric]) - float(ref[metric])
+                self.assertAlmostEqual(diff, float(r["delta"]), places=8)
+                self.assertLessEqual(float(r["low"]), diff + 1.e-8)
+                self.assertGreaterEqual(float(r["high"]), diff - 1.e-8)
+
+
+if __name__ == "__main__":
+    main()

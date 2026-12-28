@@ -1,0 +1,50 @@
+{
+ "bindingdb.npz": {
+  "bytes": 231260980,
+  "sha256": "6140de30c8c0d34880be13cc5dc4dae1d90f4b4071ff817bd3c89681982db67e",
+  "rows": 14928,
+  "seeds": [
+   18331,
+   9111,
+   33739,
+   79137,
+   20261220,
+   20261221
+  ],
+  "base": "phase13_2026-12-18\\competition\\outputs\\double",
+  "anchors": "phase17_2026-12-20\\cold\\axis_anchors",
+  "features": [
+   "bits",
+   "properties",
+   "graph",
+   "esm[:, :, 1]",
+   "ph",
+   "tr",
+   "quad"
+  ]
+ },
+ "biosnap.npz": {
+  "bytes": 100780743,
+  "sha256": "6296af6bd1222a351eaea12b827cd7c4298dbdce014371c6ce573f8f9042b11b",
+  "rows": 9766,
+  "seeds": [
+   18331,
+   9111,
+   33739,
+   79137,
+   20261220,
+   20261221
+  ],
+  "base": "phase13_2026-12-18\\competition\\outputs\\double",
+  "anchors": "phase17_2026-12-20\\cold\\axis_anchors",
+  "features": [
+   "bits",
+   "properties",
+   "graph",
+   "esm[:, :, 1]",
+   "ph",
+   "tr",
+   "quad"
+  ]
+ }
+}
