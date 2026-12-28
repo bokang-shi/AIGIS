@@ -1,0 +1,22 @@
+{
+  "method": "Supplied top-ten neural reranking",
+  "models": {
+    "fullA_12.pt": "1ed42c69c64729ec63abe5ae8dc8783df612222213be88ac542a31b5b66efa8b",
+    "fullB_12.pt": "49210d4ce808f8398da0f26ba19402f7347337bf935dccebb9c672053c3d35be",
+    "fullC_12.pt": "f75b7d4f88e2e0b9dba633d9ebb1b99c7521463e5229306573071e21cd424904",
+    "index.json": "44778bd426e7caaaafcf79bb00fa62218795567cb860f53b8e7ac2656e30ff43"
+  },
+  "schema": 1,
+  "sources": {
+    "ballot_fields20.py": "d4267f02834ec348f2b26622b863e6f81eb8ce107b1c1f2348827fd1bf9cf19f",
+    "ballot_live20.py": "05e818128c2d8ca18e8c2dde673fb8e3725c9e1621248b96e7a71936330bd5c7",
+    "ballot_rank20.py": "da078d91eb8dd4f524cc20f14b7bfab951ffbd19f8d7c3babdee86c169c247d6",
+    "context_kernel20.py": "2e734a4585ade05597d78285564e3db21670bb2e607ed8ae911077cdd2755a1e",
+    "library_graph19.py": "05d4fb1281ac6a1591f293f7376c02e85dcb65b2e8c8e95feb6d2f1ca23185de",
+    "set_attention20.py": "c86fd3593b78a5eb01750e37c41e1e9867505758f5d1c17b587facf66ca70c09",
+    "set_fields20.py": "b7970d58e4d77b9ed1b8b997c32f841d343642c3946ad6659725af0e4e4d0446",
+    "set_live20.py": "01cdc438f26d76f42f5dd7f23d8f24004ab59317e224bb8df6d14570d9d8fe9f"
+  },
+  "training_last_year": 2022,
+  "verification": "6e15372322d623fb83bff790b19bb0e033b62684352e72a9b96f9cd81a484d47"
+}

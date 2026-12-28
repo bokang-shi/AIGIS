@@ -1,0 +1,48 @@
+{
+ "active_tuning": false,
+ "alerts": 1,
+ "fit": "3d3bdc3ff2718c0db38077515390495402dfbe0a5c2a8cffd7fee1a9c254dbf1",
+ "issued": "ba08779c3347fc52e3d79e589420ea6c035b18ccb453ebe78c6458164e02e7dc",
+ "measures": "development only",
+ "methods": [
+  "retained",
+  "retained96",
+  "direct",
+  "direct96",
+  "annotated",
+  "annotated96",
+  "permuted",
+  "permuted96",
+  "assay",
+  "assay96",
+  "aligned",
+  "aligned96",
+  "shuffled",
+  "shuffled96"
+ ],
+ "packet": "16d1e32b1d1ee80a5122aa34e1f429c37a958e10e6e651214ddd6ccf6a6720a0",
+ "parity": {
+  "changed": {
+   "retained": 0,
+   "retained96": 0
+  },
+  "different_logits": 0,
+  "maximum_gap": 0.0,
+  "offers": 0
+ },
+ "plan": "dd72ade22905b04cb177330afb56a248e0e4b6a5ebc9a9cb16b548cccb2d3082",
+ "previous": "88e7d7e27e067b85243f28d7499070b6dbcbeffcf127ac429166d493ba3e4306",
+ "receipt": "a5e708b24474e3580c28d02753959063d5b053a4cdc138fc89e55751367b87b2",
+ "role_count": 4,
+ "scope": 18323,
+ "script": "2c5eaf9652dc1b23be175f9074fcd14569974a176e4ef3db24a9da44884c5de1",
+ "tables": {
+  "folds": "054d25cac06f6cec9834a3156cd2b8ea298333cfe5603d53fd7e1f22d70fc81d",
+  "metrics": "d28f9a289540da1b3ed816d423e1013ac816fa26ef93581d2a62ef5cee9c2656",
+  "movement": "4fe3a00ec08df09609dc7e2cec39b54739072c95144e47a2fcd0333bb2229cfe",
+  "paired": "916c83861451e22cc79093d3ccc5cff0a5325c4869164b9075b592eaaeac336b",
+  "pool": "0c95bb7f589a299206961f69f338332e72f2e36a767d47a912b3b8898bbdcadd",
+  "subsets": "d6c8a6b10638253ce6989f60428916bd93e57966981fff15260cefda09e5b4c9"
+ },
+ "weights": "c8d6a1594983cb082f1aea8a5057b6bf5c60a1cdd4e492feed6d4987c541c952"
+}

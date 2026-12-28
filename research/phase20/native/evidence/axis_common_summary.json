@@ -1,0 +1,16 @@
+{
+ "all_shared": true,
+ "distinct": 18323,
+ "exploratory": true,
+ "locked": "37506df5c04fd67361335bb18d94f23fe6df4dcb14a11ca0cf1532123acd98c7",
+ "original": "ba08779c3347fc52e3d79e589420ea6c035b18ccb453ebe78c6458164e02e7dc",
+ "previous": "80fccd815d2a0894a3fba9f3a042eab58defdb1cb01488469883e9396085babe",
+ "retrained": false,
+ "script": "8714b80d882e9a4c0b37f573ffc3d19838be31d90ab8d627365bec3cd4e562f7",
+ "tables": {
+  "decomposition": "a3beee5857f77008c845461fb4f6c6c318764932f2875e3f973cd4049d045a5c",
+  "scope": "25870e78ba2f3633641edba5a4384725b59a464c3d1034f89473f3c3fc187c28",
+  "summary_rows": "3fc37e449216a0cdcaba28e9d697e7ca85243963a472d55d8ddda34f072dd5d3"
+ },
+ "tests": 10
+}
