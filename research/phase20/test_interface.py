@@ -198,7 +198,10 @@ class Contract(unittest.TestCase):
                         else:
                             import shutil
                             import subprocess
-                            self.assertIn(name, {"capture_bits20.cpp", "capture_ordinal20.cpp"})
+                            allowed = {"capture_bits20.cpp", "capture_ordinal20.cpp"}
+                            if engine == "acquisition-resident":
+                                allowed.add("packed_intersection20.cpp")
+                            self.assertIn(name, allowed)
                             if shutil.which("g++"):
                                 subprocess.run(["g++", "-std=c++17", "-fopenmp", "-fsyntax-only", str(file)],
                                                check=True, timeout=45)
@@ -225,6 +228,18 @@ class Contract(unittest.TestCase):
                 source = (home / (caller + ".py")).read_text(encoding="utf8")
                 expected = reviewed.sha(home / (callee + ".py"))
                 self.assertIn(field + "='" + expected + "'", source)
+
+    def test_resident_implementation(self):
+        from .runtime import RESIDENT, acquisition
+        self.assertEqual(acquisition(RESIDENT)["session"], "acquisition_fast20.Session")
+        with installation(RESIDENT) as root:
+            for source, bindings in (
+                ("acquisition_fast20.py", ("acquisition_tile20.py", "fixed_views20.py", "packed_service20.py")),
+                ("packed_service20.py", ("packed_intersection20.cpp", "panel_support20.py")),
+            ):
+                caller = (root / source).read_text(encoding="utf8")
+                for name in bindings:
+                    self.assertIn(reviewed.sha(root / name), caller)
 
     def test_population_worker_rejects_altered_code(self):
         from .runtime import _release_bytes, installation, population

@@ -16,7 +16,9 @@ ISOLATED = "acquisition-isolated"
 ISOLATED_MANIFEST = "d424cf57ec592cf299496f7cd221524ae87097713e557a994e7dea90f4a9f360"
 TILED = "acquisition-tiled"
 TILED_MANIFEST = "13fa6454a807baafdce5a812ba3b35e176a53077d84529ef8f90a3cccbfbf165"
-ACQUISITION_ENGINES = (ACQUISITION, ISOLATED, TILED)
+RESIDENT = "acquisition-resident"
+RESIDENT_MANIFEST = "eab4b7bc479d7f4e73483931972a4fa19b31f26b3a75f343c933f7ede2dbcc2a"
+ACQUISITION_ENGINES = (ACQUISITION, ISOLATED, TILED, RESIDENT)
 POPULATION_ENGINES = ("population", "population-projected", *ACQUISITION_ENGINES)
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,10 +39,12 @@ def acquisition(engine=ACQUISITION):
     if release["base_sha256"] != POPULATION_MANIFEST:
         raise ValueError("Reconstruction requires the approved population encoder.")
     chain = []
-    if engine in (ISOLATED, TILED):
+    if engine in (ISOLATED, TILED, RESIDENT):
         chain.append(("isolated.json", ISOLATED_MANIFEST, ACQUISITION_MANIFEST))
-    if engine == TILED:
+    if engine in (TILED, RESIDENT):
         chain.append(("tiled.json", TILED_MANIFEST, ISOLATED_MANIFEST))
+    if engine == RESIDENT:
+        chain.append(("resident.json", RESIDENT_MANIFEST, TILED_MANIFEST))
     if engine not in ACQUISITION_ENGINES:
         raise ValueError("Unknown acquisition engine.")
     for filename, pin, parent in chain:

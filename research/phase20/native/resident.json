@@ -1,0 +1,33 @@
+{
+  "method": "acquisition-resident-donors",
+  "native": {
+    "acquisition_fast20.py": {
+      "archived_source": "4454bc515410672be3d67d7bd0d0d85ad7c11416898955c4d00789b0974e1cdd",
+      "bytes": 1176,
+      "sha256": "c58b6398e469892da0542eb38e577151112ac8e17e32c98b7a07a9740379bde9",
+      "terminal_lfs": 2
+    },
+    "fixed_views20.py": {
+      "archived_source": "db8d1590cf38abb83b7de69db3cc04adba8c6ca6b05a269440db6f19fbd07ec5",
+      "bytes": 4598,
+      "sha256": "db8d1590cf38abb83b7de69db3cc04adba8c6ca6b05a269440db6f19fbd07ec5",
+      "terminal_lfs": 2
+    },
+    "packed_intersection20.cpp": {
+      "archived_source": "7a376fa5216de9e6286eacffcb8c66719e34b96cc35de9d6b03aeccd3260750b",
+      "bytes": 1792,
+      "sha256": "7a376fa5216de9e6286eacffcb8c66719e34b96cc35de9d6b03aeccd3260750b",
+      "terminal_lfs": 2
+    },
+    "packed_service20.py": {
+      "archived_source": "082d0c676620c63c8fa2b25c7d67d75af7fc78ef07ebe225b275297a53f4a8ee",
+      "bytes": 9132,
+      "sha256": "082d0c676620c63c8fa2b25c7d67d75af7fc78ef07ebe225b275297a53f4a8ee",
+      "terminal_lfs": 2
+    }
+  },
+  "parent": "13fa6454a807baafdce5a812ba3b35e176a53077d84529ef8f90a3cccbfbf165",
+  "purpose": "Retain immutable donor projections in one private worker. Use exact packed intersections.",
+  "service": "acquisition_fast20",
+  "source_change": "Rebind BASELINE to the packaged tiled implementation. Restore original line endings on installation."
+}

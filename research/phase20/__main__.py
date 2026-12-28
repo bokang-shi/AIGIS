@@ -50,7 +50,7 @@ def parser():
             unit.add_argument("--molecular-engine", choices=["batch", "singleton", "projected",
                                                              "population", "population-projected",
                                                              "acquisition-projected", "acquisition-isolated",
-                                                             "acquisition-tiled"],
+                                                             "acquisition-tiled", "acquisition-resident"],
                               help="Established catalogue only. Use the same choice at both steps.")
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)

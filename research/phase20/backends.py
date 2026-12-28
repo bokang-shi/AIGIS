@@ -12,7 +12,7 @@ import uuid
 from .interface import Request, JOINT, checked_json, digest, write_new
 from . import reviewed, extensions, priority
 from .runtime import (ACQUISITION_ENGINES, ACQUISITION_MANIFEST, ISOLATED, ISOLATED_MANIFEST,
-                      TILED, TILED_MANIFEST, POPULATION_ENGINES,
+                      TILED, TILED_MANIFEST, RESIDENT, RESIDENT_MANIFEST, POPULATION_ENGINES,
                       POPULATION_MANIFEST, acquisition, population)
 
 
@@ -238,6 +238,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         expected_method = "acquisition-isolated-chemistry"
     if engine == TILED:
         expected_method = "acquisition-isolated-blocks"
+    if engine == RESIDENT:
+        expected_method = "acquisition-resident-donors"
     if projected and service.CPU_METHOD != expected_method:
         raise RuntimeError("Unexpected CPU projection method.")
     contract = sys.modules["contract20"]
@@ -294,10 +296,13 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         if full:
             stamp.update(acquisition=ACQUISITION_MANIFEST,
                          acquisition_service=extension["native"]["acquisition_live20.py"]["sha256"])
-        if engine == TILED:
+        if engine == RESIDENT:
+            stamp.update(resident=RESIDENT_MANIFEST,
+                         resident_service=extension["native"]["acquisition_fast20.py"]["sha256"])
+        if engine in (TILED, RESIDENT):
             stamp.update(tiling=TILED_MANIFEST,
                          tiling_service=extension["native"]["acquisition_tile20.py"]["sha256"])
-        if engine in (ISOLATED, TILED):
+        if engine in (ISOLATED, TILED, RESIDENT):
             stamp.update(isolation=ISOLATED_MANIFEST,
                          isolation_service=extension["native"]["acquisition_fields20.py"]["sha256"])
         if rule == "adaptive":

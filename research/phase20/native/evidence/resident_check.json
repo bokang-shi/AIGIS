@@ -1,0 +1,96 @@
+{
+  "build": "eab4b7bc479d7f4e73483931972a4fa19b31f26b3a75f343c933f7ede2dbcc2a",
+  "check": "cd3252f380d8e2e340c0fa1bfd1a7c9819f54d880fc4a1cb0a99b3a4ef5be381",
+  "comparison": "Historical F on 22 inputs",
+  "driver": "69991344a295aa2e0a0323b88856c8d7e23d35ecc6c53cda1ef20ddfb2f0f5ea",
+  "files": 65,
+  "labels_used": false,
+  "matched_slots": 1320,
+  "profiles": {
+    "adaptive": {
+      "alerts": 8,
+      "alias_match": true,
+      "applied": {
+        "adaptive_protected": 14,
+        "primary_guard": 8
+      },
+      "audit_counts": {
+        "blocked": 8,
+        "changed": 1,
+        "unchanged": 13
+      },
+      "first_match": true,
+      "flags": {
+        "available": 140,
+        "overlap_guard": 80
+      },
+      "rows": 22
+    },
+    "agreement": {
+      "alerts": 8,
+      "alias_match": true,
+      "applied": {
+        "agreement_reporting": 14,
+        "registered_dominance": 8
+      },
+      "first_match": true,
+      "flags": {
+        "available": 140,
+        "overlap_guard": 80
+      },
+      "rows": 22
+    },
+    "balanced": {
+      "alerts": 0,
+      "alias_match": true,
+      "applied": {
+        "registered_dominance_admitted": 22
+      },
+      "first_match": true,
+      "flags": {
+        "available": 220
+      },
+      "rows": 22
+    },
+    "joint": {
+      "alerts": 0,
+      "alias_match": true,
+      "applied": {
+        "previous_prefix": 22
+      },
+      "first_match": true,
+      "flags": {
+        "available": 220
+      },
+      "rows": 22
+    },
+    "recovery": {
+      "alerts": 0,
+      "alias_match": true,
+      "applied": {
+        "registered_dominance": 22
+      },
+      "first_match": true,
+      "flags": {
+        "available": 220
+      },
+      "rows": 22
+    },
+    "reporting": {
+      "alerts": 8,
+      "alias_match": true,
+      "applied": {
+        "protected_reporting": 14,
+        "registered_dominance": 8
+      },
+      "first_match": true,
+      "flags": {
+        "available": 140,
+        "overlap_guard": 80
+      },
+      "rows": 22
+    }
+  },
+  "request_rows": 22,
+  "total_seconds": 361.0375885711983
+}

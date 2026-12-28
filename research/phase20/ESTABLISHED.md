@@ -14,6 +14,7 @@ The switches in this note are for a trusted operator comparing research builds. 
 | `acquisition-projected` | Corrected population encoder with complete admission evidence | Rebuild historical donor, ordinal and finite-reference contrasts before ranking |
 | `acquisition-isolated` | Same molecular encoder and admission model | Isolate neural votes and two batch-sensitive chemistry operations, sharing reference projections |
 | `acquisition-tiled` | Same isolated H implementation | Convert each historical donor block once. Multiply each query separately |
+| `acquisition-resident` | Hold the historical matrices in memory for repeated, isolated requests | Same H receiver, CPU intersection kernel and one-row projection. Requires C++17 and dedicated host memory |
 
 Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
@@ -113,6 +114,7 @@ The [private integration receipts](native/evidence/service_isolated.json) cover 
 | F, including sensitivity | 6 × 22 | 1,320 identical | 484.71 |
 | H, including sensitivity | 6 × 22 | 1,320 identical | 691.89 |
 | H, tiled, including sensitivity | 6 × 22 | 1,320 identical | 412.58 |
+| H, resident, including sensitivity | 6 × 22 | 1,320 identical | 361.04 |
 
 These elapsed times include the verification harness and profile comparisons. They exclude the earlier encoding pass. The runs had different host conditions and provide no controlled throughput estimate. The comparison is to fresh F on this packet. Agreement with the historical research archive and with other GPU calculations requires separate checks.
 
@@ -121,6 +123,10 @@ These elapsed times include the verification harness and profile comparisons. Th
 For a faster isolated service, use `--molecular-engine acquisition-tiled` at both steps. The [tiled manifest](native/tiled.json) adds a single module to H. In blocks of 8,192 historical rows, convert the stored half precision matrix to single precision once and use a fresh one-row matrix product for every query. Keep the original half precision result boundary. No query contributes to the evaluation of another. As with H, an explicitly requested Joint Prediction is evaluated later on the approved library.
 
 In a separate warm run of the underlying Independent Prediction call, 22 rows took 177.32 seconds with tiling, 466.36 with H and 2,374.27 without the projected kernels. All three produced the same packet digest. Of 94 compared fields, all matched for the original order, reversal and an extension to 54 rows. All 89 comparable Independent fields matched for a singleton. This checks a specific deployment and device. The 4,581-row comparison of F against the historical archive has a different purpose and still shows 16 changed first choices.
+
+The `--molecular-engine acquisition-resident` option uses [a separate manifest](native/resident.json) at both steps. It retains 10,841,288,628 additional reference bytes in the worker and requires a C++17 compiler and OpenMP. Allow at least 50 GiB of process memory for these checks. The build exchanged memory for less matrix conversion. One run took 361.04 seconds compared with 412.58 for tiling across the same six profiles. These are end-to-end engineering timings, including setup and optional annotations. They are neither per-molecule latencies nor a production throughput guarantee.
+
+The resident test authenticated 65 source files and compared 1,320 target positions and their response status against F. Margins were required to agree within 0.00001. The sensitivity calculation used 12 distinct members among 14 accepted inputs, with eight contact alerts. Those alerts block participation in the library. The historical profile can still display guarded molecular results. The [direct worker](DIRECT.md) uses a different policy and suppresses affected results entirely. [Test totals](native/evidence/resident_check.json) exclude query inputs and names.
 
 ### Optional library sensitivity
 
