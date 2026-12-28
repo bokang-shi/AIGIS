@@ -124,3 +124,17 @@ For reproducibility the reviewed copies remove an extra trailing line from two p
 |---|---|
 | Width-one CPU | `5943af5daff3be63af7f3afb77c1c7eef7eb7aeda3c778644099db01f5c36de9` |
 | Projected CPU | `ed5d7bdbe4f743f75c38b10939b25dfb4b5b6dd22eb75c539732548cd31b9858` |
+
+## Prioritising a follow-up experiment
+
+For established Independent Prediction with the `recovery` objective, add `--lead-priority` to the private `predict` command. The flag is off by default. It adds a sorting key to the **first** target's evidence in JSON and the downloaded table. Rank molecules by decreasing `lead_priority` for a fixed follow-up budget. Keep identity alerts and leaders outside the native nominations unscored. This signal neither changes the target order nor uses a query's neighbours in the request. No extra model weights are required.
+
+For the first returned target, divide its exponentiated registered utility by the sum over the live original nominees. Subtract the row maximum and truncate log differences at −70 for numerical stability. The resulting quantity measures concentration of the underlying ranking evidence. It is uncalibrated and must not be interpreted as probability of activity. Scores from different predictor builds or catalogues should not be pooled.
+
+### Development evidence
+
+On the 18,323 eligible later queries, the agreement model returned 10,677 recorded active first choices overall (58.27%). Among the 4,581 with the largest utility share, 4,095 were recorded active, 324 were measured weak and 162 were unlabelled. This is **89.39% observed yield** (approximate 95% interval 85.70% to 93.08%, 425 groups). The quarter recovers 38.35% of the recorded active first choices. Overall yield counts every requested molecule. Hit@1 instead conditions on a molecule having at least one active. Do not substitute either measure for quantitative affinity.
+
+The optional worker reproduced the three archived priority vectors on all eligible rows. In the 4,581-row reconstructed molecular subset the population encoder and historical stack gave 1,072 active first choices in its own top 1,146, compared with 1,070 from the archived registered model on those same 4,581 molecules. The selections overlapped on 1,044 molecules. Rebuilding the upstream inputs affected which molecules were prioritised. The two-hit difference does not establish a benefit. This nested subset has a different composition from the full development set.
+
+The [observed yields](priority_evidence/selection.csv) and [selection stability](priority_evidence/drift.csv) are conditional on the chosen model and selection. The intervals use component-level sums of the centred observations. Intervals do not account for repeated development choices. Numerical cutoffs in the tables are diagnostics, never production thresholds. No reserve data were used. A prospective check must examine additional chemistry and publication groups at predeclared budgets.

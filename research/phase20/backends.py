@@ -10,7 +10,7 @@ import tempfile
 import uuid
 
 from .interface import Request, JOINT, checked_json, digest, write_new
-from . import reviewed, extensions
+from . import reviewed, extensions, priority
 from .runtime import POPULATION_ENGINES, POPULATION_MANIFEST, population
 
 
@@ -153,14 +153,15 @@ def established_rows(req: Request, rows: list[dict], policy: str) -> list[dict]:
 
 
 def run_established(req: Request, folder: Path, receipt_sha256: str, threads: int,
-                    *, runtime: Path, engine: str = "batch", ranking: str = "registered"):
+                    *, runtime: Path, engine: str = "batch", ranking: str = "registered",
+                    lead_priority: bool = False):
     return established_profiles([req], folder, receipt_sha256, threads, runtime=runtime,
-                                engine=engine, rankings=[ranking])[0]
+                                engine=engine, rankings=[ranking], lead_priority=lead_priority)[0]
 
 
 def established_profiles(requests: list[Request], folder: Path, receipt_sha256: str,
                          threads: int, *, runtime: Path, engine: str = "batch",
-                         rankings: list[str] | None = None):
+                         rankings: list[str] | None = None, lead_priority: bool = False):
     """For a private comparison, compute the molecular and ranking passes just once."""
     if not requests:
         raise ValueError("Missing request.")
@@ -171,6 +172,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         rankings = ["registered"] * len(requests)
     for item, rule in zip(requests, rankings, strict=True):
         extensions.allowed(item, rule)
+        if lead_priority:
+            priority.available(item)
     if any(other.ids != req.ids or other.smiles != req.smiles or other.coverage != req.coverage
            for other in requests[1:]):
         raise ValueError("Cannot share work across different inputs.")
@@ -266,5 +269,7 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
                 row["evidence"]["extra_ranking_eligible"] = bool(allowed)
                 if not allowed:
                     row["applied"] = extensions.REGISTERED
+        if lead_priority:
+            priority.attach(rows, packet, order, stamp)
         results.append((rows, stamp))
     return results

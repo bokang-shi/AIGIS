@@ -9,6 +9,7 @@ import sys
 
 from .backends import encode_established, run_established, run_reviewed
 from .interface import Request, checked_json, digest, download, encode, ranked, write_new
+from . import priority
 from .runtime import installation
 from . import extensions
 
@@ -52,6 +53,8 @@ def parser():
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)
         elif op == "predict":
+            unit.add_argument("--lead-priority", action="store_true",
+                              help="Include relative research priority for the first recovered target.")
             unit.add_argument("--ranking-build", choices=extensions.OPTIONS, default="registered",
                               help="Private model selection. Alternatives are experimental.")
             unit.add_argument("--bridge", type=Path)
@@ -81,6 +84,8 @@ def execute(args):
             seal = encode_established(req, args.molecular_config, args.output, runtime=runtime, engine=engine)
         return {"molecular_receipt_sha256": seal}
     extensions.allowed(req, args.ranking_build)
+    if args.lead_priority:
+        priority.available(req)
     if req.response != bool(args.response_config):
         raise ValueError("Supply the private response config exactly when response is requested.")
     if req.coverage == "reviewed" and (args.bridge or args.receipt_sha256 is not None):
@@ -96,7 +101,8 @@ def execute(args):
     else:
         with installation(engine) as runtime:
             rows, evidence = run_established(req, args.bridge, args.receipt_sha256, args.threads,
-                                             runtime=runtime, engine=engine, ranking=args.ranking_build)
+                                             runtime=runtime, engine=engine, ranking=args.ranking_build,
+                                             lead_priority=args.lead_priority)
     scorer = None
     if req.response:
         import torch
