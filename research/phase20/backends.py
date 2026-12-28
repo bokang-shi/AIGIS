@@ -10,7 +10,7 @@ import tempfile
 import uuid
 
 from .interface import Request, JOINT, checked_json, digest, write_new
-from . import reviewed
+from . import reviewed, extensions
 
 
 REVIEWED_BUNDLES = {
@@ -22,6 +22,8 @@ PEER_GRAPH = "1a301bb530f50a0223eb137d44752e233d4fb3cc696be62d63b38da549f6379c"
 MOLECULAR = "6fd18b4f4c1b509e60255a4c85305f162a29ca78337d3698c0fadea8a558ae85"
 CPU = "0806494f924b41324cfb4426ed2c53dc614b9b75b73583c0e3517dfd1a286e8f"
 CONTRACT = "fdc480cbdfe7b2737cdaa0b7d2564f5b4749e8309678abf96696c81f422a5d12"
+SINGLETON = "8458432470bfefdbd2cb223f206143856b8eb1c0ad2daa99f3b94e1d9b3abd92"
+STRICT_WORKER = "0c9344d366d321925f2ab5a47631fd1e8f863db370ca73d48201867574fbf4c2"
 INDEPENDENT_POLICY = {"balanced": "registered_dominance_admitted", "recovery": "registered_dominance"}
 
 
@@ -78,16 +80,26 @@ def check_release(path: Path, expected: str):
         raise ValueError("Unrecognised installed component.")
 
 
-def encode_established(req: Request, config: Path, output: Path, *, runtime: Path) -> str:
+def encoder(engine: str) -> tuple[str, str, list[str]]:
+    if engine == "batch":
+        return "canonical20.py", MOLECULAR, []
+    if engine == "singleton":
+        return "resolved20.py", SINGLETON, ["1"]
+    raise ValueError("Unknown molecular encoder.")
+
+
+def encode_established(req: Request, config: Path, output: Path, *, runtime: Path,
+                       engine: str = "batch") -> str:
     if req.coverage != "established":
         raise ValueError("Wrong target axis.")
-    check_release(runtime / "canonical20.py", MOLECULAR)
+    script, signature, width = encoder(engine)
+    check_release(runtime / script, signature)
     check_release(runtime / "contract20.py", CONTRACT)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         raw = Path(temp) / "queries.smi"
         write_new(raw, req.molecules())
-        subprocess.run([sys.executable, "-B", str(runtime / "canonical20.py"), "--config", str(config),
-                        "--request", str(raw), str(output), "--launch"], check=True)
+        subprocess.run([sys.executable, "-B", str(runtime / script), "--config", str(config),
+                        "--request", str(raw), str(output), *width, "--launch"], check=True)
     return reviewed.sha(output / "receipt.json")
 
 
@@ -132,46 +144,91 @@ def established_rows(req: Request, rows: list[dict], policy: str) -> list[dict]:
 
 
 def run_established(req: Request, folder: Path, receipt_sha256: str, threads: int,
-                    *, runtime: Path):
-    return established_profiles([req], folder, receipt_sha256, threads, runtime=runtime)[0]
+                    *, runtime: Path, engine: str = "batch", ranking: str = "registered"):
+    return established_profiles([req], folder, receipt_sha256, threads, runtime=runtime,
+                                engine=engine, rankings=[ranking])[0]
 
 
 def established_profiles(requests: list[Request], folder: Path, receipt_sha256: str,
-                         threads: int, *, runtime: Path):
+                         threads: int, *, runtime: Path, engine: str = "batch",
+                         rankings: list[str] | None = None):
     """For a private comparison, compute the molecular and ranking passes just once."""
     if not requests:
         raise ValueError("Missing request.")
     if not os.getenv("PBS_JOBID") or not 1 <= threads <= min(24, int(os.getenv("THREADS", "1"))):
         raise RuntimeError("Use a scheduled CPU worker within its allocation.")
     req = requests[0]
+    if rankings is None:
+        rankings = ["registered"] * len(requests)
+    for item, rule in zip(requests, rankings, strict=True):
+        extensions.allowed(item, rule)
     if any(other.ids != req.ids or other.smiles != req.smiles or other.coverage != req.coverage
            for other in requests[1:]):
         raise ValueError("Cannot share work across different inputs.")
-    prefix = validate_bridge(req, folder, receipt_sha256)
+    if req.coverage != "established":
+        raise ValueError("Wrong target axis.")
+    _, signature, _ = encoder(engine)
+    singleton = engine == "singleton"
+    if singleton:
+        check_release(runtime / "deterministic20.py", STRICT_WORKER)
+        check_release(folder / "receipt.json", receipt_sha256)
+        checked_json((folder / "receipt.json").read_bytes())
+    else:
+        prefix = validate_bridge(req, folder, receipt_sha256)
     check_release(runtime / "serve20.py", CPU)
     check_release(runtime / "contract20.py", CONTRACT)
-    if "serve20" in sys.modules or "contract20" in sys.modules:
+    if any(m in sys.modules for m in ("serve20", "contract20", "deterministic20")):
         raise RuntimeError("Launch a clean isolated worker.")
     sys.path.insert(0, str(runtime))
-    service = importlib.import_module("serve20")
+    service = importlib.import_module("deterministic20" if singleton else "serve20")
     contract = sys.modules["contract20"]
-    if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in (service, contract)):
+    if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in (service, contract, sys.modules["serve20"])):
         raise RuntimeError("Ambiguous native import.")
-    inputs, _ = contract.read_request(prefix)
+    if singleton:
+        service.check_encoder()
+        inputs = service.bridge(folder, receipt_sha256, req.smiles, digest(req.molecules()))
+    else:
+        inputs, _ = contract.read_request(prefix)
     if tuple(inputs["input_smiles"].tolist()) != req.smiles:
         raise ValueError("Canonical inputs no longer match the submitted molecules.")
     session = service.Session(dict(mode="frozen", fold=None, threads=threads, local_policy="historical"))
     packet, orders = session.predict(inputs)
     results = []
-    joint = session.joint(packet, orders) if any(r.mode == JOINT for r in requests) else None
-    for item in requests:
-        if item.mode == JOINT:
+    joint = session.joint(packet, orders) if any(
+        r.mode == JOINT and k == "registered" for r, k in zip(requests, rankings, strict=True)
+    ) else None
+    changes = {key: extensions.alternative(session, packet, orders, threads, key)
+               for key in extensions.INDIVIDUAL if key in rankings}
+    if "adaptive" in rankings:
+        library, vote = extensions.adaptive(session, packet, orders, threads)
+    for item, rule in zip(requests, rankings, strict=True):
+        if rule in changes:
+            change = changes[rule]
+            policy = "agreement_reporting" if rule == "agreement" else "protected_reporting"
+            order = change.order
+        elif rule == "adaptive":
+            policy = "adaptive_" + library.mode
+            order = library.order
+        elif item.mode == JOINT:
             policy = "previous_prefix"
             order = joint.orders[policy]
         else:
             policy = INDEPENDENT_POLICY[item.route]
             order = orders[policy]
-        rows = established_rows(item, session.display(packet, order), policy)
-        results.append((rows, dict(build="canonical-160-high-v1", program=CPU, encoder=MOLECULAR,
-                                   protocol=CONTRACT, packet=receipt_sha256)))
+        display = library.display if rule == "adaptive" else session.display(packet, order)
+        rows = established_rows(item, display, policy)
+        stamp = dict(build=service.ALGORITHM if singleton else "canonical-160-high-v1",
+                     program=CPU, encoder=signature, protocol=CONTRACT, packet=receipt_sha256)
+        if singleton:
+            stamp["service"] = STRICT_WORKER
+        if rule == "adaptive":
+            stamp["ranking"] = vote
+            extensions.describe_library(rows, library)
+        if rule in changes:
+            stamp["ranking"] = change.metadata
+            for row, allowed in zip(rows, change.eligible, strict=True):
+                row["evidence"]["extra_ranking_eligible"] = bool(allowed)
+                if not allowed:
+                    row["applied"] = extensions.REGISTERED
+        results.append((rows, stamp))
     return results

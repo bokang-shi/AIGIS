@@ -5,7 +5,11 @@
   "phase20/native/bounded20.py": "0f4a2aad190a9051884db239b3d6ac398d2fe11501d02c572d44ecc765802a8d",
   "phase20/native/canonical20.py": "6fd18b4f4c1b509e60255a4c85305f162a29ca78337d3698c0fadea8a558ae85",
   "phase20/native/contract20.py": "fdc480cbdfe7b2737cdaa0b7d2564f5b4749e8309678abf96696c81f422a5d12",
+  "phase20/native/deterministic20.py": "0c9344d366d321925f2ab5a47631fd1e8f863db370ca73d48201867574fbf4c2",
   "phase20/native/emit20.py": "5bd6cc69a4f528b0ad8b665c5d312331329cc7710eb8815f86554876e4e572ab",
   "phase20/native/encode20.py": "ac129df18bf6f9e8f796ff35ededd2b9b42a2b08c0f9836dbe3933c3944209d8",
-  "phase20/native/serve20.py": "0806494f924b41324cfb4426ed2c53dc614b9b75b73583c0e3517dfd1a286e8f"
+  "phase20/native/resolved20.py": "8458432470bfefdbd2cb223f206143856b8eb1c0ad2daa99f3b94e1d9b3abd92",
+  "phase20/native/serve20.py": "0806494f924b41324cfb4426ed2c53dc614b9b75b73583c0e3517dfd1a286e8f",
+  "phase20/native/source_kernels20.py": "51a29514f8b5b609f5d3e5225891df3f5ad6fd4fcb0f7a5c7db2bee934d06613",
+  "phase20/native/tanimoto20.py": "5d3aa6d2d1a8875c3e13c2b3fdae8b18103395cce78102c8399af2857b2bf854"
 }

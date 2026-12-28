@@ -131,6 +131,101 @@ class Contract(unittest.TestCase):
             self.assertEqual(3, len(list((root.parent / "independent").glob("raw_*.py"))))
         self.assertFalse(root.exists())
 
+    def test_singleton_installation(self):
+        from .backends import encoder, STRICT_WORKER, SINGLETON
+
+        self.assertEqual(encoder("batch"), ("canonical20.py", MOLECULAR, []))
+        self.assertEqual(encoder("singleton"), ("resolved20.py", SINGLETON, ["1"]))
+        with self.assertRaises(ValueError):
+            encoder("automatic")
+        with installation() as root:
+            self.assertEqual(reviewed.sha(root / "resolved20.py"), SINGLETON)
+            self.assertEqual(reviewed.sha(root / "deterministic20.py"), STRICT_WORKER)
+            self.assertTrue((root / "tanimoto20.py").is_file())
+            self.assertTrue((root / "source_kernels20.py").is_file())
+
+    def test_molecular_worker_settings(self):
+        from .__main__ import parser
+        from .backends import encode_established
+        from unittest.mock import patch
+
+        cli = parser()
+        job = cli.parse_args(["encode", "x", "y", "--molecular-config", "model",
+                              "--molecular-engine", "singleton"])
+        self.assertEqual(job.molecular_engine, "singleton")
+        with installation() as root, tempfile.TemporaryDirectory() as fd:
+            base = Path(fd)
+            packet = base / "prefix"
+            expected = digest(b"{}")
+
+            def invocation(cmd, check):
+                self.assertTrue(check)
+                self.assertEqual(cmd[2], str(root / "resolved20.py"))
+                self.assertEqual(cmd[-2:], ["1", "--launch"])
+                self.assertEqual(Path(cmd[-4]).read_bytes(), example().molecules())
+                packet.mkdir()
+                write_new(packet / "receipt.json", b"{}")
+
+            with patch("subprocess.run", side_effect=invocation):
+                actual = encode_established(example(), base / "config", packet,
+                                            runtime=root, engine="singleton")
+                self.assertEqual(actual, expected)
+            with self.assertRaises(ValueError):
+                encode_established(replace(example(), coverage="reviewed"),
+                                   base / "config", packet, runtime=root, engine="singleton")
+
+    def test_adaptive_route_and_reporting(self):
+        from types import SimpleNamespace
+        from .extensions import allowed, describe_library
+        joint = replace(example(), mode=JOINT)
+        allowed(joint, "adaptive")
+        for other in (example(), replace(joint, coverage="reviewed")):
+            with self.assertRaises(ValueError):
+                allowed(other, "adaptive")
+        guard = SimpleNamespace(eligible=[True, True, False], active=[True, False, False])
+        rows = [dict(identity_alert=alert, applied="adaptive_vote", evidence={})
+                for alert in (False, False, True)]
+        describe_library(rows, guard)
+        self.assertEqual([r["applied"] for r in rows],
+                         ["adaptive_vote", "registered_dominance", "primary_guard"])
+        self.assertEqual([r["evidence"]["library_used"] for r in rows], [True, False, False])
+        rows[2]["identity_alert"] = False
+        with self.assertRaises(ValueError):
+            describe_library(rows, guard)
+
+    def test_experimental_ranking_scope(self):
+        from .extensions import allowed
+        req = replace(example(), objective="recovery")
+        self.assertEqual(req.route, "recovery")
+        allowed(req, "agreement")
+        allowed(req, "reporting")
+        for other in [example(), replace(req, coverage="reviewed"),
+                      replace(example(), mode=JOINT)]:
+            with self.assertRaises(ValueError):
+                allowed(other, "agreement")
+            with self.assertRaises(ValueError):
+                allowed(other, "reporting")
+        with self.assertRaises(ValueError):
+            allowed(req, "unregistered")
+
+    @unittest.skipUnless(find_spec("numpy"), "Requires numerical worker")
+    def test_protected_placement(self):
+        import numpy as np
+        from .extensions import assert_order
+        block = np.array([True, False])
+        eligible = np.arange(16)
+        prev = np.vstack([np.arange(10), np.arange(10)])
+        lead = prev.copy()
+        lead[1, :2] = [1, 0]
+        out = lead.copy()
+        out[1, 9] = 11
+        assert_order(prev, eligible, block, lead, out, ~block)
+        for bad in [prev, lead[:, ::-1], out * 0]:
+            with self.assertRaises(ValueError):
+                assert_order(prev, eligible, block, lead, bad, ~block)
+        with self.assertRaises(ValueError):
+            assert_order(prev, eligible, block, lead, out, np.array([True, True]))
+
     def test_bridge_bindings(self):
         req = example()
         with tempfile.TemporaryDirectory() as folder:

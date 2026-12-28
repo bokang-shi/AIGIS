@@ -4,6 +4,10 @@
 
 The public [website](../../website/README.md) is static. Its [demo client](../../website/demo/assets/app.js) recognises a fixed collection of explicitly synthetic examples. The interactive non-demo GUI already uses status, structure rendering, job submission and polling. Keep the synthetic path isolated. It cannot verify a fresh model call. This research branch leaves the site, service, Pages workflow and production CLI alone.
 
+## Research workers
+
+See [the established worker protocol](ESTABLISHED.md). An operator can select one pinned molecular and ranking build in a private service configuration. These experimental switches must stay out of request bodies. The application should record the installed algorithm and the ranking that actually ran for each molecule. The three established and five reviewed routes have execution checks. Three optional established variants also ran privately. Display overlap alerts, unavailable response margins and actual voting or fallback decisions. Never turn a missing response value into a zero. No public release has been authorised.
+
 ## Proposed private adapter
 
 Use an authenticated application host for the interactive view. Keep interpretation of request fields in [interface.py](interface.py). The hosted client must never choose a source tree, runtime environment, model path, command, digest, result location or scheduler flag.

@@ -10,6 +10,7 @@ import sys
 from .backends import encode_established, run_established, run_reviewed
 from .interface import Request, checked_json, digest, download, encode, ranked, write_new
 from .runtime import installation
+from . import extensions
 
 
 def response_model(config: Path | None, chemistry_python: str | None):
@@ -44,9 +45,14 @@ def parser():
         unit.add_argument("request", type=Path)
         unit.add_argument("output", type=Path, help="new private directory")
         unit.add_argument("--chemistry-python", help="trusted Python executable with RDKit")
+        if op != "prepare":
+            unit.add_argument("--molecular-engine", choices=["batch", "singleton"],
+                              help="Established catalogue only. Use the same choice at both steps.")
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)
         elif op == "predict":
+            unit.add_argument("--ranking-build", choices=extensions.OPTIONS, default="registered",
+                              help="Private model selection. Alternatives are experimental.")
             unit.add_argument("--bridge", type=Path)
             unit.add_argument("--receipt-sha256")
             unit.add_argument("--response-config", type=Path)
@@ -66,10 +72,14 @@ def execute(args):
                 "tsv_sha256": digest(req.tsv()), "rows": req.size, "route": req.route}
         write_new(args.output / "prepared.json", encode(note))
         return note
+    if args.molecular_engine is not None and req.coverage != "established":
+        raise ValueError("This molecular engine is only for the established catalogue.")
+    engine = args.molecular_engine or "batch"
     if args.operation == "encode":
         with installation() as runtime:
-            seal = encode_established(req, args.molecular_config, args.output, runtime=runtime)
+            seal = encode_established(req, args.molecular_config, args.output, runtime=runtime, engine=engine)
         return {"molecular_receipt_sha256": seal}
+    extensions.allowed(req, args.ranking_build)
     if req.response != bool(args.response_config):
         raise ValueError("Supply the private response config exactly when response is requested.")
     if req.coverage == "reviewed" and (args.bridge or args.receipt_sha256 is not None):
@@ -85,7 +95,7 @@ def execute(args):
     else:
         with installation() as runtime:
             rows, evidence = run_established(req, args.bridge, args.receipt_sha256, args.threads,
-                                             runtime=runtime)
+                                             runtime=runtime, engine=engine, ranking=args.ranking_build)
     scorer = None
     if req.response:
         import torch

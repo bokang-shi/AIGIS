@@ -34,6 +34,8 @@ The established axis has 2,117 eligible targets within the 2,637-index historica
 
 These operating points are development options. Selective does not assert calibrated confidence. Joint effects depend on the composition of the library. Rows without sufficient peer evidence can fall back to Independent Prediction. Rows with an identity alert retain the installed guard and suppress the response margin. Report the actual applied policy for every molecule.
 
+A trusted worker can compare two molecular algorithms and optional rankings for receptor agreement, measurement reporting and adaptive Joint Prediction. See [established catalogue details](ESTABLISHED.md) for the request constraints, evidence and operator commands. The application request and default policies stay the same.
+
 ## Prepare a request
 
 Use Python 3.11 from the repository root. No private assets are required for contract tests or input preparation. Chemical validation needs RDKit. A separate, trusted RDKit Python can be passed with `--chemistry-python`.
@@ -74,6 +76,6 @@ The private encoder JSON specifies `assets`, `source`, `native`, `graph_cache`, 
 
 ## How to interpret the evidence
 
-The established adapter here pins a specific fresh-ensemble encoder and historical CPU path for reproducibility. Historical benchmark forecasts also depend on held training roles, earlier vs later banks and shared development choices. Even small changes in batch shape or arithmetic can move a tree split. Track fresh end-to-end results separately from archived scores. In particular, experimental late rerankers and group-excluded development improvements are not silently attached to this interface. The supplementary evaluation code documents them separately.
+The established adapter pins the selected molecular algorithm and its compatible CPU worker. Historical benchmark forecasts also depend on held training roles, earlier vs later banks and shared development choices. Even small changes in batch shape or arithmetic can move a tree split. Track fresh end-to-end results separately from archived scores. The optional agreement policy uses a mean over four roles for fresh inference. Original development comparisons use the applicable excluded roles. See also the [separate double-cold development studies](crossed/README.md).
 
 Read [the private staging plan and API contract](STAGING.md) before wiring the UI. Keep the public synthetic example unchanged. A successful private call does not qualify a model for public service.

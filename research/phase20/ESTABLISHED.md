@@ -1,0 +1,66 @@
+# Established catalogue · from a structure to a ranked list
+
+The two switches in this note are for a trusted operator comparing research builds. A request contains the chemical structures and the operating point. It cannot supply either switch or an installation path. Keep the catalogue, earlier/later split, training roles, source period, molecular algorithm and final ranking policy in every comparison.
+
+## Molecular inference
+
+| Engine | Fresh request | Worker contract |
+|---|---|---|
+| `batch` (default) | Canonical parent, bounded resources, 160-row batch algorithm | Compatible frozen prefix only |
+| `singleton` | Canonical parent, one query per numerical pass, fixed historical tile sizes, direct primary Tanimoto | All inputs, source digests, algorithm, width and repeated receipt records checked before CPU inference |
+
+Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. Neither mode permits a benchmark fold or historical input spelling through the serving CLI.
+
+```bash
+python -B -m research.phase20 encode established.json packet_d \
+  --molecular-engine singleton --molecular-config "$MOLECULAR_CONFIG" \
+  --chemistry-python "$CHEMISTRY_PYTHON"
+python -B -m research.phase20 predict established.json result_d \
+  --molecular-engine singleton --bridge packet_d \
+  --receipt-sha256 "$EXPECTED_MOLECULAR_RECEIPT" \
+  --chemistry-python "$AIGIS_REVIEW_PYTHON" --threads 6
+```
+
+Use the signed digest from the encoder through the trusted job ledger. The strict CPU interpreter also needs RDKit to validate the exact canonical inputs. See the [main instructions](README.md) for response settings. The worker rejects an altered request or a packet from a different algorithm. The historical model installations are private.
+
+## Ranking
+
+The default `--ranking-build registered` retains the [eight operating points](README.md#supported-operating-points). The three optional values below apply only to `predict` with an established catalogue on a private worker. Supply the provisioned research root in `XX`. The application request cannot choose an experimental build.
+
+| Build | Required request | Intervention |
+|---|---|---|
+| `reporting` | Independent Prediction, recovery | Protect the leading three. The reporting model can change the remaining order and membership. |
+| `agreement` | Independent Prediction, recovery | Reorder the ten using receptor agreement, then apply the reporting step below the new first three. |
+| `adaptive` | Joint Prediction, balanced | Count eligible chemical identities once and choose the voting rule from library composition. |
+
+The Independent worker checks the protected prefix and original membership at the corresponding steps. A guarded row retains registered dominance. A reporting model estimates which measurements appear in historical records. It cannot establish biological activity by itself. Inspect `extra_ranking_eligible` and the worker metadata for the actual scope.
+
+Adaptive voting groups repeated and equivalent chemistry. An overlap alert propagates to the whole group, excludes it from voting and updates, and returns the protected primary order. The response layer suppresses all margins for those rows. Fewer than two eligible owners leaves ordinary molecular inference. If at least half the eligible owners have a neighbour of similarity at least 0.40, the worker uses the protected prefix with corroborated alternatives. Otherwise it uses a simpler peer vote. This rule was selected on development libraries. Preserve the entire submitted collection across the voting step. Do not join final votes from smaller sublibraries.
+
+| Dependency | SHA-256 binding |
+|---|---|
+| Independent ranking release index | `335d5bdce121eba074d66a6f51408efbdb5a769bd286e19a3e668da8b6e3f8ab` |
+| Receptor model gallery | `ee24bdd56652e2d8ea2f79a7f4859572fc878153acc282be56a490945304d311` |
+| Reporting models | `285d118fa44606be65c07ee1d0af4d215e0f3e247267d64b4250bdbeec8f72ed` |
+| Adaptive Joint release index | `02e30925da7dc10daebb5a01172f1c3e0379d2762eefd3db16357282404cc62f` |
+| Joint worker | `805c84d73f2f9fe03b77f709c6fda9777d8a1e722e2fe7901efbc978db45fe52` |
+
+Use [extensions.py](extensions.py) to locate the private dependencies. The worker checks release contents before importing code. Request a new isolated interpreter for each run. Weights, private identifiers and user chemistry stay outside source control.
+
+## What changed relative to archival replay
+
+A fingerprint match only tests representation. The 54-case diagnostic compared roles, banks, chemistry neighbours, cache contents, score generation and feature calibration. The original comparison mixed held historical decisions with an all-role runtime. A different reference population also changed the neighbours. A float32 round trip through Dice shifted some Morgan Tanimoto threshold decisions. Direct intersection over union and the original numerical widths recovered the upstream choices in the controlled 54-row comparison. The historical opposition feature used a narrower set of competing source candidates. Replicating this input population separately reduced the largest measured source-head discrepancy from about 0.102 to below 0.000001. This diagnostic does not establish complete archive parity or justify a query-specific correction.
+
+In the larger 4,581-compound held-role check of the earlier implementation, 3,699 queries had positives. On those same rows the archived Independent ranking scored 0.776800 MAP@10 and the historical raw path 0.774122. On the corresponding collection-wide Joint policy the two scores were 0.797605 and 0.796882. Count changes, accuracy and receipt consistency separately. The 4,581 check, all-role service probes and Original pooled results have different purposes.
+
+## End-to-end checks
+
+Twenty-two canonical request rows, including repeated structures and aliases, ran through all six established variants with the batch engine. The target TSV digests of the three default profiles matched the pre-extension results. All variants returned ten targets per row and agreed across the tested aliases. The three optional rankings changed these outputs relative to their corresponding default.
+
+| Variant | Comparison | Changed orders | Changed first | Changed sets | Available response margins |
+|---|---|---:|---:|---:|---:|
+| Agreement | Independent recovery | 14 | 2 | 1 | 220 |
+| Reporting | Independent recovery | 12 | 0 | 1 | 220 |
+| Adaptive | Joint balanced | 20 | 4 | 18 | 140 |
+
+The adaptive test used 12 distinct voters from 14 eligible rows. Eleven voters had a close neighbour, so the protected rule applied. Eight guarded rows accounted for 80 suppressed margins. The separate sign model never changes target order. The private verification receipt has SHA-256 `d50491e9a2d6b07e23effb2d63a5a7becd9703b9e6fdae4163eeacc7c657521c`. These tests measured execution and consistency without access to outcomes.
