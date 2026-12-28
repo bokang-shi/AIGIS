@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import candidate
-from .direct import deliver_rows, predict
+from .direct import KernelRequest, deliver_rows, predict
 from .interface import Request, INDEPENDENT, JOINT, encode
 from .joint.check import verify
 
@@ -30,6 +30,26 @@ class Candidate(unittest.TestCase):
         self.assertEqual(len(items), 4)
         for name, key in items.items():
             verify(location / name, key)
+
+    def test_averaged_policy_uses_separate_labels(self):
+        path = candidate.ROOT / "joint" / "combined_calibrations20.py"
+        verify(path, candidate.COMBINATION)
+        names = {i: f"P{i:05d}" for i in range(10)}
+        for mode, voters, operation in ((INDEPENDENT, None, "average_residual"),
+                                        (JOINT, 1, "average_residual"), (JOINT, 2, "average_relay")):
+            for objective in ("balanced", "selective"):
+                request = KernelRequest(mode, "established", objective, False, ("q", "r"), ("CC", "CN"), "a" * 64)
+                data = deliver_rows(request, [0, 1], [list(names)] * 2,
+                                    names, dict(voters=voters, procedure="candidate-average"))
+                expected = operation + ("_selective" if objective == "selective" else "")
+                self.assertEqual([x["applied"] for x in data["results"]], [expected] * 2)
+
+    @unittest.skipUnless(find_spec("numpy") and find_spec("threadpoolctl"), "Requires numerical packages")
+    def test_explicit_calibration_only(self):
+        for flags in (dict(candidate_config="x", average_config="y"),
+                      dict(average_config="x", kernel=True), dict(kernel=1)):
+            with self.assertRaisesRegex(ValueError, "Choose one molecular calibration"):
+                predict(self.request(INDEPENDENT), Path("unused"), **flags)
 
     def test_binding_is_local_and_complete(self):
         with TemporaryDirectory() as scratch:

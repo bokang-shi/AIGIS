@@ -37,6 +37,23 @@ For the combined list the difference versus a same-group donor was +.001014 [−
 
 **Sensitivity to shared donors.** The intervals in the table cluster by the focal molecule's chemistry group. Connecting all groups through shared donor opportunities joins the 50 focal groups and their additional source groups into 31 blocks. The largest contains 635 of the 2,288 focal queries. With this more conservative clustering the interval for the combined own-minus-different-group difference widens to [−.003673, +.484289], including zero. The difference remains +.136489 after omitting the most favourable connected block and +.057270 after omitting the three most favourable blocks. The archived ten has a corresponding interval [−.005578, +.487026]. Strong dependence limits the evidence for generalisation across groups.
 
+## Raw held-role ensemble on all eligible measured targets
+
+A separate no-refit check used the newly issued Independent and Joint lists for the 18,323 later queries. This comparison uses **all** eligible measured receptors, so it has 6,119 molecules with both signs, including cases dropped from the coefficient-limited study above. Across those molecules, mean concordance increased from .787326 Independent to .809454 Joint. The paired difference was +.022128, with a chemistry-group interval of [+.001126, +.043130].
+
+Of those 6,119 molecules, 6,050 in 209 chemistry groups have another nonalias with the same chemical group and identical measured receptor set. There are 10,425 active–weak pairs on this common support. In the table, “own” is the difference between methods on their own issued orders. “Substitute” is the expected difference when both methods use the same randomly selected alternative molecule's orders instead. The last column subtracts the two differences, with a grouped 95% interval.
+
+| Comparison on 6,050 molecules | Own | Substitute | Own minus substitute |
+|---|---:|---:|---:|
+| Joint minus Independent, equal average | +.022231 | +.026266 | −.004035 [−.008443, +.000374] |
+| Joint minus Independent, selective | +.021850 | +.026430 | −.004580 [−.008775, −.000384] |
+| Selective minus equal average, Independent | +.000997 | +.000839 | +.000157 [−.000605, +.000920] |
+| Selective minus equal average, Joint | +.000616 | +.001004 | −.000388 [−.000968, +.000193] |
+
+The base uses equal averaging. The selective variant penalises likely weak neighbours while preserving the first three positions. Displayed values are independently rounded. For the base comparison, using the nearest eligible alternative changed the final contrast to +.002194 [−.002601, +.006990]. A weaker match allowing any chemistry group within the omitted model role and the same measured set covered 6,059 molecules, giving −.002787 [−.008843, +.003268] after linking groups through shared donors.
+
+The Joint advantage in measured concordance remains when a same-group substitute supplies the orders. These data do not show a further gain specific to the individual molecule. This is a post hoc check of fixed lists. The original Joint forecasts already used the library, so swapping orders cannot identify what would happen if the focal molecule were removed before prediction. Cohort reuse, correlated peers and multiple comparisons limit inference. This test makes no claim about new target admission or a prospective evaluation.
+
 ## Separate dated human development analysis
 
 A new direct interaction fit used only screened C/P23 measurements dated through 2023 on the 1,593-protein supported axis. The measured training graph with variable exact-margin assignments retained 20,362 edges on 371 proteins. No 2024 or 2025 labels entered the fit. The approved windows lost five and 75 alerts, respectively. There were no additional cross-history raw or neutral identity, exact nonempty fingerprint collisions in five views, or nonempty scaffold overlaps. The model covered 11,487 of 25,979 approved active or weak pairs in 2024 and 9,266 of 24,056 in 2025.
@@ -62,5 +79,7 @@ The private readouts use the frozen orders and coefficients and contain no refit
 | Original orders | `d7e6c4969cab234b9a91a7649690efd3f984d1d2f563981522d58dd2c22a8e85` |
 | Original donor substitution | `80f5b0cdcb1c84c877283157d632726bc3e73f32cd02f75f36bf55c41c7d6cfb` |
 | Shared-donor dependence | `625004829488884edd402aa146c7aef5b5258a722bc4bce1561d3d602711a587` |
+| Raw held-role ensemble input | `721626b084dc40d913a2c9cc1a11ab70ac99134116a67750ed73dcdb90f4b091` |
+| Raw held-role ensemble substitution | `2733f126350c02d4637929f8023fe106006a9bbde67db47ec39169f7d0168922` |
 | Dated measured terms | `fff2277023e4735100b5d7551f16cc959be853287d963b8d59af647de948108d` |
 | Dated donor substitution | `fc18edcf4f10aa579527aa59131d0eba945af088ed268e93368d3d26819c99eb` |

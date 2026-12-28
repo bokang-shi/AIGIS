@@ -76,6 +76,32 @@ class Tables(unittest.TestCase):
         audit = json.loads((ROOT / "kernel" / "audit.json").read_bytes())
         self.assertEqual(record["reference"], audit["input"])
 
+    def test_ensemble_intervention(self):
+        data = rows("ensemble", "results")
+        current = one(data, mode="joint", method="selective")
+        reference = one(data, mode="joint", method="base")
+        self.assertEqual((current["gained_active"], current["lost_active"]), ("20", "22"))
+        self.assertEqual((current["gained_weak"], current["lost_weak"]), ("44", "341"))
+        for mode in ("independent", "joint"):
+            for key, primary in (("kernel", "base"), ("kernel_selective",
+                                 "spacing_risk" if mode == "joint" else "marginal")):
+                carried = one(data, mode=mode, method=key)
+                earlier = one(rows("kernel", "results"), mode=mode, method=primary)
+                for field in ("map10", "active1", "weak1", "active10", "weak10", "n", "positive"):
+                    self.assertEqual(carried[field], earlier[field])
+            self.assertEqual(one(data, mode=mode, method="selective")["first_changes"], "0")
+        self.assertEqual(int(current["active10"]) - int(reference["active10"]), -2)
+        self.assertEqual(int(current["weak10"]) - int(reference["weak10"]), -297)
+        effect = one(rows("ensemble", "effects"), method="selective", mode="joint",
+                     metric="weak10", reference="base")
+        self.assertLess(float(effect["high"]), 0)
+        check = json.loads((ROOT.parent / "ensemble_check.json").read_bytes())
+        self.assertFalse(check["labels"])
+        self.assertEqual(sum(x["n"] * 10 for x in check["files"]), 366460)
+        self.assertFalse(any(x["changed"] or x["slots"] for x in check["files"]))
+        audit = json.loads((ROOT / "ensemble" / "audit.json").read_bytes())
+        self.assertEqual(audit["input"], check["reference"])
+
     def test_transfer(self):
         gate = rows("gate", "ledger")
         a, b = [one(gate, clock="pooled", method=name) for name in ("protein", "corroborated")]

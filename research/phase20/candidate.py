@@ -11,6 +11,7 @@ from .interface import checked_json
 from .joint.check import verify
 
 ROOT = Path(__file__).resolve().parent
+COMBINATION = "d34d152076a0116a2843334d46e6fa18af69499cef42606003b90c21ba0911dc"
 CALIBRATOR = "d40ea30bf78bcd93a96547aa787abb0e4c002ffc01c8372f81658434b59c8a39"
 RELAY = "da3fbba9423b37e1e25c3035a4441c4bc0f089319b049b7f6b8760c74dde1c7f"
 CALIBRATED_RELAY = "74389599868a868636a5e310db0c2ee4af706e782d64ebbc6051be23a6d9eae1"
@@ -70,13 +71,28 @@ def relay_sources():
     return joint, {**sources, **new["sources"]}
 
 
-def apply(packet, library, paths, threads, original, *, kernel=False, scanner=None):
+def apply(packet, library, paths, threads, original, *, kernel=False, scanner=None, projected=None):
     """Reuse one chemistry calculation in either mode. Library votes never change eligibility."""
     import numpy as np
     model = new_calibrator(paths, threads, kernel)
     fields = model.rank(packet.fp, packet.axis, packet.head, packet.names, packet.posterior)
     order, voters = fields.orders["assigned"], 0
-    if library is not None:
+    if projected is not None:
+        if not kernel:
+            raise ValueError("Combined scoring requires the full molecular model.")
+        old = new_calibrator(projected, threads, False)
+        earlier = old.rank(packet.fp, packet.axis, packet.head, packet.names, packet.posterior)
+        folder, pins = relay_sources()
+        api = local_sources(folder, {**pins, "combined_calibrations20.py": COMBINATION},
+                            "combined_calibrations20")
+        graph = api.molecular.relay.network(packet, library.chooser) if library is not None else None
+        if library is not None and graph is None:
+            raise ValueError("A library with released molecules needs a voting graph.")
+        result = api.combine(packet, earlier, fields, graph)
+        np.testing.assert_array_equal(result.positions, packet.positions)
+        order = result.orders["average_joint" if library is not None else "average_independent"]
+        voters = int(result.voters) if library is not None else 0
+    elif library is not None:
         relay = local_sources(*relay_sources(), "residual_relay20")
         result = relay.apply(packet, library.chooser, fields)
         np.testing.assert_array_equal(result.positions, packet.positions)

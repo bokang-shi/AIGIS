@@ -95,3 +95,9 @@ The [shared-report Joint Prediction experiment](joint/README.md) is a separate C
 - [Whole-library comparisons](joint/TANIMOTO_EVIDENCE.md), [protein contribution and measured weak returns](biology/README.md) and [double exclusion](crossed/README.md).
 - [Method-specific competition](competition/RECORD.md) and [measured-pair response](response/TRANSFER.md).
 - [Proposed manuscript and reproducible panels](manuscript/README.md). All estimates are development results.
+
+## Offline verification
+
+With Python 3.11, NumPy, SciPy, pandas, scikit-learn, threadpoolctl and RDKit installed, run `python -B research/phase20/check_research.py` from the repository root. Use LF files and keep assertions enabled. This runs interface and synthetic tests, checks the signed aggregate tables, rebuilds the proposed panels in an isolated temporary directory and verifies the native manifests without loading molecular records or model weights. Inspect skips when optional dependencies are missing.
+
+For an installed private pilot, choose among the [molecular and library configurations](CANDIDATE.md) on the established catalogue. The [full reviewed workflow](README.md#supported-operating-points) uses a separate model. The last experimental admission rules and the measured-response alternatives remain separate research studies.

@@ -161,8 +161,9 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
         action = "historical_neighbours"
     if stamp.get("procedure") == "candidate-v2":
         action = "residual_relay" if effective else "molecular_residual"
-    if stamp.get("procedure") == "candidate-kernel":
-        action = "kernel_relay" if effective else "kernel_residual"
+    if stamp.get("procedure") in ("candidate-kernel", "candidate-average"):
+        build = "average" if stamp["procedure"] == "candidate-average" else "kernel"
+        action = build + ("_relay" if effective else "_residual")
         if req.objective == "selective":
             action += "_selective"
     rows = []
@@ -183,14 +184,17 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
 
 
 def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
-            candidate_config=None, kernel=False):
+            candidate_config=None, kernel=False, average_config=None):
     """One fresh private worker. No caller-provided identity mask or receptor nominations."""
     import numpy as np
     from threadpoolctl import threadpool_limits
 
-    check_profile(request, kernel=kernel)
-    if type(kernel) is not bool or (kernel and candidate_config is not None):
+    if (type(kernel) is not bool or
+            sum((kernel, candidate_config is not None, average_config is not None)) > 1):
         raise ValueError("Choose one molecular calibration.")
+    kernel = kernel or average_config is not None
+    check_profile(request, kernel=kernel)
+    projected = None
     enhanced = candidate_config is not None or kernel
     if enhanced:
         from . import candidate
@@ -198,6 +202,8 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
             raise ValueError("The compressed model requires balanced ordering.")
         if type(threads) is not int or not 1 <= threads <= 20:
             raise ValueError("Candidate requires one to twenty CPU threads.")
+        if average_config is not None:
+            projected = candidate.bindings(average_config)
         paths = candidate.kernel_paths(os.environ["XX"]) if kernel else candidate.bindings(candidate_config)
     if type(threads) is not int or not 1 <= threads <= 32:
         raise ValueError("Invalid worker thread count.")
@@ -244,7 +250,7 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
                     audit = dict(kernel=KERNEL, protected=3, contenders=48,
                                  method="weak_neighbour_molecular_spacing")
                 order, voters = candidate.apply(f, library if joint else None, paths, threads,
-                                                order, kernel=kernel, scanner=scanner)
+                                                order, kernel=kernel, scanner=scanner, projected=projected)
             elif joint:
                 comparison = library.apply(f)
                 np.testing.assert_array_equal(comparison.orders["molecular"], order)
@@ -262,6 +268,9 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
     if kernel:
         evidence.update(procedure="candidate-kernel", calibration=candidate.KERNEL_MODEL,
                         support=candidate.KERNEL_INDEX)
+    if average_config is not None:
+        evidence.update(procedure="candidate-average", projection=candidate.CALIBRATOR,
+                        combination=candidate.COMBINATION)
     return deliver_rows(request, f.positions, order, names, evidence, scorer)
 
 
@@ -282,13 +291,17 @@ def main():
                         help="Private compressed molecular model. Requires balanced ordering.")
     choice.add_argument("--kernel-candidate", action="store_true",
                         help="Private molecular kernel. Supports balanced and selective ordering.")
+    choice.add_argument("--average-config", type=Path,
+                        help="Equal molecular mixture. Supply the compressed model directory configuration.")
     args = parser.parse_args()
-    reader = KernelRequest if args.kernel_candidate else DirectRequest
+    with_kernel = args.kernel_candidate or args.average_config is not None
+    reader = KernelRequest if with_kernel else DirectRequest
     request = reader.parse(checked_json(args.request.read_bytes()))
-    check_profile(request, kernel=args.kernel_candidate)
+    check_profile(request, kernel=with_kernel)
     worker = ResponseWorker(args.response_python, args.response_config) if request.response else None
     result = predict(request, args.mapping, threads=args.threads, batch=args.batch, scorer=worker,
-                     candidate_config=args.candidate_config, kernel=args.kernel_candidate)
+                     candidate_config=args.candidate_config, kernel=args.kernel_candidate,
+                     average_config=args.average_config)
     deliver(args.output, result)
 
 

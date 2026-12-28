@@ -60,3 +60,20 @@ The [study plan](KERNEL_SELECTION.md), [decision code](kernel_selection20.py), [
 The [seven fitted conditions](../native/RECEPTOR_ABLATION.md) answer the end-to-end protein question for the later molecular route. After removing transfer inputs before candidate selection, the local chemistry control reached .662520 MAP@10. Restoring all inputs gave .671951. The isolated protein comparison against reassignment gave +.004373 [.000963, .007783]. Restricting both lists after scoring to the same candidate identities retained +.004336. Recovery therefore changed mostly through order among available targets. A larger comparison against the unrefitted posterior cannot identify this effect.
 
 Read the [distance and support analysis](../native/KERNEL_DISTANCE.md) alongside this contrast. Gains at low chemical similarity were concentrated on targets with many known ligands. The experiment does not establish retrieval on proteins with no historical active ligands. The independent direct worker and the fixed, previously calibrated Original rankings answer different questions.
+
+## Can the two-model average keep its extra targets?
+
+The [equal average](../joint/ENSEMBLE_EVIDENCE.md) combines the two distributions by protein identity before any library communication. We subsequently applied the same 1.6 weak-neighbour penalty as above to the supplied ten plus 38 molecular offers from the full kernel. The [protocol](ENSEMBLE.md) holds the first three fixed. Both models and the graph remained frozen. The [decision code](ensemble20.py) produced all variants without using the evaluation outcomes. A [separate reader](ensemble_read20.py) then scored the saved lists.
+
+| Average on 18,323 later queries | MAP@10 | Active at ten | Weak at ten | Active in / out | Weak in / out |
+|---|---:|---:|---:|---:|---:|
+| Independent, balanced | .669128 | 14,264 | 6,655 | — | — |
+| Independent, selective | .669017 | 14,256 | 6,397 | 29 / 37 | 52 / 310 |
+| Joint, balanced | .711978 | 14,911 | 7,080 | — | — |
+| Joint, selective | .711939 | 14,909 | 6,783 | 20 / 22 | 44 / 341 |
+
+For Joint Prediction this gave −16.21 weak returns per 1,000 molecules [−27.75, −4.66] and −0.11 active per 1,000 [−1.14, +0.92]. The MAP change was −0.000039 [−0.000211, +0.000134]. Reversing the signal returned 34 more weak and 86 fewer active pairs than the unfiltered average. Restricting the intervention to newly introduced targets yielded .712039, with six additional active and 39 fewer weak returns. Treat that last variant as exploratory.
+
+The selective average had 230 more active and 30 fewer weak pairs than the selective kernel. Its MAP difference of +0.001132 [−0.004171, +0.006436] remains uncertain. One large chemical group contributed strongly to the average's recovery gain. In [a separate matched analysis](../admission/QUERY_SPECIFICITY.md), another molecule in the same chemical group and exact measured receptor panel could supply the ordering without eliminating the Joint preference gain. Improved series-level recovery can coexist with weak individual specificity.
+
+Inspect [all interventions](evidence/ensemble/results.tsv), [paired uncertainty](evidence/ensemble/effects.tsv), the [unlabelled held-role replay](ensemble_check.json) and the [private input checks](../joint/average_selection_checks.json). The installed reranker reproduced all 366,460 positions across the two modes. These data do not establish prospective performance.
