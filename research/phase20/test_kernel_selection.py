@@ -53,6 +53,38 @@ class Objectives(unittest.TestCase):
         with self.assertRaises(ValueError):
             adjust(targets, features, offers, scores, decision, Lookup())
 
+    @unittest.skipUnless(find_spec("rdkit"), "Requires RDKit")
+    def test_collection_limits_apply_to_the_installed_encoder(self):
+        def library(n, objective="balanced"):
+            return dict(mode=JOINT, coverage="established", objective=objective,
+                        response=False, queries=[dict(query_id=f"m{i}", smiles="CO" if i % 2 else "CN") for i in range(n)])
+
+        self.assertEqual(DirectRequest.parse(library(160)).size, 160)
+        with self.assertRaisesRegex(ValueError, "160"):
+            DirectRequest.parse(library(161))
+        for objective in ("balanced", "selective"):
+            self.assertEqual(KernelRequest.parse(library(512, objective)).size, 512)
+            with self.assertRaisesRegex(ValueError, "512"):
+                KernelRequest.parse(library(513, objective))
+
+    def test_wide_fixture_provenance(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parent
+        proof = json.loads((root / "joint" / "wide_checks.json").read_bytes())
+        self.assertFalse(proof["labels"])
+        self.assertTrue(proof["inputs_repeated"])
+        for name, expected in proof["implementation"].items():
+            data = (root / name).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
+        small, wide = (proof["cases"][k] for k in ("small", "wide"))
+        self.assertEqual((wide["inputs"], wide["issued"], wide["blocked"]), (512, 327, 185))
+        self.assertEqual(wide["slots"], wide["response_margins"])
+        self.assertEqual(wide["slots"], 10 * wide["issued"])
+        for key in ("operation", "mode", "voters", "positions_sha256"):
+            self.assertEqual(small[key], wide[key])
+
 
 if __name__ == "__main__":
     unittest.main()

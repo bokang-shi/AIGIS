@@ -40,7 +40,9 @@ class DirectRequest(Request):
 
 
 class KernelRequest(DirectRequest):
-    """Permit Joint selectivity only on an installation with molecular calibration."""
+    """The native kernel estimates a whole collection without the archival 160-row encoder."""
+
+    established_limit = 512
 
     @classmethod
     def parse(cls, payload: dict, *, chemistry_python=None):

@@ -103,8 +103,14 @@ def apply(packet, library, paths, threads, original, *, kernel=False, scanner=No
         if not kernel:
             raise ValueError("This selector requires full kernel margins.")
         from .selective_kernel import adjust
-        order = adjust(packet.axis, packet.fp, fields.offers["assigned"],
-                       fields.logits["assigned"], order, scanner)
+        # The graph above is evaluated once on the entire collection. Only the
+        # independent historical neighbour calculation needs bounded blocks.
+        selected = []
+        for lo in range(0, len(order), 160):
+            part = slice(lo, lo + 160)
+            selected.append(adjust(packet.axis, packet.fp[part], fields.offers["assigned"][part],
+                                   fields.logits["assigned"][part], order[part], scanner))
+        order = np.concatenate(selected)
     return order, voters
 
 

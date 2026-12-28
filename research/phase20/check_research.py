@@ -17,6 +17,7 @@ NATIVE = (
 GROUPS = {
     "": ("candidate", "direct", "interface", "kernel_selection", "peers", "priority",
          "selectivity", "stability", "transfer"),
+    "transfer.": ("calendar",),
     "biology.": ("tables",),
     "competition.": ("evidence", "record"),
     "crossed.": ("graph_tables",),

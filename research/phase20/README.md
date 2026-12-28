@@ -1,5 +1,7 @@
 # AIGIS · Phase XX private research interface
 
+Start with the [Phase XX results and recommendations](CLOSEOUT.md).
+
 Use this directory to prepare a chemical library, run an installed research model and audit its output. The single request format covers both target axes. The [Phase XIX record](../phase19/README.md) and [Phase XVIII archive](../phase18/README.md) describe their original experiments. Production follows a separate release process.
 
 A [standalone CPU launcher](DIRECT.md) scores the established catalogue directly from molecular input. It includes an identity check, explicit withholding and optional response evidence. It has a separate experimental output schema.
@@ -64,7 +66,7 @@ python -B -m research.phase20 predict research/phase20/example.json review_resul
   --chemistry-python "$AIGIS_REVIEW_PYTHON" --threads 4
 ```
 
-**Established catalogue** uses a fresh upstream molecular call for the same canonical SMILES, followed by CPU ranking. Change the example's coverage to `established`. The encoder accepts 1–160 rows per call. Keep an entire Joint library together. Ambiguous mixtures, mapped atoms and wildcard structures are rejected. Explicitly standardise a parent beforehand if needed.
+**Established catalogue** uses a fresh upstream molecular call for the same canonical SMILES, followed by CPU ranking. Change the example's coverage to `established`. The archival encoder accepts 1–160 rows per call. The [kernel installation](CANDIDATE.md#larger-collections) accepts up to 512 in one request. Keep an entire Joint library together. Ambiguous mixtures, mapped atoms and wildcard structures are rejected. Explicitly standardise a parent beforehand if needed.
 
 ```bash
 python -B -m research.phase20 encode established.json packet \

@@ -45,3 +45,9 @@ For a private comparison of [broader recovery](biology/README.md#can-the-two-mod
 The [nine small checks](joint/average_selection_checks.json) cover both objectives in each mode, exact raw balanced replay against the separate averaged scorer, protected prefix, blocked requests, fallback, reversal and duplicate additions. All four principal calls produced 14 of 22 rankings with 140 response margins each. The two balanced runs took 102 and 106 seconds on the measured three-thread CPU worker. Their selective counterparts took 112 and 116 seconds. These timings include startup and optional response scoring on one private installation.
 
 Prefer the single kernel for routine first-choice scoring. For a collection where the priority is the ten returned targets, consider the average and decide in advance whether to use the weak-return penalty. The objective selects balanced or selective ordering. The installation operator selects the implementation.
+
+## Larger collections
+
+The kernel and two-model workers accept up to 512 input rows. The archival encoder and ordinary direct worker keep the 160-row limit. The molecular batch size only controls computation. Compute the Joint graph once across the entire eligible library. Apply the final independent historical neighbour check in blocks of at most 160 rows.
+
+The [capacity check](joint/wide_checks.json) repeated a 22-row private fixture to 512 entries. Joint Prediction with the selective average issued 327 results and withheld 185. It produced 3,270 rank positions and 3,270 optional response margins in 114.682 seconds on an 18-core allocation including startup. The two calls used 12 distinct voters and produced identical orders after deduplication. This exercises the capacity boundary and alias handling. Accuracy, cost and memory for 512 distinct compounds remain open.

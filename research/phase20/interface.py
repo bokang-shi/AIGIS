@@ -68,6 +68,8 @@ def write_new(path: Path, raw: bytes):
 
 @dataclass(frozen=True)
 class Request:
+    established_limit = 160
+
     mode: str
     coverage: str
     objective: str
@@ -104,8 +106,9 @@ class Request:
         rows = payload["queries"]
         if type(rows) is not list or not rows or (mode == JOINT and len(rows) < 2):
             raise ValueError("Supply at least one query, or at least two for Joint Prediction.")
-        if coverage == "established" and len(rows) > 160:
-            raise ValueError("This established encoder accepts at most 160 rows. Do not split a Joint library.")
+        if coverage == "established" and len(rows) > cls.established_limit:
+            raise ValueError(f"This established encoder accepts at most {cls.established_limit} rows. "
+                             "Do not split a Joint library.")
         ids, smiles = [], []
         for row in rows:
             if type(row) is not dict or set(row) != {"query_id", "smiles"}:
