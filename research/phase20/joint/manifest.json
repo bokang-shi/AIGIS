@@ -1,0 +1,95 @@
+{
+  "api": "pair_service20.Library",
+  "axis": "Original 2117 raw receptor ids among 2637",
+  "cpu": "Python 3.11, NumPy, SciPy, LightGBM, RDKit, threadpoolctl, g++ 17 standard; require active assertions",
+  "derivation": {
+    "exception": "roster20.py exports only sha and pin",
+    "source": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+    "source_manifest": "8295ebc658c409d67498c7120047e1ee8a67018d7c4ca4d11722191cbd28d12f",
+    "verification": "8c135e04bc0b91a7c52fabb98c82644062f51828ec13707870ba38d46e20e17d"
+  },
+  "example": "README.md",
+  "guard": "Approved owner-level chemistry identity clearance required, including raw and neutral aliases",
+  "imported_lf": {
+    "aigis/_molecule.py": "d7208f979eab92a33ad11a01af04f03d0b6b990b81fa1fdcc82d225d398455f5"
+  },
+  "private_bindings": {
+    "WORK/phase17/input/broad.npy": "8f5d06ca013af21d19dd449e20e0b6312dc8865469db5af20c92e1a8008a0924",
+    "WORK/phase17/input/measured.npy": "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+    "XX/models/admission/dual_fit_A/serve.json": "092dcac353f0333c967d848ea274fbb09a0dcb3afda0dcb6d71ac3d00996b0df",
+    "XX/models/admission/wave_live_A/manifest.json": "ee24bdd56652e2d8ea2f79a7f4859572fc878153acc282be56a490945304d311",
+    "XX/models/joint/carrier_raw/025d97ed26c055b4/index.json": "e8dd7a0cd6a449aa48e52d096b4e3b3d74d2487a55c246cd43925de600a53926",
+    "XX/models/joint/pair_votes/49eb5ff9107bc271/index.json": "3347a99b1c14535fd18a581aa3c8fad4d87322aa3be971a975c1fb485a2d9bf1",
+    "XX/releases/14d443fa42f9d1fe/SHA256SUMS": "14d443fa42f9d1fe4f0580b447886362e96df9895c0bc362dcd2571ae2e01b37",
+    "XX/releases/1aa580e113f2722d/SHA256SUMS": "1aa580e113f2722d260bdd537c955e9a12737ab898a2d4d06119c7f884ee5c15"
+  },
+  "recommended": "reports",
+  "schema": "pair_service20-2",
+  "sources": {
+    "ballot_fields20.py": {
+      "from": "phase20_2026-12-28/joint/ballot_fields20.py",
+      "sha256": "d4267f02834ec348f2b26622b863e6f81eb8ce107b1c1f2348827fd1bf9cf19f"
+    },
+    "ballot_live20.py": {
+      "from": "phase20_2026-12-28/joint/ballot_live20.py",
+      "sha256": "05e818128c2d8ca18e8c2dde673fb8e3725c9e1621248b96e7a71936330bd5c7"
+    },
+    "ballot_rank20.py": {
+      "from": "phase20_2026-12-28/joint/ballot_rank20.py",
+      "sha256": "da078d91eb8dd4f524cc20f14b7bfab951ffbd19f8d7c3babdee86c169c247d6"
+    },
+    "conditional_control20.py": {
+      "from": "phase20_2026-12-28/joint/conditional_control20.py",
+      "sha256": "5a92e650845f13c060df6f2b09100fa97e282309afe62047607a209e22055df1"
+    },
+    "conditional_geometry20.cpp": {
+      "from": "phase20_2026-12-28/joint/conditional_geometry20.cpp",
+      "sha256": "85aa134546e9701529c0ce5370e230c9ec63f092843d6b77f0dd49227f66608e"
+    },
+    "conditional_geometry20.py": {
+      "from": "phase20_2026-12-28/joint/conditional_geometry20.py",
+      "sha256": "8f46aae6c4143505352a8de47138b2d45022924fc0f20126db5c538b73de6b55"
+    },
+    "context_kernel20.cpp": {
+      "from": "phase20_2026-12-28/joint/context_kernel20.cpp",
+      "sha256": "9cfa5dce5eca92e2aa41e821ff920ecaace02503964bd56b91c0f77c18855c17"
+    },
+    "context_kernel20.py": {
+      "from": "phase20_2026-12-28/joint/context_kernel20.py",
+      "sha256": "2e734a4585ade05597d78285564e3db21670bb2e607ed8ae911077cdd2755a1e"
+    },
+    "forecast_service20.py": {
+      "from": "phase20_2026-12-28/joint/forecast_service20.py",
+      "sha256": "e0585b4df6c0fbb26c725f54a5664f8e270072d35f360a9c1da62d33aec02521"
+    },
+    "full_vote20.py": {
+      "from": "phase20_2026-12-28/joint/full_vote20.py",
+      "sha256": "bb12677e569d32f3a2bac1248ad14a14625908333beb5d45c884aaaef5105b11"
+    },
+    "library_graph19.py": {
+      "from": "phase19_2026-12-26/joint/library_graph19.py",
+      "sha256": "05d4fb1281ac6a1591f293f7376c02e85dcb65b2e8c8e95feb6d2f1ca23185de"
+    },
+    "pair_service20.py": {
+      "from": "phase20_2026-12-28/joint/pair_service20.py",
+      "origin_sha256": "01116832fb6acbcb88186f419f3524fa840eccb13ccc16b48c305e0a99c236aa",
+      "sha256": "c6c512408bc7426b6231b5b77589696a1f191846c0422f3cc4b09b2363aab8e4"
+    },
+    "peer_interest20.py": {
+      "from": "phase20_2026-12-28/joint/peer_interest20.py",
+      "sha256": "f6fad75df82c93de0babbde3fd73e35752308eff838a62be8548ab2d4f36cb62"
+    },
+    "peer_weight20.py": {
+      "from": "phase20_2026-12-28/joint/peer_weight20.py",
+      "sha256": "2e0d4b87eba93dc7c6d3cf6e8babd53e10a539e8c5eca664b6fc9f48288fd1fb"
+    },
+    "roster20.py": {
+      "from": "phase20_2026-12-28/joint/peer_runtime/roster20.py",
+      "sha256": "959881b089cb03deabee730a573ebcd32f9ab75bd734212b490caaf420a3acc2"
+    },
+    "shared_target20.py": {
+      "from": "phase20_2026-12-28/joint/shared_target20.py",
+      "sha256": "c887511e88b52d5948cc56612a85679d900fc10ee0b553b8b3cbe85a6bd5e4e9"
+    }
+  }
+}

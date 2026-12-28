@@ -79,3 +79,5 @@ The private encoder JSON specifies `assets`, `source`, `native`, `graph_cache`, 
 The established adapter pins the selected molecular algorithm and its compatible CPU worker. Historical benchmark forecasts also depend on held training roles, earlier vs later banks and shared development choices. Even small changes in batch shape or arithmetic can move a tree split. Track fresh end-to-end results separately from archived scores. The optional agreement policy uses a mean over four roles for fresh inference. Original development comparisons use the applicable excluded roles. See also the [separate double-cold development studies](crossed/README.md).
 
 Read [the private staging plan and API contract](STAGING.md) before wiring the UI. Keep the public synthetic example unchanged. A successful private call does not qualify a model for public service.
+
+The [shared-report Joint Prediction experiment](joint/README.md) is a separate CPU worker for cleared libraries on the Original axis. It has its own historical models and its own paired controls. The supported staging modes above remain unchanged.
