@@ -39,3 +39,18 @@ All five protect the first three. In the second row, **77 active associations en
 Run `python -m unittest research.phase20.biology.test_tables` at the repository root to verify every public table against its receipt and recalculate the changes above. The Python and C++ files are archived research implementations. Repeating the private study requires the corresponding molecular banks, exact omitted-role forecasts, authenticated historical input receipts and earlier research environment. The archived private runner mounted them at `XX`, `XIX`, `WORK` and `SCR`. Run each proposal step in a new study directory, seal its order and only then run the corresponding reader. Reuse the recorded study identifiers only to read completed results. Neither this directory nor the checkout supplies those data.
 
 All results are retrospective development comparisons. Intervals account for clustering within each analysis. They do not account for model selection across the programme.
+
+## Selectivity on the full molecular kernel
+
+After freezing the molecular and whole-library orders we evaluated the same weak-neighbour rule on 18,323 eligible later molecules. In each case the first three proteins stay fixed. Of the 18,323 queries, 14,631 contribute to MAP@10 and 6,119 have both measured active and weak interactions.
+
+| Route | MAP@10 | Hit@1 | Recall@10 | Active at ten | Weak at ten | Active in / out | Weak in / out |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Independent Prediction, balanced | .671951 | .622514 | .796396 | 14,199 | 6,687 | — | — |
+| Independent Prediction, selective | .671692 | .622514 | .794887 | 14,174 | 6,430 | 22 / 47 | 43 / 300 |
+| Joint Prediction, balanced | .710858 | .666462 | .825778 | 14,687 | 7,109 | — | — |
+| Joint Prediction, selective | .710807 | .666462 | .825412 | 14,679 | 6,813 | 17 / 25 | 42 / 338 |
+
+The Joint selective policy reduces measured weak returns by 4.16% at a net cost of eight active pairs. It exchanges some correct targets. This matters when interpreting the small net loss. Mixed-pair preference is very similar (.796948 to .796919). The finding concerns the ten returned proteins. It does not imply a measured change in intrinsic affinity or individual assay reliability.
+
+The [study plan](KERNEL_SELECTION.md), [decision code](kernel_selection20.py), [reader](kernel_selection_read20.py), [all interventions](evidence/kernel/results.tsv) and [paired effects](evidence/kernel/effects.tsv) define the retrospective analysis. The [installed algorithm](../selective_kernel.py) reproduced all 366,460 ranks across the two selective modes and four held roles in the [unlabelled replay](install_check.json). Independent Prediction used `marginal` and Joint Prediction used `spacing_risk`. Keep these results separate from the earlier projection study.

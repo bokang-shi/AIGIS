@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="592" viewBox="0 0 1060 592" role="img" aria-labelledby="title description">
+<title id="title">Larger libraries yield a stronger Joint Prediction gain</title>
+<desc id="description">The same molecular kernel supplies each Independent ranking and each library. All comparisons use positive queries for MAP. The first five rows reuse the same 18,323 later molecules. Library size is distinct from the positive query denominator.
+The last row adds 3,518 earlier queries whose rankings remain individual. Intervals use groups of related reports.</desc>
+<rect width="1060" height="592" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="33" fill="#007366" font-weight="700" font-size="14" text-anchor="start">AIGIS     /     DEVELOPMENT EVIDENCE</text>
+<text x="30" y="70" fill="#132E42" font-weight="700" font-size="28" text-anchor="start">Larger libraries yield a stronger Joint Prediction gain</text>
+<text x="30" y="99" fill="#456279" font-weight="400" font-size="17" text-anchor="start">The same molecular kernel supplies each Independent ranking and each library. All comparisons use positive queries for MAP.</text>
+<text x="30" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="start">Supplied library</text>
+<text x="305" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Positive</text>
+<text x="559.0" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="middle">Joint minus Independent MAP@10</text>
+<text x="1028" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Change  [95% interval]</text>
+<rect x="20" y="144" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="254" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="364" width="1020" height="55" fill="#F4F8F9"/>
+<line x1="352.0" y1="144" x2="352.0" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="352.0" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.01</text>
+<line x1="411.14" y1="144" x2="411.14" y2="474" stroke="#456279" stroke-width="1.8"/>
+<text x="411.14" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="470.29" y1="144" x2="470.29" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="470.29" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.01</text>
+<line x1="529.43" y1="144" x2="529.43" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="529.43" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.02</text>
+<line x1="588.57" y1="144" x2="588.57" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="588.57" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.03</text>
+<line x1="647.71" y1="144" x2="647.71" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="647.71" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.04</text>
+<line x1="706.86" y1="144" x2="706.86" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="706.86" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.05</text>
+<line x1="766.0" y1="144" x2="766.0" y2="474" stroke="#DCE5E9" stroke-width="1"/>
+<text x="766.0" y="497" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.06</text>
+<text x="30" y="177" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Hashed, about 96</text>
+<text x="305" y="177" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="401.79" y1="172" x2="568.62" y2="172" stroke="#365C99" stroke-width="3"/>
+<line x1="401.79" y1="167" x2="401.79" y2="177" stroke="#365C99" stroke-width="2"/>
+<line x1="568.62" y1="167" x2="568.62" y2="177" stroke="#365C99" stroke-width="2"/>
+<circle cx="485.2" cy="172" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="177" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0125  [−0.0016, +0.0266]</text>
+<text x="30" y="232" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Dispersed, about 96</text>
+<text x="305" y="232" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="392.59" y1="227" x2="569.02" y2="227" stroke="#365C99" stroke-width="3"/>
+<line x1="392.59" y1="222" x2="392.59" y2="232" stroke="#365C99" stroke-width="2"/>
+<line x1="569.02" y1="222" x2="569.02" y2="232" stroke="#365C99" stroke-width="2"/>
+<circle cx="480.8" cy="227" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="232" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0118  [−0.0031, +0.0267]</text>
+<text x="30" y="287" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Close, about 96</text>
+<text x="305" y="287" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="480.74" y1="282" x2="606.17" y2="282" stroke="#365C99" stroke-width="3"/>
+<line x1="480.74" y1="277" x2="480.74" y2="287" stroke="#365C99" stroke-width="2"/>
+<line x1="606.17" y1="277" x2="606.17" y2="287" stroke="#365C99" stroke-width="2"/>
+<circle cx="543.46" cy="282" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="287" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0224  [+0.0118, +0.0330]</text>
+<text x="30" y="342" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Hashed, about 512</text>
+<text x="305" y="342" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="454.57" y1="337" x2="669.04" y2="337" stroke="#365C99" stroke-width="3"/>
+<line x1="454.57" y1="332" x2="454.57" y2="342" stroke="#365C99" stroke-width="2"/>
+<line x1="669.04" y1="332" x2="669.04" y2="342" stroke="#365C99" stroke-width="2"/>
+<circle cx="561.81" cy="337" r="6.8" fill="#365C99" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="342" fill="#365C99" font-weight="600" font-size="16" text-anchor="end">+0.0255  [+0.0073, +0.0436]</text>
+<text x="30" y="397" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Full omitted role</text>
+<text x="305" y="397" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,631</text>
+<line x1="568.75" y1="392" x2="713.76" y2="392" stroke="#007366" stroke-width="3"/>
+<line x1="568.75" y1="387" x2="568.75" y2="397" stroke="#007366" stroke-width="2"/>
+<line x1="713.76" y1="387" x2="713.76" y2="397" stroke="#007366" stroke-width="2"/>
+<circle cx="641.25" cy="392" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="397" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0389  [+0.0266, +0.0512]</text>
+<text x="30" y="452" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">With earlier block</text>
+<text x="305" y="452" fill="#456279" font-weight="400" font-size="16" text-anchor="end">18,149</text>
+<line x1="537.42" y1="447" x2="655.88" y2="447" stroke="#132E42" stroke-width="3"/>
+<line x1="537.42" y1="442" x2="537.42" y2="452" stroke="#132E42" stroke-width="2"/>
+<line x1="655.88" y1="442" x2="655.88" y2="452" stroke="#132E42" stroke-width="2"/>
+<circle cx="596.65" cy="447" r="6.8" fill="#132E42" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="452" fill="#132E42" font-weight="600" font-size="16" text-anchor="end">+0.0314  [+0.0214, +0.0414]</text>
+<line x1="30" y1="517" x2="1028" y2="517" stroke="#DCE5E9" stroke-width="1"/>
+<text x="30" y="544" fill="#456279" font-weight="400" font-size="15" text-anchor="start">The first five rows reuse the same 18,323 later molecules. Library size is distinct from the positive query denominator.</text>
+<text x="30" y="567" fill="#456279" font-weight="400" font-size="15" text-anchor="start">The last row adds 3,518 earlier queries whose rankings remain individual. Intervals use groups of related reports.</text>
+</g>
+</svg>

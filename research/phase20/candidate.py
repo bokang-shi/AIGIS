@@ -70,19 +70,26 @@ def relay_sources():
     return joint, {**sources, **new["sources"]}
 
 
-def apply(packet, library, paths, threads, original, *, kernel=False):
+def apply(packet, library, paths, threads, original, *, kernel=False, scanner=None):
     """Reuse one chemistry calculation in either mode. Library votes never change eligibility."""
     import numpy as np
     model = new_calibrator(paths, threads, kernel)
     fields = model.rank(packet.fp, packet.axis, packet.head, packet.names, packet.posterior)
-    if library is None:
-        return fields.orders["assigned"], 0
-    relay = local_sources(*relay_sources(), "residual_relay20")
-    result = relay.apply(packet, library.chooser, fields)
-    np.testing.assert_array_equal(result.positions, packet.positions)
-    np.testing.assert_array_equal(result.orders["independent"], original)
-    np.testing.assert_array_equal(result.orders["assigned"], fields.orders["assigned"])
-    return result.orders["assigned_relay"], int(result.voters)
+    order, voters = fields.orders["assigned"], 0
+    if library is not None:
+        relay = local_sources(*relay_sources(), "residual_relay20")
+        result = relay.apply(packet, library.chooser, fields)
+        np.testing.assert_array_equal(result.positions, packet.positions)
+        np.testing.assert_array_equal(result.orders["independent"], original)
+        np.testing.assert_array_equal(result.orders["assigned"], order)
+        order, voters = result.orders["assigned_relay"], int(result.voters)
+    if scanner is not None:
+        if not kernel:
+            raise ValueError("This selector requires full kernel margins.")
+        from .selective_kernel import adjust
+        order = adjust(packet.axis, packet.fp, fields.offers["assigned"],
+                       fields.logits["assigned"], order, scanner)
+    return order, voters
 
 
 # Fail closed on the union of all later model roles, even for Joint voters.

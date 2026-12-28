@@ -56,6 +56,26 @@ class Tables(unittest.TestCase):
         self.assertEqual((current["lost_active"], current["gained_active"]), ("77", "77"))
         self.assertEqual(current["weak10"], "6248")
 
+    def test_kernel_selection(self):
+        outcomes = rows("kernel", "results")
+        effects = rows("kernel", "effects")
+        for mode, rule, loss, removed in (("independent", "marginal", 25, 257), ("joint", "spacing_risk", 8, 296)):
+            ref = one(outcomes, mode=mode, method="base")
+            alt = one(outcomes, mode=mode, method=rule)
+            self.assertEqual((alt["n"], alt["positive"], alt["mixed"]), ("18323", "14631", "6119"))
+            self.assertEqual(alt["first_changes"], "0")
+            for kind, expected in (("active", loss), ("weak", removed)):
+                self.assertEqual(int(ref[kind + "10"]) - int(alt[kind + "10"]), expected)
+                self.assertEqual(int(alt["lost_" + kind]) - int(alt["gained_" + kind]), expected)
+                diff = one(effects, mode=mode, method=rule, reference="base", metric=kind + "10")
+                self.assertAlmostEqual(float(diff["delta"]) * 18323, -expected)
+        record = json.loads((ROOT.parent / "install_check.json").read_bytes())
+        self.assertFalse(record["labels"])
+        self.assertEqual(sum(x["n"] * 10 for x in record["files"]), 366460)
+        self.assertTrue(all(x["slots"] == x["changed"] == 0 for x in record["files"]))
+        audit = json.loads((ROOT / "kernel" / "audit.json").read_bytes())
+        self.assertEqual(record["reference"], audit["input"])
+
     def test_transfer(self):
         gate = rows("gate", "ledger")
         a, b = [one(gate, clock="pooled", method=name) for name in ("protein", "corroborated")]

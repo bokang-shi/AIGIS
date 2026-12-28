@@ -87,3 +87,11 @@ The established adapter pins the selected molecular algorithm and its compatible
 Read [the private staging plan and API contract](STAGING.md) before wiring the UI. Keep the public synthetic example unchanged. A successful private call does not qualify a model for public service.
 
 The [shared-report Joint Prediction experiment](joint/README.md) is a separate CPU worker for cleared libraries on the Original axis. It has its own historical models and its own paired controls. The supported staging modes above remain unchanged.
+
+## Where to find the evidence
+
+- [Native reproduction](native/TECHNICAL_F.md), [molecular calibration](native/KERNEL_RESULTS.md) and [CPU loading and latency](native/KERNEL_WORKER.md).
+- [Fixed benchmark admission](admission/ADMISSION_NUMBERS.md) and [neural ranking](ranking/README.md). These results remain separate from the raw-input worker.
+- [Whole-library comparisons](joint/TANIMOTO_EVIDENCE.md), [protein contribution and measured weak returns](biology/README.md) and [double exclusion](crossed/README.md).
+- [Method-specific competition](competition/RECORD.md) and [measured-pair response](response/TRANSFER.md).
+- [Proposed manuscript and reproducible panels](manuscript/README.md). All estimates are development results.

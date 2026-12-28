@@ -8,6 +8,8 @@ The public [website](../../website/README.md) is static. Its [demo client](../..
 
 See [the established worker protocol](ESTABLISHED.md). An operator can select one pinned molecular and ranking build in a private service configuration. These experimental switches must stay out of request bodies. The application should record the installed algorithm and the ranking that actually ran for each molecule. The three established and five reviewed routes have execution checks. Three optional established variants also ran privately. Display overlap alerts, unavailable response margins and actual voting or fallback decisions. Never turn a missing response value into a zero. No public release has been authorised.
 
+For the [kernel pilot](CANDIDATE.md), bind the established coverage to one trusted worker with the kernel switch enabled. Parse that payload with `KernelRequest.parse` in the [direct worker](direct.py). Expose only balanced and selective in this installation. Retain the historical and development screens before any scoring. Advertise the direct result schema separately and preserve withheld records. An unconfigured installation must reject this request. The public synthetic demo must stay independent of this service.
+
 ## Proposed private adapter
 
 Use an authenticated application host for the interactive view. Keep interpretation of request fields in [interface.py](interface.py). The hosted client must never choose a source tree, runtime environment, model path, command, digest, result location or scheduler flag.

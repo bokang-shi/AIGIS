@@ -39,7 +39,24 @@ class DirectRequest(Request):
         return replace(normal, objective="selective", raw_sha256=digest(encode(payload)))
 
 
-def check_profile(request: Request):
+class KernelRequest(DirectRequest):
+    """Permit Joint selectivity only on an installation with molecular calibration."""
+
+    @classmethod
+    def parse(cls, payload: dict, *, chemistry_python=None):
+        if (type(payload) is not dict or payload.get("objective") != "selective"
+                or payload.get("mode") != JOINT):
+            return super().parse(payload, chemistry_python=chemistry_python)
+        if payload.get("coverage") != "established":
+            raise ValueError("Kernel selectivity requires the established catalogue.")
+        validated = super().parse(dict(payload, objective="balanced"), chemistry_python=chemistry_python)
+        return replace(validated, objective="selective", raw_sha256=digest(encode(payload)))
+
+
+def check_profile(request: Request, *, kernel=False):
+    if (kernel and isinstance(request, KernelRequest) and request.coverage == "established"
+            and request.mode == JOINT and request.objective == "selective"):
+        return
     if (request.coverage == "established" and request.mode == INDEPENDENT
             and request.objective == "selective" and isinstance(request, DirectRequest)):
         return
@@ -146,6 +163,8 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
         action = "residual_relay" if effective else "molecular_residual"
     if stamp.get("procedure") == "candidate-kernel":
         action = "kernel_relay" if effective else "kernel_residual"
+        if req.objective == "selective":
+            action += "_selective"
     rows = []
     for key, order in zip(issued.ids, orders, strict=True):
         rows.append(dict(query_id=key, identity_alert=False, applied=action,
@@ -169,14 +188,16 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
     import numpy as np
     from threadpoolctl import threadpool_limits
 
-    check_profile(request)
+    check_profile(request, kernel=kernel)
     if type(kernel) is not bool or (kernel and candidate_config is not None):
         raise ValueError("Choose one molecular calibration.")
     enhanced = candidate_config is not None or kernel
     if enhanced:
         from . import candidate
-        if request.objective != "balanced" or type(threads) is not int or not 1 <= threads <= 20:
-            raise ValueError("Candidate requires balanced ordering and one to twenty CPU threads.")
+        if not kernel and request.objective != "balanced":
+            raise ValueError("The compressed model requires balanced ordering.")
+        if type(threads) is not int or not 1 <= threads <= 20:
+            raise ValueError("Candidate requires one to twenty CPU threads.")
         paths = candidate.kernel_paths(os.environ["XX"]) if kernel else candidate.bindings(candidate_config)
     if type(threads) is not int or not 1 <= threads <= 32:
         raise ValueError("Invalid worker thread count.")
@@ -207,7 +228,7 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
         if len(f.positions):
             scores = app.origin.controls.direct(f.head, f.names, f.posterior)["protein"]
             order = f.axis[app.origin.controls.propose(scores)]
-            if request.objective == "selective":
+            if request.objective == "selective" and not kernel:
                 from .selectivity import Neighbours, KERNEL
                 engine = Neighbours(molecule.scanner.sc)
                 idx, audit = engine.rank(f.fp, f.posterior, f.names)
@@ -216,8 +237,14 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
                 np.testing.assert_array_equal(chosen[:, :3], order[:, :3])
                 order = chosen
             if enhanced:
-                order, voters = candidate.apply(f, library if joint else None, paths, threads, order,
-                                                kernel=kernel)
+                scanner = None
+                if request.objective == "selective":
+                    from .selectivity import Neighbours, KERNEL
+                    scanner = Neighbours(molecule.scanner.sc)
+                    audit = dict(kernel=KERNEL, protected=3, contenders=48,
+                                 method="weak_neighbour_molecular_spacing")
+                order, voters = candidate.apply(f, library if joint else None, paths, threads,
+                                                order, kernel=kernel, scanner=scanner)
             elif joint:
                 comparison = library.apply(f)
                 np.testing.assert_array_equal(comparison.orders["molecular"], order)
@@ -254,10 +281,11 @@ def main():
     choice.add_argument("--candidate-config", type=Path,
                         help="Private compressed molecular model. Requires balanced ordering.")
     choice.add_argument("--kernel-candidate", action="store_true",
-                        help="Private molecular kernel model. Requires balanced ordering.")
+                        help="Private molecular kernel. Supports balanced and selective ordering.")
     args = parser.parse_args()
-    request = DirectRequest.parse(checked_json(args.request.read_bytes()))
-    check_profile(request)
+    reader = KernelRequest if args.kernel_candidate else DirectRequest
+    request = reader.parse(checked_json(args.request.read_bytes()))
+    check_profile(request, kernel=args.kernel_candidate)
     worker = ResponseWorker(args.response_python, args.response_config) if request.response else None
     result = predict(request, args.mapping, threads=args.threads, batch=args.batch, scorer=worker,
                      candidate_config=args.candidate_config, kernel=args.kernel_candidate)

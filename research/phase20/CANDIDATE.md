@@ -16,7 +16,7 @@ python -m research.phase20.direct request.json new-result \
   --mapping "$ESTABLISHED_MAP" --kernel-candidate --threads 3 --batch 16
 ```
 
-Use the [standard payload](example.json) with `coverage` set to `established`, `objective` set to `balanced` and the appropriate mode. Set `response` to false unless the separate response Python and configuration are installed as described in [DIRECT.md](DIRECT.md). After completion, verify `complete.json` before exporting `predictions.json` or `targets.tsv`. Join by query ID. Withheld inputs have status entries and no rank rows. The response margin, when present, describes measured-response discrimination separately from the ranking and has no concentration units.
+Use the [standard payload](example.json) with `coverage` set to `established`, `objective` set to `balanced` or `selective` and the appropriate mode. Set `response` to false unless the separate response Python and configuration are installed as described in [DIRECT.md](DIRECT.md). After completion, verify `complete.json` before exporting `predictions.json` or `targets.tsv`. Join by query ID. Withheld inputs have status entries and no rank rows. The response margin, when present, describes measured-response discrimination separately from the ranking and has no concentration units.
 
 ## Two related builds
 
@@ -24,8 +24,16 @@ The kernel route compares all five fingerprints against permitted historical sup
 
 For scientific reproduction of the previous compressed correction, replace `--kernel-candidate` with `--candidate-config private.json`. The JSON contains exactly three absolute directory strings named `models`, `coefficients` and `frequency`. Resolve these paths against the [compressed index](native/evidence/error_service.json) at installation. The same training exclusion file as for the kernel is mandatory. No projection weights are required by the full-kernel ranking. Neither option changes the default worker.
 
+## Choosing a return policy
+
+Use balanced for general retrieval. For a screen that places a greater cost on measured weak returns, choose selective. Both policies use the same model and, in Joint Prediction, exactly the same collection. Selective keeps the first three ranks and compares the remaining seven with 38 additional molecular offers, using the spacing between molecular scores and strong historical evidence of weak activity. The [paired results](biology/README.md#selectivity-on-the-full-molecular-kernel) show both the recovered and displaced active pairs. This control is separate from the optional response field.
+
+An optional [resident model](native/KERNEL_WORKER.md) caches the molecular calibration for repeated CPU calls. The command above uses the reference implementation. The cached component has a separate numerical and timing record.
+
 ## What is verified
 
 The [aggregate checks](joint/candidate_checks.json) cover 22 private inputs. The operational guard first checks history and the combined development chemistry, including raw and neutral connectivity and the primary fingerprint. The molecular engine also checks linked aliases. Both builds accepted 14 entries with 12 distinct eligible voters. In the kernel check, all 140 positions in each mode matched a separate execution of the standalone scorers. All 140 response fields in each mode were present. Tests included reversed inputs, added duplicates, a blocked singleton, an accepted singleton and a one-voter Joint fallback. These are engineering tests without known outcomes. Startup and optional response loading are included in the timings.
 
 The historical development estimates used four held roles. Each training role excluded its scoring group. The worker for genuinely new chemistry uses the later model averaged over the permissible fitted roles. It refuses training chemistry. It has no lookup of retrospective outputs and does not reconstruct those group assignments by query address. An untouched prospective library and a pinned independently installed deployment are still required before making a service performance claim.
+
+In a [second private execution](joint/kernel_selection_checks.json) the two balanced rankings again matched all 280 positions. Both selective modes preserved every protected prefix and delivered the requested response fields. The selected output stayed fixed under reversal and duplicate additions. With one eligible voter the two modes agreed. For the subsequent [held-role replay](biology/install_check.json), no retrospective evaluation outcomes entered the worker.

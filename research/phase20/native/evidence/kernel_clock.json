@@ -1,0 +1,171 @@
+{
+ "base": "072d38cc281782ea2740f5bf396e4e37b28f38b298f38bc81f911588101a21d1",
+ "example": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+ "fast": "4d98b99bd7d5abf9b81e730c20c641d5b7f53db3d88da163b6d93be907c4c9fa",
+ "guard": "df8de52637cc31a5f8e6856935610132acdd1aa9fbdb58923157e99e72cb0be0",
+ "hardware": "Linux CPU",
+ "kernel": "f57c59c4629c6ba6505ee1fa919752f9fd0d1f6fb2436a29cc315dd9e6a00c0c",
+ "labels": false,
+ "modes": {
+  "plain": {
+   "authorized": "0388ee4eb0eca865bc0bf6d168075917c39f6d28281d2e27c99bd2c4d8584d9e",
+   "bytes_held": 0,
+   "cases": {
+    "duplicate": 17640,
+    "reverse": 8820,
+    "single": 630,
+    "warm": 8820
+   },
+   "clearance": "df8de52637cc31a5f8e6856935610132acdd1aa9fbdb58923157e99e72cb0be0",
+   "cold": 33.823724340996705,
+   "control": "072d38cc281782ea2740f5bf396e4e37b28f38b298f38bc81f911588101a21d1",
+   "first": {
+    "assigned": "a9feef8d9f4f0bc1aae7cd2af06684184f26d779eae7ee2d05dd2a7603073c9f",
+    "assigned96": "a9feef8d9f4f0bc1aae7cd2af06684184f26d779eae7ee2d05dd2a7603073c9f",
+    "candidates": "9c9de9a689d96959b08be9762809caa7e5cbfa890d075b5b433129bbcdbccba1",
+    "count": "5e9946236e652198a3f6775938a437450f20eb085df621942186edb17002b90e",
+    "count96": "5e9946236e652198a3f6775938a437450f20eb085df621942186edb17002b90e",
+    "margin_assigned": "c4af743d3be4c92736ef45d5bfa06778f4a18c6766d1ee12a6d42b241289bdfc",
+    "margin_count": "2f49891bc26d9f822f1cb03b6b985e88e1c7083418751989fb42a6dc867f41fc",
+    "margin_rate": "f7f4e14069bef339bfe19449543e639818c134884b178ad6982b2996c369566d",
+    "margin_rotated": "93ef67c8283e3e120dded0d08c22b86530664902b5b88cf1bbc435caccf46d79",
+    "rate": "b0046cb12555ff01a0f703ae20850a8b3794870c92aee4faba16436860134f1e",
+    "rotated": "cf1dc4d47b7860a66723fd9823becb073664409bf04933ff33f7ccbce740b3a0",
+    "rotated96": "cf1dc4d47b7860a66723fd9823becb073664409bf04933ff33f7ccbce740b3a0"
+   },
+   "model_setup": 4.503041662974283,
+   "peak_mib": 2611,
+   "receipt": "f7682e62743da1ddb4e53b0ece67d33725169ec45b8fd8a99556349a8acdd578",
+   "seconds": 69.92836301506031,
+   "startup": 19.92594992602244,
+   "trials": {
+    "duplicate": {
+     "approved": 28,
+     "chemistry": 5.280583388986997,
+     "fields": 12,
+     "number": 44,
+     "ranking": 6.644446184975095,
+     "seconds": 11.925029573962092
+    },
+    "first": {
+     "approved": 14,
+     "chemistry": 3.1718753878958523,
+     "fields": 12,
+     "number": 22,
+     "ranking": 6.222857364104129,
+     "seconds": 9.394732751999982
+    },
+    "reverse": {
+     "approved": 14,
+     "chemistry": 2.437611663946882,
+     "fields": 12,
+     "number": 22,
+     "ranking": 6.344285750063136,
+     "seconds": 8.781897414010018
+    },
+    "single": {
+     "approved": 1,
+     "chemistry": 0.6330140709178522,
+     "fields": 12,
+     "number": 1,
+     "ranking": 6.023213830078021,
+     "seconds": 6.656227900995873
+    },
+    "warm": {
+     "approved": 14,
+     "chemistry": 2.4251010779989883,
+     "fields": 12,
+     "number": 22,
+     "ranking": 6.311703903018497,
+     "seconds": 8.736804981017485
+    }
+   }
+  },
+  "resident": {
+   "authorized": "0388ee4eb0eca865bc0bf6d168075917c39f6d28281d2e27c99bd2c4d8584d9e",
+   "bytes_held": 2414401854,
+   "cases": {
+    "duplicate": 17640,
+    "reverse": 8820,
+    "single": 630,
+    "warm": 8820
+   },
+   "clearance": "df8de52637cc31a5f8e6856935610132acdd1aa9fbdb58923157e99e72cb0be0",
+   "cold": 32.44829000509344,
+   "control": "4d98b99bd7d5abf9b81e730c20c641d5b7f53db3d88da163b6d93be907c4c9fa",
+   "first": {
+    "assigned": "a9feef8d9f4f0bc1aae7cd2af06684184f26d779eae7ee2d05dd2a7603073c9f",
+    "assigned96": "a9feef8d9f4f0bc1aae7cd2af06684184f26d779eae7ee2d05dd2a7603073c9f",
+    "candidates": "9c9de9a689d96959b08be9762809caa7e5cbfa890d075b5b433129bbcdbccba1",
+    "count": "5e9946236e652198a3f6775938a437450f20eb085df621942186edb17002b90e",
+    "count96": "5e9946236e652198a3f6775938a437450f20eb085df621942186edb17002b90e",
+    "margin_assigned": "c4af743d3be4c92736ef45d5bfa06778f4a18c6766d1ee12a6d42b241289bdfc",
+    "margin_count": "2f49891bc26d9f822f1cb03b6b985e88e1c7083418751989fb42a6dc867f41fc",
+    "margin_rate": "f7f4e14069bef339bfe19449543e639818c134884b178ad6982b2996c369566d",
+    "margin_rotated": "93ef67c8283e3e120dded0d08c22b86530664902b5b88cf1bbc435caccf46d79",
+    "rate": "b0046cb12555ff01a0f703ae20850a8b3794870c92aee4faba16436860134f1e",
+    "rotated": "cf1dc4d47b7860a66723fd9823becb073664409bf04933ff33f7ccbce740b3a0",
+    "rotated96": "cf1dc4d47b7860a66723fd9823becb073664409bf04933ff33f7ccbce740b3a0"
+   },
+   "model_setup": 9.50419668701943,
+   "peak_mib": 4347,
+   "receipt": "f7682e62743da1ddb4e53b0ece67d33725169ec45b8fd8a99556349a8acdd578",
+   "seconds": 45.85153220198117,
+   "startup": 19.40267224004492,
+   "trials": {
+    "duplicate": {
+     "approved": 28,
+     "chemistry": 5.244841497973539,
+     "fields": 12,
+     "number": 44,
+     "ranking": 1.2626564020756632,
+     "seconds": 6.507497900049202
+    },
+    "first": {
+     "approved": 14,
+     "chemistry": 2.878510456997901,
+     "fields": 12,
+     "number": 22,
+     "ranking": 0.6629106210311875,
+     "seconds": 3.5414210780290887
+    },
+    "reverse": {
+     "approved": 14,
+     "chemistry": 2.416227284935303,
+     "fields": 12,
+     "number": 22,
+     "ranking": 0.6526947100646794,
+     "seconds": 3.0689219949999824
+    },
+    "single": {
+     "approved": 1,
+     "chemistry": 0.6324561649234965,
+     "fields": 12,
+     "number": 1,
+     "ranking": 0.11383462999947369,
+     "seconds": 0.7462907949229702
+    },
+    "warm": {
+     "approved": 14,
+     "chemistry": 2.423201655037701,
+     "fields": 12,
+     "number": 22,
+     "ranking": 0.653949655010365,
+     "seconds": 3.077151310048066
+    }
+   }
+  }
+ },
+ "order": [
+  "plain",
+  "resident"
+ ],
+ "outputs": {
+  "plain": "f5e861dd16d4746416591dc5d57e900ff202fd29a21835bf7cd9b827ad4a3994",
+  "resident": "a8cfd6b86731d5f792a616f06601d93c415fae961c901e8f95de0513c0f4ce11"
+ },
+ "script": "7c039908f2bf9d566cace89e6be4fe2e5ae1169a80426b109b58c8f74f72221a",
+ "source": "ce90e660f59793c756677e520d7f2be8b333d8c08cd8d9067207a28a9e09d648",
+ "tests": 2214,
+ "threads": 10
+}
