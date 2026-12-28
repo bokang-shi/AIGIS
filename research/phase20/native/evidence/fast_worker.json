@@ -1,0 +1,64 @@
+{
+ "code": "ed428620d15fa246bbd4c069beb197b31b155d77ec94e221d39aaad7526e4ab2",
+ "compared": "cf08837ce93e57ea44646edf23472061ed623dcec9ad2e3660dec5872e8a45f3",
+ "comparisons": {
+  "canonical": {
+   "count": 22,
+   "differences": {},
+   "fields": 94
+  },
+  "extend": {
+   "count": 54,
+   "differences": {},
+   "fields": 94
+  },
+  "reverse": {
+   "count": 22,
+   "differences": {},
+   "fields": 94
+  },
+  "single": {
+   "count": 1,
+   "differences": {},
+   "fields": 89
+  }
+ },
+ "elapsed": 552.0685428510187,
+ "kernel": "7a376fa5216de9e6286eacffcb8c66719e34b96cc35de9d6b03aeccd3260750b",
+ "measurements": 0,
+ "memory_bytes": 10841288628,
+ "packed": "082d0c676620c63c8fa2b25c7d67d75af7fc78ef07ebe225b275297a53f4a8ee",
+ "packet": "cf08837ce93e57ea44646edf23472061ed623dcec9ad2e3660dec5872e8a45f3",
+ "peak_mib": 41246,
+ "precision": "strict H reference",
+ "profile": "9c6a642b84c2c2eb5138e0974d609eaa7c05f724a54794317c95080c0be23993",
+ "runs": {
+  "canonical": {
+   "independent": 99.05487144598737,
+   "joint": 1.6523970339912921,
+   "rows": 22,
+   "signature": "c31e69c270769e9b3076562ca0212880def995d6cd66d02400d329043e8ba4bd"
+  },
+  "extend": {
+   "independent": 165.20643332100008,
+   "joint": 1.6274003050057217,
+   "rows": 54,
+   "signature": "9ed52fac9317fa621a5889dfa6bf59d32b604e2dd710e39dee77677c4941b555"
+  },
+  "reverse": {
+   "independent": 71.72477505600546,
+   "joint": 1.2442467770306394,
+   "rows": 22,
+   "signature": "45a114e63fac15187a27cdb3cd8c24984485aa0850e3173f91911c5dcf9d6d26"
+  },
+  "single": {
+   "independent": 14.526848199078813,
+   "joint": 0.12660006794612855,
+   "rows": 1,
+   "signature": "84e7dedfc294ba4dc045b12dd4a83b1e2cd87836d3bd41e4524e3cb956bbe204"
+  }
+ },
+ "setup": 196.6830014929874,
+ "source": "4454bc515410672be3d67d7bd0d0d85ad7c11416898955c4d00789b0974e1cdd",
+ "views": "db8d1590cf38abb83b7de69db3cc04adba8c6ca6b05a269440db6f19fbd07ec5"
+}

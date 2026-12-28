@@ -1,0 +1,216 @@
+{
+  "compressed": {
+    "cases": {
+      "blocked": {
+        "batch": 1,
+        "blocked": 1,
+        "inputs": 1,
+        "issued": 0,
+        "mode": "Independent Prediction",
+        "operation": "molecular_residual",
+        "positions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "response_margins": 0,
+        "seconds": 61.164,
+        "slots": 0,
+        "voters": null
+      },
+      "extended": {
+        "batch": 4,
+        "blocked": 10,
+        "inputs": 26,
+        "issued": 16,
+        "mode": "Joint Prediction",
+        "operation": "residual_relay",
+        "positions_sha256": "50bf9156aecfc6bfa947106457da037e63811e11c6c3dbcce51f865aa9b03194",
+        "response_margins": 0,
+        "seconds": 89.869,
+        "slots": 160,
+        "voters": 12
+      },
+      "fallback": {
+        "batch": 1,
+        "blocked": 1,
+        "inputs": 2,
+        "issued": 1,
+        "mode": "Joint Prediction",
+        "operation": "molecular_residual",
+        "positions_sha256": "c7ccdf944b26b2e980ff37219485631908d4c005fa1f0a0a58e64bc28889c6ae",
+        "response_margins": 0,
+        "seconds": 70.92,
+        "slots": 10,
+        "voters": 1
+      },
+      "joint": {
+        "batch": 16,
+        "blocked": 8,
+        "inputs": 22,
+        "issued": 14,
+        "mode": "Joint Prediction",
+        "operation": "residual_relay",
+        "positions_sha256": "72f4f5c900f87b5be5b8fa7fbdda7eec2de87961c5d41cbd11ee13dbed15d44b",
+        "response_margins": 140,
+        "seconds": 100.099,
+        "slots": 140,
+        "voters": 12
+      },
+      "main": {
+        "batch": 16,
+        "blocked": 8,
+        "inputs": 22,
+        "issued": 14,
+        "mode": "Independent Prediction",
+        "operation": "molecular_residual",
+        "positions_sha256": "c32a33fec4376150a96e132eadda8e7894d205520b3c08393e13ffbb3845eaaa",
+        "response_margins": 140,
+        "seconds": 99.627,
+        "slots": 140,
+        "voters": null
+      },
+      "reversed": {
+        "batch": 5,
+        "blocked": 10,
+        "inputs": 26,
+        "issued": 16,
+        "mode": "Independent Prediction",
+        "operation": "molecular_residual",
+        "positions_sha256": "0be4ce136f46f049171ddecc88bf90115950475da3f9d74e43b25effe88c7af0",
+        "response_margins": 0,
+        "seconds": 69.647,
+        "slots": 160,
+        "voters": null
+      },
+      "singleton": {
+        "batch": 1,
+        "blocked": 0,
+        "inputs": 1,
+        "issued": 1,
+        "mode": "Independent Prediction",
+        "operation": "molecular_residual",
+        "positions_sha256": "c7ccdf944b26b2e980ff37219485631908d4c005fa1f0a0a58e64bc28889c6ae",
+        "response_margins": 0,
+        "seconds": 66.192,
+        "slots": 10,
+        "voters": null
+      }
+    },
+    "changed_lists": 14,
+    "driver": "2c0a7c482dd9cb2dd3946e307d9c96abe667154f822428809c1717100983a301",
+    "evidence": "f1509f56e0c0feaa3c033e108dfab2b6a1fb029d198848a0a8c9179b0d6fca71",
+    "first_changes": 8,
+    "implementation": {
+      "candidate.py": "e7546ac2b08cc6ec02d153b097eb0c733b028ccc6f81cdaa224dc75bc61e5b38",
+      "direct.py": "9684b633dfd5207dceb084ca79c2d325ecd1a9c5b4e3cd859fe4b975ed35d393"
+    },
+    "labels": false,
+    "peak_kib": 2349044,
+    "source_snapshot": "88063135132ae6c14f62dfe99dcdc45626aad6013aa448947aee0cc99ba0a71f",
+    "standalone_agreement": 280
+  },
+  "kernel": {
+    "cases": {
+      "blocked": {
+        "batch": 1,
+        "blocked": 1,
+        "inputs": 1,
+        "issued": 0,
+        "mode": "Independent Prediction",
+        "operation": "kernel_residual",
+        "positions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "response_margins": 0,
+        "seconds": 46.573,
+        "slots": 0,
+        "voters": null
+      },
+      "extended": {
+        "batch": 4,
+        "blocked": 10,
+        "inputs": 26,
+        "issued": 16,
+        "mode": "Joint Prediction",
+        "operation": "kernel_relay",
+        "positions_sha256": "3ec0b084ed33859fd5df79e6f7298942dca7bde8267a13f0c550289524d691cf",
+        "response_margins": 0,
+        "seconds": 105.861,
+        "slots": 160,
+        "voters": 12
+      },
+      "fallback": {
+        "batch": 1,
+        "blocked": 1,
+        "inputs": 2,
+        "issued": 1,
+        "mode": "Joint Prediction",
+        "operation": "kernel_residual",
+        "positions_sha256": "7d18cb957980ed2b9ebc97b61c2f087fe14be21295466aac18e0c4b1ec372885",
+        "response_margins": 0,
+        "seconds": 66.371,
+        "slots": 10,
+        "voters": 1
+      },
+      "joint": {
+        "batch": 16,
+        "blocked": 8,
+        "inputs": 22,
+        "issued": 14,
+        "mode": "Joint Prediction",
+        "operation": "kernel_relay",
+        "positions_sha256": "47e00c2977336ddaabf0454dd8a8da73d3d766576153c247ef21b3630da3ce98",
+        "response_margins": 140,
+        "seconds": 123.306,
+        "slots": 140,
+        "voters": 12
+      },
+      "main": {
+        "batch": 16,
+        "blocked": 8,
+        "inputs": 22,
+        "issued": 14,
+        "mode": "Independent Prediction",
+        "operation": "kernel_residual",
+        "positions_sha256": "a9feef8d9f4f0bc1aae7cd2af06684184f26d779eae7ee2d05dd2a7603073c9f",
+        "response_margins": 140,
+        "seconds": 129.999,
+        "slots": 140,
+        "voters": null
+      },
+      "reversed": {
+        "batch": 5,
+        "blocked": 10,
+        "inputs": 26,
+        "issued": 16,
+        "mode": "Independent Prediction",
+        "operation": "kernel_residual",
+        "positions_sha256": "2f5583bb81fdc9b2fb15932ec7c98810833838b515ef24957e945815d3deef75",
+        "response_margins": 0,
+        "seconds": 106.511,
+        "slots": 160,
+        "voters": null
+      },
+      "singleton": {
+        "batch": 1,
+        "blocked": 0,
+        "inputs": 1,
+        "issued": 1,
+        "mode": "Independent Prediction",
+        "operation": "kernel_residual",
+        "positions_sha256": "7d18cb957980ed2b9ebc97b61c2f087fe14be21295466aac18e0c4b1ec372885",
+        "response_margins": 0,
+        "seconds": 56.943,
+        "slots": 10,
+        "voters": null
+      }
+    },
+    "changed_lists": 14,
+    "driver": "d5788be32fe687682b6db0a96d4e77c19c98718341ef6513bfa00a3ec953abad",
+    "evidence": "a4345c2f659348ce52556989e97f10c088c2a74908cc13771283f630f46aa75a",
+    "first_changes": 8,
+    "implementation": {
+      "candidate.py": "67e6d6c8ffe699cd659eb7de376246d146ffea813b02721da701bd6ca7cd7ae6",
+      "direct.py": "48c785094bb7773dfa82082c3636c92df6f20607c07b5c290e05bc434ab633fb"
+    },
+    "labels": false,
+    "peak_kib": 2552644,
+    "source_snapshot": "81b75002aecd478e254e497e1ce0fa8f10574bf51936e3a87678989790ca81ca",
+    "standalone_agreement": 280
+  }
+}

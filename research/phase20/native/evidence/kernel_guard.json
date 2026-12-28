@@ -1,0 +1,19 @@
+{
+ "accepted": 14,
+ "authorized": "0388ee4eb0eca865bc0bf6d168075917c39f6d28281d2e27c99bd2c4d8584d9e",
+ "calibration_checks": 91615,
+ "connectivity_overlap": 0,
+ "elapsed": 38.62686932401266,
+ "example": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+ "guards": "eb4b2a81a12782f12a7948a621c029e7260561187fbee41cf8b7b72a318f3775",
+ "history_ok": 22,
+ "labels": 0,
+ "launcher": "03517fd72b39a8891ba8837db3c89ead12007c5fff177758206471540e9ecd2f",
+ "method": "08de46ee4e782c61b47165a4926f31a707a1fcb068d8e65046684c982d514221",
+ "primary_overlap": 0,
+ "revised": 22,
+ "script": "d9cbd124717d0b790d3a1c325e31be6318ae204fbf59176c61868e7ac9f99fc3",
+ "sources": "8d6d9d2e1ea89feb7dac472678b42c436e09307f1a0038c0835cc67860e84eb9",
+ "unique": 12,
+ "veto": 8
+}

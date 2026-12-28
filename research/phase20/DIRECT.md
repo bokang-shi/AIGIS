@@ -2,6 +2,8 @@
 
 This alternative research launcher starts from molecular strings and scores all 2,117 eligible receptors. It takes no initial target list, retrospective predictions, test-set addresses or caller-supplied identity clearance. Use it to exercise the later historical bank on new structures. The [primary interface](README.md) supports additional objectives, historical reconstruction and reviewed-proteome coverage.
 
+The [calibrated molecular worker](CANDIDATE.md) adds the new Tanimoto model, checks development chemistry and combines ranked evidence across a supplied library. It is an opt-in private research build.
+
 ## Running a private request
 
 Use a clean Linux Python 3.11 worker with RDKit 2024.03.4, NumPy, SciPy, LightGBM, threadpoolctl, the registered AIGIS fingerprint implementation and optional C++17 compiler for long libraries. Preserve the LF checkout. Install the [molecular and library resources](joint/README.md) and their manifest. Set the trusted environment bindings `WORK`, `XVIII`, `XIX`, `XX` and `SCR` to their provisioned roots. The compatible history in `XVIII/models/fixed/series/original/service` supplies two protected identity indices. The receptor map must be the authenticated nine-column established-axis TSV. Both identities and the accession mapping are checked against SHA-256 values in [direct.py](direct.py). Keep weights and historical banks on the private worker.

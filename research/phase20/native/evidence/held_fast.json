@@ -1,0 +1,59 @@
+{
+ "checks": {
+  "326": {
+   "count": 326,
+   "differences": {},
+   "fields": 94
+  },
+  "54": {
+   "count": 54,
+   "differences": {},
+   "fields": 94
+  },
+  "independent": {
+   "count": 54,
+   "differences": {},
+   "fields": 89
+  },
+  "singleton": {
+   "count": 1,
+   "differences": {},
+   "fields": 89
+  }
+ },
+ "elapsed": 1391.3213418419473,
+ "historical": true,
+ "history": 13742,
+ "manifest": "19c937b4f6f872d8c3ad6ba0187c3242a3a06cbf77742d6cafac49a4f17b0a53",
+ "measured": false,
+ "ordered": false,
+ "peak_mib": 41069,
+ "reference": {
+  "backward": "7cccedf4cdf3ef481087d56b5bc9b4b451e17c76c5a7200f757711eae44016e8",
+  "roll54": "55abab6b1d3201724322b92e3a9760150aef41cc42ac05014595e9f4c0f011e7"
+ },
+ "role": 0,
+ "runs": {
+  "combined": {
+   "call": "73dd6a1ad3e04590bdd43ab45c620611495ba3e5cbbc6f736763e63a5c446396",
+   "independent": 1018.7865080211777,
+   "joint": 10.554595342837274,
+   "n": 326
+  },
+  "short": {
+   "call": "9b7c657bdd9da4303081f132c9ce9697c4e229d400f9c27b542a0722fddc8b69",
+   "independent": 163.68716552807018,
+   "joint": 3.3544811769388616,
+   "n": 54
+  },
+  "single": {
+   "call": "c8e47e720debfddd574c076e0318a2961f43f3ea2d0a4076c7201ba2d627ed98",
+   "independent": 11.64473224291578,
+   "joint": 0.07075394107960165,
+   "n": 1
+  }
+ },
+ "script": "4c5d0e75c8f571653f30f1fa06a221cba998ed7df9190b50471d1cbfe3252a6b",
+ "service": "4454bc515410672be3d67d7bd0d0d85ad7c11416898955c4d00789b0974e1cdd",
+ "setup_seconds": 182.74578731996007
+}

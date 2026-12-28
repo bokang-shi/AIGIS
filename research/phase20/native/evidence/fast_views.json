@@ -1,0 +1,27 @@
+{
+ "chunks": 479,
+ "hardware": "CPU",
+ "hash": "db8d1590cf38abb83b7de69db3cc04adba8c6ca6b05a269440db6f19fbd07ec5",
+ "labels": 0,
+ "metadata_only": false,
+ "preparation": 91.62631606205832,
+ "roster": "1e5a01b5d5596f0ef88bbe228707a6bcb4ab80a574f14339caf60f128f57d744",
+ "rss_mib": 27169,
+ "setup": 152.09877251798753,
+ "tests": {
+  "all": {
+   "compared": 16962,
+   "n": 22,
+   "reference": 75.36753755097743,
+   "resident": 3.696010753978044
+  },
+  "small": {
+   "compared": 3855,
+   "n": 5,
+   "reference": 56.463203374063596,
+   "resident": 3.5221286239102483
+  }
+ },
+ "views": 10841288628,
+ "worker": "f64c5dbbe681af57c94264f82b9f3edfece89fe83c53ff30f027abd8d933fb48"
+}

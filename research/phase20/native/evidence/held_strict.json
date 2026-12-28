@@ -1,0 +1,82 @@
+{
+ "comparisons": {
+  "fields160_reversal": {
+   "count": 160,
+   "differences": {},
+   "fields": 94
+  },
+  "fields160_single": {
+   "count": 1,
+   "differences": {},
+   "fields": 89
+  },
+  "fields54_reversal": {
+   "count": 54,
+   "differences": {},
+   "fields": 94
+  },
+  "fields54_single": {
+   "count": 1,
+   "differences": {},
+   "fields": 89
+  }
+ },
+ "configuration": "19c937b4f6f872d8c3ad6ba0187c3242a3a06cbf77742d6cafac49a4f17b0a53",
+ "hashes": {
+  "160_batch": {
+   "differences": [
+    "graph__entry",
+    "graph__utility",
+    "paired__entry",
+    "paired__utility",
+    "registered__entry",
+    "registered__utility"
+   ],
+   "previous": "e6f0c6fc92bdb233de90b974da73eae36fafd159f81c1816605c7980087d7925",
+   "updated": "ef26a69719d73215240161ea8a990849db4ad1ed9b7b1bc623c35017f2f178d0"
+  },
+  "160_unit": {
+   "differences": [
+    "graph__entry",
+    "graph__utility",
+    "paired__entry",
+    "paired__utility",
+    "registered__entry",
+    "registered__utility"
+   ],
+   "previous": "00226eeadaccd2c6c88647420bebd2ffd9324ea4b69fd5dbe680fd219038080a",
+   "updated": "ef26a69719d73215240161ea8a990849db4ad1ed9b7b1bc623c35017f2f178d0"
+  },
+  "54_batch": {
+   "differences": [
+    "graph__entry",
+    "graph__utility",
+    "paired__entry",
+    "paired__utility",
+    "registered__entry",
+    "registered__utility"
+   ],
+   "previous": "9ee764413cabd1381e03b5a33686a05adcbf66d470380e70a8992a1a57413d9f",
+   "updated": "7db43b1d418df27856c1795076f6352c4705a7ad3af1a80b1e3f0cd008ecf14f"
+  },
+  "54_unit": {
+   "differences": [
+    "graph__entry",
+    "graph__utility",
+    "paired__entry",
+    "paired__utility",
+    "registered__entry",
+    "registered__utility"
+   ],
+   "previous": "d7fdc7d066a012ec1c4ea42d9040c9a15e7fabe6b877eda4429f4b3948b70039",
+   "updated": "7db43b1d418df27856c1795076f6352c4705a7ad3af1a80b1e3f0cd008ecf14f"
+  }
+ },
+ "implementation": "c8ff83279399a02c467976228e0c139a0cd5d01281aa8bd846ef65fc6b6a450b",
+ "labels": 0,
+ "previous": "b658b384f22c343de767ab6f067192eea2665a9d188e22395018fbbc72673c31",
+ "rss_mib": 33591,
+ "scope": 0,
+ "script": "b3613fa05d5946c09e19e259957d18cb357ae59ab6eb860330b91929be17afe9",
+ "seconds": 7507.0758897480555
+}

@@ -4,6 +4,8 @@ Use this directory to prepare a chemical library, run an installed research mode
 
 A [standalone CPU launcher](DIRECT.md) scores the established catalogue directly from molecular input. It includes an identity check, explicit withholding and optional response evidence. It has a separate experimental output schema.
 
+The [calibrated molecular worker](CANDIDATE.md) adds the new Tanimoto model, checks development chemistry and combines ranked evidence across a supplied library. It is an opt-in private research build.
+
 ## What the model returns
 
 Each query receives ten distinct human protein accessions in rank order. The optional measured-response field attaches supporting information after ranking. It never changes membership or order. A missing endpoint margin says why it is absent. In particular, no observed response for a nominated protein is implied by a rank.

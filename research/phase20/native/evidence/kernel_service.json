@@ -1,0 +1,71 @@
+{
+  "axis": 2117,
+  "baseline": "protein",
+  "clearance": "external raw and neutral alias screening",
+  "locations": {
+    "coefficients": "nKernelA/5643fff70b5fe242/346131.pbs-8/support",
+    "frequency": "nTailFit/ff4eb520ecda8b03/345771.pbs-8/deployment",
+    "guards": "nDevGuard/0b31f4e9d662d829/346171.pbs-8",
+    "models": "nDualFit/c5c553cc85773776/346144.pbs-8/deployment"
+  },
+  "locations_relative_to": "results/native",
+  "mode": "mean",
+  "molecular_backend": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+  "public_data": false,
+  "scope": "Later Tanimoto supplement to the molecular posterior",
+  "signature": "be645ce502f6a9c655c14a40d7c724944f4228001954678f1bc2845e73362d90",
+  "source_lf": {
+    "chemical_live20.py": "072d38cc281782ea2740f5bf396e4e37b28f38b298f38bc81f911588101a21d1",
+    "chemical_matrix20.cpp": "a3d9ab31825a4e19bd4188428025446dd3ff2d9a7480d3a44687cae50c6a7de3",
+    "chemical_measure20.py": "3a848238f1bac4f90c0b2e56f025acb9c122be7f54701aac06c611a1a1ffed0d",
+    "chemistry_clear20.py": "08de46ee4e782c61b47165a4926f31a707a1fcb068d8e65046684c982d514221",
+    "error_live20.py": "bd1534194e3c9601bc5bb1f5f956db47e24871247426c07c43f1cc1c460fe972",
+    "error_panel20.py": "aa40ca35746da8aeb75259d33e98aba92a208a58f1e908cc73a9748c1faa6124",
+    "error_scalar20.py": "fa83491965be0e3f995e8228950dcdce749bc96e3919daabc5a93de9e336d67d",
+    "posterior_one20.py": "4c861de85f2825ff761b5e15d5c080ae88a4853b098947d3a7a2e0c1ac0ef78b",
+    "tail_score20.py": "526b85ba38eda6402cdd3f699122de2d0bf48db81d260a668919319dc76467f4"
+  },
+  "source_release": "d59e194bc5e6bf5e",
+  "version": 1,
+  "weights": {
+    "coefficients": {
+      "manifest.json": "89f890930bbf2db2d5b65d90b15e33a571051aec6843cf80b54de07decb1fa32",
+      "omit01.npz": "2df1cdaf884efbb23e37a726d6773a933178f83602c48945b09e6d4c0e82a827",
+      "omit02.npz": "9fd569bc40f71fcce1d4ea9ee1bf4009fd7fb5e605e116be35ae8654e4f65962",
+      "omit03.npz": "4ca8e325ede4dea800576e758ba66225aa320b0c8d8810335eca1e15ffc00034",
+      "omit12.npz": "7c1d6de305e03e8906f850825b3b5c6880fb0c868d198e9cd1743a6b1958049e",
+      "omit13.npz": "1697cf1785455110e6b1f53af1524839af9eca1ee33d71e8081849b288031476",
+      "omit23.npz": "ad8a4cd8989dc2eea60f81b7671956155ccefe846f6a8208c85f21e63c6f1b70"
+    },
+    "frequency": {
+      "group0/frequency.npz": "84e967118d3ed71c8adf4726adc501367c88b992e1e4bf9eea8f4aeb47275d85",
+      "group1/frequency.npz": "42af3da79b71b61f72795475194cacc310ac27b9a64f310f29c4419c8ec3e763",
+      "group2/frequency.npz": "a924bbe11db7ad19b5c77aa0c8648c35fe44b56d2f0348e9e70eea68101f16f7",
+      "group3/frequency.npz": "a406426d6523c0434bea44a46e3800927c9501f7517d98c967963ef1c215825f",
+      "manifest.json": "0dc86adb0dcb26bb3340ea3c2ca7bdac29e0e238993bef03c75cbcb3b637707f"
+    },
+    "guards": {
+      "guards.json": "eb4b2a81a12782f12a7948a621c029e7260561187fbee41cf8b7b72a318f3775",
+      "mean.npz": "7147fe20ad520b2c7e5a02085c9c1b4255bb25921f05b16a5f0a5a6f5f5de446"
+    },
+    "models": {
+      "group0/assigned.txt": "4ee2eea18278245108dcd382887c759a014b9f6350a3a2c32b76a5dfb4433e50",
+      "group0/count.txt": "5322631b1000198720a5b71e93705e9279f874504f4ce51d267fdae01f86f7c5",
+      "group0/rate.txt": "bf824c55fa22cffc90456cf8fac6afb47a28d6faffda89f9de43c29f4eced91e",
+      "group0/rotated.txt": "42001a46986845c19ca37428eeb4a5b5452221f692b8f34c525cc1fcd45853e5",
+      "group1/assigned.txt": "ab29ae127b898c07bb02e0de4f16721f21407898489cbc90a863e333d9ca4d88",
+      "group1/count.txt": "b7f5e46cd40509c3dcc24ddedb92e514e16215a77d580c4bb8798ac9dd14af2d",
+      "group1/rate.txt": "83fd65367d56bcb9bdbd6f4c9a6780419561306acc209c1bcb6a8fe759d6eae8",
+      "group1/rotated.txt": "6b94aa6bf3e8a2a5a68e5fb647e907de64572af2f6ed358546afb55cc7af43ed",
+      "group2/assigned.txt": "1a258711bcab8530645e7e6c2f058b4e1303023b702a9bc09adb449ddfb1511e",
+      "group2/count.txt": "169d669e2fab8317e98c37d19e72ca40c124c70e54a72cd4492b2c4265648752",
+      "group2/rate.txt": "12f0b38780061febc2741c4100ac82341f959776b79fb85a6bc211b0896544b1",
+      "group2/rotated.txt": "03f65f4cf4ef09640ef3388d742bd39186251f028c75605ab56bd30a3a9f8527",
+      "group3/assigned.txt": "0b6b5c57dee4f3bfd67a75dd6ee49ed87aa472c6c87ae780a3bf6102400ede03",
+      "group3/count.txt": "986861d4734a747aaff6de43b0a010f89cefd0087f05a75004beb14fa9c0296c",
+      "group3/rate.txt": "59bc9666fceb818b6bf74331c4fab8876dc8fbb1e19af6102951f14a54ebf7c5",
+      "group3/rotated.txt": "0de653f23bf91154b3d8271b4be3599a785780ec861192df52c82d0a5efb8244",
+      "manifest.json": "be645ce502f6a9c655c14a40d7c724944f4228001954678f1bc2845e73362d90"
+    }
+  }
+}

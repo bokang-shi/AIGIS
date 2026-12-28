@@ -57,6 +57,10 @@ Call `compare(start, axis, graph, fp, fitted, dense=scores)` with the original t
 
 [ballot_score20.py](ballot_score20.py) provides rank truncation, measured preference, paired component intervals and changes in nominations on an authorized scoring panel. Its panel object supplies counts of all known active and weak measurements by molecule, a component ID per molecule and `flags(order)` returning two Boolean matrices identifying displayed active and weak targets. Keep this assessment separate from fitting and issue predictions before opening responses. The [aggregate record](LIBRARY_EVIDENCE.md) describes interpretation and limitations.
 
+## Reconstruction check
+
+The portable training code reproduced the signed feature, outcome and weight arrays for each of the eight original fits. The four shared-report fits contained 7,915,536 training edges in total. The four chemistry-only fits contained 1,978,776. These totals count repeated training examples under different layouts and omissions. Every reconstructed tree and every in-sample prediction matched the corresponding original estimator. This checks the implementation independently of the separate held-role assessment. The training source digest is `723fbb8e02dbb55a01e35b168f35d258795c58d7a6709a98a9a142aec7b1ad0e`, and the verification ledger digest is `ed5f8a2f824dd97b3a616335596830da4c09b2b748e42e7f3d28c32df979f92f`.
+
 ## Lightweight tests
 
 Run `python -B test_pair_training.py` and `python -B test_supplied_controls.py` in this directory. These checks cover omitted rows, crossed components, label semantics, inadmissible or duplicate voters, rank-only and dense arithmetic, ties and unchanged fallbacks. They use deterministic synthetic examples and require no molecular data or private weights.

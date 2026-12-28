@@ -142,6 +142,10 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
     action = "shared_reports" if effective else "individual_protein"
     if req.objective == "selective":
         action = "historical_neighbours"
+    if stamp.get("procedure") == "candidate-v2":
+        action = "residual_relay" if effective else "molecular_residual"
+    if stamp.get("procedure") == "candidate-kernel":
+        action = "kernel_relay" if effective else "kernel_residual"
     rows = []
     for key, order in zip(issued.ids, orders, strict=True):
         rows.append(dict(query_id=key, identity_alert=False, applied=action,
@@ -159,12 +163,21 @@ def deliver_rows(req, positions, orders, names, stamp, scorer=None):
     return result
 
 
-def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
+def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None,
+            candidate_config=None, kernel=False):
     """One fresh private worker. No caller-provided identity mask or receptor nominations."""
     import numpy as np
     from threadpoolctl import threadpool_limits
 
     check_profile(request)
+    if type(kernel) is not bool or (kernel and candidate_config is not None):
+        raise ValueError("Choose one molecular calibration.")
+    enhanced = candidate_config is not None or kernel
+    if enhanced:
+        from . import candidate
+        if request.objective != "balanced" or type(threads) is not int or not 1 <= threads <= 20:
+            raise ValueError("Candidate requires balanced ordering and one to twenty CPU threads.")
+        paths = candidate.kernel_paths(os.environ["XX"]) if kernel else candidate.bindings(candidate_config)
     if type(threads) is not int or not 1 <= threads <= 32:
         raise ValueError("Invalid worker thread count.")
     if type(batch) is not int or not 1 <= batch <= 48:
@@ -185,6 +198,8 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
         fp = molecule.generator.chemistry(list(request.smiles))
         raw, neutral = app.origin.aliases.keys(request.smiles, fp)
         approved = clearance(raw, neutral, fp, history())
+        if enhanced:
+            approved = candidate.screening(root, raw, neutral, fp, approved)
         f = molecule.offer(fp, raw, neutral, approved, role="mean", batch=batch)
         if (f.use & ~approved).any() or not np.array_equal(f.positions, np.flatnonzero(f.use)):
             raise ValueError("Invalid identity decisions.")
@@ -200,7 +215,10 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
                 chosen = f.axis[idx]
                 np.testing.assert_array_equal(chosen[:, :3], order[:, :3])
                 order = chosen
-            if joint:
+            if enhanced:
+                order, voters = candidate.apply(f, library if joint else None, paths, threads, order,
+                                                kernel=kernel)
+            elif joint:
                 comparison = library.apply(f)
                 np.testing.assert_array_equal(comparison.orders["molecular"], order)
                 order, voters = comparison.orders["reports"], int(comparison.voters)
@@ -210,6 +228,13 @@ def predict(request: Request, path: Path, *, threads=2, batch=16, scorer=None):
                     approved=len(f.positions), procedure="direct-protein-v1")
     if request.objective == "selective":
         evidence.update(procedure="direct-selective-v1", search=audit)
+    if enhanced:
+        evidence.update(procedure="candidate-v2", calibration=candidate.CALIBRATOR,
+                        training_screen=candidate.TRAINING,
+                        relay=candidate.CALIBRATED_RELAY if joint else None)
+    if kernel:
+        evidence.update(procedure="candidate-kernel", calibration=candidate.KERNEL_MODEL,
+                        support=candidate.KERNEL_INDEX)
     return deliver_rows(request, f.positions, order, names, evidence, scorer)
 
 
@@ -225,11 +250,17 @@ def main():
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--response-python")
     parser.add_argument("--response-config", type=Path)
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--candidate-config", type=Path,
+                        help="Private compressed molecular model. Requires balanced ordering.")
+    choice.add_argument("--kernel-candidate", action="store_true",
+                        help="Private molecular kernel model. Requires balanced ordering.")
     args = parser.parse_args()
     request = DirectRequest.parse(checked_json(args.request.read_bytes()))
     check_profile(request)
     worker = ResponseWorker(args.response_python, args.response_config) if request.response else None
-    result = predict(request, args.mapping, threads=args.threads, batch=args.batch, scorer=worker)
+    result = predict(request, args.mapping, threads=args.threads, batch=args.batch, scorer=worker,
+                     candidate_config=args.candidate_config, kernel=args.kernel_candidate)
     deliver(args.output, result)
 
 

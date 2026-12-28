@@ -1,0 +1,37 @@
+{
+ "aliases": 14,
+ "checks": {
+  "duplicate": {
+   "margins": 12096,
+   "positions": 1960,
+   "rows": 28
+  },
+  "one": {
+   "margins": 432,
+   "positions": 70,
+   "rows": 1
+  },
+  "reverse": {
+   "margins": 6048,
+   "positions": 980,
+   "rows": 14
+  }
+ },
+ "comparison": "27331c99b87ba94c4eb9429d1f2468c582a3accf3a83046076e35db3fc54bc9c",
+ "examples": 22,
+ "fresh": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+ "guard": "df8de52637cc31a5f8e6856935610132acdd1aa9fbdb58923157e99e72cb0be0",
+ "held": 16,
+ "labels": false,
+ "matched": 10080,
+ "peak_mib": 2618,
+ "refused": 16,
+ "runtime": 85.19365523383021,
+ "script": "a75b878cfa01d057dea3c572934f240948e8c8cf47d64f8073ebe7dc1d30b34f",
+ "seals": "d0ed79426ac56d78e074946d018c25c5eb8aefb5ebb3d32eace60d7f61a4d11e",
+ "service": "072d38cc281782ea2740f5bf396e4e37b28f38b298f38bc81f911588101a21d1",
+ "setup_and_fresh": 32.748965322971344,
+ "source": "e296372a90ddca031797eb800895bd14387d4ecf704e1969ae6e0bfe6f440157",
+ "unique": 12,
+ "weights": "be645ce502f6a9c655c14a40d7c724944f4228001954678f1bc2845e73362d90"
+}
