@@ -1,0 +1,20 @@
+{
+  "archive": "8e463bbec1ae014829d6aeb9bfb588ca80e34bcb5629617312802ba5ace7f507",
+  "summary": {
+    "Loss": 23,
+    "Tie": 9,
+    "Win": 448
+  },
+  "tables": {
+    "direct": {
+      "export_sha256": "b49eba1ab0108c1af77f74eeb011e3f22b57364e9a899159a5f20de73633de4a",
+      "records": 480,
+      "source_sha256": "49e7adf14bd02e5bd426334032825fc159af7d7e7880f54130a57439e447751e"
+    },
+    "literature": {
+      "export_sha256": "d067baf76bb017f945b08cb15bff203df53195e186ee7966e5222a8b906b8e12",
+      "records": 12,
+      "source_sha256": "6502c2378b6c0e561105a715cb5a0cad60ebfa51a49eec0fdaba2b13f25e8513"
+    }
+  }
+}

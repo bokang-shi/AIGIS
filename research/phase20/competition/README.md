@@ -49,3 +49,5 @@ python -B aggregate.py "$XX_OUT/competition" "$XX_OUT/tables"
 ```
 
 The first and repeat studies use distinct directories. To regenerate tables from the signed outputs alone, run just the last command with a new destination. The scripts keep source hashes, model states and row-level forecasts outside the repository. Hardware and library differences may affect retraining. The aggregate tables describe the archived jobs.
+
+For the 23 historical deficits and the preserved December 23 register, see the [cross-benchmark record](RECORD.md).
