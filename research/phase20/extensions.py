@@ -147,7 +147,7 @@ def alternative(session, packet, orders, threads: int, build: str) -> Decision:
                     tail_changed=int((order != leader).any(axis=1).sum()))
     return Decision(order, use, metadata)
 
-def adaptive(session, packet, orders, threads: int):
+def adaptive(session, packet, orders, threads: int, *, stability: bool = False):
     """Rank one complete library. The union guard also controls response disclosure."""
     import numpy as np
     from threadpoolctl import threadpool_limits
@@ -162,7 +162,8 @@ def adaptive(session, packet, orders, threads: int):
     sys.path.insert(0, str(modules))
     supply = importlib.import_module("supply20")
     with threadpool_limits(1, user_api="blas"):
-        result = supply.Joint(session).apply(packet, orders)
+        worker = supply.Joint(session)
+        result = worker.apply(packet, orders)
     if result.mode not in ("molecular", "protected", "vote") or len(result.display) != len(packet.fp):
         raise ValueError("Missing or unknown library decision.")
     if (np.any(result.eligible & packet.blocked) or np.any(result.active & ~result.eligible)
@@ -174,7 +175,45 @@ def adaptive(session, packet, orders, threads: int):
     metadata = dict(source=JOINT_SOURCE, worker=JOINT_WORKER, build="adaptive", mode=result.mode,
                     eligible=int(result.eligible.sum()), active=int(result.active.sum()),
                     unique_voters=int(result.representatives), close_fraction=float(result.coverage))
-    return result, metadata
+    messages = None
+    if stability:
+        from .joint import stability20, stability_live20
+        unchanged = result.order.copy()
+        with threadpool_limits(1, user_api="blas"):
+            messages = stability_live20.check(supply, worker, packet, orders, result).messages
+        np.testing.assert_array_equal(result.order, unchanged)
+        metadata["stability"] = dict(
+            checks=stability20.REPEATS, minimum_voters=stability20.PARTS * 2,
+            engine=digest(Path(stability20.__file__).read_bytes()),
+            adapter=digest(Path(stability_live20.__file__).read_bytes()),
+            use="Sensitivity to removing peers. The original ranking is unchanged.")
+    return result, metadata, messages
+
+
+def describe_stability(rows, messages):
+    """Put the same descriptive audit on the query and first exported target."""
+    if not isinstance(messages, list) or len(messages) != len(rows):
+        raise ValueError("One stability result per input is required.")
+    for row, item in zip(rows, messages, strict=True):
+        status = item["status"]
+        if status not in ("blocked", "too_few", "changed", "unchanged"):
+            raise ValueError("Unknown stability status.")
+        if row["identity_alert"] != (status == "blocked"):
+            raise ValueError("Stability status disagrees with the identity check.")
+        n = item["retained"]
+        values = [item[k] for k in ("leader_changes", "membership_changes", "order_changes")]
+        if type(n) is not int or n != (0 if status in ("blocked", "too_few") else 8):
+            raise ValueError("Invalid number of partial libraries.")
+        if not n:
+            if any(v is not None for v in values):
+                raise ValueError("An unavailable stability check cannot have counts.")
+        elif (any(type(v) is not int or not 0 <= v <= n for v in values)
+              or max(values[:2]) > values[2] or bool(values[0]) != (status == "changed")):
+            raise ValueError("Inconsistent stability counts.")
+        if not isinstance(item["message"], str) or not item["message"]:
+            raise ValueError("Missing stability description.")
+        row["evidence"]["library_stability"] = dict(item)
+        row["targets"][0]["evidence"]["library_stability"] = dict(item)
 
 
 def describe_library(rows, result):

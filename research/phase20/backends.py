@@ -11,7 +11,8 @@ import uuid
 
 from .interface import Request, JOINT, checked_json, digest, write_new
 from . import reviewed, extensions, priority
-from .runtime import (ACQUISITION, ACQUISITION_MANIFEST, POPULATION_ENGINES,
+from .runtime import (ACQUISITION_ENGINES, ACQUISITION_MANIFEST, ISOLATED, ISOLATED_MANIFEST,
+                      POPULATION_ENGINES,
                       POPULATION_MANIFEST, acquisition, population)
 
 
@@ -155,14 +156,16 @@ def established_rows(req: Request, rows: list[dict], policy: str) -> list[dict]:
 
 def run_established(req: Request, folder: Path, receipt_sha256: str, threads: int,
                     *, runtime: Path, engine: str = "batch", ranking: str = "registered",
-                    lead_priority: bool = False):
+                    lead_priority: bool = False, library_stability: bool = False):
     return established_profiles([req], folder, receipt_sha256, threads, runtime=runtime,
-                                engine=engine, rankings=[ranking], lead_priority=lead_priority)[0]
+                                engine=engine, rankings=[ranking], lead_priority=lead_priority,
+                                library_stability=library_stability)[0]
 
 
 def established_profiles(requests: list[Request], folder: Path, receipt_sha256: str,
                          threads: int, *, runtime: Path, engine: str = "batch",
-                         rankings: list[str] | None = None, lead_priority: bool = False):
+                         rankings: list[str] | None = None, lead_priority: bool = False,
+                         library_stability: bool = False):
     """For a private comparison, compute the molecular and ranking passes just once."""
     if not requests:
         raise ValueError("Missing request.")
@@ -175,6 +178,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         extensions.allowed(item, rule)
         if lead_priority and item.route == "recovery":
             priority.available(item)
+    if library_stability and "adaptive" not in rankings:
+        raise ValueError("Library stability requires the adaptive Joint Prediction build.")
     if lead_priority and not any(r.route == "recovery" for r in requests):
         raise ValueError("No recovery profile for lead priority.")
     if any(other.ids != req.ids or other.smiles != req.smiles or other.coverage != req.coverage
@@ -184,7 +189,7 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         raise ValueError("Wrong target axis.")
     _, signature, _ = encoder(engine)
     corrected = engine in POPULATION_ENGINES
-    full = engine == ACQUISITION
+    full = engine in ACQUISITION_ENGINES
     projected = full or engine in ("projected", "population-projected")
     singleton = corrected or engine in ("projected", "singleton")
     if corrected:
@@ -207,7 +212,7 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     check_release(runtime / "contract20.py", CONTRACT)
     more = ()
     if full:
-        extension = acquisition()
+        extension = acquisition(engine)
         for name, item in extension["native"].items():
             check_release(runtime / name, item["sha256"])
         for key in ("AIGIS_NATIVE_REFERENCE", "AIGIS_NATIVE_PRIOR"):
@@ -224,11 +229,13 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     if corrected:
         module = release["projected" if projected else "standard"]
     if full:
-        module = "acquisition_live20"
+        module = extension["session"].split(".")[0]
     service = importlib.import_module(module)
     if corrected and (service.POPULATION != "expert448" or service.ALGORITHM != release["algorithm"]):
         raise RuntimeError("Unknown molecular calculation.")
     expected_method = "reconstructed-acquisition-complete" if full else "cpu-scalar-view-support-v1"
+    if engine == ISOLATED:
+        expected_method = "acquisition-isolated-chemistry"
     if projected and service.CPU_METHOD != expected_method:
         raise RuntimeError("Unexpected CPU projection method.")
     contract = sys.modules["contract20"]
@@ -254,7 +261,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     changes = {key: extensions.alternative(session, packet, orders, threads, key)
                for key in extensions.INDIVIDUAL if key in rankings}
     if "adaptive" in rankings:
-        library, vote = extensions.adaptive(session, packet, orders, threads)
+        library, vote, sensitivity = extensions.adaptive(session, packet, orders, threads,
+                                                         stability=library_stability)
     for item, rule in zip(requests, rankings, strict=True):
         if rule in changes:
             change = changes[rule]
@@ -284,9 +292,14 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         if full:
             stamp.update(acquisition=ACQUISITION_MANIFEST,
                          acquisition_service=extension["native"]["acquisition_live20.py"]["sha256"])
+        if engine == ISOLATED:
+            stamp.update(isolation=ISOLATED_MANIFEST,
+                         isolation_service=extension["native"]["acquisition_fields20.py"]["sha256"])
         if rule == "adaptive":
             stamp["ranking"] = vote
             extensions.describe_library(rows, library)
+            if library_stability:
+                extensions.describe_stability(rows, sensitivity)
         if rule in changes:
             stamp["ranking"] = change.metadata
             extensions.describe_individual(rows, change)

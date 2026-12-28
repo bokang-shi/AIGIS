@@ -1,0 +1,28 @@
+{
+  "input": "Use the same molecular packet and verified installation as acquisition-projected.",
+  "method": "acquisition-isolated-chemistry",
+  "native": {
+    "acquisition_fields20.py": {
+      "archived_source": "c8ff83279399a02c467976228e0c139a0cd5d01281aa8bd846ef65fc6b6a450b",
+      "bytes": 2287,
+      "sha256": "51ccfd5467d6cfe1927994b2c6cc3f12ac393dc0ee8d1553c2c1b55826fe67d7",
+      "terminal_lfs": 2
+    },
+    "acquisition_reader20.py": {
+      "archived_source": "3c45075f5faa87bef1c47c04fdc4aae506ad03af4efd17622a827694952f61fa",
+      "bytes": 1752,
+      "sha256": "cf42bdd17db989f4b0208c76b2b7ba49cbd4ed87cdbf1b26e8620c35126e0f1b",
+      "terminal_lfs": 1
+    },
+    "witness_partition20.py": {
+      "archived_source": "d481c144eb374efbc690f7ab96bcb5a7624d02b4863525222770ad6763b0d7fd",
+      "bytes": 2336,
+      "sha256": "d481c144eb374efbc690f7ab96bcb5a7624d02b4863525222770ad6763b0d7fd",
+      "terminal_lfs": 1
+    }
+  },
+  "parent": "f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f",
+  "purpose": "Apply individual reader, study and finite chemistry operations. Retain shared history and the complete supplied library for Joint Prediction.",
+  "service": "acquisition_fields20",
+  "source_change": "Adjust two module checksums transitively to recognise the packaged acquisition code. The archived sources have their original checksums."
+}

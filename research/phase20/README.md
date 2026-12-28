@@ -17,6 +17,8 @@ The [frozen six-stage architecture](../../docs/architecture.md) is unchanged. Th
 | 5 | Pharmacological refinement and selectivity | Preserve each installed retrieval policy. The separately requested response model may describe nominated pairs but cannot replace the ranking. |
 | 6 | Ranked protein-target output | Verify ten unique accessions, row order, model origin and response availability. Emit JSON and TSV with a completion receipt. |
 
+For a repeatability check on the established catalogue, see [isolated computation](ESTABLISHED.md#isolating-three-batch-sensitive-calculations) and the [optional library sensitivity check](ESTABLISHED.md#optional-library-sensitivity). Both are explicit operator choices. The sensitivity check leaves the ranking unchanged.
+
 ## Supported operating points
 
 | Coverage | Strategy | Objective | Internal selection |

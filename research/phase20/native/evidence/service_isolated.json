@@ -1,0 +1,275 @@
+{
+  "about": "Private integration check on 22 submitted entries using the same authenticated molecular packet. No outcome evaluation.",
+  "checks": [
+    {
+      "engine": "acquisition-projected",
+      "harness_sha256": "f774b97b482d0bbd022f0e8f9815f378c778313844ca6010029f9202cd556804",
+      "profiles": {
+        "adaptive": {
+          "exports_sha256": {
+            "predictions.json": "32378a3a059408b2e1f18b2e5ff93d5b02858b7ef5dd2cc3a99233917e9f7f47",
+            "targets.tsv": "29a7d57e2b4a0aaa4cea344b68ef80d58b7d2e15cbd2b794e8db47e349c10c02"
+          },
+          "input_entries": 22,
+          "record_sha256": "af808a0ff400bee403705c01116416fb10f60a99af63224317160bf37d5801fb",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        },
+        "agreement": {
+          "exports_sha256": {
+            "predictions.json": "0795223d26613c06f5c230be1aae3c79fdb61e50b57661be4e4bc893409d6fb3",
+            "targets.tsv": "42d6c5c16c2ff09656c8bddd3918da594ddccb0f2828d9e5f74200b707f613a7"
+          },
+          "input_entries": 22,
+          "record_sha256": "ec54f49d2f8cc49870762debdddd69a85045d6a196d11bae1aef62deb94e76a0",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        },
+        "balanced": {
+          "exports_sha256": {
+            "predictions.json": "7a26c24ca7c3db62ebfa1c2483f2b1df870bc2891cd7ed912e77f8ce96721794",
+            "targets.tsv": "44f2c764693567707077f00c104c5326bce648bccdce30b35cc66f2fa8e58903"
+          },
+          "input_entries": 22,
+          "record_sha256": "06511ec42879bdc2c1a64b4d02f6b6ae9550d6aa7aba2c258a249de8197e5136",
+          "responses": {
+            "available": 220
+          }
+        },
+        "joint": {
+          "exports_sha256": {
+            "predictions.json": "24642bd869f506fd49a8fc8c4de98fc4bea8a8faf1b42e075399fd9923c7776a",
+            "targets.tsv": "10a8a5db873ebc2d18094331667b1d7b2ebcb448dc616254e12fbb5aea44bbfc"
+          },
+          "input_entries": 22,
+          "record_sha256": "e9952fa07b6a2c23d96bdef6f3d5ca2bd25653b0278b1eb4a7cbc38252bc82a2",
+          "responses": {
+            "available": 220
+          }
+        },
+        "recovery": {
+          "exports_sha256": {
+            "predictions.json": "4241a7a2fdf4f2781c99374614932bc4b6837fdf5cc57574f76cda4e018487eb",
+            "targets.tsv": "a0b91c08133f64f89a6daf50d2fbda6e3e1e09910183612275eff036fdae36b8"
+          },
+          "input_entries": 22,
+          "record_sha256": "bf72bdd219e96fa865a8d6da30679a2eec828d3a584e0aaa76286f59db474531",
+          "responses": {
+            "available": 220
+          }
+        },
+        "reporting": {
+          "exports_sha256": {
+            "predictions.json": "30f65b621eae71533f14c1dd0a91d1dbc0a90a631958fb2485a220d8d9dd0cdd",
+            "targets.tsv": "560c515bd7480fd422e645b07a8acfed0f7c0c9dedb7236dd3bdaee23aafc166"
+          },
+          "input_entries": 22,
+          "record_sha256": "04d0efe11ba9c8e4f73e1eb6d0d17fb32c12faea0f3f47a0616ba7f748b3662d",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        }
+      },
+      "receipt_sha256": "0e328b16a2cb129016f629df3281fd10e62ba4f44086fd8a3e20e279ab49485d",
+      "seconds": 383.33,
+      "sensitivity": false,
+      "sources": 52,
+      "worker_sha256": "0b8978e375d08c06d675e219d8bad302a807716626dcedc3ce7fa53bf6b66f6d"
+    },
+    {
+      "agreement": {
+        "available_response_absolute_tolerance": 1e-05,
+        "positions": 1320,
+        "ranks_and_accessions_equal": true,
+        "response_status_equal": true
+      },
+      "compared_against": "0e328b16a2cb129016f629df3281fd10e62ba4f44086fd8a3e20e279ab49485d",
+      "engine": "acquisition-projected",
+      "harness_sha256": "8efe637f1446fb59ebedccb92a5fd80359f8742107abf6b78aaaec99fd111f20",
+      "profiles": {
+        "adaptive": {
+          "adapter": "866ebdc02b24108a129a8b36a3d484dec2826dfbd0a49b92de85603932324697",
+          "engine": "9a791b37e520768126b48b54ac30ef64f3a63cdc86d98356a49f67fe67a9cd07",
+          "exports_sha256": {
+            "predictions.json": "9b939521af975410f8933776b1610d2037338a3339f9f9857ac3257897c42200",
+            "targets.tsv": "9e62de4ec2f37312b2aca36fdc6e56b327322319330637484838b2ba8fe5f4d2"
+          },
+          "input_entries": 22,
+          "record_sha256": "489c0f053e986e60a2bbd394ee72aca8ecbcd7ace46b4dfeb408db16086fdd16",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          },
+          "sensitivity": {
+            "blocked": 8,
+            "changed": 1,
+            "unchanged": 13
+          },
+          "voter_count": 12
+        },
+        "agreement": {
+          "exports_sha256": {
+            "predictions.json": "0795223d26613c06f5c230be1aae3c79fdb61e50b57661be4e4bc893409d6fb3",
+            "targets.tsv": "42d6c5c16c2ff09656c8bddd3918da594ddccb0f2828d9e5f74200b707f613a7"
+          },
+          "input_entries": 22,
+          "record_sha256": "ec54f49d2f8cc49870762debdddd69a85045d6a196d11bae1aef62deb94e76a0",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        },
+        "balanced": {
+          "exports_sha256": {
+            "predictions.json": "7a26c24ca7c3db62ebfa1c2483f2b1df870bc2891cd7ed912e77f8ce96721794",
+            "targets.tsv": "44f2c764693567707077f00c104c5326bce648bccdce30b35cc66f2fa8e58903"
+          },
+          "input_entries": 22,
+          "record_sha256": "06511ec42879bdc2c1a64b4d02f6b6ae9550d6aa7aba2c258a249de8197e5136",
+          "responses": {
+            "available": 220
+          }
+        },
+        "joint": {
+          "exports_sha256": {
+            "predictions.json": "24642bd869f506fd49a8fc8c4de98fc4bea8a8faf1b42e075399fd9923c7776a",
+            "targets.tsv": "10a8a5db873ebc2d18094331667b1d7b2ebcb448dc616254e12fbb5aea44bbfc"
+          },
+          "input_entries": 22,
+          "record_sha256": "e9952fa07b6a2c23d96bdef6f3d5ca2bd25653b0278b1eb4a7cbc38252bc82a2",
+          "responses": {
+            "available": 220
+          }
+        },
+        "recovery": {
+          "exports_sha256": {
+            "predictions.json": "4241a7a2fdf4f2781c99374614932bc4b6837fdf5cc57574f76cda4e018487eb",
+            "targets.tsv": "a0b91c08133f64f89a6daf50d2fbda6e3e1e09910183612275eff036fdae36b8"
+          },
+          "input_entries": 22,
+          "record_sha256": "bf72bdd219e96fa865a8d6da30679a2eec828d3a584e0aaa76286f59db474531",
+          "responses": {
+            "available": 220
+          }
+        },
+        "reporting": {
+          "exports_sha256": {
+            "predictions.json": "30f65b621eae71533f14c1dd0a91d1dbc0a90a631958fb2485a220d8d9dd0cdd",
+            "targets.tsv": "560c515bd7480fd422e645b07a8acfed0f7c0c9dedb7236dd3bdaee23aafc166"
+          },
+          "input_entries": 22,
+          "record_sha256": "04d0efe11ba9c8e4f73e1eb6d0d17fb32c12faea0f3f47a0616ba7f748b3662d",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        }
+      },
+      "receipt_sha256": "78bc37106f6f56ecfb2d28d20c663e2383acc3e710812e5320bba8dc329f9e23",
+      "seconds": 484.715,
+      "sensitivity": true,
+      "sources": 54,
+      "worker_sha256": "0b8978e375d08c06d675e219d8bad302a807716626dcedc3ce7fa53bf6b66f6d"
+    },
+    {
+      "agreement": {
+        "available_response_absolute_tolerance": 1e-05,
+        "positions": 1320,
+        "ranks_and_accessions_equal": true,
+        "response_status_equal": true
+      },
+      "compared_against": "0e328b16a2cb129016f629df3281fd10e62ba4f44086fd8a3e20e279ab49485d",
+      "engine": "acquisition-isolated",
+      "harness_sha256": "4eb001f872f182a36e3b68eb594713332e9a6298605c83f2d5cdf83b847b40df",
+      "profiles": {
+        "adaptive": {
+          "adapter": "866ebdc02b24108a129a8b36a3d484dec2826dfbd0a49b92de85603932324697",
+          "engine": "9a791b37e520768126b48b54ac30ef64f3a63cdc86d98356a49f67fe67a9cd07",
+          "exports_sha256": {
+            "predictions.json": "4fe87dbb5a2e26b9738ec9bcac9c4771be569f8216667d09d5c2797288cd8f71",
+            "targets.tsv": "9e62de4ec2f37312b2aca36fdc6e56b327322319330637484838b2ba8fe5f4d2"
+          },
+          "input_entries": 22,
+          "record_sha256": "d2127b7e58734af75afc1816762279467b18a01eb1afc97cb2553978caff39ff",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          },
+          "sensitivity": {
+            "blocked": 8,
+            "changed": 1,
+            "unchanged": 13
+          },
+          "voter_count": 12
+        },
+        "agreement": {
+          "exports_sha256": {
+            "predictions.json": "967072c028b25a6d326b8dadad7cd25f261c79b0c5722be8a084ad6f39a5aa30",
+            "targets.tsv": "73a8df5fdbd7409c3779d65ae16098cea76f8e97ea02e1827d818423e8bbd65c"
+          },
+          "input_entries": 22,
+          "record_sha256": "68b21ebb443259b98dd04e6aadbad559e2416ceaf58d33e3a74c7592c7e10274",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        },
+        "balanced": {
+          "exports_sha256": {
+            "predictions.json": "356f0e09e78c1da43f38317e6c1fafd6ea9ddb8b1137299e9968e5071144c806",
+            "targets.tsv": "44f2c764693567707077f00c104c5326bce648bccdce30b35cc66f2fa8e58903"
+          },
+          "input_entries": 22,
+          "record_sha256": "87b90bb0e36bf113a5a7e6be44db19ac0b27f0321c16706e51d02c797d73e2ab",
+          "responses": {
+            "available": 220
+          }
+        },
+        "joint": {
+          "exports_sha256": {
+            "predictions.json": "94a6afbec08064bfbd8f17cdb2e22aab693ceab475a6dd7ba7d4e8ace0e5d81e",
+            "targets.tsv": "10a8a5db873ebc2d18094331667b1d7b2ebcb448dc616254e12fbb5aea44bbfc"
+          },
+          "input_entries": 22,
+          "record_sha256": "f2d9e15554e9ea3faa341c9650b8a7350f6ac5ac7314ea5a537f7056d0acb30b",
+          "responses": {
+            "available": 220
+          }
+        },
+        "recovery": {
+          "exports_sha256": {
+            "predictions.json": "68144edd3e880004c1a9887e4de3ecdba698daa5a31c7026fab58e22f94c9a3a",
+            "targets.tsv": "fd322da3926c529daeaba99de86a591ded049f58373b2bfa89fbbef7ed7dd2cb"
+          },
+          "input_entries": 22,
+          "record_sha256": "856eb2f27967267eccb09e5071aa30e990e3d6d1dd1f9fb154fcaa842d45abad",
+          "responses": {
+            "available": 220
+          }
+        },
+        "reporting": {
+          "exports_sha256": {
+            "predictions.json": "6acfc721a9b11174a3cf3425a2a93ca32e68767dbdc5affe3b38050524b71d04",
+            "targets.tsv": "f23ab3f2bf8446dfd861949cf377f14ca7cc2e2f7af09031d1016d02eb1481f3"
+          },
+          "input_entries": 22,
+          "record_sha256": "8436297fa39a156b0ada2025ec2281023662b7a9cc3dbadddffcb59bc2c13b1b",
+          "responses": {
+            "available": 140,
+            "overlap_guard": 80
+          }
+        }
+      },
+      "receipt_sha256": "244a101f39358230c389cfcb30bf0837a99831e5fd751e7da22f12f7868e1f32",
+      "seconds": 691.888,
+      "sensitivity": true,
+      "sources": 58,
+      "worker_sha256": "51ccfd5467d6cfe1927994b2c6cc3f12ac393dc0ee8d1553c2c1b55826fe67d7"
+    }
+  ]
+}

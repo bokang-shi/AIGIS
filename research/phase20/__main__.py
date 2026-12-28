@@ -49,11 +49,13 @@ def parser():
         if op != "prepare":
             unit.add_argument("--molecular-engine", choices=["batch", "singleton", "projected",
                                                              "population", "population-projected",
-                                                             "acquisition-projected"],
+                                                             "acquisition-projected", "acquisition-isolated"],
                               help="Established catalogue only. Use the same choice at both steps.")
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)
         elif op == "predict":
+            unit.add_argument("--library-stability", action="store_true",
+                              help="Recompute adaptive Joint Prediction on partial libraries.")
             unit.add_argument("--lead-priority", action="store_true",
                               help="Include relative research priority for the first recovered target.")
             unit.add_argument("--ranking-build", choices=extensions.OPTIONS, default="registered",
@@ -85,6 +87,8 @@ def execute(args):
             seal = encode_established(req, args.molecular_config, args.output, runtime=runtime, engine=engine)
         return {"molecular_receipt_sha256": seal}
     extensions.allowed(req, args.ranking_build)
+    if args.library_stability and args.ranking_build != "adaptive":
+        raise ValueError("Library stability requires the adaptive Joint Prediction build.")
     if args.lead_priority:
         priority.available(req)
     if req.response != bool(args.response_config):
@@ -103,7 +107,8 @@ def execute(args):
         with installation(engine) as runtime:
             rows, evidence = run_established(req, args.bridge, args.receipt_sha256, args.threads,
                                              runtime=runtime, engine=engine, ranking=args.ranking_build,
-                                             lead_priority=args.lead_priority)
+                                             lead_priority=args.lead_priority,
+                                             library_stability=args.library_stability)
     scorer = None
     if req.response:
         import torch

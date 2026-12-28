@@ -169,7 +169,7 @@ class Contract(unittest.TestCase):
     def test_population_worker_layout(self):
         from .__main__ import parser
         from .backends import encoder
-        from .runtime import acquisition, population, ACQUISITION, POPULATION_ENGINES
+        from .runtime import acquisition, population, ACQUISITION_ENGINES, POPULATION_ENGINES
 
         release = population()
         self.assertEqual(release["algorithm"], "proposal-populations-singleton-v1")
@@ -186,8 +186,8 @@ class Contract(unittest.TestCase):
                 for kind in ("native", "independent"):
                     folder = root.parent / kind
                     records = release[kind].copy()
-                    if kind == "native" and engine == ACQUISITION:
-                        records.update(acquisition()[kind])
+                    if kind == "native" and engine in ACQUISITION_ENGINES:
+                        records.update(acquisition(engine)[kind])
                     self.assertEqual({p.name for p in folder.iterdir()}, set(records))
                     for name, record in records.items():
                         file = folder / name
@@ -205,6 +205,23 @@ class Contract(unittest.TestCase):
                 self.assertEqual(encoder(engine)[1], reviewed.sha(root / "population_encode20.py"))
                 self.assertFalse((root / "held20.py").exists())
             self.assertFalse(root.exists())
+
+    def test_acquisition_service_chain(self):
+        from .runtime import ISOLATED, acquisition
+
+        with self.assertRaises(ValueError):
+            acquisition("unregistered")
+        self.assertEqual(acquisition(ISOLATED)["session"], "acquisition_fields20.Session")
+        self.assertEqual(acquisition()["session"], "acquisition_live20.Session")
+        with installation(ISOLATED) as home:
+            for caller, callee, field in (
+                ("acquisition_fields20", "acquisition_reader20", "SOURCE"),
+                ("acquisition_reader20", "acquisition_live20", "SOURCE"),
+                ("acquisition_reader20", "witness_partition20", "READER"),
+            ):
+                source = (home / (caller + ".py")).read_text(encoding="utf8")
+                expected = reviewed.sha(home / (callee + ".py"))
+                self.assertIn(field + "='" + expected + "'", source)
 
     def test_population_worker_rejects_altered_code(self):
         from .runtime import _release_bytes, installation, population

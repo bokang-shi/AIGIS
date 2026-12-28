@@ -12,6 +12,7 @@ The switches in this note are for a trusted operator comparing research builds. 
 | `population` | Rebuild the proposal populations used by the source classifiers and recover their historical tensor dimensions | Width-one CPU inference with the corrected encoder and source checks |
 | `population-projected` | Same corrected molecular encoder as `population` | Group deterministic fingerprint work with the corrected encoder and source checks |
 | `acquisition-projected` | Corrected population encoder with complete admission evidence | Rebuild historical donor, ordinal and finite-reference contrasts before ranking |
+| `acquisition-isolated` | Same molecular encoder and admission model | Isolate neural votes and two batch-sensitive chemistry operations, sharing reference projections |
 
 Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
@@ -96,6 +97,37 @@ The last row agrees on all 54 first targets from the original engineering compar
 The fresh application test instead supplied 22 canonical inputs (20 distinct) to the full-history installation. The six CPU profiles used a single signed molecular packet. All profiles returned ten targets per input, accepted aliases consistently and preserved their output checks. Agreement, reporting and adaptive Joint Prediction each withheld 80 of 220 optional response scores after the combined overlap check. The other three profiles used their own registered eligibility rules. The run took 383.33 seconds for the six profiles together in a 20-core allocation, excluding the upstream molecular encoder. This is a functional check on one small request. It supplies neither a cold-start throughput estimate nor a performance score.
 
 The [aggregate evidence](native/evidence/acquisition.json) can be regenerated using `python native/summarize_checks.py "$HISTORICAL_STAGES" "$SERVICE_VERIFICATION" new.json` from this folder. The script accepts only the two recorded input digests and exports counts, execution time and provenance. Input structures, molecule addresses, model arrays and predicted targets stay private.
+
+### Isolating three batch-sensitive calculations
+
+For an operator testing numerical stability, use `--molecular-engine acquisition-isolated` at both steps. This is build H. It uses the same molecular algorithm and model assets as `acquisition-projected` (F). The [additional manifest](native/isolated.json) records the three source files and their parent. Two checksums embedded in the modules are updated transitively for the packaged sources. The installer restores the tested bytes and rejects a mismatched dependency. Both routes require an authentic molecular packet computed from the submitted structures.
+
+A direct comparison on 22 entries localized residual numeric differences to a neural reader and two historical calculations. H evaluates the reader, study-neighbour lookup and finite-reference scoring one molecule at a time. It continues to share the reference bank and grouped fingerprint projections. Joint Prediction still sees the supplied library. In particular, processing a molecule alone is a different Joint Prediction request.
+
+The [private integration receipts](native/evidence/service_isolated.json) cover one signed molecular packet consumed by six CPU profiles. In the two subsequent runs the harness checked every exported rank and protein accession against F, the response status, and all available margins within 0.00001.
+
+| CPU service | Profiles × entries | Ranked positions checked | Elapsed seconds |
+| --- | ---: | ---: | ---: |
+| F, original reference | 6 × 22 | 1,320 reference | 383.33 |
+| F, including sensitivity | 6 × 22 | 1,320 identical | 484.71 |
+| H, including sensitivity | 6 × 22 | 1,320 identical | 691.89 |
+
+These elapsed times include the verification harness and profile comparisons. They exclude the earlier encoding pass. The runs had different host conditions and provide no controlled throughput estimate. The comparison is to fresh F on this packet. Agreement with the historical research archive and with other GPU calculations requires separate checks.
+
+### Optional library sensitivity
+
+Use `--library-stability` only with `--ranking-build adaptive` for established Joint Prediction. The existing inference policy first produces the full ranking. The [adapter](joint/stability_live20.py) then reuses molecular evidence and recomputes library votes ten times, each time leaving out a block of distinct eligible compounds. One five-way partition uses a stable hash and the other uses fingerprint geometry. Repeated inputs and connected aliases stay together. A distinct molecule remains present on eight trials. The check never replaces the displayed ranking.
+
+Each result includes `evidence.library_stability` and the same information on the first target, including TSV export. Inspect `leader_changes` to see how often the first choice moved, `membership_changes` for changes to the ten identities and `order_changes` for any positional change. The first-choice status can be `unchanged` even if lower ranks changed.
+
+| Status | Interpretation |
+| --- | --- |
+| `blocked` | Identity safeguards excluded this entry. Counts are unavailable. |
+| `too_few` | Fewer than ten eligible distinct voters. No partial-library analysis. |
+| `changed` | A different protein led in at least one retained trial. |
+| `unchanged` | The original first protein led in all retained trials. |
+
+On the F and H integration packet, 14 entries represented 12 distinct voters and eight entries were blocked. One of the 14 entries changed first choice under omissions. Another molecular engine can produce a different answer. In a separate check using the earlier D engine, 12 of 14 eligible entries changed first choice. For D the cached adapter agreed with direct reduced-library inference on all 112 retained entry comparisons. The [synthetic adapter test](joint/stability_engine_test20.py) also checks identity reconstruction for 136 retained comparisons. These are descriptive sensitivity counts. They cannot quantify the chance of experimental activity or the accuracy of a prediction.
 
 ## Ranking
 

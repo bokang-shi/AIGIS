@@ -12,7 +12,10 @@ POPULATION_DISTRIBUTION = "6cf16730dec793f05401d06bcdec41be3fab4b3e6696a2e1e18d2
 POPULATION_MANIFEST = "c043b967ff2ccbc2a7a1efd7d7f9add4710ce4e315551118e0fb74e1b31de1d3"
 ACQUISITION = "acquisition-projected"
 ACQUISITION_MANIFEST = "f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f"
-POPULATION_ENGINES = ("population", "population-projected", ACQUISITION)
+ISOLATED = "acquisition-isolated"
+ISOLATED_MANIFEST = "d424cf57ec592cf299496f7cd221524ae87097713e557a994e7dea90f4a9f360"
+ACQUISITION_ENGINES = (ACQUISITION, ISOLATED)
+POPULATION_ENGINES = ("population", "population-projected", *ACQUISITION_ENGINES)
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -27,10 +30,20 @@ def population():
     return _manifest("population.json", POPULATION_MANIFEST)
 
 
-def acquisition():
+def acquisition(engine=ACQUISITION):
     release = _manifest("acquisition.json", ACQUISITION_MANIFEST)
     if release["base_sha256"] != POPULATION_MANIFEST:
         raise ValueError("Reconstruction requires the approved population encoder.")
+    if engine == ISOLATED:
+        revision = _manifest("isolated.json", ISOLATED_MANIFEST)
+        if revision["parent"] != ACQUISITION_MANIFEST:
+            raise ValueError("Mismatched acquisition code.")
+        if release["native"].keys() & revision["native"].keys():
+            raise ValueError("Replacement of a verified acquisition dependency.")
+        release["native"].update(revision["native"])
+        release["session"] = revision["service"] + ".Session"
+    elif engine != ACQUISITION:
+        raise ValueError("Unknown acquisition engine.")
     return release
 
 
@@ -74,8 +87,8 @@ def installation(engine="batch"):
                 content = _release_bytes(original, content, files, release)
             target.parent.mkdir(mode=0o700, exist_ok=True)
             write_new(target, content)
-        if engine == ACQUISITION:
-            extra = acquisition()
+        if engine in ACQUISITION_ENGINES:
+            extra = acquisition(engine)
             for name in extra["native"]:
                 if Path(name).name != name or name in release["native"]:
                     raise ValueError("Unexpected additional module.")
