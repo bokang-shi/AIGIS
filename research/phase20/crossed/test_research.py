@@ -166,17 +166,22 @@ class TestEvidence(TestCase):
             self.assertAlmostEqual(float(value["auroc"]), point, places=6)
             for k in ("receipt", "parent", "forecasts", "paired", "summary"):
                 self.assertRegex(entries[k], r"^[0-9a-f]{64}$")
-        with (ROOT / "paired.tsv").open() as handle:
-            for r in csv.DictReader(handle, delimiter="\t"):
-                left = values[r["study"], r["cohort"], r["method"]]
-                ref = values.get((r["study"], r["cohort"], r["reference"]))
-                if ref is None:
-                    ref = values["compromise_a", r["cohort"], r["reference"]]
-                metric = r["metric"]
-                diff = float(left[metric]) - float(ref[metric])
-                self.assertAlmostEqual(diff, float(r["delta"]), places=8)
-                self.assertLessEqual(float(r["low"]), diff + 1.e-8)
-                self.assertGreaterEqual(float(r["high"]), diff - 1.e-8)
+        comparisons = []
+        for path in ("paired.tsv", "paired_extensions.tsv"):
+            with (ROOT / path).open() as handle:
+                parsed = list(csv.DictReader(handle, delimiter="\t"))
+                self.assertTrue(parsed)
+                comparisons.extend(parsed)
+        for r in comparisons:
+            left = values[r["study"], r["cohort"], r["method"]]
+            ref = values.get((r["study"], r["cohort"], r["reference"]))
+            if ref is None:
+                ref = values["compromise_a", r["cohort"], r["reference"]]
+            metric = r["metric"]
+            diff = float(left[metric]) - float(ref[metric])
+            self.assertAlmostEqual(diff, float(r["delta"]), places=8)
+            self.assertLessEqual(float(r["low"]), diff + 1.e-8)
+            self.assertGreaterEqual(float(r["high"]), diff - 1.e-8)
 
 
 if __name__ == "__main__":

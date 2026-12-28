@@ -1,4 +1,12 @@
 {
+  "annotation_profiles_a/report/bindingdb": {
+    "forecasts": "15d202a447f4e90ed7acbc0d0f1722fbeed10cd09048da173ac7687de56f7b4f",
+    "paired": "01c0acb98046397ffe856cb5bbe3dca1a05a89e6ade162f0d80beed462219808",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "394ec42689005f18e05785ed8a3313644a27347909ec707dbb93826a4fffd64f",
+    "records": 96,
+    "summary": "d67ef2fbb20550b12610f4ccbcdc8848a366363c3351f92088576c7a86132ae2"
+  },
   "coexposure_a/report/bindingdb": {
     "forecasts": "e7aef16a75fdffc4494ecfdc0d4cba334dc2b018618d7daeb30d9275a0a3020d",
     "paired": "9405f283411b66f048b30e8acfb34175f76799c40eb69e484195ab27fd1a221b",
@@ -30,6 +38,14 @@
     "receipt": "0e39e2668409d99f15742d05838be03f4c418eefa63d1e4f42e15cb773ef4f35",
     "records": 0,
     "summary": "64ec32d0f6bb1b5e094bd072798a008b8dc4295fa417887086b52138e31abbba"
+  },
+  "conditioned_a/report/bindingdb": {
+    "forecasts": "fe0d690d4d48e97419eb040119ae8142921d9810950b14f582b1e6ac4cd29829",
+    "paired": "f144a59d6d7e87173845148806f535a4b457a0f588049e5a4e020a3882b59731",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "d4cca375d117fa494bbcd6bc0f06aedcdf6fa0ff2ccb55e2622b87be5e7c444a",
+    "records": 96,
+    "summary": "3297bcc849da177f325b88fa5d022af7289eac58a9d46a01b43de1e9e6f90d5d"
   },
   "examples_a/report/bindingdb": {
     "forecasts": "70fe227808bf1170ba97d536e641783d832596cfe7f6ad503e55c5c3b0ccf97d",

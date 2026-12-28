@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "sa_source19.py": "46a893c71073ef4d603c5204b07e65ce5898f0b8a2ca0d95706762a0f0b9e2ec",
+    "sa_views19.py": "5ba746e58cb0c3527323df8127b03b7c0a14d232d8957b96e365689814cfbc10",
+    "t5_env19.py": "3d13a7a631c34fb25aed3ebc001703f9a916ff7c8273dd9698780196badbbbdd",
+    "t5_source19.py": "2b2ad5e5cf78b7b2a3d3d16434be7b72674c9445bda88646e8f7ed06a1df1d04",
+    "uni_record19.py": "6dff1dcc321fffa279ad909fd4e64227a808a4bfcaa908fcbf23ac30f654c549"
+  },
+  "projection": "inputs/annotation_controls/bindingdb.npz",
+  "projection_bytes": 119417419,
+  "projection_sha256": "0a1006f59d4f7882f411ce05a41a1b276bbe9876207bb736e8b4d10d9a32e859",
+  "receipt": "inputs/annotation_controls/verified.json",
+  "receipt_sha256": "9666be149b53cc2c5d3227bb31166ddbee7584d897ade9288b1554e1dd54faf0",
+  "release_sha256": "48039fbc36ede328c675fccfdd0c52467b8aed656d920da88050a56e25a3a147",
+  "source_release": "releases/48039fbc36ede328/crossed"
+}

@@ -1,6 +1,6 @@
 """Verify selected signed reports before extracting aggregate development results.
 
-Usage: python record.py $XX/crossed output_folder
+Usage: python record.py "$XX/crossed" output_folder --upstream "$ANNOTATION_SOURCE"
 Only whitelisted aggregate fields leave the private runtime.
 """
 import argparse
@@ -14,13 +14,22 @@ HERE = Path(__file__).resolve().parent
 STUDIES = ("series_a", "trails_a", "coexposure_a", "trails_b", "compromise_a",
            "examples_a", "preferences_a", "location_a", "regime_a",
            "regime_location_a", "integration_a", "panel_controls_a",
-           "shape_a", "profile_a", "repeat_profiles_a")
+           "shape_a", "profile_a", "repeat_profiles_a",
+           "annotation_profiles_a", "conditioned_a")
 BINDING_ONLY = {"regime_location_a", "integration_a", "panel_controls_a",
-                "shape_a", "profile_a", "repeat_profiles_a"}
+                "shape_a", "profile_a", "repeat_profiles_a",
+                "annotation_profiles_a", "conditioned_a"}
 MEASURES = ("auroc", "ap", "within_drug", "within_protein")
 COLUMNS = ("n", "positive", *MEASURES, "pairs_drug", "pairs_protein")
 BASELINES = ("reference", "midpoint")
+EXTENSIONS = {"annotation_profiles_a", "conditioned_a"}
 SELECT = {
+    "annotation_profiles_a": ("wide", "replicated", "with_mask", "with_structure", "rotate", "strict",
+                              "mean_control", "real_minus_random", "real_minus_strict", "real_minus_rotated",
+                              "original_control", "averaged", "extension", "combination"),
+    "conditioned_a": ("no_t5", "replicated", "strict", "in_classifier", "in_fp", "in_reassigned",
+                      "in_local", "in_language", "in_graph", "in_conformer", "in_joint", "in_decoy",
+                      "in_pooled", "in_series", "change", "condition", "orientation", "mixed"),
     "shape_a": ("raw_shape", "raw_flat", "add_masked", "add_permuted", "bank_integrated",
                 "add_moved", "add_flat", "add_decoy", "add_displacement", "add_fusion", "add_relocated"),
     "profile_a": ("uncovered_protein", "uncovered_pair", "intact_protein", "masked_protein", "wide",
@@ -62,7 +71,8 @@ def write(path, rows):
         out.writerows(rows)
 
 
-def take(root, dest):
+def take(root, dest, upstream=HERE):
+    private = json.loads((HERE / "annotation_inputs.json").read_bytes())["dependencies"]
     assets = {}
     table = []
     effects = []
@@ -89,7 +99,10 @@ def take(root, dest):
                         raise ValueError("Conflicting source versions")
                     source[name] = code
             for name, code in source.items():
-                if Path(name).name != name or digest(HERE / name) != code:
+                where = upstream if name in private else HERE
+                if name in private and private[name] != code:
+                    raise ValueError("Control dependency differs from the registered source")
+                if Path(name).name != name or digest(where / name) != code:
                     raise ValueError(f"Changed study source {name}")
             key = f"{study}/report/{tag}"
             assets[key] = {
@@ -137,7 +150,8 @@ def take(root, dest):
                                         high=b, positive_allocations=int(r[m+"_positive"])))
     dest.mkdir(parents=True, exist_ok=False)
     write(dest / "estimates.tsv", table)
-    write(dest / "paired.tsv", effects)
+    write(dest / "paired.tsv", [r for r in effects if r["study"] not in EXTENSIONS])
+    write(dest / "paired_extensions.tsv", [r for r in effects if r["study"] in EXTENSIONS])
     (dest / "receipts.json").write_text(json.dumps(assets, sort_keys=True, indent=2) + "\n",
                                         encoding="utf-8", newline="\n")
 
@@ -146,5 +160,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--upstream", type=Path, default=HERE, help="Private annotation source directory")
     args = parser.parse_args()
-    take(args.root, args.dest)
+    take(args.root, args.dest, args.upstream)
