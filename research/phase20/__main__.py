@@ -46,7 +46,8 @@ def parser():
         unit.add_argument("output", type=Path, help="new private directory")
         unit.add_argument("--chemistry-python", help="trusted Python executable with RDKit")
         if op != "prepare":
-            unit.add_argument("--molecular-engine", choices=["batch", "singleton", "projected"],
+            unit.add_argument("--molecular-engine", choices=["batch", "singleton", "projected",
+                                                             "population", "population-projected"],
                               help="Established catalogue only. Use the same choice at both steps.")
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)
@@ -76,7 +77,7 @@ def execute(args):
         raise ValueError("This molecular engine is only for the established catalogue.")
     engine = args.molecular_engine or "batch"
     if args.operation == "encode":
-        with installation() as runtime:
+        with installation(engine) as runtime:
             seal = encode_established(req, args.molecular_config, args.output, runtime=runtime, engine=engine)
         return {"molecular_receipt_sha256": seal}
     extensions.allowed(req, args.ranking_build)
@@ -93,7 +94,7 @@ def execute(args):
     if req.coverage == "reviewed":
         rows, evidence = run_reviewed(req, args.threads)
     else:
-        with installation() as runtime:
+        with installation(engine) as runtime:
             rows, evidence = run_established(req, args.bridge, args.receipt_sha256, args.threads,
                                              runtime=runtime, engine=engine, ranking=args.ranking_build)
     scorer = None

@@ -1,4 +1,4 @@
-"""Create an isolated, verified import layout for one private native worker."""
+"""Create an isolated source layout for one private inference process."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -8,23 +8,61 @@ from tempfile import TemporaryDirectory
 from .interface import checked_json, digest, write_new
 
 SOURCE_MANIFEST = "10e2c323e9bccb7c88308369f68c7485908e1f2931e1d285d3bdd29c4aa21eab"
+POPULATION_DISTRIBUTION = "6cf16730dec793f05401d06bcdec41be3fab4b3e6696a2e1e18d2df4ab13e44d"
+POPULATION_MANIFEST = "c043b967ff2ccbc2a7a1efd7d7f9add4710ce4e315551118e0fb74e1b31de1d3"
+POPULATION_ENGINES = ("population", "population-projected")
 ROOT = Path(__file__).resolve().parent.parent
 
 
-@contextmanager
-def installation():
-    """No model data is staged here. The existing model installation stays read only."""
-    raw = (ROOT / "phase20/native/assets.json").read_bytes()
-    if digest(raw) != SOURCE_MANIFEST:
+def _manifest(name, expected):
+    raw = (ROOT / "phase20/native" / name).read_bytes()
+    if digest(raw) != expected:
         raise ValueError("Unrecognised worker code manifest.")
+    return checked_json(raw)
+
+
+def population():
+    return _manifest("population.json", POPULATION_MANIFEST)
+
+
+def _release_bytes(path: Path, content: bytes, actual: dict, release: dict) -> bytes:
+    """Recover the exact tested LF files from the shared sources in this checkout."""
+    section = path.parent.name
+    recipe = release[section][path.name]
+    if path.name == "projected_service20.py":
+        # This wrapper pins two shared modules. In E they end with one extra LF.
+        for name in ("deterministic20.py", "panel_tiles20.py"):
+            old = actual["phase20/native/" + name].encode("ascii")
+            if content.count(old) != 1:
+                raise ValueError("Unexpected projection source.")
+            content = content.replace(old, release["native"][name]["sha256"].encode("ascii"))
+    content = content.rstrip(b"\n") + b"\n" * recipe["terminal_lfs"]
+    if len(content) != recipe["bytes"] or digest(content) != recipe["sha256"]:
+        raise ValueError(f"Released bytes do not match {path.name}.")
+    return content
+
+
+@contextmanager
+def installation(engine="batch"):
+    """No model data is staged here. The installed model files remain read only."""
+    if engine in POPULATION_ENGINES:
+        files = _manifest("distribution.json", POPULATION_DISTRIBUTION)
+        release = population()
+    elif engine in ("batch", "singleton", "projected"):
+        files = _manifest("assets.json", SOURCE_MANIFEST)
+        release = None
+    else:
+        raise ValueError("Unknown established molecular engine.")
     with TemporaryDirectory(prefix="inference_") as stage:
         base = Path(stage)
-        for rel, expected in checked_json(raw).items():
+        for rel, expected in files.items():
             original = ROOT / rel
             content = original.read_bytes()
             if digest(content) != expected:
                 raise ValueError(f"Source mismatch for {original.name}. Check LF line endings.")
             target = base / original.parent.name / original.name
+            if release is not None:
+                content = _release_bytes(original, content, files, release)
             target.parent.mkdir(mode=0o700, exist_ok=True)
             write_new(target, content)
         yield base / "native"

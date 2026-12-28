@@ -166,6 +166,46 @@ class Contract(unittest.TestCase):
             for name, expected in pins.items():
                 self.assertEqual(reviewed.sha(root / (name + ".py")), expected)
 
+    def test_population_worker_layout(self):
+        from .__main__ import parser
+        from .backends import encoder
+        from .runtime import population, POPULATION_ENGINES
+
+        release = population()
+        self.assertEqual(release["algorithm"], "proposal-populations-singleton-v1")
+        self.assertEqual(set(release["native"]) & set(release["independent"]), set())
+        self.assertEqual(18, len(release["native"]))
+        self.assertEqual(3, len(release["independent"]))
+        self.assertEqual(encoder("population"), encoder("population-projected"))
+        self.assertNotEqual(encoder("singleton"), encoder("population"))
+        for engine in POPULATION_ENGINES:
+            cli = parser()
+            args = cli.parse_args(["predict", "request", "output", "--molecular-engine", engine])
+            self.assertEqual(args.molecular_engine, engine)
+            with installation(engine) as root:
+                for kind in ("native", "independent"):
+                    folder = root.parent / kind
+                    self.assertEqual({p.name for p in folder.iterdir()}, set(release[kind]))
+                    for name, record in release[kind].items():
+                        file = folder / name
+                        self.assertEqual(reviewed.sha(file), record["sha256"])
+                        self.assertEqual(file.stat().st_size, record["bytes"])
+                        compile(file.read_bytes(), file.name, "exec")
+                self.assertEqual(encoder(engine)[1], reviewed.sha(root / "population_encode20.py"))
+                self.assertFalse((root / "held20.py").exists())
+            self.assertFalse(root.exists())
+
+    def test_population_worker_rejects_altered_code(self):
+        from .runtime import _release_bytes, installation, population
+
+        with installation() as original:
+            code = original / "deterministic20.py"
+            with self.assertRaisesRegex(ValueError, "Released bytes"):
+                _release_bytes(code, code.read_bytes() + b"# different source\n", {}, population())
+        with self.assertRaises(ValueError):
+            with installation("unpublished"):
+                self.fail("Unknown method activated")
+
     def test_molecular_worker_settings(self):
         from .__main__ import parser
         from .backends import encode_established

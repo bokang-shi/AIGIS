@@ -1,0 +1,91 @@
+{
+ "checker": "2c386a420a5d72bf2c074692e1d496d5a581eaa58a192bd39da8ae8e87af4f96",
+ "common": 506,
+ "full_left": {
+  "assets": {
+   "booster": 235,
+   "measured_size": 491,
+   "npz": 148,
+   "npz_opaque": 0,
+   "npz_with_members": 148,
+   "opened_members": 445,
+   "paths": 499,
+   "whole_bytes": 9988073908
+  },
+  "compatibility": {
+   "booster": 0,
+   "measured_size": 1,
+   "paths": 1,
+   "whole_bytes": 3091
+  },
+  "graph_cache": {
+   "booster": 0,
+   "measured_size": 2,
+   "paths": 2,
+   "whole_bytes": 6089073134
+  },
+  "native": {
+   "booster": 0,
+   "measured_size": 4,
+   "paths": 4,
+   "whole_bytes": 2039110
+  }
+ },
+ "full_right": {
+  "assets": {
+   "booster": 235,
+   "measured_size": 493,
+   "npz": 149,
+   "npz_opaque": 0,
+   "npz_with_members": 149,
+   "opened_members": 473,
+   "paths": 501,
+   "whole_bytes": 9988708367
+  },
+  "compatibility": {
+   "booster": 0,
+   "measured_size": 1,
+   "paths": 1,
+   "whole_bytes": 3091
+  },
+  "graph_cache": {
+   "booster": 0,
+   "measured_size": 2,
+   "paths": 2,
+   "whole_bytes": 6089073134
+  },
+  "kernels": {
+   "booster": 0,
+   "measured_size": 1,
+   "paths": 1,
+   "whole_bytes": 116684
+  },
+  "native": {
+   "booster": 0,
+   "measured_size": 4,
+   "paths": 4,
+   "whole_bytes": 2039110
+  }
+ },
+ "left": {
+  "label_fields": 0,
+  "observed_boosters": true,
+  "observed_subprocesses": 0,
+  "pin": "795093592d2dead84255eedef925042d34bf5d952d94d7bac0534e96c3c80516",
+  "recorded_calls": 23,
+  "wrapper": "02ddad91d902486c2765755d61b7feb4f0fb96312689ddc4280194d00e392be4"
+ },
+ "left_only": 0,
+ "limits": "Observed paths only. Totals use whole-file bytes. Roots are defined by each tracer.",
+ "member_differences": 0,
+ "right": {
+  "label_fields": 0,
+  "observed_boosters": true,
+  "observed_subprocesses": 28,
+  "pin": "b1ffb74f8d0c6bf24e604b1f56f721973ebd1d386a8ab50b9d730ccb3583b6bf",
+  "recorded_calls": 29,
+  "wrapper": "02ddad91d902486c2765755d61b7feb4f0fb96312689ddc4280194d00e392be4"
+ },
+ "right_only": 3,
+ "size_mismatches": 0
+}

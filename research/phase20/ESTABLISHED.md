@@ -9,6 +9,8 @@ The two switches in this note are for a trusted operator comparing research buil
 | `batch` (default) | Canonical parent, bounded resources, 160-row batch algorithm | Compatible frozen prefix only |
 | `singleton` | Canonical parent, one query per numerical pass, fixed historical tile sizes, direct primary Tanimoto | All inputs, source digests, algorithm, width and repeated receipt records checked before CPU inference |
 | `projected` | Same width-one molecular encoder as `singleton` | Group deterministic fingerprint searches. Keep neural and memory projections separate for each compound. Validate CPU source versions in addition to the strict checks. |
+| `population` | Rebuild the proposal populations used by the source classifiers and recover their historical tensor dimensions | Width-one CPU inference with the corrected encoder and source checks |
+| `population-projected` | Same corrected molecular encoder as `population` | Group deterministic fingerprint work with the corrected encoder and source checks |
 
 Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
@@ -27,6 +29,41 @@ Use the signed digest from the encoder through the trusted job ledger. The stric
 ### Faster strict CPU path
 
 To compare the projected implementation with the complete width-one reference, pass `--molecular-engine projected` to both commands. Use the same width-one molecular receipt for a paired CPU test. A batch receipt is incompatible. The [projected adapter](native/projected_service20.py) checks the implementation digests, reuses the installed stacks and wraps only the current session. Results include `provenance.projected_service` and `provenance.cpu_method` alongside the original encoder, base service and packet digests. For the initial comparison, use a fresh process for every installation. Never select a worker using request content.
+
+### Reconstructing the proposal populations
+
+Use `--molecular-engine population` with both `encode` and `predict` for the corrected proposal calculation. Use `population-projected` at both steps for the same encoder followed by the grouped fingerprint implementation. The first stage always uses numerical width one. The two variants share the population payload format. A receipt from `projected`, `singleton` or `batch` cannot be substituted. The [source manifest](native/population.json) and [installed file digests](native/distribution.json) bind the shared stages, the selected implementation and their prerequisites.
+
+In the training pipeline the first origin classifier was evaluated on proposals from its own head. Five earlier heads and two later heads also had separate populations for relative features. Applying the coefficients after merging all seven populations changed the input features despite identical weights. [The corrected computation](native/role_stages20.py) restores both contexts, fixed internal tensor dimensions and the historical 448-row auxiliary expert calculation with TF32 on the tested hardware. Requests need no benchmark identity, training role or archive index.
+
+The [intervention counts](native/evidence/scope_counts.tsv) cover 326 development examples, including two diagnostic groups of 54 and 112 and a 160-row random block. These engineering diagnostics count intermediate values more than 0.000002 away from their historical counterparts.
+
+| Quantity | Before | Corrected | Values checked |
+|---|---:|---:|---:|
+| First origin probabilities | 297 | 3 | 978 |
+| First origin article field | 99 | 1 | 326 |
+| First trees | 4,676 | 3,652 | 495,958 |
+| Shared molecular projection | 417,509 | 281,604 | 437,610 |
+| Additional experts | 196,826 | 0 | 204,218 |
+
+The restored auxiliary expert agreed exactly. Residual differences elsewhere can still move decisions. The maximum absolute error of the adapted projection increased from 0.002823 to 0.003168 despite fewer discrepancies. Choosing the historically appropriate computation is separate from recovering the archived ranking or improving measured accuracy.
+
+For [fresh requests](native/evidence/identity.json) every one of 27 molecular fields agreed after undoing reversal of 22 inputs, selecting five rows with repeats, and requesting a singleton. This involved 121,980, 27,660 and 5,520 values respectively. The 22 inputs represent 20 distinct canonical structures. Repeating a row must preserve its molecular representation. Joint Prediction can still change when other library members change. A [dependency trace](native/evidence/dependency_molecular.json) covering 28 child processes also captured three assets missed in the parent process. Provision the historical biological anchors, frozen offsets and platform-specific scanning kernel with the molecular installation. The trace describes these runs alone.
+
+### Six live profiles with the population encoder
+
+The corrected projected path completed all six established profiles on those 22 structures. The timed CPU stage including checked downloads took 386.17 seconds. The signed index SHA-256 is `c79ffb0c44e5be7db96f07e7d21732317bdd69be21eee86ca51baefad35cf9dc`. All 39 distributed source files in the execution receipt match this revision. No retrospective row selection, expected target or benchmark outcome was supplied. This is a functional check.
+
+| Change from the earlier projected encoder | New top choice | New set | New ordered list | Changed positions of 220 |
+|---|---:|---:|---:|---:|
+| Independent, balanced | 0 | 0 | 1 | 2 |
+| Independent, recovery | 0 | 0 | 1 | 2 |
+| Reporting | 0 | 0 | 1 | 2 |
+| Agreement | 0 | 0 | 1 | 2 |
+| Joint, balanced | 4 | 0 | 10 | 29 |
+| Joint, adaptive | 2 | 1 | 7 | 21 |
+
+A small change at the molecular stage can change the messages that one molecule sends to others. Revalidate Joint Prediction on the actual library when moving between these versions. The table compares execution paths with the same inputs and the same ranking profiles. It conveys no information about which set of predictions is more accurate.
 
 ## Ranking
 

@@ -11,6 +11,7 @@ import uuid
 
 from .interface import Request, JOINT, checked_json, digest, write_new
 from . import reviewed, extensions
+from .runtime import POPULATION_ENGINES, POPULATION_MANIFEST, population
 
 
 REVIEWED_BUNDLES = {
@@ -90,6 +91,9 @@ def encoder(engine: str) -> tuple[str, str, list[str]]:
         return "canonical20.py", MOLECULAR, []
     if engine in ("singleton", "projected"):
         return "resolved20.py", SINGLETON, ["1"]
+    if engine in POPULATION_ENGINES:
+        name = "population_encode20.py"
+        return name, population()["native"][name]["sha256"], ["1"]
     raise ValueError("Unknown molecular encoder.")
 
 
@@ -173,14 +177,21 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     if req.coverage != "established":
         raise ValueError("Wrong target axis.")
     _, signature, _ = encoder(engine)
-    projected = engine == "projected"
-    singleton = engine in ("projected", "singleton")
-    if projected:
+    corrected = engine in POPULATION_ENGINES
+    projected = engine in ("projected", "population-projected")
+    singleton = corrected or engine in ("projected", "singleton")
+    if corrected:
+        release = population()
+        for group in ("native", "independent"):
+            for name, item in release[group].items():
+                check_release(runtime.parent / group / name, item["sha256"])
+    elif projected:
         check_release(runtime / "projected_service20.py", PROJECTED)
         check_release(runtime / "panel_support20.py", PROJECTED_SUPPORT)
         check_release(runtime / "panel_tiles20.py", PROJECTED_TILES)
     if singleton:
-        check_release(runtime / "deterministic20.py", STRICT_WORKER)
+        if not corrected:
+            check_release(runtime / "deterministic20.py", STRICT_WORKER)
         check_release(folder / "receipt.json", receipt_sha256)
         checked_json((folder / "receipt.json").read_bytes())
     else:
@@ -188,12 +199,16 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     check_release(runtime / "serve20.py", CPU)
     check_release(runtime / "contract20.py", CONTRACT)
     isolated = ("serve20", "contract20", "deterministic20", "panel_support20",
-                "panel_tiles20", "projected_service20")
+                "panel_tiles20", "projected_service20", "population_service20", "population_projected20")
     if any(m in sys.modules for m in isolated):
         raise RuntimeError("Launch a clean isolated worker.")
     sys.path.insert(0, str(runtime))
     module = ("projected_service20" if projected else "deterministic20") if singleton else "serve20"
+    if corrected:
+        module = release["projected" if projected else "standard"]
     service = importlib.import_module(module)
+    if corrected and (service.POPULATION != "expert448" or service.ALGORITHM != release["algorithm"]):
+        raise RuntimeError("Unknown molecular calculation.")
     if projected and service.CPU_METHOD != "cpu-scalar-view-support-v1":
         raise RuntimeError("Unexpected CPU projection method.")
     contract = sys.modules["contract20"]
@@ -234,10 +249,14 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         rows = established_rows(item, display, policy)
         stamp = dict(build=service.ALGORITHM if singleton else "canonical-160-high-v1",
                      program=CPU, encoder=signature, protocol=CONTRACT, packet=receipt_sha256)
-        if singleton:
+        if corrected:
+            stamp.update(distribution=POPULATION_MANIFEST, population=service.POPULATION,
+                         service=release["native"]["population_service20.py"]["sha256"])
+        elif singleton:
             stamp["service"] = STRICT_WORKER
         if projected:
-            stamp.update(projected_service=PROJECTED, cpu_method=service.CPU_METHOD)
+            projected_source = release["native"]["population_projected20.py"]["sha256"] if corrected else PROJECTED
+            stamp.update(projected_service=projected_source, cpu_method=service.CPU_METHOD)
         if rule == "adaptive":
             stamp["ranking"] = vote
             extensions.describe_library(rows, library)
