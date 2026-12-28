@@ -1,0 +1,177 @@
+"""Private backend adapters. Submit one request to one isolated, trusted process."""
+from __future__ import annotations
+
+import importlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import uuid
+
+from .interface import Request, JOINT, checked_json, digest, write_new
+from . import reviewed
+
+
+REVIEWED_BUNDLES = {
+    "parent": "7fbe04baa7d21cda6d777bb1aac958106d0761c2ea60fb30a82209e81e9826e2",
+    "update": "cd37f1473a43afb06c1acbc8e0e0a0d8208657df67ab26e866760259441c0f1e",
+    "response": "ada1bb04152caceb3d8b340fdd0eba1c3bdf4ba29f3c5769e83a44de27a9dd32",
+}
+PEER_GRAPH = "1a301bb530f50a0223eb137d44752e233d4fb3cc696be62d63b38da549f6379c"
+MOLECULAR = "6fd18b4f4c1b509e60255a4c85305f162a29ca78337d3698c0fadea8a558ae85"
+CPU = "0806494f924b41324cfb4426ed2c53dc614b9b75b73583c0e3517dfd1a286e8f"
+CONTRACT = "fdc480cbdfe7b2737cdaa0b7d2564f5b4749e8309678abf96696c81f422a5d12"
+INDEPENDENT_POLICY = {"balanced": "registered_dominance_admitted", "recovery": "registered_dominance"}
+
+
+def reviewed_rows(req: Request, packet: dict) -> tuple[list[dict], dict]:
+    required = dict(mode=req.mode, strategy=req.route, rows=req.size, catalogue=20429, through=2024,
+                    development=True, architecture="1.0", input_sha256=digest(req.tsv()),
+                    graph=PEER_GRAPH if req.mode == JOINT else None,
+                    source=reviewed.PROGRAM, release=reviewed.RELEASE, **REVIEWED_BUNDLES)
+    if req.coverage != "reviewed" or any(k not in packet or packet[k] != v for k, v in required.items()):
+        raise ValueError("The reviewed output failed validation.")
+    output = []
+    for key, raw in zip(req.ids, packet["results"], strict=True):
+        applied = raw["applied"]
+        if key != raw["query_id"] or applied not in {req.route, "historical", "recovery", "updated_challenger"}:
+            raise ValueError("Invalid reviewed row or strategy.")
+        if raw["order"] != [x["uniprot"] for x in raw["ranked"]]:
+            raise ValueError("Protein annotations disagree with the order.")
+        if req.route == "tail" and applied == "tail" and raw["order"][:5] != raw["independent_order"][:5]:
+            raise ValueError("Joint prefix protection failed.")
+        if applied == "recovery" and req.mode != JOINT and req.route != "recovery":
+            raise ValueError("Unexpected objective fallback.")
+        if any(type(raw[k]) is not bool for k in ("eligible", "response_eligible", "peer_eligible")):
+            raise ValueError("Invalid eligibility flags.")
+        targets = []
+        for entry in raw["ranked"]:
+            if type(entry["reviewed_index"]) is not int or not 0 <= entry["reviewed_index"] < 20429:
+                raise ValueError("Invalid reviewed position.")
+            evidence = {k: entry[k] for k in (
+                "direct_historical_support", "registered_in_2024", "outside_independent_pool",
+                "peer_votes_for_gated_pick", "independent_position", "anchor_rank"
+            ) if k in entry}
+            targets.append(dict(rank=entry["rank"], accession=entry["uniprot"], evidence=evidence))
+        output.append(dict(query_id=key, identity_alert=not raw["response_eligible"],
+                           applied=applied, targets=targets,
+                           evidence={"peer_eligible": raw["peer_eligible"],
+                                     "refresh_eligible": raw["refresh_eligible"],
+                                     "qualifying_peers": raw.get("qualifying_peers")}))
+    return output, dict(build=reviewed.RELEASE, through=2024, program=reviewed.PROGRAM,
+                        inventory=reviewed.CHECKS, graph=required["graph"])
+
+
+def run_reviewed(req: Request, threads: int):
+    if req.coverage != "reviewed":
+        raise ValueError("Wrong target axis.")
+    with tempfile.TemporaryDirectory(dir=os.environ["TMPDIR"]) as location:
+        source = Path(location) / "inputs.tsv"
+        write_new(source, req.tsv())
+        packet, _ = reviewed.run(source, req.route, uuid.uuid4().hex, threads=threads)
+    return reviewed_rows(req, packet)
+
+
+def check_release(path: Path, expected: str):
+    if reviewed.sha(path) != expected:
+        raise ValueError("Unrecognised installed component.")
+
+
+def encode_established(req: Request, config: Path, output: Path, *, runtime: Path) -> str:
+    if req.coverage != "established":
+        raise ValueError("Wrong target axis.")
+    check_release(runtime / "canonical20.py", MOLECULAR)
+    check_release(runtime / "contract20.py", CONTRACT)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        raw = Path(temp) / "queries.smi"
+        write_new(raw, req.molecules())
+        subprocess.run([sys.executable, "-B", str(runtime / "canonical20.py"), "--config", str(config),
+                        "--request", str(raw), str(output), "--launch"], check=True)
+    return reviewed.sha(output / "receipt.json")
+
+
+def validate_bridge(req: Request, folder: Path, receipt_sha256: str):
+    if req.coverage != "established":
+        raise ValueError("Wrong target axis.")
+    check_release(folder / "receipt.json", receipt_sha256)
+    proof = checked_json((folder / "receipt.json").read_bytes())
+    key = proof["key"]
+    info = key["resources"]
+    if (proof["molecules"] != req.size or key["source"] != digest(req.molecules()) or key["held_role"] is not None or key["paired"]
+            or set(proof["roles"]) != {"frozen"} or info["algorithm"] != "canonical-160-high-v1"
+            or info["source"]["canonical20"] != MOLECULAR or info["source"]["contract20"] != CONTRACT
+            or info["branch_width"] != 160 or info["policy"] != "high"):
+        raise ValueError("Only a fresh unpaired frozen molecular call is accepted.")
+    role = proof["roles"]["frozen"]
+    prefix = folder / "frozen"
+    check_release(prefix / "request.json", role["request"])
+    check_release(prefix / "input.npz", role["payload"])
+    request = checked_json((prefix / "request.json").read_bytes())
+    if (role["count"] != req.size or request["mode"] != "frozen" or request["fold"] is not None
+            or request["packet"]["file"] != role["payload"] or request["count"] != req.size):
+        raise ValueError("Molecular role or input integrity mismatch.")
+    return prefix
+
+
+def established_rows(req: Request, rows: list[dict], policy: str) -> list[dict]:
+    if req.coverage != "established":
+        raise ValueError("Wrong target axis.")
+    result = []
+    for key, row in zip(req.ids, rows, strict=True):
+        targets = []
+        for t in row["targets"]:
+            if type(t["protein_index"]) is not int or not 0 <= t["protein_index"] < 2637:
+                raise ValueError("Invalid legacy position.")
+            # The legacy conditional value is not the separate mixed-endpoint response model.
+            targets.append(dict(rank=t["rank"], accession=t["accession"],
+                                evidence={"native_nomination": t["conditional_margin"] is not None}))
+        result.append(dict(query_id=key, targets=targets, identity_alert=row["identity_alert"],
+                           applied=policy, evidence={"eligible_catalogue": 2117}))
+    return result
+
+
+def run_established(req: Request, folder: Path, receipt_sha256: str, threads: int,
+                    *, runtime: Path):
+    return established_profiles([req], folder, receipt_sha256, threads, runtime=runtime)[0]
+
+
+def established_profiles(requests: list[Request], folder: Path, receipt_sha256: str,
+                         threads: int, *, runtime: Path):
+    """For a private comparison, compute the molecular and ranking passes just once."""
+    if not requests:
+        raise ValueError("Missing request.")
+    if not os.getenv("PBS_JOBID") or not 1 <= threads <= min(24, int(os.getenv("THREADS", "1"))):
+        raise RuntimeError("Use a scheduled CPU worker within its allocation.")
+    req = requests[0]
+    if any(other.ids != req.ids or other.smiles != req.smiles or other.coverage != req.coverage
+           for other in requests[1:]):
+        raise ValueError("Cannot share work across different inputs.")
+    prefix = validate_bridge(req, folder, receipt_sha256)
+    check_release(runtime / "serve20.py", CPU)
+    check_release(runtime / "contract20.py", CONTRACT)
+    if "serve20" in sys.modules or "contract20" in sys.modules:
+        raise RuntimeError("Launch a clean isolated worker.")
+    sys.path.insert(0, str(runtime))
+    service = importlib.import_module("serve20")
+    contract = sys.modules["contract20"]
+    if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in (service, contract)):
+        raise RuntimeError("Ambiguous native import.")
+    inputs, _ = contract.read_request(prefix)
+    if tuple(inputs["input_smiles"].tolist()) != req.smiles:
+        raise ValueError("Canonical inputs no longer match the submitted molecules.")
+    session = service.Session(dict(mode="frozen", fold=None, threads=threads, local_policy="historical"))
+    packet, orders = session.predict(inputs)
+    results = []
+    joint = session.joint(packet, orders) if any(r.mode == JOINT for r in requests) else None
+    for item in requests:
+        if item.mode == JOINT:
+            policy = "previous_prefix"
+            order = joint.orders[policy]
+        else:
+            policy = INDEPENDENT_POLICY[item.route]
+            order = orders[policy]
+        rows = established_rows(item, session.display(packet, order), policy)
+        results.append((rows, dict(build="canonical-160-high-v1", program=CPU, encoder=MOLECULAR,
+                                   protocol=CONTRACT, packet=receipt_sha256)))
+    return results

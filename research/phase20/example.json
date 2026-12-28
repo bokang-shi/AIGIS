@@ -1,0 +1,16 @@
+{
+  "mode": "Independent Prediction",
+  "coverage": "reviewed",
+  "objective": "balanced",
+  "response": false,
+  "queries": [
+    {
+      "query_id": "sample01",
+      "smiles": "CCO"
+    },
+    {
+      "query_id": "sample02",
+      "smiles": "CCN"
+    }
+  ]
+}

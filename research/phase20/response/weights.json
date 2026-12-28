@@ -1,0 +1,338 @@
+{
+  "accession_sha256": "327c963fae2e8dc18dd3e9f625370bc2786895050c3a2e5028a5d5c4c585cff8",
+  "algorithm": "shift_odds",
+  "basis_sha256": "a8bdffc3bbe842742f4277c3ce71a8ea9a0fb795814a5b840426e256cf695bc1",
+  "components": [
+    "moleculeV",
+    "ladder",
+    "concert"
+  ],
+  "epochs": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "fractions": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "members": {
+    "concert": [
+      {
+        "bytes": 16613821,
+        "epoch": 6,
+        "file": "concert_731921/e6.pt",
+        "fit_sha256": "8f0601a765adea2af7f5d6ecf46d9eec66f6deb63f7c9305bae0edfc27f29c8a",
+        "seed": 731921,
+        "sha256": "476931efe7b08d0e03a9a45c43194df6483de7841b855bd957babcf2e6ffdc4e"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 12,
+        "file": "concert_731921/e12.pt",
+        "fit_sha256": "8f0601a765adea2af7f5d6ecf46d9eec66f6deb63f7c9305bae0edfc27f29c8a",
+        "seed": 731921,
+        "sha256": "2048dc32c49fabbb566b5b4f29b424ae601b8879cdacca8bd65487a5de79e85e"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 18,
+        "file": "concert_731921/e18.pt",
+        "fit_sha256": "8f0601a765adea2af7f5d6ecf46d9eec66f6deb63f7c9305bae0edfc27f29c8a",
+        "seed": 731921,
+        "sha256": "2e2b22ee42cb498377eaab072e736144d98f69a91a00331559a5806c41ada325"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 24,
+        "file": "concert_731921/e24.pt",
+        "fit_sha256": "8f0601a765adea2af7f5d6ecf46d9eec66f6deb63f7c9305bae0edfc27f29c8a",
+        "seed": 731921,
+        "sha256": "ff6af93e2d115d5fd6606eac5f03cbe2726a7cf62a8ef149b375502b7a5810d8"
+      },
+      {
+        "bytes": 16613821,
+        "epoch": 6,
+        "file": "concert_832367/e6.pt",
+        "fit_sha256": "bdc083f0132b12e5d4a5c17b7644bc26295589e147e0fcda3fda29d55d648491",
+        "seed": 832367,
+        "sha256": "05c827b116027d3171580240b4ee5189eda4d7d8b225ae5c9d03a23f48fe8de6"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 12,
+        "file": "concert_832367/e12.pt",
+        "fit_sha256": "bdc083f0132b12e5d4a5c17b7644bc26295589e147e0fcda3fda29d55d648491",
+        "seed": 832367,
+        "sha256": "1a9309f8aa6ebc3f92bab02c6dbf7724f2a3d35ec57dcb47f1408824ae99830f"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 18,
+        "file": "concert_832367/e18.pt",
+        "fit_sha256": "bdc083f0132b12e5d4a5c17b7644bc26295589e147e0fcda3fda29d55d648491",
+        "seed": 832367,
+        "sha256": "23e134ce383e6daf676c3c15ec5e39bad3aa319671d0b1c4b61ff58a8447a33a"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 24,
+        "file": "concert_832367/e24.pt",
+        "fit_sha256": "bdc083f0132b12e5d4a5c17b7644bc26295589e147e0fcda3fda29d55d648491",
+        "seed": 832367,
+        "sha256": "d48ab557129b42913138f2efdb4dcab1cad6a2f0b6924ae48a17c7ae1cd06041"
+      },
+      {
+        "bytes": 16613821,
+        "epoch": 6,
+        "file": "concert_901213/e6.pt",
+        "fit_sha256": "8cc39f81ce43e772d0ff2a18f784684cca5a77a18fe321d40af043f85073494c",
+        "seed": 901213,
+        "sha256": "cde638494392c25e55791817bb761c7cdfd263294c00ea2f2d8bde2a62c2ef6c"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 12,
+        "file": "concert_901213/e12.pt",
+        "fit_sha256": "8cc39f81ce43e772d0ff2a18f784684cca5a77a18fe321d40af043f85073494c",
+        "seed": 901213,
+        "sha256": "cbafcd5f7306a46c6ec07175f1c0d19eae35eeb25afc20f5ea64b91c1f2ad273"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 18,
+        "file": "concert_901213/e18.pt",
+        "fit_sha256": "8cc39f81ce43e772d0ff2a18f784684cca5a77a18fe321d40af043f85073494c",
+        "seed": 901213,
+        "sha256": "5ac9ac8193215429834648370301bc0aab1dd8b86f26efd0b5fd3edf57faa2c4"
+      },
+      {
+        "bytes": 16614004,
+        "epoch": 24,
+        "file": "concert_901213/e24.pt",
+        "fit_sha256": "8cc39f81ce43e772d0ff2a18f784684cca5a77a18fe321d40af043f85073494c",
+        "seed": 901213,
+        "sha256": "4162be69d46b8d879628ee39167a240e96cfb0cb5fb8d322b3c6b5c9416fe7b8"
+      }
+    ],
+    "ladder": [
+      {
+        "bytes": 16400013,
+        "epoch": 6,
+        "file": "ladder_731921/e6.pt",
+        "fit_sha256": "cf6c97208344ece7526485d9e9a3527f6071d5fde8c904bc0cfbcda0fefbf06e",
+        "seed": 731921,
+        "sha256": "e0a5c78594ea14cc48524caa088a453f2900a316bf1b5213efb1255c560d4d65"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 12,
+        "file": "ladder_731921/e12.pt",
+        "fit_sha256": "cf6c97208344ece7526485d9e9a3527f6071d5fde8c904bc0cfbcda0fefbf06e",
+        "seed": 731921,
+        "sha256": "437596f26864b443bd35cee76fab45659be4185bebbc1bdece7b5352ffc144a0"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 18,
+        "file": "ladder_731921/e18.pt",
+        "fit_sha256": "cf6c97208344ece7526485d9e9a3527f6071d5fde8c904bc0cfbcda0fefbf06e",
+        "seed": 731921,
+        "sha256": "5db0e5dae1567c0d398156697727efad70f43e83f3be9c37bee6f4fe9f9817c4"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 24,
+        "file": "ladder_731921/e24.pt",
+        "fit_sha256": "cf6c97208344ece7526485d9e9a3527f6071d5fde8c904bc0cfbcda0fefbf06e",
+        "seed": 731921,
+        "sha256": "7d79414f562279173869c7beddb7b4c9fef16e9b111c843a0537aa864aa358bc"
+      },
+      {
+        "bytes": 16400013,
+        "epoch": 6,
+        "file": "ladder_832367/e6.pt",
+        "fit_sha256": "2859a79b7193dcebf96cb7c5416ca3fc8d4f8f7f97177c1cc87f4d7ae250172d",
+        "seed": 832367,
+        "sha256": "6cf2b1317972523f0ad6306ebe37721f91c931d18592494f93b428b65e7b04c1"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 12,
+        "file": "ladder_832367/e12.pt",
+        "fit_sha256": "2859a79b7193dcebf96cb7c5416ca3fc8d4f8f7f97177c1cc87f4d7ae250172d",
+        "seed": 832367,
+        "sha256": "acdfd09658fa19fd4b5804330c74c67fb27a66d6f5ade5d34dfa99f6e3d833d7"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 18,
+        "file": "ladder_832367/e18.pt",
+        "fit_sha256": "2859a79b7193dcebf96cb7c5416ca3fc8d4f8f7f97177c1cc87f4d7ae250172d",
+        "seed": 832367,
+        "sha256": "507431597120ba0ddb8e5ec8a5153afedcd31a94fffd0cbd628fb8030404151c"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 24,
+        "file": "ladder_832367/e24.pt",
+        "fit_sha256": "2859a79b7193dcebf96cb7c5416ca3fc8d4f8f7f97177c1cc87f4d7ae250172d",
+        "seed": 832367,
+        "sha256": "2961c4e3d3950b593a35da792f6d66a5647e8660f1bb3eb1d60c901dd24f4e84"
+      },
+      {
+        "bytes": 16400013,
+        "epoch": 6,
+        "file": "ladder_901213/e6.pt",
+        "fit_sha256": "e69f90c9c7f6581cf0859d22360c9028a9e0c8ee283c72709f98bc9c24d599a1",
+        "seed": 901213,
+        "sha256": "1d9d56682b16b45498efef9d7e84ca1cc1b012bd9a1c599e4c0ef2a449333ecf"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 12,
+        "file": "ladder_901213/e12.pt",
+        "fit_sha256": "e69f90c9c7f6581cf0859d22360c9028a9e0c8ee283c72709f98bc9c24d599a1",
+        "seed": 901213,
+        "sha256": "1cf33ab74024be088c9c57cb4ccc3a868a814ba9cd9aaf619bb0ed2e17c7198b"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 18,
+        "file": "ladder_901213/e18.pt",
+        "fit_sha256": "e69f90c9c7f6581cf0859d22360c9028a9e0c8ee283c72709f98bc9c24d599a1",
+        "seed": 901213,
+        "sha256": "685a86384e7ae38ac7bb2501ee3df3f6a0efda0d793082f618552f51612d7104"
+      },
+      {
+        "bytes": 16400186,
+        "epoch": 24,
+        "file": "ladder_901213/e24.pt",
+        "fit_sha256": "e69f90c9c7f6581cf0859d22360c9028a9e0c8ee283c72709f98bc9c24d599a1",
+        "seed": 901213,
+        "sha256": "3dede0e681f91ff28388dd72b43c07b55cd489be2bc9fe26b70bf8f37a5622a3"
+      }
+    ],
+    "moleculeV": [
+      {
+        "bytes": 16399437,
+        "epoch": 6,
+        "file": "moleculeV_731921/e6.pt",
+        "fit_sha256": "5b2ab7691c655fff52166cec5dc432d0cf98d44c094ee12493353ed5803c75f0",
+        "seed": 731921,
+        "sha256": "0bea268475cf71c36286b47849b70f45095c8675b620620d7406b0480612edbd"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 12,
+        "file": "moleculeV_731921/e12.pt",
+        "fit_sha256": "5b2ab7691c655fff52166cec5dc432d0cf98d44c094ee12493353ed5803c75f0",
+        "seed": 731921,
+        "sha256": "20cef31968cd26f7245c468b37c1359dba634a1348f5a445be3213de68299cb8"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 18,
+        "file": "moleculeV_731921/e18.pt",
+        "fit_sha256": "5b2ab7691c655fff52166cec5dc432d0cf98d44c094ee12493353ed5803c75f0",
+        "seed": 731921,
+        "sha256": "f26a392e071177041080c9336cd750afd08a55543543f776d0fbc23d915d14f2"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 24,
+        "file": "moleculeV_731921/e24.pt",
+        "fit_sha256": "5b2ab7691c655fff52166cec5dc432d0cf98d44c094ee12493353ed5803c75f0",
+        "seed": 731921,
+        "sha256": "7221ea656e369653b2887f3556e909e59ed7bba5b9f16bbcab4319dba6f8e2fb"
+      },
+      {
+        "bytes": 16399437,
+        "epoch": 6,
+        "file": "moleculeV_832367/e6.pt",
+        "fit_sha256": "5fd2425cfd9511e07df266cbd5c7a996779e87f5d2c5b5011b1ec7789eaf1633",
+        "seed": 832367,
+        "sha256": "0842e29a0f07149b978d90938a8bc455278ae50bdc3dcea3d87a7be355a54677"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 12,
+        "file": "moleculeV_832367/e12.pt",
+        "fit_sha256": "5fd2425cfd9511e07df266cbd5c7a996779e87f5d2c5b5011b1ec7789eaf1633",
+        "seed": 832367,
+        "sha256": "88ecf56889c74d9f195c546bf90dc2c8023ef64a014146caf5494675aec2bec6"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 18,
+        "file": "moleculeV_832367/e18.pt",
+        "fit_sha256": "5fd2425cfd9511e07df266cbd5c7a996779e87f5d2c5b5011b1ec7789eaf1633",
+        "seed": 832367,
+        "sha256": "0fa3cb7aa3a970865f0b3572b1ed8470292072f57a201a41de2309bccbd1b2f2"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 24,
+        "file": "moleculeV_832367/e24.pt",
+        "fit_sha256": "5fd2425cfd9511e07df266cbd5c7a996779e87f5d2c5b5011b1ec7789eaf1633",
+        "seed": 832367,
+        "sha256": "4bd858c69714d402a57789dbc87e82bacce70d4003901466370abd53db994146"
+      },
+      {
+        "bytes": 16399437,
+        "epoch": 6,
+        "file": "moleculeV_901213/e6.pt",
+        "fit_sha256": "64577bf717ebd04bd401f1fae6f0851b0ae2f0bdad0b056be706460613841c7c",
+        "seed": 901213,
+        "sha256": "013385ed50b8e5d13f6f3d541f0bc08f2e88b2e61dda661b1a0f64e2263b4790"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 12,
+        "file": "moleculeV_901213/e12.pt",
+        "fit_sha256": "64577bf717ebd04bd401f1fae6f0851b0ae2f0bdad0b056be706460613841c7c",
+        "seed": 901213,
+        "sha256": "2903867fce03ec36fbbd4a3cebc0aaa81406a7e095edaec9e3874e8fb702a432"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 18,
+        "file": "moleculeV_901213/e18.pt",
+        "fit_sha256": "64577bf717ebd04bd401f1fae6f0851b0ae2f0bdad0b056be706460613841c7c",
+        "seed": 901213,
+        "sha256": "24355ef5651bfe5dcfd3d41e272949a39626f6d777ecb715f38ce454b59ab76e"
+      },
+      {
+        "bytes": 16399610,
+        "epoch": 24,
+        "file": "moleculeV_901213/e24.pt",
+        "fit_sha256": "64577bf717ebd04bd401f1fae6f0851b0ae2f0bdad0b056be706460613841c7c",
+        "seed": 901213,
+        "sha256": "2d6d950746bf8bfc70fb29627e6af6500ea80226d1599b1637815321937c9222"
+      }
+    ]
+  },
+  "proteins": 2607,
+  "schema": "phase20.response.v1",
+  "seeds": [
+    731921,
+    832367,
+    901213
+  ],
+  "training_sha256": "0fdd6016c14b13abc82d5cb36fefad7d93fe46a2eccd6638504d680a408e72b7",
+  "views": [
+    "r2",
+    "feat",
+    "path",
+    "pairs",
+    "torsion"
+  ],
+  "weights": [
+    0.1,
+    0.3,
+    0.35,
+    0.25
+  ]
+}
