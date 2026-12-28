@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from .interface import checked_json, digest, write_new
 
-SOURCE_MANIFEST = "5ae5036b8abd6051228db4a54b08d93e63199e1e0635e2971b59e4acdf669bec"
+SOURCE_MANIFEST = "10e2c323e9bccb7c88308369f68c7485908e1f2931e1d285d3bdd29c4aa21eab"
 ROOT = Path(__file__).resolve().parent.parent
 
 

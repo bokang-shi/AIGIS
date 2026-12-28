@@ -144,6 +144,28 @@ class Contract(unittest.TestCase):
             self.assertTrue((root / "tanimoto20.py").is_file())
             self.assertTrue((root / "source_kernels20.py").is_file())
 
+    def test_projected_worker_layout(self):
+        import ast
+        from .__main__ import parser
+        from .backends import encoder, PROJECTED, PROJECTED_SUPPORT, PROJECTED_TILES, STRICT_WORKER
+
+        self.assertEqual(encoder("projected"), encoder("singleton"))
+        cli = parser()
+        args = cli.parse_args(["predict", "request", "output", "--molecular-engine", "projected"])
+        self.assertEqual(args.molecular_engine, "projected")
+        with installation() as root:
+            f = root / "projected_service20.py"
+            self.assertEqual(reviewed.sha(f), PROJECTED)
+            # Check the self-pinned imports without importing the private research stack.
+            pins = {item.targets[0].id: ast.literal_eval(item.value)
+                    for item in ast.parse(f.read_text(encoding="utf8")).body
+                    if isinstance(item, ast.Assign) and isinstance(item.targets[0], ast.Name)
+                    and item.targets[0].id == "PINS"}["PINS"]
+            self.assertEqual(pins, {"deterministic20": STRICT_WORKER, "panel_tiles20": PROJECTED_TILES,
+                                    "panel_support20": PROJECTED_SUPPORT})
+            for name, expected in pins.items():
+                self.assertEqual(reviewed.sha(root / (name + ".py")), expected)
+
     def test_molecular_worker_settings(self):
         from .__main__ import parser
         from .backends import encode_established

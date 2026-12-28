@@ -80,10 +80,15 @@ def check_release(path: Path, expected: str):
         raise ValueError("Unrecognised installed component.")
 
 
+PROJECTED = "65fa6670d84067c64ebc62472b62b37d442cc341c00399a4ae1a8c4dc143876b"
+PROJECTED_SUPPORT = "8287f043529b85d4adabe8301c92f961da391983f1032f894eedc5886fe01d14"
+PROJECTED_TILES = "f070b747f59dc21b2ebcf8b9c0b76ae873992a80fa848a499e30ad583312648d"
+
+
 def encoder(engine: str) -> tuple[str, str, list[str]]:
     if engine == "batch":
         return "canonical20.py", MOLECULAR, []
-    if engine == "singleton":
+    if engine in ("singleton", "projected"):
         return "resolved20.py", SINGLETON, ["1"]
     raise ValueError("Unknown molecular encoder.")
 
@@ -168,7 +173,12 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
     if req.coverage != "established":
         raise ValueError("Wrong target axis.")
     _, signature, _ = encoder(engine)
-    singleton = engine == "singleton"
+    projected = engine == "projected"
+    singleton = engine in ("projected", "singleton")
+    if projected:
+        check_release(runtime / "projected_service20.py", PROJECTED)
+        check_release(runtime / "panel_support20.py", PROJECTED_SUPPORT)
+        check_release(runtime / "panel_tiles20.py", PROJECTED_TILES)
     if singleton:
         check_release(runtime / "deterministic20.py", STRICT_WORKER)
         check_release(folder / "receipt.json", receipt_sha256)
@@ -177,10 +187,15 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
         prefix = validate_bridge(req, folder, receipt_sha256)
     check_release(runtime / "serve20.py", CPU)
     check_release(runtime / "contract20.py", CONTRACT)
-    if any(m in sys.modules for m in ("serve20", "contract20", "deterministic20")):
+    isolated = ("serve20", "contract20", "deterministic20", "panel_support20",
+                "panel_tiles20", "projected_service20")
+    if any(m in sys.modules for m in isolated):
         raise RuntimeError("Launch a clean isolated worker.")
     sys.path.insert(0, str(runtime))
-    service = importlib.import_module("deterministic20" if singleton else "serve20")
+    module = ("projected_service20" if projected else "deterministic20") if singleton else "serve20"
+    service = importlib.import_module(module)
+    if projected and service.CPU_METHOD != "cpu-scalar-view-support-v1":
+        raise RuntimeError("Unexpected CPU projection method.")
     contract = sys.modules["contract20"]
     if any(Path(m.__file__).resolve().parent != runtime.resolve() for m in (service, contract, sys.modules["serve20"])):
         raise RuntimeError("Ambiguous native import.")
@@ -221,6 +236,8 @@ def established_profiles(requests: list[Request], folder: Path, receipt_sha256: 
                      program=CPU, encoder=signature, protocol=CONTRACT, packet=receipt_sha256)
         if singleton:
             stamp["service"] = STRICT_WORKER
+        if projected:
+            stamp.update(projected_service=PROJECTED, cpu_method=service.CPU_METHOD)
         if rule == "adaptive":
             stamp["ranking"] = vote
             extensions.describe_library(rows, library)

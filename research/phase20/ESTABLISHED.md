@@ -8,8 +8,9 @@ The two switches in this note are for a trusted operator comparing research buil
 |---|---|---|
 | `batch` (default) | Canonical parent, bounded resources, 160-row batch algorithm | Compatible frozen prefix only |
 | `singleton` | Canonical parent, one query per numerical pass, fixed historical tile sizes, direct primary Tanimoto | All inputs, source digests, algorithm, width and repeated receipt records checked before CPU inference |
+| `projected` | Same width-one molecular encoder as `singleton` | Group deterministic fingerprint searches. Keep neural and memory projections separate for each compound. Validate CPU source versions in addition to the strict checks. |
 
-Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. Neither mode permits a benchmark fold or historical input spelling through the serving CLI.
+Singleton is a numerical protocol. A request may contain up to 160 molecules. A Joint Prediction library is kept together at ranking time. The encoder works independently of other request members. The CPU adapter uses one row per upstream prediction and retains the Joint decision after that step. Supply the same engine to both commands. No engine permits a benchmark fold or historical input spelling through the serving CLI.
 
 ```bash
 python -B -m research.phase20 encode established.json packet_d \
@@ -22,6 +23,10 @@ python -B -m research.phase20 predict established.json result_d \
 ```
 
 Use the signed digest from the encoder through the trusted job ledger. The strict CPU interpreter also needs RDKit to validate the exact canonical inputs. See the [main instructions](README.md) for response settings. The worker rejects an altered request or a packet from a different algorithm. The historical model installations are private.
+
+### Faster strict CPU path
+
+To compare the projected implementation with the complete width-one reference, pass `--molecular-engine projected` to both commands. Use the same width-one molecular receipt for a paired CPU test. A batch receipt is incompatible. The [projected adapter](native/projected_service20.py) checks the implementation digests, reuses the installed stacks and wraps only the current session. Results include `provenance.projected_service` and `provenance.cpu_method` alongside the original encoder, base service and packet digests. For the initial comparison, use a fresh process for every installation. Never select a worker using request content.
 
 ## Ranking
 
@@ -64,3 +69,21 @@ Twenty-two canonical request rows, including repeated structures and aliases, ra
 | Adaptive | Joint balanced | 20 | 4 | 18 | 140 |
 
 The adaptive test used 12 distinct voters from 14 eligible rows. Eleven voters had a close neighbour, so the protected rule applied. Eight guarded rows accounted for 80 suppressed margins. The separate sign model never changes target order. The private verification receipt has SHA-256 `d50491e9a2d6b07e23effb2d63a5a7becd9703b9e6fdae4163eeacc7c657521c`. These tests measured execution and consistency without access to outcomes.
+
+## CPU parity on 22 structures
+
+The controlled timing below covers two separate scopes. The narrower test used 12 CPU threads and one saved molecular packet. The six-profile test used 20 allocated CPU threads, one packet, all six ranking profiles, a separate response model, output validation and file issuance. Each method ran once per test on a scheduled worker. The molecular GPU stage is outside both timing windows. The six-profile timer includes CPU model setup.
+
+| Timed operation | Width-one CPU | Projected CPU | Ratio |
+|---|---:|---:|---:|
+| Independent stage after setup | 2,250.75 s | 163.02 s | 13.81× |
+| Six profiles through checked downloads | 2,719.58 s | 361.09 s | 7.53× |
+
+On the narrower test all 94 recorded fields agreed byte for byte. Exact agreement also held when the panel was reversed. For the adapter test, compare the result rows in each paired JSON file and the SHA-256 value of the complete target table. All six comparisons agreed across all 22 submissions. The corresponding top-ten rows include response status and margins. The enclosing provenance fields record different implementations. These observations concern request consistency for this small panel. They do not measure external accuracy, general throughput or equivalence with retrospective development predictions.
+
+For reproducibility the reviewed copies remove an extra trailing line from two private sources. Their validation table uses the distributed LF digests. The signed job indexes are below. Each contains a digest of its private verification file, which records per-profile file digests.
+
+| CPU variant | Signed index SHA-256 |
+|---|---|
+| Width-one CPU | `5943af5daff3be63af7f3afb77c1c7eef7eb7aeda3c778644099db01f5c36de9` |
+| Projected CPU | `ed5d7bdbe4f743f75c38b10939b25dfb4b5b6dd22eb75c539732548cd31b9858` |

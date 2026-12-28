@@ -46,7 +46,7 @@ def parser():
         unit.add_argument("output", type=Path, help="new private directory")
         unit.add_argument("--chemistry-python", help="trusted Python executable with RDKit")
         if op != "prepare":
-            unit.add_argument("--molecular-engine", choices=["batch", "singleton"],
+            unit.add_argument("--molecular-engine", choices=["batch", "singleton", "projected"],
                               help="Established catalogue only. Use the same choice at both steps.")
         if op == "encode":
             unit.add_argument("--molecular-config", required=True, type=Path)
