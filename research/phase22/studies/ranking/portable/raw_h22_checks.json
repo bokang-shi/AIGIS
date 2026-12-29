@@ -1,0 +1,75 @@
+{
+  "code": {
+    "chemical87.py": "01c4ff86730aaf4edf1454464ece11edd2a7da0b51d107ba5a25140807cc885a",
+    "community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+    "community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+    "graph_nomination22.py": "07154bb0e3fd7c69cbc9a61c7830c58bbb3562639158f40cbd7977842477fc36",
+    "raw_h22.py": "49fee05493fa7900a0a53656d80ab9f58dc20246a970fbd8897b6c1895ba3882",
+    "rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+    "rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+  },
+  "grade_labels_read": false,
+  "new_requests": {
+    "compressed_ranker_bytes": 5776929,
+    "counts": {
+      "community": {
+        "changed": 26,
+        "distinct": 30,
+        "issued": 32,
+        "peers": true,
+        "positions": 80,
+        "protected": 3,
+        "singleton_ordering": 0
+      },
+      "independent": {
+        "changed": 28,
+        "distinct": 30,
+        "issued": 32,
+        "peers": false,
+        "positions": 97,
+        "protected": 1,
+        "singleton_ordering": 30
+      },
+      "joint": {
+        "changed": 26,
+        "distinct": 30,
+        "issued": 32,
+        "peers": true,
+        "positions": 80,
+        "protected": 3,
+        "singleton_ordering": 0
+      }
+    },
+    "distinct_checks": 30,
+    "owners": 30,
+    "repeat_rows": 2,
+    "rows": 32,
+    "scope": "Test of routing, position locks, parent reproduction and duplicate consistency only",
+    "singleton_scope": "Ordering only on independently supplied captured features",
+    "source": "Separate licensed H pipeline using the same ordering and graph modules on new structures",
+    "trees": 40
+  },
+  "schema": "historical-h-order-study-v1",
+  "technical": {
+    "community_parents_checked": [
+      "combined",
+      "biological",
+      "average"
+    ],
+    "comparison": "Exact reproduction against a separate implementation with canonical graph ties",
+    "graph_nominees_verified": 146624,
+    "held_role": 1,
+    "order_hash_definition": "Row-major signed little-endian int16 master IDs with shape (4582,10).",
+    "output_order_sha256": {
+      "community": "09d02b29b7f10d9b3f51ebaa36b986f48da12fdef0eb764a4ab85b13b344a951",
+      "independent": "5859fbd4164fc1bf16d9d3d9ea551e61028da4b977f992f1998cf3836d3735a7",
+      "joint": "a0ff99a959355f02bd92cf5cf3e78551542ec849314e7ff2db81804871d5fe0d"
+    },
+    "positions_verified": 137460,
+    "reference_matches": true,
+    "rows": 4582,
+    "seconds": 137.984,
+    "source_role": "Prespecified Independent and Joint ordering transfer, selected on roles 0 and 1",
+    "threads": 20
+  }
+}
