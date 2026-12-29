@@ -1,5 +1,7 @@
 # Double-cold transfer within the established catalogue
 
+The [donor-transfer follow-up](TRANSFER.md) and [repeated sign controls](PERMUTATIONS.md) supersede the first-pass model choices below. Both retain the original partition and offer separate pooled sensitivity estimates.
+
 Both axes are unseen to each fitted model. A training pair is eligible only if its molecule cluster and its protein cluster both lie outside the corresponding assessment groups. Each of six allocations produces sixteen held rectangles. The same 14,928 BindingDB development pairs (5,640 positive) or 9,766 BioSNAP pairs (5,001 positive) recur across allocations. The separate independent challenge was left closed.
 
 The historical score is the mean over sixteen within-rectangle metrics, then over six allocations. AUROC here pools pairs **within** each rectangle. Computing one ROC curve after concatenating scores from independently fitted models would answer a different question. Within-molecule and within-protein scores give each eligible entity with both labels equal weight in its rectangle. The pair-weighted variants are in the same tables.

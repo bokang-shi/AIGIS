@@ -1,0 +1,13 @@
+# Phase XXII matched score studies, version 9
+
+This is a development archive for the [evidence report](../../../evidence/ranking_history/RELEASE.md). From the repository root run `python research/phase22/studies/ranking/study_v9/verify.py` with standard Python 3.11 or newer. It verifies all referenced public module hashes, compiles them without execution, validates 15 aggregate tables and recomputes numerical contrasts.
+
+The [source index](index.json) maps each of 85 modules to its original research digest, public digest and bundle. Sixteen new modules are included here. The other 69 use the two earlier bundles directly. As documented there, local root parameters replace private workstation paths. Private data, historical trained models and PBS storage are required for the full replay. The public check is self-contained.
+
+1. Assemble the verified sources from the three bundles according to the index. Preserve relative paths, including the portable subdirectory. Use the v7 data roots and the authorized development bank.
+2. The five graph experiments use `extended_fit22.py` and `extended_period22.py`, with matched assessment in `extended_blindread22.py` and `extended_strata22.py`. Model names, parameter sets, training address hashes and score hashes are recorded in the evidence manifest.
+3. The twelve independent comparison fits use `tetrad_fit22.py` and `tetrad_apply22.py`. The sealed network is applied to the complete catalogue before any evaluation addresses are selected. `tetrad_read22.py` checks both signatures before measuring outcomes.
+4. `prior_slate22.py` issues two sets of ten target addresses on the eligible later roster. `prior_full22.py` extracts all required score heads. `history_menu22.py whole` checks the receipts and computes every present nominee on the graph fit. `history_controls22.py whole fullA` and `history_assays22.py fullA assayA` apply the same [pooling functions](source/portable/history_fusion22.py) to both lists and all requested assays. They need no assessment labels.
+5. For metrics run `history_assays_read22.py assayA firstScore` and `history_compare22.py panel_abs1 assayA control22`. The latter also requires the earlier v8 score packets. For fixed-membership ranking use `history_rerank22.py fullA original` followed by `history_read22.py original`. Finally `evidence_v9_22.py` assembles aggregate tables. Use isolated output directories for replay.
+
+The portable pooling functions need NumPy and SciPy. They operate on already authenticated heads and historical support decisions. The archived rank inputs are fixed research forecasts. This packet does not provide an alternative production route.
