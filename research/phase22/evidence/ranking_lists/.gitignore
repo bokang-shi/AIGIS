@@ -1,0 +1,7 @@
+# Only explicitly documented aggregates.
+!/ceiling.tsv
+!/clock_arm.tsv
+!/clock_contrast.tsv
+!/clock_slate.tsv
+!/policy.tsv
+!/selection.tsv
