@@ -156,3 +156,9 @@
 !/ranking_followup/wave_contrasts.tsv
 !/ranking_followup/wave_overview.tsv
 !/ranking_followup/wave_scores.tsv
+!/h6_geometry/arms.tsv
+!/h6_geometry/groups.tsv
+!/h6_geometry/paired.tsv
+!/h6_geometry/seeds.tsv
+!/h6_geometry/sizes.tsv
+!/h6_geometry/summary.tsv
