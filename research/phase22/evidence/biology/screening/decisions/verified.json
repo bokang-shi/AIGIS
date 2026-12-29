@@ -1,0 +1,40 @@
+{
+ "bank": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "development": true,
+ "method": "4c60609c0e0bd6cc18b07d19020d610024c1256eb8b8d15cbdff447c68341b4c",
+ "plans": {
+  "ind": [
+   "ind_xx",
+   "ind_primary_maximum",
+   "ind_budget_maximum",
+   "ind_budget_cautious"
+  ],
+  "joint": [
+   "joint_xx",
+   "joint_high_rescue_maximum",
+   "joint_budget_rescue_maximum",
+   "joint_budget_rescue_cautious"
+  ]
+ },
+ "post_selection": true,
+ "reserved": false,
+ "source": "6d0fe9d6e72e1db9cdc9c19ce12eb85f4ecebeee2d60f2129d74d10ef9b450e3",
+ "tables": {
+  "changes": {
+   "rows": 24,
+   "sha256": "2eb0a12fcc4e8a487183668db9532238eec89c98b0d01550d5c5e650187fdbdb"
+  },
+  "contrasts": {
+   "rows": 120,
+   "sha256": "24704e5f7eea688b33343670db224b35a7fef4a186c794028145e68ef18bd858"
+  },
+  "frontier": {
+   "rows": 12,
+   "sha256": "8468dfc72c5875660fbefe04748d5c342f1b272ca10e0ee489edb1840285dc4c"
+  },
+  "operating_points": {
+   "rows": 8,
+   "sha256": "3f550289e94594c4c6c4a5cb59679ed44e1e978c2198aa73f87f5d4c384c2a0f"
+  }
+ }
+}

@@ -19,3 +19,7 @@ Lead with the matched strategy comparison, the explicit trade-off in weak measur
 The [original benchmark trajectory](../evidence/trajectory/README.md) ends at a prior point in development. The [screening record](../evidence/biology/screening/README.md) documents the latest development maxima and the three-target alternatives. The [release guide](../../../docs/research-release.md) is authoritative for the supported product. The later research choices neither redefine the six stages nor replace any packaged model.
 
 From the checkout root, run `python research/phase22/manuscript/latest22.py` to verify the kinase update. Figure directories include their own caption, script, checked tables or relative paths, and recorded digests. Reproducing a model fit requires the authorised private resources and the separate acquisition environment. No independent evaluation has been opened to prepare this update.
+
+## Screening depth and measured weak returns
+
+[The paired comparison](../evidence/biology/screening/decisions/README.md) separates changing the first three places from changing admission further down the list. Relative to Phase XX, the two changes together reduce measured weak returns at ten by 154 for Independent and 317 for Joint. Active gains of 64 and 218 remain uncertain. The model choices are exploratory. Unmeasured replacements cannot be scored as correct.

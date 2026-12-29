@@ -1,0 +1,5 @@
+# Aggregate counts and paired estimates only.
+!/operating_points.tsv
+!/changes.tsv
+!/contrasts.tsv
+!/frontier.tsv
