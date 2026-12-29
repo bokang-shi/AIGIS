@@ -4,6 +4,10 @@ The additional [ordering code](raw_h22.py) runs on **admitted historical H offer
 
 Use the [research release](../../../../../docs/research-release.md) for the installed predictor. This research route is separate from the default kernel, Agreement and the ordinary historical H launcher. It fixes the established historical coverage of 2,117 targets at ten positions, with Balanced ranking and no response score. It is outside the public website and installed command.
 
+A [second fresh-input check](FRESH_H.md) covers the standalone molecular request, reversed order, repeated chemistry, private provider handoff and independent replay of these modules.
+
+For the commands that produce these inputs, see [the licensed provider procedure](LICENSED_PROVIDER.md).
+
 ## Where the computation starts
 
 1. Follow the [historical acquisition instructions](../../../../../docs/historical-acquisition.md) to prepare and authenticate the private H dependencies. Use the [whole-library procedure](../../../../../docs/historical-library.md) for Joint Prediction. Keep molecule input blocks within 160 rows. A Joint vote can span multiple authenticated blocks.
