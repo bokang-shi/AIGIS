@@ -230,3 +230,6 @@
 !/c2/profiles/selection.tsv
 !/c2/profiles/strata.tsv
 !/c2/profiles/topk.tsv
+!/kinase/libraries/libraries.tsv
+!/kinase/libraries/paired.tsv
+!/kinase/libraries/scores.tsv

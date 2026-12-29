@@ -1,0 +1,31 @@
+{
+  "groups": 507,
+  "inputs": {
+    "controls": "1562cd4e555e9cf4b10ff3afa5d6bd41ba7ab0f90b134f36f1bc70ec2d6d3374",
+    "current": "1af37999ed5a5ac1c08724791550347ca92ab6c1c926242589c60565c72af70e",
+    "ligands": "1a2c0be8702012f2aaf8f20b4e8b051a8bb1fb1a29025896c8eef526dba8fc18",
+    "surface": "eeb06811d5d38e03587c0b859ec6ba181ab2a8fbf0fb62e1d0744e527dc9a958"
+  },
+  "issued": "f56583ab38cf658cf90da27b57700d254f0569ba4e825e75c951cae451a595b9",
+  "n": 546,
+  "raw_receipt_sha256": "5954abea10f8f2215d1daf93f24e17c387c6b9e729ab48d5e551e014d93490b5",
+  "source": "5b10470185cfcf62b794804b69f130f95798c513204f446006ce0a20cce6edbb",
+  "tables": {
+    "libraries.tsv": {
+      "export": "8d92ad366fdbc56446f4ff249f71a67079aa09c7143ac68a61cb624cc69a40f9",
+      "original": "8d92ad366fdbc56446f4ff249f71a67079aa09c7143ac68a61cb624cc69a40f9",
+      "rows": 60
+    },
+    "paired.tsv": {
+      "export": "c63ddae302ffe650515e661bdac624982293ed84d8af7a5d33696b8adab51e7e",
+      "original": "c63ddae302ffe650515e661bdac624982293ed84d8af7a5d33696b8adab51e7e",
+      "rows": 7872
+    },
+    "scores.tsv": {
+      "export": "937048efb467d21a996369ec6b845057fe5412b9c4feabdb987a4d86633db7e1",
+      "original": "937048efb467d21a996369ec6b845057fe5412b9c4feabdb987a4d86633db7e1",
+      "rows": 4368
+    }
+  },
+  "uncertainty": "4096 paired clusters, fixed library and fits, exploratory"
+}
