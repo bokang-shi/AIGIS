@@ -2,15 +2,44 @@
 
 Use this separate offline launcher to study the historical decision procedure with fresh inputs. For ordinary inference see the [research release](research-release.md). The private browser cannot select H.
 
-## Which result belongs to which procedure?
+## What the historical comparisons measure
 
-| Name | What was exercised | Interpretation |
-|---|---|---|
-| Held F | A previously inspected role of 4,581 molecules, including 3,699 positives | Reconstructed MAP@10 0.776609 and archived MAP@10 0.776800. The absolute difference is −0.000191. This was a technical diagnostic. |
-| H engineering comparisons | Historical groups of 54, 112 and 326 molecules | Isolated per-query arithmetic, then tiled and resident implementations. The F score above does not measure H. |
-| Frozen H | A new input from the canonical E encoder and the resident H receiver | This launcher. The six example molecules ran in both strategies. They have no benchmark labels. |
+The engineering question is how closely the raw molecular pipeline reproduces earlier research decisions. The [aggregate evidence](historical-comparisons.json) covers a previously inspected development role. Earlier calibration used the full development population, even though the reconstruction used role-zero models wherever a role was required. The intervals describe paired differences on these records. They do not establish generalisation.
 
-The [F technical comparison](../research/phase20/native/TECHNICAL_F.md), [held H evidence](../research/phase20/native/HELD_H.md) and [resident H description](../research/phase20/native/H_RESIDENT.md) describe the historical comparisons. Development data influenced earlier calibration. Recomputing a prediction from SMILES does not remove that history.
+The comparison used 4,581 molecules, 2,117 eligible targets and a ten-target output. There were 4,305 measured active and 3,438 measured weak interactions. The MAP@10 denominator includes all measured active targets for each of 3,699 positive queries. Recovery and weak counts use all 4,581 queries. A missing measurement contributes to neither count. The 1,589 queries with both outcomes support preference estimates.
+
+| Procedure on the same role | MAP@10 | Active first | Weak first | Active at ten | Weak at ten |
+|---|---:|---:|---:|---:|---:|
+| Archived initial order | 0.776800 | 2,755 | 304 | 3,683 | 2,004 |
+| E initial reconstruction | 0.773867 | 2,749 | 295 | 3,679 | 1,999 |
+| F initial reconstruction | 0.776609 | 2,755 | 303 | 3,681 | 2,002 |
+| H initial reconstruction | 0.776609 | 2,755 | 303 | 3,681 | 2,002 |
+| H after admission, Independent Prediction | 0.776485 | 2,755 | 303 | 3,679 | 1,943 |
+| H previous prefix, Joint Prediction | 0.797877 | 2,844 | 306 | 3,759 | 2,032 |
+
+The initial order is `registered_dominance`. The historical launcher uses `registered_dominance_admitted` for Independent Prediction and `previous_prefix` for Joint Prediction. The table compares role-zero counterparts. The launcher's ordinary fresh-input path uses the full-availability encoder, accepts no held role and has no measured score for these example molecules.
+
+### Where the implementations differ
+
+H exchanged information only after all 30 molecular blocks were complete. The full Joint Prediction run used one supplied collection with 4,429 distinct chemical representatives. Relative to the admitted Independent order it recovered 89 more active first choices and 80 more actives at ten, alongside 3 more weak first choices and 89 more weak at ten. The paired MAP@10 difference was +0.021392. Its approximate 95% interval was +0.009792 to +0.032993 over 264 positive-query groups. The library composition is part of the experiment.
+
+H differed from the archived initial order in 547 lists, 1,660 slots, 204 target sets and 16 first choices. The paired MAP@10 difference was −0.000191, with a 95% group interval of −0.000789 to +0.000407. Against F the five tested Independent rules returned identical aggregate metrics. Two initial lists changed across five slots, preserving their first choices and target sets. The underlying 72 nominations matched in 4,580 of 4,581 rows. Among 64,358,328 aligned numerical feature cells, 50,074,828 were numerically identical. The downstream admission and related-target model outputs reproduced exactly for the two input histories, despite the residual upstream differences.
+
+### Optional expert and weak-interaction checks
+
+These comparisons reuse the same technical role. The expert is the earlier Phase XX combination of consensus and reporting. The separately packaged Phase XXII Agreement model uses different fitted heads.
+
+| Experimental Independent procedure | MAP@10 | Active first | Weak first | Active at ten | Weak at ten |
+|---|---:|---:|---:|---:|---:|
+| Historical expert | 0.777440 | 2,764 | 303 | 3,684 | 2,005 |
+| Expert with weak-tail protection | 0.777395 | 2,764 | 303 | 3,683 | 1,976 |
+| Expert with related-target admission | 0.777639 | 2,764 | 303 | 3,689 | 2,043 |
+| Related-target admission with weak-tail protection | 0.777594 | 2,764 | 303 | 3,688 | 2,016 |
+| Archived related-target order | 0.777859 | 2,765 | 304 | 3,690 | 2,041 |
+
+The historical expert improved on the initial H reconstruction by 0.000831 MAP@10. The paired 95% interval ranged from −0.001423 to +0.003085. Weak-tail protection left the top five fixed. Using offers from two molecular orderings and the broad four-model response rule removed 29 weak interactions at ten for one fewer active than the plain expert. Related-target admission recovered five more active and added 38 weak interactions at ten. A less restrictive leader exchange reduced MAP@10 by 0.000518 on the related-target order. These alternatives remain experimental.
+
+The [F technical comparison](../research/phase20/native/TECHNICAL_F.md), [earlier H checks](../research/phase20/native/HELD_H.md) and [resident H description](../research/phase20/native/H_RESIDENT.md) provide historical context. The aggregate supplement records the sealed inputs, exact reconstruction differences and metric estimates without individual structures or assay records.
 
 ## Operating boundary
 
@@ -38,6 +67,19 @@ The [historical asset map](../src/aigis/release/historical_assets.json) names th
 | H host | Linux, Python 3.11, g++ with C++17 and OpenMP, executable temporary storage and enough RAM to hold the resident donor table and models |
 
 `WORK`, `XIX` and `XX` are the private campaign roots in the [installation map](research-release.md#asset-map-and-recovery). `LAST` is the private `consolidation-20261222` installation. Use the campaign PBS driver with `REL`, `PBS_JOBID`, `TMPDIR` and the thread allocation intact. The H CPU process uses the Torch environment with CUDA hidden. The ordinary chemistry interpreter launches it and validates its output.
+
+Keep the approved Phase XVII runtime bindings when launching the H receiver. The molecular JSON is only used for the E pass. In particular the resident H predictor reads `AIGIS_NATIVE` during startup, including when its input prefix has already been encoded. In an allocated Linux job, the campaign driver sources `"$WORK/ops/setup.sh"` and sets `AIGIS_REVIEW_PYTHON="$FIT_PY"`. A clean wrapper must pass the same bindings to the child. Check them inside the scheduled allocation.
+
+```bash
+test "$AIGIS_ROOT" = "$WORK/resources" && test -d "$AIGIS_ROOT" || exit 1
+test "$AIGIS_NATIVE" = "$WORK/native" && test -d "$AIGIS_NATIVE" || exit 1
+test "$AIGIS_LOOKUP" = "$AIGIS_NATIVE/nearest.so" && test -f "$AIGIS_LOOKUP" || exit 1
+test -x "$AIGIS_NOMINATION_PYTHON" && test -x "$AIGIS_REVIEW_PYTHON" || exit 1
+test -x "$FIT_PY" && test -x "$GPU_PY" || exit 1
+test -n "$AIGIS_FREE_GIB" || exit 1
+```
+
+Use the verified installation's existing values. The checks above only confirm that the paths are available. Retain all source and data digest checks.
 
 A Linux operator can produce the molecular configuration inside an authorised allocation with the following command. Use the verified, platform-specific kernel installation. The launcher stages the exact installed package source under a temporary `src` folder so the isolated nomination subprocess sees it. The temporary directory contains only software and job-specific inputs.
 
@@ -90,4 +132,4 @@ Six new molecules from [library.json](../examples/research/library.json) were en
 | Independent Prediction | 259.411 s | `O60885` |
 | Joint Prediction | 262.865 s | `O60760` |
 
-The maximum measured single-process resident memory for the CPU validation was 39.80 GiB. The timings include fresh worker startup and validation. They are fixture observations, not latency guarantees or efficacy evidence. This example illustrates genuine inference under a particular historical implementation. It does not supply a held H benchmark score.
+The maximum measured single-process resident memory for the CPU validation was 39.80 GiB. The timings include fresh worker startup and validation. Treat them as fixture observations. This example illustrates genuine inference under a particular historical implementation. It does not supply a held H benchmark score.

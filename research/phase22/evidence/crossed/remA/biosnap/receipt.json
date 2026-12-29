@@ -1,0 +1,35 @@
+{
+  "issued": "afaac45cf76b5e7ca9d3e12f8e0d864161213d1b9439cec98de68edd47af7710",
+  "methods": 45,
+  "predictions": "9ccb54bdee420d91dbfbbf78a98c8f019999c74cdddf6f8a3cfd1e882b32bca3",
+  "primary": "aligned",
+  "prior": "dc9a12fc56625cd778151d7687c914c5cb83ae28df2999e94559d7ea4ab8f868",
+  "prior_method": "add_paired_avg",
+  "raw_receipt_sha256": "3d014f4f74cf31fdb6459dcaeeb8e967bd75854ecb52a44ee5a48a7a0bf927cb",
+  "source": "remA",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "f9cfc614a19f5d697111adab59c179d3eef8fa23241e5c35b15117bc63999292",
+      "original": "f9cfc614a19f5d697111adab59c179d3eef8fa23241e5c35b15117bc63999292",
+      "rows": 132
+    },
+    "seeds.tsv": {
+      "export": "9e3fdc777c4ef6f5c5ef0dc9674aaa582b7f9843f6d20d1d033b5de595c3b239",
+      "original": "9e3fdc777c4ef6f5c5ef0dc9674aaa582b7f9843f6d20d1d033b5de595c3b239",
+      "rows": 270
+    },
+    "summary.tsv": {
+      "export": "0eb86b29a6326f1e05de40b2457f61826b48507f507dface0caa9597dc3233bf",
+      "original": "0eb86b29a6326f1e05de40b2457f61826b48507f507dface0caa9597dc3233bf",
+      "rows": 45
+    },
+    "support.tsv": {
+      "export": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+      "original": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+      "rows": 192
+    }
+  },
+  "tag": "biosnap",
+  "technical_records": 96,
+  "test_count": 9766
+}

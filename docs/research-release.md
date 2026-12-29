@@ -96,6 +96,8 @@ aigis-research verify series/0002 --request library.json
 aigis-research serve --installation cpu.json --warm
 ```
 
+On Linux x86-64 with sufficient memory, the [accelerated CPU option](cpu-acceleration.md) keeps 2.24 GiB of fitted arrays resident and shares two ligand scans. Run `aigis-research check --accelerated` first. Append `--accelerated` to `batch` or `serve --warm` to opt in.
+
 The first request pays startup costs. Later requests reuse the approved model objects. Each request gets a fresh chemistry calculation, overlap checks, candidate list and, if Joint, a graph over that request alone. Use one file per intended library. The batch command writes separate numbered directories and a final `batch.json` with timings and receipt digests. If the worker fails, the batch stops. Check completed folders and resubmit unfinished requests in a new batch. The browser retires a failed worker before the next attempt.
 
 | Five-thread kernel session | First request | Subsequent observations |

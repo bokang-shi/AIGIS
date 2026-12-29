@@ -20,3 +20,7 @@ The first step refuses to overwrite a receipt and only reads non-label assets. T
 ## Research interpretation
 
 `sibling22.py` defines support and receptor relationships. `lists22.py` pools the earlier nominations. `rare22.py` handles a crowded neighbourhood and an isolated under-assayed sibling. `assays22.py` adds a response gate and issues all 22 combinations before grading. `grade22.py` uses the archived endpoint conventions. `rebuild22.py` independently checks the selected combination and controls. The clinical-field compression never reads the sign labels being evaluated. Development choices were informed by previous scores. Selection and small-study uncertainty preclude a confirmatory claim.
+
+## Supplied libraries
+
+The [common-supply study](../../evidence/h1_libraries/) uses the same ranked lists for 710 configurations, including fixed PPB control menus. Its reproduction steps follow the results table.

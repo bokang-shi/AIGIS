@@ -1,0 +1,489 @@
+{
+  "benchmark_sha256": "1106380197a7a50d1391483cf188a0b8b609b63e0e30e3e393ab18e59cba91f3",
+  "hardware": {
+    "affinitized_logical_cpus": 20,
+    "compiler": "g++ (GCC) 13.2.0",
+    "concurrent_model_processes": 2,
+    "cpu family": "23",
+    "env": {
+      "MKL_NUM_THREADS": "5",
+      "OMP_NUM_THREADS": "5",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "microcode": "0x830107d",
+    "model": "49",
+    "model name": "AMD EPYC 7742 64-Core Processor",
+    "numpy": "1.26.4",
+    "per_process_threads": 5,
+    "python": "3.11.5",
+    "stepping": "0",
+    "system": "Linux",
+    "tested_instruction_set": "AVX2"
+  },
+  "models": {
+    "agreement": {
+      "checks": {
+        "carrier_ids": 482676,
+        "reference_rows": 953394,
+        "reference_tile_sizes": [
+          64,
+          192,
+          512
+        ],
+        "rows": 19,
+        "values": 7119471
+      },
+      "pilot_parity_sha256": "42e5c3d72aac291aa46309e91f58187816c770fdda333aae2996811f2369e8b1",
+      "preparation_seconds": 8.346808,
+      "process_peak_kib": 5265688,
+      "results": {
+        "batch": {
+          "accelerated_seconds": [
+            3.776349,
+            4.124589,
+            3.474365
+          ],
+          "issued_ranks": 120,
+          "median_factor": 2.883611,
+          "prediction_sha256": "b7a47620b88e57473856f29dc077c119054750c22d987735d3057e93e6ca28e2",
+          "standard_seconds": [
+            11.032503,
+            10.74302,
+            10.889523
+          ],
+          "submitted": 12
+        },
+        "large": {
+          "accelerated_seconds": [
+            23.294819,
+            22.978538,
+            23.138114
+          ],
+          "issued_ranks": 720,
+          "median_factor": 1.419384,
+          "prediction_sha256": "5d87b64a63522fd0fa255aa399fd20455e0d77c5d2f3a33a8d75ee22daeb9ae5",
+          "standard_seconds": [
+            32.841878,
+            33.651066,
+            32.743116
+          ],
+          "submitted": 72
+        },
+        "library": {
+          "accelerated_seconds": [
+            1.992389,
+            1.956036,
+            2.009967
+          ],
+          "issued_ranks": 60,
+          "median_factor": 4.552867,
+          "prediction_sha256": "7d30dd11b1aed7fb2f4452cbf6936ee3739ec9ef97199c699eef08c2b901c8af",
+          "standard_seconds": [
+            9.071083,
+            8.945728,
+            9.294015
+          ],
+          "submitted": 6
+        },
+        "selective": {
+          "accelerated_seconds": [
+            3.424328,
+            2.761142,
+            2.857556
+          ],
+          "issued_ranks": 90,
+          "median_factor": 3.450667,
+          "prediction_sha256": "e09d389f98ef865793739874f9fc56d2c89397b61a996fa39e3e817654b0e51b",
+          "standard_seconds": [
+            9.62823,
+            9.942522,
+            9.860473
+          ],
+          "submitted": 10
+        },
+        "solo": {
+          "accelerated_seconds": [
+            0.647688,
+            0.614076,
+            0.661412
+          ],
+          "issued_ranks": 10,
+          "median_factor": 10.974411,
+          "prediction_sha256": "0bcc6c1e813690ec67640fc55af23bb97ee3317831334bf831448f041ad4f2e7",
+          "standard_seconds": [
+            7.15082,
+            7.067688,
+            7.107994
+          ],
+          "submitted": 1
+        }
+      },
+      "startup_seconds": 41.235738
+    },
+    "kernel": {
+      "checks": {
+        "carrier_ids": 482676,
+        "reference_rows": 953394,
+        "reference_tile_sizes": [
+          64,
+          192,
+          512
+        ],
+        "rows": 19,
+        "values": 7119471
+      },
+      "pilot_parity_sha256": "76a9e159c053f273ed0ebfff87ce28648039b9395f1825704d7aad306b7b46e3",
+      "preparation_seconds": 9.041805,
+      "process_peak_kib": 5234456,
+      "results": {
+        "batch": {
+          "accelerated_seconds": [
+            3.242729,
+            3.684151,
+            4.138047
+          ],
+          "issued_ranks": 120,
+          "median_factor": 2.965429,
+          "prediction_sha256": "75767db2c187eb295e11a3faa2fc06f59e2c50f2a79e5796701f21a34c4ba5c1",
+          "standard_seconds": [
+            10.549978,
+            11.39737,
+            10.925088
+          ],
+          "submitted": 12
+        },
+        "large": {
+          "accelerated_seconds": [
+            22.125366,
+            22.322765,
+            21.783733
+          ],
+          "issued_ranks": 720,
+          "median_factor": 1.501128,
+          "prediction_sha256": "dfabac6937bacddedf61d10074acf0cec5f4489ededb3b639631b24ac6066f83",
+          "standard_seconds": [
+            33.565585,
+            33.213007,
+            32.986786
+          ],
+          "submitted": 72
+        },
+        "library": {
+          "accelerated_seconds": [
+            2.012096,
+            1.837719,
+            2.090878
+          ],
+          "issued_ranks": 60,
+          "median_factor": 4.482771,
+          "prediction_sha256": "a2674c1191b74ca334699e83639c1a80c3c94b53702d83ca431da1f507f3b1de",
+          "standard_seconds": [
+            9.128213,
+            9.019765,
+            8.916902
+          ],
+          "submitted": 6
+        },
+        "selective": {
+          "accelerated_seconds": [
+            3.312711,
+            2.809501,
+            3.293191
+          ],
+          "issued_ranks": 90,
+          "median_factor": 3.029348,
+          "prediction_sha256": "3cc065fa8b3f15b67bfb01ab987d235c9ccacd162d5dc813305066373c38885b",
+          "standard_seconds": [
+            9.97622,
+            10.118397,
+            9.53212
+          ],
+          "submitted": 10
+        },
+        "solo": {
+          "accelerated_seconds": [
+            0.614752,
+            0.619789,
+            0.714284
+          ],
+          "issued_ranks": 10,
+          "median_factor": 11.440226,
+          "prediction_sha256": "cc4a67362689f6d7c6afdd2d2c8ddba169a8667b0442d4be52d481138245687b",
+          "standard_seconds": [
+            7.055426,
+            7.17482,
+            7.090526
+          ],
+          "submitted": 1
+        }
+      },
+      "startup_seconds": 41.233961
+    }
+  },
+  "nominal_cohorts": {
+    "batch": "Independent twelve distinct",
+    "large": "Joint 72 rows from twelve repeated structures",
+    "library": "Joint six",
+    "selective": "Joint Selective ten including a repeat and an overlap",
+    "solo": "Independent single"
+  },
+  "procedure": "Each process warmed both paths on each case. Three paired rounds alternated standard and accelerated order. Median factor is the ratio of medians.",
+  "release": "1.0.0rc1",
+  "retained_bank_bytes": 2399780100,
+  "scope": "in-process research benchmark of the accelerated implementation",
+  "wheel_check": {
+    "baseline_sha256": [
+      "38043a439ad95c7c545d87a15f512ae2744e5d2d3a369920815cc5e63bbb9788",
+      "e12ceb527d221d641280cf27530b46a88f0a75728434e744221556a1c5fc8c76"
+    ],
+    "development_wheel_sha256": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280",
+    "implementation": {
+      "acceleration.py": "12a0599d14a007523bc03fa901fcab0d364167ba07f657e62132fede525cad66",
+      "reduction.cpp": "7c1b7ce48d1fe61bcf5798ef582a6ec9810ae0a4c2595b3777cbf40def6e4d40",
+      "scan.cpp": "19195b0c835963e84bf1db8e384f0404fa8e0555d912eb4ef29ece3161bbf034"
+    },
+    "linux_tests": 5,
+    "record_sha256": "c71198002e644d98dfe88e68cacfe0a64201b9a7c1e892b97b0d0da897663c2b",
+    "requests": 40,
+    "sessions": {
+      "agreement": {
+        "matches": 13,
+        "model": "agreement",
+        "peak_process_kib": 4638356,
+        "requests": 13,
+        "route": "operator batch",
+        "runtime_seconds": [
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 51.579
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.177
+          },
+          {
+            "case": "independent",
+            "issued_rows": 6,
+            "seconds": 2.29
+          },
+          {
+            "case": "joint_selective",
+            "issued_rows": 6,
+            "seconds": 3.254
+          },
+          {
+            "case": "independent_selective",
+            "issued_rows": 6,
+            "seconds": 2.807
+          },
+          {
+            "case": "duplicates",
+            "issued_rows": 8,
+            "seconds": 3.201
+          },
+          {
+            "case": "shuffled",
+            "issued_rows": 6,
+            "seconds": 2.231
+          },
+          {
+            "case": "blocked",
+            "issued_rows": 1,
+            "seconds": 0.774
+          },
+          {
+            "case": "withheld",
+            "issued_rows": 0,
+            "seconds": 0.026
+          },
+          {
+            "case": "fresh",
+            "issued_rows": 6,
+            "seconds": 1.864
+          },
+          {
+            "case": "fresh_solo",
+            "issued_rows": 6,
+            "seconds": 2.355
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.051
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.643
+          }
+        ]
+      },
+      "average": {
+        "matches": 6,
+        "model": "average",
+        "peak_process_kib": 4829312,
+        "requests": 6,
+        "route": "operator batch",
+        "runtime_seconds": [
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 54.147
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.998
+          },
+          {
+            "case": "blocked",
+            "issued_rows": 1,
+            "seconds": 0.861
+          },
+          {
+            "case": "joint_selective",
+            "issued_rows": 6,
+            "seconds": 3.411
+          },
+          {
+            "case": "independent_selective",
+            "issued_rows": 6,
+            "seconds": 2.68
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.739
+          }
+        ]
+      },
+      "batch": {
+        "matches": 14,
+        "model": "kernel",
+        "peak_process_kib": 4729296,
+        "requests": 14,
+        "route": "operator batch",
+        "runtime_seconds": [
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 52.641
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.764
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.33
+          },
+          {
+            "case": "independent",
+            "issued_rows": 6,
+            "seconds": 2.396
+          },
+          {
+            "case": "blocked",
+            "issued_rows": 1,
+            "seconds": 0.661
+          },
+          {
+            "case": "withheld",
+            "issued_rows": 0,
+            "seconds": 0.031
+          },
+          {
+            "case": "duplicates",
+            "issued_rows": 8,
+            "seconds": 3.079
+          },
+          {
+            "case": "joint_selective",
+            "issued_rows": 6,
+            "seconds": 3.314
+          },
+          {
+            "case": "independent_selective",
+            "issued_rows": 6,
+            "seconds": 2.297
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.034
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.603
+          },
+          {
+            "case": "boundary",
+            "issued_rows": 6,
+            "seconds": 2.366
+          },
+          {
+            "case": "tiled",
+            "issued_rows": 161,
+            "seconds": 50.559
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.624
+          }
+        ]
+      },
+      "web": {
+        "matches": 7,
+        "model": "agreement",
+        "peak_process_kib": null,
+        "requests": 7,
+        "route": "authenticated staging",
+        "runtime_seconds": [
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 40.663
+          },
+          {
+            "case": "single",
+            "issued_rows": 1,
+            "seconds": 0.91
+          },
+          {
+            "case": "joint_selective",
+            "issued_rows": 6,
+            "seconds": 3.623
+          },
+          {
+            "case": "independent_selective",
+            "issued_rows": 6,
+            "seconds": 2.421
+          },
+          {
+            "case": "blocked",
+            "issued_rows": 1,
+            "seconds": 0.911
+          },
+          {
+            "case": "duplicates",
+            "issued_rows": 8,
+            "seconds": 3.323
+          },
+          {
+            "case": "library",
+            "issued_rows": 6,
+            "seconds": 2.419
+          }
+        ]
+      }
+    },
+    "threads_per_worker": 5,
+    "workers": 4
+  }
+}

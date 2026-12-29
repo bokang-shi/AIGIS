@@ -21,7 +21,7 @@ from research.phase20.interface import encode, write_new
 
 from . import __version__
 from .contracts import read_request, verify
-from .installation import Installation, check_sources, file_sha
+from .installation import Installation, accelerated_backend, check_sources, file_sha
 
 
 def supported(installation: Installation):
@@ -41,10 +41,12 @@ def _stop(proc):
 
 
 @contextmanager
-def _child(installation, work, quiet):
+def _child(installation, work, quiet, accelerated=False):
     check_sources()
     installation.save(work / "operator.json")
     cmd = [sys.executable, "-B", "-m", "aigis.release.session"]
+    if accelerated:
+        cmd.append("--accelerated")
     with subprocess.Popen(cmd, env=installation.worker_env(work), cwd=work,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL if quiet else None, start_new_session=True) as proc:
@@ -64,8 +66,13 @@ def _child(installation, work, quiet):
 
 class Session:
     """Lazy, serial, bounded-lifetime model process. A failure discards the entire worker."""
-    def __init__(self, installation: Installation, *, quiet=False, timeout=None):
+    def __init__(self, installation: Installation, *, quiet=False, timeout=None, accelerated=False):
         supported(installation)
+        if type(accelerated) is not bool:
+            raise ValueError("Choose a Boolean acceleration setting.")
+        if accelerated:
+            accelerated_backend().supported()
+        self.accelerated = accelerated
         self.installation = installation
         self.quiet = quiet
         self.timeout = timeout
@@ -77,7 +84,7 @@ class Session:
     def _process(self):
         with tempfile.TemporaryDirectory(prefix="aigis-warm-") as directory:
             work = Path(directory).resolve()
-            with _child(self.installation, work, self.quiet) as proc:
+            with _child(self.installation, work, self.quiet, self.accelerated) as proc:
                 yield proc, work
 
     def predict(self, source: Path, output: Path):
@@ -126,13 +133,13 @@ class Session:
         self.close()
 
 
-def batch(requests: list[Path], output: Path, settings: Path):
+def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=False):
     """Reuse one CPU installation. Each request retains its own graph and overlap checks."""
     if not requests:
         raise ValueError("A batch requires at least one request.")
     installation = Installation.read(settings)
     checks = []
-    with Session(installation) as session:
+    with Session(installation, accelerated=accelerated) as session:
         output.mkdir(exist_ok=False, mode=0o700)
         for i, source in enumerate(requests, 1):
             dest = output / f"{i:04d}"
@@ -144,6 +151,8 @@ def batch(requests: list[Path], output: Path, settings: Path):
                                receipt_sha256=file_sha(dest / "complete.json"),
                                seconds=round(time.monotonic()-started, 3)))
     record = dict(release=__version__, schema="aigis-batch-v1", requests=checks)
+    if accelerated:
+        record["backend"] = "accelerated"
     write_new(output / "batch.json", encode(record))
     return record
 
@@ -158,6 +167,10 @@ def _worker():
     operator = Installation.read(Path("operator.json"))
     supported(operator)
     models = Models(operator)
+    if sys.argv[1:] == ["--accelerated"]:
+        accelerated_backend().enable(models)
+    elif sys.argv[1:]:
+        raise ValueError("Unsupported warm worker option.")
     for row in sys.stdin.buffer:
         if not re.fullmatch(rb"request-[a-zA-Z0-9_-]+\n", row):
             raise RuntimeError("Invalid private worker message.")
