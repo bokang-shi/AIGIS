@@ -1,0 +1,88 @@
+{
+  "programs": {
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae",
+    "shape/TRIANGLES.md": "5bfbc06c369f2c75d51dc0b6f050b11eb0ab9eb4fb9772f9e9d8973d10bcd8ba",
+    "shape/points22.py": "806f5dbd88ea7935e2e461770401b9ef2ec5b78d033afafd2b801caec0d505df",
+    "shape/similar22.py": "2d487358552f30095cf14bd87b3f251773534bf0c52a8bfdb0c798a9f360f4f3",
+    "shape/spatial22.py": "787ee8c3c19cae92ed46bdf9f6daa2de8f82de16600368aa31ca17589e7dc6fb",
+    "shape/triad_read22.py": "d8584b2c0784bd9ee5de520724370051116ffaa47b42c397cd417688f6454c05",
+    "shape/triangles22.cpp": "596f61a5c60e638beb2afb5d419091b7b36f105eb6b7d4ed66ba35396cb9ab2e",
+    "shape/vote22.py": "8577201c77475b86469310778122ee47c661136b9b6e7381fcbfa948f41ca1b8"
+  },
+  "recipes": {
+    "gH6Triangles": {
+      "after": "gTriFields",
+      "args": [
+        "h6",
+        "gTriFields",
+        "gH6Triangles"
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 21,
+      "program": "3cc14ebddb18fd19",
+      "script": "shape/triad_read22.py",
+      "wall": "00:24:00"
+    },
+    "gKTriangles": {
+      "after": "gTriFields",
+      "args": [
+        "kinase",
+        "gTriFields",
+        "gKTriangles"
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 21,
+      "program": "3cc14ebddb18fd19",
+      "script": "shape/triad_read22.py",
+      "wall": "00:24:00"
+    },
+    "gPointsA": {
+      "args": [
+        "gPointsA",
+        "@SLOT@",
+        6,
+        3072
+      ],
+      "array": "1-6%4",
+      "cpu": 24,
+      "env": "fit",
+      "gb": 20,
+      "program": "27ffd6317bc506cd",
+      "script": "shape/points22.py",
+      "wall": "01:20:00"
+    },
+    "gSitesA": {
+      "after": "gPointsA",
+      "args": [
+        "gSitesA",
+        "gPointsA",
+        "@SLOT@"
+      ],
+      "array": "1-8%4",
+      "cpu": 20,
+      "env": "fit",
+      "gb": 48,
+      "program": "462fc822e91bcaab",
+      "script": "shape/similar22.py",
+      "wall": "00:32:00"
+    },
+    "gTriFields": {
+      "after": "gSitesA",
+      "args": [
+        "gSitesA",
+        "gTriFields",
+        "@SLOT@"
+      ],
+      "array": "1-8%3",
+      "cpu": 20,
+      "env": "fit",
+      "gb": 19,
+      "program": "304049be3b2629b1",
+      "script": "shape/vote22.py",
+      "wall": "00:20:00"
+    }
+  },
+  "reuse": {}
+}

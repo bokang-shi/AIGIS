@@ -27,9 +27,9 @@
     "level": 1
   },
   "tables": {
-    "comparable.tsv": "a630b212be9cb2c2bee948c79a11eb1bc72eb196b355f4e2637d9f3f5c24d159",
-    "repeat.tsv": "7040d7d5e48573886a3c89398819806c388bc6a54f2217e011306256436a9d92",
-    "sensitivity.tsv": "7ce009d4d9fc8270c988d1396bf1e617df93fe60d2af8cdf562327ef97bf0047"
+    "comparable.tsv": "7d7b3313a954737227947bb8c62b8b271e0080accfb22ed280eb7acd8a8f17bd",
+    "repeat.tsv": "daff412f647c044b4307922199c05fab1e6e2e5361da2f1f601be2b054c885ac",
+    "sensitivity.tsv": "2a42c61e17c8e8619a85081f3e54d11235616ab689eb029d4bac416cf59459a8"
   },
   "utf8_lf": {
     "c2/reporting/metrics.tsv": "ed112a3ce85ce09a0920b03d4debdf6df1fdf46e0773fcc4081b48914d9e38dd",
@@ -43,6 +43,8 @@
     "h6/nested_a/summary.tsv": "bbd5bd8cc679cc35e4c77266ce7bcf7044de84d0a9d95c3adbd8a1918302fcbe",
     "kinase/paired.tsv": "b334caf07f519fed7c4b11158fbd0f6ee75d110645f96acc597233b35c36462c",
     "kinase/scores.tsv": "68f83ce1caf956bca02c975b39a0e3ee70acba040a05abf78561600ed5b810ff",
+    "kinase/triangles/paired.tsv": "695f6d2e0158d73fa49302d247d56fc26cb732d1f5e761aa543737826fc3a3e7",
+    "kinase/triangles/scores.tsv": "6391d7f4a7c441c7b82a6bfc066cf72c7268488ba36de8370a3f8030989e8bdd",
     "revisited.tsv": "5b5272237d4ace091389cbb9740d9bfce40725e6373306ec7f7796e735930615"
   }
 }

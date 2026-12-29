@@ -751,3 +751,9 @@
 !/crossed/episodic/biosnap/summary.tsv
 !/crossed/episodic/biosnap/support.tsv
 !/crossed/episodic/biosnap/weights.tsv
+!/h6_geometry/triangles/arms.tsv
+!/h6_geometry/triangles/paired.tsv
+!/h6_geometry/triangles/summary.tsv
+!/kinase/triangles/paired.tsv
+!/kinase/triangles/scores.tsv
+!/kinase/triangles/strata.tsv
