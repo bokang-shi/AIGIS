@@ -148,3 +148,11 @@
 !/c2/reporting/selection.tsv
 !/register/comparable.tsv
 !/register/sensitivity.tsv
+!/ranking_followup/contact.tsv
+!/ranking_followup/earlier.tsv
+!/ranking_followup/nominations.tsv
+!/ranking_followup/series.tsv
+!/ranking_followup/signed_pairs.tsv
+!/ranking_followup/wave_contrasts.tsv
+!/ranking_followup/wave_overview.tsv
+!/ranking_followup/wave_scores.tsv
