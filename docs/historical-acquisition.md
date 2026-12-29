@@ -1,6 +1,6 @@
 # Historical acquisition H
 
-Use this separate offline launcher to study the historical decision procedure with fresh inputs. For ordinary inference see the [research release](research-release.md). The private browser cannot select H.
+Use this separate offline launcher to study the historical decision procedure with fresh inputs. For ordinary inference see the [research release](research-release.md). The private browser cannot select H. Authorised operators can also [run and audit private ordinal specialists](specialist-operator.md) from raw structures.
 
 ## What the historical comparisons measure
 

@@ -1,0 +1,40 @@
+{
+  "additional_designs": {
+    "PROTOCOL.md": "ea33befff913fbab7e75f21db8150292ae19f194bbcae73546350644c1e97b15"
+  },
+  "choices": {
+    "candidate_definitions": 29,
+    "development_selected": "phase17",
+    "eligible": 1,
+    "labels": false,
+    "primary": "projected_mean_order"
+  },
+  "comparison": "R07629",
+  "conditions": "Previously examined public mixed catalogue. All 1,270 query parents excluded from D core training. Same records and target budget as PPB3 refit. Models and compute differ.",
+  "development": "Four original development blocks, 5,177 groups. d_* columns relative to XVII. Cluster linearised intervals condition on learned models. Reuse of historical supervision.",
+  "edition": "geometry",
+  "estimates": "One hundred drugs, 85 scaffold groups. AP denominator is all known records. Hit1 and Hit10 are rates. Records are totals.",
+  "inference": "Paired 6,000-draw scaffold reweighting, seed 17939. Exact first-hit discordance uses individual drugs as a descriptive secondary check. No simultaneous correction or refit variance.",
+  "labels": {
+    "comparator": "53a58aed60ebd8d989bb73c58771374c625db7663df8b2bb13831ba20b1aa013",
+    "forecast": "c202c204544b833ee32fd36ea7c44acdeac32fd6b8c46d00e6e3e9329599f39c",
+    "judgment": "e4a993fb4a5fd1bab2ef25dad536c073de69455558b6d220d456bc5cf25a2edd",
+    "phase20": "e8e0a0d049f4ae4f97070badf4fb308bca5a7a447b4484984a182fa33a0f1e98",
+    "reader20": "d14a9ba31491ed23888d50492740a5816bc2f2f5a444a7384c27089b553fdf08",
+    "source": {
+      "clusters": 85,
+      "n": 100,
+      "scaffolds": "8a7f0a298d6170cc17f8dcc1d4223b477825229a0d5a607d64d2f120a710885b",
+      "truth": "fdb3be4d34ff72a44a4d95adce591583dd6211146288278c3eec08af553a4d9b"
+    }
+  },
+  "lock": "c1cff1006499604631734509bb849d1090b7f6fcecd8b37dee66e91fb6ef7778",
+  "outputs": {
+    "development.tsv": "f9a83b7238954d563e18b8d6c687554667c3d397b77ff97f1c89a76cb11676f1",
+    "metrics.tsv": "7ed0b7c68e0e4f955302dd4de97a96b8f0d96b21710e9b136e4609a0dd20d0a9",
+    "paired.tsv": "7969cfeceaf002f7accfc7fb44d5ed7b7ac9dedcfdd941b7160bdd8c2cb6ecbb",
+    "selection.tsv": "655fb3ff3640fbb125549cead2db8225de913172b025dbdfc54f6ae41f5c98f4"
+  },
+  "protocol": "ea33befff913fbab7e75f21db8150292ae19f194bbcae73546350644c1e97b15",
+  "reader": "2c1bbabc0bdd515883f024439bf83332386445972a7417a9670270a87aa47562"
+}

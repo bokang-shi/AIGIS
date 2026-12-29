@@ -1,0 +1,409 @@
+{
+  "admission": {
+    "challenge_ledger": "25e2319d8b8d4b2975a309fb14d892e1867279d4a6b63c087be60f3ea83aa2a6",
+    "companion_ledger": "77a006c34af24a56d8a6860cc1c6a0d9448b1259a09b88ca88a4d2109a41c2f6",
+    "source": "e3e26ab0346936ba6e303960ab31e19525fbcb3d1ca9a136e6eb648014e2776f",
+    "tail_receipt": "c0b1299d2b8a2981bea2ef9a78ff53c6cc3080409cbf5173f1341dc9667906be",
+    "tail_weights": "2ba2b17e51c296b1eae519780f640770d3b492fe289cf1f6d78372887e95f7be"
+  },
+  "anchor": "3e1c49a2075f18ff01d070b12b0d22d89c09a5710b890282aef2ced4d7aa83ba",
+  "catalogue": 2117,
+  "checks": {
+    "operator_pilot": "ea80845c0f947ac5792904bc72ebab3fb8abf6f9f15d704361b3aaabff4859f8",
+    "recovery": "569d7c6acd1050e37c42f74b45b763cc81f07e71e7270ed8944c2093ea9b5e80",
+    "reuse": "18495fca328db78372d817e3c303643997dcb566c12c60a0679fee4de7140e9c",
+    "standalone": "24cdcbf664a2c8a15bdbdbc045e876f0098439c37a9a0ef22d7f82bdef24965d"
+  },
+  "helper": "9170f3a6a8d785d1fceccfd0151e3b58b8d333044b2586e51c4cfcbc69b96a79",
+  "helpers": "8b6fc5cfdad68bf7a3f708e0de6fa4f65a225700af79c1d55082aaba89262c0b",
+  "identity": {
+    "expanded_rows": 467366,
+    "rdkit": "2024.03.4",
+    "sha256": "32ac28e24f441973499a8521b1aef1040ab90e7549bc39bae1b592879deec0f0",
+    "source_ligands": 440770
+  },
+  "inventory": "2288513c9b76e816bfb36840cd20667d77165e7c237a86d073947a3a0ef4a3f2",
+  "inventory_counts": {
+    "a": {
+      "bytes": 7017515079,
+      "files": 545
+    },
+    "h": {
+      "bytes": 35927130016,
+      "files": 1862
+    },
+    "k": {
+      "bytes": 6994033355,
+      "files": 521
+    },
+    "union": {
+      "bytes": 38384549722,
+      "files": 2037
+    }
+  },
+  "inventory_scope": "Private read inventory plus pinned entry points and release files. Excludes package environments, private caller inputs and scratch. External native or subprocess reads may not be exhaustive.",
+  "launcher": "9513ba3c05d8444489b85c2f4cd367180f9c4675a280eff637bb108f836528bd",
+  "observations": {
+    "molecular_arrays": 12,
+    "orders_equal": 17,
+    "projection_elements": 11110016,
+    "replayed": {
+      "agreement": {
+        "compiled_scan": true,
+        "last_request": {
+          "changed": 0,
+          "depth": 12,
+          "eligible": 14,
+          "owners": 13
+        },
+        "projection_elements_by_block": {
+          "1": 135488,
+          "14": 1896832,
+          "16": 2167808,
+          "7": 948416
+        },
+        "requests": [
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 128.36539,
+            "sequence": 1,
+            "stage_seconds": {
+              "finish": 71.42789,
+              "prepare": 56.9375
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 10.2705,
+            "sequence": 2,
+            "stage_seconds": {
+              "finish": 9.7608,
+              "prepare": 0.5097
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 0.04996,
+            "sequence": 3,
+            "stage_seconds": {
+              "finish": 0.02624,
+              "prepare": 0.02372
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 39,
+            "seconds": 57.06083,
+            "sequence": 4,
+            "stage_seconds": {
+              "finish": 48.17737,
+              "prepare": 8.88346
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 14,
+            "seconds": 11.80375,
+            "sequence": 5,
+            "stage_seconds": {
+              "finish": 8.43955,
+              "prepare": 3.3642
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 11.91959,
+            "sequence": 6,
+            "stage_seconds": {
+              "finish": 8.66687,
+              "prepare": 3.25272
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 3.63661,
+            "sequence": 7,
+            "stage_seconds": {
+              "finish": 3.1362,
+              "prepare": 0.50042
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 3.65022,
+            "sequence": 8,
+            "stage_seconds": {
+              "finish": 3.15088,
+              "prepare": 0.49934
+            },
+            "verified_earlier": false
+          },
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 12.00125,
+            "sequence": 9,
+            "stage_seconds": {
+              "finish": 8.71347,
+              "prepare": 3.28777
+            },
+            "verified_earlier": false
+          }
+        ],
+        "stages": {
+          "finish": {
+            "cpu": 397.014,
+            "peak_kib": 7305492,
+            "returncode": 0,
+            "seconds": 177.41,
+            "threads": 6
+          },
+          "prepare": {
+            "cpu": 142.762,
+            "peak_kib": 4469048,
+            "returncode": 0,
+            "seconds": 80.359,
+            "threads": 6
+          }
+        }
+      },
+      "historical": {
+        "compiled_scan": false,
+        "last_request": {
+          "changed": 0,
+          "depth": 5,
+          "eligible": 6,
+          "owners": 6
+        },
+        "projection_elements_by_block": {
+          "6": 812928
+        },
+        "requests": [
+          {
+            "prediction": "Joint",
+            "rows": 6,
+            "seconds": 379.50327,
+            "sequence": 1,
+            "stage_seconds": {
+              "finish": 61.56673,
+              "prepare": 284.48329,
+              "supply": 33.45324
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 6,
+            "seconds": 35.67315,
+            "sequence": 2,
+            "stage_seconds": {
+              "finish": 5.93729,
+              "prepare": 29.73586
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 6,
+            "seconds": 47.78464,
+            "sequence": 3,
+            "stage_seconds": {
+              "finish": 4.88499,
+              "prepare": 39.87978,
+              "supply": 3.01987
+            },
+            "verified_earlier": true
+          }
+        ],
+        "stages": {
+          "finish": {
+            "cpu": 112.678,
+            "peak_kib": 7238868,
+            "returncode": 0,
+            "seconds": 84.72,
+            "threads": 8
+          },
+          "prepare": {
+            "cpu": 876.499,
+            "peak_kib": 43928980,
+            "returncode": 0,
+            "seconds": 361.476,
+            "threads": 8
+          },
+          "supply": {
+            "cpu": 40.723,
+            "peak_kib": 2736012,
+            "returncode": 0,
+            "seconds": 50.516,
+            "threads": 8
+          }
+        }
+      },
+      "kernel": {
+        "compiled_scan": true,
+        "last_request": {
+          "changed": 0,
+          "depth": 12,
+          "eligible": 14,
+          "owners": 13
+        },
+        "projection_elements_by_block": {
+          "1": 135488,
+          "14": 1896832,
+          "16": 2167808,
+          "7": 948416
+        },
+        "requests": [
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 125.07071,
+            "sequence": 1,
+            "stage_seconds": {
+              "finish": 57.14575,
+              "prepare": 67.92496
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 44.19412,
+            "sequence": 2,
+            "stage_seconds": {
+              "finish": 33.55221,
+              "prepare": 10.64191
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 0.11534,
+            "sequence": 3,
+            "stage_seconds": {
+              "finish": 0.0514,
+              "prepare": 0.06394
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 39,
+            "seconds": 81.64677,
+            "sequence": 4,
+            "stage_seconds": {
+              "finish": 56.3092,
+              "prepare": 25.33757
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 14,
+            "seconds": 18.60486,
+            "sequence": 5,
+            "stage_seconds": {
+              "finish": 9.14382,
+              "prepare": 9.46104
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 5.30761,
+            "sequence": 6,
+            "stage_seconds": {
+              "finish": 2.9321,
+              "prepare": 2.37551
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 18.43773,
+            "sequence": 7,
+            "stage_seconds": {
+              "finish": 7.78958,
+              "prepare": 10.64815
+            },
+            "verified_earlier": true
+          },
+          {
+            "prediction": "Joint",
+            "rows": 78,
+            "seconds": 64.46129,
+            "sequence": 8,
+            "stage_seconds": {
+              "finish": 29.55959,
+              "prepare": 34.9017
+            },
+            "verified_earlier": false
+          },
+          {
+            "prediction": "Independent",
+            "rows": 1,
+            "seconds": 4.68422,
+            "sequence": 9,
+            "stage_seconds": {
+              "finish": 2.94311,
+              "prepare": 1.74111
+            },
+            "verified_earlier": false
+          },
+          {
+            "prediction": "Joint",
+            "rows": 15,
+            "seconds": 14.88623,
+            "sequence": 10,
+            "stage_seconds": {
+              "finish": 7.85936,
+              "prepare": 7.02687
+            },
+            "verified_earlier": false
+          }
+        ],
+        "stages": {
+          "finish": {
+            "cpu": 554.26,
+            "peak_kib": 7343872,
+            "returncode": 0,
+            "seconds": 225.278,
+            "threads": 6
+          },
+          "prepare": {
+            "cpu": 342.17,
+            "peak_kib": 4466328,
+            "returncode": 0,
+            "seconds": 175.527,
+            "threads": 6
+          }
+        }
+      }
+    },
+    "requests": 22,
+    "scope": "Three separate warm processes, concurrent at model level. CPU-only from staging through ordinal issue. H used a separately prepared frozen E prefix. Development fixtures contain repeated chemistry. Times cover worker phases for each request. Excludes queueing, stagger, wheel installation and independent verification.",
+    "standalone_orders": 8
+  },
+  "operator": "a7712c17ad80d8a1f8ae181690f30615073ca84b1ecc1eae87ba4a5ae934af04",
+  "role": "Private operator pilot. Ordinal proposals only, no held coverage claim.",
+  "schema": "aigis.specialist.operator/1",
+  "setup": "bd7af492fd3374054683f89a12242ac774274f3327b539a5716e8e180555bbd6",
+  "version": "1.0.0rc1",
+  "wheel": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280"
+}

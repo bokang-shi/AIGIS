@@ -1,0 +1,58 @@
+{
+  "candidate_set22.py": {
+    "private_source": "65cfeb621e7c7cae1f26c2e0717fd7fc3be799ec06fedb63d824e638ca110fe5",
+    "release": "65cfeb621e7c7cae1f26c2e0717fd7fc3be799ec06fedb63d824e638ca110fe5"
+  },
+  "check_set22.py": {
+    "private_source": "0e45b7c27d181563b27575c1ea94a382d8ac08985f2cc9dffd2e24ad2ea71ac6",
+    "release": "0e45b7c27d181563b27575c1ea94a382d8ac08985f2cc9dffd2e24ad2ea71ac6"
+  },
+  "core22.py": {
+    "private_source": "fb94b0809e93acca58176aa827f80b99adb5ea47708068fd789853027e1480b0",
+    "release": "dd5c41a96d9b54951d36d846c729d369b8cbac097983377f598cdc0ee399c0c5"
+  },
+  "duel_fit22.py": {
+    "private_source": "672b93575b90e450d13cce74d6b38335caadc113136a03ffae6f0d6d79c2fae6",
+    "release": "672b93575b90e450d13cce74d6b38335caadc113136a03ffae6f0d6d79c2fae6"
+  },
+  "duel_issue22.py": {
+    "private_source": "0d68300a9983eaf46581535e318edbf3040a16a6c45be81358a4b038f53f3727",
+    "release": "0d68300a9983eaf46581535e318edbf3040a16a6c45be81358a4b038f53f3727"
+  },
+  "duels22.py": {
+    "private_source": "1261725a801d869ea80dc71007d9a1e8665a48dbcf88b1d4f7cbaf6402cd2acb",
+    "release": "1261725a801d869ea80dc71007d9a1e8665a48dbcf88b1d4f7cbaf6402cd2acb"
+  },
+  "fit22.py": {
+    "private_source": "dae07a54c6742ddeb25273d97ad9f02a57d30e22f49f5c0168fc6aafe42b66f8",
+    "release": "dae07a54c6742ddeb25273d97ad9f02a57d30e22f49f5c0168fc6aafe42b66f8"
+  },
+  "issue22.py": {
+    "private_source": "e8dde40052b290f6c954237be3f2f259b8584a27427027f066492d405efd6ce7",
+    "release": "e8dde40052b290f6c954237be3f2f259b8584a27427027f066492d405efd6ce7"
+  },
+  "joint_grade22.py": {
+    "private_source": "7ecca40b1134587b92599549f9b853e0232251a02e70d8c973f1947f4ed4646a",
+    "release": "7ecca40b1134587b92599549f9b853e0232251a02e70d8c973f1947f4ed4646a"
+  },
+  "local22.py": {
+    "private_source": "5c68e6325ea47a6a463580c712fcce63be2904666435df21e09692ae105a0950",
+    "release": "5c68e6325ea47a6a463580c712fcce63be2904666435df21e09692ae105a0950"
+  },
+  "review22.py": {
+    "private_source": "2c1bbabc0bdd515883f024439bf83332386445972a7417a9670270a87aa47562",
+    "release": "2c1bbabc0bdd515883f024439bf83332386445972a7417a9670270a87aa47562"
+  },
+  "set_issue22.py": {
+    "private_source": "47ff45b022b4d7a1822ed151d2aef0b95c79cbfdb3ae710992afab61e32ff455",
+    "release": "47ff45b022b4d7a1822ed151d2aef0b95c79cbfdb3ae710992afab61e32ff455"
+  },
+  "set_packet22.py": {
+    "private_source": "4903303c180d195cbb132af40ada2851a3d62a4bc38438cdd5f8d3afdbfb8e9d",
+    "release": "4903303c180d195cbb132af40ada2851a3d62a4bc38438cdd5f8d3afdbfb8e9d"
+  },
+  "test_readers22.py": {
+    "private_source": "5d74c00eaf4b7b1b3b6ef835e1d76f5cc3031c25fb5f22a391962c6981727b57",
+    "release": "5d74c00eaf4b7b1b3b6ef835e1d76f5cc3031c25fb5f22a391962c6981727b57"
+  }
+}
