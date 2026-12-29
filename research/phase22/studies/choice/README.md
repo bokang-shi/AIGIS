@@ -40,3 +40,7 @@ do
 done
 python class_read22.py class4A check4B p3_1,select_1,p3_2,relative_1,all_1,select_2
 ```
+
+## Historical embeddings and discordant pairs
+
+The [supplement](followup.json) supplies the exact input program hashes, launch arguments and model names. The portable six-screen reader takes the earlier root from the environment. Run the latent workers per classifier before projecting any choice requests. The two readout bundles require two and six completed workers respectively. The historical co-measurement method is separate. It constructs signed and quantitative differences from the training records within endpoint and receptor pair, with a cyclic reassignment control preserving each pair histogram. It then emits a sealed margin for each requested choice before invoking the reader. The first stage of each study receives the two requested receptors, molecule and endpoint. No measured response, competitor output or panel outcome is admitted there. Preserve the original observation filters, group weights and trainer hashes. See the [aggregate tables](../../evidence/h6_source/README.md).

@@ -339,6 +339,40 @@
       "script": "ops/team22.py",
       "wall": "00:59:00"
     },
+    "jRep53": {
+      "args": [
+        16,
+        8,
+        3,
+        "joint/repeat22.py",
+        "rep96A",
+        "52"
+      ],
+      "cpu": 24,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/repeat_verified22.py",
+        "joint/replay22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "8d164e1de2d71efa",
+      "script": "ops/team22.py",
+      "wall": "00:39:00"
+    },
     "jRepCheck": {
       "args": [
         4,
@@ -370,6 +404,37 @@
       "package": "99d1c390ed99b103",
       "script": "ops/team22.py",
       "wall": "00:22:00"
+    },
+    "jRepFinish": {
+      "after": "jRep53",
+      "args": [
+        "rep96A",
+        "rep96ReadB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/repeat_verified22.py",
+        "joint/replay22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 35,
+      "package": "8d164e1de2d71efa",
+      "script": "joint/repeat_verified22.py",
+      "wall": "00:25:00"
     },
     "jRepFix": {
       "args": [
@@ -754,8 +819,10 @@
   "prior_utility": "d769368fe068d959d66dc32ed8f9bd75ac9091d2d86de4b90959644cccee70fd",
   "recovery": {
     "jRep0": "Use slots 5 to 20 only. Replay replaced by jRepCheck.",
-    "jRep2": "Invalid worker count, no forecasts. Replaced by jRepFix.",
-    "jRepReadA": "Retired before grading. Use jRepScoreB only."
+    "jRep2": "Invalid worker count, no forecasts. Replaced by jRep53.",
+    "jRepFix": "Thread budget validation stopped this attempt before inference.",
+    "jRepReadA": "Retired before grading.",
+    "jRepScoreB": "Dependency not satisfied. Use jRepFinish only."
   },
   "sources": {
     "joint/CONTACT_STUDY.md": {
