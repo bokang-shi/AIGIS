@@ -993,3 +993,7 @@
 !/km_graph/panels/practical.tsv
 !/km_graph/panels/scores.tsv
 !/km_graph/panels/support.tsv
+!/f5_receptor/komet/distance/accounting.tsv
+!/f5_receptor/komet/distance/effects.tsv
+!/f5_receptor/komet/distance/omissions.tsv
+!/f5_receptor/komet/distance/scores.tsv

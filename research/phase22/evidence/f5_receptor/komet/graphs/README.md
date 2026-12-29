@@ -84,3 +84,7 @@ The four scheduled 20-core CPU fits used 750 degree models, 1,575 path models, 6
 For a future independent test, freeze both one screening budget and the operating threshold. Carry the graph-only model as a mechanistic reference and the combined reciprocal model as an ordering candidate. Benchmark each against the high-precision B correction. The incremental longer-path effect and the validation selector give weak grounds for promoting either as a general precision improvement.
 
 [CPU/GPU drift](portability/drift.tsv) · [Verification manifest](manifest.json)
+
+## Which receptors gain at a common budget?
+
+The [receptor similarity analysis](../distance/README.md) compares both fixed local call counts and one budget shared across similarity bands. With 175 calls in the least similar band, the graph retrieved 143 reports versus 118 for historical Komet. At eight calls both returned eight. The equal-budget 25-report lead has a positive nominal interval, while the simultaneous interval across 126 comparisons spans zero. At a single global budget, more of the calls go to unfamiliar receptors.
