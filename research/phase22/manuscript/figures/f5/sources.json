@@ -1,0 +1,27 @@
+{
+  "description": "At validation thresholds, B recovers 208 more reports than historical Komet across 5,340 development pairs. Precision rises by 0.36 percentage points, with uncertainty spanning zero. Ordering helps at equal call counts for both legal partitions. Favouring stronger retained receptor support improves the order of reports relative to sampled non-reports within proteins.",
+  "sha256": "7881c762d2a89ba3191be18c48385d94d33d5389277688db5e0b682dffb056d1",
+  "rows": 17,
+  "inputs": {
+    "score": {
+      "path": "support/guardRepeatA/summary.tsv",
+      "sha256": "b3eeaaed1f210831f539353e181cb1ab7b9055b36ec3e6d10867d4f817ee8695"
+    },
+    "effects": {
+      "path": "komet/bankHistorical/effects.tsv",
+      "sha256": "5972cc773c4f0142a6173ef84e98062ea734d7772a17afaa71040d75a70d2228"
+    },
+    "conditional": {
+      "path": "komet/route/public/assignment.tsv",
+      "sha256": "5446c5e4bb49f72bcae439b22810fe52299348dc60e0d1a422fa48db02c07bf7"
+    },
+    "overall": {
+      "path": "komet/route/public/pairs.tsv",
+      "sha256": "175791433c9dd803a93cd669744dab6584d169b11573f890dca142b6284a08e5"
+    },
+    "null": {
+      "path": "komet/route/random/assignment_null.tsv",
+      "sha256": "96a8d832bdf98af36597946cb43f5c683ea7d61749f9ea6f293dda3c3b4e3893"
+    }
+  }
+}
