@@ -1,0 +1,13 @@
+in_full_training	minimum_known	maximum_known	receiving_appearances	rows	warm_matches	cold_matches
+0	0	0	32	172	0	0
+0	1	8	32	0	0	0
+0	9	16	32	0	0	0
+0	17	24	32	0	0	0
+0	25	31	32	0	0	0
+0	32	32	32	0	0	0
+1	0	0	32	43	0	0
+1	1	8	32	182	1168	0
+1	9	16	32	700	9040	0
+1	17	24	32	1277	26674	0
+1	25	31	32	1848	52400	0
+1	32	32	32	1118	35776	0
