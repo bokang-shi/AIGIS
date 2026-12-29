@@ -1,0 +1,8 @@
+# Only explicitly documented aggregates.
+!/comparison.tsv
+!/forecast.tsv
+!/gate_delta.tsv
+!/nomination.tsv
+!/policy.tsv
+!/preference.tsv
+!/retrieval.tsv
