@@ -757,3 +757,13 @@
 !/kinase/triangles/paired.tsv
 !/kinase/triangles/scores.tsv
 !/kinase/triangles/strata.tsv
+!/biology/exchange/availability.tsv
+!/biology/exchange/conditional.tsv
+!/biology/exchange/effects.tsv
+!/biology/exchange/roles.tsv
+!/biology/exchange/subgroups.tsv
+!/biology/exchange/summary.tsv
+!/discovery/series/ceiling.tsv
+!/discovery/series/exchange.tsv
+!/discovery/series/paired.tsv
+!/discovery/series/ranks.tsv

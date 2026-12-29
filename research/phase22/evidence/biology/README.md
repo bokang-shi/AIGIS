@@ -86,3 +86,7 @@ The [520-fit follow-up](blocks/README.md) kept assay support and family composit
 ## Direct competition for admission
 
 In the [240 additional refits](competition/README.md), five biological views gained .026396 Joint MAP over chemistry and .024203 over equal-capacity reassignment. The gain survived all five library layouts. With functional and annotation views and protein-informed contacts, assigning extra cost to measured weak rivals recovered 36 more active pairs while avoiding 240 weak returns relative to equal-cost competition.
+
+## Replacing existing nominees
+
+The [34-candidate study](exchange/README.md) makes 618 additional measured active pairs accessible in Independent Prediction and 421 in Joint Prediction. The selected policies gain only one net active pair in either mode. A more conservative Joint weak veto removes 74 net weak returns without changing the number of active pairs, with uncertainty spanning zero.
