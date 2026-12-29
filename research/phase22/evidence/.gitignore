@@ -902,3 +902,6 @@
 !/km_graph/exact/views/biosnap/turnover.tsv
 !/km_graph/exact/views/biosnap/whole.tsv
 !/km_graph/exact/views/biosnap/whole_contrasts.tsv
+!/discovery/within/exchange.tsv
+!/discovery/within/paired.tsv
+!/discovery/within/ranks.tsv
