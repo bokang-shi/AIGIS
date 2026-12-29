@@ -1,0 +1,17 @@
+{
+  "draws": 4096,
+  "files": {
+    "allocations.tsv": {
+      "rows": 360,
+      "sha256": "65272eaa3a08d9d82d5d7159ccc04aa231220b9ce67d6f6efb3c088116be21eb"
+    },
+    "paired.tsv": {
+      "rows": 385,
+      "sha256": "a8bf36a604a6d94caa1d9a264a4bac50a63a9bacb16dfbaffba535ee99490484"
+    }
+  },
+  "guide": "e4db8730467d65eac3ef60ffd95c72476c7981b01e1c02e6ad4d89306e3d0afe",
+  "lock": "5156f658c99415d112caa75b19de1220192e85d2c9918655f39f304c6cc57839",
+  "seed": 76301,
+  "source": "4f51cd47301da647d5b810dcdf1285617d13aa848175fd87ccfd767fa42c9f08"
+}

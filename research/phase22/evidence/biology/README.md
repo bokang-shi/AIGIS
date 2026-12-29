@@ -78,3 +78,7 @@ The two questions have different answers.
 Against original chemistry, the functional log-odds comparison gained .048360 [.011123, .085596] in MAP on 6,119 mixed-sign queries. Three of four omitted roles improved. One fell by .002611. The five layout gains ranged from .019254 to .024542. The highest whole-role score used annotation with an unchanged receiver and response-aware senders. That configuration was selected from this search. None of these panels is an independent confirmation.
 
 [Full contrasts](conditional/contrasts.tsv) · [Role variation](conditional/roles.tsv) · [Query subsets](conditional/subgroups.tsv) · [Diagnostic plan](../../studies/biology/CONDITIONAL.md)
+
+## Blocked protein reassignments
+
+The [520-fit follow-up](blocks/README.md) kept assay support and family composition intact. Functional assignment gained .010944 MAP@10 in Independent Prediction and .017566 in Joint Prediction over the within-family, within-support control. All 32 refits per contrast fell below aligned MAP. The trade-off in measured weak pairs at ten persisted.

@@ -51,3 +51,13 @@ Each protein with both reports and sampled non-reports contributes one concordan
 A further [assignment control](route/random/assignment_null.tsv) preserves the number of assignments to A and B within strata of baseline receptor affinity and panel size. Shuffle which eligible proteins receive them, keeping the two candidate orderings intact. The eight-neighbour difference was matched or exceeded in 7 of 32,768 shuffles. The one-sided tail with a plus-one correction is .000244. For the gap rule it is .00540. These are nominal comparisons after earlier inspection. Neither the shuffles nor these development results establish performance on new cohorts.
 
 [Conditional effects](route/public/assignment.tsv) · [Other comparators](route/random/comparators.tsv) · [Deletion sensitivity](route/random/influence.tsv) · [Threshold uncertainty](route/intervals/uncertainty.tsv) · [Matched report coverage](route/intervals/equal_reports.tsv)
+
+## Equal numbers of decisions
+
+The [reciprocal calibration follow-up](reciprocal/README.md) asks how many reports can be recovered at the same number of calls. At 1,629 calls the Support rule recovers 1,580 and the Tail rule 1,584 against 1,540 for historical Komet. Nominal paired intervals with molecule and target resampling support a gain over historical Komet. They leave the incremental difference from the six-bank AIGIS rule uncertain. Thresholded precision, recall and fixed-workload recovery answer different questions. The full panel holds out proteins, while only 99 pairs are also unfamiliar by compound connectivity in both training and validation.
+
+In the [fixed-budget allocation analysis](opportunity/README.md), a floor of 52 calls on the 172 unseen-connectivity pairs gained 27 reports in this group while leaving the total unchanged at 1,580. Requiring the same floor of Komet gave 41 reports in the group against 48 for AIGIS, with a paired interval on that local difference spanning zero. The harder definition excludes validation connectivity as well. See the [workload figure](../../../manuscript/figures/f5_reciprocal/CAPTION.md) for the unadjusted allocation.
+
+## Matched training
+
+The [108-fit replication](matched/README.md) uses the same training references for both methods. With 18 uncalibrated base forecasts each, the AIGIS specificity model recovered 84 more reports and returned 116 fewer sampled non-reports. The paired intervals remain favourable for AP, AUROC and both conditional orderings. Differences at a fitted decision threshold are more sensitive to re-estimation. Keep this resource-matched comparison separate from the historical Komet row.

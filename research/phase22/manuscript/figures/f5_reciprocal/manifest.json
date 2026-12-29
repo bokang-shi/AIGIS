@@ -1,0 +1,30 @@
+{
+  "files": {
+    "CAPTION.md": {
+      "bytes": 3659,
+      "sha256": "ca60ddcd3fa17be4d7e67e4511266b329297055ae73449dca6da5e932c75e9d6"
+    },
+    "F5_reciprocal_workload.pdf": {
+      "bytes": 39915,
+      "sha256": "15c9e5aa70be05fe921197078abc6f568bb9f4173a03fdb332dcdd597e868d92"
+    },
+    "F5_reciprocal_workload.svg": {
+      "bytes": 135124,
+      "sha256": "9d3b4f27942b07a00a46c90a28f9b6a7b88882d56d8837a21f7130f0d6f291e5"
+    },
+    "draw_workload.py": {
+      "bytes": 8499,
+      "sha256": "f63e684f12e922f40712506d77cc448dbc1a9c32bc4ede0a2e3759acc4ed13ac"
+    },
+    "extract_workload.py": {
+      "bytes": 4271,
+      "sha256": "7fb4c7c6129f67f195bf62dbf0cbcda7d17868635a49bbbb876506cafba2fef3"
+    },
+    "workload.json": {
+      "bytes": 8831,
+      "sha256": "35ac984c9bc98e75be0c925cd3b1001368813536ade02fd840de9b1dbec7d015"
+    }
+  },
+  "matplotlib": "3.11.2",
+  "source": "verified public F5 workload tables"
+}

@@ -1,0 +1,128 @@
+{
+  "development_only": true,
+  "files": {
+    "bankMatched/effects.tsv": {
+      "bytes": 62081,
+      "rows": 450,
+      "sha256": "7a6af8244bf8e75ea0a2afb91841aac1599ad1aeb197e8465297980cf95b7e61"
+    },
+    "bankMatched/plateau.tsv": {
+      "bytes": 5702,
+      "rows": 30,
+      "sha256": "4f5ac4582545a2f8947e6d493b3793696453cc67cc36d93615b22e3ec72e4d6a"
+    },
+    "bankMatched/receptor.tsv": {
+      "bytes": 13676,
+      "rows": 64,
+      "sha256": "bf0503b759744f899d2de2ecb1052c9cb38d1d7168df5460f396feb937068aa1"
+    },
+    "checks/assignment.tsv": {
+      "bytes": 11646,
+      "rows": 60,
+      "sha256": "03bd4bc776026551a08f47a755260ada92685a7eddb2ff34eda87037af3a0fd5"
+    },
+    "intervals/equal_reports.tsv": {
+      "bytes": 34294,
+      "rows": 216,
+      "sha256": "c310ef9715c459b30427838c7974ddb5681e3e4b79bba4320308df8f037c3b4c"
+    },
+    "intervals/fixed_work.tsv": {
+      "bytes": 139381,
+      "rows": 864,
+      "sha256": "abe642261406a7a9da8431be2039d2644770ff5c418fd5004f87b7f8a9330281"
+    },
+    "intervals/uncertainty.tsv": {
+      "bytes": 380929,
+      "rows": 2160,
+      "sha256": "db6d777ff3199bd9bdefe202ba8eb69d1e52f6ccbd0da13d8518a9be31f36123"
+    },
+    "portability_matched/drift.tsv": {
+      "bytes": 5476,
+      "rows": 30,
+      "sha256": "8924ca7a199b9c0e70e4246962bc1e3db7e66baeaad9618ab78c51bddd93d88e"
+    },
+    "public/calibration.tsv": {
+      "bytes": 10384,
+      "rows": 53,
+      "sha256": "1e791a86cbfd74354f8d6a8473f3cd3f567f7d34d26af74bafdfa48cc054227b"
+    },
+    "public/crossover.tsv": {
+      "bytes": 15308,
+      "rows": 216,
+      "sha256": "08f4151f515d58766cac9b5b71b5f73d22c169dbecc04a2973d23c2176130f55"
+    },
+    "public/drift.tsv": {
+      "bytes": 851,
+      "rows": 8,
+      "sha256": "4ec1d6074198d3ee9f8eded228837bb856e317893c02fe1176d1820a487dd501"
+    },
+    "public/metrics.tsv": {
+      "bytes": 15392,
+      "rows": 53,
+      "sha256": "70f58afdb120f49e91633f9c0a2ec21c35f6a1002ad47a71371779f04dbeffa0"
+    },
+    "public/pairs.tsv": {
+      "bytes": 168017,
+      "rows": 1071,
+      "sha256": "321199301cc840d699eff6ac166bb44d62c6af5dc7c45b169fa3906a53bd3152"
+    },
+    "public/subgroups.tsv": {
+      "bytes": 60277,
+      "rows": 371,
+      "sha256": "d15252761e6e89a2e5d814b3201abb34d2b731a4e00a6f83780467f424d02188"
+    },
+    "public/summary.tsv": {
+      "bytes": 10710,
+      "rows": 40,
+      "sha256": "86228993c414d36914e9721cab5a689fa420c50197863e4b0eed2169cc928366"
+    },
+    "public/workload.tsv": {
+      "bytes": 76537,
+      "rows": 371,
+      "sha256": "d10fd889888a608dd73ea64b05e62bfaecd8fc0f6b84ef1d95af6ee75aaaf910"
+    },
+    "public/yield.tsv": {
+      "bytes": 6637,
+      "rows": 53,
+      "sha256": "443ec3487b084397c2e4ca93525e541581219887893d9549b5a6c73a94f421b9"
+    },
+    "sensitivity/group_deletion.tsv": {
+      "bytes": 32801,
+      "rows": 300,
+      "sha256": "1c674448497235f0e9af9160dea8e85814f33f05bc1a2625abca7c2caf518e99"
+    },
+    "transfer/public/comparisons.tsv": {
+      "bytes": 216714,
+      "rows": 1512,
+      "sha256": "29a4202ca775ece97a1e425e7392c6b7c26a9286d87bf8a9844abceeda43e65b"
+    },
+    "transfer/public/effects.tsv": {
+      "bytes": 56275,
+      "rows": 378,
+      "sha256": "d50b29c5099eab8a6b8c98039bec6050d3d4b2551f1c262ab96055cb15b53db8"
+    },
+    "transfer/public/interactions.tsv": {
+      "bytes": 40630,
+      "rows": 264,
+      "sha256": "ddc1a3edab1f315344299238547915e4f5fda340b92280a8fe1daa184f9cc50b"
+    },
+    "transfer/public/metrics.tsv": {
+      "bytes": 40923,
+      "rows": 144,
+      "sha256": "8ccbe257c32ef385142119fac6b95138c159dcd9518f2818fa040be27e8f0df8"
+    },
+    "transfer/public/randomisation.tsv": {
+      "bytes": 29961,
+      "rows": 108,
+      "sha256": "7fbc723dad9417e7559462746e9e16272ebda27e46e02d8d27b041cdbd3b8e01"
+    }
+  },
+  "molecular_connectivities": 2882,
+  "proteins": 436,
+  "readme": "8b28b1fc94f251aafc1d57a19e2ef41055fb275c99decd2a24f3b7a54303df9d",
+  "receipt_sha256": "db0cb221b74fd7cb95d22de4f6bfbfd5e109a1e30eba55a84689714021bf707c",
+  "reported": 2578,
+  "reviewer_records": 5340,
+  "score_seal": "bb72e25d437364a4fdbf79068620e9abfa7840266d7a359c4d276af7afae2c86",
+  "study": "matched"
+}

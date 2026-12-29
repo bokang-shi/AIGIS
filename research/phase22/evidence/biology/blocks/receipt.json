@@ -1,0 +1,1719 @@
+{
+  "assignments": 64,
+  "code": "f87ac7968e9768de855bcf82808c3d30d13c198ad0f31bddc5509244ba5e9245",
+  "issued": "ae3d8624f352044794153d8170328da41932c5dfbc46333831959fdd85102cbb",
+  "mixtures": 2,
+  "models": 520,
+  "plan": "212248d7e0177c50fb3dcd9b7111cc2616ca25363c6c67f98d4bb2c107d86463",
+  "raw_receipt_sha256": "44321fff37c1244060cbac27ba98e313bfdf32ced697d4ca23f2a4badbd216f4",
+  "sealed": {
+    "grader": "f87ac7968e9768de855bcf82808c3d30d13c198ad0f31bddc5509244ba5e9245",
+    "labels": false,
+    "orders": {
+      "bBlocksA/family_support_00_full": {
+        "assignment": "e86514a22ebdb699ef276c1c3b4b605107eeaadf2013a59129d491f50c35fc7a",
+        "dense": "09b909526222b0b2d4cff784eef452b37b50c2151d17a3a249ccf625c08e2424",
+        "fixed": 47,
+        "models": [
+          "df01529157edaabac7b208fd902fbaf747657f5ef32715d12d8a111e6d055253",
+          "661ad49f178eea50ec2ae9731cba10f9c1bf12305ea07f2b7cbf80e8e7b36e4e",
+          "a3f28d4a50d485bc2ab47f75b3f3dcf622c288d8bfb072c9316f57f072811808",
+          "51c580fecbb859189ed9a77e04d3dfb24267770d703491ac4d7e9a3df3515c02"
+        ],
+        "orders": "ba95fca6b7508c7df871bd8dac500f8edd7ba8cdb04f4512af58ae3223fd88b5",
+        "receipt": "96662a2fd0361c51f6729621b752bf68b34cd3e2affc8ce325ad2086e2d6c662"
+      },
+      "bBlocksA/family_support_00_functional": {
+        "assignment": "e86514a22ebdb699ef276c1c3b4b605107eeaadf2013a59129d491f50c35fc7a",
+        "dense": "0a5eec87ac7279d52f9e3aced687c7c890e44ae5c1e0b877243da15c23527521",
+        "fixed": 47,
+        "models": [
+          "29927720fe6ca649be58eb6a2d525d148dd291291a8ebcf4dc22449e84309edc",
+          "002b04f147b305aa11fca8c57891654885f74938e8ad600b5f55fb73ccc73fbc",
+          "347ccf7f801bf10e1c4a366eef7a69db82baec1b6bd40a61869cd50799042e45",
+          "ff484b9a4f4dad11dc40f204f55d223ebfab38b0d0c79df66aa4945e86160395"
+        ],
+        "orders": "b207d063c8da5d365d7a4f7248e068e59048b16fab9464b41774864cf682ada9",
+        "receipt": "9d80f04e998b4d8da00d6aa3e660782af337dd19087ccd5779359bf76d8008c7"
+      },
+      "bBlocksA/family_support_01_full": {
+        "assignment": "76314c7bd380495cab9b254b6f498945a7201a9543f7a04b79a11b9b9906f3aa",
+        "dense": "2679e588ab5641647f76af8e898a3a9d227f1244fb3c02b87672ccfea7d60d84",
+        "fixed": 42,
+        "models": [
+          "a86ddb5f9aed3cc724b9fbd4d653d02b9ac774e1015def78244b93b71d39e324",
+          "694028c811e8dd01ca5474d12e48136a0084a39fbe0436f7cbe08e0d2dd79ba3",
+          "b61ead9484154e0fe104c58e0ba07add40482339427d9e0c72b6dcea27562457",
+          "1b1787964a327fabe1490dd4e4ade34ac2e069f79512cd0765fe5ad3b5dc95f0"
+        ],
+        "orders": "6a857507e080a136f81df94b7062c5a89f5e0765acc0f52c306474d07dc9befe",
+        "receipt": "1fd2c6e4b7963e7972e326b513805ab183364414767650327cc6e712934a1350"
+      },
+      "bBlocksA/family_support_01_functional": {
+        "assignment": "76314c7bd380495cab9b254b6f498945a7201a9543f7a04b79a11b9b9906f3aa",
+        "dense": "917d92194bcd33fb6a7ad4f29b84ff5700898a09ed8e31a8b92f5c4112d92043",
+        "fixed": 42,
+        "models": [
+          "7da14c6fcea70245b2fb7ec07ceff4bf21e866107912a72a56590456eaae344b",
+          "28caa3db74361975d089cc8a13e4f7e9d906164f8ea2a77313eedddecc3decaa",
+          "66ac7b97ba0f439f5f1c49da8284814f1e68730f1f8e7a2c309c86c6f593505c",
+          "3e0d0e6eb2680ddd722d17c1088355944da5f29bae546c105641052445ba1e6a"
+        ],
+        "orders": "1adf61e109b9f5999d20d01bb7ca3420ad3420b3be527ebc5a65bfe345bd6dbd",
+        "receipt": "3a382b821648673c4ff3916ad796dd06779582c691f7dcb118c9c38a8afffdc0"
+      },
+      "bBlocksA/family_support_02_full": {
+        "assignment": "85b089e6ee650141162eebc1c3c78b9bbaf4f9a5575c5a8fa6ab9def2e5665fe",
+        "dense": "357269b7c45f4770c9b38ec67f939942e3a7c095ee15e7bf4b436ffb3ebf0b31",
+        "fixed": 46,
+        "models": [
+          "556d43913fb023f28ca3d8c945b9fa6976e1a972de5b23f5616a46f4b5303296",
+          "c1beeeb589eca0777470adf0877c3feb5fafd84a3c71c03356b94b975cf33de6",
+          "2f20fd0c733ebec9ca8e1ab374b60b05f588a3b3e263658dc26601b108bca8a5",
+          "edb73e88adc08d437358fe596e9d29ebb9952af99c6a22872902a5d0b34af14c"
+        ],
+        "orders": "bdb0ab6e900b3c5b493d74af0094fe56accaeee5fcb8e1b5829f35a920e6a7c5",
+        "receipt": "7e2531c4207b15d411424b271ca076329813cd608c42b251b89c2efa88c822c6"
+      },
+      "bBlocksA/family_support_02_functional": {
+        "assignment": "85b089e6ee650141162eebc1c3c78b9bbaf4f9a5575c5a8fa6ab9def2e5665fe",
+        "dense": "2bdb09a9d2ba2b91fcdff2e949f79b3f9391013c59302f315893b8053a43fabb",
+        "fixed": 46,
+        "models": [
+          "f1a442fa6f552ee4900630f2db14fbe64ab2d80dc65503e3389b0d1283dee6f8",
+          "c159ccd906f33e22ef9024bc487fecbaa9cc3d3b70bc6e9a9697200b12b04863",
+          "91eef9deb514f011b8d14a09ed62623957e71df6a8dbc0aa82c0f823ef7270ee",
+          "c2ce3730ec45c010ba57dc10a76c35c37a3cc9f292153c99f408080d7bf23c5a"
+        ],
+        "orders": "9b92ad80b322f052798dc96345b4ab676f73154a58da6dc6cda14a890e3ada08",
+        "receipt": "62e63ad5b838596a9c2ec894c75415beba4dc59d8ce3f1d49d9e41a68d79a9fc"
+      },
+      "bBlocksA/family_support_03_full": {
+        "assignment": "a332bb418c8cb6d9f260272f551eb228e627d110da62b8973f748c9984dfa66d",
+        "dense": "317913f3920493a9d3e58fd47006d3cae49c12543975ba47f7c6034b62e6ec0f",
+        "fixed": 60,
+        "models": [
+          "0c1fb02a2395b717a5f2b3076e9719122c1ca603fd9d4fa27e181e6adfd20838",
+          "3035d4e705adf6f43a0570f00052c46a5a7696b1a92489556ae5b8e7d1e7e5ca",
+          "97b5200930a8ad7cb6edda8c6b43de444ff8e3db401e9bc41b018415a962dfb0",
+          "a9f511dd6d77360fcd5bab6c8d37ef8f10461bd3ff6b089342d4abafa3e0b2b0"
+        ],
+        "orders": "3005e449d4483c3237d338af4e9a49f8b3aa5e5945ae089da556f335cca423d1",
+        "receipt": "338e6ea5094ab99ebb0f7986672393be6760068a91b0fb8f4f12821c03bd793d"
+      },
+      "bBlocksA/family_support_03_functional": {
+        "assignment": "a332bb418c8cb6d9f260272f551eb228e627d110da62b8973f748c9984dfa66d",
+        "dense": "ec45df73b1dc2e11604b009cc489667091291f0043342a65137ca78b039b6b38",
+        "fixed": 60,
+        "models": [
+          "f3b0fa6fca9585053d5aa56697ba439865fe44485b8baeee88e700534ad0cf3d",
+          "6c315864c36cbf7c4583232157c753e15a9566f30de12baf622311f06bbd9a09",
+          "b06800e38d46b1a4c3889eb50e12610d4fe5fe6880594a99508848801cd8ddee",
+          "197a30432f85b7265a332d5320b877a857a2fdde52ac9c70de005cca17ce3509"
+        ],
+        "orders": "0a84fbb8e268c7c6347e37ec6b8330261395bd61c85e8e57fb97ea28dd627ef0",
+        "receipt": "ee0e7c234dff61f05854580bb21bae0a0c13cef0cc343bc758c98e3ca334859c"
+      },
+      "bBlocksA/family_support_04_full": {
+        "assignment": "60857e85c399a8fdbaa35182ea32acdb2a709e9f4ddeb6f43e3ad3daa2cf3c04",
+        "dense": "edff00b5f231ef4a1a5b51f517d935c5acc7f7f6b342aee2bf19962412e2725d",
+        "fixed": 48,
+        "models": [
+          "a0432a08a5c6705b0b7457e39a15de5c26a829afb7a2c936d91af614223bdf70",
+          "667977afca86799b0d628b864b63169fb20be4aef3b3505e8ae9e2cf5b3a0bf7",
+          "c96e2389797a77ef116652e9e8a6744488b5c4f1944e1e7a0c5f797f24d5ee73",
+          "1634a57470209cacaabfdd7fa1987085d269262c051d2e0b3d1cc884047cf724"
+        ],
+        "orders": "6107c2a1ad3579101104f3fa5828f9eb2fdb1488c3bed798d4fb78ab4911bd39",
+        "receipt": "7c8b3389eb76cbe89468a0cb5c2e117d0552d6ec131f06a032cdca15629f09ef"
+      },
+      "bBlocksA/family_support_04_functional": {
+        "assignment": "60857e85c399a8fdbaa35182ea32acdb2a709e9f4ddeb6f43e3ad3daa2cf3c04",
+        "dense": "4d82366398aafa1bdc2f55eb49a84965ec9305a96956c1a71c88177daba0456c",
+        "fixed": 48,
+        "models": [
+          "05af7ecf4eb8b53243197ef9c56535320827b260c288b807e69e24b0c988d425",
+          "3d52361dfab28c47c75785096213c05f93c205e71737108ae34ae208f92d7bd6",
+          "cb2aabf3a75df2b0eb10b04098636fe69f2d66c791b74cf7c4f2ec79651534f9",
+          "b76ca479601986c384e51195d441a40e6f47277876143c7e35bd8c5c5f69173e"
+        ],
+        "orders": "1875b87b74f0d73d07ce0d623d1d6fdda0cdec14572f0ca1c27c7da1e63d24f3",
+        "receipt": "8e80613f1bde60cf261f7a83bb84b881041b3757591a85b00bc851700d1da3c3"
+      },
+      "bBlocksA/family_support_05_full": {
+        "assignment": "c48bdbf6593f090f981d68fafac0652513b558ce0ccd55fbd38af9cc4a2b159f",
+        "dense": "55bd0dfe5b8390ab69abb5ba86ae9f1b8d4eb84336396b9b9159a4f3de693421",
+        "fixed": 44,
+        "models": [
+          "dd024e5afe53ffbabf0926dc481c73e096baa9a6395351e52efb014aae4b4846",
+          "c4f4d4af669245a6f0bffe14756c2ace1ab38490e4e71ad0309ee8f5bb15b942",
+          "24595fbd143b8525954e6397eebfcc0da73ff96c61a10a2c0945e2d15f2e1862",
+          "14bc07e128630a97de890c95b36c5512536dfa3b5800d956730d125c215f4958"
+        ],
+        "orders": "0064c439452546a5c55bbbcb3f19d88c705cbcae048f06b4895d362c22db5dc5",
+        "receipt": "bdb90e0ba83ea38cd1af08c3becf61910e03e465670926348d789ac800a1906b"
+      },
+      "bBlocksA/family_support_05_functional": {
+        "assignment": "c48bdbf6593f090f981d68fafac0652513b558ce0ccd55fbd38af9cc4a2b159f",
+        "dense": "d504e2a7659709a30101ff2439ce71228d97cc99900308d89d515d7edfd73783",
+        "fixed": 44,
+        "models": [
+          "1cbf949ed534ead9f5a6719513d2b2802ccba30ee7503798626b6000fe84852a",
+          "50c7450ea01b32400c0a2c6396418177988f496c0d010ef63fc280b1a03bdac6",
+          "7b3d80cec57fe05705664b4f8390b1e14a9e0355840375135129268c7b65d0b2",
+          "79ea8d49ea7804f8df62a47c738d5e459d444570ac423e6b87c747e34bc29bb3"
+        ],
+        "orders": "041eb4e7615f92c8c197e4af3d517c386c2e646ad62a84926f35d83d44fc99e9",
+        "receipt": "71622d29604bed2554f216bac2532d4b9583e515abe0824eac0a975fdcc875a6"
+      },
+      "bBlocksA/family_support_06_full": {
+        "assignment": "e7d14f9bdfb59322451519269dc16e82c3eedec2393ebbaa8a50c1dfb0778a9b",
+        "dense": "7b2c93d4f0eddd639f4341d8e22546a97052198953a6f62868828127ba511671",
+        "fixed": 44,
+        "models": [
+          "a123b952d099f7932115547666c1eed3d52f339cab7f3164b0f1b67ae0b8b3c7",
+          "e0c97a6fe96d87ca3bec355a9d11e4b357c097891a45423f5199d0048a68c55e",
+          "dc303d86cc1477821ecbe3e1358eb277726b75feea835f93db657965d7a52307",
+          "db8a0d135d8e845c383933a62125bdd028cc1c4b8a0dea1c89bafa9aefc9ec7a"
+        ],
+        "orders": "4f2682bce5995ee2c562ec08145428645500646f9771f570bf21cdae2401a4c4",
+        "receipt": "4ab6f92747641b8d49b47779b6268688f7960043f5c0df838e5180ed4c8ab2c1"
+      },
+      "bBlocksA/family_support_06_functional": {
+        "assignment": "e7d14f9bdfb59322451519269dc16e82c3eedec2393ebbaa8a50c1dfb0778a9b",
+        "dense": "bef9ee88b7fbafa806d856e36ae81b49ed513e66a2d5a9273d1e8e224f6cea71",
+        "fixed": 44,
+        "models": [
+          "2305dadf8b68cd56e68a42a5d0672015fd9d28ada156e7b83b334baf0ce17939",
+          "793e84d46b16b85ff8bd6cf41ef8560f63d8ca231bcd01a96addd23074731942",
+          "50dcaf1e9bcd19c03c0d3919731f4764a59f1b48de5348de300f76b93ba07ffe",
+          "52c082d2e8ab35b665223f176fb848204ea0afcd3b8bc019f9a984bee91e1c6b"
+        ],
+        "orders": "b3e7fb742719d0501232de12d44fc8c6354258f83b17a1bc507277d0d7775678",
+        "receipt": "c2ecc920e97f74552447ab8bca1bc85f9ffb3b45a229344138b13192b72eac93"
+      },
+      "bBlocksA/family_support_07_full": {
+        "assignment": "090fb31d207ce05eeee04a0960343fb2d4337f9418203fd2c87b5f4310072331",
+        "dense": "a065258b8b0e5915594da98424628832c6ad74264da5f9ed5dd6e5a0093be0e2",
+        "fixed": 48,
+        "models": [
+          "6599db0d0ed7c29ab0282859ac74fd3472e6f9d10c2bdc1c2bb465032ae29398",
+          "ef95d5e84f457fe62be26f8f30c6a5c4f70a2c58b521bfd8fa0f7c45f46b04f2",
+          "9b2f810f40511d2e29e07015030d045cefcc6488d1ed1d7deb1e97b1bf9de292",
+          "aaff13432654474c72a87d547e7e95c77eb66211049042337689efee8417521b"
+        ],
+        "orders": "df4e75094a72d8530c6e0889bc30a3f1e50e720a979dc3b439ba489d5df5522b",
+        "receipt": "197bfb9614230ecc6c0aa457b796e860d9fd34f59289ad7bd8f1e5a5827da8d1"
+      },
+      "bBlocksA/family_support_07_functional": {
+        "assignment": "090fb31d207ce05eeee04a0960343fb2d4337f9418203fd2c87b5f4310072331",
+        "dense": "65ee36bdfe2c6b479f2ea37807d6b4ca6d887f01afce52bab52fd808d5e40812",
+        "fixed": 48,
+        "models": [
+          "6bd88a74ea6a45bbda2c8a6709317f24f30b288372e64d9d32e735b7628d67ca",
+          "125e842e64ef5e2cfa7fc812d572835425e58fac3eb4aea7e8f29eb1023a5d7b",
+          "d8203cf4117d625c0cf0775acfac0567197d1ce2bfd173c0918e18d5b2e80fc4",
+          "0a2dc35c09a58a623c1af2dbd40745e0cdb12683a21262a0f3c7a6448aa3a7ce"
+        ],
+        "orders": "e0632565408e00d28ef7127e4f832a06b51af577f6457e543f873a3167562d79",
+        "receipt": "d99b692746e19eaba635b7c74a25a75afe1d10a0daedd3ce370c9ba0469f29bd"
+      },
+      "bBlocksA/family_support_08_full": {
+        "assignment": "b65f0920c65b39aabb0acbbe012cfdb73702b47cf88b1beaaa72f2c6dbce250d",
+        "dense": "3bb5e378cb871e2352d78fbb26e02ef8e984f1f51e16eb5a852f217c13691d9c",
+        "fixed": 57,
+        "models": [
+          "e8f589fff65caf6e27238b110c7d6a444be7831250e9c7dc5ca2eda8824d39ac",
+          "2b5305e5895164b8f55bacf5c850d8dbcde1ed156476f575b9d0b5b5ea4d6d3d",
+          "843eb2a0f934466445942c0131700ebfdd91abd891cbb15fc20443dddb06550c",
+          "f41a93edff0f742c016367e63ed8e0fedba0481265342ad81d0c02ffcf56576e"
+        ],
+        "orders": "589d00a17a74b23e5774398219d54d22a1551716c236489e77af6612a4902928",
+        "receipt": "3b490fb22754a8a788f2a6a49482ad99450cb50093fe1a750c3a7822c6a0fb4b"
+      },
+      "bBlocksA/family_support_08_functional": {
+        "assignment": "b65f0920c65b39aabb0acbbe012cfdb73702b47cf88b1beaaa72f2c6dbce250d",
+        "dense": "0f32a695b9e7b24725e8397d7f357fe909b331e7910e0cd7c9a1f99883e0fff7",
+        "fixed": 57,
+        "models": [
+          "2b5a19f84a94096129fe63e02aa2b317376d178b324dfc3e762b22e972936a68",
+          "ef99ea0344827735c3f32ea639611add7dc924b9ff615ff624debdb0ab4d411b",
+          "a913700e3b96bbb533955f482b021a40a7ef5d363ff3128faa75a55a32edba82",
+          "315d847e79839b6c69857e33fc9bb11a046a551b1efe6156d0d4118ed7bea497"
+        ],
+        "orders": "6c86ededfaf679b806d16362e54baea5b747aeb22f19f48ace617d069b39dde5",
+        "receipt": "0ed78e7154577c429089887f198adb1771220019545ce4603ef99beaa59d6ae9"
+      },
+      "bBlocksA/family_support_09_full": {
+        "assignment": "200a57d846a796a7b8896171ba43c984601bfcee3134e3c617ec61694558bebd",
+        "dense": "b3c2e7a6d8935c87d8483ea90274c5d2db838c1408755670aac7d6344e91c83f",
+        "fixed": 45,
+        "models": [
+          "1f794249ecfba8f749c3e0cc2dfa87e7c06188c6a2cdb68d13bd324a8f9e9a45",
+          "6684fb8fc6e552a6456eb85eb70083a3741af3c958a2315812ac828c28d45179",
+          "9d510a774a51d604f2b0c124f03b7a1c022fddb36f7832133a5298fc7cd89866",
+          "3785d911c267064012d039455ecd7f37c5af98e692caaeabefa4fbf0ed5e554d"
+        ],
+        "orders": "238f7c2d8ab74d5f8136f63ea4a74df4b6b731aaa48ef9718eb16481968c9d90",
+        "receipt": "d8c898a23cf7ff7e592eb5a7fa219ee591481aeefe5f3df0ca65dbdbf51987a6"
+      },
+      "bBlocksA/family_support_09_functional": {
+        "assignment": "200a57d846a796a7b8896171ba43c984601bfcee3134e3c617ec61694558bebd",
+        "dense": "48c0c8943386fa88ed44ec1bf1ec3d9595b7ee5a89913639ae0b4ba7547bb09d",
+        "fixed": 45,
+        "models": [
+          "2f1762ac7a1f249087cd885eca46fb1ab72ae971a720d44132ce8693759a1557",
+          "48a2a379c21cd5e841e2581b82fa88686b7ee98c561d78e163d493ab25922ab4",
+          "dcba276f58f25490397b1da268957be74b58f03b6db4c3b8486d25c2dd0e8931",
+          "a5066267f43b58fda8ac0b49e8be92184a736f363d8a3762631abfb3bf1ce7ee"
+        ],
+        "orders": "ecb1722e2f5658488cfb6229ee839a006526bbc205fceb6e418fba316c195d7f",
+        "receipt": "d88ec2fd6e58e4305ec817a986bbfd91b51a88bd159bfe430590f30bb5671ccc"
+      },
+      "bBlocksA/family_support_10_full": {
+        "assignment": "a007d5422811ac440409304184cff9ddb14226a13fb3d9fcc788307f5a074cdf",
+        "dense": "df4be6e14c901bd09cbacaff1825bba52224a23b1b0e12cd9edf615cf3ccc2d5",
+        "fixed": 59,
+        "models": [
+          "bedba99d5796d5bae235bf7a53026745f5c19f01ae60a2d859d06e5b9f748cb5",
+          "b845d08e157947a54c3442517c4e1a0789b4db921286309a68869785d306d3f9",
+          "34b87ef6b3b34f3869578fcb39406d9b44a5e1e08e8dc813300b3763803f7236",
+          "18410f37ebbb90bf4b3f168275d7beca06c82ac326bcaa5272c155c76cbaf3c0"
+        ],
+        "orders": "67035185a3ed3b5b939f47935f8ad1ef393f8e9eb837e07add78a8fba725b9db",
+        "receipt": "2b86ebdaa2fdde2149b6fbac92cd378c570c69ab684ecfa6b2f069eeb7459767"
+      },
+      "bBlocksA/family_support_10_functional": {
+        "assignment": "a007d5422811ac440409304184cff9ddb14226a13fb3d9fcc788307f5a074cdf",
+        "dense": "38256f488d5a7a346c0a07930822885690aca8d9fe3dffe1be55be158d4eff97",
+        "fixed": 59,
+        "models": [
+          "c813daca91469d279c475dbf24ef34c0465046d4f42df86b85cca8f3a9610043",
+          "faa93b742c436b7ec93f656e15bcfd47e0b21624973b73d23b3afb698ce2328b",
+          "b32c7e0c127089191f02696e39503329059527a4b905eb4ae9e8a8bdf0dd9ddb",
+          "089fe232a7a152fba64dc59b2833f5ae0c7af81dff8da3f6071cda6bc989687c"
+        ],
+        "orders": "787e0368236cc591a647a50694d843e317569f056b7ce313dada924fd20ffaf2",
+        "receipt": "3c4831a2704c62fb08e503efee1118aee63d252cc935f2e359fb545c8e1de270"
+      },
+      "bBlocksA/family_support_11_full": {
+        "assignment": "87488e1a11463382bdb49f2b0c32aecfa26da93c7b6be107233b28a7eae1cc06",
+        "dense": "89061cd7a5c6edd1c1bd6a9625c715f20249620c4b3ad6042c34662f86b0cfa0",
+        "fixed": 58,
+        "models": [
+          "cf6c53893bb9b46a2d056a7b2ec1e69dbbe3ea403d79113e70136105f80a1633",
+          "0a7332350a33c6370d8315a00b903e908a470609b4e9e6a4b9411676d4cbfe75",
+          "4d0644bf469ea6f5147c30d18ebe59da922b03dee6feeaa144d0493fbe8da942",
+          "430d5d924955b1cc44bd6f2b50eaa4f84511769ba85c7f8831455f9786feeab3"
+        ],
+        "orders": "d67a4395ebf8bdb8b71b5dd6567f18823ecce7a908c1561601baafec818ed6da",
+        "receipt": "41923afc17864932abae4d955a5a3402c3961f5dd30d4b0707bde7995b008cd0"
+      },
+      "bBlocksA/family_support_11_functional": {
+        "assignment": "87488e1a11463382bdb49f2b0c32aecfa26da93c7b6be107233b28a7eae1cc06",
+        "dense": "49830afe410788f7df9b542d5eea72f9eef076d127b39da50275ca90d92f177a",
+        "fixed": 58,
+        "models": [
+          "ee206c1ccc41da31ff787aceed12ba89dba94b18272c3774e10e0cc08fa8c2ca",
+          "197496937649dda5ab868f741c8a853eea9093bf7081bd91507978c4da08f289",
+          "94d569bad74fba5ab47d4009b203d099d9f3689736a341927e5d47e2292bcf30",
+          "42c9740ad93145124873d962991c1b2cb00f0abf8126e93bd2ce7cf9ce0ceb81"
+        ],
+        "orders": "4f76d696530484883dce2e04c848b9340f077889a66eda33ce45c696707d7308",
+        "receipt": "e11ec6a03d569e7a8cddad217fad5911dab265cbf627882b0776ab8206d666c6"
+      },
+      "bBlocksA/family_support_12_full": {
+        "assignment": "cf8cb938f08f219d5eb3ba42266de0f683d523dd5dc6898f44c8a8a9e451012f",
+        "dense": "e3aac5655c935d8f81a25b38ca4da1b45ff66ef7322f511abe548869a3f2fd80",
+        "fixed": 43,
+        "models": [
+          "458d65837cbfef75cec1041c567309202a087c282c068bd06f10d3c71261d7de",
+          "a3b003336194abef0af58204692931a527b0aaad4575fd4bb0601e3154609c0b",
+          "36b3e2ee820357bed00d4a6466220c4ce5088be23cf9aed5c2e93ce7723a248f",
+          "26c4ef63ce819abd0a2b3b738f6ea755e609c3a105b83912ad27d21c9035c51b"
+        ],
+        "orders": "d5ee1401fdf7f662badac3b96894f33a002c0f9c2b1d30de33be28d441ba8046",
+        "receipt": "07b11e716c73807da164c012842148542deb779a1561f81494698265fdc7776a"
+      },
+      "bBlocksA/family_support_12_functional": {
+        "assignment": "cf8cb938f08f219d5eb3ba42266de0f683d523dd5dc6898f44c8a8a9e451012f",
+        "dense": "90ca0cca502dd8e4ec1c2f02a82444c5f7936a96e907d216e137d6cbe7e1a9e5",
+        "fixed": 43,
+        "models": [
+          "36f481a6fff145ea9650bc5a5f29ce47919334e16577c073e03a78409fe4b42e",
+          "1adc83d06d00af56d06ec288581655d17628a0dd6cfbf76144b46384567f2773",
+          "ae6010dc056b285dd1911c6df8abc685193b3072a1b230739f69a29fcf7f04aa",
+          "0cb2687cc7054bae567d22e96f78d69fb9db65a86b9e34a0ed97ea7c15b52e8b"
+        ],
+        "orders": "e415b5a25a06af64a761a5b862e07e2d5385d32ca968ad186d7f21e27cd4f4fe",
+        "receipt": "1aae98f439f1afb909a12a6ca8046c41e54167e892de849b67f63f569ddb81da"
+      },
+      "bBlocksA/family_support_13_full": {
+        "assignment": "d162db37eb029bba50205ed66b9811d14fdcbd84152b6922e2f6c9be3b4ccb3f",
+        "dense": "fea167a6320c5cec478331392bb3e813cacab5b167637d384d15b709a2c9768e",
+        "fixed": 50,
+        "models": [
+          "4f18ae00bbb2a29d9c83dabd4bea00b8941074b9ea97c93128abe5f89d861758",
+          "12cb4288e464b2344c4be0d61b6d6ac522de62779f9c6f2fc740904067d9f572",
+          "243f63712d7def908b3f9843938269a6575bd62265968715960cb6942852b389",
+          "93851e4e965dd794967b96245bea911360045d2e5b289869302b7318f785af53"
+        ],
+        "orders": "39d995652f53bc337b0a3e53f637dc7318d47af67d27954d9a9c24e93f5731f8",
+        "receipt": "8da4dc2d40870f90453dddfc26b3d813a35c8387e6351e07c0c0720ed9cf2ab9"
+      },
+      "bBlocksA/family_support_13_functional": {
+        "assignment": "d162db37eb029bba50205ed66b9811d14fdcbd84152b6922e2f6c9be3b4ccb3f",
+        "dense": "eb8782addb1c661d9fdc1038b9718b2b562050895d34eb33fd0adde558a8c564",
+        "fixed": 50,
+        "models": [
+          "e00b5c2207ae27b6c36558bb044f9df7fd541c48cc6663ff5751d84d0df1221e",
+          "f787256ea842018cde86fb29e768bda0580b7f3025d61f86f4d80a54717c65b5",
+          "10a5eba0d5773c524724c45eedeb42de0ea01f5680d1a9cec69ba9bc846af756",
+          "907dd3ee3f5221696d0876c1f87d5c5ff300655f5c6ac09b9851bcdf1909a025"
+        ],
+        "orders": "b0a375c11a27bd96406f8427eecf313cc7577da392ca6a825ceef4811096ad27",
+        "receipt": "801414ba090eb2b3ee9181a88ad0bfe2743337fecabbd500f1f36f3716d36523"
+      },
+      "bBlocksA/family_support_14_full": {
+        "assignment": "2fe54aa837d3262b631f9266d349cb85a0382882aa9f07136c3497d72d9482f7",
+        "dense": "e0f97743d483b101b374560605a0087f86e62901aadc1a8c98bb70e9d316dc05",
+        "fixed": 54,
+        "models": [
+          "6d0827580cf5c8494051079333fa2181314f190a8ddc3d836ef398e6b59228f2",
+          "7bbd9dd2b6acb22cd248b7e142e8b36e1caedd90952b003e87895ac30144872c",
+          "6a0f4b3ecdf535770a4df77e96cb48b1eddcf515f5320d61d450bb118791f3c9",
+          "a4affa668e134282b9e7b63344ab95fa062909ec5f56c2fe1446c90034ff00d5"
+        ],
+        "orders": "0c400e046d634f9f6c53e4122d3f8e01777c4e3f5a2d7e5bbaf8ec3c66eb676c",
+        "receipt": "67c62f00b33b8b5aa04c65565d6cd6e2828b2bc3c05d1fa64a4bed1baf66540c"
+      },
+      "bBlocksA/family_support_14_functional": {
+        "assignment": "2fe54aa837d3262b631f9266d349cb85a0382882aa9f07136c3497d72d9482f7",
+        "dense": "63764c1f1d6110169b34001017fd9c68d182329c5b9446a01711eee4856aac22",
+        "fixed": 54,
+        "models": [
+          "8c611f4a6e3df1f031734abea7b6fbcfc4295fac93aa01091f01d909c63bf295",
+          "2ad0ac680461204d8046977f6e0376006b3a7839ef700b2f4229226c01b21a66",
+          "0f7b469302678cba03d48272f6d81cc05867402008e6b0049496e94acde1f4b3",
+          "4708ed7210df67a102a13ec911f5cffb8083f4976c6e116b12260cc5757a5419"
+        ],
+        "orders": "04cfcb770d1967aeae825ce14d59f4ce83cfb1f0162b664eb6ebf1482d692963",
+        "receipt": "3286849dfe512227d4298d66ef0c16dd504f1996edaff072bfef6970c73f29ce"
+      },
+      "bBlocksA/family_support_15_full": {
+        "assignment": "205f5c6df58657fd38d977cc9d201308b740bf5fabeeddbfd1030153b803edd9",
+        "dense": "8b1a65352fc4bad2d6c70fda800c9a71ce168bdb8189042922dece1af95cb1aa",
+        "fixed": 45,
+        "models": [
+          "14fafdc3feec0108e3b248aac44200cdd3efba666c482e8ed58f7101ff6fc77c",
+          "d931233ff06c1233313216e563fb44f524b9739755a5759c1e9e4aa383519722",
+          "f88942bc2165b2410114fa94497fa3a2546cd545a5e9c43846b74818f3b3e750",
+          "1609d5be5d560b9a1cf23634199040e5136804506d454a7ced48f625bd306de2"
+        ],
+        "orders": "5972f277304c47847bfe649de995e95deae5451477d337e4bb082736133cac83",
+        "receipt": "c8a23c50c15254e94013e0c48f8a855626ef234fc910271a1c154e35a5b8fb54"
+      },
+      "bBlocksA/family_support_15_functional": {
+        "assignment": "205f5c6df58657fd38d977cc9d201308b740bf5fabeeddbfd1030153b803edd9",
+        "dense": "03314025ada713b844968ae1e89f8f84ea87459ba0df9a0bc572427a7e32581f",
+        "fixed": 45,
+        "models": [
+          "020153e58f9bb8569509309a26878146e03f97854b43e5da04f86ab7ec3166d9",
+          "69561d3878692e0d12ea2c60224a444c72269eb4a33ad7f9b2d2b0fc9f6f38e7",
+          "ae002cfb3013a8e2a8fbb9667e150b0e04f48efea659a181c30182c821ae6aa8",
+          "70c5d69f4bf542c67b1e615d18a5f8bd75389b387e7eb2bb0fb28a6a438f3fca"
+        ],
+        "orders": "217cf5fc204af392f8fc3012450a2662bf8b0cea2b28c2b2f0b8d2dbd804ed9e",
+        "receipt": "08748ac2f8074b2de9ab7eecff6a8bd4b28f36c255aa70a569112be917716487"
+      },
+      "bBlocksA/family_support_16_full": {
+        "assignment": "81180ade1735b5401ae04d0630db6382f4c0e4734c39ebb744f1eceebe59eda8",
+        "dense": "eeb690f37c338034bba4d51762658c511474244a1303aaa25ba3a231a8999af3",
+        "fixed": 48,
+        "models": [
+          "058fb7c07fda749cd88eaf4c3790050ff95f78eed3ac0c815e7cca62580bfdb1",
+          "f563f0e67191b65b73b3f7354e73d4e14644a5a5a1ec966f55051975e731e436",
+          "0adf999cfd8a46e814e6828aad8a3cfac9b2a8399709f0e16cbb192a05df8c82",
+          "cfc45028e90375d24ff3c83aa5d7573a2e1a4e7f30e92067d1836881088f7316"
+        ],
+        "orders": "c3312ef87c93ec2edcbfb6d4ab5fa9b6003028fd7c4e71963eda011a0f0ad64a",
+        "receipt": "662405f8bc1c01b29c3d4df6485ed6a4de1a021d8bd20ad7664cbd5e1d1b8a56"
+      },
+      "bBlocksA/family_support_16_functional": {
+        "assignment": "81180ade1735b5401ae04d0630db6382f4c0e4734c39ebb744f1eceebe59eda8",
+        "dense": "190c887f67decc04d5079d317e7ac65534ac5e967a145e7f64f3dffcb9645f01",
+        "fixed": 48,
+        "models": [
+          "d791380ed57c33730f7b0b40a2577542797a6154606b7fcf2af93a195d21acf0",
+          "090e054cdf1feacb903fd4e7d60bcc528c0db2600f1622b4d8fd23765afd9baf",
+          "031e11be2b84b3a22bbe38594a20289b120d8c0fae40ead5229961619e087589",
+          "d0d89c6605700c56468362fb5fab80d2611b03866d24e7880cc13a73acc46ba8"
+        ],
+        "orders": "f4a4d51981113b73633f935a131f1328a4bb7057b5da99229904e9389d2ace67",
+        "receipt": "3224948e95286350f2372405f804b38d65e9ea257ae27e7cd9eedc02aaf8cad0"
+      },
+      "bBlocksA/family_support_17_full": {
+        "assignment": "3d3f60f7ae8b4b88d67a9a302c04b84dacc0f01385ae5f1db9a47bd704f6801f",
+        "dense": "55a4620ddcfda889e6f5f872fb336b0925aef112058071d523a19386ba88a472",
+        "fixed": 46,
+        "models": [
+          "574e66d8b79541bdde18dc0b000e6e36313e02e178789b9326d34c38559eb015",
+          "4f61064784d86e9b2da61747fc4ff77e705afe05c85e0a2b94f223ffccf0beb5",
+          "70fc093e503bb8c429ad957dbf10c2c5b98e8644df284b4c1650a2703aca1f78",
+          "fc522a4337a75b1c32d6024f5e9f92fc221fe00a69a26e8aacf4185238308378"
+        ],
+        "orders": "71b6a5b9f75121a9f6edfafcf48979f40fe5e2a5912a7f4861d83c043e2bd8b2",
+        "receipt": "2bd48a3eb005e0cb00faa8b411274aadebc5a13d247074135c7a08d0e6d88826"
+      },
+      "bBlocksA/family_support_17_functional": {
+        "assignment": "3d3f60f7ae8b4b88d67a9a302c04b84dacc0f01385ae5f1db9a47bd704f6801f",
+        "dense": "757a14f5e2f9b3cfdf8eb38edea7aaa4dddaccaf0219c92438974a7299b5e360",
+        "fixed": 46,
+        "models": [
+          "9c4b24d6a883812b5a611ebcecd3799257fa584caf11ade5f44c2910c0a64385",
+          "50f0545a284a4d1e34fe5b45b4f5c50c939840981e5eb093264818351a46a7e9",
+          "ffa5787f0a96b1bba307a1bb077357501762cd20ae7af626ead4c464974620a8",
+          "28cada1aa75b7a7bedbf6f5214ef27ceeca634f12f1001a63fe3df5b616c0c8e"
+        ],
+        "orders": "96dc2babaad18703ac14cfd2c0c8aa844125e0305cf36cf29daeb7a70f7f46b4",
+        "receipt": "4c45750c96ace375528798b34b77a9f65a48df0432ae1f6a83bbb97bc363d030"
+      },
+      "bBlocksA/family_support_18_full": {
+        "assignment": "26e855200771550a498ae949a68fb20baee39b1d77f49b1fbc06256e91251e83",
+        "dense": "7a407e9495a19c00d905dad50b9c26f624bc5eda87da5014f59c40d9ee1235c7",
+        "fixed": 41,
+        "models": [
+          "ac815a02192281cc5cc77d12bc899289e303aa6ccbe67de1827bf25b9c3531f3",
+          "4fd75ed730fdf716fcc4889a73023c6cd575f2f89bd69a2a9b10a205ebd6da6c",
+          "96a64ea70ba68be65c7a14cebb2d55183da0eedff3b0adae2d5c5e16066d5fd0",
+          "3643ca13bcb298cdf378bf8aa331fa975d5baf615d2d86e066f0969b4e22d78c"
+        ],
+        "orders": "8a8e2c6c65b1e35025b0465066c744a44fe02c1180bce963966e5278cb38ddea",
+        "receipt": "328b7e91b4d8ed88cbcc6eafe56828df65ec8b8dd98aa3938c441cd376a11b6d"
+      },
+      "bBlocksA/family_support_18_functional": {
+        "assignment": "26e855200771550a498ae949a68fb20baee39b1d77f49b1fbc06256e91251e83",
+        "dense": "d16cb5e540e3bd96b085bf11471b90bd7232a4871374de160753b711e5fff841",
+        "fixed": 41,
+        "models": [
+          "6dd1705bf2199afd5a3f22a420fb0f6719e3956678b94cc1d2f7a68b44bae293",
+          "2d5164796481541c6120db69d3f697c4473cb8cf54cd1d387c3c4f4412a36bce",
+          "50da50f8d5a80719d8d63b6a076ead662cf0ee1baa925b5d1a9ee6edae86c091",
+          "7d455ec9e11d7c873b80c6611a2da96cc9a7cb7e4d17b4e79d59c79721610064"
+        ],
+        "orders": "391bcc6c18c01c00bb7f15071d824990488da9f345115dac0c7f8b061987749b",
+        "receipt": "0e6db76cd5ea721c078c465e8c807947850f6a0f019769ebf5d470d32332d16b"
+      },
+      "bBlocksA/family_support_19_full": {
+        "assignment": "c60980d71754ce56a5ac4e8bf591edd14f7fc481185f812cbeaf3852106546ad",
+        "dense": "92c27d03f8e62025152ae5be4d46658d37d1f1af0daf296fdd962fcc23972dcb",
+        "fixed": 52,
+        "models": [
+          "b10f80f4152aebb6272f08d0ffad7c5f02f4f05f3ccbfc9a8b9273a405e2e957",
+          "4c4456c1b2f705e063edbcdc4068cbe873152f328c13e793e918e67bdd861f5f",
+          "6094df4720ba818f97ec2377b90ee87f805368149967ce18d50e0355f406acf4",
+          "565c85ab363f57d8956a7a91138308aa63bc154732feeed7289ca0a883a98b8b"
+        ],
+        "orders": "26ec31c253983426716a3684f12fb4521018c98ca0c36d157ab08a8d1fda9dbf",
+        "receipt": "c8131105b8faa615add52d2b7b958792d54d30be1ce5f6b7c8d1d5bb1efa36fa"
+      },
+      "bBlocksA/family_support_19_functional": {
+        "assignment": "c60980d71754ce56a5ac4e8bf591edd14f7fc481185f812cbeaf3852106546ad",
+        "dense": "094b03299b43511b084b123ccfb72b998ee3501bffe31ecff88529e2f8195d09",
+        "fixed": 52,
+        "models": [
+          "a4920fc7ab8474cd1cd8d7b4aaa495e0cd76230048bffa3d70bb895257356f75",
+          "372f7dae93933319b70bf241cc5c1fb1752908d92e9ec5525dfd47746aaf2a7b",
+          "932229b35a3b4c13beeef44d3c4889133513d44fe08e7719e39f9d2954662d78",
+          "0eff82628b839ac6131960ebd5ac4563bc1d4bce60b228c028abf7d226484177"
+        ],
+        "orders": "60aa64fc5e45fce150c4785a9ed653ca4c9f8a001388f51d663fe10d8fba92d2",
+        "receipt": "554b47502adaa55a2a03c89d3882bee5e2743564249a1c2675451c5625b50618"
+      },
+      "bBlocksA/family_support_20_full": {
+        "assignment": "0f6b0204477446c8214af2b7cb735812c461bc8d671d57955a0c2ccdc4aa1372",
+        "dense": "47c7f826ecd5cdc0b469f154cf6da2b02c23f6db5b569863a584652a8716c4ea",
+        "fixed": 55,
+        "models": [
+          "dc18da967abad79dcc119a30933226029e876471a0af627b5a33d9f9b769c780",
+          "f6be3eb3ce5c4ef5cd70ed36db70352aa5565e08178f5d66373a4f30e770b6ed",
+          "da8da09e2b64876b2a245a37766fce8e44b5f444f983e02b82bdc7216cd7c1e1",
+          "f4de9ddab6c2b64cc40955942703014b96319ff49126236d117855b02e137042"
+        ],
+        "orders": "0736c409fa90cae0fd8d3c16ef175c47fd96641e8308622310922f9457494a26",
+        "receipt": "b8e40e9dd7071a9e976822394e44563cd6ecb11840f5af3a0f4361b28174831a"
+      },
+      "bBlocksA/family_support_20_functional": {
+        "assignment": "0f6b0204477446c8214af2b7cb735812c461bc8d671d57955a0c2ccdc4aa1372",
+        "dense": "caca60bda3234326afc93437ada85c0bd8f8eca47b35bc34aec0a161d33cfbfd",
+        "fixed": 55,
+        "models": [
+          "9626d633df85e6c408868a8b31f71f460677dd41e76906b2f9a59465d0d29435",
+          "fad58d08eab8f060e45a23198caf530f52d4e1cce66a09b7093768379b56bcca",
+          "cf4fce3b31408eb75638a42e6dc5d7cce255c2aae71d12a5b750018b200c4aa8",
+          "dd1be894f200efc0086c0e31f0f63322c0bc6da6f604972aaa839fa74dc8a4eb"
+        ],
+        "orders": "39cac5fe846ff81da47395b7d68a780006fb183c02977245555ccb6a40d736ac",
+        "receipt": "60a229185a589495e57fe2ebfdbda30e8ea16bd1953409807fefb88f92deb43d"
+      },
+      "bBlocksA/family_support_21_full": {
+        "assignment": "019d18487403cef95699e36421f8309813a41286da0514bdc31f2eb223a3605c",
+        "dense": "192c84b31da6e3c162d705a752352381007fb4b0bf5ddd9e542be9f075359c38",
+        "fixed": 37,
+        "models": [
+          "74e5ba70d9b91d87de478c47e33e3d74fdaf45bfe64da58e7dfa097ab04725f1",
+          "5f71707ce9c8d6340c16135cf79beb6ad9b40ff125a8f8a1863002030c818828",
+          "820a664e4bd58bc7ccefe409d328e8000297428c2cf5ef4474498905ffaf8fa1",
+          "1234b2c49c39c24b30a896ad58f3192a7209302b8c9900f3320527f265e7a5aa"
+        ],
+        "orders": "5f6e064a9d22ed2df38bf27049ce19ce9ca0a033c7188194a2e32006fefd5220",
+        "receipt": "c3e046db8c8278a38d33ace506cd0f0828b060c5a9be34356cae5006fe09236d"
+      },
+      "bBlocksA/family_support_21_functional": {
+        "assignment": "019d18487403cef95699e36421f8309813a41286da0514bdc31f2eb223a3605c",
+        "dense": "90eb0abdf15519b026a8982a940ad73988607e30e230bfc584981f101f497fe1",
+        "fixed": 37,
+        "models": [
+          "05f1da7e01306565985fc85d26756bdb7e272319018d98b9750533ee76da6a12",
+          "c6b276f95fb794ba6ce8a66e4302c2a90917463d1fe91fe2d043abed37c8618f",
+          "57946f2362137d843a1dc0b14cf779fc6e9c38e027474ed8b97f83b9c8b618d3",
+          "b181ecde1464eafc804f42f25fbadab34b08670d5bc7b9d5d2015157ea183adb"
+        ],
+        "orders": "6afb13504b1209a9f0059d22eed2958ba0d97034c4b64853f128a966fac3be5a",
+        "receipt": "f3ba3ea8f9b6801ba60029c3751d233ad0c253be02a14433e886c8c339548701"
+      },
+      "bBlocksA/family_support_22_full": {
+        "assignment": "e4136ff78a03049914b42d0e9c937e10821c91e7f191d8bda4a70b78f866bfac",
+        "dense": "c2d8ab949f5a8708e13d69625ff085747978eafaa30a5726c3073145daf4a247",
+        "fixed": 58,
+        "models": [
+          "97ad9b2b0397d8386b249e4cf3687ef10b29b717bbc72edc087a3c44c892e726",
+          "23042374927a2c8b733c0d8ed9a232780b573f3c18e27d18c03498d27ac47a4b",
+          "e57def6e177caccde1b1892315207736e0bfa674be54ede40ef1da7d1ede37e8",
+          "784b015fc5e1bbccdfbc6f2db8e3f0a59aeb2ad990f5c70b67024d2b8c6ac631"
+        ],
+        "orders": "52a4fd8a3ae18dada2c36ab0e03b03d44370d868e16db8979d0da43e39c87fa4",
+        "receipt": "ee4d939252910a2baaa6c8ffadb7f8c8235817b027a646e7a2746d80a9173602"
+      },
+      "bBlocksA/family_support_22_functional": {
+        "assignment": "e4136ff78a03049914b42d0e9c937e10821c91e7f191d8bda4a70b78f866bfac",
+        "dense": "eb0733b06c10eef7f1c3c98a84701d36399cdb9911b73602210e744da5203974",
+        "fixed": 58,
+        "models": [
+          "4a12e8e89b1ad98a3e2c27af179af464f254f1cb4c41739a469fe0a712f17ee0",
+          "6c7ab931cf4fcf2c0d4116af5e159d471c77bb9bc53f1a8230d45ceef04ae1fc",
+          "f7147cb61f97ac43e414a078ad717ce251065a9e135f2d87964811f2622580c3",
+          "9a39aa6a090e4885eeefff731e0c4ee8c5774c5853907d8ae5fc47ff1419e360"
+        ],
+        "orders": "0b636e268cd37918cb2055ef00e4defa45bc3379e7266a5dc0abdffdac538847",
+        "receipt": "4c1ef88f9cbc9c88f1214ef7f88733e070166d5dd6c4403792091d629985f62f"
+      },
+      "bBlocksA/family_support_23_full": {
+        "assignment": "a21635f6b7f83a37a4f645e969a5196cd129450aeef91ba2e9019a65f3d19fcd",
+        "dense": "a9bcc64a492ef7b622dfb94a2d1d7158b44bd8e38c0a620618997d7868c6355b",
+        "fixed": 50,
+        "models": [
+          "b428e92f7b0c0be413d123030d113656a999b45223c76ebf343444505e2e5a6e",
+          "f9e0abd80029b1c04fe6b42028023ee31924389b5c2d9f617808181943bc1525",
+          "9e0cbc0a1ab80a17da631e9dbf19c8794e652ea36238c1b8066e7803b67d11d1",
+          "a22faed3d796f92a4e2622ed9282e5c900dc088d419afebfa8f2bae9db37d2e9"
+        ],
+        "orders": "109af45e8ee7c8193747c7811364e6594adde74c65a6e40a4f42a2910a85641a",
+        "receipt": "3aefe53fc3b3e5492a64818159eaf81aa629590c6db68bdb0e090e8a91614609"
+      },
+      "bBlocksA/family_support_23_functional": {
+        "assignment": "a21635f6b7f83a37a4f645e969a5196cd129450aeef91ba2e9019a65f3d19fcd",
+        "dense": "f9f06fbb0bf02877fcfe1b4e8dc0f613f23d092fab64fb39568e18ba5a3dd850",
+        "fixed": 50,
+        "models": [
+          "92e8d53b45d57bb43a052759af6589f198b75078972d00f6a4da5b4991bca72a",
+          "895e244b7e486558f372d3e10c6d824078bb79e705da4a751b8e74dbfb566650",
+          "ae508405aed09cb3f9aa9961e717949a95137d78f1203bc30f85d37885f68c9c",
+          "828d0860d99a92cc2fb2c9ed2f472413a2eaed7dd103b3fe62ca9af222436490"
+        ],
+        "orders": "f13eb543e5f4b1fde25916da7921af5d5bf8912cfc969f2c7643863f1a8bd343",
+        "receipt": "8abf5052743a1894355517a36e07b194287e2bfa7c059f55ddd2888a6ca0c222"
+      },
+      "bBlocksA/family_support_24_full": {
+        "assignment": "4b78aeb680cfc535a42b3f8bd9760c1bc4d5f62fb84075dcaea9c4ba32c30a23",
+        "dense": "1eac1d872dc7f240846f283e477035d2a144459a93d5da6546dda83b3f6f41b4",
+        "fixed": 48,
+        "models": [
+          "16ffef476c31bf351c6bd8a7ae837e98dc0bd7707afd153e2a02932f6dd4387d",
+          "99f3819e9eab586690981a0818a02fcae4bbb84946b4aa4fdd53e25244356e41",
+          "ffab5019db029dfe7908adfc1c52479bb8b780fa1bebcac4be464b7aa20bbed8",
+          "7d7e14559e12b3e6965e326c3fbec62995d1477a749d314a3f24e6dcd9e59611"
+        ],
+        "orders": "0a19b9268cc3520e676c30d892e9db9320180c2040a0cac1a78aba0f12e8bf48",
+        "receipt": "be5d6479e0b9328d1762adc94fd9be54cbf9d7eda2512132a2f19b41aaef08b2"
+      },
+      "bBlocksA/family_support_24_functional": {
+        "assignment": "4b78aeb680cfc535a42b3f8bd9760c1bc4d5f62fb84075dcaea9c4ba32c30a23",
+        "dense": "fd702ba607ccdfa06956e6e8e0fe0471086d0ef9696b09390be241356d70d1c0",
+        "fixed": 48,
+        "models": [
+          "04d3ed787302d41aa04e4151f311a4f5670f9d81c98fcc83e16617d3e31c4743",
+          "511e10278db9030bc6a9e830ca022b0fa8064c1b6f94a10a640744e81fd1c259",
+          "7a89f9e34ee93d86d267937a14a57652a4c0ae4821c221f1603d3b8b92b31419",
+          "68f0fef5416cd67d85c8c98cfbf1170f45e9488622332cdf0c9cb17837854c92"
+        ],
+        "orders": "483b6f361eb04907988503460a513746ca1dca6a1e81f5789bd4643887ed1736",
+        "receipt": "e8a207d01b4d1496fb6b30f9fd26edcb9daf77e50dafa5106c7579b4830b5871"
+      },
+      "bBlocksA/family_support_25_full": {
+        "assignment": "faca732668740505c5fc6108311b465aa52d35720651151e57cb63638c230ad4",
+        "dense": "495774159f2fe452f066e3ba9b7bc73411d82a3611ecf72e16dd8369b53e36f3",
+        "fixed": 49,
+        "models": [
+          "4d24451967e21136920ac261d535ea62f3d1d9e25a9323a2c4b490bcd26c5cb4",
+          "e3c257c7a56ac47bb995dbbc22308b433691060593d17fb1571e29b99449e560",
+          "487d6eac39227e448b4c90e23a81ebce439ecaaf660a0a8fedde59be5e2389ec",
+          "6b4f40e808773c65aa2b0d15388fb14f319a691cdfdb9b8834baaeec6e4d71c6"
+        ],
+        "orders": "74da7a19d2cf1ead03dac4a6e6e8c37041a3f8cc1411a2a74864a391a35f4e97",
+        "receipt": "575d52429a133767d44d51e7d07fe2722f9a40ac929bf7daeb7edf6328b64a90"
+      },
+      "bBlocksA/family_support_25_functional": {
+        "assignment": "faca732668740505c5fc6108311b465aa52d35720651151e57cb63638c230ad4",
+        "dense": "fa7e62ce489201f2c689c9d11abf9843934d88fd719a993d98ce04a9975f5c3b",
+        "fixed": 49,
+        "models": [
+          "13b7d1c81dba2d1d35407e1cf9f80299d80ea4ad9ecc69f6318dcd57b7c33ec7",
+          "c31e32df0f8ff59ff42373e4470cdfebec9e21d197ee736c732ed5699566bba4",
+          "697200214ffcb111907921c862020e7c1c7e1b6b9d9c8223212e468f0a8878c3",
+          "9f1d40424285fa7a488afabad35493911b1b7c7093fcfc05dd9353a48b565f19"
+        ],
+        "orders": "4095883225ea6b50f369d63d5c0f36df3b6235ce7dba5d8f879be900d039893d",
+        "receipt": "b6df77b0fb8079f3bc5bf2f9506abc8fb02cd031c913f289c660982ca7ec5013"
+      },
+      "bBlocksA/family_support_26_full": {
+        "assignment": "fcc4fb531cd9633ed2f3b57c732b73c857de17f057ed4505f8cf9f6df5500419",
+        "dense": "62394f703787b56030baa4250700f393efd404da8f46ceefcb290402829744b9",
+        "fixed": 44,
+        "models": [
+          "2eba61132399ef70132f8205dabd00b48659262e0838c5a39b5cae46b4430f94",
+          "2cd7a025ccc88bcb4c7252e4bf5be300b8e1d39b22a282310cf49ac9da4f13c7",
+          "be68d8675c0cda19d18366b97ef416d94edf0200652a58309048b8105c7b6b04",
+          "7be68530b16becf859ad8daffe1e957662b957c8e267b1f12f8183bf0b939daa"
+        ],
+        "orders": "84f136251cca39286888cf533a54d900a48fe8c26b93fd2885f4d7dcde2aaa66",
+        "receipt": "5a4fb7f3374ef1a3c6dbffbdf576b424f446fe36c5eedff78a3ebba11caad79e"
+      },
+      "bBlocksA/family_support_26_functional": {
+        "assignment": "fcc4fb531cd9633ed2f3b57c732b73c857de17f057ed4505f8cf9f6df5500419",
+        "dense": "d287db6768e5cdf0c5d6346e2c8df21bd4a3c63f38e967f16273fd74fbba1b40",
+        "fixed": 44,
+        "models": [
+          "19b725904ceb55e013565fa6368f32e77c8be7a87460ee94ad4818525d702d8b",
+          "3fa96a59b80b18991525aec398f7a433eb99f34631b25ba4444051b5546cff3f",
+          "7d0a4f812e7f80c3d137abb2083b1674e3ffaddb96db48b932f95967a1785170",
+          "35b36e175794e4d825f6d7821c72eab4191cdc308feb28d96d52943b89a39006"
+        ],
+        "orders": "a1f984d5d0f08dedf7ef7d45d6a71b112b3128cbb75a4986dd84659f392149a4",
+        "receipt": "ec2b513689e7f427812a9f27fa80cc97f9466ee02758d442563c6b8f15fdf21d"
+      },
+      "bBlocksA/family_support_27_full": {
+        "assignment": "4422bff5a0ca3a76ae358656e32ee852f24382716ecb83c831a89673d614e3ce",
+        "dense": "3f94d0429053b0ea2f4bd2369dfa63cd0081dd8b84e0b96489e32023ab612fca",
+        "fixed": 43,
+        "models": [
+          "eaa3dcc82c837bcc8f4a628475b9e8e376f56d1696b0f2abd3e09dbd1181e4aa",
+          "3f29ab70354233daf6c22befd81ed662e8641d40cad2ab425e0ff5b928139790",
+          "0fea3fa05e4511e45e351e27ba9ac60bac196acc97203595b438a191cc9ea142",
+          "e5b424945e95d984e4589ba574eb565d6750dbc43107001fcbf8d9e006e2873d"
+        ],
+        "orders": "d975dbad639d4099445924ef7883a960523c8a8c3b4c6f409b2656d2efc50c59",
+        "receipt": "f2e93b4e408dff236a3bd0176a892bf96bb4c572649cb36180f45193fe73f804"
+      },
+      "bBlocksA/family_support_27_functional": {
+        "assignment": "4422bff5a0ca3a76ae358656e32ee852f24382716ecb83c831a89673d614e3ce",
+        "dense": "e8c07cd1b892a3c7b71e2842084c660e1d69dda879306d60bf277c4c7108f60d",
+        "fixed": 43,
+        "models": [
+          "39b7b15a0027b4f57e3da3f82aacbec7fdcb8ce55e6e8d3d206b9d8e4132abf1",
+          "af9e331b52a38faf0bcef0b59984002f79949f8201001d99dd23c747628fd622",
+          "010a4e9cbc1bafb71946ae3ee9c759740c0f8175eaf6dfe16c0772c7128ce2ec",
+          "31b4611c97a9fba14398feeb5e6ea28ae29ba9e7ee3e546dbb4fb3ede97c2a15"
+        ],
+        "orders": "4e1850848a9a7ded821750325ab12abe24917716fe0598ef1c4ded5daa9a7d21",
+        "receipt": "aa980adcbc5ae24c4ea3d8d0bd5db1349d87c0bdcc374d58a9860d54337eb28d"
+      },
+      "bBlocksA/family_support_28_full": {
+        "assignment": "5ff57a98d71eedd2cc677779e8c642f3d349449612406db8be035a2626d06a7d",
+        "dense": "9f6b3179b1a9f8e042e9cdb0c570597a3f9bb7809b10fca712be8a9f25459ad8",
+        "fixed": 48,
+        "models": [
+          "bf2d19e3016680cb6c5447b01a88f28f5c744a058a162c02f9cbdd3fb5574ab3",
+          "a2867f8cd77dbe6394c243346df46e101161b5307355033d4986ae8ad76a70e2",
+          "53dbc9e486a2abb5c903ca783becbb8627ea63087fdf6c8dc125ac29729e32f6",
+          "b1413de1f6967b9b0491b13b57580ce5ceeebedbd82aab0c194e1ea2b5fa2886"
+        ],
+        "orders": "52dcb9b6d4cee23fa2571144d4e1a5802662d89368e424787f994355759eed9c",
+        "receipt": "77de6c421372cc18374b3a97d21b96ddadbd5df22c80f88734bb37eb6d722394"
+      },
+      "bBlocksA/family_support_28_functional": {
+        "assignment": "5ff57a98d71eedd2cc677779e8c642f3d349449612406db8be035a2626d06a7d",
+        "dense": "abe3efef4ff4f3d3004ca4b0c68ba0b80bb738119a0d78f6e0d040adccbd9783",
+        "fixed": 48,
+        "models": [
+          "db3d5df710a42c0ccff72dfccf1ecb9d7fdc9af594bfc9f45452c60c9159bcdd",
+          "7541451c0f94f4a266b736856aba549fd3eddca1bf3f62f3e2d45b86f43de090",
+          "351444950d443569957c3288a64382f69e07e5189d3dba2db424268ee843af3b",
+          "6cf763e9c61d23d691430dc9f2adba8e55afd1bff218cef0df5eca3ed716d68e"
+        ],
+        "orders": "ea674751fc57a9c023a0cfa9f53bcead0a4c1a2f22e0b43ebf36cec5d739d1bb",
+        "receipt": "a93da5c78883bed7b36daabe0b1188160702617f09191d8324d23f0db75cb8e0"
+      },
+      "bBlocksA/family_support_29_full": {
+        "assignment": "e71f34fd10d45a411d7790e87c877910919bd2e6822ecaeeaba674211f0c6625",
+        "dense": "5a3accf79bbe8bd801191af21a69ee8963a5fd25987596768c00f175c51c4e14",
+        "fixed": 56,
+        "models": [
+          "0b829e5d194d04fbfef931cde7f89bffc3c211357396887db038d3d58b8426f5",
+          "fe1277a5eb9d3afc780a37c4b8ee8f1d12badadc4bb4897f0bfce4cf4ca99357",
+          "6bebe8cd3076dc840de081a1fccf071ae5677d47d7c1904f7d4471df3cc2895a",
+          "0c5bf413cc7e0b149679b90ded3fe1a0d46da7179e94e1c997456ff0cdf47f20"
+        ],
+        "orders": "da80583f76cfed619401f6398af42105c8d7ee7c8053e43d17958a872793c3c4",
+        "receipt": "34533c9fe2f55268cdbba25a2d240e215935f22196b6f529c726e07d5bbaa68d"
+      },
+      "bBlocksA/family_support_29_functional": {
+        "assignment": "e71f34fd10d45a411d7790e87c877910919bd2e6822ecaeeaba674211f0c6625",
+        "dense": "4860209628da603b23549d67a0ef857641cdf70fad6b9704f661bb0f4ec1702e",
+        "fixed": 56,
+        "models": [
+          "d52ce50f833df308426b8c89513f5109b50098068a9647c02cd72e684adc4cef",
+          "900f73110e9c5bd173da78bc77cae180cc7ae43d2c642e91ba7a5171458bdbda",
+          "73c254ae48976bb723aa6a37eb7cdcfd74bc4026011bd9fa7b709c20c42d4cc4",
+          "90ddb2ad47a752916f966847beb8061c5caf3e4920d8d9e877c99c6b5ff98887"
+        ],
+        "orders": "b8234034b0cb6ba9e70fd38ef372b6802f7438ef18f1e7319db389e86c2c5ab7",
+        "receipt": "8a44a3b35ba3426cdf482b70da4a5334cdc123b1048d0a83c03200ad0f281741"
+      },
+      "bBlocksA/family_support_30_full": {
+        "assignment": "a28639fa53e3ed6e5776c2bb5f586074a74466de61420ea4a71ce56e0cafcdc8",
+        "dense": "aa4d89b161d61da29ad8fc7cd29de32f09ab43ba6d81ce1ac6feae222b0e190e",
+        "fixed": 42,
+        "models": [
+          "87111b6bf95e6d076ccedf700da206514a18a170b21d9cecf258a50af422b85a",
+          "bce9892b7bd7c550d7de4c0b016ce4ee0d4764e2ed46155c0a3ee76ad77abc11",
+          "b14ecef09f968ba4aaa9057ae9dc87d8ab646db3b53df14047808c780f32de84",
+          "f424ff81c3017e3a8fe1e65d2a43ac9f002de5b4fcd1dbe9767b9a9ebf44011f"
+        ],
+        "orders": "0fd3064ef7938253e6db776ba3eaebb2cd30f6261b2d76e2ab6175d267a1057b",
+        "receipt": "fb32a8c0c4a8c75d6a338146da7c18cdac5e602b3cbc1473e273d01124430f01"
+      },
+      "bBlocksA/family_support_30_functional": {
+        "assignment": "a28639fa53e3ed6e5776c2bb5f586074a74466de61420ea4a71ce56e0cafcdc8",
+        "dense": "36aa7ecbb6fc4d11eb47aac5be89a644780a75395d569d4699c207626c137103",
+        "fixed": 42,
+        "models": [
+          "20af863b278c5888a4c3dd66cbc0ba9a87e0db94560307127941026dbc3277f0",
+          "b93ebf234a74dafebb9503c7271717b1531728cb538abb33ab0eb2bb91386ef9",
+          "aa1554b37c06fb9e123f0455fb94a3f79c3bc5e65fa685620379138dc7499f65",
+          "91fe4b91cda415f9befdd87707bc7e8c7d51bcfa154027521578a1d61e48df77"
+        ],
+        "orders": "7de7b105dd3f43d6fcd77ff2e85067f0ce746a4d56a617a1420746cade806d2e",
+        "receipt": "26dc26b3784121c0ed54edde2f6b60c8aeb736155b7153e41c121f4a5210000f"
+      },
+      "bBlocksA/family_support_31_full": {
+        "assignment": "b8bcf41c98e639736e33f016b9a05c4157db2fb122a0915d65622a217a620512",
+        "dense": "f8c2b843d4155dd95304f8206e1cf0854d4c83a609be62fc953ec12bf2e19ace",
+        "fixed": 38,
+        "models": [
+          "ca2d93dc69ca395841b5f2c387d8cf71600ce49f902de474e840a2bc64435365",
+          "18b7caef0bfa5a22b8d2c825d5e61305b1f3228df429ef76ea4689ddd25ed74a",
+          "8133c7592188dbdc381be907a64cb3731cfddffe2071d2dd30869c6e1b5e5da6",
+          "4fa6b9f3d81e9a1f96f1d7b7927c405b39dc7992ddcd0218d055ef89b10a0865"
+        ],
+        "orders": "6a5d2728dd79f9e5dfe78c457fbac8585f453c34b0bfc5b15ecd46a759489b09",
+        "receipt": "0ced46bf2a3c4ed02ac12b409a2a2835d818dad77675bf91fb480a5a1d9ca7f9"
+      },
+      "bBlocksA/family_support_31_functional": {
+        "assignment": "b8bcf41c98e639736e33f016b9a05c4157db2fb122a0915d65622a217a620512",
+        "dense": "411e1b00a8701d15d118a04bef5146e00f47b140fdd546254daa8170e5e794d9",
+        "fixed": 38,
+        "models": [
+          "5ca943fb6eb61aac6fe21eb9142f1e856e8788956654b3c4f494f738946c4a44",
+          "b413d3bd1eea955ca60f1910f657c4bce08deaa71e8ef52405e1a170dcd1fa19",
+          "1ca5232ac4ae99a72184316e8b1a65f0e169f637b46bf2422b36aa5a0af492e8",
+          "ae31a660200561127981cf33ea6a611749427a308b95d615632e55fce5b7de36"
+        ],
+        "orders": "8e1dda1b0d82a440d734a46e389922b23a7fa601f0dd66d456b75a5758f2e163",
+        "receipt": "3c43c698f843adea33023343eeeeb2c6cf0a9c68f7b3aeba7a96da68e57577ba"
+      },
+      "bBlocksA/original_00_full": {
+        "assignment": "c4d81178027d18342d78763445295cef1e6756a37ec4fafe1065295993b0d6fd",
+        "dense": "6259fec20c4106cf4a9615b041b7f2438295b504ca0e5cabfc7c174d49704b8e",
+        "fixed": 2117,
+        "models": [
+          "fc84049c09e2e637d34fce09ce21fecfc10f936184706aead1394014aeab6d07",
+          "3bbb754cc6e8b1e88b31b256e77446c423dc1d00da91840415457134db9ba1ff",
+          "b18582c24a13251ce487566feb7e16bbabd13bbe47bfecb90dc2291c41f9c7e4",
+          "c01c82d843ad4ad7d452dcae8f16be3445eb45911849def00b67b8864ee812c3"
+        ],
+        "orders": "b3273caca0fec16d397aeb30ab59fcea9f4531e43279712e07cda7240a35db29",
+        "receipt": "34673f662351a5c579e02757c9c897fa5f1f808d552907d0c5e147e82f6549a8"
+      },
+      "bBlocksA/original_00_functional": {
+        "assignment": "c4d81178027d18342d78763445295cef1e6756a37ec4fafe1065295993b0d6fd",
+        "dense": "6f4af4c3b90ba9778f45c35538fe88deba55770e659a013144313731f31c9c7c",
+        "fixed": 2117,
+        "models": [
+          "adcebaadeac48faf798b511d5ef50772defc94c68663c9c9098b4f33299b6e74",
+          "2c4f558caab6ef485ebe4a9327a1706372a27f5c8a72a3f914b132af645c93f3",
+          "514d130c500ac4704066a977780e91ff92e106f3e5c8f6af4bb7bf2b259f8c20",
+          "6046f4b9a97e9a96bb9223997e8ca0633c45bd56fca2d40a40316ddc7c5afe2c"
+        ],
+        "orders": "d2735e206ce67377458b44183ecb42670963762b026eb2748fdfb66603c06899",
+        "receipt": "2b317436543a0922715d74dd7aef27fd2871275084ca622a3cc53fa8515af4f9"
+      },
+      "bBlocksA/support_00_full": {
+        "assignment": "bec72c70261834b70f2f0750f466dfa7cee6aa1ea9ba0bf71d76e7f794e5a99b",
+        "dense": "993e43a5b68d680c0c64733bed06a62048705d41dfc0751912ef214045718328",
+        "fixed": 4,
+        "models": [
+          "092f22189c2d40658f90f9cee64939b613cfc245d419662e92f40f33bf5e70ff",
+          "d197bb0a6db66086ce20117e12ef4a8b9d0293f7c81c8395e67b09b347b1a973",
+          "03db039b34f51e931000400f0947cfacd916b2ae0eb570f360acf93f2e562bf1",
+          "7c03e277b516eabf0ad39f9a7b8ec4646bd58dbc908e697c4579156e82be55f1"
+        ],
+        "orders": "78128e014ceae2218b8a389a6feadc66cd285d0aee9367ad6c2136b48e2d6b7e",
+        "receipt": "2c11ecf483f92df915dddf90aaa1f7b21e89665dce3436d67b95a4088f066568"
+      },
+      "bBlocksA/support_00_functional": {
+        "assignment": "bec72c70261834b70f2f0750f466dfa7cee6aa1ea9ba0bf71d76e7f794e5a99b",
+        "dense": "89971f47f4ae277a77a36d4415ce5ae3c5aaf48432823e441b47f8f6e5dcbf20",
+        "fixed": 4,
+        "models": [
+          "42ccb951aa0aded68d94075ea5614a0dd0239d79e3891057f9b4c06edfaeaa50",
+          "c62e22f7b2f8bd6e01a66cfa61b114f26fbdc11ace2d02b0b3c325084686195c",
+          "37ea5b1d249365530394750d83f0f667e2922db191bc0d52af1f4ce1a1958e0a",
+          "df663746eceb86be1b234a6fff58a0d2e1d1547f29f5b227f14e4e03d999b700"
+        ],
+        "orders": "3c721ec0e72378de3bf5fb4e7d9064a81042e9ca2b1ba658dce848c4bb07f1f1",
+        "receipt": "1079c2a64f47d06a71cbb8c7e34db016fee07d5b7efb43f0e635e922fb40dce8"
+      },
+      "bBlocksA/support_01_full": {
+        "assignment": "b52cba6688d63ff05e980deaeeb5076c61f3a89a8d41f1b2151fc35d6e054041",
+        "dense": "7655ce36aea81a72ed100739d1a0819a6bee39660273d61dd1e906d4bdc839ae",
+        "fixed": 6,
+        "models": [
+          "5101968a20a13c5c80bac387f2977db92ba4cb2eb31fd77c18f05bc291354dad",
+          "2e8dd85f61abd50fa7864663c8428868ead6037b933eec955f651a9757ad27ed",
+          "b53f52572b123cdb36a520424e2bd12a111c508893bf0dfed1df1908646d1a12",
+          "8f9cff7d6447d87b50a4abf4b8942ba80965936f8c964a1a28906a398e49e5ca"
+        ],
+        "orders": "24fd5e0e986bfdd295f8253d3465ffa427f4a05ac1d0ce494bbe1d4a9fd26448",
+        "receipt": "e624565d9a931a469b9898d66ebfed37cb6c8c6178468e81888eca89fe40edf2"
+      },
+      "bBlocksA/support_01_functional": {
+        "assignment": "b52cba6688d63ff05e980deaeeb5076c61f3a89a8d41f1b2151fc35d6e054041",
+        "dense": "0a01f82ec450b39ec95bb375681e1d0ae090d63e1f3a1b8225db882aaf7af804",
+        "fixed": 6,
+        "models": [
+          "1748b1392d4e2ceedb9e8e24351b7613522b7d883bdaea739252c6570a0aca59",
+          "5083cfcf2eeb1143be5973534bfe60e64aad89c486b7b0b3979869a89d02ccb4",
+          "7a9ba5c1259a19621a38440f279c3817d36922492433450d865d2039e69fb3f4",
+          "1759b51c9c84e5d2c795be4aee15e4f8924b5d63951ca0bf7bd3a03f75a24f55"
+        ],
+        "orders": "386209e25fdac24c18e311b339dd57de7a754bc601ca5dcdec70808fdf6eaaed",
+        "receipt": "4cd71b804ee67cdb5fe8637f7479fede6aea38e08220beeab6a74241260e32e2"
+      },
+      "bBlocksA/support_02_full": {
+        "assignment": "2ca61cf7b1c91060d4770edc3db36835fe23f08ecb332d67402f63ed186607de",
+        "dense": "cc7b65c986bc0b4ed136367102789768a1e21d6dae341912ca41806c853e1e3d",
+        "fixed": 4,
+        "models": [
+          "0c001ae0e776003759d0d1446f3021a41d04c1300a479fc827a06b3c59c63e85",
+          "33ca7be0e1332571d07bd8aa5b063be5ca957ce9479a40338d0ff65a835f9bb2",
+          "da20eae5bc00c212148dcfe9fb675ac750b5d978037b9fbabac5f157ee82871e",
+          "17ef96e76a9c531bd3e19335d7d995cd399c6870e93dec2fde7a3146e4b07e31"
+        ],
+        "orders": "6bced24f7f16daab1732b2c31231ea075664871e884ac29f5f4e60c583882904",
+        "receipt": "a3b92e644f077ae93240adb2b54a5590d28f8d94d9ca57e06dc79d82e3218292"
+      },
+      "bBlocksA/support_02_functional": {
+        "assignment": "2ca61cf7b1c91060d4770edc3db36835fe23f08ecb332d67402f63ed186607de",
+        "dense": "7df2d64079be429ea52abc3155680f89de2c555a97ef6f4e340a7ee284a90b50",
+        "fixed": 4,
+        "models": [
+          "26ccf6f6cfba5c5f03d8fa08cc8aca8424ce172a15fc69ea8a6db16c1d2d2a96",
+          "1e43ace1466320b700030517c6bc4082eedfa1328b8086fcf994d756e53dbfef",
+          "8073d30491636c901405d44b6879d9e38214107a576d935ab05c5cf1778d453e",
+          "9fc2d45f939e63a7dc0cb84a2f57eb83d5dfda783c2077aefdfbbf40280c67f7"
+        ],
+        "orders": "1409aeba8e665f3993cbc49300e890c08b3fcc675f8099f4d469162376846064",
+        "receipt": "ae90b9b540450d0c66a88fc56192cda69bde13f81ad7b3b36b3950eec6b6024a"
+      },
+      "bBlocksA/support_03_full": {
+        "assignment": "272e6121f943e5a7f7e7a034e8d153b3c0ed139c01781dede3af02fe7fc58295",
+        "dense": "c91ffbbe8f3e950aeac871eda18926fd83201e91746b56bad558735e96ce0313",
+        "fixed": 10,
+        "models": [
+          "11b85fad7940ee06056a3142ff309c54674cd61008a6c68743f3775d14fa28b1",
+          "680cdc46254b293235e27ad77cb34e0bbe37944a55f302b5f7cba35c1a505188",
+          "c0d374078d289f0e81cdc49168f83f830322a40eda7790d79e17281d8198ce83",
+          "ff6940c4e0a959e9e527156ddd138518a9e4a28633743823d1b5bb0ae343f7b0"
+        ],
+        "orders": "1dbdc557c64841da3d2e20def01579041e452c7082549a0f36cc94ed0fe92b26",
+        "receipt": "26f53c08d8813c6f8caa8b0e971a35fbcdd6f3f9749efd2ccc444ed8b00c4d31"
+      },
+      "bBlocksA/support_03_functional": {
+        "assignment": "272e6121f943e5a7f7e7a034e8d153b3c0ed139c01781dede3af02fe7fc58295",
+        "dense": "5a7e4130ee9977052789e64c7ec161a275c86058824159c7a411b64c87ce33ff",
+        "fixed": 10,
+        "models": [
+          "a07134a31e462c8ee65bf9616c552814b71433862a761b4df6f143f80469d9b2",
+          "6e531a08a7e68e3760fa2d4617ced3e35edf46f14c5ea03a2b90a1817eeffe94",
+          "3d4948d9273d7f119a2a00322969b3ab1277a7d725e95bfc7a340dd17582e833",
+          "15babbdb0f5bcb6a5820a877acf74c0b0fabd4df5561a86a05f4a33a46769cee"
+        ],
+        "orders": "2a1b8bbc037ab2a4274a34ec0c9c45f178065c670e31e7b3b2a6c8157443077a",
+        "receipt": "d13039f9b87b024ebe3cd30f508a0c752c9307caad69dcc8fe18a0596f46dde2"
+      },
+      "bBlocksA/support_04_full": {
+        "assignment": "6cc357eba0f0c72b1ec86d88022766bb22dcfc5b134e2e1e42d8719f2537ed50",
+        "dense": "35949574043a5b300e6a8df87584b1297a82954b62231bd3ea311741965340f1",
+        "fixed": 8,
+        "models": [
+          "eaf36754a3e8b54ac9f9071523c71b2bbc39fde332674f49ef30415ba7cbca2d",
+          "f9e8803179bc624d3b1cdd237db45ce32f663819c579b83a8ac2a6114c7b0bb8",
+          "950e1b6db6dae0657ea824255f981df5306718191461420c9c8267c7452d3c1c",
+          "a826da7b1b948ecb84519ced12e4278cc33892629fd8c933cc17db8207a3a2b4"
+        ],
+        "orders": "10b08198f50b89b0cdfd196f3797572492d8896a355dbde77f428baa4267686a",
+        "receipt": "9721b29b419b754dc2081d187053a6e19911a5e426bbfdc31d7a22a77c028aea"
+      },
+      "bBlocksA/support_04_functional": {
+        "assignment": "6cc357eba0f0c72b1ec86d88022766bb22dcfc5b134e2e1e42d8719f2537ed50",
+        "dense": "2214b00299d707db05c26ff1a57b5f86515b90374e16e8e334bee38f94d53b4b",
+        "fixed": 8,
+        "models": [
+          "33e7c5c353423d255ff75d841e51dab943f8e0653532df572c42c4548cf20b7f",
+          "06aa3a0be77f7136c7edc689feeb41c6c11e90bd2e12549725801e114b0cc35a",
+          "dca5888b6988f8460ec3bbed1abeaeeb1a4e57e3591b3563dc99f52eed8a70df",
+          "ec15e4611cb18bbce12be2bdf5728535228929e9ffee0dde24ff7013992baaba"
+        ],
+        "orders": "57447adefda2595c665df57b9be911c1a820516a79bfe5bb4383db20bb1731e5",
+        "receipt": "0a78c90951f00f30536e9c778d1daf2979406518f8029c2bb14fd2d6e279dcd2"
+      },
+      "bBlocksA/support_05_full": {
+        "assignment": "e1352bdf9ae6c8256fa9861b22b03b505b056737b391a38254f3356b29bf5842",
+        "dense": "be6d44a7b9660e04eeda5940d28af96e691cfefea57f59e132ebad3d44f63de1",
+        "fixed": 5,
+        "models": [
+          "eda92137b46bccadc9f2d7fec76bb8102c23ed07b2acb4e35d39e89a06ef2c86",
+          "eb4da5b1fb445cb25f81e79cb01dfff5fec074f905cad7f073092d5a1e5f1c2a",
+          "9d21a6a8ecfaf4e1cbf242c86f06c04a55d704a347386d16147155de45765885",
+          "13f31e74fcd11444c626757d42be604acbfc341d16aeffb224995fc4b8a1da7c"
+        ],
+        "orders": "b74bd1245e070d635ad1a9f77adcb4239127297fee76d85ba1a07e07699b2b18",
+        "receipt": "27233027c7dd5df06311c50bab7440ce5cff0816f30ca79658caa5701c6da41b"
+      },
+      "bBlocksA/support_05_functional": {
+        "assignment": "e1352bdf9ae6c8256fa9861b22b03b505b056737b391a38254f3356b29bf5842",
+        "dense": "d8b7ab689fb2b63f4801a1f5a54aa1563f2d0484887e3ead36735a285a7c8699",
+        "fixed": 5,
+        "models": [
+          "fb0749a9cc5bafce33e14788fa684fbff5471f2d571fbd6d92da329db810d4b4",
+          "bd40c51e43220ba1775e44b7b479c59d7912445c08517c0b42da0dfa43ca8ab9",
+          "49ed2b646d46eee00f69636d1fc0d79ec26d58565d4e7c87bc64a1008a9543f5",
+          "cd9478f3eccdfd27aeac66713341930f0aeb0618546de1bca73c0219571f8c68"
+        ],
+        "orders": "664be1f177b161140a6ba6926ec99ef1b89b2a0a9e474ee84e2e8b94495f57ea",
+        "receipt": "1548b31dc6d6b9fcecead568548bb6bf0057bf9d66808383e42d336117e44fdb"
+      },
+      "bBlocksA/support_06_full": {
+        "assignment": "b3557b1db89e15110bfd8e68aacaa319cbbe5721b4098298b801d5ebc543e260",
+        "dense": "7eabd29ea6530f09edc4a6a7258d8dfac8207ace36a22f3af545d14635d967b9",
+        "fixed": 2,
+        "models": [
+          "8ca7926716a9349929801aef4ce3c637deff39e14e262f95c041fbd675befaf5",
+          "77f85273072eec252f018ffba5de078e1a2643b8b1a480a46557061429f3831e",
+          "6b684c95dc242eca454e91f1a6121df4bca85e2ee259324e5d9d64a8d45343bc",
+          "28a3bf239da3b03f7b9f0766ca936f415c560c370cae06815c87d6fdd30a6ff1"
+        ],
+        "orders": "47ba2b33e3b41c14d7ea5b3f91acc8edf1497b6a4445b4ab3bca6a2e27c1eafd",
+        "receipt": "ae475e9fc6f1ee9eadc778e44e1be625ddbb5072aee33563298354061a17286c"
+      },
+      "bBlocksA/support_06_functional": {
+        "assignment": "b3557b1db89e15110bfd8e68aacaa319cbbe5721b4098298b801d5ebc543e260",
+        "dense": "84ae92e9c3e55e090a68500d0d01389a7f36646012e66e8a575c66beefb70d87",
+        "fixed": 2,
+        "models": [
+          "2b1f7f09fba7e680c0b80b7fa7fcd7623828b314b977aff4517876ebb2dffcb3",
+          "4a48a59a27d7cb4e7d9fed1fc4d0aae1d8a85adfa0844ce3c81974cec4d574d7",
+          "d2279c4e94f407485b6d12230fecea02e1ec60547363e2a02a97c7141affa953",
+          "2ef4e85edc416858bb6146d8aa6131f5a28e3063ebe9e8d3011f867470bcbb51"
+        ],
+        "orders": "dafaa711eeb5766026cd67c1fec307e2f88180e08edaa859bb1f5291ee2d9db2",
+        "receipt": "c671fb8521a4494d35566e3e5c8b4e9f239e90c98241898cf4520320e879b9da"
+      },
+      "bBlocksA/support_07_full": {
+        "assignment": "992a7c407c5a2ef539ae502b562fe0aa808b26140d6f31c26115e52d44dd29fa",
+        "dense": "a8f27e6c807f0f18aaa3aaa55a06ecf27f66b0b7857ee9f4f406c909fcb45f86",
+        "fixed": 4,
+        "models": [
+          "31111b98a350eb16dfd8e5170ee8150dfae520ea6e027a79f0fe7705bc51e892",
+          "a9f0110be09e111d6164a4b175581d0c54e2ded64b2bb8ddad1ab43059a09bb7",
+          "36c312b1424bbc1d2a0daab24c19f2d0dd96a27c6917ec3fff17d948ccefa039",
+          "0a649582880d6a7a41b37116b7f6ac1a8fdfcf7f5df4578f480c98976f26c566"
+        ],
+        "orders": "0631dc77d193b2de053c9cf45dd122a667dc404e1a012c01a310ab042fcd8eae",
+        "receipt": "d512314c7151a3a7fe55dc1a37552f21df2cbc01e406451a2ffdc993ad80baf2"
+      },
+      "bBlocksA/support_07_functional": {
+        "assignment": "992a7c407c5a2ef539ae502b562fe0aa808b26140d6f31c26115e52d44dd29fa",
+        "dense": "dbb2ef7443659f07ab9c3669cb2aacb44a4afd5815065789c3b083f40adfb7e1",
+        "fixed": 4,
+        "models": [
+          "e724a45176accf40352eafd5e6486ac9568d04dcdb5119e636e9e22cd7592236",
+          "f8864daf153c536a86119f14ff1f77d3d700d7b06710f6ee951d4668cd26288c",
+          "87f1fef85f55e896eb20559ec7f62ccef833b433153aa52de21a4a383bd87996",
+          "3520a335b98a2f565cb1a5feca58685b6bcdb5646829e278b6c684970990002b"
+        ],
+        "orders": "5695209155192903ae175058b0b3625caf1276cbfaa6ea44e566a7b3b03e0c23",
+        "receipt": "481be13cfa43fecfcb62cfb5ff7e2025d8942a67c3ab33087ed28ee3acfd41cd"
+      },
+      "bBlocksA/support_08_full": {
+        "assignment": "56282498da5722cc39de41a052153ad2a68734e9b6627da7df1e948f8c329a2a",
+        "dense": "34c2502fff5fdc9e7259042205619321a2bc62c8ef648b78b46569f37558c49f",
+        "fixed": 7,
+        "models": [
+          "fba0d1123b6ca17ccb780defeb44fec626bb6683fb84927bc1cc8b49841c09b0",
+          "80980c8fef3bacd091195b5e9287f4abf483e6b732709af5bafd4a15fbb3ce84",
+          "a7e5a307153658c8f8ccce69e888a0535aeb2d20636f7834938d2751c0b25e61",
+          "079c0c26cbacd7e83a2770339beef51829861bd8a321787b3504bd38aa50b5d5"
+        ],
+        "orders": "230b2c42c084cf1069412fb25ee51903a1f356ac023f778919eb40474a8669e8",
+        "receipt": "f5a6357878f1a8e603296f4ded6e77221547d7ff8f5d75fe915cf5fdf17c5643"
+      },
+      "bBlocksA/support_08_functional": {
+        "assignment": "56282498da5722cc39de41a052153ad2a68734e9b6627da7df1e948f8c329a2a",
+        "dense": "1d76bb88fc89c6bf377b40b0822230fb39a793fd197512cc80a2ba4215424186",
+        "fixed": 7,
+        "models": [
+          "4acef03920e9a1078a3ee0043394cb7f33d9d7b6beaea46ba721cd48dab59c66",
+          "50cf64e2207147e26d9646e0b3be397d62bf3b6f78e2ebbdbe315a4fced0a1a9",
+          "fb65d5345e8add8615f14de374edd92c6e538e6f36177c44b115ac59af260859",
+          "7a609e3137cf2469a630fa3bea507bc2f28edf96dcea919ea6191b56fd437f64"
+        ],
+        "orders": "d06fd0e61efba0dbdd01310d126e36ede26f3c676f45419da20e487790511d08",
+        "receipt": "367b4552d0e26ee73cc782e85dc236f4efe5cd30177a7ed60779a965b6a1fa3f"
+      },
+      "bBlocksA/support_09_full": {
+        "assignment": "805adccdd91136212cc7d72b5a3d47a006e62f15ce17e4c68120fb9224525af9",
+        "dense": "aa38761392b49bd0dd137344764acea611229d16c2a640acb9470093aa7789d1",
+        "fixed": 5,
+        "models": [
+          "6ad6d55a379492a84d68eae8a17901949500f9d4dea33c08cb5d7237fd60af58",
+          "a770ca8b94ab863ae36e69680b0e5caf4c3e58f73c35c45bcd207317f1f43dd3",
+          "97d87c71ba8508fe34355c93936084e2e8f006e6bfd272ab22b6452291d8bb61",
+          "03cd5759abb87fdfb2dc1ccc34265319c9a558923a51819065ed2cfc9dc6a6f6"
+        ],
+        "orders": "120f6e17a8818f9a3f9151d33f8b620fb55d91334e0fb01f26bef44cd9ba1c59",
+        "receipt": "fc066d7c93229f733ffbb03b19e5213cb09dd0ce61c0d25e2ec3656dc2e04e90"
+      },
+      "bBlocksA/support_09_functional": {
+        "assignment": "805adccdd91136212cc7d72b5a3d47a006e62f15ce17e4c68120fb9224525af9",
+        "dense": "a5b2498dfc0dc11c6761613c07c1fcd8c031b0a66682735bf42526385c62f855",
+        "fixed": 5,
+        "models": [
+          "49ddea61cc79ab409991293a8dc0496e147ce75e4afe0bf1d5993cd8a56126ac",
+          "a35678b42d9183264751d6e0baf9f31729841c95b2645a3d50585a8468c86a8a",
+          "bfd60b1f07b7f703315a8ebe0733c2705c24bf6addbf821168c34bd6287d7441",
+          "e7c8d202e3d9d29f31fb3a824daf1b4e6c4e5aba18876bad45c726ba7011f7bb"
+        ],
+        "orders": "7d78fc6a2715e236e48a809d571842fccc7f861baddff915d1fa43b253c2bfe7",
+        "receipt": "8aa4bd4df0c9ed18cd80b78530bcf54412e296fafc02eccc23a5e2f34c098cc4"
+      },
+      "bBlocksA/support_10_full": {
+        "assignment": "1122376899b5b39400616b49043d81c30b35f9fe9e8640badc6106495e6cc3c2",
+        "dense": "f3133c1ca54f588aa8c25bffd42bbb65e9e9c4e29e8a7651b46666142ae6999b",
+        "fixed": 7,
+        "models": [
+          "be45772ff399d7da53a015cfa66ea9af9830e6279f9a3a549b5628f9355a18ba",
+          "9550a47aeb065f23bd838bcb588d704453f234de8103e5d5737d57009a587554",
+          "9c682f9923b0d23309a16fc771f6b4ecc7ca56bfd655b2c8e543ae89f0f5d773",
+          "bc110753f11e0b84a2cd9df7a8d6406281a4f7c7cca6e8c7104d71aff02b3a5b"
+        ],
+        "orders": "d572e75d477c88b759753d4046a9434e855507a3b1e3d849042e9272af7fb1d5",
+        "receipt": "60fbb06819d164aad3719bac32cb76886be7e5d4047504f87f981d13e8f09814"
+      },
+      "bBlocksA/support_10_functional": {
+        "assignment": "1122376899b5b39400616b49043d81c30b35f9fe9e8640badc6106495e6cc3c2",
+        "dense": "50c4bbe1251db11e4e30ee41c5652f63653e88c7dc24789b2bc1de4da885d1b6",
+        "fixed": 7,
+        "models": [
+          "8669d0fba5c15fef189fc45d1bfed5d463ea05d5e2d4e0e724466ea04ba33236",
+          "2a7bad4864093e31062463b2ec0544241422109466271628c8fcbfa1a3e09d3e",
+          "5db0fbfb9feae35d872220730243f1cd4995ef4005e71bc356b6f87407aed979",
+          "ca717bf893f73bef0406944041d27210b7f8ea40d36065cd17826bca5a6a033a"
+        ],
+        "orders": "d288a7840c8f4b8f6cc753e201baae645f1662523711a7c0fefebbb760bd9e5b",
+        "receipt": "f5d37c7dab6fee5b521c675b0a3204d4ae5e1a3dbf11bac7763cdda004ffc06c"
+      },
+      "bBlocksA/support_11_full": {
+        "assignment": "fce707515f96d81476a0a130c6a5fd447912e99e03ca080a86208e51883d8788",
+        "dense": "b6ea0e0cdb3cb803820bf16d9e06f2bccfbf3f97d9ca997b23373ca01889fd3f",
+        "fixed": 3,
+        "models": [
+          "7bd5bd83ff43f543f383c44341b9730b1f821417b0fa7290bc699dd73c13407f",
+          "165bba4a3263306d5c8780d41cefe8b0756e62e80dbb75b190db09463f6cdad2",
+          "9abae99378bd21d1ce927a94ac696eb9061ec99ef182f3314cd16ea7953d850a",
+          "ed70d833af8dc5339cbfa3e816e9445783c0e55923976ec86bc481fb33226b7d"
+        ],
+        "orders": "bf0c497454d1d0bac635544fd7d4f94cafd878b2af8a6d8395b5b7e28d098840",
+        "receipt": "7157446dd3a81f241eb3b9d8d4cd18c7f763dad520aabc1f23602e3304369e10"
+      },
+      "bBlocksA/support_11_functional": {
+        "assignment": "fce707515f96d81476a0a130c6a5fd447912e99e03ca080a86208e51883d8788",
+        "dense": "f0457eba6f5c97fe029cc607701978d2f56c68e7c82335fa2d699fce62b95b80",
+        "fixed": 3,
+        "models": [
+          "c380d87130674efe1bf5b3a224c836e7d4f6b85491949a55093e5d6b213c8192",
+          "4e90323a60facdafd353706a1b1bfb86e40d4d014712919ff1f9a6f9f6a56c90",
+          "8ccf33b6b8f7aa265156880486ccea52dc4c829eddb38915883ce5cfdcf5441d",
+          "8fc28ec7bc9c9c6b69309b4b30f8855e2372c06346fccb22ed1d6db4106627e6"
+        ],
+        "orders": "2342cdc7a12eadd2abddb3cea279a1a9dd7f16329b4c14c4cd5552cef160deb0",
+        "receipt": "d95caeb2973894feaebeb937320c99b60acfc4436d92c37f67b4f944e84b1be6"
+      },
+      "bBlocksA/support_12_full": {
+        "assignment": "72593e278037779ead4874adedb6339cbe3a7d6be24615c0e340709c2db818a9",
+        "dense": "515868c62dd9b33bf2986e138736349a58275ef78fa79fad7141df6925f5bdd8",
+        "fixed": 4,
+        "models": [
+          "e4db0abd3a28df952687dcfa93d808fe22599acd65704434219c7eae84a7bb72",
+          "7b4d6ff806bb794178bc9ed6f208e284d0dccf3b4a78c9497eb9aee5ebbcf7a6",
+          "20238233f8951397fcef4b45595ea21cd237f459ea260ac4db8ffde4192acd15",
+          "2214f279245499f94f540a4de65d2f23b549aaf9d8963526661a40b70f8bf605"
+        ],
+        "orders": "f7f4f5a525c8a6c4afe43d681fd54bbe2f1fe2fbd2c90638fbb5bbd34225fd00",
+        "receipt": "7acf9b15671a857729f3e4a10ce973ffdedbd0467e65605579cffcf257112ed3"
+      },
+      "bBlocksA/support_12_functional": {
+        "assignment": "72593e278037779ead4874adedb6339cbe3a7d6be24615c0e340709c2db818a9",
+        "dense": "18a0d9fb9d21e33f2d7c02c4f051fc941f2475b30a7da39de1fbbe0feca54a31",
+        "fixed": 4,
+        "models": [
+          "b53a5e2215536c16fa522a91d65b7b7fb3f08f6ee115563ea77aaa0257282b88",
+          "b98ba92f54880247bec758d1b4ab51783bcc2a831daca6fae7fae015010fcb4b",
+          "d3e11ec077d19eaf90c69bc1a673c916c1e2741e9087d5963bc81a05eff06656",
+          "54b5cdc4e3e5f6657d4d48c8401ec972b87e342ca01ffea45c3e978b59c31a37"
+        ],
+        "orders": "2e73c79aa930ea48d736f3a94d3cb078a8e1d6a8366eeeefd007db2b8eb1d54b",
+        "receipt": "6bed52c089a088a2c23c85a48c5b39f7e847a3ff414e00640f95d758623bbfec"
+      },
+      "bBlocksA/support_13_full": {
+        "assignment": "5abf2db8df1033e068caa426f290c8c2a6bf7c04d9a36c7355adb5acc1ca0904",
+        "dense": "d09a3d101cd0911ec597d0efff743d7b83b36d47a82145a6ba04faf5140bf4a9",
+        "fixed": 5,
+        "models": [
+          "73cf6d69c7af4d54a64af66a4e1dc2b6f6373d9251a3b3295650c532eb4c7c5e",
+          "5626b8845ea3d6911815516558dfd34b8cf763a2107ebd259152306d1786212a",
+          "8950db552cc8b281e12d08a68b2e3668df4c836f5ea5cb1498fb6fad82e1a694",
+          "8833f630501fb5b19d1adbb84cdcfc34b9a6e4567866bad3054970feddee3ed6"
+        ],
+        "orders": "70fa03f6b032c73e1ad698ae77c2fcd5f645aa41ed38b7c2317d5c9ed0d950d9",
+        "receipt": "1cb80f0561a9ec4b5fcd604785f91ec443d6261a6441acfc74369703d8e4d6e3"
+      },
+      "bBlocksA/support_13_functional": {
+        "assignment": "5abf2db8df1033e068caa426f290c8c2a6bf7c04d9a36c7355adb5acc1ca0904",
+        "dense": "690c2f5b5fac3c2e52a714d150d3c40a01ba018ac817016b75bc9b33efef41df",
+        "fixed": 5,
+        "models": [
+          "2229de54f260bc4a3f7b9daaa75e4c47d35d60ba12742f0a9999a23d1e5374cc",
+          "c60464d729bc284536ca4cf36e75386d0a402192655d0f2ddaf2ee80dc40ad50",
+          "6a0cd1388ab0b14a08efe253270104218ed5d5270c2a8d7b6ce664b592f6178a",
+          "ad225ad8ce0b06e0f6cf9d066d7fd0494f993637feeb2d7429ed319f97c20437"
+        ],
+        "orders": "dd58ae2fec9decdd82326394c02bd8b1c26020e6fd4b60faa0803cbb4f1dd07a",
+        "receipt": "e4a39d481064cf251a32e1c25d96dbb136101f9ebcaf220a16547ebb1bfda48f"
+      },
+      "bBlocksA/support_14_full": {
+        "assignment": "ee12a91c5a14d9ef0fcf486d0ef301f8c326f5bd63da0be800e60b77421a4f5e",
+        "dense": "6cffc9f4c4d0ef3c8454c6fa1142b2cbd2ae004369aa2f87618e2688275c47cc",
+        "fixed": 7,
+        "models": [
+          "262c3fa74be292308a990cbc2b394c1dcf7214354f96a21fc9fd5c02760c5f39",
+          "cc7d2a9469cbfc57bdc6907ed262f8261a45352ec44e6bccb23c7126b8a191ea",
+          "77734c90d575cd8cf38555a97373e3b98278cf9ff22f5c4e99509810b6cfcba2",
+          "012305f2e7c2710b70b3dcdaad6952c1529f4a46148e3bea1c29b9d9c4b6c729"
+        ],
+        "orders": "f76ece15df03b9e91915a6ce95e21fbd8ac54952be644d3a8d7f824c20f7c6ca",
+        "receipt": "7e1128f5d05aea90e213afcadc125cc53d191131afd2df4d344070cd95d9be4d"
+      },
+      "bBlocksA/support_14_functional": {
+        "assignment": "ee12a91c5a14d9ef0fcf486d0ef301f8c326f5bd63da0be800e60b77421a4f5e",
+        "dense": "e48f084ea7b4b9a59d763c51e76ad554a9cda1503e96d77cb72fe1b2871e8ccc",
+        "fixed": 7,
+        "models": [
+          "744c5f2da8143bc5838c5d85f19ecd2db7b55adadce83a0b1a8364d1ab5540fe",
+          "f1b93caff0e07012a3982de5358d6efa90e3a4d70c53f7f9c204eda2cf33d2d0",
+          "844ff8a8dbe9a8af59d4a63166f65a7c6a0defc5b1170831e6e6d63371c88f2d",
+          "1505bdb246443c11a81cad502bc7ae1b0c0719ec0946d92cda8e57dded4fe868"
+        ],
+        "orders": "454b4c7339aff92f014179d13c15111cc902c3bdd1e98b0644d77d0c0016948a",
+        "receipt": "4f00bbf827891ece7336344186d542a1a3b430be92adf8d622c83d4a2e516961"
+      },
+      "bBlocksA/support_15_full": {
+        "assignment": "8c44c921e4b455e2eebb540dda966d5209e1cc272587a4c706ffab36d09fcb59",
+        "dense": "ba4abd16ce8a87f6802c574391a38c64a16ed224b74d8234decd33352db8dee5",
+        "fixed": 9,
+        "models": [
+          "e67b4b0faaaef05e4ca1a1a5e6ec9abeb6672ab5d5a111f57e6c3993af911869",
+          "df7d7d4d14f41799cc565e9a74b3df49222d4be4f6d7e257f876ecf8beab7b9f",
+          "357607a29f907f338810aa192a6d8d483fcf231e1d8ab0842fb36d0a5e214500",
+          "769815661ab8f2a844d261c2d03a21c8018357db1bff7fd6a7eeed8191c4f41c"
+        ],
+        "orders": "919b0fbf5612ceb828d764a66afb1c93757e22a388104036f46db9b877891452",
+        "receipt": "5644ad678600d2a04e218e89f1bd952a957e35a7f655219ef0fa6561eb122dba"
+      },
+      "bBlocksA/support_15_functional": {
+        "assignment": "8c44c921e4b455e2eebb540dda966d5209e1cc272587a4c706ffab36d09fcb59",
+        "dense": "92aba71a47ebb07bb1091daa2743db3fc9db323b509a31f4caa8b81c1c28a0d0",
+        "fixed": 9,
+        "models": [
+          "0d3dab789af2b86d23e7b43e8d01bc63d4f864fdba0c7743a0e742fa2264cafc",
+          "d46b319f14226a7fed47c053b9697ce1c21f16da058f041a226545a707178664",
+          "e7e5a2808662e5e247ffac926e7dfbb4661d5cdfc859c70dda3f063f026d3d7b",
+          "5bfdbacc7aac26d19991e8fcd3214899048fd516876ed279442bb672e18d03bc"
+        ],
+        "orders": "c5b42efbd5beb07e5e1a8f13e02f6e3f41d753c99808a1e6aa70e7ec36392dbb",
+        "receipt": "57488b0f888bb8413cd526e71dd3af2aedfcaaf42bbb908794f7e913b0e3e689"
+      },
+      "bBlocksA/support_16_full": {
+        "assignment": "5a7b31de17eec7159039c57ce5118b62a68e3495e4a5842c036ca8bdaf2eecb4",
+        "dense": "de36effe228e369f162a083dbbb54293a442b607ed5688b67b9f52292696c48a",
+        "fixed": 3,
+        "models": [
+          "4b8668d62c7bfec34dab8b14a8dda236a07476e1625d9d6b4207b6e00a975145",
+          "bf9a4c48fe81eeaf5c430d5fb2de8596039cc3469589c9a5987de25b04e05f2d",
+          "d795775964c9f5c2b2abe1fcb60e070dc1dbc28860f72e919790ff8aa11abd6b",
+          "0ebcc2cd1395960b5a73523b0ed8e35329b8756faef482d9f6228c017109023f"
+        ],
+        "orders": "4a90a639a016b2c73b3c29a32dd9fd463f9ba8532ad8e68234b3f77a6a9783fc",
+        "receipt": "6506d812197854da915ecca08235c44db1e28ff95232852cbae44c1b90f1b91b"
+      },
+      "bBlocksA/support_16_functional": {
+        "assignment": "5a7b31de17eec7159039c57ce5118b62a68e3495e4a5842c036ca8bdaf2eecb4",
+        "dense": "9f30186dfec41adc69f5e5524eeb68fb35f2044de531c588f11bbf86be14e481",
+        "fixed": 3,
+        "models": [
+          "0951f9abc2f0487b2e9f935af54f402c59be67ba8f89306354cb2edae83e8632",
+          "76a282d4c68a5fd87bf2bfa8a54678a3b6b4e525edc66ec86ce2bc12b603b163",
+          "1e6fb4a43da20490678a6b231e2a386fe8a95228ad92ac6fe1398da4a5a65e1e",
+          "427adf0bded2b15b5d5269077768d60267e6bbfec12125dba08cbf9604c7f358"
+        ],
+        "orders": "cb152ec10d4b1ccf14a9c8a0f1acdd8f7f2cde1d99da046c08b6fda1b823a309",
+        "receipt": "5f1a58769a03d61ee792fb3c80c3fa3e8fe576fcb878ae6627f6b2c76d3f227c"
+      },
+      "bBlocksA/support_17_full": {
+        "assignment": "d86e3a9db0df4f78b6795976391e43a074cce0fe690538be4fd9dcad8969daf5",
+        "dense": "ecd8afbe0558a0298426fe3f896a5557a340d5571d1e4859cf0e43ee46ad334f",
+        "fixed": 4,
+        "models": [
+          "a5ea90728f1113f933b3ec94c2fd7947571890625925fd6157948b3ff37c2e63",
+          "a8bf52416714bcf67a9fe4ae0784b42f6e85f11af900e4d5588cacc2e970f002",
+          "fa09358b9c64290f4f57ae754a94d498521fc0b4009a159cc38505ffdf1d1419",
+          "6bd432138feddf4be4b08e6686a7456d6afaf446251ddbf72aafb706acb752bd"
+        ],
+        "orders": "359755c031d741330bed5ae7d0bcb65263e5192e34a6d208f0849e4ae0e59d97",
+        "receipt": "b54e77378b2e1e0d371a65cf0cc72fc84459f4088762069b8ab78c5b1a40abbc"
+      },
+      "bBlocksA/support_17_functional": {
+        "assignment": "d86e3a9db0df4f78b6795976391e43a074cce0fe690538be4fd9dcad8969daf5",
+        "dense": "c571ae376fa0a5d8a88e0e8b7fbec10f4869101500dc286e6ed31884f5d04b78",
+        "fixed": 4,
+        "models": [
+          "c0abfd7c30d8753c585d5fe9fbf0914db9a689e2c4e41ac6811c012a476331cb",
+          "72536c6d49b9af49eaa686fe347bbdf04b8e4f6f7388e18445541e34bab590d0",
+          "5f62609b1ccb2126f26ad76da03bd5f31cb64f83b645baaa6fd91dbd93d90d76",
+          "d8dfbb7c150114b5bf52ceaafb0e80f191e39e565206388cb89399da5be48d38"
+        ],
+        "orders": "f0ea2c5978830f75753f0b10705ecbc736b7084934719d07ddf9eb898a74896c",
+        "receipt": "8e22a733b031ead3857cb24277a82e95080edcde3e2f62b43e92e5bb52294a6b"
+      },
+      "bBlocksA/support_18_full": {
+        "assignment": "0b4bd87838756e2af286be2641469e93f440221da970bfb05626c7a3c5a3c438",
+        "dense": "316192e2963584a41acc8612301fc3955f3af4eb51e75a6a841d1227e7040299",
+        "fixed": 7,
+        "models": [
+          "817d34a270d5af7dab6e514640691b53e8edc11ec31365ad08cc46e8fe5dd6f7",
+          "60c83f5e6f6297bed1f4d512f867061ea1294ddfa17692e7b6f735826afb2eb1",
+          "8572bcf5c4b93fd44bbb8dc2610c57a2078041725ad6379a5fcd708e5bca59fd",
+          "5b7487c7c84c7fdb25cc592af13dfd3521923caed647c47a7c36befdecc4ff25"
+        ],
+        "orders": "e935109e789bc415b64dd65eac77629adaed5edd075f528d02efa2caf8ecd7e4",
+        "receipt": "5204725adde0985e43686269df2a515e9f83b653997e3a948ed7fb8ef3a0fe85"
+      },
+      "bBlocksA/support_18_functional": {
+        "assignment": "0b4bd87838756e2af286be2641469e93f440221da970bfb05626c7a3c5a3c438",
+        "dense": "c4503cfb2d20ca3f5f3815af1d5543a7aa0968b5b86e94350c31aa8411210fb9",
+        "fixed": 7,
+        "models": [
+          "8f27bd280be9c47478d36a56d484ef6ad54507bc757eabdfac9b2d08f076ab9e",
+          "0643d627de7a6123a0cedd7803a78b5920d43f9ce64bf572a5b0e8639141395a",
+          "91c68d81a80490d56977b6b71d4fb7f49772a66eb750f687138ef95819b07a2a",
+          "a07d97a9e4ec5e82e825b50b31a607122911c643ae9897d64f8b56c234bde532"
+        ],
+        "orders": "0d4d7dcf79aa4cc6acbfa40569cc2f6fa83f1222a2b569476ef3d3cf1117fd7c",
+        "receipt": "1c2683962e2a07f19bc65941e6cee8a256eff4b54651512827f277f9b342aeb3"
+      },
+      "bBlocksA/support_19_full": {
+        "assignment": "4cd730db9f6fb3cab18b5663481093cf9db0f7963985e8eea883580a25faaef1",
+        "dense": "79605db7dd875b8429b644bcf28c0cdb58ed5eff01c143e48fa1f9cf44a88f25",
+        "fixed": 5,
+        "models": [
+          "9a998a622bc77a0548c520bc1625402ceaf9dc9a26d2e456be034b1e8ed4a779",
+          "8593031971d08bef404fad0ea500d002fa72087083e0749c6d91a968e1ea47e4",
+          "eac0f130a0d6a5963780745cf3d6778d1840069619e11dd3d613f211137d0f83",
+          "02fc6195a81de19b5479d6ca0807c03d831e739c40f3f061961d899270578fbb"
+        ],
+        "orders": "f6a0b7152e18367be2e2ccbb0d9f006dab72e9a984f07b880e791800f4ffa697",
+        "receipt": "5566151829d539a3ba1310806c1a054ad1d15c38c28416622f4db75c260a1fa6"
+      },
+      "bBlocksA/support_19_functional": {
+        "assignment": "4cd730db9f6fb3cab18b5663481093cf9db0f7963985e8eea883580a25faaef1",
+        "dense": "8862f7618813a6e422fa25eedcf967cac8c6709e7bf12551802bd32c9076eb86",
+        "fixed": 5,
+        "models": [
+          "b50237eda4f7544ecbb282a637b5e726fc233c5db1dbd52de2191c6fccb461af",
+          "8900ea67653a671f826282dd402b008263912f82022f4822199df7d9a817397c",
+          "9595e3db35bd512a150e5fecab21821d7b0a5ae9d27415e0347ff136a99a5822",
+          "56f0195fc7dd869856dd9f7ad4ef5590781938817df706d2c44e8e032a58bba7"
+        ],
+        "orders": "1ecaed5699490f38e2bf8c6392cba3fbc81bd391af20ffa94cc3a66682fffdd5",
+        "receipt": "bc7f43d6aebfee89fb60a66a822f02182ab2509ee7fdcb43dd0302a5317929d4"
+      },
+      "bBlocksA/support_20_full": {
+        "assignment": "7a6bbf0a26e9ac815986c79a529318e6f6e6c14c479ec2b91331bc16ff7593e5",
+        "dense": "9ab55db89c6859e1b919df129c45c62b9691ed5a05589caab933e2a5f213dd09",
+        "fixed": 10,
+        "models": [
+          "183b223d47d51db483cd225dfa3dd0d8b43a33d9be6c9cd57ae8dcc8d4ee352b",
+          "c0c459c25a683224fe0eb07d227956c14ec2746ad7f8eb265788aee1d8b333e9",
+          "b8c713b241556ea3fe6496de9a43694bc088dccdf6e06799a411d6db4fe17bcf",
+          "f43d6b97d56bf62afe8881aba0984be0bf0900ad4de40bc619fd1e3a45af0ad4"
+        ],
+        "orders": "088566032224e85690717f9802a9868f305cd2a7437e9c9ef9ab75b3c2d35b0a",
+        "receipt": "88ccba0aed5111237ae264397924720b4c5e93f7ba98611303696a9eb942b84d"
+      },
+      "bBlocksA/support_20_functional": {
+        "assignment": "7a6bbf0a26e9ac815986c79a529318e6f6e6c14c479ec2b91331bc16ff7593e5",
+        "dense": "c8aaecaca97e7435fee79242ca6623dceb8d912d08f98448024a1ab30198ffab",
+        "fixed": 10,
+        "models": [
+          "ef85033a1d6be128d9b9f6702f250eb8bbb9fe3a923598fa65d2c572a41fb9ad",
+          "9b656c2389b61bed66888ea6f9246ef647b7eb50de4be071c72aa3708a5878a9",
+          "f42a4f08dfc8e2eeb106d4491b627becb28103c91895f4143d5c08e7fef2e896",
+          "a8d96c96c8750b17b99a2ab5732cf431c7b394ed148dc1afe57bc753f94419ca"
+        ],
+        "orders": "1c4e11949bf8dcbfc1aefc68c740fd81f07a848ea8ee55e086b09eef0404e48d",
+        "receipt": "5980465c8d1adedafcd84f099b64b879cea1e8865cab535779456b0114d7931e"
+      },
+      "bBlocksA/support_21_full": {
+        "assignment": "64b4d9e0e10b96838233222658d039c7939adc68e8a20dc6778072c60b5e678e",
+        "dense": "ffa40e77c3050fdc246c11ef1fa03bcdd76cc67834217b297ff90e751fd410ea",
+        "fixed": 7,
+        "models": [
+          "5bee7a0d2d8a8214264de39400e00f6f76ddbe319c904183397ef4f3a87e6560",
+          "b2b79574274efdbd4f462eb01088fa9a59df3e17ff7e9a14d901365842928f82",
+          "7118610b79f04597ff387113b5844b5ce7044a7eb986a1645875fe555151be73",
+          "561899019e5a770d1cdfe3410770282b038885a407c93c3a9f2ba16d977fa355"
+        ],
+        "orders": "318a8ca268e7a9db5c5e1b96452d78a070c010c066748797211b50d56e95da29",
+        "receipt": "0bf35b7f826c0dec57a07e7b84c59f2bbd105f7d6d45e1a1a2dcc12bc435b141"
+      },
+      "bBlocksA/support_21_functional": {
+        "assignment": "64b4d9e0e10b96838233222658d039c7939adc68e8a20dc6778072c60b5e678e",
+        "dense": "cb9b210d8721e260c74c26fe6f1a48e1d568770ff4bb80590b3a4cf38ecc54dc",
+        "fixed": 7,
+        "models": [
+          "34ea22f7a86299071cf6717a541515cf81921b13e7bf099281cd65e5f737407d",
+          "511032283ca2cb10ac52973fa8606301f9d07071706ba68bca59f023bcf2d56e",
+          "f596080308be2f955f335317959e48ec63ab50a2fc0847dda7ceab500b7462e7",
+          "ee33caea8530242b53c7db56f9a4a3a582de4ca84e851920efd776db65a12419"
+        ],
+        "orders": "a518ee591e2e876519db6d3fc5d88d8b5a3c137cfc0eadce6df35ace080213c1",
+        "receipt": "9f87330648cddb227679d0b999f56cc815449fc66eefce31fe76feb984c0696a"
+      },
+      "bBlocksA/support_22_full": {
+        "assignment": "0c924079601f0ef867aaa9b272391baae532f19cb42dad085f17c6da0d368049",
+        "dense": "8a47fb4dc6c0fd864d4ca3d36e08e0932ec61e1b03ba71d712f1ed6a9568f3a6",
+        "fixed": 4,
+        "models": [
+          "6ee20e3fbd442644fcb70cfcb67999f8f98a86763bd56d8a57e942005cf4d7af",
+          "90c649222fbc1dd8273a5dacb365900a385633f20be151f61789db1f3f99a29e",
+          "c12df8c5c612ea143252b389152a5d4dba4e81750ed4a7dceaad783c8602adcf",
+          "6fe2ad3c4d557c04f059849827d0264a647119c94eb72ac1a1a2cdb9ca805c11"
+        ],
+        "orders": "500f89762bd95e2914d35908b5dd570d3329434a39de59426709835a7f2c5ff0",
+        "receipt": "f0192588b6db76ad1a966934eb7cd9e49ff9c81dc05a855838539877c12c8bc1"
+      },
+      "bBlocksA/support_22_functional": {
+        "assignment": "0c924079601f0ef867aaa9b272391baae532f19cb42dad085f17c6da0d368049",
+        "dense": "34aa81f65340dceb22dcfa97faf3eecd819568b028f6066ac76fab5afd0ac8c1",
+        "fixed": 4,
+        "models": [
+          "a8f6eefe3aebd616a1430f0ce71a2a993d7c0df94e91ea8f567ab406359e314b",
+          "b0d392dd203bd767cee991f302ace1381510851e2864af6cb3d10068fce5fb64",
+          "aea7eb117e1f29431b69ff9d983b8ec414bc89cd010c7ce7c3c850e925dc54d3",
+          "26082a637a7687d2dbbe49d59fba5e7b44dc18c011c6c5c18cb342e3de12f3e2"
+        ],
+        "orders": "5ebb668c18b19e68287ea8f67a66368b752079431bdd846ea2116dedef388dfe",
+        "receipt": "32d1227e0e3862b3c8e2b4e78a0b8508df756f872076ba0dfa5b05a82c3c3174"
+      },
+      "bBlocksA/support_23_full": {
+        "assignment": "986a32c814a8db29200693dc74a5e14249a2ebaad3871ff2e215e8d6e2f9cc42",
+        "dense": "a0dfbbd485d6057891c6220cfbcad8ba8c3108d595c89c9f8acf5ee5250c51e7",
+        "fixed": 5,
+        "models": [
+          "79e0899fc450ef6aac5d076e62937ad7339fbffae5204a29a966c721f63938c0",
+          "eb1ea72cd6d1b2985c5b35b78fac73b46dc7ced209c241d33e863e94f3d1d871",
+          "5559281a3b7b42c41bbd9b65158b8bb20fff72d9dd020bf62a5f2a3b728df079",
+          "dc9a79da66ee4c1e17ce315e3fa2dd2f9bcba1902fc5d559da7ac94ecba91da8"
+        ],
+        "orders": "e291bf8ff8586f16aa91daa48ed17722916c3580c56428c4b5483850e4594192",
+        "receipt": "8fd99f2a8a6541c9e326642207ae26ec34aced6fea0554f0ab846e00f73c6ffd"
+      },
+      "bBlocksA/support_23_functional": {
+        "assignment": "986a32c814a8db29200693dc74a5e14249a2ebaad3871ff2e215e8d6e2f9cc42",
+        "dense": "a80870677c2862ff6163f69edca6ca305e84824af5f3ab3a720fcda0fa111e26",
+        "fixed": 5,
+        "models": [
+          "141dee1b80f5364e993d7f262515e8828e137632515fac8c8eb3b80ffaaab2a2",
+          "c43b45cc93218643ba988e83a8a8ae5e795c4a601386361251746bd2cdf8d029",
+          "1aea00ee669567a566340b1367c4328b327cb31c4dfd5c46820ebcaff3c64547",
+          "6346ae4af656fac54b81b20f7718805dbcf1e60a22d0c2db81c513b288a86f2a"
+        ],
+        "orders": "71ee9f46dd63dee31158de010cbaf709abfdb2fe4106f6a6dcc28ebc04a49f33",
+        "receipt": "62670a3ca2d09c2b7115a95c28ca8a44eb182708eabb639833efeb13c089af9b"
+      },
+      "bBlocksA/support_24_full": {
+        "assignment": "041d9d06568dfca4844d845a4b5cee00ab6f74da2f6bf02241382db13810b474",
+        "dense": "feaa6b3e745cbaf9c5a93480c0ca4e334b643dcaaceae548ba928e2cf010dddd",
+        "fixed": 2,
+        "models": [
+          "2b0fbeaa452a25f92e1372f2ca1330eeb5ac6807c0c659cba376d6d855a5a89d",
+          "ba4882678f0d5743a9f249647199648568d9c97c009fe51c4ebab3d8caa1f948",
+          "f684516bfa7f179bf813fea57c14f8d9e825d4605a1ea7adca2c8c072bafe3de",
+          "5c45bf0c25dcc3bfc7753daf3fad6ddfab07bcd144d23826fd60927eb7d92f7d"
+        ],
+        "orders": "01d82f107ae2f6d6a68201c49f0dd7a11a2fbf5216b3b4638aa6f8b345dcbe34",
+        "receipt": "96c856c3ca50130bcfa195fdb843e7caac0713b9fcd982ce55f65a24119d156f"
+      },
+      "bBlocksA/support_24_functional": {
+        "assignment": "041d9d06568dfca4844d845a4b5cee00ab6f74da2f6bf02241382db13810b474",
+        "dense": "952b69f19caae3f54d75abb4ddd2f4f440d7d4575ed2177c148190e47a5da06d",
+        "fixed": 2,
+        "models": [
+          "ea2b73902b4588e676b70b48837343aed3c051bc28f1fdc1f2724c8b8cd0feab",
+          "8f206ca43555075633c410e5848fb9fd463bd5b76dbf56ed9c7c011017eb0462",
+          "b81ce3d35d25ce056f257c6073de6fd3689b1b327c50b75d1995ef07c5ce2cf7",
+          "7230cd23533ec35284a03071ec57ef8534fa9e2acbcda1044f0b4fe542a246c3"
+        ],
+        "orders": "a4130d5484243409dccce61e944ed1d2238793d8250c39d4ef5029a2c8f2be6b",
+        "receipt": "92f1ab35776cd8117418e26a892e5ff21d8c38365c595c6c3530627f5bbd0b7b"
+      },
+      "bBlocksA/support_25_full": {
+        "assignment": "ecbfe8c35f9718f652f7680d3fa411fed89c6d9b3c0428f4988c12e0d1b83e76",
+        "dense": "f4af9f036be0717b184a97ab5a96f487b9a613de4518d62b8824d77506714281",
+        "fixed": 1,
+        "models": [
+          "affed49c3a03e84702c452f036d8b5a7130f15c07b5f1f1c98722bcefd0b7821",
+          "2047fac88ee025a0cc69795524f0575aa104077cbc3b60ea724cad4ca51a07ce",
+          "dd7b43d11c5ad2e0caa431b621b585be6718797608d74ffaa0f9ff9de8c17e13",
+          "1a7ea20cd24b1ea41fdeb2c4ea248c521099c3cd44d851ad080949e056825509"
+        ],
+        "orders": "ddf265493bb55c8c7f26ccb618cec6fbb7d2466d92cd8e13ff6cc89761bfb09b",
+        "receipt": "f2a39cf6e037f3c09104cd1b3e80b6d9a7f43dcf3feacfb58397c02d3adc44b1"
+      },
+      "bBlocksA/support_25_functional": {
+        "assignment": "ecbfe8c35f9718f652f7680d3fa411fed89c6d9b3c0428f4988c12e0d1b83e76",
+        "dense": "a9cbc5c313d83c84773f6b845ae2bf43fefe546bce1c3d0d61ff05d34809d938",
+        "fixed": 1,
+        "models": [
+          "82a894fe8b5e9542c57e0f2a4937896eff8ccfc0e9101d2df271e861aaa66fdd",
+          "60b138d17c58b683dd5e300e61155c4f889ad0f0a4350762d23f8c804534bc36",
+          "5a40607d4e33480969c6818d168aa594fa594def561d96355dfb3b2b02286cb3",
+          "658b1930456dcd8d0617d5d9fb8f46e98e420c9fda44f55b36518cef574a2ee2"
+        ],
+        "orders": "ea46e5f87e36ae0124d6060549d5b0e3d5ae00f6c2695be08d54719e36cb3cfa",
+        "receipt": "4fd423809260a1e3ffa57ca2ff1b24d81e2f9fb30754e98a28bbd9b1847aa1ad"
+      },
+      "bBlocksA/support_26_full": {
+        "assignment": "e513e52c3b54bb027801fa4e1720ba1f18baec04ebdb310acabd31efff78af58",
+        "dense": "359165634a45fda4a5d762e039f910fc4e550a51c9be5ef40197b83e58e26049",
+        "fixed": 6,
+        "models": [
+          "84599d3403e88106bc7cd0306e3089e0de18e264999e08147a85779ed025aedb",
+          "950129e6ad3a202ffa7ab94bbc1154dcc45834d2d3beb9e5e5e46330775bb43f",
+          "60e53894f37ff2284cf3a3f174bedb72acd81ec127fd3481d2e9706d6c1097f9",
+          "72fddc6860114b1692691b65d894787733bfa75546c7c8adec386def5fb60c7d"
+        ],
+        "orders": "33e598769e0d6663fee4c96256e6f2db5bf62e34725d5d40f408e43884a35f19",
+        "receipt": "cf886897504ca9e662591a025bec28d6b7a77be7c0ac17be1a32a8a152e9b33a"
+      },
+      "bBlocksA/support_26_functional": {
+        "assignment": "e513e52c3b54bb027801fa4e1720ba1f18baec04ebdb310acabd31efff78af58",
+        "dense": "2a3c5f89b14b0cd71c0781f454e24748c9bb6b4bc98a1aad53c407ab27c36e23",
+        "fixed": 6,
+        "models": [
+          "a0b3a152885ece75711b55bda7e513b2c8d3a21ce5f60a65d7f755af43df6749",
+          "42315169e50175e3f0f1f888a467dc622d5cc9ac1700316026bfd7f667f740c5",
+          "695e28311afd4eaa41ad51542dc093274148eb5578e00a0eef5f08745b1c96a5",
+          "97096cde70068bbfc5fddba63ac18398ec9c394db084960e7cc5000ccb65601d"
+        ],
+        "orders": "66ed347324708062ac5c8751106990cd74a550f7039a0dd5f62b47793bb34b4d",
+        "receipt": "1253011455cd0269ad79d8e531cdf753fb8a6a7d3658065f64a50d4eb5e53c1b"
+      },
+      "bBlocksA/support_27_full": {
+        "assignment": "9964d436df6d16f2fac944d1de08ccbcb20c667aebacd3612f5480f24eab4b58",
+        "dense": "e7aa85857909bdecf3e94fce7cb752f0146b4dfae8deba825b4a77896aa84a99",
+        "fixed": 6,
+        "models": [
+          "32f8568796f2322606ea784872a579259790f8e0c950b792563b0f36e6968c50",
+          "f0c42ded25551e414b8866d47e216397e4e9bc0d3cf92fb8bdab7037db5d852a",
+          "f072858ab42bf015a5587ef93c5b6d21dbb0c07f9e153f28c357851bb2392cf5",
+          "8b23795218023741854c2f1e780e812f6c6a813e8a3f78db4e824a9233ecb125"
+        ],
+        "orders": "43de7091e7d31724bfff4402942113ea0f99f4c41f19215692381b6157888cc9",
+        "receipt": "62a17dd5f2478f91f05cb6d80450a6aa265ccea6a4254c68dbcb30123a1eca03"
+      },
+      "bBlocksA/support_27_functional": {
+        "assignment": "9964d436df6d16f2fac944d1de08ccbcb20c667aebacd3612f5480f24eab4b58",
+        "dense": "4d6e4f648b1533ad358f35501c3528107b80e70111da1eace278d41d4f9b4f51",
+        "fixed": 6,
+        "models": [
+          "b33872cd0d078a48d55540656d8694d5d4ae640879f00f27752dd96d169fb3e1",
+          "6c62e7952eb366967c0a1a46dd610b3d34a69144e68fed4b3fdbdca25d818e37",
+          "d27b586149a4c827d33144ba0e38ec1421070cd6e1958ff9afb486f51950e4e9",
+          "182a9cdc48bd5ad3ebaf6af98980aefa834ad4637c9ecbc531f637990155e3e3"
+        ],
+        "orders": "9761675e7ee5970e05b8e74d62e5bfc0968582ad1f0c44c96ac8c24f02bc58c6",
+        "receipt": "854d530abfb49c9ffd0d585d95629cc5f74d24a83a87457fed4c9e3949e182e8"
+      },
+      "bBlocksA/support_28_full": {
+        "assignment": "b3040b6ed19c11dda3da6564a479eb16603385d5b2d4047a6430bf7e41cc0c61",
+        "dense": "310cef33de8bdbcff1ca808b09dbfb0bd3c446b12f7b76559efe4a8e7d465315",
+        "fixed": 7,
+        "models": [
+          "8dbca7646cacd8e0b89dea793abdf95da1c073dc80ca9512a27440fea1db37c9",
+          "adbd90998df0c9eaa8089b11b46e927f9e4dd1ea89f014e96131e00d880310b4",
+          "9a82aa92bcc648987a7d31eac9125f0457eb5f3f9d5c333c034c8b79811c46a8",
+          "7018edc7d80e6924dd2c74dcaf40eb063074e0a5860fcf20543fb582d0d3e953"
+        ],
+        "orders": "adb7baf9650d4290d9df556db9f1390422a388911320d3c3d1364bb0628783cb",
+        "receipt": "7b0ae8ed8a07b06c8f21092077d497e2c31760685114ca518a4cc75cd3a26718"
+      },
+      "bBlocksA/support_28_functional": {
+        "assignment": "b3040b6ed19c11dda3da6564a479eb16603385d5b2d4047a6430bf7e41cc0c61",
+        "dense": "e41b5e58e9d94052267a31c4ac237b3c36e65bb109a788aa753923f6c14c10a7",
+        "fixed": 7,
+        "models": [
+          "8b330c7cf87990be684b7b9bf73782f0c878623ff935868378f9834141707bbc",
+          "ce7f95d351bb70e29d6db3069214fd46bcedd9c43eb281629fe3272237109a3a",
+          "5d39050f4f8b2c2a0be031dbf49ced30b0a3cc533e9772e71cd07b0d903c2d3f",
+          "b3401aa2d0a66dbea10f07b23f683bf224ca805e046b8b7b504d124b9fa0371f"
+        ],
+        "orders": "0572d7cce485513f2efbbf7d34435ddd3f68d06bf2098d97e14cfb5dfddbd6fb",
+        "receipt": "c125e159f97ec5412358c8c3dd87f05e29f4b21a8afcef1d2a78de150bb5871a"
+      },
+      "bBlocksA/support_29_full": {
+        "assignment": "6e912d50daf09d59f3e0d971abed5d7c2e7b2d8e0f615d2631ae83900d247a5b",
+        "dense": "054e8f260ff40d3afea05e33de39fa2f49cdb2f2e8281b5005f3893cdf3a2873",
+        "fixed": 2,
+        "models": [
+          "fc8b41eb64247c03b0068eaca147ff4bd10781105b5b2cd30af36c2138163e2a",
+          "223800477b8ded81da0d044ee03df5aa7d6b712e6e83362d416f611f138706fd",
+          "226346a5c926f4955ea7ad7f735626cdd968e3502edd878e2e21afc2e47cbe01",
+          "88067ceaf439796cd14476ab5fb7bd066826ad5a9ced03bd2095d1f84a1c59ab"
+        ],
+        "orders": "d607134e4369dfd38539e0e17bb6e97122ae72f4e6eaac90b2af22456a4ee0b6",
+        "receipt": "89fbe63b876d25d3d36268f57f76b4e59e7f645eb642df2ac1af4d6017efe2fc"
+      },
+      "bBlocksA/support_29_functional": {
+        "assignment": "6e912d50daf09d59f3e0d971abed5d7c2e7b2d8e0f615d2631ae83900d247a5b",
+        "dense": "09665c8371a9dc545246c04af4377f62c36935053b9f4ab0685df99ea7c6a242",
+        "fixed": 2,
+        "models": [
+          "25e5ab4832f8faa2bcb4b0c6847903562dd00751f2764c83c8ab39eccaaf1e8e",
+          "41b8de4747aec483e051a0544ccdc2ebe58f24b9f280222d486df288931c2ca6",
+          "e4be15354f619b35e81a7a7d0708c54877034cfa4aca16f118947b8651a48736",
+          "6d439c6b13cc3f7f30869c9a87a9ee61950aab7245c80f68722884c4924cfb3d"
+        ],
+        "orders": "e9e1da71f2bd07632a929b814ef603c2d06ab65f88061c05d8ce1324933e7359",
+        "receipt": "be31b0bf4823a552e3b5e61c82d14766704e68c930a92cca5a80fc425c403cc3"
+      },
+      "bBlocksA/support_30_full": {
+        "assignment": "f25f9b199c685e63e8ffff5f8f76aa8bff633ca2daaa0566929ae67fd6bc81f1",
+        "dense": "4f4d9510acf9b0acdd838e97cf72446aabcca544767f51be3a4e235f5072eeae",
+        "fixed": 4,
+        "models": [
+          "3ac6f01f0ffe144170ea4544db19354fa672d25c3e0d9969cb6cf159409c6a3b",
+          "6098227e8ac27c53f851c25a631f2db61fdf7e25ab5fb60685a1b3b43eff36c9",
+          "1e21b59319c52bb13c948c160790fd10e1614f22bcddc2ebab1b8383ffc9357f",
+          "11d97eb302e7fc2920bec8ecdb9c4b40df61a025fe5c1c7a6b52458220dd30af"
+        ],
+        "orders": "e0088bb0d945ad7d666d7f4ae93d25d4c1f17012863c65862bcf44ab3f377f9d",
+        "receipt": "857ffa761105d7cb82ff975da190018cf5f376d0b7e57a98e8700fb90456a641"
+      },
+      "bBlocksA/support_30_functional": {
+        "assignment": "f25f9b199c685e63e8ffff5f8f76aa8bff633ca2daaa0566929ae67fd6bc81f1",
+        "dense": "781a116bb590a7b37d1e59cb047f429d376a7c3d30de5fe946002931b0e949ac",
+        "fixed": 4,
+        "models": [
+          "4e34294b4627c44e70f403f3eb737adfb2b76dafeef328fa11509321841ea75b",
+          "b5b85342221bdf633c19dae5f765c103ac4cdab51d08c7149bf47fa0cdd0f716",
+          "782516f0b9527e3774b4c040e3f7844705b93bb4baa28487002c4224f11b473e",
+          "6d265128c5d722a47100cd55f155c24a715d23f16f1a4a76a81c00c4424abd17"
+        ],
+        "orders": "c8beec5e204521f4f21aee427f1686dbbc31c741b69ed9f2e93eb771d0b3dd6c",
+        "receipt": "c1eacf30519a1fbe0013b9e85375a677f009d7a1877279bf4deed98b5102839c"
+      },
+      "bBlocksA/support_31_full": {
+        "assignment": "861cb9c3f5e41a9fae2c505c06e86815ba0bcc0f19634df022759f9d30c1be92",
+        "dense": "64af2626c72f5a421fd7cf07a27434e29ef97ece61b32d1b72f56a2376333681",
+        "fixed": 8,
+        "models": [
+          "091c2c2fbe38f6062adef2f29353fa6298389c298db504508d26bf221ea0641e",
+          "53d43f79dc37fa4574a5673988975a1f8a241f4cb999fe377f34e95c29ef9e3e",
+          "c83a64d3b10714c673c8b94ec5b670489c25140d37207825e51a5bc3b16e21a2",
+          "17b39704ec3bc2e5645f4ff68d8087b9739d6fda4231c36458e58acef3ae4834"
+        ],
+        "orders": "d01c0a3858ae34ecaaadce9c256eb6e07c9bc47bd82ad327508f586966ff1f28",
+        "receipt": "83641d13cde6d207e2cc8bb01a0752a9d077badee0d28be229b4cccb0e3fdfe8"
+      },
+      "bBlocksA/support_31_functional": {
+        "assignment": "861cb9c3f5e41a9fae2c505c06e86815ba0bcc0f19634df022759f9d30c1be92",
+        "dense": "0005474648846750d9a2e87db3deaed9304dc3301a8ca94dfa0935498dd4436b",
+        "fixed": 8,
+        "models": [
+          "9bc5f6b6326c39bea0242701510ee546e9ea3e061aaec53483f2e19fc765d8ec",
+          "a3353333e36561e4bc18fe2cf0bae771f43ae9127b33b430eb02328d5451f8e1",
+          "d6d702aae26ca05b55c21f3be35e18fba233df55bc8bcea428efa10176f5814b",
+          "4181d74ad3df60378f73e32155bec2c74d649f2ce51c2d965404fb142c452a21"
+        ],
+        "orders": "d4452be94665aae918ecf702e430f7ea68fa6302305d8a163e9fb7f57d14aabf",
+        "receipt": "14ef8df5b356a0a9cb7dfa84b0305c3675a89abbe5adfb59eb4fbf2437502b32"
+      }
+    },
+    "plan": "212248d7e0177c50fb3dcd9b7111cc2616ca25363c6c67f98d4bb2c107d86463",
+    "prior": "52ed14741f88f31e9054f99da0efbbbdfef8d470a08795a4949130166ae00f5e"
+  },
+  "tables": {
+    "effects.tsv": {
+      "export": "a7f9f72577181edd876f5aab00d1ecb713fcc20e722aeb480412f32e8ed9610c",
+      "original": "a7f9f72577181edd876f5aab00d1ecb713fcc20e722aeb480412f32e8ed9610c",
+      "rows": 60
+    },
+    "scores.tsv": {
+      "export": "ea990301ee370507f205e68078a7f29796446f5a3db8e1fd01f849a626ab4b3b",
+      "original": "ea990301ee370507f205e68078a7f29796446f5a3db8e1fd01f849a626ab4b3b",
+      "rows": 1300
+    }
+  }
+}
