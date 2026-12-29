@@ -1,0 +1,28 @@
+stage	strategy	method	map10	hit1	recall10	active10	weak10	queries	positive	status	source
+Pre-proteome	Independent	adapt_views	0.7519254371	0.71305879762	0.85120752266	19363	7723	21856	18164	production reference	docs/pre-proteome-results.json
+Pre-proteome	Independent	two-bank review	0.7537354182	0.71636203479	0.85198286583	19387	7662	21856	18164	selected	docs/pre-proteome-results.json
+Pre-proteome	Independent	review without pairwise leader	0.75382258696	0.71658225061	0.85198286583	19387	7662	21856	18164	sensitivity	docs/pre-proteome-results.json
+Pre-proteome	Joint	whole fold balanced	0.79151818759	0.76613080819	0.8778497928	19941	8462	21856	18164	comparison reference	docs/pre-proteome-results.json
+Pre-proteome	Joint	whole fold review	0.79159609658	0.76613080819	0.87786041034	19942	8349	21856	18164	selected	docs/pre-proteome-results.json
+XVIII	Independent	Highest pooled score	.75829144	.720876	.856286	19495	7819	21856	18164	development	research/phase18/RESULTS.md
+XVIII	Independent	Balanced admission	.75800309	.720821	.855137	19460	7529	21856	18164	development	research/phase18/RESULTS.md
+XIX	Independent	registered_dominance	.769205	NA	NA	19564	7879	21856	18164	development	research/phase19/README.md
+XIX	Joint	previous_prefix	.810010	NA	NA	20222	8543	21856	18164	development	research/phase19/README.md
+XIX	Joint	old_union	.810449	NA	NA	20219	8540	21856	18164	development	research/phase19/README.md
+XX	Independent	original reference	0.7714385270	NA	NA	19696	7895	21856	18164	development	research/phase22/evidence/ranking/original.tsv
+XXII	Independent	initial combined	0.7761260325	0.7457608456	0.8665868444	19729	7891	21856	18164	development	research/phase22/evidence/ranking/original.tsv
+XX	Joint	original reference	0.8113152421	NA	NA	20222	8543	21856	18164	development	research/phase22/evidence/ranking/original.tsv
+XXII	Joint	initial one_fourth	0.8204024760	0.8007046906	0.8932312535	20395	8543	21856	18164	development	research/phase22/evidence/ranking/original.tsv
+XXII-2	Independent	historical counts	0.7769220430	NA	NA	19751	7778	21856	18164	development	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Independent	historical counts with local polarity	0.7784956685	0.7490640828	0.8670823300	19751	7778	21856	18164	concentrated sensitivity	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Independent	balanced	0.7767804919	NA	NA	19751	7778	21856	18164	development	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Independent	balanced with local polarity	0.7783541174	0.7490640828	0.8670823300	19751	7778	21856	18164	concentrated sensitivity	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Joint	balanced	0.8220681330	NA	NA	20430	8227	21856	18164	development	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Joint	balanced with local polarity	0.8234169548	0.8035124422	0.8949241626	20430	8227	21856	18164	concentrated sensitivity	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Joint	historical survey	0.8222195313	NA	NA	20430	8227	21856	18164	development	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Joint	historical survey with local polarity	0.8235958802	0.8038427659	0.8949241626	20430	8227	21856	18164	concentrated sensitivity	research/phase22/evidence/ranking_polar/frontier.tsv
+XXII-2	Independent	old03 order_preference_1_30	0.7779514686	0.7457608456	0.8670823300	19751	7778	21856	18164	ordering without polarity	research/phase22/evidence/ranking_context/orders.tsv
+XXII-2	Joint	old04 order_rank_1_60	0.8229160806	0.8010900683	0.8949241626	20430	8227	21856	18164	ordering without polarity	research/phase22/evidence/ranking_context/orders.tsv
+XXII-2	Independent	top03 order_preference_1_30	0.7795250941	0.7490640828	0.8670823300	19751	7778	21856	18164	ordering with polarity	research/phase22/evidence/ranking_context/orders.tsv
+XXII-2	Joint	top04 order_rank_1_60	0.8242924294	0.8038427659	0.8949241626	20430	8227	21856	18164	ordering with polarity	research/phase22/evidence/ranking_context/orders.tsv
+XXII-2	Joint	ctrlF order_rank_1_60	0.8245255680	0.8038427659	0.8949241626	20430	8227	21856	18164	ordering with polarity	research/phase22/evidence/ranking_context/orders.tsv

@@ -61,3 +61,7 @@ In the [fixed-budget allocation analysis](opportunity/README.md), a floor of 52 
 ## Matched training
 
 The [108-fit replication](matched/README.md) uses the same training references for both methods. With 18 uncalibrated base forecasts each, the AIGIS specificity model recovered 84 more reports and returned 116 fewer sampled non-reports. The paired intervals remain favourable for AP, AUROC and both conditional orderings. Differences at a fitted decision threshold are more sensitive to re-estimation. Keep this resource-matched comparison separate from the historical Komet row.
+
+## Combined models
+
+The [external-assisted follow-up](assisted/README.md) asks whether adding Komet predictions improves the correction. At equal input width the first combined rule gained five reports at the 1,629-call budget. The uncertainty interval crosses zero. Keep these results out of AIGIS-only counts.

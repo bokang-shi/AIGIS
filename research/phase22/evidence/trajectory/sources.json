@@ -1,0 +1,14 @@
+{
+  "distinct_source_for_phase_21": false,
+  "independent_evaluation": false,
+  "rows": 27,
+  "source": {
+    "docs/pre-proteome-results.json": "334d1c6ab7b6bd372fef3f1a853d0800d9c52e969d90b5eaeeb4133ad047246a",
+    "research/phase18/RESULTS.md": "3733a4545d79872c4f1047469098c8b444ef24344843deb65c82a1fb21b02727",
+    "research/phase19/README.md": "88273cfc42b62702fd3c2820f3d85fcab3cc854a1cd93fd15e47c71bd9a5c358",
+    "research/phase22/evidence/ranking/original.tsv": "7c0fa3d2931d0479286d5ea9bd418fc447dbf3a983d3e093901f36a191ce0fbb",
+    "research/phase22/evidence/ranking_context/orders.tsv": "c8f5764bf82b6aab89e10783aba68cba5621f44fe990262a4959e1ac33fb7710",
+    "research/phase22/evidence/ranking_polar/frontier.tsv": "baf10a28cb939c5889f88cb9fed2589a9c16bf2c62d11bcbd60a5127f96fb53b"
+  },
+  "table": "31090c7f64109a84ccb6f9bf4e8791f43743adfda96cfb474283eb3c6890d5cf"
+}

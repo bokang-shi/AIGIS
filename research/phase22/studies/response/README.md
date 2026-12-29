@@ -45,3 +45,14 @@ The historical batch wrapper also checks the private four-file transfer manifest
 ## Scope
 
 This is research code. Readers that verify the archive intentionally fail when source inputs, historical card digests, evaluation axes or software dependencies are missing. Public software installation and inference examples use the release entry points. Neither this directory nor the public package includes the private inputs for these historical experiments.
+
+## Historical concentration and percentage response
+
+The [kernel protocol](LANDMARK.md) uses the same 639,648 concentration records as the historical response experiments. The auxiliary evidence comprises 59,933 two-dose observations and 50,499 other percentage responses. A percentage is modelled at its reported concentration. It is never substituted for an affinity. The full molecular bank has 328,029 training addresses after combining the sources. Historical quantity records and the percentage reports can share a compound.
+
+The [execution inventory](kernels.json) gives argument lists, checksums and run dependencies for the completed seed. The private amount archive is built from the authorised assay descriptions with [amount22.py](amount22.py) and [read_amount22.py](read_amount22.py). Run the bank builder in its historical environment, followed by the molecular projection, CPU learners and issue readers in the specified environment. The physical allocation is separate from the numerical method. A CPU learner uses the projected coordinates. The bit-input GPU study uses a different representation.
+
+- The 960 coordinates consist of five separately fitted 192-component views. Each uses 768 historical references. Model selection does not use the receiving measurement mask during a fit.
+- The network learns four endpoint channels. The interval likelihood respects censoring. Matched sign pairs and opposite preferences receive their own loss terms. [Model implementation](field22.py) · [Loss and history reader](fraction22.py)
+- The archive retains model and optimiser state at epochs 2, 6, 12 and 18. A separate process verifies the checkpoint and the complete 573 × 2,607 × 4 × 3 forecast before using the 9,837 evaluation addresses. Identify the single exploratory start separately from repeat experiments. An endpoint head used as a ranking feature does not validate its quantitative calibration.
+- The alternative [propensity study](propensity22.py) learns a molecule-level signal and receptor residuals separately. [project_level22.py](project_level22.py) recombines those signed forecasts on the common axes. Its results and training resources are distinct from the joint concentration model.
