@@ -1,0 +1,64 @@
+{
+  "atlas": "d680b41be95c0406a8cfc0c2815e3542656bf600619e1cc398d747b17fb39bcb",
+  "cohort": 14928,
+  "external_arms": [
+    "signed",
+    "permuted",
+    "aligned"
+  ],
+  "forecast": "4c66d980b16f7231a6f8165f1db45b57232947d3d7eab390db5ed1a123420ff4",
+  "issued": "261622e0bdd3408138f83cd45a543838679a8f979a9b9d209a7e75b81bbfdb9f",
+  "main": "in_classifier",
+  "methods": 73,
+  "raw_receipt_sha256": "1d2ad8eee729a8cdacc01e0b966e971b0cb35eabb8fa00a6dcf97315b4a8ea9f",
+  "series": "gateA",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "8a7bcd776fe0c77a7c26dada8dba55357857929a216a49d58f93d3153983e9b4",
+      "original": "8a7bcd776fe0c77a7c26dada8dba55357857929a216a49d58f93d3153983e9b4",
+      "rows": 648
+    },
+    "pooled.tsv": {
+      "export": "44fca0bc6e02592dd0ca7ece6e99a75471d44f9afd00561dc1b0dcba3d8caaf5",
+      "original": "44fca0bc6e02592dd0ca7ece6e99a75471d44f9afd00561dc1b0dcba3d8caaf5",
+      "rows": 73
+    },
+    "pooled_contrasts.tsv": {
+      "export": "958cd6332b42db0f4090919111770cafdcc48a6a185344ff548abe316bd40d0d",
+      "original": "958cd6332b42db0f4090919111770cafdcc48a6a185344ff548abe316bd40d0d",
+      "rows": 648
+    },
+    "seeds.tsv": {
+      "export": "9751d9a5b69adbbe385821e8ae659b70e2dd21e06ad35131fb5922e5fb4ceba3",
+      "original": "9751d9a5b69adbbe385821e8ae659b70e2dd21e06ad35131fb5922e5fb4ceba3",
+      "rows": 438
+    },
+    "summary.tsv": {
+      "export": "39a728a4d6f4bf80d4954e5de229c6a9059cba21d2d37abad3a4c594f87aec72",
+      "original": "39a728a4d6f4bf80d4954e5de229c6a9059cba21d2d37abad3a4c594f87aec72",
+      "rows": 73
+    },
+    "support.tsv": {
+      "export": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "original": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "rows": 192
+    },
+    "weights.tsv": {
+      "export": "61cb5860a37d939e286b9710bb7b596aebfec6843fe8b8f90a1ad3e6e3558292",
+      "original": "61cb5860a37d939e286b9710bb7b596aebfec6843fe8b8f90a1ad3e6e3558292",
+      "rows": 249
+    }
+  },
+  "tag": "bindingdb",
+  "training_parts": 864,
+  "whole_support": {
+    "drug": [
+      2591,
+      8966
+    ],
+    "t": [
+      407,
+      140126
+    ]
+  }
+}

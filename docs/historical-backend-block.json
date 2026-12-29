@@ -1,0 +1,214 @@
+{
+  "backend": [
+    {
+      "assets": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+      "cpu_sha256": "e4cdda9516563534fc026dcdcf49d30db2a1e6af0bcf1fb026f63e9f417d7d8a",
+      "encoder": "ac129df18bf6f9e8f796ff35ededd2b9b42a2b08c0f9836dbe3933c3944209d8",
+      "fingerprint": "67a391f77d24d8f2776909760ffa1171215daba0253f1aa462329bc5f9358249",
+      "prefix_sha256": "1a1dc53c8fe055069a939f65035b1a7dc506ccd9d1b20296979bc898ca110edf",
+      "software": {
+        "cuda": "12.8",
+        "device": "NVIDIA L40S",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      },
+      "system": "Linux",
+      "threads": 8
+    },
+    {
+      "assets": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+      "cpu_sha256": "cfb33531c0c90e1e8829d0e285229491c8294f8df337e30eacb422de87e65709",
+      "encoder": "ac129df18bf6f9e8f796ff35ededd2b9b42a2b08c0f9836dbe3933c3944209d8",
+      "fingerprint": "67a391f77d24d8f2776909760ffa1171215daba0253f1aa462329bc5f9358249",
+      "prefix_sha256": "f97dd692a6d581ba03dd775aeaafb9531e8f3960eb1504428dd52a0be5b6e988",
+      "software": {
+        "cuda": "12.8",
+        "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      },
+      "system": "Windows",
+      "threads": 3
+    }
+  ],
+  "block": 13,
+  "conditioned_on": "Equality of the unordered E proposal sets before the historical H CPU step",
+  "cpu_threads": 12,
+  "different_proposal_rows": 46,
+  "evidence_sha256": [
+    "496451fbc4037fd79ffcb762b82431ff8c83963735a853dab05fc6788d4335f1",
+    "e2dc82da3ddd5503350b8e04182d7b1c7d00310cbe59b9dd4eed145052d65730"
+  ],
+  "identical": [
+    "query order",
+    "packed fingerprints",
+    "text features",
+    "four bank distances"
+  ],
+  "label_access": false,
+  "proposal_pairs": {
+    "Linux_only": 61,
+    "Windows_only": 54,
+    "shared": 14177
+  },
+  "queries": 160,
+  "raw_graph": {
+    "above_1e4": 0,
+    "changed": 148936,
+    "maximum": 2.384185791015625e-07,
+    "size": 327680,
+    "sum_abs": 0.0019501560465471357
+  },
+  "roles": [
+    3
+  ],
+  "schema": "paired-historical-backends-v1",
+  "scope": "One technical development block, without outcomes",
+  "selection": "Role 3, block 13. First signed cross-host overlap available in this role.",
+  "totals": {
+    "E broad": {
+      "different": {
+        "leader": 2,
+        "n": 46,
+        "orders": 34,
+        "sets": 9,
+        "slots": 108
+      },
+      "same": {
+        "leader": 1,
+        "n": 114,
+        "orders": 56,
+        "sets": 23,
+        "slots": 134
+      },
+      "total": {
+        "leader": 3,
+        "n": 160,
+        "orders": 90,
+        "sets": 32,
+        "slots": 242
+      },
+      "width": 10
+    },
+    "E general": {
+      "different": {
+        "leader": 0,
+        "n": 46,
+        "orders": 7,
+        "sets": 1,
+        "slots": 14
+      },
+      "same": {
+        "leader": 0,
+        "n": 114,
+        "orders": 8,
+        "sets": 3,
+        "slots": 22
+      },
+      "total": {
+        "leader": 0,
+        "n": 160,
+        "orders": 15,
+        "sets": 4,
+        "slots": 36
+      },
+      "width": 10
+    },
+    "H admitted": {
+      "different": {
+        "leader": 2,
+        "n": 46,
+        "orders": 36,
+        "sets": 18,
+        "slots": 135
+      },
+      "same": {
+        "leader": 2,
+        "n": 114,
+        "orders": 53,
+        "sets": 26,
+        "slots": 183
+      },
+      "total": {
+        "leader": 4,
+        "n": 160,
+        "orders": 89,
+        "sets": 44,
+        "slots": 318
+      },
+      "width": 10
+    },
+    "H candidates": {
+      "different": {
+        "leader": 0,
+        "n": 46,
+        "orders": 46,
+        "sets": 39,
+        "slots": 1101
+      },
+      "same": {
+        "leader": 0,
+        "n": 114,
+        "orders": 101,
+        "sets": 57,
+        "slots": 1660
+      },
+      "total": {
+        "leader": 0,
+        "n": 160,
+        "orders": 147,
+        "sets": 96,
+        "slots": 2761
+      },
+      "width": 72
+    },
+    "H native": {
+      "different": {
+        "leader": 2,
+        "n": 46,
+        "orders": 37,
+        "sets": 21,
+        "slots": 138
+      },
+      "same": {
+        "leader": 2,
+        "n": 114,
+        "orders": 53,
+        "sets": 28,
+        "slots": 181
+      },
+      "total": {
+        "leader": 4,
+        "n": 160,
+        "orders": 90,
+        "sets": 49,
+        "slots": 319
+      },
+      "width": 10
+    },
+    "H registered": {
+      "different": {
+        "leader": 2,
+        "n": 46,
+        "orders": 36,
+        "sets": 18,
+        "slots": 135
+      },
+      "same": {
+        "leader": 2,
+        "n": 114,
+        "orders": 53,
+        "sets": 24,
+        "slots": 181
+      },
+      "total": {
+        "leader": 4,
+        "n": 160,
+        "orders": 89,
+        "sets": 42,
+        "slots": 316
+      },
+      "width": 10
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "programs": {
+    "crossed/GATES.md": "f183b01b871656cd3f479ef4841bdbbfad1eaa4c4c25f6625861ec4e408fd491",
+    "crossed/base20.py": "0441fd9b50085d57ca0fd2592dc4517798c33c2ac183e7bd4d4fab3064ddd537",
+    "crossed/cluster19.py": "058c8a847298cbf82054d90c16d943e4a0a150c5101d7ea1d2b696f7d8994dc6",
+    "crossed/coldmetric.py": "5c4052b48326985c2f676523211f37f2d4790b492aa823575e4760b0b1aa5c25",
+    "crossed/episodic22.py": "112ad56ad3fbae27fcf19f01cf64c92d3b68a55f1e7c76799bfdb418b5794973",
+    "crossed/episodic_read22.py": "9a16cd5ada2aef5bdc3ab997145d33181f9476d78a3a343f292d7ae0721da212",
+    "crossed/manifest.json": "9a484494a22a2396eaa05c7fa6d5b3cf2254ce9538afadaf8c9eb7b86276b01e",
+    "crossed/pooled22.py": "9aa2b4146293d03e79e68b1fec08e34ad7ceb577969ce731b6301c22eb863202",
+    "crossed/readthrough22.py": "124ab1af319eebe95e767e57b36d4237a915abfc1433b6e219d85004acc802bc",
+    "crossed/reference19.py": "ee4cb2323ee8152ac4277942253b52e5c7922dcd2a226a3f766f8b0bb36db06d",
+    "crossed/report22.py": "dca3b4a604f6438f86e04d5a87eb6283eed688099098f11a481eff8cf90fbcd6",
+    "crossed/score20.py": "7afa93e3f9217c7d8b9d119f7e2dde22f1208f0d755e98024e2024795cb96834",
+    "crossed/separate22.py": "00723438214b894bddad794808502eb7205b586ec4d6163a7a92ebf2342ce98d"
+  },
+  "recipes": {
+    "dGateFitB": {
+      "args": [
+        "bindingdb",
+        "gateA",
+        "mapX",
+        "internal,signed,permuted",
+        "3",
+        "120",
+        "0",
+        "96",
+        "3"
+      ],
+      "array": "1-3%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 33,
+      "program": "fc78d42e09df7fb7",
+      "script": "crossed/episodic22.py",
+      "wall": "01:42:00"
+    },
+    "dGateFitS": {
+      "args": [
+        "biosnap",
+        "gateA",
+        "mapX",
+        "internal,signed,permuted",
+        "3",
+        "120",
+        "0",
+        "96",
+        "3"
+      ],
+      "array": "1-3%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 22,
+      "program": "fc78d42e09df7fb7",
+      "script": "crossed/episodic22.py",
+      "wall": "01:42:00"
+    },
+    "dGateGradeB": {
+      "after": "dGateFitB",
+      "args": [
+        "bindingdb",
+        "gateA",
+        "mapX",
+        "gateRead",
+        "3",
+        "120"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 20,
+      "program": "fc78d42e09df7fb7",
+      "script": "crossed/episodic_read22.py",
+      "wall": "00:32:00"
+    },
+    "dGateGradeS": {
+      "after": "dGateFitS",
+      "args": [
+        "biosnap",
+        "gateA",
+        "mapX",
+        "gateRead",
+        "3",
+        "120"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 20,
+      "program": "fc78d42e09df7fb7",
+      "script": "crossed/episodic_read22.py",
+      "wall": "00:32:00"
+    }
+  },
+  "reuse": {
+    "crossed/base20.py": "research/phase20/crossed/base20.py",
+    "crossed/cluster19.py": "research/phase20/crossed/cluster19.py",
+    "crossed/coldmetric.py": "research/phase20/crossed/coldmetric.py",
+    "crossed/manifest.json": "research/phase20/crossed/manifest.json",
+    "crossed/reference19.py": "research/phase20/crossed/reference19.py",
+    "crossed/score20.py": "research/phase20/crossed/score20.py"
+  }
+}
