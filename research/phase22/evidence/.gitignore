@@ -661,3 +661,8 @@
 !/ranking_polar/replay.tsv
 !/ranking_polar/screen.tsv
 !/ranking_polar/sensitivity.tsv
+!/biology/conditional/allocation.tsv
+!/biology/conditional/contrasts.tsv
+!/biology/conditional/roles.tsv
+!/biology/conditional/subgroups.tsv
+!/biology/conditional/summary.tsv

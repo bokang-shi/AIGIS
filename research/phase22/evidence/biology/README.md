@@ -56,3 +56,25 @@ The [first](response/summary.tsv) and [second](functional/summary.tsv) response 
 [Admission on the original fixed benchmark](admission/summary.tsv) was a separate exercise. Its Independent and Joint rows apply changes to two earlier incumbents and preserve 3,533 fixed answers. The raw later-bank rows above have no such carry-forward. The small upper values of .776935 and .822233 in this admission experiment do not account for the large biological gain on the controlled branch.
 
 [Study code, input requirements and checks](../../studies/biology/README.md) · [Full peer contrasts](peer/paired.tsv) · [Role results](peer/roles.tsv) · [Subgroups](peer/subgroups.tsv)
+
+## Sending response-aware messages
+
+The [conditional transport experiment](conditional/summary.tsv) tested 373 orders per layout. It reproduced all shared molecular baselines and their applicable contact controls before varying the messages. The table uses the complete role libraries. First and tenth position columns count measured pairs over all 18,323 queries.
+
+| Molecular evidence and response rule | MAP@10 | Recall@10 | Active at 1 | Weak at 1 | Active at 10 | Weak at 10 | Preference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Chemistry, original | .675107 | .781124 | 9,229 | 1,534 | 13,904 | 6,724 | .754890 |
+| Chemistry, log odds | .678218 | .783344 | 9,342 | 1,371 | 13,909 | 6,137 | .791900 |
+| Functional, original | .697337 | .816436 | 9,578 | 1,498 | 14,505 | 7,122 | .798440 |
+| Functional, log odds | .696140 | .810975 | 9,638 | 1,380 | 14,407 | 6,682 | .811485 |
+| Functional, expected yield | .688477 | .799336 | 9,573 | 1,368 | 14,150 | 5,706 | .790226 |
+| Annotation, log odds on sender alone | .698367 | .808258 | 9,674 | 1,359 | 14,380 | 6,766 | .810017 |
+
+The two questions have different answers.
+
+1. **Can the combined system recover more actives without increasing weak returns over the original chemical control?** The functional log-odds policy gained .021032 [.003438, .038627] in MAP, 503 actives and 409 active leaders. It returned 42 fewer weak pairs. The paired weak-count interval includes zero. Expected yield traded away some early retrieval, preserving 246 additional actives while returning 1,018 fewer weak pairs. Its weak difference per query was −.055559 [−.090318, −.020799]. These estimates describe different screening trade-offs.
+2. **How much did alignment add once both sides used the same response rule?** Against log-odds chemistry, the functional version increased MAP by .017922 [.010006, .025837], recall by .027630 and active count by 498. It also returned 545 more weak pairs. Against a reassignment with the same rule, its MAP gain was .016288 [.007279, .025297]. The analogous expected-yield contrast against chemistry gained .019530 [.010180, .028881] and 463 actives, with 374 more weak pairs.
+
+Against original chemistry, the functional log-odds comparison gained .048360 [.011123, .085596] in MAP on 6,119 mixed-sign queries. Three of four omitted roles improved. One fell by .002611. The five layout gains ranged from .019254 to .024542. The highest whole-role score used annotation with an unchanged receiver and response-aware senders. That configuration was selected from this search. None of these panels is an independent confirmation.
+
+[Full contrasts](conditional/contrasts.tsv) · [Role variation](conditional/roles.tsv) · [Query subsets](conditional/subgroups.tsv) · [Diagnostic plan](../../studies/biology/CONDITIONAL.md)
