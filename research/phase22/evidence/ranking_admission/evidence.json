@@ -1,0 +1,118 @@
+{
+ "development": true,
+ "outputs": {
+  "changes.tsv": {
+   "rows": 544,
+   "sha256": "fb6a3be85f8012c0a952b68b4c771aaaf4bb19379c0b6bdb0400e96f1584e237"
+  },
+  "context.tsv": {
+   "rows": 4,
+   "sha256": "092488f2e25c2dab9d41ffd8c0e1accfdd38148f97d2b974c7adeb17e5979fd4"
+  },
+  "contrasts.tsv": {
+   "rows": 68,
+   "sha256": "298b9002a62d26ed3a77764fcc21709812089f6a069e367c880d8567a9670ab1"
+  },
+  "estimates.tsv": {
+   "rows": 680,
+   "sha256": "0bec08f83ee7a451b3d645caa92b2d1980858d91ac76acfbab86e8dd44890383"
+  },
+  "learners.tsv": {
+   "rows": 16,
+   "sha256": "61403b41542f320406b928629b83f45ad0e08f98e9c03ec73bdea0f4dc34389d"
+  },
+  "libraries.tsv": {
+   "rows": 4,
+   "sha256": "047d9d10f18ff4bf14001929e12e1c118109513b74f59f08b49f9638c4028b7a"
+  },
+  "scores.tsv": {
+   "rows": 35,
+   "sha256": "d2d1603525684bc37cb3825435920519247ce45277b93cf86991cf327ee34b70"
+  },
+  "strata.tsv": {
+   "rows": 816,
+   "sha256": "d1c7023ff551207eb92f823e1a219960c5cef6056ede708590e209f513504b73"
+  }
+ },
+ "portable_results": {
+  "atom__primary_coverage": {
+   "composite": "4f3227c8eab8a16623bad578a116f2a6ac64c8c7ca334efc1f422ac7cf2dbbb4",
+   "dtype": "<i2",
+   "issued": "95fdc16fc3d539385dfcd1411ffced78124d81b7b9866d387e83208bdd387777",
+   "later": "95a86b706e9d02bff8098e7e2707d0e429ff6fa8684b735fe953d104be20d353"
+  },
+  "atom__primary_secondary": {
+   "composite": "f46c8c0dc6cb2dc02bee29df09d88d66cce496088d03de977753b993e2601446",
+   "dtype": "<i2",
+   "issued": "5cebd6686e61269d708a384344b8f8cbf830fdba9fefdeb7dd98ec3a0a93a70c",
+   "later": "39b9b42de612d84acb8762ef3dc2735494602846945cd082524ebec9ba00bf56"
+  },
+  "old__primary_coverage": {
+   "composite": "97f098a9b1ca4307b78328d4c3538657eaef98d930093d1d6f790c6164b5dd61",
+   "dtype": "<i2",
+   "issued": "e3f27566cf0f771ed48f93553931d6efc5410c36ef803f0ca1c7ef9c20dc1320",
+   "later": "dd8e1a259631b8e54e644a1473c061a7f1aa25fa037fe75ca16aceb12115aa36"
+  },
+  "old__primary_secondary": {
+   "composite": "3120b206d0ff388e51d661b95cb8f09a49537fdfcc6e5f5c4f0a72f3a30ccd66",
+   "dtype": "<i2",
+   "issued": "d58a9f5ae0726c58713d6f9507d5c917614b2ecefc3dd75dd11b72250eb635db",
+   "later": "ed450c8a91ab3e94731be85d5687ebcbf155e67a1c85f7ff84fb08cf803b066c"
+  }
+ },
+ "posterior": {
+  "active": "410659a609abe41ee73abe49d6a42eac13f92088a421de3386d425d77779f639",
+  "mass": "b39f2b3a6e327b8fb63c0a919f66acf3c88cf87cd12115d8a0542591848d88af",
+  "panel": "8e4b38e31a254cf80986e4a73efa549379eee099b8e7473b862d4f9afd624c17",
+  "report": "5e1235e8ea22058f3dffd389754457e5921cafaf6d59f86b00941b08d0d8bffc",
+  "weak": "68bf956c55f05e17ce5ce218e518adcbb052fcef9c739f3e016f3c0880ab394d"
+ },
+ "production_change": false,
+ "programs": {
+  "analogues22.py": "01ea3e97a4d9d1b711578ce56923db9444c1782092e952364bfb1d99384c1f3e",
+  "arena_inputs22.py": "0ef890f8cb459a09219f19e6a70e840979d80751151e4299375215f8b59a4b66",
+  "community_replay22.py": "faeeeaa1b4d994effdb9d460a9f0c2806653550a6a47806c4c574d59847a2c80",
+  "extended_pairs22.py": "d6fd2df7b699f3e04c15a07dca448260e677f79e8149ed02f65eafbd64451876",
+  "innovation22.py": "81a67cf81feeb9a9b957cc163f4537f4e6f8e3da3bdfc5b9ea66b781aa3579e1",
+  "moments_relations22.py": "c80ebeb4cc8c3fa68069804e42c5259b5e1b25e2f2c996914c67f37feb656084",
+  "portable/community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+  "portable/companions22.py": "426d543a5777c7d3ba20f21346ec610ca5062aaa11d15850a6faa26d5d55b92a",
+  "portable/signed_challenge22.py": "31ce014f1eb5928a6043f547c4cc8c9c98fc0c6efa94ae6fe1428004a60ce207",
+  "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6",
+  "series_decide22.py": "94d7b37ec5ddefa6665df43e964080d41c55cd88bc7af287f97a0af8f881f7b4",
+  "series_graph22.py": "0f363bda67408351d5b68f7065ad45261745fcf880be1b6ce3d483a9504c23f0",
+  "signed_effects22.py": "5200fa7ee00830c60da31cbcaab6c1b8810355dc424edff9e367e8e5ac61ed4c",
+  "vault.py": "b04165f7c9c260f1364f782204f4a7a35d8414f6496df37702212f1e87bd2ca8",
+  "village22.py": "a25ed773b3ecb3a22fcf60130d66e506caabf39d7689d155ba0e042a385a2119",
+  "village_auction22.py": "27bed85c26a4adcaa1267de12260aacf548ab4b12ce52f4fd55fb020aea6ec1e",
+  "village_context22.py": "7cec48140bc49c39db439c5a7f6ca8a114e1e57e02e720c07ebf69f5afbe8fd9",
+  "village_fit22.py": "4bd6de912749469cb501b27d732c910ec3718a5d8d19ae305a2737b99cccae69",
+  "village_grade22.py": "d0f1ea22e4f1340968b518c8160b94a89ae579037bdaa8e4bde981a797113be1",
+  "village_issue22.py": "d9af3f0169264d5018802eb6714be59fb4384bb8dd1984e9c008b302d3e03572",
+  "village_record22.py": "9966b8ae7516f89bc4535ddf1bc17190a4ab8f0b4f000351d4d08ee2b956a62b",
+  "village_register22.py": "da9dd76be8e86cf9c6b7209d9108895bab90661a201fa45098d07582b7071498"
+ },
+ "reserved_evaluations": false,
+ "source": "7728ecc2142712fb2b444ede99348c5ea5bc477be81803beb0b290257d6f9c67",
+ "study": {
+  "development": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+  "eligible": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+  "graph": "e9cecee467b9a9015683b99caa771b63757bbb60d28d861de87e8254ce183714",
+  "issued": "e575d5e5f93a792d3f65974bcde2dff2fb6b5865d49474a8c88de90acafcabd6",
+  "panel_comparison": "2217d8e3a0245adbf1246b9e29d2fefbe2196f7121d8ca746bfd56e14d5d2d40",
+  "payload": "9e39951cf0f52629dfdbaa51ec3ceed3e00b38427ab3d9fc311583e726cbf8b4",
+  "prior": "38e9c3573fe1ca2c06d440d5eeffd197e62e2bd6098f28bdf17bea730c7159c7",
+  "q": "5a6ee22729c5b523ba19c0cbefde54c344b16d9a5d15dc29bf85d2f034005e35",
+  "reader": "f756be1ffac8be6a76d8fcc643df8957974f5cce9fc93be59fa404b663a890bb",
+  "replay": "3ffa1a1e62d3ad6fa05cbc2ea155b20da843b8b6389dad1b8d6c26beaaf9d11e",
+  "series": "b6acb39272384a38784853984a5970cdd67949815a8251f774ac720c75d36654",
+  "training": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73"
+ },
+ "tests": {
+  "batches": 17,
+  "invalid": 10,
+  "masked": 4542,
+  "no_scored_tail": true,
+  "reordered": true
+ }
+}
