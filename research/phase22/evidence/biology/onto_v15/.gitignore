@@ -1,0 +1,6 @@
+# Only explicitly documented aggregates.
+!/controls.tsv
+!/effects.tsv
+!/roles.tsv
+!/scores.tsv
+!/subsets.tsv

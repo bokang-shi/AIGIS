@@ -1,0 +1,7 @@
+# Only explicitly documented aggregates.
+!/availability.tsv
+!/conditional.tsv
+!/effects.tsv
+!/roles.tsv
+!/subgroups.tsv
+!/summary.tsv

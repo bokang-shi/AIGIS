@@ -1,0 +1,44 @@
+{
+ "issue": "0d010366f4069cf159bb578354761d70147de697c2490d4448fe18fbafd4db52",
+ "lock": "bb8ff6d4a6b056d6e270c650670cc5bc81e5a99f7f0781bf865d801256630ceb",
+ "original_bank": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "packet": "ae5455fcc7d941e8c1b17dbac7d26dd9afadc35bff00f4e3da03f81e8094c89b",
+ "policies": {
+  "ind_balanced": "fused__prefix_0_all",
+  "ind_target": "fused__prefix_0_all",
+  "joint_balanced": "mix__order_3_40_all",
+  "joint_target": "fused__quiet_3_all"
+ },
+ "production": false,
+ "program": "43ec822691d7a6770791f0bd57e3b21c9808a529201177e730910ce2992b9e4c",
+ "raw": {
+  "changes": {
+   "rows": 24,
+   "sha256": "b4d62a9f28d19e07a2fd06e1eb4bd6b0aea2bbbfef8cfc4dc98a16f2228a72b8"
+  },
+  "curves": {
+   "rows": 200,
+   "sha256": "4205bad121a5044127d3d458e80b8e51f861540a9acb81b41fb72c1c288713f0"
+  },
+  "effects": {
+   "rows": 6192,
+   "sha256": "0e8e89b9379e2daa3d105a9e40b0d7e22313357216a0a886c3e5f8132aba7b86"
+  },
+  "pairs": {
+   "rows": 72,
+   "sha256": "f8a5a27f0d45966cddb7a1843e36e1610e4924233738a53b9d4c00cc45fb5941"
+  },
+  "scores": {
+   "rows": 20,
+   "sha256": "2596a2864cd5bd81c349101557c06045db5ba88a610f30e4a0d4a07592aad83d"
+  }
+ },
+ "reserved_evaluations": false,
+ "source": "510542602e80a0841536324273751e089891969a587f78dd434312bcf33ec01e",
+ "sources": {
+  "lists": "d140d67d46f4042eec5c113c751155cecd85c74993ec89d6e4975736846972de",
+  "orders_v12": "0f464aec13052f278c4b82b67582b22bf89ef44e7a2a2b27c5fb332a5292b90c",
+  "orders_v14": "142cbd0667063f3e6e0846d6f4e3d62b15a8805cfd478a29db7cfd0af9d75641",
+  "orders_v15": "d8f3bac0c55289dac573ea23ba24c2a8d6174c02d4c88cc7a7ce5aa1ed77a391"
+ }
+}

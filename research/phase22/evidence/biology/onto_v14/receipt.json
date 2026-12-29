@@ -1,0 +1,55 @@
+{
+  "a3_w3": "eligible later counts only",
+  "code": "1a44db7e4abb4e7555de520a6a65f3ba11181808022fc02c6c432a651a23e242",
+  "earlier_unchanged": 3533,
+  "issued": "cf5b03d0738ce7b4574ff364b9c57b46a2b82bd7f39d042a45ff301cdefe1ab3",
+  "membership": "fixed",
+  "plan": "1db0c229c80fef329bb12a2d458e1cbf6240f0f210649538132ec7d4cf1715ff",
+  "raw_receipt_sha256": "f263f8a99a17d3de4a3a7182fb91c928cf5a3ffc8e30dc5ee36c3680cf612202",
+  "sealed": {
+    "inputs": {
+      "ind": "b642ad4429478fe1a93de3197ced3ad0b4daab3e20db053ff9845caeb9df318b",
+      "joint": "358245108df6a260000853a275e984bb760dbe8603dc38d23c66afb7321b3ca9"
+    },
+    "labels": false,
+    "plan": "1db0c229c80fef329bb12a2d458e1cbf6240f0f210649538132ec7d4cf1715ff",
+    "predictions": {
+      "ind_balanced": "f5ccc4ef5c439b2586ee5323079d66a454c39c02d638d31336d6c25a11e4249a",
+      "ind_target": "663194041a6a89bc037325da7aaf62c89c3848080a08469d17ce796ef21a6f7c",
+      "joint_balanced": "4b2c08bdf324a9adc0a4833b3ff2ff53dddd7ca7218aae2ecca731a456acf01b",
+      "joint_target": "d94209d6c5ee7a78f769b9564d5de880d01e58589a58cafa8670a7e57802a93d"
+    },
+    "script": "1a44db7e4abb4e7555de520a6a65f3ba11181808022fc02c6c432a651a23e242",
+    "v12": "0f464aec13052f278c4b82b67582b22bf89ef44e7a2a2b27c5fb332a5292b90c",
+    "v14": "d303099cf8bd10b7f17cad2c4336629574b62ab5723b293dfb5a9ec32fd2bda9"
+  },
+  "selection": "development",
+  "tables": {
+    "controls.tsv": {
+      "export": "5263102b6a65a0b64fc4666cce0efe0fdd87ebab75d3217e67087e802fc4c9d4",
+      "original": "5263102b6a65a0b64fc4666cce0efe0fdd87ebab75d3217e67087e802fc4c9d4",
+      "rows": 1080
+    },
+    "effects.tsv": {
+      "export": "614390b93a4bd5afbed533d099b14720e271f479d85d43ecccfd29953a84b21d",
+      "original": "614390b93a4bd5afbed533d099b14720e271f479d85d43ecccfd29953a84b21d",
+      "rows": 3084
+    },
+    "roles.tsv": {
+      "export": "74a9225f7e9a293036034b2b29d11ea95bfe19d7cf9a9fd34ee692dd6f1cf79c",
+      "original": "74a9225f7e9a293036034b2b29d11ea95bfe19d7cf9a9fd34ee692dd6f1cf79c",
+      "rows": 8224
+    },
+    "scores.tsv": {
+      "export": "2e2170fde7b0ac1d561697d73e47d5ab3424aa1acc1897aec0f9424e52642485",
+      "original": "2e2170fde7b0ac1d561697d73e47d5ab3424aa1acc1897aec0f9424e52642485",
+      "rows": 514
+    },
+    "subsets.tsv": {
+      "export": "e044fd0daba98b07d06b267f5a1a69a62e248fd7790d8ae7d6dc52435ce2c65a",
+      "original": "e044fd0daba98b07d06b267f5a1a69a62e248fd7790d8ae7d6dc52435ce2c65a",
+      "rows": 1512
+    }
+  },
+  "uses_independent_holdouts": false
+}

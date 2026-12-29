@@ -1,0 +1,6 @@
+# Only explicitly documented aggregates.
+!/changes.tsv
+!/curves.tsv
+!/effects.tsv
+!/pairs.tsv
+!/scores.tsv

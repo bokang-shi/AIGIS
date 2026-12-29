@@ -1,0 +1,230 @@
+{
+  "programs": {
+    "biology/BUDGET.md": "5b5c07f6e51dcabc4fa89a29d8c78d42364ced99310f5701ba9895225fc1dd3f",
+    "biology/CHALLENGE.md": "8fb4d37b30a0a6f67d5105fe504c645ebb4b78a5df3bf75fbc39fd5dcb140c8f",
+    "biology/CONDITIONAL.md": "4a02a6dfef394cbb13546c8aa1621045267357d637b17b8dff06c2bb28868725",
+    "biology/EXCHANGE.md": "1ba58431f7a831f0f409bc58cb9bbc6d656a175cce62460811921a1dc10376ca",
+    "biology/PEER.md": "687a71da169d266cafcbcbf8752c34523c28ec30dce9888a09a17f9d89cfa5f7",
+    "biology/PROTOCOL.md": "b5c41a48ea19d0331a694c3adc079d6cc90a63f2e01c456e2ee32206bd4cb39d",
+    "biology/REJECTION.md": "0bb7fffacc78dbaff142206d5e6ef86df7be7aeb706c906e12d75f78c9663576",
+    "biology/RESIDUAL.md": "1db0c229c80fef329bb12a2d458e1cbf6240f0f210649538132ec7d4cf1715ff",
+    "biology/SIGN.md": "4021522967c7fa5ba0bb205370a2c82cfe941369e43ac1964da1dce353b9ae18",
+    "biology/TOURNAMENT.md": "55d60b79280d8c2cbff1884a43246624b892bea9d5ecdeead81e8bc0126e7bc7",
+    "biology/WITNESS.md": "cb2237719d4ad6197fb70326c3d99caacecb6ff47b130fb159be6aadedab89d5",
+    "biology/budget22.py": "46e7cff5cd1287a5c019b8b55598f0a54cd478f3a705c995f00ba8a38aafccc1",
+    "biology/budget_read22.py": "ebe6fe36efafe7c1b48f22c3954ba6eba989d1d835aa3fb41ddd5b1e091ffb33",
+    "biology/challenge22.py": "54996a536dbf89699aedc35cb2bcb07178ec02c36c2b487521ccf4f10ed60f93",
+    "biology/challenge_issue22.py": "691c4da53d8d9c37abdcaeafcb8f10f7f1b3e3ee4b760e44a78f80ffd1073d2f",
+    "biology/challenge_read22.py": "e79301f313027d7701e9e1e2648bec1e5d78afc08b38285e1bf3c73e12fc23fd",
+    "biology/cohort22.py": "fa3c7736c86b7766c63282629ae80e0a4b161161d4fcd356d5583613d4c63812",
+    "biology/contest_bank22.py": "2f5e0d614e49691af5d8525acbebda76d7042c9e906ab0582fa5e55174bb0dc1",
+    "biology/contest_eval22.py": "6aeb08eb1f61aa592dd6059ebfe459c69482dab840a57b54afa1757abef701f9",
+    "biology/contest_fit22.py": "95c1d3222893a8167dd0989ecfc2c2fe6bc064ae7889229ff67524cd3c7b6861",
+    "biology/contest_loss22.py": "81f4a8600464e4a0aedd7db1bb8969e2baa72ba7ae40f2a5daa4a1afff825a47",
+    "biology/contest_send22.py": "9fc56728ea5a0220dc65b7f372c85bb697458bf18f1b238fd45c1dfdca566d03",
+    "biology/dominance22.py": "14d511a0fb3c451db1b4bed8412d902238e8d373405b94601c82d7268ee262ec",
+    "biology/exchange22.py": "1c41cdab7dd7bca3d25494ab789b99a0650548cbc07b55afcf55312eaa6d7696",
+    "biology/exchange_fit22.py": "76b28a8852dd5fb2d35dc8fdca4b350502c82da20f7bd87f7ac47397067b28f3",
+    "biology/exchange_issue22.py": "0355531e8e34e72f409b09772e72cd101ee45464171e46e9f5360a023dd4d8f1",
+    "biology/exchange_read22.py": "0271f07120fbfa3a18d63b31b2ecd40fadd383575ba4cb704fc39d46fbe4cb83",
+    "biology/fit22.py": "002fd6f58bb6b2da634aa50dd7ad1f7a941a5b1dd614d3d42d20aeab2be61f05",
+    "biology/fit_grid22.py": "aca6dd658a1a850fc93a26f5d3067afeeb6ec4c7e777e13868daf719dce68a8a",
+    "biology/grid22.py": "356b9ec625d6b09b9d4c8390d16671dd35c5751baf5693d8106bf2f599740869",
+    "biology/join22.py": "ca6b21be4de3b8d659745dd79dfcb2a523bb79422d21e7c5d5f84e202ddb0e0c",
+    "biology/join_read22.py": "f83a3603385290cb4dca0fa2059383a153f4a00cb5fbf7bcd7d74c93120a471d",
+    "biology/refit_contact22.py": "f13f41e485eb02735796d01f64968489239e45e48e857b8ca21df9ee1dc9264a",
+    "biology/residual22.py": "e1a46a4493fc1171d5bc48a40b699511a9244048fc8da24065790e08e8ff0337",
+    "biology/residual_issue22.py": "a53760f479d87edfc3d0086afa22e85ea5080d5e4a272dabc4083c72894cac2c",
+    "biology/residual_read22.py": "289ec6799c06f97868a916a8c1cba48980daf9942ff66cebc879956fdc44e758",
+    "biology/setloss22.py": "989174854b6ddca52fa5412b1af08fe1c0922b53a23785c2fc4a1267abc5408c",
+    "biology/signal22.py": "59ed0a556810d8b9cab9ba3543fa725dffade35e69847d9c50290e5d6ac72c70",
+    "biology/signal_issue22.py": "e8ba347ef5d6d861336dc9e4103a51c55ce46c256cf6babb64ee45a3af9e9f6a",
+    "biology/signal_read22.py": "00a1b099bb897fb5c3fdadfe23b5a73ab5eea19cafaedecfa5cc25674aeeb0ee",
+    "biology/signed_join22.py": "d40e2dbcacf7785ffbc5a8068af63904df95034c7109135881c72d8672a1ed83",
+    "biology/survey22.py": "61c23bc12c813eedfe1ff168aebe6054c8d6ed526704d660e2c7c9a7d79d0dab",
+    "biology/transplant22.py": "08d15aaa80da301d5869ffc0ab348b26979a9d38c0d80118d1ea700b2e3639bd",
+    "biology/transport22.py": "1a44db7e4abb4e7555de520a6a65f3ba11181808022fc02c6c432a651a23e242",
+    "biology/witness22.py": "7029c1d0637d28ac708a688fc4701fa5412d031cb3eb34d179d91860a2743174",
+    "biology/witness_fit22.py": "ec45fe3b2b3d21a4d2fcc98a80cb33b47ac90c6f4cd921c9d58c46253af28b00",
+    "biology/witness_send22.py": "6d7d32b86d659c862958afea9d08340501acd8ba183c9c4ba7c1515eafdd9c5c",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "bAssignB": {
+      "args": [
+        2,
+        2,
+        10,
+        "biology/budget22.py",
+        "bAssignB",
+        "bMarginA",
+        "%SLOT%"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 43,
+      "program": "a2d119f9d6f85c01",
+      "script": "ops/team22.py",
+      "wall": "00:30:00"
+    },
+    "bComposeB": {
+      "args": [
+        "bComposeB",
+        "bSetIssue"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 24,
+      "program": "4d329c95c8e0320e",
+      "script": "biology/transport22.py",
+      "wall": "00:13:00"
+    },
+    "bComposeC": {
+      "args": [
+        "bComposeC",
+        "bSetIssue"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 20,
+      "program": "8ad1929175d5a1af",
+      "script": "biology/transplant22.py",
+      "wall": "00:10:00"
+    },
+    "bCourtB": {
+      "args": [
+        2,
+        2,
+        10,
+        "biology/challenge_issue22.py",
+        "bCourtB",
+        "bMarginA",
+        "%SLOT%"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 32,
+      "program": "749e66a0a45195c1",
+      "script": "ops/team22.py",
+      "wall": "00:26:00"
+    },
+    "bMarginA": {
+      "args": [
+        "bMarginA",
+        "bPoolA",
+        "@SLOT@"
+      ],
+      "array": "1-8%4",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 29,
+      "program": "c2b1c814b818218e",
+      "script": "biology/challenge22.py",
+      "wall": "00:57:00"
+    },
+    "bPayB": {
+      "after": "bAssignB",
+      "args": [
+        "bPayB",
+        "bAssignB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 24,
+      "program": "a2d119f9d6f85c01",
+      "script": "biology/budget_read22.py",
+      "wall": "00:25:00"
+    },
+    "bResidualA": {
+      "args": [
+        8,
+        5,
+        4,
+        "biology/residual22.py",
+        "bSetsA",
+        "%SLOT%"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 49,
+      "program": "0ccba7089884afce",
+      "script": "ops/team22.py",
+      "wall": "01:10:00"
+    },
+    "bReviewB": {
+      "after": "bCourtB",
+      "args": [
+        "bReviewB",
+        "bCourtB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "749e66a0a45195c1",
+      "script": "biology/challenge_read22.py",
+      "wall": "00:24:00"
+    },
+    "bSetGrade": {
+      "after": "bSetIssue",
+      "args": [
+        "bSetGrade",
+        "bSetIssue"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "879df6235ad308f7",
+      "script": "biology/residual_read22.py",
+      "wall": "00:27:00"
+    },
+    "bSetIssue": {
+      "after": "bResidualA",
+      "args": [
+        2,
+        2,
+        10,
+        "biology/residual_issue22.py",
+        "bSetIssue",
+        "bSetsA",
+        "%SLOT%"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 26,
+      "program": "e56c7f6d7e1c3b5e",
+      "script": "ops/team22.py",
+      "wall": "00:17:00"
+    }
+  },
+  "reuse": {}
+}

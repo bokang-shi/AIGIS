@@ -1,0 +1,7 @@
+# Only explicitly documented aggregates.
+!/earlier.tsv
+!/fixed_order.tsv
+!/matched.tsv
+!/networks.tsv
+!/preference.tsv
+!/retrieval.tsv

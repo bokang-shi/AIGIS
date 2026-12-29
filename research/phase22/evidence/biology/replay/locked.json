@@ -1,0 +1,36 @@
+{
+ "files": {
+  "lists": "d140d67d46f4042eec5c113c751155cecd85c74993ec89d6e4975736846972de",
+  "orders_v12": "0f464aec13052f278c4b82b67582b22bf89ef44e7a2a2b27c5fb332a5292b90c",
+  "orders_v14": "142cbd0667063f3e6e0846d6f4e3d62b15a8805cfd478a29db7cfd0af9d75641",
+  "orders_v15": "d8f3bac0c55289dac573ea23ba24c2a8d6174c02d4c88cc7a7ce5aa1ed77a391"
+ },
+ "labels": false,
+ "orders": {
+  "ind_final_balanced": "53da047f466862c619433d1b52ffc1b2187ce7bf80d764a2de8063be60067381",
+  "ind_final_target": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba",
+  "ind_lists_target": "7a34eabf405d05749ab1c1cc5b6babc196424da077ca62310d8b0bad3f1d0bc0",
+  "ind_orders_v12_target": "8303bac861df731afe93c390ccfe8cb6d2c90e525e2a6c2fe57a2535e9ac995c",
+  "ind_orders_v14_balanced": "47d8d674fd31eb55824cfed892afd4b18af05007720aa49b2a6e63c572c27958",
+  "ind_orders_v14_target": "91f2f3a7b05d1ca1ec36bd3f3f612b9d9b412e8e61b1af6485f786926d54c73c",
+  "ind_orders_v15_balanced": "d2cb6d7ed101e8b11e84ad2fb8170d49d7c434354d85603f55f50796718e81d2",
+  "ind_orders_v15_target": "0f03ea2c0628d438cbb9c1fa9cfdfcb786c33c7b66b999d77ddae1a4745c99da",
+  "ind_xx": "794c72311bd262b2fbff9f1a56f8c37e59180240d6ec48cabe2600bbea3b40ca",
+  "joint_final_balanced": "ce04414a6b94becd6424cfc379846e9dd081ace58197d2e8d7bad8e8e1b62d20",
+  "joint_final_target": "e12c0795e252dc231c55a45a1dabd9a66d26804d008f5f1c1c90244568aec36c",
+  "joint_lists_target": "f46c8c0dc6cb2dc02bee29df09d88d66cce496088d03de977753b993e2601446",
+  "joint_orders_v12_target": "686918a954f318e92ee67d693507faaa38416a42cc80c4dda078b1dba6ffb70f",
+  "joint_orders_v14_balanced": "3344630d08a0513d7a1eaef4b6c7279cc88dfa425c3f399bce165ce9b68ab327",
+  "joint_orders_v14_target": "8740daaa75525217fa567e37418f9bc1d6321df441ddff62195375599e90c4b9",
+  "joint_orders_v15_balanced": "611a52a91441e4ab7ae8fe59edef201f9e3e5a70df234486dc7c09138851c832",
+  "joint_orders_v15_target": "2e4b41f3c905e2118f627dc5929da6f393c2017c01cadebd2c3162daf5386e13",
+  "joint_xx": "56db761e4dca1b211caf1ea6bd9a9fb58a1d1ca0fa81d0f0d222dbf1fa35755c"
+ },
+ "receipt": "0d010366f4069cf159bb578354761d70147de697c2490d4448fe18fbafd4db52",
+ "selected": {
+  "ind_balanced": "fused__prefix_0_all",
+  "ind_target": "fused__prefix_0_all",
+  "joint_balanced": "mix__order_3_40_all",
+  "joint_target": "fused__quiet_3_all"
+ }
+}

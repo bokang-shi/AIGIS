@@ -1,0 +1,403 @@
+{
+ "addresses": 31224,
+ "caution": "Through-2022 and through-2023 fit clocks constrain assay observations. Static protein information is contemporary.",
+ "checkpoints": {
+  "rkFlowC": "3abb381ce9bbcbc7d0c7581154af5693bbf3623ebd0eb0fd2b00cdfd887fb592",
+  "rkFlowD": "3db2f4eee4c0a335809e502f5fa557364f9c1014a40d8170c99cae349ee87e3e",
+  "rkFlowE": "c885607cdac8da0ae4af8a8c2c47788c9500d4ba95cdfb5033ca7b564773b92a",
+  "rkGraphB": "37bb38fa75921f44757ce21edf04ff3d336d4c24959d51329cf0a8a6c61658ba",
+  "rkGraphC": "54d3b42a88e05ff86ec5f75258ed777f50f8f15cddf231495d962f4b0ea1edfa",
+  "rkGraphD": "443fb2207f205b1deb91508591737ec0535ecacb09b5b93973b6b268caad99ed"
+ },
+ "cohorts": {
+  "active_support": "5ecd57421703a231d8ba525260cc6b0bacc3eaad62de5d078001d3759ba79e1b",
+  "count": {
+   "distant": {
+    "mixed": 1667,
+    "positive": 3138,
+    "rows": 3636
+   },
+   "low": {
+    "mixed": 3167,
+    "positive": 6688,
+    "rows": 8098
+   },
+   "many": {
+    "mixed": 916,
+    "positive": 2278,
+    "rows": 2278
+   },
+   "mixed": {
+    "mixed": 6119,
+    "positive": 6119,
+    "rows": 6119
+   },
+   "near": {
+    "mixed": 1726,
+    "positive": 4695,
+    "rows": 6054
+   },
+   "outside": {
+    "mixed": 5588,
+    "positive": 14083,
+    "rows": 17775
+   },
+   "rare_0": {
+    "mixed": 568,
+    "positive": 1008,
+    "rows": 1008
+   },
+   "rare_101": {
+    "mixed": 977,
+    "positive": 2972,
+    "rows": 2972
+   },
+   "rare_26": {
+    "mixed": 383,
+    "positive": 1487,
+    "rows": 1487
+   },
+   "rare_501": {
+    "mixed": 4010,
+    "positive": 8526,
+    "rows": 8526
+   },
+   "rare_6": {
+    "mixed": 181,
+    "positive": 638,
+    "rows": 638
+   }
+  },
+  "eligible_observations": 422061,
+  "history": "1c74ba2cacf02c0b38a307ffc5244761cd413bd5b3bc7c6eeb30dc8afdea747c",
+  "least": "a5f4b30eab79e8854e06f45ff5f99bb63bd937cad1053bf730fd566642272e88"
+ },
+ "development": true,
+ "frozen": "8447d4ab378d18ea369b81a685657ebf493847cb332347f3af8d23cc5ebed62a",
+ "inputs": {
+  "dt/multiyear_rkClockNet/readout.json.gz": "d5a1e3d84f6e6f2d9dc258c30586c37c88035b4358cd47e6f344c9cffb2b6224"
+ },
+ "job": "355821.pbs-8",
+ "measured_pairs": 10753,
+ "observations": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+ "older_changes": false,
+ "outputs": {
+  "earlier.tsv": {
+   "rows": 32,
+   "sha256": "e91276e2f7edffd2efe4b2734425cd381963e35191c11c4143a412157960bf10"
+  },
+  "fixed_order.tsv": {
+   "rows": 22,
+   "sha256": "464ca528b6db2763ce246b4fdfbd53e0816f2375db5a276c31faaeae0ba539f8"
+  },
+  "matched.tsv": {
+   "rows": 2541,
+   "sha256": "eef8ac9dafd4f77313f033258139b80862a020aaf2bda8ad113c5986a8192cc2"
+  },
+  "networks.tsv": {
+   "rows": 12,
+   "sha256": "5af500c947573ce12333ca60007afbd1ac4a63b2fda5724efd8878a260c86764"
+  },
+  "preference.tsv": {
+   "rows": 96,
+   "sha256": "933b31e4d0d8bb089916ddaa0b3d3b6cec01995f88416d1cbd77b1af97392949"
+  },
+  "retrieval.tsv": {
+   "rows": 96,
+   "sha256": "fe106f54d6d27436f3f72473b17ec3884e3241585bfe4149843294f62e4e42db"
+  }
+ },
+ "present": 2117,
+ "production_changes": false,
+ "protected": 15874,
+ "release": "44c71f564dbb0ef7",
+ "reserved_open": false,
+ "settings": {
+  "burden": {
+   "assignment": "aligned",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "burden",
+   "net": {
+    "history": false,
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  },
+  "calendar": {
+   "assignment": "aligned",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "calendar",
+   "net": {
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  },
+  "historical": {
+   "assignment": "aligned",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2022,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "historical",
+   "net": {
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  },
+  "historical_off": {
+   "assignment": "none",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2022,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "historical_off",
+   "net": {
+    "bio": false,
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  },
+  "network": {
+   "assignment": "aligned",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "network",
+   "net": {
+    "identity": true,
+    "scope": "network"
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "network_held": {
+   "assignment": "aligned",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2022,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "network_held",
+   "net": {
+    "identity": true,
+    "scope": "network"
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "network_off": {
+   "assignment": "none",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "network_off",
+   "net": {
+    "bio": false,
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "network_shuffle": {
+   "assignment": "shuffle",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "network_shuffle",
+   "net": {
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "off": {
+   "assignment": "none",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "off",
+   "net": {
+    "bio": false,
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  },
+  "private": {
+   "assignment": "aligned",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "private",
+   "net": {
+    "identity": true,
+    "scope": "private"
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "private_held": {
+   "assignment": "aligned",
+   "batch": 544,
+   "epochs": 12,
+   "last": 2022,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.0015,
+   "name": "private_held",
+   "net": {
+    "identity": true,
+    "scope": "private"
+   },
+   "power": 0.74,
+   "seed": 72825
+  },
+  "swap": {
+   "assignment": "shuffle",
+   "batch": 608,
+   "epochs": 12,
+   "last": 2023,
+   "loss": [
+    0.22,
+    0.33,
+    0.63,
+    0.24,
+    0.68,
+    0.5,
+    0.022
+   ],
+   "lr": 0.00155,
+   "name": "swap",
+   "net": {
+    "identity": true
+   },
+   "power": 0.74,
+   "seed": 66916
+  }
+ },
+ "source": {
+  "clock_neural22.py": "89dc26a5b606af0a9b2e53ae32a79776a19d3e35a453b451511b85343cea565a",
+  "prospect_apply22.py": "a427cbc279e529ee8fc8dbbde64e6537e8e2bdbc2fe598d15245588e535c19f8",
+  "prospect_exchange22.cpp": "ee5a6e842b1c6c28b40e51f3accefb902abac6b668b80de7a39a8b12e48697f8",
+  "prospect_fit22.py": "39bd015198aa2c1ce72c45b665f98b177398008fe7ceb58a59ce8710743f6791",
+  "prospect_forecast22.py": "8e6c27426060e8f11ab699ab2eb450ebd084ba341f0648a6cada393c846f4b6d",
+  "prospect_operator22.py": "82abe0d89bf2ca0d404fa41d2d6490fd59df5b3291aae11b5bbed73e7837584d",
+  "receptor_scan22.cpp": "97cd3fc9cb9a98f94d940ab772ea225c900c94e3d096c3d6fd50b7ded989e8b9"
+ },
+ "structure": "Static 720-channel protein features and retrospectively reconciled historical observations.",
+ "study": "397814c6e0f88a881b3c54f855733c37dfc2a6385b16eaf9c705072566f8a304",
+ "targets": 2637,
+ "uncertainty": "Paired cluster intervals and 4096 chemical-group bootstrap resamples on stated retrieval and sign contrasts.",
+ "version": 17
+}

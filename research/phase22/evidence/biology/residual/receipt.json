@@ -1,0 +1,47 @@
+{
+  "a3_w3": "eligible later counts only",
+  "code": "289ec6799c06f97868a916a8c1cba48980daf9942ff66cebc879956fdc44e758",
+  "earlier_unchanged": 3533,
+  "issued": "42aaa9baf81a55248c7c607dbf5bb24e1b464bb7d117eb859a4f1f38f4cb5fa4",
+  "membership": "fixed",
+  "plan": "1db0c229c80fef329bb12a2d458e1cbf6240f0f210649538132ec7d4cf1715ff",
+  "raw_receipt_sha256": "c5a4d29301ca966e734a6b8c77592f3b20d8959bc5944fa5188d66893b7e0212",
+  "sealed": {
+    "inputs": {
+      "ind": "b642ad4429478fe1a93de3197ced3ad0b4daab3e20db053ff9845caeb9df318b",
+      "joint": "358245108df6a260000853a275e984bb760dbe8603dc38d23c66afb7321b3ca9"
+    },
+    "labels": false,
+    "plan": "1db0c229c80fef329bb12a2d458e1cbf6240f0f210649538132ec7d4cf1715ff",
+    "v12": "0f464aec13052f278c4b82b67582b22bf89ef44e7a2a2b27c5fb332a5292b90c"
+  },
+  "selection": "development",
+  "tables": {
+    "controls.tsv": {
+      "export": "947bec4baa7a0e1e3c06f2e82acfec3613e99e6b6081d7936dff91d8e1c386fb",
+      "original": "947bec4baa7a0e1e3c06f2e82acfec3613e99e6b6081d7936dff91d8e1c386fb",
+      "rows": 3492
+    },
+    "effects.tsv": {
+      "export": "87ef879ddf13a65826cc391eeb0ed24b4e9c1a6ded102d53868ed11c74f26bce",
+      "original": "87ef879ddf13a65826cc391eeb0ed24b4e9c1a6ded102d53868ed11c74f26bce",
+      "rows": 5832
+    },
+    "roles.tsv": {
+      "export": "1a688eedc71da3c77a9c6ffe550193710221726cf497c57c8658fe4cbb577fe6",
+      "original": "1a688eedc71da3c77a9c6ffe550193710221726cf497c57c8658fe4cbb577fe6",
+      "rows": 15552
+    },
+    "scores.tsv": {
+      "export": "a403b2eda591d5a29b7e1979071dcf0ef97c4d700a729a79be771c21042e7030",
+      "original": "a403b2eda591d5a29b7e1979071dcf0ef97c4d700a729a79be771c21042e7030",
+      "rows": 972
+    },
+    "subsets.tsv": {
+      "export": "baa94c9efa9f883ba3c303c8f2a504bb9f93063f76a7472268d30a74ad2ea8be",
+      "original": "baa94c9efa9f883ba3c303c8f2a504bb9f93063f76a7472268d30a74ad2ea8be",
+      "rows": 1400
+    }
+  },
+  "uses_independent_holdouts": false
+}
