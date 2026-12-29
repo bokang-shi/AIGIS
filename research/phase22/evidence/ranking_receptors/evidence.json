@@ -1,0 +1,252 @@
+{
+ "assays": {
+  "chemical": "37eb530ccb325d6aab90d28753e60a0a9a496559870ec921899f0864b588fd3a",
+  "common": "3efd05bbbdd5ec69beb447d3cd5732378c035ef3a1be4fd46568461214d540b3",
+  "conditional": "841d03929240e174ecb07cf2fed52a684a0738d3ac8c4474c6310bbfa4227953",
+  "documented": "1bae48c94dc0afd7eb8377a1d59f85c0f7fa59e0c72c9d8940c4c9bd320d25ee",
+  "documented_chemical": "592643fb67cd6de3e0a081e8f10d23686a0bcb091b62efbc431e3dacb2e9c105",
+  "pair": "6c3d637a5f05b3b96d4ad73fdc8cd6530867fd6a21056be1865a9792b557ebdd",
+  "paired": "23a8ea2c96ecc917ffd1fa0acdc489bc208c6459fd1858e07e104ce4b40f3779",
+  "reassigned": "44db615387e78e97c35c7d72e993378b67b08bca2192e0b929640fef43fbb530",
+  "transfer": "bc74cc52337f036f1a5e7f8176ba27e4e0b2785af9cf09970bafcefea869e35a"
+ },
+ "chemistry": "Nonempty Murcko core absent from the indicated historical pool. Whole excludes every chemical group with a failing query.",
+ "contacts": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "development": true,
+ "earlier_roles": 0,
+ "expanded": {
+  "configuration": {
+   "assignment": "full",
+   "batch": 736,
+   "epochs": 19,
+   "lr": 0.00155,
+   "name": "paired",
+   "net": {
+    "bits": true
+   },
+   "policy": "all",
+   "power": 0.72,
+   "priority": 0,
+   "scope": "disjoint",
+   "seed": 54072,
+   "weights": [
+    0.34,
+    0.51,
+    0.6,
+    0.26,
+    0.3,
+    0.21,
+    0.26
+   ]
+  },
+  "epoch": 19,
+  "output": "23a8ea2c96ecc917ffd1fa0acdc489bc208c6459fd1858e07e104ce4b40f3779",
+  "record": {
+   "assay": "edd43f61a86be88856471887d495434c1538ea86c20bce00e443b01059e3b21d",
+   "cp": "1d4378836b70ff06ed73848a5f4e57aebef25b2cdbcaefc11667fa6cf2c1d3ea",
+   "density": "7cef3a003baa5f86ee4784a752d8e2a593a92ef5cbf3d120d0aec3dbdab9324e",
+   "graph_omissions": 0,
+   "graphs": "54678eb3fe942ef4ee76bb3ef194fb2b32f39f4484fdaa800d5b451b8ce452d2",
+   "guard": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+   "n": 934782,
+   "policy": "all",
+   "quantified": 536198,
+   "receiver": "ffcb7fd3b8aaf378b08de3c4584d8d00af01462159df61cd77741c29dfdf2840",
+   "records": 1913005,
+   "scope": "disjoint",
+   "sources": [
+    {
+     "active": 453638,
+     "donors": 440759,
+     "weak": 237004
+    },
+    {
+     "active": 729341,
+     "donors": 494023,
+     "weak": 433499
+    }
+   ],
+   "train": "f89b153a24f3e7e4abfe40a3ce7267c86018155e169f5eae6c151810a199cce9",
+   "unsigned": 59523
+  },
+  "screen": {
+   "any": 0,
+   "direct_conn": 0,
+   "direct_fp": 0,
+   "groups": 934782,
+   "legacy_veto": 0,
+   "linked": 0,
+   "size": 1119925,
+   "unresolved": 0,
+   "unresolved_component": 0
+  },
+  "weights": "e6611ef9bae413e95a3577c287cea9626841809fd0ddaac8d1b6bb555f84745e"
+ },
+ "exposures": {
+  "broad": {
+   "groups": 766,
+   "historical": 1160212,
+   "index": "4558f29e91019716377b9fc455a6a1427b289c3df135e59a085649db854c91fb",
+   "known_overlap": 3105,
+   "nonempty": 18297,
+   "novel": 15192,
+   "whole": 10372
+  },
+  "combined": {
+   "groups": 773,
+   "historical": 1172539,
+   "index": "52ccc7b831960fa91efb8c1390fa67406c644856f4bb543673b7fbce75d25a9e",
+   "known_overlap": 3085,
+   "nonempty": 18297,
+   "novel": 15212,
+   "whole": 10463
+  },
+  "graph": {
+   "groups": 773,
+   "historical": 1119925,
+   "index": "ad1529f8319c5e9dc6b08573a1f2bd30fd310a95341bf077336cf1b65b7f0021",
+   "known_overlap": 3085,
+   "nonempty": 18297,
+   "novel": 15212,
+   "whole": 10463
+  },
+  "strict": {
+   "groups": 1145,
+   "historical": 52614,
+   "index": "2ec0e000bf8b56b687240fffcd5192b529efa9d191a5796f0ae3a256fb229d39",
+   "known_overlap": 891,
+   "nonempty": 18297,
+   "novel": 17406,
+   "whole": 14860
+  }
+ },
+ "inputs": {
+  "identity/eligibility.json": "dc9ce0204f8494b4bdb07a024f4f9bb36665c9768ab446ad74e68432d78977bd",
+  "opposition/delivered/strict/run.json": "0cfbe29dd0e145a5f28efb0c33a6d527033ac30e1b4651eb92fcd1633f64a4b5",
+  "retrospective/chemical/e19.json": "a21ea8d5beb428a964d8f7c09920b95106a7efea78190f30add22fe073f6d42a",
+  "retrospective/common/e19.json": "a55eea96c47e6256c2181bd6a6a3fa380c73a874c136978ca6ceb29152b23656",
+  "retrospective/conditional/e23.json": "588111df1f37b0a0743465a1b3409a141bdaa4313133380da63fd805486a3b39",
+  "retrospective/documented/e19.json": "0aff0cf174c94b0bec04c59d2741525b5b8b36c349e8c96d40c682b9c48aca0a",
+  "retrospective/documented_chemical/e19.json": "023caf0584ed179e201178b6539b7f28fd9cc9cdca4ab8775a732ae7823357f0",
+  "retrospective/inspection/expanded_audit.json": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+  "retrospective/paired/e19.json": "fcf2672189c6a0e4f75a4f900f9697e3344266a3c36c9b114735a679ed905aef",
+  "retrospective/reassigned/e19.json": "0b2f179ea89945fb86ce36ce8e8f99ef6f557f681347717bec690f29499432fb",
+  "retrospective/selectivity/assessment/comparators.json": "cfb23138b869112972380527e99630a3cdd34016a7b21fc40f654528446f2c6e",
+  "retrospective/selectivity/assessment/fixed_paired.json": "1cd4e4db0e5c0807cdd3acee6d6c15878b2bf0fb1d7a6c27d6ba7944da40442e",
+  "retrospective/selectivity/assessment/orientation_paired.json": "a5388049c28f4197cee7ded4d5d239689eedec593b01079455d9ee0c781ebf53",
+  "retrospective/selectivity/assessment/sensitivity.json": "617a4b4b08c0a08704d0b4844c4c17299bfba803fe9f624d06e273d65e99b7fa",
+  "retrospective/selectivity/assessment/series.json": "572a40c80d2c1567c406ca3643f627b5d0d610cf233ab801ae2166da2686fb47",
+  "retrospective/selectivity/chemical.json": "37eb530ccb325d6aab90d28753e60a0a9a496559870ec921899f0864b588fd3a",
+  "retrospective/selectivity/common.json": "3efd05bbbdd5ec69beb447d3cd5732378c035ef3a1be4fd46568461214d540b3",
+  "retrospective/selectivity/conditional.json": "841d03929240e174ecb07cf2fed52a684a0738d3ac8c4474c6310bbfa4227953",
+  "retrospective/selectivity/documented.json": "1bae48c94dc0afd7eb8377a1d59f85c0f7fa59e0c72c9d8940c4c9bd320d25ee",
+  "retrospective/selectivity/documented_chemical.json": "592643fb67cd6de3e0a081e8f10d23686a0bcb091b62efbc431e3dacb2e9c105",
+  "retrospective/selectivity/paired.json": "23a8ea2c96ecc917ffd1fa0acdc489bc208c6459fd1858e07e104ce4b40f3779",
+  "retrospective/selectivity/reassigned.json": "44db615387e78e97c35c7d72e993378b67b08bca2192e0b929640fef43fbb530",
+  "retrospective/selectivity/response.json": "6c3d637a5f05b3b96d4ad73fdc8cd6530867fd6a21056be1865a9792b557ebdd",
+  "retrospective/selectivity/transfer.json": "bc74cc52337f036f1a5e7f8176ba27e4e0b2785af9cf09970bafcefea869e35a",
+  "retrospective/transfer/e19.json": "da771319ef515a04a1e977044edb466278db3070708b4f70fd8d855e0c014aa6"
+ },
+ "masks": {
+  "broad": "f71e4636c891ab635ff7af382509585649c481e0d32bb2aefa1990e6af3d9833",
+  "broad_whole": "9ab3d40bc7679a8ce3d53d9c1525e50601ed7aa6644d22e05d319d2d33bc2ae1",
+  "combined": "d690a13e9aa4440bf36ff01e226738cad51f3b514c726f88f528c11e4e7717cb",
+  "combined_whole": "adef25a127723cdf249b3c40884b6975b424e4603c6ebfa7c0d8e19fe18fb18e",
+  "graph": "d690a13e9aa4440bf36ff01e226738cad51f3b514c726f88f528c11e4e7717cb",
+  "graph_whole": "adef25a127723cdf249b3c40884b6975b424e4603c6ebfa7c0d8e19fe18fb18e",
+  "strict": "de919666bfe7bcbfbe9d323fb603e80615d83f43c8cfc5ff9395a34d10abde7c",
+  "strict_whole": "2ecab415e1b95123bad58f9252202ab886d4e49d93c5fb64b4d96aba7d982534"
+ },
+ "measured": "ffafe95793412fce4da92062fcd32b83dc06148cea2b6998dbc0a152c3ed6e74",
+ "older_changes": false,
+ "outputs": {
+  "contrasts.tsv": {
+   "rows": 187,
+   "sha256": "321a10e56ee7d68fabf41eefb0e1b563bdffead3886b239458b63eedc4d82c0a"
+  },
+  "receptors.tsv": {
+   "rows": 88,
+   "sha256": "d40c8ca347f25a6f29cd0d14914a85f0d8f76e3b58766967dd617027942e1adc"
+  },
+  "reversals.tsv": {
+   "rows": 192,
+   "sha256": "f3188aed6777db35719b42f366bd7b655c4b5731c3cce027527a94bab4d82c39"
+  },
+  "scaffolds.tsv": {
+   "rows": 12,
+   "sha256": "09d7a4c813440b0300c6aa3999c45c3d0eb709c1d568ede170291e880382faca"
+  },
+  "selectivity.tsv": {
+   "rows": 446,
+   "sha256": "3d5568a1fc852ef4ac75a4e07f9da271cfabab46d5ff83c533632bd44c4c6f7b"
+  },
+  "training.tsv": {
+   "rows": 8,
+   "sha256": "4db3b693bea34efa60e882fca1b71b8d85d6c21b712cce4b498d1ef780db073a"
+  }
+ },
+ "polarity": "Effects are the reference minus the indicated score. The reference is expanded paired e19 unless the contrasts table supplies a different reference.",
+ "production_changes": false,
+ "protected": 15874,
+ "reserved_open": false,
+ "selection": "All contrasts are exploratory on open development measurements. No access to evaluation outcomes in the historical training bank.",
+ "source": {
+  "extended_blindread22.py": "d1f03da6397f699f652e88874fb7cbe268287fffedf7b91cfdb21d5b98cbc094",
+  "extended_firewall22.py": "fb57aeb1ad46bd2dc23ed5bbe6cd2930e17fd6a7e4a62b9133d5bb943fd196e2",
+  "extended_fit22.py": "0344cf852d40621b5517914d246af6ca9292482381852807453e3d966d2eb963",
+  "extended_replay22.py": "4608bb5e5d7096867bacb06e8652a90c6feacaf4cd9bf8e30fd2b7d6b63f05a4",
+  "extended_response22.py": "ada4b5be5d8c1a6ec63d8926a85f13ed27c9fd2caa342fb9533019a15ad985b4",
+  "opposition22.py": "98babd10d89d47b40a81c31f74abba9fa8b1a6dcea93c6e4f3da5a3e6d5c86be",
+  "opposition_fit22.py": "6807305124d8c4b76371b5a7a2a54496a10f7ba5cb11059f31f7c4922daf46d4",
+  "portable/signed_tail22.py": "85660230bcd1787b29cdaeed35ada016bee869d48761284bbfe3f7638d5983b0",
+  "proof22.py": "e0c9fb4c34e8f5d9282d40b9e178ef9943b5eb263604c1cdc2ec03474b929910",
+  "receptor_polarity22.py": "4d9d60eeb69d2a60c7d2587dead729d90dd33635ac54ae361df49caa2d943b3b",
+  "reversal_joint22.py": "c8d2d7bb709e6197e62c2225dade807889abd8cbc5093b2ecb26cea1ce83c9b6",
+  "specific_match22.py": "f2bb02edb9f77e034f6744631e655839773ce1cbd5326bb0131b112d761bb9c3",
+  "specific_series22.py": "19095646e2414efb8c6ec15c25f3e09362728304b366b8349e8867822dc69a2a",
+  "specific_subset22.py": "74ebf8626b43f45087c091cfe9ea52116bb83b45df89bad4b429f2134d83bd93"
+ },
+ "strict": {
+  "configuration": {
+   "architecture": {
+    "rate": 0.32,
+    "size": 256,
+    "width": 768
+   },
+   "batch": 1024,
+   "bio": "aligned",
+   "dose": 4.0,
+   "epochs": 64,
+   "lr": 0.0019,
+   "name": "strict",
+   "potency": 0.85,
+   "prior": 0.45,
+   "seed": 80341,
+   "sign": 0.15
+  },
+  "epoch": 12,
+  "output": "6c3d637a5f05b3b96d4ad73fdc8cd6530867fd6a21056be1865a9792b557ebdd",
+  "record": {
+   "comparable": 129402,
+   "identities": 52614,
+   "identity": "71f1bce2d5aabb5a1ab5ea34ca1130b11502145593d625871062321be8a529dd",
+   "omit": null,
+   "pairs": 618822,
+   "protocol": 486506,
+   "records": "52e0584148f5452636b7f27d2bdb330fef2aa2d1057bc7e6d66fac12f8d4bb04",
+   "validation": false
+  },
+  "screen": {
+   "addresses": 15,
+   "excluded_identities": 13,
+   "historical_identities": 440770,
+   "history": 690658,
+   "mask": "88140a2e7e0c5200e79844989a67206d0bbda5e752d9b5e248cb6131a270c430",
+   "removed": 247,
+   "removed_positive": 23
+  },
+  "weights": "e5366d4025d9e4a74488016e51ae9403e20fae8e25ebd448ad6351aac1f7eca5"
+ },
+ "study": "c951ada49a657b4d9c2dbebf773bfabecb9d9fe9f625caa7d2f085c1a767e907",
+ "version": 20
+}

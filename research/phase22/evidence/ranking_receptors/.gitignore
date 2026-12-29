@@ -1,0 +1,7 @@
+# Only explicitly documented aggregates.
+!/contrasts.tsv
+!/receptors.tsv
+!/reversals.tsv
+!/scaffolds.tsv
+!/selectivity.tsv
+!/training.tsv
