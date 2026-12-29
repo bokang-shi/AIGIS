@@ -1,0 +1,5 @@
+# Only explicitly documented aggregates.
+!/arms.tsv
+!/bins.tsv
+!/paired.tsv
+!/summary.tsv

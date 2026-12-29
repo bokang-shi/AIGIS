@@ -1,0 +1,31 @@
+{
+  "programs": {
+    "choice/CROSSASSAY.md": "11219b8d42efe29ad32c1face039d71bef931e5695c2472bef1027ce721b3d74",
+    "choice/classifier22.py": "2a7665dd6c987bc8cf581892f651161023ed7a3f5a0cd2d21fd5675f565c4fe0",
+    "choice/compass_read22.py": "d2d810372cc363f1d285422f2ec9dca8bdf996d0807f074a0bb3cb4fcee3e3a0",
+    "choice/crossassay22.py": "6fae9696ced1e01ddc3e935cc1b2dab16dd3dd8c8dcc194f9631162e5a7bebac",
+    "choice/latent22.py": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+    "choice/latent_issue22.py": "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be",
+    "choice/opposed22.py": "2a1a972fd1c96b444c5afb1953a8c0ad15b5752b9a9ff356beb95726d5dd616d",
+    "choice/review19.py": "beed00b6c302839d97100d12fef633c2f183dbb51c328cf5b1873baec674272b",
+    "choice/six19.py": "5f851fd175c4bfca34764f9b13f1bdcb2747746a5590ac5a99bf77952741735b",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "hCrossAssay": {
+      "args": [
+        "hCrossAssay"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 45,
+      "program": "420b6731ad03b10a",
+      "script": "choice/crossassay22.py",
+      "wall": "00:44:00"
+    }
+  },
+  "reuse": {}
+}
