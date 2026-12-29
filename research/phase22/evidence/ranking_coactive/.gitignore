@@ -1,0 +1,6 @@
+# Only explicitly documented aggregates.
+!/comparison.tsv
+!/fit.tsv
+!/policy.tsv
+!/reference.tsv
+!/selection.tsv
