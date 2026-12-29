@@ -245,6 +245,97 @@ class Release(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     session.Session(cpu)
 
+    def test_agreement_inventory_keeps_the_original_installation_separate(self):
+        data = installation.index("experimental.json", installation.AGREEMENT_ASSETS)
+        self.assertEqual(len(data["files"]), 24)
+        self.assertEqual(data["rounds"], 165)
+        self.assertEqual(data["configuration"], "negative__fusion")
+        self.assertEqual(installation.file_sha(installation.HERE / "experimental.py"),
+                         installation.AGREEMENT_SOURCE)
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            original = installation.Installation.at_home(home)
+            trial = installation.Installation.at_home(home, established="agreement")
+            self.assertEqual(original.established, "kernel")
+            self.assertNotIn("XXII", original.roots)
+            self.assertEqual(trial.groups, ("established", "kernel", "agreement"))
+            self.assertEqual(Path(trial.roots["XXII"]), home.resolve() / installation.AGREEMENT_ROOT)
+            with self.assertRaises(ValueError):
+                installation.Installation(original.roots, established="agreement")
+            with self.assertRaises(ValueError):
+                installation.Installation(trial.roots, established="kernel")
+            for path in data["files"]:
+                self.assertTrue(trial.path("XXII/" + path).is_relative_to(Path(trial.roots["XXII"])))
+            with local_client(trial) as call:
+                self.assertEqual(checked_json(call("/api/status")[2])["established_model"], "agreement")
+                invalid = dict(samples()["single"], established_model="kernel")
+                self.assertEqual(call("/api/jobs", invalid)[0], 400)
+
+    def test_agreement_changes_only_the_selected_ensemble_instance(self):
+        from types import SimpleNamespace
+        try:
+            import numpy as np
+            from aigis.release import experimental
+        except ModuleNotFoundError as error:
+            self.skipTest(str(error))
+
+        class Unit:
+            def current_iteration(self):
+                return 180
+
+            def num_feature(self):
+                return 213
+
+            def predict(self, x, **kwargs):
+                return np.full(len(x), .5, dtype="f8")
+
+        initial, other = Unit(), Unit()
+        molecular = SimpleNamespace(members={0: ("frequency", {"assigned": initial, "other": other})})
+        chooser = SimpleNamespace(models={0: {"reports": initial, "other": other}})
+        with tempfile.TemporaryDirectory() as home, patch.object(experimental, "_read", return_value=Unit()):
+            changed = experimental.molecular(molecular, Path(home))
+            new = experimental.contacts(chooser, Path(home))
+        self.assertIs(molecular.members[0][1]["assigned"], initial)
+        self.assertIs(chooser.models[0]["reports"], initial)
+        self.assertIsNot(changed.members[0][1]["assigned"], initial)
+        self.assertIsNot(new.models[0]["reports"], initial)
+        self.assertIs(new.models[0]["other"], other)
+        self.assertIs(changed.members[0][1]["other"], other)
+        fields = np.ones((2, 213), dtype="f4")
+        head = changed.members[0][1]["assigned"]
+        q = np.float32(1 / (1 + np.exp(-.5)))
+        logit = lambda v: np.log(v) - np.log1p(-v)
+        a = .65 * .5 + .35 * logit(q * q) - 1.3 * q
+        b = logit((2 * q * q + q) / 3)
+        expected = .5 * (a + b) + .21 * np.log(q)
+        np.testing.assert_allclose(head.predict(fields, num_threads=1, raw_score=True), expected, atol=1.e-6)
+        trust = new.models[0]["reports"].predict(fields[:, :96], num_threads=1)
+        np.testing.assert_allclose(trust, .5 * (.45 + .55 * .5), atol=1.e-6)
+        with self.assertRaises(ValueError):
+            head.predict(fields[:, :212], num_threads=1, raw_score=True)
+        with self.assertRaises(ValueError):
+            new.models[0]["reports"].predict(fields[:, :95], num_threads=1)
+
+    def test_agreement_examples_preserve_the_underlying_inputs(self):
+        base = Path(__file__).resolve().parents[1] / "examples/research"
+        if not base.is_dir():
+            self.skipTest("Examples live in the source distribution.")
+        evidence = checked_json((base / "agreement/verification.json").read_bytes())["examples"]
+        self.assertEqual(set(evidence), {"single", "library", "selective-response"})
+        for name, proof in evidence.items():
+            ref = base / "agreement" / name
+            request = contracts.read_request(base / (name + ".json"))[1]
+            contracts.verify(ref, request)
+            self.assertEqual(installation.file_sha(ref / "complete.json"), proof["receipt_sha256"])
+            candidate = checked_json((ref / "predictions.json").read_bytes())
+            base_result = checked_json((base / "outputs" / name / "predictions.json").read_bytes())
+            self.assertEqual(candidate["status"], base_result["status"])
+            self.assertEqual(candidate["request_sha256"], base_result["request_sha256"])
+            self.assertEqual(candidate["provenance"]["procedure"], "candidate-agreement")
+            self.assertEqual(candidate["provenance"]["agreement_source"], installation.AGREEMENT_SOURCE)
+            self.assertEqual(candidate["provenance"]["agreement_weights"], installation.AGREEMENT_ASSETS)
+            self.assertTrue(all(row["applied"].startswith("agreement_") for row in candidate["results"]))
+
     def test_historical_bounds(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "sample.json"

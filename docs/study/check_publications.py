@@ -1,0 +1,103 @@
+"""Check the finished, public study set. Requires pypdf, with no AIGIS installation."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+from pathlib import Path
+
+from pypdf import PdfReader
+
+from check_examples import match
+from observed import LIBRARY, REVIEWED, SELECTIVE, SINGLE
+
+GUIDE = 'AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
+REFERENCE = 'AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf'
+
+
+def verify_pdf(filename: Path, title: str, complete: bool):
+    pdf = PdfReader(filename, strict=True)
+    match(pdf.metadata.title == 'AIGIS v1.0 — ' + title, filename.name)
+    targets = {page.indirect_reference.idnum for page in pdf.pages}
+    pages = []
+    count = len(pdf.pages)
+    links = 0
+    font_types = set()
+    for number, page in enumerate(pdf.pages, 1):
+        tag = f'{filename.name} page {number}'
+        match(
+            abs(float(page.mediabox.width) - 595.276) < 0.01 and abs(float(page.mediabox.height) - 841.89) < 0.01, tag
+        )
+        words = ' '.join(page.extract_text().split())
+        pages.append(words)
+        if number > 1 or not complete:
+            match(len(words) > 200 and f'{number:02} / {count}' in words, tag + ' pagination')
+        notices = set()
+        for ref in page.get('/Annots', []):
+            link = ref.get_object()
+            match(link.get('/Subtype') == '/Link' and '/A' not in link, tag + ' link')
+            match(link['/Dest'][0].idnum in targets, tag + ' destination')
+            notices.add(link.get('/Contents'))
+            links += 1
+        if complete and number > 1:
+            match({'Contents', 'Study plan', 'Map', 'Glossary'} <= notices, tag + ' navigation')
+        if not complete:
+            match({'Map', 'Modes', 'Commands', 'Evidence'} <= notices, tag + ' quick links')
+        for font in page['/Resources']['/Font'].values():
+            obj = font.get_object()
+            match('/FontFile2' in obj['/FontDescriptor'] and '/ToUnicode' in obj, tag + ' embedded font')
+            font_types.add(str(obj['/BaseFont']).split('+')[-1])
+    match({'Carlito-Regular', 'Carlito-Bold', 'Cousine-Regular', 'DejaVuSans'} <= font_types, 'font set')
+    full = ' '.join(pages)
+    for phrase in (
+        'Independent Prediction',
+        'Joint Prediction',
+        '2,117',
+        '20,429',
+        '2,607',
+        'aigis-research',
+        'aigis-historical',
+        'MAP@10',
+        'Q9Y5N1',
+        'Q15858',
+        'O76039',
+        'response_margin',
+    ):
+        match(phrase in full, filename.name + ' missing ' + phrase)
+    match(
+        not re.search(
+            r'(?i)[a-z]:[\\/](?:users|windows)[\\/]|/rds/|\.pbs-\d|@imperial\.|BEGIN (?:[A-Z]+ )?PRIVATE KEY|\ufffd',
+            full,
+        ),
+        'unexpected local, private or malformed text',
+    )
+    if complete:
+        for heading in (
+            'Calculate similarity from real bits',
+            'How Agreement can reverse a decision',
+            'Many requests, one model in memory',
+            'How to read a competitive scoreboard',
+            'Where the numbers come from',
+            'Eight questions for the whiteboard',
+        ):
+            match(sum(heading in row for row in pages) == 1, 'study page ' + heading)
+        for label, rows in [
+            ('Independent', SINGLE),
+            ('Joint', LIBRARY),
+            ('Selective', SELECTIVE),
+            ('Reviewed', REVIEWED),
+        ]:
+            match(any(all(row[0] in text for row in rows) for text in pages), label + ' observations')
+    else:
+        match(count == 8, 'Unexpected reference page count')
+    digest = hashlib.sha256(filename.read_bytes()).hexdigest()
+    print(filename.name, count, 'pages,', links, 'internal links, SHA-256', digest)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', nargs='?', type=Path, default=Path(__file__).resolve().parent)
+    out = parser.parse_args().folder
+    verify_pdf(out / GUIDE, "Manager Cat's Complete Technical and Workflow Guide", True)
+    verify_pdf(out / REFERENCE, 'Architecture and Workflow Reference', False)

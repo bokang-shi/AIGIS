@@ -30,3 +30,7 @@ recursive-include examples/research/outputs status.tsv targets.tsv
 include docs/release-verification.json
 
 include PRE_PROTEOME.md
+recursive-include examples/research/agreement status.tsv targets.tsv
+
+recursive-include docs/study *.pdf *.py LICENSE_DEJAVU
+recursive-include research/phase22/evidence *.tsv

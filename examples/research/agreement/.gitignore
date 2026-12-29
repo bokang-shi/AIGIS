@@ -1,0 +1,7 @@
+# Restrict the exception to verified public example tables.
+!/single/targets.tsv
+!/single/status.tsv
+!/library/targets.tsv
+!/library/status.tsv
+!/selective-response/targets.tsv
+!/selective-response/status.tsv

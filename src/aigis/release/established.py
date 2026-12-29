@@ -19,7 +19,7 @@ from research.phase20.joint import check
 from research.phase20.selective_kernel import DEPTH, PREFIX, adjust
 from research.phase20.selectivity import KERNEL, Neighbours
 
-from .installation import AXIS, Installation
+from .installation import AGREEMENT_ASSETS, AGREEMENT_SOURCE, AXIS, Installation
 
 
 class _Search:
@@ -72,6 +72,10 @@ class Models:
         with threadpool_limits(1, user_api="blas"):
             self.library = app.Library(self.root, threads=self.threads) if joint else None
             if self.library is not None:
+                if installation.established == "agreement":
+                    from . import experimental
+                    self.library.chooser = experimental.contacts(
+                        self.library.chooser, Path(installation.roots["XXII"]))
                 self.molecule = self.library.molecule
             else:
                 bundle = app.bundle(self.root, app.DIRECT, app.FORECAST)
@@ -81,7 +85,11 @@ class Models:
 
     @cached_property
     def primary(self):
-        return candidate.new_calibrator(candidate.kernel_paths(self.root), self.threads, True)
+        primary = candidate.new_calibrator(candidate.kernel_paths(self.root), self.threads, True)
+        if self.installation.established == "agreement":
+            from . import experimental
+            primary = experimental.molecular(primary, Path(self.installation.roots["XXII"]))
+        return primary
 
     @cached_property
     def secondary(self):
@@ -190,11 +198,22 @@ def predict(request, installation: Installation, scorer=None, *, models=None) ->
                  training_screen=candidate.TRAINING, relay=candidate.CALIBRATED_RELAY if joint else None)
     if average:
         stamp.update(projection=candidate.CALIBRATOR, combination=candidate.COMBINATION)
+    agreement = installation.established == "agreement"
+    if agreement:
+        stamp.update(procedure="candidate-agreement", agreement_source=AGREEMENT_SOURCE,
+                     agreement_weights=AGREEMENT_ASSETS, conflict_discount=joint)
     if request.objective == "selective":
         stamp.update(search=dict(kernel=KERNEL, protected=PREFIX, contenders=DEPTH))
     result = direct.deliver_rows(request, packet.positions, orders, names, stamp, scorer)
     for row, extra, items in zip(result["results"], rows, targets, strict=True):
         row["evidence"].update(extra)
+        if agreement:
+            route = "agreement_relay" if joint and voters > 1 else "agreement_molecular"
+            if request.objective == "selective":
+                route += "_selective"
+            row["applied"] = route
+            for item in row["targets"]:
+                item["evidence"]["ordering"] = route
         for target, (scores, reason) in zip(row["targets"], items, strict=True):
             target.update(scores)
             target["evidence"].update(reason)

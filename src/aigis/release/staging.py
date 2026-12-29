@@ -191,6 +191,7 @@ class Staging:
             axes.append("reviewed")
         return dict(release=__version__, architecture="1.0", research=True,
                     prepared_only=d is None, available=axes, warm=self.warm,
+                    established_model=d.established if d else None,
                     response=bool(d and d.response), max_queries=MAX_QUERIES,
                     retention_seconds=LIFETIME, scores=EVIDENCE,
                     profiles=[dict(coverage=c, mode=m, objective=o) for c, m, o in PROFILES

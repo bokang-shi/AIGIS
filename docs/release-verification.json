@@ -1,4 +1,368 @@
 {
+  "agreement": {
+    "attempted": 4,
+    "audit": {
+      "added": 23481724,
+      "bytes": 4573858261,
+      "files": 299,
+      "inventory_sha256": "6b1faf553f6a0dbfea0f3acdc421b5864c4bfe1e480275166cd818ebf6fa4883",
+      "source": "ca943e0d1f726529b1026265810acf8375c85750fac9c10567eeb43e468dce24",
+      "weights": "186def8c1be32d72913d58ac23146363507bd000a3d5ec1e6eb7c21b0ae4bb03"
+    },
+    "changes": {
+      "independent": {
+        "altered_positions": 34,
+        "changed_leaders": 0,
+        "new_pairs": 7
+      },
+      "independent_selective": {
+        "altered_positions": 34,
+        "changed_leaders": 0,
+        "new_pairs": 8
+      },
+      "joint_selective": {
+        "altered_positions": 30,
+        "changed_leaders": 0,
+        "new_pairs": 8
+      },
+      "library": {
+        "altered_positions": 22,
+        "changed_leaders": 0,
+        "new_pairs": 8
+      },
+      "single": {
+        "altered_positions": 6,
+        "changed_leaders": 0,
+        "new_pairs": 1
+      }
+    },
+    "checks": {
+      "alias_voters": true,
+      "cold_joint": true,
+      "cold_single": true,
+      "duplicate_copy": true,
+      "duplicate_original": true,
+      "first_three_independent": true,
+      "first_three_joint": true,
+      "fresh_cohort": true,
+      "molecular_recalibrated": true,
+      "one_molecule": true,
+      "one_voter_reverts": true,
+      "overlap_withheld": true,
+      "response_available": true,
+      "response_order": true,
+      "retrieval_unchanged": true,
+      "shuffled": true,
+      "warm_http": true
+    },
+    "passed": 4,
+    "private_report_sha256": "38043a439ad95c7c545d87a15f512ae2744e5d2d3a369920815cc5e63bbb9788",
+    "replay": {
+      "disagreements_independent": 0,
+      "disagreements_joint": 0,
+      "independent": [
+        "origin",
+        "fusion"
+      ],
+      "joint": [
+        "main__origin",
+        "negative__fusion"
+      ],
+      "layouts": [
+        "official",
+        "hash512",
+        "hash96",
+        "near96",
+        "spread96"
+      ],
+      "metrics_sha256": "09ad008ba11d60c4a8dfcd58513c4750ef52157ffffb6ce06c855ebafe9ae354",
+      "omission_checks_sha256": [
+        "823feafce4624c9229ca8ff285a6b464189554fae753d88cd6d49d7254cfd974",
+        "f5aa00b0203e8ec76055dfb7f8cf7ab51bf181d7bcd5082d0a5d75040b9f7f4d",
+        "a13850278194553436e202f9a9546fe212595ed84beeac021bf68a7849cd23fe",
+        "da4268dc4178a5928140e97366f315277f2310fbed425305cedb8a987ff5f43d"
+      ],
+      "omissions": 4,
+      "ordering_reference_sha256": "bcef837f9fbbc9412f9f60854b1cf5ec71516012e830460a03a618f03badf800",
+      "paired_sha256": "a5148d0fb804d9619b2b1555c632559b30be07c2fb721bcb2c4abbc947c9b7b1"
+    },
+    "requests": 30,
+    "scope": "Raw-input tests include seven unchanged kernel controls, an additional six-molecule cohort and separate cold, warm and authenticated HTTP Agreement requests.",
+    "tests": {
+      "baseline": {
+        "cpu_seconds": 199.08,
+        "details": [
+          {
+            "folder": "0001",
+            "hash": "9d96c17ab24bfdc2f7c35099cf6fa1f19f409c61600d06bc678e20810b9fd99e",
+            "issued": 1,
+            "name": "single",
+            "seconds": 48.493,
+            "voters": null
+          },
+          {
+            "folder": "0002",
+            "hash": "e50a807c9d88186ebcb51d254d725e59c05113b251a20a1e028a723d37968ab8",
+            "issued": 6,
+            "name": "library",
+            "seconds": 8.633,
+            "voters": 6
+          },
+          {
+            "folder": "0003",
+            "hash": "4a58ef4bba977147a115ee180d149d9f6f3231b222c84e44ebd630a4fc994c0e",
+            "issued": 6,
+            "name": "independent",
+            "seconds": 8.729,
+            "voters": null
+          },
+          {
+            "folder": "0004",
+            "hash": "4ccd3425265b64e2f20022d42514df8ba7ccaad450250f90f02a3187ba405fc9",
+            "issued": 6,
+            "name": "joint_selective",
+            "seconds": 9.802,
+            "voters": 6
+          },
+          {
+            "folder": "0005",
+            "hash": "4eb9130d172f11ae0a86911f5379a32bb21900adf2cac0f32db9d257e2377923",
+            "issued": 6,
+            "name": "independent_selective",
+            "seconds": 9.675,
+            "voters": null
+          },
+          {
+            "folder": "0006",
+            "hash": "fe61cd3fe0ea1867bd493a97941eef55d9b6983f1afdf04342ddd9086855eb80",
+            "issued": 1,
+            "name": "blocked",
+            "seconds": 7.429,
+            "voters": 1
+          },
+          {
+            "folder": "0007",
+            "hash": "7ce36b85ab263c9012a8a9331d05c353a52b4429897020ce440282850309500b",
+            "issued": 8,
+            "name": "duplicates",
+            "seconds": 9.309,
+            "voters": 6
+          }
+        ],
+        "max_process_kib": 2844192,
+        "ok": true,
+        "seconds": 103.356
+      },
+      "batch": {
+        "cpu_seconds": 326.667,
+        "details": [
+          {
+            "folder": "0001",
+            "hash": "99d4e0bc5e2ac733878fe50bc60e62ad6617e1a34103b01a25114f5c5761d089",
+            "issued": 1,
+            "name": "single",
+            "seconds": 50.41,
+            "voters": null
+          },
+          {
+            "folder": "0002",
+            "hash": "205b7d9cedcf50707c371b573e62646d6b55971dd8cd367d755e8a937c0a718f",
+            "issued": 6,
+            "name": "library",
+            "seconds": 8.121,
+            "voters": 6
+          },
+          {
+            "folder": "0003",
+            "hash": "49388e7e465cf0e89eba7af85975986c74e794111e7f75bc3fc109fe73e8a802",
+            "issued": 6,
+            "name": "independent",
+            "seconds": 8.864,
+            "voters": null
+          },
+          {
+            "folder": "0004",
+            "hash": "623ad1317d8c3e801b544e0dab86a15210374bd5e2d8e18eff934e01ec22f2f1",
+            "issued": 6,
+            "name": "joint_selective",
+            "seconds": 9.662,
+            "voters": 6
+          },
+          {
+            "folder": "0005",
+            "hash": "9ab600e28b0b8c23aa351b4640f0a271df517bc725b94ae7795e2f330140ddcf",
+            "issued": 6,
+            "name": "independent_selective",
+            "seconds": 10.539,
+            "voters": null
+          },
+          {
+            "folder": "0006",
+            "hash": "4ef13fcfb86e2907aba5f357353c1ead9fea431c08bfe770090fc1b77b57a4df",
+            "issued": 8,
+            "name": "duplicates",
+            "seconds": 10.82,
+            "voters": 6
+          },
+          {
+            "folder": "0007",
+            "hash": "f3e024261e6757141c30c0cb9a5e41f7ee6599e1dc2de84c21b7174ec8f921ac",
+            "issued": 6,
+            "name": "shuffled",
+            "seconds": 9.606,
+            "voters": 6
+          },
+          {
+            "folder": "0008",
+            "hash": "085bca7ebeba0fae371e306b1a842a842ad375f29334a105ad677545403016bd",
+            "issued": 1,
+            "name": "blocked",
+            "seconds": 7.262,
+            "voters": 1
+          },
+          {
+            "folder": "0009",
+            "hash": "93deb90995c80f97de1d3f457af5a943769ab5148297a88732b9a5733edfcb9d",
+            "issued": 0,
+            "name": "withheld",
+            "seconds": 0.03,
+            "voters": null
+          },
+          {
+            "folder": "0010",
+            "hash": "51edfe998b79faedfe55dd02aef26ff8132fb3831f910c0f4b28721beb5a2d08",
+            "issued": 6,
+            "name": "fresh",
+            "seconds": 9.307,
+            "voters": 6
+          },
+          {
+            "folder": "0011",
+            "hash": "ed3546c70c78c97eaf2e24e243086864b1268f43cfd260b425e4f1a8ce6ca7bb",
+            "issued": 6,
+            "name": "fresh_solo",
+            "seconds": 9.246,
+            "voters": null
+          },
+          {
+            "folder": "0012",
+            "hash": "205b7d9cedcf50707c371b573e62646d6b55971dd8cd367d755e8a937c0a718f",
+            "issued": 6,
+            "name": "library",
+            "seconds": 9.247,
+            "voters": 6
+          },
+          {
+            "folder": "0013",
+            "hash": "99d4e0bc5e2ac733878fe50bc60e62ad6617e1a34103b01a25114f5c5761d089",
+            "issued": 1,
+            "name": "single",
+            "seconds": 6.646,
+            "voters": null
+          }
+        ],
+        "max_process_kib": 2858400,
+        "ok": true,
+        "seconds": 151.032
+      },
+      "cold": {
+        "details": [
+          {
+            "folder": "0001",
+            "hash": "99d4e0bc5e2ac733878fe50bc60e62ad6617e1a34103b01a25114f5c5761d089",
+            "issued": 1,
+            "max_process_kib": 2591640,
+            "name": "single",
+            "seconds": 51.738,
+            "voters": null
+          },
+          {
+            "folder": "0002",
+            "hash": "205b7d9cedcf50707c371b573e62646d6b55971dd8cd367d755e8a937c0a718f",
+            "issued": 6,
+            "max_process_kib": 2599804,
+            "name": "library",
+            "seconds": 53.132,
+            "voters": 6
+          },
+          {
+            "folder": "0003",
+            "hash": "20a8c1b289f0086e4ff24da0ad45abee1cac09c6a186a49905788327ac42e7f7",
+            "issued": 6,
+            "max_process_kib": 2852040,
+            "name": "response",
+            "seconds": 61.612,
+            "voters": 6
+          }
+        ],
+        "ok": true
+      },
+      "web": {
+        "details": [
+          {
+            "folder": "0001",
+            "hash": "205b7d9cedcf50707c371b573e62646d6b55971dd8cd367d755e8a937c0a718f",
+            "issued": 6,
+            "name": "library",
+            "seconds": 43.36,
+            "voters": 6
+          },
+          {
+            "folder": "0002",
+            "hash": "99d4e0bc5e2ac733878fe50bc60e62ad6617e1a34103b01a25114f5c5761d089",
+            "issued": 1,
+            "name": "single",
+            "seconds": 7.545,
+            "voters": null
+          },
+          {
+            "folder": "0003",
+            "hash": "623ad1317d8c3e801b544e0dab86a15210374bd5e2d8e18eff934e01ec22f2f1",
+            "issued": 6,
+            "name": "joint_selective",
+            "seconds": 9.955,
+            "voters": 6
+          },
+          {
+            "folder": "0004",
+            "hash": "9ab600e28b0b8c23aa351b4640f0a271df517bc725b94ae7795e2f330140ddcf",
+            "issued": 6,
+            "name": "independent_selective",
+            "seconds": 8.454,
+            "voters": null
+          },
+          {
+            "folder": "0005",
+            "hash": "085bca7ebeba0fae371e306b1a842a842ad375f29334a105ad677545403016bd",
+            "issued": 1,
+            "name": "blocked",
+            "seconds": 6.637,
+            "voters": 1
+          },
+          {
+            "folder": "0006",
+            "hash": "4ef13fcfb86e2907aba5f357353c1ead9fea431c08bfe770090fc1b77b57a4df",
+            "issued": 8,
+            "name": "duplicates",
+            "seconds": 10.56,
+            "voters": 6
+          },
+          {
+            "folder": "0007",
+            "hash": "205b7d9cedcf50707c371b573e62646d6b55971dd8cd367d755e8a937c0a718f",
+            "issued": 6,
+            "name": "library",
+            "seconds": 9.049,
+            "voters": 6
+          }
+        ],
+        "ok": true
+      }
+    },
+    "threads": 5,
+    "wheel": "33a5d7d5cdbd9cdfdbd911e6a6d97bdd261df76c276c060484974c309b94e136",
+    "workers": 4
+  },
   "allocation": "Five CPU threads per ordinary worker, up to four parallel workers. Historical H used 16 CPU threads.",
   "architecture": "1.0",
   "assets_sha256": "f785d14397e20d67d96d5cf5aad9c8b55264fad2fb666c27d3b97a91d52eae33",

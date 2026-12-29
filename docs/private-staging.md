@@ -46,7 +46,7 @@ Use the exact loopback origin, the `Authorization: Bearer …` header for every 
 | `GET /api/jobs/{id}` | None | `state` and currently available `downloads` |
 | `GET /api/jobs/{id}/{filename}` | None | One of the four verified files, after completion |
 
-A request contains exactly `mode`, `coverage`, `objective`, `response` and `queries`. The maximum is 512 rows, 1,024 characters per SMILES and 1 MiB for the encoded request. Each row has `query_id` and `smiles`. The operator chooses all executables, model paths, thread limits and checkpoints. The API accepts no uploaded code, arbitrary filenames or model choices.
+A request contains exactly `mode`, `coverage`, `objective`, `response` and `queries`. The maximum is 512 rows, 1,024 characters per SMILES and 1 MiB for the encoded request. Each row has `query_id` and `smiles`. The operator chooses all executables, model paths, thread limits and checkpoints. The `established_model` field in `/api/status` identifies an installed kernel, average or [Agreement](agreement.md) model. The input form discloses an Agreement installation explicitly. The API accepts no uploaded code, arbitrary filenames or model choices.
 
 A job progresses from `queued` to `running` and then `complete` or `failed`. Only a complete job exposes downloads. A validation error returns 400, missing authorisation 401, an invalid origin 403, absent or expired resources 404, an unavailable catalogue 409 and a full queue 429. The server withholds worker details from the client. Reproduce failures using the private CLI and an unused output directory.
 

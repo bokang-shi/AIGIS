@@ -27,7 +27,7 @@ from .installation import Installation, check_sources, file_sha
 def supported(installation: Installation):
     if os.name != "posix":
         raise RuntimeError("Warm prediction requires the Linux CPU environment.")
-    if (installation.established not in ("kernel", "average") or
+    if (installation.established not in ("kernel", "average", "agreement") or
             installation.response or installation.reviewed):
         raise ValueError("Use an established CPU-only installation for a warm session.")
 

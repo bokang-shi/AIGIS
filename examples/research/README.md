@@ -33,6 +33,18 @@ aigis-research verify my-library --request examples/research/library.json
 
 The reviewed and measured-response examples each need additional assets and an auxiliary interpreter. A preparation-only installation can still run `aigis-research prepare examples/research/single.json prepared` to inspect the canonical molecule.
 
+## Optional Agreement outputs
+
+The same inputs were run through the [Agreement installation](../../docs/agreement.md) without changing the request files. These are separate cold-worker results. Use `python scripts/release_smoke.py --model agreement` to verify the [recorded receipts](agreement/verification.json).
+
+| Input | Agreement result | Comparison with the kernel |
+|---|---|---|
+| Single | [TSV](agreement/single/targets.tsv) · [JSON](agreement/single/predictions.json) | The same leader with a calibrated mass of 0.154654. One new accession in the top ten. |
+| Library | [TSV](agreement/library/targets.tsv) · [JSON](agreement/library/predictions.json) | Eight new query–target pairs and 22 changed positions out of 60. |
+| Selective with response | [TSV](agreement/selective-response/targets.tsv) · [JSON](agreement/selective-response/predictions.json) | Eight new pairs and 30 changed positions. All 60 issued targets have separate response margins. |
+
+The reviewed model is unchanged. The worked comparison below uses the default kernel.
+
 ## A worked comparison
 
 For `example-01`, the Independent result places `Q9Y5N1` first. Its protein retrieval score is 0.109874. The calibrated molecular mass is 0.181104, also its final Balanced score for this request.

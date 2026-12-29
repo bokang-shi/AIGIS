@@ -79,7 +79,9 @@ function help() {
     : "The optional response model is unavailable in this session.";
   el("retention").textContent = capabilities.prepared_only
     ? "Chemistry checks are active. Prediction requires a private model installation."
-    : (capabilities.warm ? "Warm CPU session. " : "") + "Downloads expire 30 minutes after completion." +
+    : (capabilities.warm ? "Warm CPU session. " : "") +
+      (!reviewed && capabilities.established_model === "agreement" ? "Experimental Agreement model. " : "") +
+      "Downloads expire 30 minutes after completion." +
       (reviewed ? " The historical reviewed service also retains a private result in the operator’s storage." : "");
 }
 

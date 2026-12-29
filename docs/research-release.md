@@ -1,6 +1,6 @@
 # AIGIS 1.0.0rc1 research release
 
-Start with **Independent Prediction, established coverage, Balanced, response off**. The recommended fallback is the guarded full molecular kernel. It accepts a raw, single-parent SMILES, reconstructs the evidence for that molecule, and returns a ten-protein order if the identity guards permit it. Joint Prediction consumes one declared library. An operator can install the two-calibration alternative without adding another choice to the molecule form.
+Start with **Independent Prediction, established coverage, Balanced, response off**. The recommended fallback is the guarded full molecular kernel. It accepts a raw, single-parent SMILES, reconstructs the evidence for that molecule, and returns a ten-protein order if the identity guards permit it. Joint Prediction consumes one declared library. The optional [Agreement model](agreement.md) recalibrates molecular evidence and discounts peer contacts with a risk of conflicting reports. The two-calibration average remains available for comparison. The operator controls the installation. No molecule form can override that decision.
 
 This is a research release on a dedicated branch. The original `aigis`, `aigis-gui` and `aigis-xv` commands retain their original purposes. Architecture v1.0 still describes six responsibilities. Package version numbers, historical production checkpoints, and experimental rankings are separate identifiers.
 
@@ -80,6 +80,8 @@ The CPU-only kernel inventory contains **275 files, 4,550,376,537 bytes (4.24 Gi
 
 These are individual cold CLI observations in a 20-core allocation with up to four independent workers. They include native compilation, model loading, chemistry, ranking, writing and built-in output verification. A separate recheck, the prior inventory pass, and queue time are excluded. File caching and simultaneous work vary between cases. The shorter Selective observations do not establish a speed advantage. The timing probe used Linux `wait4` to measure peak memory of the largest process, which can be below the total allocation required. Leave extra memory for the controller, file cache, larger queries and other processes.
 
+The optional Agreement model adds 24 files and 23,481,724 bytes to the kernel installation. It supports the same two strategies and objectives. See its [development comparisons and limitations](agreement.md#what-was-measured).
+
 The optional average uses a second calibrated estimate aligned by protein. Its combined CPU inventory is 296 files, 4,990,341,604 bytes (4.65 GiB). A separate six-query Joint run with that installation took 43.69 s. This comparison used different storage locations and cache states. The kernel is the smallest supported established installation, and both profiles remain available to authorised operators.
 
 ### Reuse the CPU model across requests
@@ -127,13 +129,13 @@ cd "$TMPDIR"
   --inventory private-inventory.json
 ```
 
-`--no-deps` is for a pre-provisioned environment. Start in a clean directory, with the wheel installed ahead of any previous source tree. Put the private inventory and configuration in appropriately protected storage. The first `check` covers the software. The second follows root and nested manifests, resolves versioned bundles, and hashes the referenced private files. This is a potentially substantial storage read. Use a compute node.
+`--no-deps` is for a pre-provisioned environment. Start in a clean directory, with the wheel installed ahead of any previous source tree. Put the private inventory and configuration in appropriately protected storage. The first `check` covers the software, including the optional Agreement adapter and its separate model inventory. The second follows root and nested manifests, resolves versioned bundles, and hashes the referenced private files. This is a potentially substantial storage read. Use a compute node.
 
-Omit `--reviewed --response --auxiliary-python ...` for the default kernel alone. Add `--established average` to install the optional equal mixture, or `--established off --reviewed` and the auxiliary interpreter for a reviewed-only worker. The configuration accepts 1–8 threads within the allocation. A model choice is fixed per operator installation. A request cannot select an executable, weight, threshold, identity mask, or alternate checkpoint.
+Omit `--reviewed --response --auxiliary-python ...` for the default kernel alone. Add `--established agreement` for the experimental Agreement model, `--established average` for the optional equal mixture, or `--established off --reviewed` and the auxiliary interpreter for a reviewed-only worker. The configuration accepts 1–8 threads within the allocation. A model choice is fixed per operator installation. A request cannot select an executable, weight, threshold, identity mask, or alternate checkpoint.
 
 ### Asset map and recovery
 
-Paths below are relative to the operator's `--home`. The installation JSON records absolute paths locally. An authorised operator can relocate the four roots by adjusting only that file. Preserve the internal directory layout.
+Paths below are relative to the operator's `--home`. The installation JSON records absolute paths locally. An authorised operator can relocate roots by adjusting only that file. Preserve the internal directory layout.
 
 | Logical root | Default folder | Principal contents |
 |---|---|---|
@@ -141,8 +143,9 @@ Paths below are relative to the operator's `--home`. The installation JSON recor
 | `XVIII` | `phase18-20261225` | Historical identity fields, reviewed release code, reviewed model bundles, updates, response and consensus resources |
 | `XIX` | `phase19-20261226` | Original measured-response weights under `workstation/models/approved01` |
 | `XX` | `phase20-20261228` | Admission and molecular model releases, peer fits, calibrated kernels, private target mapping, and graded response weights |
+| `XXII` | `phase22-20261229` | Only for Agreement. Twenty molecular and four contact weights listed in the [optional index](../src/aigis/release/experimental.json) |
 
-The [private root index](../src/aigis/release/assets.json) lists trusted relative locations, model fingerprints and file SHA-256 values. The [engine index](../src/aigis/release/engine.json) fixes the inference source closure. The [original installed-inference manifest](../src/aigis/phase15/configs/inference.json) belongs to the additional historical reconstruction. The modern kernel does not need the full collection of historical experiments. The complete kernel, average, reviewed and response audit on CX3 resolved **1,128 distinct files and 12,456,523,070 bytes**. These counts exclude environments, private outputs, and the optional historical H installation.
+The [private root index](../src/aigis/release/assets.json) lists trusted relative locations, model fingerprints and file SHA-256 values. The [engine index](../src/aigis/release/engine.json) fixes the inference source closure. The [original installed-inference manifest](../src/aigis/phase15/configs/inference.json) belongs to the additional historical reconstruction. The modern kernel does not need the full collection of historical experiments. The complete kernel, average, reviewed and response audit on CX3 resolved **1,128 distinct files and 12,456,523,070 bytes**. These counts exclude environments, private outputs, the optional Agreement weights, and the historical H installation.
 
 1. On the verified source installation, create `private-inventory.json` with the operator command above. Keep its digest separately. Each entry has a logical path, length and SHA-256 digest. The file belongs in private storage.
 2. For an authorised restoration, map the first component of each inventory key through the source and destination `roots`. Restore the remaining relative path under that root, using a private, incremental transfer. Preserve case and line endings, including for source files. Do not synchronise entire campaign directories.
@@ -238,6 +241,7 @@ The [validation ledger](release-verification.json) records per-build hashes, tim
 | Installation and private source checks | [installation](../src/aigis/release/installation.py), [registry builder](../scripts/release_inventory.py) |
 | Isolation and reviewed handoff | [runner](../src/aigis/release/runner.py), [worker](../src/aigis/release/worker.py), [reviewed service](../research/phase20/reviewed.py) |
 | Established prediction with numeric evidence | [orchestration](../src/aigis/release/established.py), [guarded intake](../research/phase20/direct.py), [kernel binding](../research/phase20/candidate.py) |
+| Optional Agreement model | [Adapter](../src/aigis/release/experimental.py), [training and release notes](agreement.md) |
 | Library propagation and Selective | [relay](../research/phase20/joint/residual_relay20.py), [transport](../research/phase20/joint/two_step20.py), [selector](../research/phase20/selective_kernel.py) |
 | Optional measured-response evidence | [scoring](../research/phase20/response/__init__.py), [member index](../research/phase20/response/weights.json) |
 | Optional historical H reproduction | [launcher](../src/aigis/release/historical.py), [operating notes](historical-acquisition.md) |
@@ -248,12 +252,13 @@ Run the following from the tagged checkout after installing the package. The pub
 ```bash
 python scripts/release_inventory.py
 python scripts/release_smoke.py
+python scripts/release_smoke.py --model agreement
 python -m unittest discover -s tests -p "test_research_release.py" -v
 python -m pip install build
 python -m build
 ```
 
-[The smoke script](../scripts/release_smoke.py) checks all four archived output folders without model access. To reproduce the CPU examples on a compute host, use `python scripts/release_smoke.py --installation cpu.json --output live-cpu --example single --example library`. The script compares route, eligibility, exact ordering, response availability and score values against the published examples. Its floating-point tolerances are 0.000001 absolute or relative. Omit the example switches for a kernel installation with both reviewed and response assets. Keep the output directory private. The average installation is a separate model and has different expected ranks.
+[The smoke script](../scripts/release_smoke.py) checks all four archived output folders without model access. To reproduce the CPU examples on a compute host, use `python scripts/release_smoke.py --installation cpu.json --output live-cpu --example single --example library`. The script compares route, eligibility, exact ordering, response availability and score values against the published examples. Its floating-point tolerances are 0.000001 absolute or relative. Omit the example switches for a kernel installation with both reviewed and response assets. Keep the output directory private. A live Agreement installation selects its three [own reference outputs](../examples/research/agreement/). For a CPU-only installation select the single and library examples explicitly. The average installation has different expected ranks and is outside this checker.
 
 The distribution builder filters the research namespace to the named inference files. The rest of the research history remains in the checkout and source distribution. Build in a clean checkout to avoid stale package data.
 

@@ -18,6 +18,9 @@ from research.phase20.interface import checked_json, encode, write_new
 HERE = Path(__file__).resolve().parent
 ENGINE = "6beaa1f89fdf3a3ea755d45694bda483c83fcdd4712f7b0d85b79ee67ac3cd24"
 ASSETS = "f785d14397e20d67d96d5cf5aad9c8b55264fad2fb666c27d3b97a91d52eae33"
+AGREEMENT_SOURCE = "ca943e0d1f726529b1026265810acf8375c85750fac9c10567eeb43e468dce24"
+AGREEMENT_ASSETS = "186def8c1be32d72913d58ac23146363507bd000a3d5ec1e6eb7c21b0ae4bb03"
+AGREEMENT_ROOT = "phase22-20261229"
 LAYOUT = {
     "WORK": "phase17-cx3-20261221",
     "XVIII": "phase18-20261225",
@@ -59,7 +62,11 @@ def check_sources() -> dict:
         if not path.is_file() or file_sha(path) != expected:
             raise ValueError(f"Missing or changed inference engine file {name}.")
     index("assets.json", ASSETS)
-    return dict(files=len(files), engine_sha256=ENGINE, assets_sha256=ASSETS)
+    if file_sha(HERE / "experimental.py") != AGREEMENT_SOURCE:
+        raise ValueError("Unexpected Agreement implementation. Reinstall the research wheel.")
+    index("experimental.json", AGREEMENT_ASSETS)
+    return dict(files=len(files), engine_sha256=ENGINE, assets_sha256=ASSETS,
+                agreement_source_sha256=AGREEMENT_SOURCE, agreement_assets_sha256=AGREEMENT_ASSETS)
 
 
 def _absolute(value, field):
@@ -85,11 +92,12 @@ class Installation:
     threads: int = 2
 
     def __post_init__(self):
-        if type(self.roots) is not dict or set(self.roots) != set(LAYOUT):
-            raise ValueError("Expected the four asset roots in the installation.")
+        expected = set(LAYOUT) | ({"XXII"} if self.established == "agreement" else set())
+        if type(self.roots) is not dict or set(self.roots) != expected:
+            raise ValueError("Unexpected asset roots for this installation.")
         for name, value in self.roots.items():
             _absolute(value, name)
-        if self.established not in (None, "kernel", "average"):
+        if self.established not in (None, "kernel", "average", "agreement"):
             raise ValueError("Unknown established model.")
         if type(self.reviewed) is not bool or type(self.response) is not bool:
             raise ValueError("Use Boolean reviewed and response switches.")
@@ -105,7 +113,10 @@ class Installation:
     @classmethod
     def at_home(cls, home: Path, **kwargs):
         home = home.expanduser().resolve()
-        return cls({k: str(home / sub) for k, sub in LAYOUT.items()}, **kwargs)
+        roots = {k: str(home / sub) for k, sub in LAYOUT.items()}
+        if kwargs.get("established") == "agreement":
+            roots["XXII"] = str(home / AGREEMENT_ROOT)
+        return cls(roots, **kwargs)
 
     @classmethod
     def read(cls, path: Path):
@@ -122,8 +133,8 @@ class Installation:
         groups = []
         if self.established:
             groups.extend(("established", "kernel"))
-            if self.established == "average":
-                groups.append("average")
+            if self.established in ("average", "agreement"):
+                groups.append(self.established)
         if self.reviewed:
             groups.append("reviewed")
         if self.response:
@@ -172,6 +183,9 @@ class Installation:
         if self.auxiliary_python and not os.access(self.auxiliary_python, os.X_OK):
             raise ValueError("The configured auxiliary Python executable is unavailable.")
         assets = index("assets.json", ASSETS)
+        if self.established == "agreement":
+            entries = index("experimental.json", AGREEMENT_ASSETS)["files"]
+            assets["agreement"] = {"files": {"XXII/" + k: v for k, v in entries.items()}}
         files = {}
         for group in self.groups:
             for label, pin in assets[group]["files"].items():
@@ -185,14 +199,21 @@ class Installation:
                     label = (PurePosixPath(label).parent /
                              found[0].relative_to(path.parent).as_posix()).as_posix()
                 self._walk(label, pin, files)
-        return {"schema": "aigis-local-inventory-v1", "groups": list(self.groups),
+        additional = ({"agreement_assets_sha256": AGREEMENT_ASSETS}
+                      if self.established == "agreement" else {})
+        return {"schema": "aigis-local-inventory-v1", "groups": list(self.groups), **additional,
                 "assets_sha256": ASSETS, "files": files,
                 "bytes": sum(v["bytes"] for v in files.values())}
 
     def files_from(self, inventory: dict) -> bytes:
         """NUL-delimited paths for operator-managed, incremental restores with rsync."""
         home = Path(self.roots["XX"]).parent
-        if any(Path(self.roots[key]) != home / sub for key, sub in LAYOUT.items()):
+        layout = dict(LAYOUT)
+        if self.established == "agreement":
+            layout["XXII"] = AGREEMENT_ROOT
+            if inventory.get("agreement_assets_sha256") != AGREEMENT_ASSETS:
+                raise ValueError("Unexpected Agreement inventory.")
+        if any(Path(self.roots[key]) != home / sub for key, sub in layout.items()):
             raise ValueError("A single restore list requires the default four roots under one home.")
         if (inventory.get("assets_sha256") != ASSETS or inventory["groups"] != list(self.groups)
                 or not inventory["files"]):

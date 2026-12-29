@@ -46,17 +46,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--installation", type=Path, help="also execute the selected private predictions")
     parser.add_argument("--output", type=Path, help="new private result directory for live predictions")
+    parser.add_argument("--model", choices=["kernel", "agreement"],
+                        help="choose archived model outputs for checks without private installation")
     parser.add_argument("--example", action="append", choices=NAMES, help="select one or more examples")
     args = parser.parse_args()
     if bool(args.installation) != bool(args.output):
         parser.error("Supply --installation and --output together.")
-    names = list(dict.fromkeys(args.example or NAMES))
-    report = dict(release=__version__, live=bool(args.installation), software=check_sources(), cases={})
-    proof = checked_json((EXAMPLES / "outputs/verification.json").read_bytes())["examples"]
     active = Installation.read(args.installation) if args.installation else None
+    if active and args.model:
+        parser.error("For a live run the installation selects the model.")
+    model = active.established if active else args.model or "kernel"
+    defaults = NAMES[:-1] if model == "agreement" else NAMES
+    names = list(dict.fromkeys(args.example or defaults))
+    report = dict(release=__version__, model=model, live=bool(active), software=check_sources(), cases={})
+
+    def example(name):
+        folder = "agreement" if model == "agreement" and name != "reviewed" else "outputs"
+        return EXAMPLES / folder / name
+
     for name in names:
         source = EXAMPLES / f"{name}.json"
-        ref = EXAMPLES / "outputs" / name
+        ref = example(name)
+        proof = checked_json((ref.parent / "verification.json").read_bytes())["examples"]
         _, req = read_request(source)
         verify(ref, req)
         pin = file_sha(ref / "complete.json")
@@ -64,14 +75,14 @@ def main():
             raise ValueError(f"Changed example {name}.")
         if active:
             active.accepts(req)
-            if req.coverage == "established" and active.established != "kernel":
-                raise ValueError("These examples were produced with the kernel installation.")
+            if req.coverage == "established" and model not in ("kernel", "agreement"):
+                raise ValueError("These archived examples cover only the kernel and Agreement models.")
         report["cases"][name] = dict(reference_sha256=pin, submitted=req.size)
     if active:
         args.output.mkdir(mode=0o700, exist_ok=False)
         for name in names:
             source, dest = EXAMPLES / f"{name}.json", args.output / name
-            ref = EXAMPLES / "outputs" / name
+            ref = example(name)
             start = time.monotonic()
             predict(source, dest, args.installation)
             delta = compare(checked_json((ref / "predictions.json").read_bytes()),

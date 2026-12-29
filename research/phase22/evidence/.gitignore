@@ -1,0 +1,16 @@
+# Only audited aggregate evidence. Keep raw predictions outside the checkout.
+!/joint/controls.tsv
+!/joint/effects.tsv
+!/joint/folds.tsv
+!/joint/metrics.tsv
+!/joint/paired.tsv
+!/joint/subgroups.tsv
+!/kinase/paired.tsv
+!/kinase/scores.tsv
+!/kinase/strata.tsv
+!/response_voting/agreement.tsv
+!/response_voting/folds.tsv
+!/response_voting/metrics.tsv
+!/response_voting/paired.tsv
+!/response_voting/replay.tsv
+!/response_voting/subsets.tsv
