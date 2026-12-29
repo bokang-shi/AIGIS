@@ -1,0 +1,39 @@
+{
+  "absolute": 12,
+  "comparisons": 16,
+  "development_only": true,
+  "files": {
+    "CAPTION.md": {
+      "bytes": 4753,
+      "sha256": "e750a32ea64c522fcdae73b9c8ae1fba57cbee35e24e57bbb39f367bebaab1c5"
+    },
+    "audit_panels.py": {
+      "bytes": 3878,
+      "sha256": "b990e2df9bfe7d7707141b38a5f2366531f8fbe9c5109b4ee1a365302b1d316b"
+    },
+    "double_cold_panels.pdf": {
+      "bytes": 42387,
+      "sha256": "0f46c1c3a921b6c2dd04fada5804313ffb564ca1a95a0c92e270fd9215945477"
+    },
+    "double_cold_panels.svg": {
+      "bytes": 161599,
+      "sha256": "e4f59ae98f547b1c864009f75a3a2bc55b26de82e8484c683310e480af074436"
+    },
+    "draw_panels.py": {
+      "bytes": 8597,
+      "sha256": "e3934379534b8779a208a5970d339567bce66d8c018234dbae72a056982a3f73"
+    },
+    "extract_panels.py": {
+      "bytes": 3932,
+      "sha256": "08726eba2140e480f842c36e4b3a5cbeed258e8ad50a8749a364ab01b86b6d55"
+    },
+    "plot.tsv": {
+      "bytes": 3193,
+      "sha256": "4a8629818fe14d427d374e9ff6037f626d475e66ae2289a0126c1f67047a55ad"
+    },
+    "sources.json": {
+      "bytes": 474,
+      "sha256": "30645e6bc0c2f7c11cd49d9b30718f742f9dc7f14d46526e29c3cb5aafabd2e3"
+    }
+  }
+}
