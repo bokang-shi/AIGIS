@@ -1,0 +1,39 @@
+{
+  "components": 48,
+  "files": {
+    "README.md": {
+      "bytes": 5485,
+      "sha256": "89f5da9e063b27a2b98d650104d2896726469428206f12ebe60d60cf16f4608b"
+    },
+    "component_intervals.tsv": {
+      "bytes": 5650,
+      "sha256": "836aaed8d3af8f2c1e12c8d9bb5455e67b0e8c4a40c5a050077618c7355d5f22"
+    },
+    "double_cold_partner_offsets.pdf": {
+      "bytes": 33307,
+      "sha256": "c79d7d6912eb760ad1d9f6b643cc790037bda02eba8ce5d5e4d21a4d14025816"
+    },
+    "double_cold_partner_offsets.svg": {
+      "bytes": 114424,
+      "sha256": "08a3a26cb62c81ead50d8d29b127487b6a1a1f9465a20bd64b4f73198902d140"
+    },
+    "partner_bias22.py": {
+      "bytes": 7201,
+      "sha256": "216af0ab9df98a583214d7152359d76d0bc80cee3c8380e6af94b654e0a77c74"
+    },
+    "partner_figure22.py": {
+      "bytes": 9339,
+      "sha256": "1b8b2e8ef1f7c4b303012abc2add6d7e0324517f0a622a24ab2c7d622cfb6687"
+    },
+    "points.tsv": {
+      "bytes": 1695,
+      "sha256": "eebe443dc45a11c14bc03908999f197417744d36eec508c85c829f0495f1e04c"
+    },
+    "sensitivity.tsv": {
+      "bytes": 5111,
+      "sha256": "8573653fbecb67bd3a875c6460d867ceb163da8b045ced39ae2ee2138c0af65c"
+    }
+  },
+  "scope": "development",
+  "source": "b5101ba63c3ce566ed8578da6e7bc73339b562a079f50eb2e65ea2c974fc90a0"
+}

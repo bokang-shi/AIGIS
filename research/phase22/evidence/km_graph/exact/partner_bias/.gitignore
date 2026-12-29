@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/component_intervals.tsv
+!/points.tsv
+!/sensitivity.tsv
