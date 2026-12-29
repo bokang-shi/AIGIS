@@ -1,0 +1,170 @@
+{
+  "exact/manifest.json": {
+    "bytes": 6639,
+    "sha256": "136aa87b524ddc4505a02e511da61a35c8644ac90868fbc372f09362b248d653"
+  },
+  "exact/product/bindingdb/comparisons.tsv": {
+    "bytes": 93825,
+    "sha256": "a44ac399c145722c96e9fed22e8e0d234d61a1c1e44d4ec7d2baa75642b55746"
+  },
+  "exact/product/bindingdb/seeds.tsv": {
+    "bytes": 27127,
+    "sha256": "9627ffa4229c297e612f5844cae7712b647db4d806b75c85107f42dd70704ccb"
+  },
+  "exact/product/bindingdb/summary.tsv": {
+    "bytes": 5621,
+    "sha256": "05e7805be5a5268264d18344bca9b42ab870169440c27bc78b8dd7c2163f8d1d"
+  },
+  "exact/product/bindingdb/support.tsv": {
+    "bytes": 4719,
+    "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+  },
+  "exact/product/bindingdb/whole.tsv": {
+    "bytes": 4342,
+    "sha256": "d37b71a687e6cc1484de89becf7b2662f23f8c732f467900943c783814434272"
+  },
+  "exact/product/biosnap/comparisons.tsv": {
+    "bytes": 92345,
+    "sha256": "7420ae2536b6b3f326c723d2ec3c347d06c78ad76a41300de8e776f4a0b93f52"
+  },
+  "exact/product/biosnap/seeds.tsv": {
+    "bytes": 27032,
+    "sha256": "fdf4e9f092334b5a403eda385689e7213c3723eca68311dd711eeb3c0de7011f"
+  },
+  "exact/product/biosnap/summary.tsv": {
+    "bytes": 5513,
+    "sha256": "ed04cd5831263fc4247235d5f2b28c42ab5c6215fe883fd8e445ee0435d31063"
+  },
+  "exact/product/biosnap/support.tsv": {
+    "bytes": 4581,
+    "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+  },
+  "exact/product/biosnap/whole.tsv": {
+    "bytes": 4323,
+    "sha256": "eadcdbe8dfcaac08dc9f495064170fbc602bef6fe49ff7f1b508ad79992b4b25"
+  },
+  "exact/views/bindingdb/comparisons.tsv": {
+    "bytes": 209122,
+    "sha256": "9123ab9dc351286b95fe14de542e2c7a07df9d294dcd5540334e93796497a64c"
+  },
+  "exact/views/bindingdb/seeds.tsv": {
+    "bytes": 42233,
+    "sha256": "c793c2304773da4c61a3a67af70a491f76f1884a1ee426f7f48a504feb8ae96f"
+  },
+  "exact/views/bindingdb/summary.tsv": {
+    "bytes": 8467,
+    "sha256": "0c510c3ef727a8d67cd77b2e1c23a885fb54b0a3cd866da581c2b55d45552d27"
+  },
+  "exact/views/bindingdb/support.tsv": {
+    "bytes": 4719,
+    "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+  },
+  "exact/views/bindingdb/whole.tsv": {
+    "bytes": 6742,
+    "sha256": "33def43c087c0cbc2076762078b97c5a37a48bd13ec3835da180166dc1dd208b"
+  },
+  "exact/views/biosnap/comparisons.tsv": {
+    "bytes": 207354,
+    "sha256": "a0c5ac5fb238085f73e2ff60d3558dcb8b1f78489829587dbe7aa537a7e24481"
+  },
+  "exact/views/biosnap/seeds.tsv": {
+    "bytes": 42055,
+    "sha256": "ee057a9b769bf236a3b689b78d6d702422e8e805662f11bbe1f29e685a3ca0fa"
+  },
+  "exact/views/biosnap/summary.tsv": {
+    "bytes": 8299,
+    "sha256": "70a9639af07acbc9e4453caeccdc2873990a8ab127924e95d2f065ffc2a7d7d3"
+  },
+  "exact/views/biosnap/support.tsv": {
+    "bytes": 4581,
+    "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+  },
+  "exact/views/biosnap/whole.tsv": {
+    "bytes": 6695,
+    "sha256": "948b3f07ac59d87705f4018b037f5768050635ae69f45fcc622766db8e61c040"
+  },
+  "fixed/bindingdb/comparisons.tsv": {
+    "bytes": 521786,
+    "sha256": "a82ee603f9247ee38d9d79193e63e6911bcc4bf8b3bf2d4765d637fe82c45355"
+  },
+  "fixed/bindingdb/seeds.tsv": {
+    "bytes": 67701,
+    "sha256": "ae6737d8b06e94721f46d38c659ae73d0fe56b2bcf9edcf7dceb1e814ad785c7"
+  },
+  "fixed/bindingdb/summary.tsv": {
+    "bytes": 13492,
+    "sha256": "f94454d2668ef79d743128120f928666e84f3964cba2b9ea6909278bb379bd84"
+  },
+  "fixed/bindingdb/support.tsv": {
+    "bytes": 4719,
+    "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+  },
+  "fixed/bindingdb/whole.tsv": {
+    "bytes": 10816,
+    "sha256": "9c2a6c1d8263fea433b8ef2275eba6f8f3a8c7345465976266c529f26b4cf13b"
+  },
+  "fixed/biosnap/comparisons.tsv": {
+    "bytes": 527614,
+    "sha256": "84a2758f3155744464a39fb081e59b7a4f0317392258beea8a3b4265b76455ab"
+  },
+  "fixed/biosnap/seeds.tsv": {
+    "bytes": 67483,
+    "sha256": "aab2ff3a6ed79586d46c0dc29562e6fd4da7da28aae9dc42dbb7164eda8593bf"
+  },
+  "fixed/biosnap/summary.tsv": {
+    "bytes": 13235,
+    "sha256": "5c1d5ad56b1b198e7d6577e2848bb37eea8f0fd1b950e92f3da3a2dd150d355a"
+  },
+  "fixed/biosnap/support.tsv": {
+    "bytes": 4581,
+    "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+  },
+  "fixed/biosnap/whole.tsv": {
+    "bytes": 10728,
+    "sha256": "8ff0aec764c3e0241e0a508d6d6ab51cc5d6020ff779e584de44d4003b4c1d5c"
+  },
+  "manifest.json": {
+    "bytes": 21654,
+    "sha256": "7f82add14952dd22bd999c4ed016f699214f7d55a1d5bf387d1f9a077051e3e1"
+  },
+  "rewire/bindingdb/comparisons.tsv": {
+    "bytes": 644458,
+    "sha256": "ae9b43c4245ceb1bd706ba45133e85324ed1496a1c3c03b815f5ff45c9f39845"
+  },
+  "rewire/bindingdb/seeds.tsv": {
+    "bytes": 109984,
+    "sha256": "21fd8cd7e32e04af0c9d7bb7514fc89f5e5a36d61079812aaeab9ee7a1cab4cc"
+  },
+  "rewire/bindingdb/summary.tsv": {
+    "bytes": 21991,
+    "sha256": "4346d7cd89cf3bb78e00c14b663107ded241a597d7273d12fa8cfa2b2e63e296"
+  },
+  "rewire/bindingdb/support.tsv": {
+    "bytes": 4719,
+    "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+  },
+  "rewire/bindingdb/whole.tsv": {
+    "bytes": 17662,
+    "sha256": "6e1ec6b5f665a2c50c4e84840847bda8cf343efadf9721a7ad484d1d9f66e861"
+  },
+  "rewire/biosnap/comparisons.tsv": {
+    "bytes": 645731,
+    "sha256": "273c0891eb372c43572476caddfcf80e4c03970744ea57bfdc3a564521c8201f"
+  },
+  "rewire/biosnap/seeds.tsv": {
+    "bytes": 109682,
+    "sha256": "4ae388118ce82157bf751137b2f47784bc4089c70a8016cddcadd20b1bd1017e"
+  },
+  "rewire/biosnap/summary.tsv": {
+    "bytes": 21595,
+    "sha256": "43ddb4ded3fe496cd4cc64041fab26320c95d422c8a6192788284f17aae55320"
+  },
+  "rewire/biosnap/support.tsv": {
+    "bytes": 4581,
+    "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+  },
+  "rewire/biosnap/whole.tsv": {
+    "bytes": 17620,
+    "sha256": "7bb8c13d1bae9e18165a6d296506f2b29de6aaf49623aab61215cf19fa938fb7"
+  }
+}

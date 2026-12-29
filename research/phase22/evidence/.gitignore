@@ -986,3 +986,10 @@
 !/f5_receptor/komet/graphs/swap/public/summary.tsv
 !/f5_receptor/komet/graphs/swap/public/validation.tsv
 !/f5_receptor/komet/graphs/swap/public/workload.tsv
+!/km_graph/panels/contrasts.tsv
+!/km_graph/panels/decomposition.tsv
+!/km_graph/panels/occupancy_gap.tsv
+!/km_graph/panels/pair_weighted.tsv
+!/km_graph/panels/practical.tsv
+!/km_graph/panels/scores.tsv
+!/km_graph/panels/support.tsv
