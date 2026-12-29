@@ -1,0 +1,95 @@
+{
+  "records": {
+    "Komet": {
+      "threshold_calls": 8.0,
+      "threshold_reports": 8.0,
+      "local_reference": 8.0,
+      "local_graph": 118.0,
+      "local_proportional": 225.0,
+      "label": "Komet"
+    },
+    "B_both_full": {
+      "threshold_calls": 148.0,
+      "threshold_reports": 124.0,
+      "local_reference": 8.0,
+      "local_graph": 143.0,
+      "local_proportional": 241.0,
+      "label": "B correction",
+      "effect": {
+        "difference": 25.0,
+        "lo": 4.851042945268,
+        "hi": 47.03525323034,
+        "simultaneous_lo": -20.923629318858,
+        "simultaneous_hi": 70.923629318858
+      },
+      "deletion_range": [
+        23.0,
+        28.0
+      ]
+    },
+    "graph_walk": {
+      "threshold_calls": 175.0,
+      "threshold_reports": 143.0,
+      "local_reference": 8.0,
+      "local_graph": 143.0,
+      "local_proportional": 249.0,
+      "label": "Graph",
+      "effect": {
+        "difference": 25.0,
+        "lo": 2.206711595354,
+        "hi": 47.640296552723,
+        "simultaneous_lo": -23.390466546905,
+        "simultaneous_hi": 73.390466546905
+      },
+      "deletion_range": [
+        20.0,
+        27.0
+      ]
+    },
+    "dual_walk": {
+      "threshold_calls": 218.0,
+      "threshold_reports": 175.0,
+      "local_reference": 8.0,
+      "local_graph": 150.0,
+      "local_proportional": 257.0,
+      "label": "Graph + reciprocal",
+      "effect": {
+        "difference": 32.0,
+        "lo": 11.341816178206,
+        "hi": 52.832069892269,
+        "simultaneous_lo": -13.474679810761,
+        "simultaneous_hi": 77.474679810761
+      },
+      "deletion_range": [
+        28.0,
+        33.0
+      ]
+    }
+  },
+  "allocation": [
+    {
+      "label": "Below .15",
+      "within_order": 9.5,
+      "opportunity": 65.5,
+      "total": 75.0
+    },
+    {
+      "label": ".15 to < .45",
+      "within_order": 15.5,
+      "opportunity": 22.5,
+      "total": 38.0
+    },
+    {
+      "label": ".45 or above",
+      "within_order": 27.5,
+      "opportunity": -90.5,
+      "total": -63.0
+    },
+    {
+      "label": "Total",
+      "within_order": 52.5,
+      "opportunity": -2.5,
+      "total": 50.0
+    }
+  ]
+}

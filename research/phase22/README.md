@@ -4,6 +4,10 @@
 
 The 1.0.0rc1 software and this development programme share the six-stage Architecture v1.0. The installed command accepts raw molecules. The studies here also include retrospective comparisons, specialists with different training resources and experiments that require an existing development archive. Experimental tables do not determine the installed defaults.
 
+## Later experimental checkpoints
+
+The [full replay](https://github.com/bokang-shi/AIGIS/blob/c6e151916a5fa994fb89d2fc06df5db8380f093d/research/phase22/evidence/biology/replay/README.md) reached .780077 Independent and .825050 Joint MAP@10. One [protected exchange](https://github.com/bokang-shi/AIGIS/blob/c6e151916a5fa994fb89d2fc06df5db8380f093d/research/phase22/evidence/biology/early/README.md) per list at most raised the selected Joint score to .825153. The difference from the replay has a paired interval spanning zero. The latter study also finds orders that retain at least 95% of the improvements over Phase XX while reducing the excess measured weak entries at depth three. The [public ordering experiment](https://github.com/bokang-shi/AIGIS/blob/c6e151916a5fa994fb89d2fc06df5db8380f093d/research/phase22/studies/ranking/portable/FRESH_H.md) processes new packets from the historical provider. Its tests concern software equivalence. None of these links changes the deployed prediction route.
+
 ## Which result answers my question?
 
 | Question | Start here | Essential comparison |
