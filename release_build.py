@@ -12,5 +12,6 @@ class EngineBuild(build_py):
             return modules
         manifest = Path(__file__).parent / "src/aigis/release/engine.json"
         pins = json.loads(manifest.read_text(encoding="utf8"))["files"]
+        pins.update(json.loads(manifest.with_name("ordering.json").read_text(encoding="utf8"))["files"])
         folder = package.replace(".", "/")
         return [row for row in modules if f"{folder}/{row[1]}.py" in pins]

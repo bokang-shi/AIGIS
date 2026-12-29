@@ -26,7 +26,9 @@ def parser():
         command.add_argument("request", type=Path, help="UTF-8 JSON request")
         command.add_argument("output", type=Path, help="new private directory")
         if name == "predict":
-            command.add_argument("--installation", type=Path, required=True)
+            engines = command.add_mutually_exclusive_group(required=True)
+            engines.add_argument("--installation", type=Path)
+            engines.add_argument("--provider", type=Path, help="opt into a trusted scheduled worker")
     batch = commands.add_parser("batch", help="run separate requests through one warm established CPU session")
     batch.add_argument("output", type=Path, help="new private directory")
     batch.add_argument("requests", type=Path, nargs="+", help="one or more UTF-8 JSON requests in order")
@@ -41,7 +43,7 @@ def parser():
     config.add_argument("installation", type=Path, help="new private JSON file")
     config.add_argument("--home", type=Path, required=True, help="parent directory of the private campaign roots")
     config.add_argument("--threads", type=int, default=2)
-    config.add_argument("--established", choices=["kernel", "average", "agreement", "off"], default="kernel")
+    config.add_argument("--established", choices=["kernel", "average", "agreement", "off"], default="agreement")
     config.add_argument("--reviewed", action="store_true")
     config.add_argument("--response", action="store_true")
     config.add_argument("--auxiliary-python", type=Path, help="Torch environment for reviewed or response")
@@ -62,6 +64,8 @@ def parser():
                              help="use a warm target index with --accelerated (+31.65 MiB of arrays)")
         command.add_argument("--reuse-repeats", action="store_true",
                              help="reuse exact within-request molecular calculations with --accelerated")
+    serve.add_argument("--provider", type=Path, help="offer an additional scheduled prediction route")
+    serve.add_argument("--open", action="store_true", help="open the loopback website after startup")
     serve.add_argument("--port", type=int, default=8765)
     return cli
 
@@ -105,6 +109,9 @@ def execute(args):
             raise ValueError("An inventory or transfer list requires --installation.")
         return info
     if args.command == "predict":
+        if args.provider:
+            from .provider import Provider
+            return Provider.read(args.provider).predict(args.request, args.output)
         return predict(args.request, args.output, args.installation)
     if args.command == "batch":
         from .session import batch
@@ -112,7 +119,10 @@ def execute(args):
                      reuse_repeats=args.reuse_repeats, target_index=args.target_index)
     if args.command == "serve":
         from .staging import serve
-        serve(args.installation, args.port, warm=args.warm, accelerated=args.accelerated,
+        if args.prepare_only and args.provider:
+            raise ValueError("Preparation cannot use a prediction provider.")
+        serve(args.installation, args.port, provider_path=args.provider, open_browser=args.open,
+              warm=args.warm, accelerated=args.accelerated,
               reuse_repeats=args.reuse_repeats, target_index=args.target_index)
         return None
     raise ValueError("Unknown command.")

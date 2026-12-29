@@ -1,0 +1,122 @@
+{
+  "code": {
+    "chemical87.py": "01c4ff86730aaf4edf1454464ece11edd2a7da0b51d107ba5a25140807cc885a",
+    "community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+    "community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+    "graph_nomination22.py": "07154bb0e3fd7c69cbc9a61c7830c58bbb3562639158f40cbd7977842477fc36",
+    "raw_h22.py": "49fee05493fa7900a0a53656d80ab9f58dc20246a970fbd8897b6c1895ba3882",
+    "rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+    "rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+  },
+  "grade_labels_read": false,
+  "independent": {
+    "approved": 37,
+    "changed": 32,
+    "counts": [
+      1,
+      4,
+      4,
+      14,
+      14
+    ],
+    "distinct": 30,
+    "duplicate_disagreements": {
+      "ids": 0,
+      "parent": 0,
+      "probability": 0,
+      "proposal": 0,
+      "targets": 0,
+      "upstream": 0
+    },
+    "library_disagreements": {
+      "parent": 0,
+      "targets": 0
+    },
+    "library_rows": 32,
+    "per_row_order_replays": 37,
+    "positions": 109,
+    "repeat_rows": 7,
+    "steps": {
+      "max_process_kib": 43702292,
+      "molecular": 617.112,
+      "seconds": 827.488,
+      "threads": 20
+    }
+  },
+  "library": {
+    "distinct": 30,
+    "inputs": [
+      14,
+      14,
+      4
+    ],
+    "repeated_orders": {
+      "community": {
+        "changed": 26,
+        "distinct": 30,
+        "issued": 32,
+        "peers": true,
+        "positions": 80,
+        "protected": 3,
+        "singleton_ordering": 0
+      },
+      "independent": {
+        "changed": 28,
+        "distinct": 30,
+        "issued": 32,
+        "peers": false,
+        "positions": 97,
+        "protected": 1,
+        "singleton_ordering": 30
+      },
+      "joint": {
+        "changed": 26,
+        "distinct": 30,
+        "issued": 32,
+        "peers": true,
+        "positions": 80,
+        "protected": 3,
+        "singleton_ordering": 0
+      }
+    },
+    "same_pre_order_packets": {
+      "independent": true,
+      "joint": true
+    },
+    "steps": {
+      "max_process_kib": 44158756,
+      "molecular": 437.683,
+      "seconds": 730.184,
+      "threads": 20
+    },
+    "submissions": 32
+  },
+  "omitted_role": null,
+  "portable": {
+    "aligned": {
+      "community_cells": 960,
+      "graph_cells": 1024,
+      "library_rows": 32,
+      "order_sha256": {
+        "community": "c916da0b04489eeaa4dbdbd12fe1449fd8126715e96d6b6ad9bf05eac8f83bf4",
+        "independent": "bcfabd9393de7c9630a9b31e542b1052087a192545c4526b4882764ba060e8ae",
+        "joint": "4d704f34aa5718f64f53bfc013e7ec776ee8c3efddf5f86baa090950eea71903"
+      },
+      "ordered_cells": 960,
+      "owners": 30
+    },
+    "cpu_threads": 20,
+    "seconds": 3.733,
+    "separate": {
+      "ordered_cells": 370,
+      "reversed_positions": 4,
+      "singletons": 1
+    }
+  },
+  "receipts": {
+    "library": "2f4bd117ced41f5204612623707fd4f071f8ff474d68a0d282ad2b0884371498",
+    "portable": "0044d8185a3763f37544ae78e04eb6e5eb4d29d41836b8eb592dd29310ae3dab",
+    "standalone": "309e1e5a931070f87dd1548205e8f60385ca26a849d6b566591e8ac5f3e613e1"
+  },
+  "schema": "fresh-h-order-check-v1"
+}

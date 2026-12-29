@@ -1,0 +1,34 @@
+{
+ "cohort": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "design": "Development transfer on the remaining native held roles. No reserved evaluation.",
+ "evaluation": [
+  2,
+  3
+ ],
+ "frozen": {
+  "portable/rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+  "portable/rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932",
+  "rival_export22.py": "9b9674f8f3ee1daf557e1404f971ce5edbb6a4a8494b52df828e2ac4856fdd9e",
+  "rival_metrics_live22.py": "dcf150895974176465f8d429756e349d1bbe62d4e3f9608b6712923b47518ce4",
+  "rival_rebuild22.py": "2ca60811c067d7a076490461167e96f5992ec57e504e1686b55767b5423c11e8",
+  "rival_score22.py": "3f4e963607933fd176d9adb4fe22bc7d4140bf53845d44efb1e74205f0d9ab92",
+  "rival_train22.py": "beabc18e385b62e4b305320f3f3e3292630b0383ce5e1097d955c6b6f7e8beb2"
+ },
+ "packages": "2bdf88c4354a00af314f54c133d18823dcfdf9c13ab279c64427c1a6a3e50c92",
+ "primary": "Macro average precision over eligible positive queries at ten",
+ "recipes": {
+  "community": "order_combined_3_60",
+  "independent": "order_mixed_1_30",
+  "joint": "order_opposed_3_60"
+ },
+ "selected_inputs": {
+  "0": "9801aa89ca97237a48596e78061daa43079ea9b7a29615157ef2fe0fe9b5d67b",
+  "1": "12c25a009633b86cf093ddb9bc8ad8bf5a9e905b02c74d782d1d084b935752ca"
+ },
+ "selection": [
+  0,
+  1
+ ],
+ "selection_ledger": "3a245dc6b622cb445e645b0fc75cf108abe4e9153ec4da02d1c75c7523e7a5a7",
+ "utc": "2026-12-29T13:45:13Z"
+}

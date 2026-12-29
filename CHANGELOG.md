@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 · Main software release
+
+- Made Agreement the default for new established CPU configurations and kept explicit Kernel and Average profiles. Added Windows inference and warm model reuse.
+- Added the operator-provisioned Historical H and scheduled Reviewed routes, fresh-input ordering sources, rank protection and receipt checks.
+- Included the inherited biology matrix in the installation inventory. Retained verification of original 1.0.0rc1 examples.
+- Updated the private SMILES and library workspace, the public read-only example explorer, [installation](docs/research-release.md) and [rollback guidance](docs/release-1.0.md).
+
 ## 1.0.0rc1 · Phase XXII research release
 
 - Added the `aigis-research` CLI, a private browser service, a profile-based asset inventory and verified example outputs for raw SMILES and compound libraries.

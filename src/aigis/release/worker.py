@@ -13,6 +13,30 @@ from .contracts import deliver, read_request
 from .installation import Installation, check_sources
 
 
+def _worker_scratch(scratch: Path):
+    """Windows keeps loaded libraries open until process exit.
+
+    Only in the disposable worker, let Python defer deletion of locked files
+    to the waiting parent. The parent still performs strict recursive cleanup
+    after the worker exits. All native builds stay in its private directory.
+    """
+    if os.name != "nt":
+        return
+    import tempfile
+
+    if (scratch.resolve() != Path.cwd().resolve()
+            or Path(os.environ["TMPDIR"]).resolve() != scratch.resolve()):
+        raise ValueError("Expected the isolated prediction directory.")
+
+    class NativeTemporaryDirectory(tempfile.TemporaryDirectory):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("ignore_cleanup_errors", True)
+            super().__init__(*args, **kwargs)
+
+    tempfile.tempdir = str(scratch)
+    tempfile.TemporaryDirectory = NativeTemporaryDirectory
+
+
 def _reviewed(source, installation, scratch, config):
     """Use the unmodified reviewed-human engine, including its persistent private receipt."""
     destination = scratch / "reviewed"
@@ -39,6 +63,7 @@ def main(source: Path, destination: Path, settings: Path):
     _, request = read_request(source)
     installation.accepts(request)
     scratch = source.parent
+    _worker_scratch(scratch)
     config = None
     if request.response:
         config = scratch / "response.json"

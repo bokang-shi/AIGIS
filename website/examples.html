@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Example predictions | AIGIS</title><meta name="description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta name="theme-color" content="#173d2d"><meta property="og:title" content="Example predictions | AIGIS"><meta property="og:description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta property="og:type" content="website"><meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://bokang-shi.github.io/AIGIS/examples.html"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js" defer></script></head><body class=""><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="index.html"><img src="assets/brand/aigis-mark.svg" alt=""><span>AIGIS</span></a><nav aria-label="Project"><a href="index.html">Project overview</a><a href="methodology.html">Methodology</a><a href="software.html">Software</a><a href="documentation.html">Documentation</a><a href="research.html">Research</a><a href="examples.html" aria-current="page">Example results</a></nav><a class="source-link" href="https://github.com/bokang-shi/AIGIS">GitHub repository</a></div></header><main id="content">
+<header class="article-head"><h1>Example predictions</h1>
+<p class="lede">Inspect saved results from the fitted software. Compare one molecule on its own and in a six-compound library, or see how Selective changes the list.</p></header>
+<section class="result-explorer" aria-label="Saved predictions">
+  <div class="result-inputs">
+    <p class="eyebrow">Published examples <span id="version"></span></p>
+    <label for="case">Prediction</label>
+    <select id="case">
+      <option value="single">Independent Prediction</option>
+      <option value="library">Joint Prediction</option>
+      <option value="selective-response">Joint Prediction · Selective</option>
+      <option value="reviewed">Independent · Reviewed</option>
+    </select>
+    <label for="model">Model</label>
+    <select id="model">
+      <option value="agreement">Agreement</option>
+      <option value="outputs">Kernel</option>
+    </select>
+    <label for="query">Compound</label>
+    <select id="query"></select>
+    <img id="example-structure" src="assets/example-01.svg" width="480" height="235" alt="Structure of the selected example compound">
+    <code id="smiles"></code>
+    <p><a id="source" href="https://github.com/bokang-shi/AIGIS/tree/main/examples/research/">Original files and receipt</a></p>
+  </div>
+  <div class="result-output">
+    <p class="eyebrow" id="scope">Ten ranked protein targets</p>
+    <h2 id="insight" aria-live="polite">Loading saved results…</h2>
+    <p id="explanation"></p>
+    <div class="table-scroll" tabindex="0"><table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="ranks"></tbody>
+    </table></div>
+    <p id="caption"></p>
+  </div>
+</section>
+<noscript>Open the <a href="https://github.com/bokang-shi/AIGIS/tree/main/examples/research/">verified result files</a> to see the rankings without JavaScript.</noscript>
+<article class="article">
+<h2>Try another molecule</h2>
+<p>This static site reads saved examples only. The <a href="software.html#local">private browser workspace</a> accepts your own SMILES and files. It requires a fitted installation for prediction. You can check input structures without private models.</p>
+<p>These ranks are research hypotheses. Scores have no affinity units. Read the <a href="documentation.html#workflow">guide to the evidence</a> or explore the separate <a href="demo/index.html">synthetic walkthrough</a>.</p>
+</article>
+<script src="assets/rankings.js" defer></script>
+<footer class="site-footer"><p>AIGIS is maintained by Bokang Shi.</p><p><a href="https://github.com/bokang-shi/AIGIS">GitHub</a><a href="research.html#attribution">References</a><a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a><button type="button" id="theme" hidden aria-pressed="false">Terminal theme</button></p></footer></main></body></html>

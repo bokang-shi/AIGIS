@@ -1,8 +1,8 @@
-# AIGIS 1.0.0rc1 research release
+# AIGIS 1.0.0 installation and inference
 
-Start with **Independent Prediction, established coverage, Balanced, response off**. The recommended fallback is the guarded full molecular kernel. It accepts a raw, single-parent SMILES, reconstructs the evidence for that molecule, and returns a ten-protein order if the identity guards permit it. Joint Prediction consumes one declared library. The optional [Agreement model](agreement.md) recalibrates molecular evidence and discounts peer contacts with a risk of conflicting reports. The two-calibration average remains available for comparison. The operator controls the installation. No molecule form can override that decision.
+Start with **Independent Prediction, Established, Balanced, response off**. The default for new CLI configurations is [Agreement](agreement.md). It calibrates molecular scores and changes the reliability of library contacts. Joint Prediction consumes one declared library. Existing installations keep their recorded engine. Use `--established kernel` for the earlier CPU configuration.
 
-This is a research release on a dedicated branch. The original `aigis`, `aigis-gui` and `aigis-xv` commands retain their original purposes. Architecture v1.0 still describes six responsibilities. Package version numbers, historical production checkpoints, and experimental rankings are separate identifiers.
+This is the main software release. Architecture v1.0 retains its six responsibilities. Use `aigis-research` or `python -m aigis.release` for current inference. The original `aigis`, `aigis-gui`, `aigis-historical` and `aigis-xv` commands retain their previous purposes. See [release scope, scheduled engines and rollback](release-1.0.md).
 
 See [native inference readiness](native-readiness.md) for entry points, supported settings, asset requirements and the limits of each verification.
 
@@ -36,7 +36,7 @@ The check verifies the installed source inventory and asset registry. Preparatio
 
 The established model reports scores on the original restricted axis. The reviewed service reports an ordinal order with its own evidence. Coverage of the reviewed catalogue does not establish that all proteins have equivalent training data or transfer accuracy. The two catalogues should be evaluated separately. Response evidence is an optional additional measurement model on a 2,607-accession axis.
 
-The [historical acquisition H launcher](historical-acquisition.md) is an independent offline reproduction tool with different training history, hardware and result semantics. The held F comparison, archived development maxima, external benchmark specialist results, and held-role experiments are outside the public prediction interface.
+The optional [Historical H provider](release-1.0.md#historical-h) is available for Established Balanced prediction without response evidence. It consumes a different acquisition bank. H returns ordinal outputs. The [historical launcher](historical-acquisition.md) also remains available for tracing the original molecular acquisition. Held-role validation and unreleased specialist experiments are excluded from the browser.
 
 ## Dependency profiles
 
@@ -45,7 +45,7 @@ The controller, input checks, and established predictions use a chemistry interp
 | Function | Observed environment or requirement |
 |---|---|
 | Package and chemistry | CPython 3.11, NumPy 1.26.4 and RDKit 2024.03.4 |
-| Established model | Linux, GCC 13.2 with g++, C++17 and OpenMP, executable temporary storage, SciPy 1.17.1, LightGBM 4.6.0, threadpoolctl 3.8.0 |
+| Established model | Linux GCC 13.2, or 64-bit Windows with MinGW-w64 g++ 14.3, C++17, OpenMP, executable temporary storage, SciPy 1.17.1, LightGBM 4.6.0, threadpoolctl 3.x |
 | Research compatibility libraries | scikit-learn 1.2.0 and pandas 2.2.2 in the chemistry environment |
 | Auxiliary model process | Python 3.11.5, NumPy 2.4.6, PyTorch 2.9.1, SciPy 1.17.1, LightGBM 4.6.0, scikit-learn 1.9.1, pandas 3.1.2, joblib 1.6.0 and threadpoolctl 3.8.0 on the tested installation |
 | Reviewed extension | The pinned private distribution and its scheduled PBS runtime |
@@ -55,11 +55,11 @@ On a new Linux CPU system install the ordinary prediction profile with `python -
 
 ## Choose the CPU installation
 
-For a machine without a GPU, use the **established kernel** with Independent Prediction and Balanced ordering for a single input. That route needs one chemistry interpreter and the private CPU assets. It also supports Joint Prediction and Selective ordering. Start from an installed wheel with the `research` dependencies, on a Linux compute host with executable temporary storage. The private model directory must already exist. On CX3, use an approved CPU allocation.
+For CPU inference, install the `research` dependencies. The private model directory must already exist. On CX3, use a scheduled allocation. The commands below select Agreement for a single input and retain both Joint Prediction and Selective ordering.
 
 ```bash
 umask 077
-aigis-research configure cpu.json --home "$HOME/aigis" --established kernel --threads 5
+aigis-research configure cpu.json --home "$HOME/aigis" --established agreement --threads 3
 aigis-research check --installation cpu.json --inventory cpu-inventory.json \
   --files-from cpu-files.list
 aigis-research example single single.json
@@ -69,7 +69,22 @@ aigis-research verify result --request single.json
 
 For a private model store at a different location, replace `"$HOME/aigis"` with its parent directory as described in the [asset map](#asset-map-and-recovery). Select 1–8 threads within the allocation. If the wheel is installed with `--target` in a batch job, substitute `"$FIT_PY" -B -m aigis.release` for the console command as shown below.
 
-The CPU-only kernel inventory contains **275 files, 4,550,376,537 bytes (4.24 GiB)**. It excludes the Python environment, compiler, scratch space and outputs. A test copied just these files to a separate node-local directory, re-audited the entire set, cleared the source and prior campaign settings, installed the wheel into a clean target and issued predictions. One and five threads produced byte-identical single-query results. The restored CPU single and library outputs also matched the private HTTP responses byte for byte.
+The current Agreement inventory contains **300 files, 4,741,161,805 bytes**. The optional response bank adds 37 files, 592,995,300 bytes. Kernel alone uses 276 files, 4,717,680,081 bytes. All three counts for the established route now include the 167,303,544-byte biology matrix previously inherited from the batch environment. Historical example receipts and the following Linux timings retain the original versions.
+
+### Windows browser launch
+
+Install a 64-bit CPython 3.11 environment with the `research` dependencies. Put a trusted MinGW-w64 g++ compiler with OpenMP on the launcher's PATH. Rtools45 with GCC 14.3 was exercised. In PowerShell, set `$ModelHome` to the absolute parent of the [registered folders](#asset-map-and-recovery). An operator with an existing verified installation can skip configuration.
+
+```powershell
+python -m pip install ".[research]"
+python -m aigis.release configure cpu.json --home "$ModelHome" --established agreement --threads 3
+python -m aigis.release check --installation cpu.json
+python -m aigis.release serve --installation cpu.json --warm --open
+```
+
+The Windows loader checks the original C++ source and uses the same integer intersections, compiler floating-point options and C ABI. The launcher cleans up native libraries after the worker exits. Linux acceleration flags stay Linux-only. A separately configured response installation can also serve warm requests. A request for response evidence starts a fresh process.
+
+### Reference Linux timings
 
 | Fresh CPU command | Queries | Threads | Wall time | Largest process RSS |
 |---|---:|---:|---:|---:|
@@ -82,13 +97,13 @@ The CPU-only kernel inventory contains **275 files, 4,550,376,537 bytes (4.24 Gi
 
 These are individual cold CLI observations in a 20-core allocation with up to four independent workers. They include native compilation, model loading, chemistry, ranking, writing and built-in output verification. A separate recheck, the prior inventory pass, and queue time are excluded. File caching and simultaneous work vary between cases. The shorter Selective observations do not establish a speed advantage. The timing probe used Linux `wait4` to measure peak memory of the largest process, which can be below the total allocation required. Leave extra memory for the controller, file cache, larger queries and other processes.
 
-The optional Agreement model adds 24 files and 23,481,724 bytes to the kernel installation. It supports the same two strategies and objectives. See its [development comparisons and limitations](agreement.md#what-was-measured).
+The Agreement model adds 24 files and 23,481,724 bytes to Kernel. It supports the same strategies and objectives. See the [development comparison and limitations](agreement.md#what-was-measured).
 
 The optional average uses a second calibrated estimate aligned by protein. Its combined CPU inventory is 296 files, 4,990,341,604 bytes (4.65 GiB). A separate six-query Joint run with that installation took 43.69 s. This comparison used different storage locations and cache states. The kernel is the smallest supported established installation, and both profiles remain available to authorised operators.
 
 ### Reuse the CPU model across requests
 
-For repeated on-campus use, choose `--established kernel` with no reviewed or response options. Use a single **warm CPU session** to avoid reloading the same models before every request. The batch command below uses one process for two separate JSON requests. The optional browser command starts its own session.
+A **warm CPU session** reuses the fitted model. For CLI batch use an established-only installation without response. Each library is a separate request. The browser maintains its own session.
 
 ```bash
 aigis-research example library library.json
@@ -137,9 +152,9 @@ cd "$TMPDIR"
   --inventory private-inventory.json
 ```
 
-`--no-deps` is for a pre-provisioned environment. Start in a clean directory, with the wheel installed ahead of any previous source tree. Put the private inventory and configuration in appropriately protected storage. The first `check` covers the software, including the optional Agreement adapter and its separate model inventory. The second follows root and nested manifests, resolves versioned bundles, and hashes the referenced private files. This is a potentially substantial storage read. Use a compute node.
+Use `--no-deps` only in a provisioned environment. Install the wheel into a clean target. Keep the inventory and configuration private. The initial check covers sources and registry pins. The installation check reads every fitted asset in the selected groups.
 
-Omit `--reviewed --response --auxiliary-python ...` for the default kernel alone. Add `--established agreement` for the experimental Agreement model, `--established average` for the optional equal mixture, or `--established off --reviewed` and the auxiliary interpreter for a reviewed-only worker. The configuration accepts 1–8 threads within the allocation. A model choice is fixed per operator installation. A request cannot select an executable, weight, threshold, identity mask, or alternate checkpoint.
+Omit `--reviewed --response --auxiliary-python ...` for Agreement alone. Use `--established kernel` for the previous CPU engine, `--established average` for the equal mixture, or `--established off --reviewed` with the auxiliary interpreter for a reviewed-only worker. Configure 1–8 threads within the allocation. The operator chooses the model. Molecule requests cannot change paths, executables, weights, thresholds or identity masks.
 
 ### Asset map and recovery
 
@@ -152,6 +167,7 @@ Paths below are relative to the operator's `--home`. The installation JSON recor
 | `XIX` | `phase19-20261226` | Original measured-response weights under `workstation/models/approved01` |
 | `XX` | `phase20-20261228` | Admission and molecular model releases, peer fits, calibrated kernels, private target mapping, and graded response weights |
 | `XXII` | `phase22-20261229` | Only for Agreement. Twenty molecular and four contact weights listed in the [optional index](../src/aigis/release/experimental.json) |
+| `BIO` | `bio-20261222` | Required `inputs/biology.npz` for established routes. The [installer](../src/aigis/release/installation.py) checks its digest. Legacy configurations resolve this folder beside the Phase XX root. |
 
 The [private root index](../src/aigis/release/assets.json) lists trusted relative locations, model fingerprints and file SHA-256 values. The [engine index](../src/aigis/release/engine.json) fixes the inference source closure. The [original installed-inference manifest](../src/aigis/phase15/configs/inference.json) belongs to the additional historical reconstruction. The modern kernel does not need the full collection of historical experiments. The complete kernel, average, reviewed and response audit on CX3 resolved **1,128 distinct files and 12,456,523,070 bytes**. These counts exclude environments, private outputs, the optional Agreement weights, and the historical H installation.
 
@@ -169,16 +185,16 @@ For the standard directory layout, `check --files-from` emits the relative names
 umask 077
 mkdir -m 700 "$RESTORE"
 rsync -rt --from0 --files-from=cpu-files.list "$HOME/aigis/" "$RESTORE/"
-aigis-research configure restored.json --home "$RESTORE" --established kernel --threads 5
+aigis-research configure restored.json --home "$RESTORE" --established agreement --threads 3
 aigis-research check --installation restored.json --inventory restored-inventory.json
 cmp cpu-inventory.json restored-inventory.json
 ```
 
 Repeat the rsync and verification steps after an interrupted transfer, using the same directory and list and fresh inventory names. If a size or digest disagrees, rerun the transfer with `--checksum` and investigate any remaining mismatch. There is no deletion option in this workflow. With nonstandard independent roots, map the private inventory per root instead. The minimal restoration used the CPU kernel. The full reviewed installation has additional PBS, interpreter and directory requirements.
 
-### What was recovered and rerun
+### Historical recovery evidence from the release candidate
 
-A second scheduled recovery exercise restored the complete modern installation from its inventory. It used the existing Python environments, a fresh wheel target and a separate scratch root containing only the 1,128 listed files plus the empty private result directory. The initial audit took 34.712 seconds, the node-local transfer 43.021 seconds and rechecking 20.298 seconds. The source and destination inventory digests matched exactly.
+The earlier recovery exercise used 1,128 inventoried files and the then-inherited biology path. It ran within a provisioned cluster environment. Use the 1.0.0 inventory for new restores.
 
 All seven resulting `predictions.json` files were byte-identical to their prior CLI or authenticated HTTP references. These comprised the [four published examples](../examples/research/README.md), the average model's six-input Joint Prediction, reviewed Joint Prediction with response, and reviewed Independent Selective with response. The latter two supplied response margins for 39 of 60 and 5 of 10 positions respectively. The four public examples also had zero maximum score difference under the live smoke checker.
 
@@ -255,10 +271,10 @@ The [validation ledger](release-verification.json) records per-build hashes, tim
 | Installation and private source checks | [installation](../src/aigis/release/installation.py), [registry builder](../scripts/release_inventory.py) |
 | Isolation and reviewed handoff | [runner](../src/aigis/release/runner.py), [worker](../src/aigis/release/worker.py), [reviewed service](../research/phase20/reviewed.py) |
 | Established prediction with numeric evidence | [orchestration](../src/aigis/release/established.py), [guarded intake](../research/phase20/direct.py), [kernel binding](../research/phase20/candidate.py) |
-| Optional Agreement model | [Adapter](../src/aigis/release/experimental.py), [training and release notes](agreement.md) |
+| Agreement default | [Adapter](../src/aigis/release/experimental.py), [training and release notes](agreement.md) |
 | Library propagation and Selective | [relay](../research/phase20/joint/residual_relay20.py), [transport](../research/phase20/joint/two_step20.py), [selector](../research/phase20/selective_kernel.py) |
 | Optional measured-response evidence | [scoring](../research/phase20/response/__init__.py), [member index](../research/phase20/response/weights.json) |
-| Optional historical H reproduction | [launcher](../src/aigis/release/historical.py), [operating notes](historical-acquisition.md) |
+| Scheduled specialist | [Provider](../src/aigis/release/provider.py), [ordering](../src/aigis/release/ordering.py), [configuration and limitations](release-1.0.md) |
 | Private browser | [staging](../src/aigis/release/staging.py), [HTTP contract](private-staging.md) |
 
 Run the following from the tagged checkout after installing the package. The public tests cover real input preparation, unsupported profiles, tampering, manifest recursion, authentication and chemistry preview. They do not need private model files.
@@ -281,7 +297,7 @@ The distribution builder filters the research namespace to the named inference f
 | Symptom | Action |
 |---|---|
 | Unexpected source or model | Check the active wheel and clear unrelated `PYTHONPATH` entries. Restore exact LF files and model hashes. |
-| Missing compiler or shared-library loading error | Use Linux with a C++17/OpenMP compiler and executable scratch storage. No compilation belongs on a login node. |
+| Missing compiler or shared-library loading error | Check the C++17 compiler, OpenMP, 64-bit ABI, executable temporary directory and PATH. Use Linux for accelerated or scheduled workers. |
 | Reviewed launch rejected | Use the approved PBS driver, the verified reviewed installation, visible chemistry interpreter, and a writable private result directory. |
 | No ranks for an established input | Read `status.tsv`. An overlap guard is a deliberate scientific decision. Do not bypass it. |
 | Missing response | Check the requested flag, the auxiliary environment, the pinned member files, and `response_status`. |

@@ -7,7 +7,9 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import dataclass
+import csv
+from dataclasses import dataclass, replace
+import io
 from http import HTTPStatus
 import os
 from pathlib import Path
@@ -19,11 +21,11 @@ from threading import Lock
 import time
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
-from research.phase20.interface import checked_json, encode, write_new
+from research.phase20.interface import checked_json, digest, encode, write_new
 
 from . import __version__
 from .contracts import EVIDENCE, MAX_BYTES, MAX_QUERIES, MAX_SMILES, PROFILES, parse, verify
-from .installation import HERE, Installation, check_sources
+from .installation import ASSETS as MODEL_ASSETS, AXIS, HERE, Installation, check_sources, index
 from .runner import predict
 
 STAGE = HERE / "stage"
@@ -62,17 +64,41 @@ class _Job:
     state: str = "queued"
     ended: float | None = None
     files: dict[str, bytes] | None = None
+    symbols: dict[str, str] | None = None
+
+
+def _symbols(installation, raw):
+    """Label only returned accessions. Never expose a catalogue or alter a signed download."""
+    if not installation.established:
+        return {}
+    try:
+        axis = installation.path(AXIS).read_bytes()
+        if digest(axis) != index("assets.json", MODEL_ASSETS)["established"]["files"][AXIS]:
+            return {}
+        issued = {t["accession"] for row in checked_json(raw)["results"] for t in row["targets"]}
+        rows = csv.DictReader(io.StringIO(axis.decode("utf-8")), delimiter="\t")
+        return {r["accession"]: r["symbol"] for r in rows if r["accession"] in issued and r["symbol"]}
+    except (OSError, ValueError, KeyError, csv.Error):
+        return {}
+
+
+def _cpu(installation):
+    if installation.response and not installation.reviewed:
+        return replace(installation, response=False, auxiliary_python=None)
+    return installation
 
 
 class Jobs:
     """One native process at a time. Keep a bounded set of verified downloads in memory."""
     def __init__(self, installation: Installation, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False):
+                 reuse_repeats=False, target_index=False, provider=None):
         self.installation = installation
+        self.provider = provider
+        self.remote = ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider") if provider else None
         self.session = None
         if warm:
             from .session import Session
-            self.session = Session(installation, quiet=True, timeout=HARD_TIMEOUT,
+            self.session = Session(_cpu(installation), quiet=True, timeout=HARD_TIMEOUT,
                                    accelerated=accelerated, reuse_repeats=reuse_repeats,
                                    target_index=target_index)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="prediction")
@@ -86,8 +112,11 @@ class Jobs:
                 if item.ended is not None and now - item.ended >= LIFETIME:
                     del self.jobs[key]
 
-    def submit(self, payload, request):
-        self.installation.accepts(request)
+    def submit(self, payload, request, *, scheduled=False):
+        runner = self.provider if scheduled else self.installation
+        if runner is None:
+            raise ValueError("Unavailable route.")
+        runner.accepts(request)
         self.expire()
         with self.lock:
             active = sum(job.ended is None for job in self.jobs.values())
@@ -95,10 +124,11 @@ class Jobs:
                 return None
             key = secrets.token_hex(16)
             job = self.jobs[key] = _Job()
-            self.pool.submit(self._run, job, payload, request)
+            pool = self.remote if scheduled else self.pool
+            pool.submit(self._run, job, payload, request, scheduled)
             return key
 
-    def _run(self, job, payload, request):
+    def _run(self, job, payload, request, scheduled):
         with self.lock:
             job.state = "running"
         try:
@@ -106,13 +136,16 @@ class Jobs:
                 tmp = Path(folder)
                 settings, source, output = tmp / "operator.json", tmp / "request.json", tmp / "issued"
                 write_new(source, encode(payload))
-                if self.session is not None:
+                if scheduled:
+                    self.provider.predict(source, output)
+                elif self.session is not None and not request.response:
                     self.session.predict(source, output)
                 else:
                     self.installation.save(settings)
                     predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True)
                 verify(output, request)
                 files = {name: (output / name).read_bytes() for name in DOWNLOADS}
+            job.symbols = _symbols(self.installation, files["predictions.json"])
             state = "complete"
         except Exception:
             # No local paths, stack traces, private input or model output in HTTP responses.
@@ -128,10 +161,13 @@ class Jobs:
                 return None
             if name:
                 return (item.files or {}).get(name)
-            return dict(state=item.state, downloads=list(item.files or {}))
+            return dict(state=item.state, downloads=list(item.files or {}),
+                        **({"symbols": item.symbols} if item.files and item.symbols else {}))
 
     def close(self):
         self.pool.shutdown(wait=True, cancel_futures=True)
+        if self.remote:
+            self.remote.shutdown(wait=True, cancel_futures=True)
         if self.session is not None:
             self.session.close()
         with self.lock:
@@ -176,11 +212,14 @@ def _reply(start, code, body, media="application/json", download=None):
 
 class Staging:
     def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False):
+                 reuse_repeats=False, target_index=False, provider=None):
         if not re.fullmatch("[A-Za-z0-9_-]{32,160}", token):
             raise ValueError("Use a random URL-safe token of at least 32 characters.")
         self._auth = "Bearer " + token
         self.deployment = deployment
+        self.provider = provider
+        if provider and deployment is None:
+            raise ValueError("Scheduled profiles require a configured installation.")
         if warm and deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
         if accelerated and not warm:
@@ -193,7 +232,7 @@ class Staging:
         self.reuse_repeats = reuse_repeats
         self.accelerated = accelerated
         self.warm = warm
-        self.jobs = Jobs(deployment, warm=warm, accelerated=accelerated,
+        self.jobs = Jobs(deployment, provider=provider, warm=warm, accelerated=accelerated,
                          reuse_repeats=reuse_repeats, target_index=target_index) if deployment else None
 
     def status(self):
@@ -203,7 +242,13 @@ class Staging:
             axes.append("established")
         if d and d.reviewed and os.getenv("PBS_JOBID"):
             axes.append("reviewed")
-        return dict(release=__version__, architecture="1.0", research=True,
+        routes = list(self.provider.routes) if self.provider else []
+        offered = set(axes)
+        if "reviewed" in routes:
+            offered.add("reviewed")
+        if "historical" in routes:
+            offered.add("established")
+        return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
                     prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
                     **({"target_index": True} if self.target_index else {}),
                     **({"reuse_repeats": True} if self.reuse_repeats else {}),
@@ -211,7 +256,7 @@ class Staging:
                     response=bool(d and d.response), max_queries=MAX_QUERIES,
                     retention_seconds=LIFETIME, scores=EVIDENCE,
                     profiles=[dict(coverage=c, mode=m, objective=o) for c, m, o in PROFILES
-                              if d is None or c in axes])
+                              if d is None or c in offered])
 
     def __call__(self, env, start):
         path, host, method = env["PATH_INFO"], env.get("HTTP_HOST", ""), env["REQUEST_METHOD"]
@@ -229,7 +274,7 @@ class Staging:
             return _reply(start, 401, dict(error="Enter the private session token."))
         if path == "/api/status" and method == "GET":
             return _reply(start, 200, self.status())
-        if method == "POST" and path in ("/api/structure", "/api/prepare", "/api/jobs"):
+        if method == "POST" and path in ("/api/structure", "/api/prepare", "/api/jobs", "/api/provider"):
             try:
                 payload = _payload(env)
                 if path == "/api/structure":
@@ -238,9 +283,11 @@ class Staging:
                 if path == "/api/prepare":
                     rows = [dict(query_id=k, smiles=s) for k, s in zip(req.ids, req.smiles, strict=True)]
                     return _reply(start, 200, dict(rows=rows, distinct=len(set(req.smiles))))
-                if not self.jobs or req.coverage not in self.status()["available"]:
+                scheduled = path == "/api/provider"
+                if (not self.jobs or (scheduled and not self.provider)
+                        or (not scheduled and req.coverage not in self.status()["available"])):
                     return _reply(start, 409, dict(error="This target catalogue is unavailable here."))
-                job = self.jobs.submit(payload, req)
+                job = self.jobs.submit(payload, req, scheduled=scheduled)
                 if job is None:
                     return _reply(start, 429, dict(error="The private job queue is full. Try later."))
                 return _reply(start, 202, dict(id=job))
@@ -282,8 +329,9 @@ class _PrivateServer(WSGIServer):
 
 
 @contextmanager
-def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False, target_index=False):
-    app = Staging(token, installation, warm=warm, accelerated=accelerated,
+def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False,
+                 target_index=False, provider=None):
+    app = Staging(token, installation, provider=provider, warm=warm, accelerated=accelerated,
                   reuse_repeats=reuse_repeats, target_index=target_index)
     try:
         with make_server("127.0.0.1", port, app, server_class=_PrivateServer,
@@ -293,7 +341,8 @@ def local_server(port, token, installation, *, warm=False, accelerated=False, re
         app.close()
 
 
-def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False, target_index=False):
+def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False,
+          target_index=False, provider_path=None, open_browser=False):
     if not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged loopback port.")
     check_sources()
@@ -308,7 +357,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         if deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
         from .session import supported
-        supported(deployment)
+        supported(_cpu(deployment))
         if accelerated:
             from .installation import accelerated_backend
             accelerated_backend().preflight()
@@ -316,15 +365,22 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         if deployment.reviewed and not os.getenv("PBS_JOBID"):
             raise RuntimeError("The reviewed release requires its scheduled PBS worker.")
         deployment.audit()
+    provider = None
+    if provider_path:
+        from .provider import Provider
+        provider = Provider.read(provider_path)
     token = os.environ.pop("AIGIS_STAGING_TOKEN", "")
     if not token:
         if not sys.stderr.isatty():
             raise RuntimeError("Supply AIGIS_STAGING_TOKEN privately for noninteractive staging.")
         token = secrets.token_urlsafe(32)
         print(f"Private session token {token}", file=sys.stderr)
-    with local_server(port, token, deployment, warm=warm, accelerated=accelerated,
+    with local_server(port, token, deployment, provider=provider, warm=warm, accelerated=accelerated,
                       reuse_repeats=reuse_repeats, target_index=target_index) as http:
         print(f"Private AIGIS staging on http://127.0.0.1:{port}/", file=sys.stderr, flush=True)
+        if open_browser:
+            import webbrowser
+            webbrowser.open(f"http://127.0.0.1:{port}/")
         try:
             http.serve_forever()
         except KeyboardInterrupt:

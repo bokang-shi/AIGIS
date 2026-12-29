@@ -7,6 +7,7 @@ let canonical = [];
 let packet;
 let activeJob;
 let structureUrl;
+let symbols = {};
 let viewNumber = 0;
 
 function item(tag, text) {
@@ -46,7 +47,9 @@ async function api(path, data, binary = false) {
 function resetView() {
   canonical = [];
   activeJob = null;
+  el("consent").checked = false;
   packet = null;
+  symbols = {};
   viewNumber++;
   el("ranked").hidden = el("identity").hidden = el("exports").hidden = el("view").hidden = true;
   el("empty").hidden = false;
@@ -57,32 +60,59 @@ function resetView() {
   announce("");
 }
 
+function routes() {
+  const engine = el("engine");
+  const coverage = el("coverage").value;
+  const installed = capabilities.available.includes(coverage);
+  engine.replaceChildren();
+  if (installed || capabilities.prepared_only) {
+    const model = coverage === "reviewed" ? "Reviewed" : capabilities.established_model || "Preview";
+    engine.add(new Option(model[0].toUpperCase() + model.slice(1) + " · Local", "local"));
+  }
+  const remote = coverage === "reviewed" ? "reviewed" : "historical";
+  if (capabilities.provider_routes.includes(remote)) {
+    const name = remote === "historical" ? "Historical H" : "Reviewed";
+    engine.add(new Option(name + " · Scheduled", remote));
+  }
+  el("routing").hidden = capabilities.prepared_only;
+}
+
 function help() {
+  const engine = el("engine").value;
+  const historical = engine === "historical";
+  const scheduled = engine !== "local";
   const joint = el("mode").value === "Joint Prediction";
   const reviewed = el("coverage").value === "reviewed";
-  const selective = capabilities.profiles.some(
+  const selective = !historical && capabilities.profiles.some(
     row => row.coverage === el("coverage").value && row.mode === el("mode").value
       && row.objective === "selective");
   el("objective").options[1].disabled = !selective;
   if (!selective) el("objective").value = "balanced";
   el("strategy").textContent = joint
-    ? "Share evidence among eligible peers in this library. Keep the library together."
-    : "Predict each eligible molecule using its own evidence.";
+    ? "Keep the library together. At least two distinct molecules are required."
+    : "Each molecule is scored on its own.";
   el("objectiveNote").textContent = !selective
-    ? "Reviewed Joint Prediction supports Balanced ordering only."
+    ? historical ? "H uses Balanced ordering only." : "Reviewed Joint Prediction uses Balanced ordering only."
     : el("objective").value === "selective"
       ? reviewed ? "Use the reviewed model’s measured-response evidence."
-        : "Protect ranks 1–3 and penalise weak historical neighbours in the remaining positions."
-      : "Use the recommended ranking for the chosen catalogue.";
-  el("responseNote").textContent = capabilities.response
-    ? "Report a separate margin for supported targets."
-    : "The optional response model is unavailable in this session.";
+        : "Protect ranks 1–3 and penalise weak historical neighbours at later ranks."
+      : "";
+  el("engineNote").textContent = historical
+    ? "Specialist · Up to 160 rows. Returns ranks only. " + (joint
+      ? "Eligible libraries can use 22 peers or Community ordering."
+      : "Preserves the leader and reorders ranks 2–10.")
+    : scheduled ? "Scheduled search across the reviewed catalogue."
+      : capabilities.prepared_only ? "" : "Runs on this computer.";
+  el("response").disabled = historical || !capabilities.response && engine !== "reviewed";
+  if (el("response").disabled) el("response").checked = false;
+  el("responseNote").textContent = el("response").disabled
+    ? "Response is unavailable on this engine." : "A separate margin for supported targets.";
+  el("remote").hidden = !scheduled;
+  el("run").textContent = scheduled ? "Submit job" : "Predict";
   el("retention").textContent = capabilities.prepared_only
-    ? "Chemistry checks are active. Prediction requires a private model installation."
-    : (capabilities.accelerated ? "Accelerated CPU session. " : capabilities.warm ? "Warm CPU session. " : "") +
-      (!reviewed && capabilities.established_model === "agreement" ? "Experimental Agreement model. " : "") +
-      "Downloads expire 30 minutes after completion." +
-      (reviewed ? " The historical reviewed service also retains a private result in the operator’s storage." : "");
+    ? "Structure checks are available. Prediction requires a private model installation."
+    : "Browser downloads expire 30 minutes after completion. Save the files you need." +
+      (reviewed && !scheduled ? " Reviewed predictions also have a private operator copy." : "");
 }
 
 el("access").addEventListener("submit", async event => {
@@ -97,9 +127,9 @@ el("access").addEventListener("submit", async event => {
       ? "Private session · Input checks only"
       : "Private session · Up to " + capabilities.max_queries + " molecules";
     for (const option of el("coverage").options)
-      option.disabled = !capabilities.prepared_only && !capabilities.available.includes(option.value);
+      option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
     if (capabilities.available.length) el("coverage").value = capabilities.available[0];
-    el("response").disabled = !capabilities.response;
+    routes();
     el("run").hidden = capabilities.prepared_only;
     el("login").hidden = true;
     el("workspace").hidden = el("lock").hidden = false;
@@ -161,16 +191,22 @@ function rankTable(row) {
   const body = el("predictions");
   body.replaceChildren();
   const reviewed = packet.coverage === "reviewed";
-  const columns = reviewed
+  const historical = packet.delivery === "historical_h";
+  el("ordinal").hidden = !historical;
+  if (historical) el("ordinal").textContent =
+    "H returns ordinal predictions. Parent rank shows the position before the final ordering step.";
+  const columns = historical ? [["parent_rank", "Parent rank"], ["protected", "Protected"]] : reviewed
     ? [["direct_historical_support", "Historical support"], ["registered_in_2024", "2024 record"],
        ["anchor_rank", "Anchor rank"]]
     : [["retrieval_score", "Retrieval"], ["molecular_score", "Molecular"], ["ranking_score", "Ranking"]];
   if (!reviewed && packet.objective === "selective") columns.push(["selection_score", "Selective"]);
   if (packet.response) columns.push(["response_margin", "Response"]);
   const secondary = ["retrieval_score", "molecular_score", "selection_score", "registered_in_2024", "anchor_rank"];
+  const labels = row.targets.some(t => symbols[t.accession]);
   const head = el("columns");
   head.replaceChildren();
-  for (const [key, title] of [["rank", "Rank"], ["accession", "UniProt"], ...columns]) {
+  for (const [key, title] of [["rank", "Rank"], ["accession", "UniProt"],
+      ...(labels ? [["symbol", "Symbol"]] : []), ...columns]) {
     const cell = item("th", title);
     cell.scope = "col";
     if (secondary.includes(key)) cell.className = "secondary-column";
@@ -187,7 +223,7 @@ function rankTable(row) {
         line.classList.toggle("selected", line === tr);
         line.querySelector("button").setAttribute("aria-pressed", String(line === tr));
       }
-      el("target").textContent = t.accession + " · Evidence";
+      el("target").textContent = [t.accession, symbols[t.accession], "Evidence"].filter(Boolean).join(" · ");
       const scores = {};
       for (const [key] of columns) if (key in t) scores[key] = t[key];
       describe(el("evidence"), {...scores, response_status: t.response_status, ...t.evidence});
@@ -195,10 +231,15 @@ function rankTable(row) {
     const cell = document.createElement("td");
     cell.append(button);
     tr.append(cell);
+    if (labels) {
+      const label = item("td", symbols[t.accession] || "—");
+      label.className = "symbol";
+      tr.append(label);
+    }
     for (const [k] of columns) {
       const value = (k in t ? t[k] : t.evidence[k]) ?? null;
       const shown = value === null ? "—" : typeof value === "boolean" ? (value ? "Yes" : "No")
-        : k === "anchor_rank" ? String(value) : value.toFixed(5);
+        : ["anchor_rank", "parent_rank"].includes(k) ? String(value) : value.toFixed(5);
       const v = item("td", shown);
       if (secondary.includes(k)) v.className = "secondary-column";
       v.title = k === "response_margin" && value === null
@@ -240,7 +281,10 @@ async function render() {
       el("ranked").hidden = false;
     } else {
       el("identity").hidden = false;
-      el("identity").textContent = "Historical overlap. Ranks and library votes were withheld.";
+      const decision = packet.status.find(s => s.query_id === id).state;
+      el("identity").textContent = decision === "overlap_guard"
+        ? "Historical overlap. Ranks and library votes were withheld."
+        : "The specialist withheld this row (" + decision.replaceAll("_", " ") + ").";
     }
   }
   const image = await api("/api/structure", {smiles: chosen.smiles}, true);
@@ -251,6 +295,11 @@ async function render() {
 }
 
 async function execute(predict) {
+  const scheduled = el("engine").value !== "local";
+  if (predict && scheduled && !el("consent").checked) {
+    announce("Confirm that you want to send these molecules to the private cluster.", true);
+    return;
+  }
   resetView();
   el("controls").disabled = true;
   try {
@@ -261,21 +310,36 @@ async function execute(predict) {
     for (const row of canonical) el("molecule").add(new Option(row.query_id, row.query_id));
     el("empty").hidden = true;
     el("view").hidden = false;
+    if (window.innerWidth <= 800) el("progress").scrollIntoView({block: "start"});
     await render();
     announce(canonical.length + " accepted inputs · " + checked.distinct + " distinct structures");
     if (!predict || capabilities.prepared_only) return;
-    activeJob = (await api("/api/jobs", data)).id;
+    if (scheduled && el("engine").value === "historical" && canonical.length > 160)
+      throw new Error("Historical H accepts at most 160 rows. Use the local engine for larger libraries.");
+    activeJob = (await api(scheduled ? "/api/provider" : "/api/jobs", data)).id;
+    const began = Date.now();
     const path = "/api/jobs/" + activeJob;
     while (true) {
       const status = await api(path);
       if (status.state === "failed")
         throw new Error("The prediction worker failed. Check the private installation using the CLI.");
-      if (status.state === "complete") break;
-      announce(status.state === "queued" ? "Queued for prediction…" : "Predicting targets…");
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      if (status.state === "complete") {
+        symbols = status.symbols || {};
+        break;
+      }
+      const elapsed = Math.floor((Date.now() - began) / 1000);
+      const detail = scheduled ? "Waiting for the private scheduler and prediction worker"
+        : status.state === "queued" ? "Queued for prediction" : "Predicting targets on this computer";
+      announce(detail + " · " + elapsed + " s");
+      await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }
     packet = await api(path + "/predictions.json");
     announce(packet.results.length + " of " + packet.submitted + " molecules received rankings.");
+    const accepted = new Set(packet.results.map(row => row.query_id));
+    for (const option of el("molecule").options) {
+      if (!accepted.has(option.value)) option.text += " · withheld";
+    }
+    if (packet.results.length) el("molecule").value = packet.results[0].query_id;
     el("exports").hidden = false;
     await render();
   } catch (e) {
@@ -302,11 +366,15 @@ el("save").addEventListener("click", async () => {
   }
 });
 el("smiles").addEventListener("input", resetView);
-for (const id of ["mode", "objective", "coverage", "response"])
-  el(id).addEventListener("change", () => { resetView(); help(); });
-el("example").addEventListener("click", async () => {
+for (const id of ["mode", "objective", "coverage", "response", "engine"])
+  el(id).addEventListener("change", () => {
+    resetView();
+    if (id === "coverage") routes();
+    help();
+  });
+async function example(name) {
   try {
-    const data = (await (await fetch("/assets/examples.json")).json()).library;
+    const data = (await (await fetch("/assets/examples.json")).json())[name];
     el("smiles").value = data.queries.map(r => r.query_id + "\t" + r.smiles).join("\n");
     el("mode").value = data.mode;
     resetView();
@@ -314,21 +382,48 @@ el("example").addEventListener("click", async () => {
   } catch (e) {
     problem(e);
   }
-});
-el("load").addEventListener("click", () => el("file").click());
-el("file").addEventListener("change", async () => {
+}
+el("example").addEventListener("click", () => example("library"));
+el("single").addEventListener("click", () => example("single"));
+
+async function loadFile(files) {
+  if (el("controls").disabled || !files.length) return;
   try {
-    const file = el("file").files[0];
-    if (!file) return;
-    if (file.size > 1048576) throw new Error("Choose a text or TSV file under 1 MiB.");
-    el("smiles").value = (await file.text()).replace(/^query_id\tsmiles\r?\n/i, "");
+    if (files.length !== 1 || files[0].size > 1048576)
+      throw new Error("Choose one SMILES or TSV file under 1 MiB.");
+    const data = (await files[0].text()).replace(/^\uFEFF/, "").trimEnd();
+    const lines = data.split(/\r?\n/);
+    const header = lines[0].toLowerCase().trim();
+    if (/^(?:query_id|id)\tsmiles$|^smiles$/.test(header)) lines.shift();
+    // Standard .smi is SMILES then optional ID. Explicit TSV headers win.
+    const reverse = /^smiles\t(?:query_id|id)$/.test(header);
+    if (reverse) lines.shift();
+    const smi = /\.smi$/i.test(files[0].name) && !header.includes("id\tsmiles");
+    const rows = lines.filter(line => line.trim()).map(line => {
+      if (!smi && !reverse) return line;
+      const fields = line.trim().split(/\s+/);
+      if (fields.length > 2) throw new Error("Use at most one short ID per SMILES.");
+      return fields.reverse().join("\t");
+    });
+    if (!rows.length) throw new Error("This file has no molecule rows.");
+    el("smiles").value = rows.join("\n");
     resetView();
+    announce(rows.length + " rows loaded. Check inputs before prediction.");
   } catch (e) {
     problem(e);
   } finally {
     el("file").value = "";
   }
-});
+}
+el("load").addEventListener("click", () => el("file").click());
+el("file").addEventListener("change", () => loadFile(el("file").files));
+for (const type of ["dragover", "dragleave", "drop"]) {
+  el("smiles").addEventListener(type, e => {
+    e.preventDefault();
+    el("smiles").classList.toggle("drag", type === "dragover");
+    if (type === "drop") loadFile(e.dataTransfer.files);
+  });
+}
 el("clear").addEventListener("click", () => {
   el("smiles").value = "";
   resetView();

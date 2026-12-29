@@ -68,6 +68,8 @@ class Release(unittest.TestCase):
             self.skipTest("Examples live in the source distribution.")
         request = contracts.parse(samples()["single"])
         result = checked_json((base / "predictions.json").read_bytes())
+        # Forge a same-release export so that row binding is the only changed invariant.
+        result["release"] = contracts.__version__
         result["status"][0]["query_id"] = result["results"][0]["query_id"] = "other"
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "changed"
@@ -127,7 +129,7 @@ class Release(unittest.TestCase):
                 self.assertEqual(cli.main(["verify", str(folder)]), 2)
             private = base / "deployment.json"
             self.assertEqual(cli.main(["configure", str(private), "--home", str(base)]), 0)
-            self.assertEqual(installation.Installation.read(private).groups, ("established", "kernel"))
+            self.assertEqual(installation.Installation.read(private).groups, ("established", "kernel", "agreement"))
             self.assertEqual(cli.main(["check", "--installation", str(private)]), 2)
             if os.name == "posix":
                 self.assertEqual(private.stat().st_mode & 0o777, 0o600)
@@ -231,7 +233,7 @@ class Release(unittest.TestCase):
             self.assertFalse(cli.parser().parse_args(["serve", "--installation", "cpu.json"]).warm)
             args = cli.parser().parse_args(["batch", "series", "1.json", "2.json", "--installation", "cpu.json"])
             self.assertEqual(args.requests, [Path("1.json"), Path("2.json")])
-            if os.name == "posix":
+            if os.name in ("posix", "nt"):
                 inp = tmp / "input.json"
                 inp.write_bytes(encode(samples()["reviewed"]))
                 with session.Session(cpu) as resident:
@@ -356,9 +358,9 @@ class Release(unittest.TestCase):
 
 
 @contextmanager
-def local_client(deployment=None):
+def local_client(deployment=None, *, provider=None):
     token = secrets.token_urlsafe(32)
-    with staging.local_server(0, token, deployment) as server:
+    with staging.local_server(0, token, deployment, provider=provider) as server:
         thread = Thread(target=server.serve_forever, args=(.05,), daemon=True)
         thread.start()
 
@@ -451,6 +453,93 @@ class PrivateWeb(unittest.TestCase):
             invalid["results"][0]["targets"][0].update(change)
             with self.assertRaises(ValueError):
                 contracts._validate(invalid, profile)
+
+
+class ScheduledRelease(unittest.TestCase):
+    def test_preparation_has_no_scheduled_path(self):
+        with local_client() as call:
+            self.assertEqual(call("/api/provider", samples()["single"])[0], 409)
+            self.assertEqual(call("/api/provider", samples()["single"], authenticated=False)[0], 401)
+            self.assertEqual(checked_json(call("/api/status")[2])["provider_routes"], [])
+
+    def test_routing_before_execution(self):
+        from dataclasses import replace
+        from aigis.release.provider import method
+        one, six = [contracts.parse(samples()[k]) for k in ("single", "library")]
+        self.assertEqual(method(one), "independent")
+        self.assertEqual(method(six), "joint")
+        self.assertEqual(method(contracts.parse(samples()["reviewed"])), "reviewed")
+        for n, expected in ((22, "joint"), (23, "atom22"), (28, "atom22"), (29, "community")):
+            texts = tuple("C" * k for k in range(1, n + 1))
+            self.assertEqual(method(replace(six, smiles=texts + texts)), expected)
+        for bad in (replace(one, response=True), replace(one, objective="selective"),
+                    replace(one, ids=("x",) * 161, smiles=("CC",) * 161)):
+            with self.assertRaises(ValueError):
+                method(bad)
+
+    def test_private_driver_and_rank_protection(self):
+        from aigis.release.provider import Provider, historical_result
+        single = samples()["single"]
+        req = contracts.parse(single)
+        parent = [f"P{i:05d}" for i in range(10)]
+        order = [parent[0], *parent[:0:-1]]
+        row = dict(query_id=req.ids[0], status="eligible", parent=parent, targets=order)
+        packet = dict(schema="aigis-h-provider-v1", method="independent",
+                      request_sha256=req.raw_sha256, proof_sha256="b" * 64, results=[row])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            request, driver, config = root / "input.json", root / "driver.py", root / "operator.json"
+            write_new(request, encode(single))
+            driver.write_text("import sys, pathlib\nassert sys.argv[1]=='independent'\n"
+                              f"pathlib.Path(sys.argv[3]).write_bytes({encode(packet)!r})\n", encoding="utf8")
+            write_new(config, encode(dict(driver=str(driver), sha256=installation.file_sha(driver),
+                                          routes=["historical"])))
+            runner = Provider.read(config)
+            with self.assertRaises(ValueError):
+                runner.accepts(contracts.parse(samples()["reviewed"]))
+            folder = root / "predicted"
+            runner.predict(request, folder)
+            contracts.verify(folder, req)
+            issued = checked_json((folder / "predictions.json").read_bytes())
+            targets = issued["results"][0]["targets"]
+            self.assertEqual([t["accession"] for t in targets], order)
+            self.assertTrue(all(t[k] is None for k in contracts.SCORES for t in targets))
+            self.assertEqual(targets[1]["evidence"]["parent_rank"], 10)
+            targets[1]["ranking_score"] = 0.5
+            with self.assertRaises(ValueError):
+                contracts.deliver(issued, req, root / "fabricated")
+            driver.write_text("raise RuntimeError()", encoding="utf8")
+            with self.assertRaises(ValueError):
+                runner.predict(request, root / "mutated")
+            for invalid in (parent[::-1], parent[:-1] + ["P99999"], parent[:-1] + parent[:1]):
+                with self.assertRaises(ValueError):
+                    historical_result(req, dict(packet, results=[dict(row, targets=invalid)]))
+            for invalid in (dict(packet, request_sha256="f" * 64),
+                            dict(packet, results=[dict(row, status="overlap_guard")])):
+                with self.assertRaises(ValueError):
+                    historical_result(req, invalid)
+            guard = dict(row, parent=[], targets=[], status="overlap_guard")
+            result = historical_result(req, dict(packet, results=[guard]))
+            contracts.deliver(result, req, root / "withheld")
+            contracts.verify(root / "withheld", req)
+            self.assertFalse(result["results"])
+            with local_client(installation.Installation.at_home(root), provider=runner) as call:
+                status = checked_json(call("/api/status")[2])
+                self.assertEqual(status["provider_routes"], ["historical"])
+                self.assertEqual(call("/api/provider", dict(single, driver=str(driver)))[0], 400)
+                self.assertEqual(call("/api/provider", dict(single, response=True))[0], 400)
+
+    def test_biology_location_is_operator_bound(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            model = installation.Installation.at_home(root, established="agreement")
+            old = dict(model.roots)
+            del old["BIO"]
+            for op in (model, installation.Installation(old, established="agreement")):
+                with patch.dict(os.environ, BIO="inherited"):
+                    env = op.worker_env(root)
+                self.assertEqual(Path(env["BIO"]), root / installation.BIOLOGY_ROOT)
+                self.assertEqual(op.path("BIO/inputs/biology.npz"), Path(env["BIO"]) / "inputs/biology.npz")
 
 
 if __name__ == "__main__":

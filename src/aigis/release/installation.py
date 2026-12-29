@@ -16,6 +16,7 @@ import sys
 from research.phase20.interface import checked_json, encode, write_new
 
 HERE = Path(__file__).resolve().parent
+ORDERING = "371085238ed1b011015eaefb185cd88d76cb0d1b9387e4551b44ab2cb1360c5b"
 ENGINE = "6beaa1f89fdf3a3ea755d45694bda483c83fcdd4712f7b0d85b79ee67ac3cd24"
 ASSETS = "f785d14397e20d67d96d5cf5aad9c8b55264fad2fb666c27d3b97a91d52eae33"
 AGREEMENT_SOURCE = "ca943e0d1f726529b1026265810acf8375c85750fac9c10567eeb43e468dce24"
@@ -24,6 +25,8 @@ INDEX_SOURCE = "31d6dfa0f07bf311f5e3a7a471a9494d43825e1bb6ddce3d21bfda45c4f6aa83
 INDEX_KERNEL = "20096e98a00e2b298e26cc422ba460f6e7c5158f54e5a209ff791a8af41cdfcb"
 REPETITION_SOURCE = "29611ec4b0dd8bf23ad6ba17c67ef545bcc3d89efe923c26abf20a82a4998538"
 ACCELERATION_SOURCE = "12a0599d14a007523bc03fa901fcab0d364167ba07f657e62132fede525cad66"
+BIOLOGY_ROOT = "bio-20261222"
+BIOLOGY = "5bad6af12d4965073929c858e9571dfa5f0401496032dd3c948118ae2d5524cf"
 AGREEMENT_ROOT = "phase22-20261229"
 LAYOUT = {
     "WORK": "phase17-cx3-20261221",
@@ -66,11 +69,22 @@ def check_sources() -> dict:
         if not path.is_file() or file_sha(path) != expected:
             raise ValueError(f"Missing or changed inference engine file {name}.")
     index("assets.json", ASSETS)
+    check_ordering()
     if file_sha(HERE / "experimental.py") != AGREEMENT_SOURCE:
         raise ValueError("Unexpected Agreement implementation. Reinstall the research wheel.")
     index("experimental.json", AGREEMENT_ASSETS)
-    return dict(files=len(files), engine_sha256=ENGINE, assets_sha256=ASSETS,
+    return dict(files=len(files), ordering_sha256=ORDERING, engine_sha256=ENGINE, assets_sha256=ASSETS,
                 agreement_source_sha256=AGREEMENT_SOURCE, agreement_assets_sha256=AGREEMENT_ASSETS)
+
+
+def check_ordering():
+    """Pin only the fresh-input subset of the active research branch."""
+    card = index("ordering.json", ORDERING)
+    root = implementation()
+    for name, pin in card["files"].items():
+        if file_sha(root / name) != pin:
+            raise ValueError(f"Changed ordering implementation {name}.")
+    return card
 
 
 def index_backend():
@@ -123,6 +137,8 @@ class Installation:
 
     def __post_init__(self):
         expected = set(LAYOUT) | ({"XXII"} if self.established == "agreement" else set())
+        if self.established and isinstance(self.roots, dict) and "BIO" in self.roots:
+            expected.add("BIO")
         if type(self.roots) is not dict or set(self.roots) != expected:
             raise ValueError("Unexpected asset roots for this installation.")
         for name, value in self.roots.items():
@@ -144,6 +160,8 @@ class Installation:
     def at_home(cls, home: Path, **kwargs):
         home = home.expanduser().resolve()
         roots = {k: str(home / sub) for k, sub in LAYOUT.items()}
+        if kwargs.get("established", "kernel"):
+            roots["BIO"] = str(home / BIOLOGY_ROOT)
         if kwargs.get("established") == "agreement":
             roots["XXII"] = str(home / AGREEMENT_ROOT)
         return cls(roots, **kwargs)
@@ -181,6 +199,9 @@ class Installation:
 
     def path(self, name: str) -> Path:
         key, relative = name.split("/", 1)
+        if key == "BIO" and self.established and key not in self.roots:
+            # Older configurations inherited this path from a cluster shell.
+            return Path(self.roots["XX"]).parent / BIOLOGY_ROOT / _relative(relative)
         return Path(self.roots[key]) / _relative(relative)
 
     def locations(self, name: str) -> dict[str, str]:
@@ -199,6 +220,11 @@ class Installation:
                     "AIGIS_PRIVATE", "AIGIS_STAGING_TOKEN"):
             env.pop(key, None)
         dirs = list(dict.fromkeys([str(HERE.parents[1]), str(implementation())]))
+        env.pop("BIO", None)
+        if self.established:
+            env["BIO"] = str(self.path("BIO/inputs/biology.npz").parents[1])
+        if os.name == "nt":
+            env.update(TEMP=str(scratch), TMP=str(scratch))
         env.update(self.roots, TMPDIR=str(scratch), SCR=str(scratch),
                    PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
                    PYTHONPATH=os.pathsep.join(dirs), PYTHONSAFEPATH="1",
@@ -217,6 +243,8 @@ class Installation:
             entries = index("experimental.json", AGREEMENT_ASSETS)["files"]
             assets["agreement"] = {"files": {"XXII/" + k: v for k, v in entries.items()}}
         files = {}
+        if self.established:
+            self._walk("BIO/inputs/biology.npz", BIOLOGY, files)
         for group in self.groups:
             for label, pin in assets[group]["files"].items():
                 path = self.path(label)
@@ -239,12 +267,14 @@ class Installation:
         """NUL-delimited paths for operator-managed, incremental restores with rsync."""
         home = Path(self.roots["XX"]).parent
         layout = dict(LAYOUT)
+        if "BIO" in self.roots:
+            layout["BIO"] = BIOLOGY_ROOT
         if self.established == "agreement":
             layout["XXII"] = AGREEMENT_ROOT
             if inventory.get("agreement_assets_sha256") != AGREEMENT_ASSETS:
                 raise ValueError("Unexpected Agreement inventory.")
         if any(Path(self.roots[key]) != home / sub for key, sub in layout.items()):
-            raise ValueError("A single restore list requires the default four roots under one home.")
+            raise ValueError("A single restore list requires the default roots under one home.")
         if (inventory.get("assets_sha256") != ASSETS or inventory["groups"] != list(self.groups)
                 or not inventory["files"]):
             raise ValueError("Restore list and installation disagree.")

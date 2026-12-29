@@ -4,13 +4,19 @@
 
 **Association-Informed Graph Integration and Scoring** ranks human protein targets for a small molecule. Start with one SMILES string or a library of compounds. The software checks chemical identity, assembles evidence, nominates and ranks targets, and returns a report for every submitted row. Eligible rows have ten distinct ranked proteins. Withheld rows include the reason.
 
-**Research release 1.0.0rc1** · [Installation and inference](docs/research-release.md) · [Example requests and outputs](examples/research/README.md) · [Private browser service](docs/private-staging.md) · [Historical reconstruction](docs/historical-acquisition.md)
+**Version 1.0.0** · [Explore fitted predictions](https://bokang-shi.github.io/AIGIS/examples.html) · [Installation](docs/research-release.md) · [Private browser](docs/private-staging.md) · [Release decisions and rollback](docs/release-1.0.md)
+
+## Try it in a browser
+
+- **View real saved results** in the [example explorer](https://bokang-shi.github.io/AIGIS/examples.html). Compare one compound on its own and in a library. GitHub Pages serves published files only.
+- **Enter your own SMILES** with the installed local workspace. Start it with `aigis-research serve --installation cpu.json --warm --open` and enter the temporary token from the terminal. Choose **Try one**, **Try library** or open a SMILES or TSV file. Select **Predict** and save the outputs.
+- **Without a model**, `aigis-research serve --prepare-only --open` validates structures and renders molecules. See the [worked requests](examples/research/README.md) and the [model access terms](LICENSING.md).
 
 ## Study the workflow
 
 Start with the [eight-page architecture reference](docs/study/AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf). The [complete technical guide](docs/study/AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) follows a single molecule and a library from raw input to the ranked outputs. [Source and checks](docs/study/README.md) cover the diagrams, numerical examples and receipts.
 
-The default uses the guarded full molecular kernel. An authorised installation can also use [Agreement](docs/agreement.md), which changes the molecular scores and the contribution of library neighbours. Its [matched development comparison](research/phase22/evidence/operating_modes/README.md) is specific to the established protein set and the stated evidence history.
+New CPU configurations use **[Agreement](docs/agreement.md)**. On the [matched development comparison](research/phase22/evidence/operating_modes/README.md) it improved MAP@10 over Kernel by 0.003083 for Independent Prediction and 0.005766 for Joint Prediction. Existing configurations retain their selected model. **[Historical H](docs/release-1.0.md#historical-h)** is the stronger specialist in its own acquisition setting. A separately installed provider enables H with fresh-input ordering and the scheduled Reviewed route. Each route is explicit, with no silent model substitution.
 
 ## Choose the question
 
@@ -40,20 +46,20 @@ aigis-research verify prepared --request library.json
 python scripts/release_smoke.py
 ```
 
-The four [worked examples](examples/research/README.md) include checksummed output files from a private installation. Compare them using the verification command above. Actual prediction needs the corresponding trained weights, evidence banks and native tools. The [installation guide](docs/research-release.md) covers private asset access, profile selection, file lists, SHA-256 checks, Windows preparation and Linux prediction.
+The [archived examples](examples/research/README.md) include signed-off release-candidate outputs. Version 1.0.0 verifies those original receipts. See the [installation guide](docs/research-release.md) for Windows and Linux prediction, dependency profiles and private file checks.
 
 ## Predict with authorised assets
 
-After installing the research dependencies and restoring the kernel profile in the layout described in the guide, run these commands in a clean directory containing the request created above.
+Install `python -m pip install ".[research]"` with Python 3.11 and restore the [authorised model tree](docs/research-release.md#asset-map-and-recovery). From the directory containing your prepared request, use
 
 ```bash
-aigis-research configure cpu.json --home "$HOME/aigis" --established kernel --threads 5
+aigis-research configure cpu.json --home "$HOME/aigis" --established agreement --threads 3
 aigis-research check --installation cpu.json
 aigis-research predict library.json result --installation cpu.json
 aigis-research verify result --request library.json
 ```
 
-Each command that writes a result needs a fresh destination. Use the [private staging interface](docs/private-staging.md) for interactive use. The [public website](https://bokang-shi.github.io/AIGIS/) remains a static demonstration.
+Use a fresh destination for every prediction. For a trusted, locally configured [scheduled provider](docs/release-1.0.md#private-provider-contract), use `aigis-research predict library.json result-h --provider provider.json` or add `--provider provider.json` to the private browser launch. H uses Established Balanced, 1–160 submitted rows and response off. The licensed data, model weights and cluster driver stay outside this repository.
 
 ## Code and research map
 
@@ -63,12 +69,12 @@ Each command that writes a result needs a fresh destination. Use the [private st
 | [Installation](src/aigis/release/installation.py) and [asset inventory](src/aigis/release/assets.json) | Profile-specific dependencies, private paths relative to named roots, pinned file digests |
 | [Runner](src/aigis/release/runner.py) and [worker](src/aigis/release/worker.py) | Isolation, model selection, output files and provenance |
 | [Established models](src/aigis/release/established.py) and [reviewed route](research/phase20/reviewed.py) | Molecular ranking, identity controls and evidence sharing |
-| [Response](research/phase20/response/) and [historical acquisition](src/aigis/release/historical.py) | Additional trained components and the reconstruction diagnostic |
+| [Response](research/phase20/response/) · [H provider](src/aigis/release/provider.py) · [Ordering](src/aigis/release/ordering.py) | Separate response evidence, ordinal specialist results and protected ranks |
 | [Release tests](tests/test_research_release.py) and [verification record](docs/release-verification.json) | What the public and private tests actually exercised |
-| [Phase XVIII](research/phase18/) · [XIX](research/phase19/) · [XX](research/phase20/) | Historical experiments and archived development benchmarks |
+| [Phase XVIII](research/phase18/) · [XIX](research/phase19/) · [XX](research/phase20/) · [XXII](research/phase22/) | Development studies and historical benchmarks |
 
 ## Scope
 
 Architecture v1.0 fixes the six stage responsibilities and interfaces. Individual workers use different estimators. The [pre-proteome implementation](PRE_PROTEOME.md) and its [architecture record](docs/architecture.md) document the historical predictor. Its recovery point is [pre-proteome-20261222](https://github.com/bokang-shi/AIGIS/tree/pre-proteome-20261222). The original commands remain separate.
 
-The experimental rankings in this branch describe retrospective development studies. Compare scores only on the same cohort, with the same training exclusions and library protocol. Read the [licensing and data-access terms](LICENSING.md) before sharing software or model assets.
+The benchmark results describe retrospective development studies. Keep the cohort, training exclusions, acquisition bank and library protocol fixed when comparing scores. Independent reserved evaluations remain closed. Read the [licensing and data-access terms](LICENSING.md) before sharing software or model assets.

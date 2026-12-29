@@ -122,8 +122,14 @@ def _validate(result: dict, profile: dict):
             "canonical_input_sha256", "submitted")):
         raise ValueError("The result and request receipt do not agree.")
     established = result["coverage"] == "established"
+    historical = result.get("delivery") == "historical_h"
+    if historical:
+        from .provider import check_historical
+        check_historical(result)
+        if result["release"] != __version__:
+            raise ValueError("Unsupported historical receipt.")
     if (result["catalogue"] != CATALOGUES[result["coverage"]]
-            or result["schema"] != SCHEMA or result["release"] != __version__
+            or result["schema"] != SCHEMA or result["release"] != profile.get("release", __version__)
             or result["architecture"] != "1.0" or result["development"] is not True
             or result["engine_sha256"] != ENGINE or result["assets_sha256"] != ASSETS
             or result["score_semantics"] != EVIDENCE
@@ -131,12 +137,14 @@ def _validate(result: dict, profile: dict):
         raise ValueError("Unexpected predictor, catalogue or response model.")
     statuses = result["status"]
     allowed = {"issued", "overlap_guard"} if established else {"issued", "issued_with_alert"}
+    if historical:
+        allowed.update(("upstream_only", "not_issued"))
     keys = [s["query_id"] for s in statuses]
     if (len(keys) != len(set(keys)) or len(keys) != profile["submitted"]
             or any(not IDENTIFIER.fullmatch(k) for k in keys)
             or any(s["state"] not in allowed for s in statuses)):
         raise ValueError("Each submitted identifier needs one release decision.")
-    released = [s for s in statuses if s["state"] != "overlap_guard"]
+    released = [s for s in statuses if s["state"] in ("issued", "issued_with_alert")]
     for status, row in zip(released, result["results"], strict=True):
         if (row["query_id"] != status["query_id"]
                 or row["identity_alert"] is not (status["state"] == "issued_with_alert")
@@ -151,7 +159,7 @@ def _validate(result: dict, profile: dict):
             for field in SCORES:
                 value = item[field]
                 selective = field == "selection_score"
-                expected = established and (not selective or result["objective"] == "selective" and rank > 3)
+                expected = established and not historical and (not selective or result["objective"] == "selective" and rank > 3)
                 if expected and (not _finite(value) or not selective and not 0 <= value <= 1):
                     raise ValueError("Missing or invalid ranking evidence.")
                 if not expected and value is not None:
@@ -193,7 +201,7 @@ def verify(folder: Path, request: Request | None = None) -> dict:
     kind = receipt["kind"]
     expected = {"prepared": {"queries.smi", "queries.tsv"},
                 "predictions": {"predictions.json", "status.tsv", "targets.tsv"}}
-    if (receipt["schema"] != SCHEMA or receipt["release"] != __version__
+    if (receipt["schema"] != SCHEMA or receipt["release"] not in {__version__, "1.0.0rc1"}
             or kind not in expected or set(receipt["files"]) != expected[kind]
             or tuple(receipt[k] for k in ("coverage", "mode", "objective")) not in PROFILES
             or type(receipt["response"]) is not bool or type(receipt["submitted"]) is not int
@@ -224,6 +232,10 @@ def verify(folder: Path, request: Request | None = None) -> dict:
         result = checked_json(data["predictions.json"])
         _validate(result, receipt)
         if request is not None:
+            if result.get("delivery") == "historical_h":
+                from .provider import method
+                if result["provenance"]["method"] != method(request):
+                    raise ValueError("This specialist does not match the submitted library.")
             statuses = result["status"]
             if tuple(row["query_id"] for row in statuses) != request.ids:
                 raise ValueError("The result identifies different input rows.")

@@ -14,7 +14,7 @@ import signal
 import subprocess
 import sys
 import tempfile
-from threading import Lock
+from threading import Lock, Thread
 import time
 
 from research.phase20.interface import encode, write_new
@@ -25,8 +25,8 @@ from .installation import Installation, accelerated_backend, check_sources, file
 
 
 def supported(installation: Installation):
-    if os.name != "posix":
-        raise RuntimeError("Warm prediction requires the Linux CPU environment.")
+    if os.name not in ("posix", "nt"):
+        raise RuntimeError("Unsupported CPU worker platform.")
     if (installation.established not in ("kernel", "average", "agreement") or
             installation.response or installation.reviewed):
         raise ValueError("Use an established CPU-only installation for a warm session.")
@@ -34,7 +34,10 @@ def supported(installation: Installation):
 
 def _stop(proc):
     try:
-        os.killpg(proc.pid, signal.SIGKILL)
+        if os.name == "nt":
+            proc.kill()
+        else:
+            os.killpg(proc.pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
     proc.wait()
@@ -53,7 +56,7 @@ def _child(installation, work, quiet, accelerated=False, reuse_repeats=False, ta
         cmd.append("--reuse-repeats")
     with subprocess.Popen(cmd, env=installation.worker_env(work), cwd=work,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL if quiet else None, start_new_session=True) as proc:
+                          stderr=subprocess.DEVNULL if quiet else None, start_new_session=os.name == "posix") as proc:
         try:
             yield proc
         except BaseException:
@@ -66,6 +69,24 @@ def _child(installation, work, quiet, accelerated=False, reuse_repeats=False, ta
                     proc.wait(timeout=20)
                 except subprocess.TimeoutExpired:
                     _stop(proc)
+
+
+def _completion(pipe, timeout):
+    if os.name == "nt":
+        # Windows selectors accept sockets only. A timeout unwinds to _stop,
+        # which closes the write end by terminating the private worker.
+        reply = []
+        reader = Thread(target=lambda: reply.append(os.read(pipe.fileno(), 1)), daemon=True)
+        reader.start()
+        reader.join(timeout)
+        if reader.is_alive():
+            raise TimeoutError("Warm prediction timed out.")
+        return reply and reply[0] == b"+"
+    with selectors.DefaultSelector() as monitor:
+        monitor.register(pipe, selectors.EVENT_READ)
+        if not monitor.select(timeout):
+            raise TimeoutError("Warm prediction timed out.")
+        return os.read(pipe.fileno(), 1) == b"+"
 
 
 class Session:
@@ -123,12 +144,8 @@ class Session:
                     write_new(tmp / "output", os.fsencode(output.absolute()))
                     proc.stdin.write(tmp.name.encode("ascii") + b"\n")
                     proc.stdin.flush()
-                    with selectors.DefaultSelector() as monitor:
-                        monitor.register(proc.stdout, selectors.EVENT_READ)
-                        if not monitor.select(self.timeout):
-                            raise TimeoutError("Warm prediction timed out.")
-                        if os.read(proc.stdout.fileno(), 1) != b"+":
-                            raise RuntimeError("Warm prediction worker failed.")
+                    if not _completion(proc.stdout, self.timeout):
+                        raise RuntimeError("Warm prediction worker failed.")
                     return verify(output, request)
             except BaseException:
                 active, self._open = self._open, None
@@ -184,6 +201,8 @@ def _worker():
     channel = os.dup(sys.stdout.fileno())
     os.dup2(sys.stderr.fileno(), sys.stdout.fileno())
     from .contracts import deliver
+    from .worker import _worker_scratch
+    _worker_scratch(Path.cwd())
     from .established import Models, predict
     check_sources()
     operator = Installation.read(Path("operator.json"))

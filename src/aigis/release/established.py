@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from functools import cached_property
 import importlib
+import os
 from pathlib import Path
 
 import numpy as np
@@ -85,7 +86,11 @@ class Models:
 
     @cached_property
     def primary(self):
-        primary = candidate.new_calibrator(candidate.kernel_paths(self.root), self.threads, True)
+        if os.name == "nt":
+            from .windows import calibrator
+            primary = calibrator(self.root, self.threads)
+        else:
+            primary = candidate.new_calibrator(candidate.kernel_paths(self.root), self.threads, True)
         if self.installation.established == "agreement":
             from . import experimental
             primary = experimental.molecular(primary, Path(self.installation.roots["XXII"]))

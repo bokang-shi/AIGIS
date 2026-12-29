@@ -1,6 +1,6 @@
 # Agreement model for established proteins
 
-Agreement is an optional research model in AIGIS 1.0.0rc1. The default installation remains the [guarded molecular kernel](research-release.md). Agreement reuses the identity screening, 2,117-protein axis, 112-offer calibration, library graph construction, response scorer and public interfaces. It changes the molecular margins and the reliability assigned to peer reports. It cannot change the reviewed catalogue model.
+New AIGIS 1.0.0 CPU configurations use Agreement. Earlier Kernel installations remain valid. Use [the installer](research-release.md) to create a separate profile. Agreement reuses the identity screening, 2,117-protein axis, 112-offer calibration, library graph construction, response scorer and public interfaces. It changes the molecular margins and the reliability assigned to peer reports. It cannot change the reviewed catalogue model.
 
 ## Choosing the model
 
