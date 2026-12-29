@@ -1,0 +1,21 @@
+{
+  "design": "f24d83195f3c18fa1d24f06cd8df72f0b68b2e1cab7aeb6dcd9ab16ec912bbc4",
+  "draws": 4096,
+  "inference": "Recomputed ROC under paired product weights, percentile intervals. Retrospective descriptive endpoints. No model fitting and no deployable threshold.",
+  "labels": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "locks": {
+    "A": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61",
+    "I": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800",
+    "history_repeat": "c399227956adf7725caffad5297c4331217a72dd8bfe121d87fca1e5a989e9ee"
+  },
+  "outputs": {
+    "area.tsv": "33d01c65d9a29857779b01e07872d89e244f6e0675aa1af4c7fd04830b70d532",
+    "paired.tsv": "5afbce8a94d693ddcf030b3a0c399b17e582b8804987b84118784e8a5ab06ec9"
+  },
+  "pairs": 5340,
+  "policy": "Mean recall over [0,alpha] by integrated empirical ROC divided by alpha. Full tied blocks, linear interpolation. Main upper rate 5%.",
+  "positive": 2578,
+  "sampled": 2762,
+  "seed": 195417,
+  "source": "299217db92e81394b62fb1bab85491f937ae8e51b0283918e48c155e2def5aa6"
+}

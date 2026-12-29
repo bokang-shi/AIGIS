@@ -1,0 +1,18 @@
+{
+  "endpoint": "Each within-group recorded vs sampled comparison gets 1 for correct order, 0.5 for a tie. Macro averages equally over groups with both classes.",
+  "labels": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "locks": {
+    "A": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61",
+    "C": "1fb94d2fb9d5e77ea548bfa8802741aec5cbb5bee5d8b95006e8cfa7934381ee",
+    "D": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7",
+    "E": "54a4e61b3f9455eabcc8e5931e9d6948a956d161438818405cf36debedf91efc",
+    "G": "39c4db23a0d5d38e753e4b9f274ec8c79fb14c4f8b973d798aba1925d9a1a9b6",
+    "H": "5f90f511988ed6526fa2c9b81b4fbeb87511baf7ec0b14315229ac6b44c8ecca"
+  },
+  "outputs": {
+    "paired.tsv": "c73c71c9aba3d873884b6ca716c674a7159ff637b171e01b1de57e0b5396799d",
+    "rates.tsv": "eb2178fb964692b8c37354408dbce3be3aa9dd4c44b571ded76fe5a48d4bb8d5"
+  },
+  "source": "9ad4957ef603f0ca58ac588e711cd87d6ab1bebcf4e62ca3cba3de993ba2cade",
+  "uncertainty": "Paired normal approximation, adding primary-group variance and the partner-group score influence variance. Illustrative, with no refitting or development-selection adjustment."
+}

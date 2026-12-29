@@ -1,0 +1,190 @@
+{
+  "allocation": {
+    "A": {
+      "choices": {
+        "balanced": "ordinary__support_log_180",
+        "full_precision": "ordinary__complement_floor_90",
+        "historical_mix": "with_relation_primary",
+        "primary": "purged__purity_floor_180",
+        "purged_precision": "purged__purity_floor_180",
+        "purged_ranking": "purged__ranking_k180",
+        "ranking": "ordinary__ranking_k180",
+        "stability": "purged__purity_floor_180"
+      },
+      "decision": "Purged and ordinary protein exclusions. Select highest 0.35 validation precision + 0.35 train held-protein precision + 0.30 smaller group-bootstrap precision. Eligibility recall >=0.65 on both and held-training MCC >=0.65. MCC thresholds on official validation. No observed challenge labels in selection.",
+      "records": {
+        "influence/effects.json": "67a1c00d55e995781947d9d83317bea9306b5e1a096476b189d42b70b6a5fffa",
+        "lock.json": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61",
+        "review/reviewed.json": "56fc431fb0f1317d3d628df51a015cfa3081da1c5733c41f534cd8057cfde8cd"
+      }
+    },
+    "B": {
+      "choices": {
+        "balanced": "ordinary__ranking_k300__arithmetic",
+        "full_precision": "ordinary__regular_disagreement",
+        "primary": "ordinary__regular_disagreement",
+        "purged_precision": "purged__ranking_k300__harmonic",
+        "purged_ranking": "purged__ranking_k300__logits",
+        "ranking": "ordinary__ranking_k300__logits",
+        "stability": "ordinary__regular_disagreement"
+      },
+      "decision": "Same operating rules and selection criterion as campaign A. Includes two ExtraTrees ensembles with three deterministic seeds per model, their uncertainty scores and fixed equal-log-odds mixtures with A classifiers.",
+      "records": {
+        "influence/effects.json": "63bb79a0e852f213a7de8a8c70f4a0b7082daf5f9a4a079cf53dddbeaec909b8",
+        "lock.json": "a1a10bfaf74a55c59a983e28524823cc88443da4bcca3544eddb1f7b07b04a71",
+        "review/reviewed.json": "b36146120fb8ac93883d44ee35061d9e9be6d4699bfd00422b9f58521988300e"
+      }
+    },
+    "C": {
+      "choices": {
+        "balanced": "ordinary__bridge_mean_k180",
+        "full_precision": "ordinary__bridge_ranking_k180",
+        "primary": "purged__bridge_ranking_k90",
+        "purged_precision": "purged__bridge_ranking_k90",
+        "purged_ranking": "purged__bridge_ranking_k180",
+        "ranking": "ordinary__bridge_ranking_k180",
+        "stability": "purged__bridge_ranking_k300"
+      },
+      "decision": "Predefined bridge features added to matched learners. Same validation thresholds and selection index as A and B. Post hoc development.",
+      "records": {
+        "influence/effects.json": "200532ba5ddae9b2f504f9dd765d6a4d55b93dd8fe0a32a9597a0cb4d905bde7",
+        "lock.json": "1fb94d2fb9d5e77ea548bfa8802741aec5cbb5bee5d8b95006e8cfa7934381ee",
+        "review/reviewed.json": "c8b37cf8f705ddff073ddc6d2622c3c7eb6b56b38290c5a5f24deecb6eeedb77"
+      }
+    },
+    "D": {
+      "choices": {
+        "fixed": "one_omission",
+        "fixed_caution": "one_omission_cautious",
+        "max_reference": "largest_eligible",
+        "mean": "eligible_mean",
+        "primary": "eligible_cautious",
+        "strict": "eligible_strict"
+      },
+      "decision": "Eligible models exclude the target throughout. Primary = minimum across ranking and specificity objectives of mean minus one standard deviation over eligible seed logits. Official threshold maximises MCC. The number of legal models varies with training membership.",
+      "records": {
+        "influence/effects.json": "92bfbe9088bfcf24b81ceb94bc7d69ac6f8b60c91383c34b54271fe32459ecf8",
+        "lock.json": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7",
+        "paired/paired.json": "ce2ab038b624e10d5938ce1f3c3621c72308627e72fb8521b2adf293bcd6dd1f",
+        "review/reviewed.json": "8ca6f04c1ae1a9a06ddffe921b581cf9ac0df964d317cc51972aae2d753d3dc4"
+      }
+    },
+    "E": {
+      "choices": {
+        "between": "repeated_between",
+        "fixed": "one_727139",
+        "mean": "repeated_mean",
+        "primary": "repeated_cautious",
+        "strict": "repeated_strict"
+      },
+      "decision": "Exactly three independent group allocations and three fitted seeds per objective for every input, always omitting the query protein. Primary = lower of the two mean margins after deducting one population standard deviation. Primary rule prespecified to confirm the direction in D.",
+      "records": {
+        "influence/effects.json": "a6b8d29992de0f72f772e542aafe370aa8b88fca7df8ca0270b44c5181aa6753",
+        "lock.json": "54a4e61b3f9455eabcc8e5931e9d6948a956d161438818405cf36debedf91efc",
+        "paired/paired.json": "b5b2a3b5b9df4f3245e1139550bb69ce893af79be3ee31c684466ca944de792b",
+        "review/reviewed.json": "164e04182fe7f0eaf08b9bf6c784299ce3c8718accc7f98b158a35d11d5fe1cb"
+      }
+    },
+    "F": {
+      "choices": {
+        "base": "repeated_cautious",
+        "control": "score_cautious",
+        "mean": "repeated_mean",
+        "primary": "context_cautious",
+        "strict": "context_strict",
+        "unadjusted": "context_center"
+      },
+      "decision": "Nested reliability estimate. Equal-count protein omissions. Calibration uses the opposite half of each outer omission from training labels alone. Primary full-context corrected mean minus combined dispersion, validation MCC.",
+      "records": {
+        "influence/effects.json": "b092f020b72c690afa7da633578b1126d3a50d021a399a2f7db2d04b515c8df3",
+        "lock.json": "49f6de64f27a5aa8d62c9e6bb4ba9d3466b6ec9a520548f6b9c40ea4209bef92",
+        "review/reviewed.json": "7498aefed0ea028eb92c64babf50ecef01a4682580c8146ed2fac26518e9fe8e"
+      }
+    },
+    "G": {
+      "choices": {
+        "blended": "D_blend",
+        "conservative": "D_low",
+        "fixed": "E_signed",
+        "fixed_strict": "E_bridge",
+        "free": "D_within",
+        "primary": "D_signed",
+        "strict": "D_bridge"
+      },
+      "decision": "Bounded interpolation in logit space between total and within-only uncertainty, conditional on signed relation and direct-attention concordance. E and held bridge alternatives. Separate validation MCC after interpolation.",
+      "records": {
+        "influence/effects.json": "acf6b51f93fdb92a4466e6c33f70ee7698a14b9a97a47a4c5b46a2b073bec142",
+        "lock.json": "39c4db23a0d5d38e753e4b9f274ec8c79fb14c4f8b973d798aba1925d9a1a9b6",
+        "paired/paired.json": "04d7b32de09b2a28104cd1a6f822d87a07022a79ed734c254a0af2e31eb3ff8a",
+        "review/reviewed.json": "1e763e1270e59f5e175d7176c6160ef7d3ea77816923c547c808a3d4f7369ca1"
+      }
+    },
+    "H": {
+      "choices": {
+        "between": "A_between",
+        "both": "sym_cautious",
+        "mean": "A_mean",
+        "outer": "A_outer_cautious",
+        "primary": "A_cautious",
+        "reciprocal": "B_cautious",
+        "within": "A_within"
+      },
+      "decision": "Matched six-bank double omissions with entire outer protein group absent. B reciprocal and paired symmetric controls. Eighteen eligible raw margins per branch and pair. Primary outer A mean minus one population SD, lower of both objectives. Historical validation MCC.",
+      "records": {
+        "influence/effects.json": "d721d9dec46e690bfae988b9e7b784a5009b35c6d80c3c105aaad8d4498ee56c",
+        "lock.json": "5f90f511988ed6526fa2c9b81b4fbeb87511baf7ec0b14315229ac6b44c8ecca",
+        "paired/paired.json": "705c1efe85ad0d2d005eb743d55c62d3908771390d45b41c2e85c1f00d182b3e",
+        "review/reviewed.json": "c0be5c9ba9123d518925b287d50fba449ae0b5f0ccae4dc841a5918a9720580e"
+      }
+    },
+    "I": {
+      "choices": {
+        "chemical": "ordinary__ligand_chemical_k180",
+        "combined": "ordinary__ligand_joint_mean_k180",
+        "direct": "ordinary__ligand_direct_k180",
+        "distinct": "ordinary__ligand_distinct_k180",
+        "primary": "ordinary__ligand_aligned_k180",
+        "purged": "purged__ligand_aligned_k180",
+        "ranking": "ordinary__ligand_ranking_k180",
+        "reassigned": "ordinary__ligand_rotated_k180",
+        "specific": "ordinary__ligand_specific_k180",
+        "validation_best": "ordinary__ligand_ranking_k180",
+        "validation_precision": "purged__ligand_ranking_k90"
+      },
+      "decision": "Seven models with distinct-ligand witnesses or controlled ablations. Primary ordinary aligned 180 rounds, matched chemistry-only and frequency-controlled receptor reassignment. Same full validation MCC. Chemical-only identity ties checked.",
+      "records": {
+        "influence/effects.json": "b877bb02210cab7ad721c34ebd0b2385a38452f6f5282b34011410f8f634d381",
+        "lock.json": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800",
+        "review/reviewed.json": "767d13cda0429d97a0d40000e38ef8fbde832bbcfa9b9db135ea95fbda432ee7"
+      }
+    }
+  },
+  "chemical_groups": 2882,
+  "cohort": "BioSNAP original ConPLex unseen-protein development",
+  "comparison_id": "R08446",
+  "controls": "Komet x3 and ConPLex. AIGIS comparator from the original run and the three-start relation model.",
+  "edition": "ledger",
+  "evidence": "Methods selected on a previously examined public development benchmark. Experimental. Model costs and input representations differ. No independent evaluation.",
+  "inference": "Paired influence using the sum of molecule-connectivity and receptor cluster variance. Resampling is additional sensitivity, conditional on the fitted scores.",
+  "input": "893e4af0048a69c0ab224d7ac7db8f241340626a6bcda7d0ccb83dce00bc76f1",
+  "inventories": "61ada8fbcbefc678972596b0a05c96ebd9ac37ad7ab37e2626f65242fb4a820f",
+  "nonreports": 2762,
+  "operating_point": "Official MCC maximised over whole score blocks. Threshold comparison is greater than or equal. All 2768 Komet validation structures readable. Secondary F0.5, F1 and F2 rules stay separate.",
+  "outputs": {
+    "komets.tsv": "2de03ea15ed57688a7e6fab52b23fdc1588a0c614ee00d4d9b687ea6bd393225",
+    "models.tsv": "083d2cab3d10e51e4a968089a441c8c1130acd792ff6c6222606804959077d46",
+    "primary.tsv": "0d5c4c9d3ac75af9f01d4a3ddd2ae547de9210eece61da80d40a106bf86089b6",
+    "rules.tsv": "27ff36476dfcc98749442a761d8340d65e0cf61796eba2d8ceea77a4885882b3",
+    "sensitivity.tsv": "45b42a23ba22441098afc9e2519649c47c60e43065b621bf272e5893ada22cc7",
+    "studies.tsv": "ab8103b12ebaf8da415b19337f3a25ffc9b028dccdacf6b1a90fc30f3ebc58a7"
+  },
+  "population": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "positives": 2578,
+  "proteins": 436,
+  "source": "eac3f8b92e051394b6911a2821e671c75b06ca06bd0d1b34a89f60cf0d3293d8",
+  "split": [
+    19375,
+    2768,
+    5340
+  ]
+}

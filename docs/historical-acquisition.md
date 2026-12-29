@@ -41,6 +41,25 @@ The historical expert improved on the initial H reconstruction by 0.000831 MAP@1
 
 The [F technical comparison](../research/phase20/native/TECHNICAL_F.md), [earlier H checks](../research/phase20/native/HELD_H.md) and [resident H description](../research/phase20/native/H_RESIDENT.md) provide historical context. The aggregate supplement records the sealed inputs, exact reconstruction differences and metric estimates without individual structures or assay records.
 
+### Later research alternatives on the same molecules
+
+The [specialist supplement](historical-specialists.json) asks whether stronger archived policies survive reconstruction from molecules. Each route used only its upstream evidence and the supplied library. The orders were sealed before grading. Two implementations agreed on 791 score checks within an absolute tolerance of 10⁻¹⁰. They use the same development records. These private alternatives remain outside the historical launcher.
+
+| Matched role-zero route | MAP@10 | Active first | Weak first | Active at ten | Weak at ten |
+|---|---:|---:|---:|---:|---:|
+| Archived Independent leader and companion | 0.777567 | 2,764 | 304 | 3,690 | 2,041 |
+| H Independent leader and companion | 0.777488 | 2,763 | 303 | 3,689 | 2,043 |
+| H Independent with weak-tail protection | 0.777443 | 2,763 | 303 | 3,688 | 2,016 |
+| Archived Joint leader and companion | 0.797665 | 2,839 | 289 | 3,760 | 2,030 |
+| H Joint leader and companion | 0.797795 | 2,839 | 293 | 3,759 | 2,032 |
+| H Joint with weak-tail protection | 0.797756 | 2,839 | 293 | 3,758 | 2,008 |
+
+The Independent specialist challenged the first choice on the related-target order four times. It lost one active leader. The companion rule then changed 95 lists and ten target sets. Joint Prediction used the dense pooled order on this library. Its 12-neighbour endorsement rule changed no leaders. The companion rule reordered 15 lists, improving MAP@10 by 0.000030. Weak-tail protection before these decisions recovered one fewer active at ten and returned 27 fewer weak interactions for Independent Prediction and 24 fewer for Joint Prediction.
+
+The H minus archive differences without weak-tail protection were −0.000079 for Independent Prediction (95% interval −0.000707 to +0.000549) and +0.000130 for Joint Prediction (−0.000575 to +0.000834). These small aggregate differences conceal 515 and 1,098 changed lists respectively. The archived 72-candidate intermediate order differed on every row, with 214 changed candidate sets. Scoring the chemistry at width 32 changed 24 of 18,648 half-precision values in a 37-row check. The specialist uses width one to avoid this source of drift.
+
+An initial control read treated the archived `previous` and `registered` arrays as literal target identifiers. Both store XOR differences from `either`. Reconstructing the controls with the original decoder matched all 100 archived payload hashes across four roles. The corrected control receipt supersedes the excluded-field interpretation. The grades for directly stored orders are unchanged. No result in this section estimates the four-role, 18,323-query score of a fresh-input model.
+
 ## Operating boundary
 
 The [launcher](../src/aigis/release/historical.py) accepts 1–160 standardised parents on the established axis, Balanced only, with `response` set to `false`. The normal admissibility checks for a Joint library still apply. H has its own historical identity policy. Read the per-query `identity_alert` values. Do not infer equivalence to the modern guarded kernel.
@@ -99,6 +118,28 @@ PY
 ```
 
 The existing Windows encoder installation instead uses its verified `resource_stamp`, explicit `python_extra` entries, Windows native libraries and the registered nomination interpreter. Preserve the approved operator configuration. The stamp binds asset metadata, the graph cache, native kernels, nomination runtime and historical code. A changed stamp or binary requires reconciliation before use.
+
+### Recovering the Linux installation
+
+The [Linux recovery inventory](historical-inventory.json) records file sizes and SHA-256 values. It reuses the 870 encoder records and adds 527 files. `ACQUIRED` abbreviates `AIGIS_NATIVE_REFERENCE` from the historical asset map. The symbolic roots resolve inside the operator's existing installation. The inventory contains no weights or observations.
+
+| Recovery group | Distinct files | Bytes | Previously pinned |
+|---|---:|---:|---:|
+| Encoder resources, graph and Linux binaries | 878 | 16,276,760,278 | 878 |
+| Historical receiver | 382 | 17,107,469,514 | 38 |
+| Joint sources and models | 26 | 1,478,117 | 26 |
+| Additional reads with the earlier optional expert | 111 | 69,687,338 | 0 |
+| **Unique total** | **1,397** | **33,455,395,247** | **942** |
+
+The scheduled installation audit hashed every file. Of these, 942 matched previously recorded digests. The remaining 455 now have a recovery digest from that audit. The 525 observed reads in the ordinary receiver included 143 encoder files, counted only once. The groups combine declared dependencies and observed Python reads. They do not enumerate system libraries, all native file access or every possible request branch. Newer private research specialists require additional assets. Retain the original source and runtime checks.
+
+Run the [metadata checker](check_historical_inventory.py) from a source checkout with Python 3.11 or later. The default checks public records only. In a scheduled allocation with `WORK`, `LAST`, `XVIII`, `XIX` and `XX` set to absolute private roots, use `--verify` to read and hash the actual files. An unrecognised installation must be reconciled before use. Select one or more groups to restrict a check. Omitting all groups includes the optional expert.
+
+```bash
+python -B docs/check_historical_inventory.py
+"$FIT_PY" -B docs/check_historical_inventory.py --verify --stage encoder --stage receiver --stage joint
+"$FIT_PY" -B docs/check_historical_inventory.py --verify
+```
 
 ## Run the split workflow
 

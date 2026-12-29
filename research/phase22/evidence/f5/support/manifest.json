@@ -1,0 +1,20 @@
+{
+  "cohorts": "39f03615c0aba8eecdf0dadbc78fd2341e13186aae38b726aeaacb4b59871717",
+  "draws": 4096,
+  "interval": "Percentile from paired groups. Fixed and re-estimated validation MCC cutoffs. Count differences scaled to the original subgroup size.",
+  "locks": {
+    "A": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61",
+    "C": "1fb94d2fb9d5e77ea548bfa8802741aec5cbb5bee5d8b95006e8cfa7934381ee",
+    "D": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7",
+    "G": "39c4db23a0d5d38e753e4b9f274ec8c79fb14c4f8b973d798aba1925d9a1a9b6",
+    "H": "5f90f511988ed6526fa2c9b81b4fbeb87511baf7ec0b14315229ac6b44c8ecca"
+  },
+  "outputs": {
+    "strata.tsv": "75ec03b4d988b830ce06f29a579f26dc88a0ff350795a89eb5d50cd396afacea",
+    "strata_intervals.tsv": "07662199336a097699b4060e30de847cf4ca3c66372fd7130fcf9bdde7a77836"
+  },
+  "population": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "scope": "All subgroups are exploratory. History uses the exact compound identifier. Normalized Smith-Waterman cutoff 0.5 against training proteins with an observed positive.",
+  "seed": 55471,
+  "source": "123b3c93959dbe3d2ac07b89e4bc9ced3986c7f985efd9a78bff513e62011412"
+}
