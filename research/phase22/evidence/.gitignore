@@ -858,3 +858,6 @@
 !/discovery/forward/exchange.tsv
 !/discovery/forward/paired.tsv
 !/discovery/forward/ranks.tsv
+!/kinase/preferences/paired.tsv
+!/kinase/preferences/scores.tsv
+!/kinase/preferences/strata.tsv

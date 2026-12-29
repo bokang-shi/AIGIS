@@ -1,0 +1,49 @@
+{
+  "programs": {
+    "kinase/DUEL.md": "f2d8cde456fda15d27c0d098af425b6933c28193f76df53afef2b29ee0bc2dd8",
+    "kinase/approved22.py": "35efe53d58baeacd9850d6ad0f048b04ddf6df5e3402f492cd4ebdf0910d0c14",
+    "kinase/assess22.py": "5f3d45344565f2375e9ec6f5ff500c240e42eb53aa58463f0167b7bda0344553",
+    "kinase/duel22.py": "4fb007b03e388928dd4baadeb571251b9730d4a729394a5b207e2527e79b6a00",
+    "kinase/duel_read22.py": "a922c04488fe655112f9563cbed4d01e42c507024743bd93e87711d89b31ea48",
+    "kinase/measure20.py": "3ce6529cb4d1fe16873a5003e6299487c5ff3c5ec2474c4d8207da30385d35b5",
+    "kinase/panelstats.cpp": "717b5206f82ec858ffde550fa0ed93e37d507eace5ad8c24b8a1c4b4320d758d",
+    "kinase/reversal_eval19.cpp": "7c9c27d46f106d9271119a4ecb361a20ff8c686adab9cce48e30caa6057310f4",
+    "kinase/screen19.py": "82cf5acc7d49215e3ffb1c8b44848626663d439eb9367d7b9739f5d400e1432b",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "kDuelA": {
+      "args": [
+        "kDuelA",
+        "@SLOT@"
+      ],
+      "array": "1-4%3",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 29,
+      "program": "8941a9634e2fe39a",
+      "script": "kinase/duel22.py",
+      "wall": "00:46:00"
+    },
+    "kDuelRead": {
+      "after": "kDuelA",
+      "args": [
+        "kDuelA",
+        "kDuelRead"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "33582e18d564353d",
+      "script": "kinase/duel_read22.py",
+      "wall": "00:22:00"
+    }
+  },
+  "reuse": {}
+}
