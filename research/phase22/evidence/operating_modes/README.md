@@ -15,7 +15,7 @@ Each of four held chemical roles forms one library. Decisions use the same 2,117
 | Independent, Agreement Selective | 0.674788 | 9,196 | 1,339 | 14,193 | 6,387 |
 | Joint, full kernel | 0.710858 | 9,751 | 1,577 | 14,687 | 7,109 |
 | Joint, Agreement | 0.716624 | 9,858 | 1,522 | 14,748 | 7,014 |
-| Joint, Agreement Selective | 0.716571 | 9,858 | 1,522 | 14,735 | 6,734 |
+| Joint, Agreement Selective | 0.716570 | 9,858 | 1,522 | 14,735 | 6,734 |
 
 Unqualified methods use Balanced ordering. For Agreement, switching from Balanced to Selective preserves the first three positions. Among Joint predictions it removes 280 net measured weak returns at a cost of 13 net active returns. These are changes in total counts. The underlying sets of admitted and displaced proteins can be larger.
 

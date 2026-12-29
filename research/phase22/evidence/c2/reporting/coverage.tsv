@@ -1,0 +1,5 @@
+panel	stage	n	budget	slots	covered	full_sets	covered_first
+phase17	fit	13824	10	138240	119710	5729	13824
+phase20	fit	13824	10	138240	120836	5923	13824
+phase17	apply	100	10	1000	936	65	100
+phase20	apply	100	10	1000	941	66	100
