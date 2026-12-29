@@ -1,0 +1,36 @@
+{
+  "development": true,
+  "display": "184 mm x 165 mm",
+  "files": {
+    "CAPTION.md": {
+      "bytes": 4754,
+      "sha256": "e4e95d0afe05cff80e9f0d53437038123f484e9df2600cce50cf39a8a4f76a2e"
+    },
+    "Double_cold_graph_transfer.pdf": {
+      "bytes": 40141,
+      "sha256": "17c87bf4c66f61ee50f79ebc05cb0f33168338338d9d4e7be5df2d394a521d8e"
+    },
+    "Double_cold_graph_transfer.svg": {
+      "bytes": 164004,
+      "sha256": "57e6e128278d1030cfbba1b71b60f4b6055be26ceebafdc25135520b329064d2"
+    },
+    "draw_transfer.py": {
+      "bytes": 9004,
+      "sha256": "9b7f381b9b8f0eea837c35c2131bfc69d91ab8d2be0fa1dd54c4c6fa358803b2"
+    },
+    "extract_transfer.py": {
+      "bytes": 5671,
+      "sha256": "02ed7b2c635104b504dc9be0fa001b20d055e853041e7894b7074e09667d74b5"
+    },
+    "plot.tsv": {
+      "bytes": 2750,
+      "sha256": "425ec40a85986ed031507045165e4919208987a52ffb4d4e7a229f1eac9b9efa"
+    },
+    "sources.json": {
+      "bytes": 2065,
+      "sha256": "8d7fe2f0cb5a5326309e9e8b2e3cc5cd754d928e5fd1f5d9f23a164d5293df72"
+    }
+  },
+  "references": "research/phase22/evidence/km_graph",
+  "type": "paired descriptive and sensitivity analyses"
+}
