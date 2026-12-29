@@ -1,0 +1,24 @@
+{
+  "description": "BindingDB measured activities and BioSNAP sampled nonreports on two prior development panels. Performance, paired changes and dependence among interaction motifs.",
+  "digest_of_inputs": "2eb77b28de4808454c6f0f271864aa86f1b4329b3ee4b64a8b7a27145da9e88a",
+  "name": "Transfer of historical graph structure to unseen molecules and proteins",
+  "rows": 38,
+  "sha256": "425ec40a85986ed031507045165e4919208987a52ffb4d4e7a229f1eac9b9efa",
+  "sources": {
+    "additive/bindingdb/comparisons.tsv": "625b9d8eed7fe706b32c7e9e36a62c0f5c630aecf5f460a146ebe937e9872b3d",
+    "additive/bindingdb/summary.tsv": "fdc38069491fba364f6a04e4412c82efdea6a440dec96bb3d63464a8ea32f303",
+    "additive/biosnap/comparisons.tsv": "7763b615b0b5ca679652a25a8ddea674d0c51e48c01d8206732df71a7bad71ee",
+    "additive/biosnap/summary.tsv": "a7b7b60849533962977393f3072f219f39b7c637267d65449bd974ed677cb9f4",
+    "fixed/bindingdb/comparisons.tsv": "a82ee603f9247ee38d9d79193e63e6911bcc4bf8b3bf2d4765d637fe82c45355",
+    "fixed/bindingdb/summary.tsv": "f94454d2668ef79d743128120f928666e84f3964cba2b9ea6909278bb379bd84",
+    "fixed/biosnap/comparisons.tsv": "84a2758f3155744464a39fb081e59b7a4f0317392258beea8a3b4265b76455ab",
+    "fixed/biosnap/summary.tsv": "5c1d5ad56b1b198e7d6577e2848bb37eea8f0fd1b950e92f3da3a2dd150d355a",
+    "projection/bindingdb/ranking.tsv": "2cb17aebe883f4d447de4e2c1904935cb9e2ee1a70698cd8e42330d518311131",
+    "projection/biosnap/ranking.tsv": "4f46a7844c51eca4d1c2111f82ddbd47e1790fbf6600728551eb5295f0eb714b",
+    "repetitions/bindingdb/sensitivity.tsv": "fc78bdc2453ff582aa1d44521f98c8b384df774beaf009c81625b0c1535da3dc",
+    "rewire/bindingdb/comparisons.tsv": "ae9b43c4245ceb1bd706ba45133e85324ed1496a1c3c03b815f5ff45c9f39845",
+    "rewire/bindingdb/summary.tsv": "4346d7cd89cf3bb78e00c14b663107ded241a597d7273d12fa8cfa2b2e63e296",
+    "rewire/biosnap/comparisons.tsv": "273c0891eb372c43572476caddfcf80e4c03970744ea57bfdc3a564521c8201f",
+    "rewire/biosnap/summary.tsv": "43ddb4ded3fe496cd4cc64041fab26320c95d422c8a6192788284f17aae55320"
+  }
+}

@@ -64,3 +64,7 @@ Across all six screens the primary result of .285803 exceeded PPB3 and PPB4 by .
 ## Historical response estimates
 
 The [discriminant study](discriminants/README.md) tests whether chemical fingerprints benefit from a second, three-dimensional representation. It preserves the matched geometry control and reports the individual outcomes.
+
+## Pairwise preference models
+
+The [held-study pair models](preferences/README.md) improve the equal-study and PKIS1 results with different combinations. Their targets were compared on the full unmasked axis before evaluation.

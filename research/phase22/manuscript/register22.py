@@ -94,9 +94,9 @@ def current(v,profile):
     if v['panel']=='I3':
         metric='map10' if v['metric']=='MAP@10' else 'auroc'
         opp='ppb3_mean' if 'PPB3' in v['competitor']else 'ppb4_max'
-        folder='kinase/discriminants/' if metric=='map10' else 'kinase/'
+        folder='kinase/elite/' if metric=='map10' else 'kinase/'
         filename=folder+'scores.tsv'
-        name='both__effect__light' if metric=='map10'else 'pool_dose0.35'
+        name='gated_head_tuned' if metric=='map10'else 'pool_dose0.35'
         a=one(filename,method=name,study='pkis1',sample='common')
         b=one(filename,method=opp,study='pkis1',sample='common')
         assert a['n']==b['n']=='184'and a['with_hits']==b['with_hits']=='123'

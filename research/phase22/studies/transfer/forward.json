@@ -1,0 +1,77 @@
+{
+  "programs": {
+    "transfer/DEPTH.md": "5aaae88835e637d2496368ecafc1e19b2611481a62909a7280fd68d110b541b8",
+    "transfer/PULSE.md": "c32a51650a2c8c27f7410970d77962df26a11c98fa571932af48073eac500e8b",
+    "transfer/SERIES.md": "12b8f1dfaa71938be16533a4afbef305449424fc262b0554985b20047a70fc85",
+    "transfer/background22.py": "cef0f2126b13b8cb682ab7bfc05a47956f6f0b0f600d512d2378f714daac8c15",
+    "transfer/bg_read22.py": "f106ddc1d8b1378ce7d2aa73d6ca57370ed6068558905eb8d612b8d137209ca7",
+    "transfer/compare22.py": "efe8722e46d60ff602be516c47604d664096f6eda54912ce0577918335f24366",
+    "transfer/depth22.py": "0c8059071d76cb2e22c3a4d1727aa0feef601f63a23be2e3f196bac05e992099",
+    "transfer/forward22.py": "299acbe51d6941090a8a6f4878c10664ad8b32e18eb6110e2d5558ead01d8d01",
+    "transfer/forward_read22.py": "3d3a35bcb4bf86786c7ae29ba580f842b32bda466b6b910b3979ce615489cbe1",
+    "transfer/issued_helpers/combination22.py": "d1fa7c004515ca5351054fd998faedb6d7c5d5f43504acb6a060ab740b3dda78",
+    "transfer/issued_helpers/price_read22.py": "77cc0b991e46029535a4c2c1e0988a188d216da89c6fe0b78067030129b456aa",
+    "transfer/pulse22.py": "f189dc163aab86360d5369477616857291a58090306ec931326345800eec582c",
+    "transfer/pulse_read22.py": "2ca29f3cad318626f550ab9185b027aa4b9210df3e6568d55223d033f84b692f",
+    "transfer/risk22.py": "2963e8f7628ba7c7fc63c4903bc1184eb193b1f225d80d4427d62eeaca55e287",
+    "transfer/series22.cpp": "0280bd19cb2dd21fae96d8c1fdaee6e40f5147809c18fee7905093832b8dfa62",
+    "transfer/series_graph22.py": "ee80ed1f2b3d24a25ea52bfbab76d62c5a743a67d0fa2738036daccff163ae55",
+    "transfer/series_issue22.py": "6f7843f252767f70548feead27efe44255f650119eb55793843f831c1ee24f7c",
+    "transfer/series_read22.py": "c4667419f493d0ef0b651ae0bbeb25982a52ce93c1b8ab4f198bb75507042eb4",
+    "transfer/support22.py": "e0a60a78389b603250c9264284b6f1ac9d83b7e55d67d9a7a8a8d5af167f5173",
+    "transfer/support_read22.py": "78e5c27e2b5c8e4ae0af4afbbdc23e23f697dfa84aeeb4179b3df73588e6bfa3"
+  },
+  "recipes": {
+    "dDepthA": {
+      "args": [
+        "depthA",
+        "@SLOT@"
+      ],
+      "array": "1-3%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 25,
+      "program": "568b89b86f5b13b8",
+      "script": "transfer/depth22.py",
+      "wall": "00:21:00"
+    },
+    "dDepthFix": {
+      "args": [
+        "depthA",
+        "forwardA",
+        "forwardGradeB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 27,
+      "program": "4ead05081336fb36",
+      "script": "transfer/forward_read22.py",
+      "wall": "00:23:00"
+    },
+    "dPriorYears": {
+      "after": "dDepthA",
+      "args": [
+        "forwardA",
+        "depthA",
+        "@SLOT@"
+      ],
+      "array": "1-2%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 41,
+      "program": "2fe7a6ff0f286c92",
+      "script": "transfer/forward22.py",
+      "wall": "00:33:00"
+    }
+  },
+  "reuse": {}
+}

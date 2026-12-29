@@ -27,9 +27,9 @@
     "level": 1
   },
   "tables": {
-    "comparable.tsv": "7e9bf94d8b9d663db872475c57906c80b943fa0378edf4bc02e9c57a4698aff2",
-    "repeat.tsv": "92912c43d72389086aa96a8cacb08ffe18b3053512ecb732f3f0c5d40f737614",
-    "sensitivity.tsv": "4dd3b39740a23d700bac05b68ef8f42d73201fe648926889f45f4fa101cc44ba"
+    "comparable.tsv": "497d503e157f7168eb1b7f0ff52136f148bdba2e14fb9ab90f5cec8994b47a1f",
+    "repeat.tsv": "9ed482a34f66995b77b6f39aa564d315c6a37721be27b7f32c2a6ee63e85e6f1",
+    "sensitivity.tsv": "b07e94cb687d45e2a480566282acfd4ef85ce88dd8abc856d75dad53dacfa91a"
   },
   "utf8_lf": {
     "c2/reporting/metrics.tsv": "ed112a3ce85ce09a0920b03d4debdf6df1fdf46e0773fcc4081b48914d9e38dd",
@@ -41,8 +41,8 @@
     "h1/metrics.tsv": "df9545c023df58538f3ef8b069fada042e775ae6724626e1974eb72cb25a6ce2",
     "h6/nested_a/paired.tsv": "53143e1ebad03400708b0b103d394ad3f5f712ba7a6536e5258fd1b5a2999663",
     "h6/nested_a/summary.tsv": "bbd5bd8cc679cc35e4c77266ce7bcf7044de84d0a9d95c3adbd8a1918302fcbe",
-    "kinase/discriminants/paired.tsv": "0b2ab04ae6c3cc67add381e3a00e888f03192bccaa0cc07e13807ea9ab4d9b19",
-    "kinase/discriminants/scores.tsv": "461d1ae385e68ab2bb1aa5538df3cad6e1dfb66e3ae061d6d3112331e685c0a1",
+    "kinase/elite/paired.tsv": "4b9206d58cb0bc29a837e7061cc3315a7c7194d492c3d02fcc3b4997f828c4f1",
+    "kinase/elite/scores.tsv": "31c5e6a85480127983c9e29ddf8312eb10315d3c828d81de857c5cbcddd84f88",
     "kinase/paired.tsv": "b334caf07f519fed7c4b11158fbd0f6ee75d110645f96acc597233b35c36462c",
     "kinase/scores.tsv": "68f83ce1caf956bca02c975b39a0e3ee70acba040a05abf78561600ed5b810ff",
     "revisited.tsv": "5b5272237d4ace091389cbb9740d9bfce40725e6373306ec7f7796e735930615"

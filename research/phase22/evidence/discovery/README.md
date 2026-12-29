@@ -40,3 +40,7 @@ See the [annual neighbourhood and exchange study](ADMISSION.md) for the direct t
 ## Molecular series
 
 The [reciprocal-neighbour study](series/README.md) improves restricted top-ten recovery from 121 to 125 active pairs. It reaches the same 11 receptors and nine families, with no persuasive improvement in open-list admission.
+
+## Forward calibration
+
+[Forecast 2022 and 2023 from earlier development years](forward/README.md) using chemical and receptor exclusions. Separate the first unfamiliar candidate, the full research list and the effect of displacing established targets.
