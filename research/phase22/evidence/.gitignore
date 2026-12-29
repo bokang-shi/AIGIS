@@ -405,3 +405,11 @@
 !/h6_source/oPairA/bins.tsv
 !/h6_source/oPairA/paired.tsv
 !/h6_source/oPairA/summary.tsv
+!/ranking_assays/chemical_groups.tsv
+!/ranking_assays/direction_reversal.tsv
+!/ranking_assays/matched_scores.tsv
+!/ranking_assays/ordered_assays.tsv
+!/ranking_assays/pair_preferences.tsv
+!/ranking_assays/rank_exposure.tsv
+!/ranking_assays/retrieval.tsv
+!/ranking_assays/sign_models.tsv
