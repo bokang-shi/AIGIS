@@ -19,6 +19,7 @@ ACCESSION = re.compile(r"[A-Z0-9]{6}(?:[A-Z0-9]{4})?")
 MODELS = ("kernel", "agreement", "historical")
 STRATEGIES = ("native", "starting_order", "complete__companions",
               "admission_complete__companions", "W_complete__companions")
+FROZEN_LEADER = "admission_companions"
 MODES = ("Independent Prediction", "Joint Prediction")
 INDEX = Path(__file__).resolve().parents[1] / "docs" / "specialist-operator.json"
 
@@ -112,12 +113,82 @@ def checked_result(root, pins, relative):
     return read(path, expected)
 
 
+def load_partners(axis_path, companion_path, index):
+    """Read the two exact operator tables and translate the directed pairs to accessions."""
+    import numpy as np
+
+    def checked(path, expected):
+        require(path.is_file() and path.stat().st_size <= 1 << 20, "Missing or oversized partner asset")
+        data = path.read_bytes()
+        require(digest(data) == expected, "Wrong partner asset")
+        return np.load(io.BytesIO(data), allow_pickle=False)
+
+    with checked(axis_path, index["frozen_leader"]["axis"]) as axis:
+        ids = axis["legacy_acc"]
+        ok = axis["legacy_ok"]
+    with checked(companion_path, index["admission"]["companion_ledger"]) as book:
+        partners = book["companions"]
+    require(ids.shape == ok.shape == (2637,) and ids.dtype.kind == "U" and ok.dtype.kind == "b"
+            and ok.sum() == len(set(ids[ok])) == index["catalogue"]
+            and all(ACCESSION.fullmatch(acc) for acc in ids[ok]), "Wrong specialist axis")
+    require(partners.shape == (2637, 3) and partners.dtype.kind == "i"
+            and ((partners >= -1) & (partners < len(ids))).all()
+            and not (partners == np.arange(len(ids))[:, None]).any()
+            and not ((partners[:, :-1] < 0) & (partners[:, 1:] >= 0)).any(),
+            "Invalid partner positions")
+    result = {}
+    for i in np.flatnonzero(ok):
+        positions = partners[i, :2]
+        positions = positions[positions >= 0]
+        require(ok[positions].all() and len(positions) == len(set(positions)), "Unsupported partner")
+        result[str(ids[i])] = list(map(str, ids[positions]))
+    return result
+
+
+def add_partners(order, partners):
+    """Keep the first target. Insert up to two companions ahead of surviving lower ranks."""
+    require(isinstance(order, list) and len(order) == len(set(order)) == 10
+            and all(target in partners for target in order), "Expected ten supported positions")
+    first = order[0]
+    return list(dict.fromkeys([first, *partners[first], *order[1:]]))[:10]
+
+
+def frozen_leader(known, partners):
+    """Cross-check an emitted strategy before constructing one additional, leader-preserving export."""
+    current = known["starting_order"]
+    candidate = known["admission"]
+    require(candidate[:5] == current[:5], "Unexpected admission change in protected positions")
+    require(add_partners(known["admission_complete"], partners) == known["admission_complete__companions"],
+            "Companions disagree with the sealed native calculation")
+    order = add_partners(candidate, partners)
+    require(order[0] == current[0], "The leader changed")
+    return order
+
+
+def check_screen(issue, index):
+    """Require the stock identity check before adding the directed partners."""
+    proof = issue["details"]
+    check = proof["companion_screen"]
+    require(proof["companions"]["ledger"] == index["admission"]["companion_ledger"]
+            and check["index"] == index["identity"]["sha256"]
+            and check["source"] == index["identity"]["source_ligands"]
+            and check["related"] == index["identity"]["expanded_rows"]
+            and check["passed"] >= issue["eligible"] > 0, "Wrong or incomplete companion screen")
+
+
 def audit(args):
     index = read(INDEX)
     plan = read(args.plan, args.plan_sha256, max_size=1 << 20)
     model = plan["model"]
     require(model in MODELS and (args.strategy != "W_complete__companions" or model == "historical"),
             "Incompatible strategy")
+    axis, book = getattr(args, "axis", None), getattr(args, "companions", None)
+    if args.strategy == FROZEN_LEADER:
+        require(axis and book, "Supply the approved --axis and --companions files")
+        partners = load_partners(axis, book, index)
+    else:
+        require(not axis and not book, "Extra tables are only for admission_companions")
+        partners = None
     root = args.result.resolve(strict=True)
     receipt = read(root / "report.json", args.report_sha256)
     require(receipt["success"] is True and receipt["wheel"] == index["wheel"]
@@ -163,6 +234,8 @@ def audit(args):
                 and result["coverage"] == "established" and result["axis_size"] == 2117
                 and result["objective"] == "balanced" and result["role"] == "fresh",
                 "Wrong output scope or request")
+        if partners is not None and issue["eligible"]:
+            check_screen(issue, index)
         count = 0
         for original_row, row in zip(original["queries"], result["results"], strict=True):
             q = original_row["query_id"]
@@ -173,8 +246,11 @@ def audit(args):
             require((not known) if status == "overlap_guard" else ("native" in known),
                     "Identity guard mismatch")
             active = status == "eligible" or (args.strategy == "native" and status == "upstream_only")
-            require((args.strategy in known) == active, "Unsupported strategy emitted or missing")
-            targets = known.get(args.strategy, [])
+            supplied = args.strategy if partners is None else "admission"
+            require((supplied in known) == active, "Unsupported strategy emitted or missing")
+            targets = known.get(supplied, [])
+            if partners is not None and active:
+                targets = frozen_leader(known, partners)
             require(type(targets) is list and len(set(targets)) == len(targets) == (10 if active else 0)
                     and all(ACCESSION.fullmatch(value) for value in targets), "Invalid target order")
             count += int(status == "eligible")
@@ -208,7 +284,9 @@ def main():
     a.add_argument("result", type=Path)
     a.add_argument("--plan-sha256", required=True)
     a.add_argument("--report-sha256", required=True)
-    a.add_argument("--strategy", choices=STRATEGIES, required=True)
+    a.add_argument("--strategy", choices=(*STRATEGIES, FROZEN_LEADER), required=True)
+    a.add_argument("--axis", type=Path, help="Approved accession axis for admission_companions")
+    a.add_argument("--companions", type=Path, help="Approved partner ledger for admission_companions")
     a.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.operation == "prepare":

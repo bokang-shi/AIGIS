@@ -19,6 +19,7 @@ A plan accepts 1–512 requests for a single model. Each input and the complete 
 | `native` | Upstream result. For H this uses the admitted order or the previous Joint prefix, subject to the operator's guard. |
 | `starting_order` | Reference before the specialist challenge. H uses related-target admission for Independent Prediction and the `either` pooled order for Joint Prediction. |
 | `complete__companions` | First-choice challenge followed by a historical coactivity rule. Joint endorsement abstains below six eligible neighbours. |
+| `admission_companions` | Keep the first target, apply admission and add directed partners. Requires two additional approved files at export. |
 | `admission_complete__companions` | Apply response-based tail filtering to gain offers before those two decisions. |
 | `W_complete__companions` | H only. Apply the same filtering with two historical molecular proposals. The response intervention protects the first five slots, before the separate leader and companion decisions. |
 
@@ -79,6 +80,49 @@ python scripts/specialist_batch.py audit "$AIGIS_PLAN" "$result" \
 
 Each output row identifies its request, query, strategy and eligibility. Compare with a second export using `--strategy starting_order` and a fresh filename. Checksums detect changes relative to a trusted record. Keep the original paths available for the audit. If a stage fails, retain its diagnostics, correct the binding or request, and resubmit with a new job identifier. A partial job is never treated as a completed batch.
 
+
+## Preserve the original leader
+
+Use `--strategy admission_companions` to keep position one from `starting_order`. The measured response filter makes gain-based changes only outside the protected first five positions. The historical partner rule then inserts up to two coactive targets immediately behind the leader. This last step can change ranks two to five. It preserves the order of surviving targets, removes duplicates and keeps ten accessions. Only 81 of the 2,117 supported leaders have partners in this ledger.
+
+This is an additional export of an already completed private job. It needs NumPy and two small, independently pinned data files. It runs no prediction or fitting step. The helper checks the identity screen and matches the existing partner calculation against a sealed order before constructing the new export. The input files, digests, campaign root and private operator installation are the same as above. Keep the original `orders.json` and record the new TSV checksum separately.
+
+```bash
+axis="$XXII/releases/8b6fc5cfdad68bf7/integration/proto11/axis.npz"
+partners="$XXII/releases/c55c83fcb03ddef4/engineering/leader20/companions_disjoint.npz"
+"$FIT_PY" -B scripts/specialist_batch.py audit "$AIGIS_PLAN" "$result" \
+  --plan-sha256 "$AIGIS_PLAN_SHA256" --report-sha256 "$report_sha" \
+  --strategy admission_companions --axis "$axis" --companions "$partners" \
+  --output protected.tsv
+"$FIT_PY" -B scripts/specialist_batch.py audit "$AIGIS_PLAN" "$result" \
+  --plan-sha256 "$AIGIS_PLAN_SHA256" --report-sha256 "$report_sha" \
+  --strategy admission_complete__companions --output challenged.tsv
+```
+
+For this example `FIT_PY` points to the approved chemistry interpreter. The [operator index](specialist-operator.json) records the older measured helper as `helper` and this version as `current_helper`. No new server component, credentials or manual edits to a prediction file are needed. A second review compared the new calculation with 73,292 previously sealed orders across the four matched development routes. All returned orders matched, all leaders stayed fixed and all 66 rows in seven additional operator fixtures passed the relevant checks. These checks measure implementation consistency.
+
+## Held-role transfer on the later development roster
+
+The [complete record](specialist-transfer.json) compares **40 experimental variants including their references**. It covers 18,323 eligible requests in 1,322 chemical groups. The original later history had 18,324 rows. One identity veto remains excluded. Each of the four omitted roles formed one complete Joint library. The comparisons reuse saved role-specific molecular and ranking outputs, the original target axis and a dated historical coactivity ledger. Ranking calculations were sealed before opening the corresponding development readout. No additional assay outcomes or reserved evaluations entered these checks.
+
+MAP@10 uses the 14,631 queries with a measured active target and divides each query's precision sum by all its measured active targets. Counts include all 18,323 eligible queries, with 18,125 active and 13,099 weak measurements. Weak counts should decrease. The uncertainty column is a nominal 95% interval for the paired MAP change with chemical-group clustering. The estimates do not adjust for model selection, multiple comparisons or dependence among distinct groups in the same library.
+
+Here **keep** denotes `admission_companions`. **Challenge** denotes `admission_complete__companions`, which allows a first-choice change before adding partners. Joint challenge uses the original 12-owner graph at this library size. The two numbers in each count column are changes in measured active and weak returns respectively.
+
+| Mode and base | Choice | Base MAP | Result | Paired change [95% interval] | Change outside group 7 | First A / W | Top ten A / W |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Independent kernel | Keep | .671951 | .672674 | +.000723 [−.000198, +.001644] | +.000558 | 0 / 0 | +47 / +3 |
+| Independent kernel | Challenge | .671951 | .676204 | +.004253 [−.003876, +.012382] | +.000085 | +60 / −6 | +109 / −1 |
+| Independent Agreement | Keep | .675034 | .675405 | +.000370 [−.000463, +.001204] | +.000332 | 0 / 0 | +27 / +17 |
+| Independent Agreement | Challenge | .675034 | .677995 | +.002961 [−.002889, +.008811] | −.000023 | +45 / −3 | +76 / +15 |
+| Joint kernel | Keep | .710858 | .712145 | +.001286 [+.000148, +.002425] | +.001144 | 0 / 0 | +52 / −21 |
+| Joint kernel | Challenge | .710858 | .721169 | +.010310 [−.007708, +.028329] | +.001031 | +161 / 0 | +184 / −37 |
+| Joint Agreement | Keep | .716624 | .717462 | +.000838 [−.000198, +.001873] | +.000823 | 0 / 0 | +16 / −44 |
+| Joint Agreement | Challenge | .716624 | .724688 | +.008063 [−.005954, +.022081] | +.000853 | +131 / 0 | +127 / −52 |
+
+The strongest point estimate is Joint Agreement with the leader challenge. It recovered 127 more measured active pairs at ten and returned 52 fewer measured weak pairs. Removing chemical group 7, just 222 positive requests, reduced the MAP gain from .008063 to .000853. This sensitivity makes a broad efficacy claim premature. The protected Joint kernel is a useful follow-up because its smaller change survives that exclusion and its nominal paired interval excludes zero. Independent Agreement remains a tradeoff, with 15 more weak returns under the challenge.
+
+An additional exploratory challenger used 22 owner-distinct neighbours selected by sparse chiral atom-pair similarity. The original upstream Joint model stayed fixed. The kernel result rose to .722129. Agreement reached .724535, slightly below its 12-owner estimate. This alternate graph is an archived comparison outside the stock launcher. All results here are specific to the later development roster and the stated library layouts. Fresh operator requests use all available role fits where supported, extra identity checks and potentially different library composition. They provide no independent confirmation of these retrospective scores.
 
 ## Observed pilot
 
