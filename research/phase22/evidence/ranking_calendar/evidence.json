@@ -1,0 +1,251 @@
+{
+ "chronological": 2022,
+ "development": true,
+ "earlier": 2023,
+ "eligibility": {
+  "Dated": {
+   "blocked_frameworks": 13646,
+   "debut_effect": 10,
+   "eligible": 408093,
+   "excluded": "91a2c7a44ebe4882cb4c5d72c8dbc3702dea1ebc7984baf154a1abac7e8b5e13",
+   "existing_mask": "a4be95252bebe6bbbc9808998537c9b45ca15fa9ce5f3e36f1a21390bb3ebbed",
+   "first_assigned": 32660,
+   "first_count": 32666,
+   "first_rows": "fcb857f4895ffb2eec5d7309fc261d9c676c0e358fe1b97f4a27249def807ded",
+   "kept": "29713dc94bbfc7678db0c8475407a5bf107490313c837cd9ae9d5a594594b9a1",
+   "known_donors": 406274,
+   "labels": 0,
+   "later": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273",
+   "raw": {
+    "changed_exemplars": 143,
+    "changed_fingerprints": 135,
+    "changed_identity_dates": 77,
+    "debut": "8df2bdbd1e4db6509aff1aa65b1adc07f5da4ba3e214b13eb73f31d8de42d256",
+    "excluded": 9444,
+    "fingerprints": "c034014da882258ba8d6df94bda2397b3e8387eb85c65288909e6f1ad3074c76",
+    "identities": "0a8e0c05e2852d39479a588b36d33276a68af1d0fb91414a8316ac9052459dfa",
+    "ids": 440759,
+    "representatives": "a1befd137a8f2ffb92899f419161b8da95c74f2c65676bae96dab499eaf210fb",
+    "retained": "ef712116ecb345878f5b9127d9f23aff033399ec2fe169fe87f3d2e2ada0c3ca",
+    "rows": 825827,
+    "selection": "a76b3488b7f7e032af22337059f96418227173270018f8f7c1fbbde5ffdb3dcc"
+   },
+   "roster": {
+    "anchor": "a40c18eddea9ebc2febbabb80e34e0be70a3afe8abbb17d97c2841a961311780",
+    "assays": "e87faab2d88c1b4eca7fc1d6cb616ce165332d02e8b36cec5b29cc7003b3dbd3",
+    "derived": {
+     "available": "ba87f66e105b893746ec7ecc27ce44d9ac7ac4f01c3df9f6f5532cc335d825b4",
+     "debut": "7a4bdc02cd80407b464439f6407e2958424a727ef0d91d6dc7d333542274f523",
+     "document": "928ebf19390ef19bcd75808018792cbf4c4535a306c1de1b0fcfe3746b825814",
+     "endpoint": "8ff96b690829c74d659cfea3221bc89fc5d768e3d1ea807c162763509aabe37a",
+     "group": "6adfd868168a19ee0dc7807a7b88c92579c357d2fad8f1dd6c82b077e9426bb6",
+     "i": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+     "observed": "2d2755147d803c7d203e4d7889c28f18dc2522e6838cac4a41d3fc26d035cb40",
+     "px": "274af2e4be8d8894eea4c924c9a2590d3ce35ec40bd502df44bea891e277fb86",
+     "representative": "950c8b8a452ac9cbfa2105b61a7c500335228968531f7b2633739b76e26107d0",
+     "source": "4ad151f4b27fbb90ceb8bcf24b6149a1c6d4bd8a552c4cdf9efdcce1db192bfb",
+     "t": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+     "y": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae",
+     "year": "ecc02f869815102d87a87c490f74166126248e4a5c327791337e9cba99043c1a"
+    },
+    "eligible": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+    "events": 690642,
+    "filters": "cab585ee49067bb234f1c82e3d1673f3d128de82159b1afb6bca2670b37d7ff1",
+    "fingerprint": "6baf4dae9afa989e64fa28bd81fec1c252abf14fb0f1048ef25bcd005563bcab",
+    "first": 2012,
+    "guard": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+    "identity": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+    "inputs": {
+     "address": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+     "paired": "1cff8fde32848b37d3277f3e53ae096fdd6da44926dbb7836e495d8a4640bd61",
+     "receptor": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+     "rows": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+     "sign": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae"
+    },
+    "last": 2023,
+    "ligand": "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+    "molecules": 440759,
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "queries": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273"
+   },
+   "setting": "dated",
+   "through": 2022
+  },
+  "Guard": {
+   "blocked_frameworks": 13646,
+   "debut_effect": 10,
+   "eligible": 389432,
+   "excluded": "91a2c7a44ebe4882cb4c5d72c8dbc3702dea1ebc7984baf154a1abac7e8b5e13",
+   "existing_mask": "a4be95252bebe6bbbc9808998537c9b45ca15fa9ce5f3e36f1a21390bb3ebbed",
+   "first_assigned": 32660,
+   "first_count": 32666,
+   "first_rows": "fcb857f4895ffb2eec5d7309fc261d9c676c0e358fe1b97f4a27249def807ded",
+   "kept": "b0d64b85a1c4b871943fe9e9214f533caad288e4924fe0c798a03da15eea7dac",
+   "known_donors": 387708,
+   "labels": 0,
+   "later": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273",
+   "raw": {
+    "changed_exemplars": 143,
+    "changed_fingerprints": 135,
+    "changed_identity_dates": 77,
+    "debut": "8df2bdbd1e4db6509aff1aa65b1adc07f5da4ba3e214b13eb73f31d8de42d256",
+    "excluded": 9444,
+    "fingerprints": "c034014da882258ba8d6df94bda2397b3e8387eb85c65288909e6f1ad3074c76",
+    "identities": "0a8e0c05e2852d39479a588b36d33276a68af1d0fb91414a8316ac9052459dfa",
+    "ids": 440759,
+    "representatives": "a1befd137a8f2ffb92899f419161b8da95c74f2c65676bae96dab499eaf210fb",
+    "retained": "ef712116ecb345878f5b9127d9f23aff033399ec2fe169fe87f3d2e2ada0c3ca",
+    "rows": 825827,
+    "selection": "a76b3488b7f7e032af22337059f96418227173270018f8f7c1fbbde5ffdb3dcc"
+   },
+   "roster": {
+    "anchor": "a40c18eddea9ebc2febbabb80e34e0be70a3afe8abbb17d97c2841a961311780",
+    "assays": "e87faab2d88c1b4eca7fc1d6cb616ce165332d02e8b36cec5b29cc7003b3dbd3",
+    "derived": {
+     "available": "ba87f66e105b893746ec7ecc27ce44d9ac7ac4f01c3df9f6f5532cc335d825b4",
+     "debut": "7a4bdc02cd80407b464439f6407e2958424a727ef0d91d6dc7d333542274f523",
+     "document": "928ebf19390ef19bcd75808018792cbf4c4535a306c1de1b0fcfe3746b825814",
+     "endpoint": "8ff96b690829c74d659cfea3221bc89fc5d768e3d1ea807c162763509aabe37a",
+     "group": "6adfd868168a19ee0dc7807a7b88c92579c357d2fad8f1dd6c82b077e9426bb6",
+     "i": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+     "observed": "2d2755147d803c7d203e4d7889c28f18dc2522e6838cac4a41d3fc26d035cb40",
+     "px": "274af2e4be8d8894eea4c924c9a2590d3ce35ec40bd502df44bea891e277fb86",
+     "representative": "950c8b8a452ac9cbfa2105b61a7c500335228968531f7b2633739b76e26107d0",
+     "source": "4ad151f4b27fbb90ceb8bcf24b6149a1c6d4bd8a552c4cdf9efdcce1db192bfb",
+     "t": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+     "y": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae",
+     "year": "ecc02f869815102d87a87c490f74166126248e4a5c327791337e9cba99043c1a"
+    },
+    "eligible": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+    "events": 690642,
+    "filters": "cab585ee49067bb234f1c82e3d1673f3d128de82159b1afb6bca2670b37d7ff1",
+    "fingerprint": "6baf4dae9afa989e64fa28bd81fec1c252abf14fb0f1048ef25bcd005563bcab",
+    "first": 2012,
+    "guard": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+    "identity": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+    "inputs": {
+     "address": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+     "paired": "1cff8fde32848b37d3277f3e53ae096fdd6da44926dbb7836e495d8a4640bd61",
+     "receptor": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+     "rows": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+     "sign": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae"
+    },
+    "last": 2023,
+    "ligand": "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+    "molecules": 440759,
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "queries": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273"
+   },
+   "setting": "isolated",
+   "through": 2022
+  }
+ },
+ "inputs": {
+  "dt/multiyear_rkFieldA/readout.json.gz": "3a80f6870445a5adb968d5dc7c39d1c4643a043a6e608dec071bdb3dfe06a3a6",
+  "dt/multiyear_rkFieldB/readout.json.gz": "8979ed713009012a63c41221b66a7a71a82789690483d9c6dff54349f21a8ccf",
+  "dt/multiyear_rkPairTimeA/Dated2023.json.gz": "9eeec3c0fd0a4bec4bbcb8e7aebd5e3ef6ac8ed8718e7e8696b34ca3607e5a36",
+  "dt/multiyear_rkPairTimeA/Dated2024.json.gz": "b352f5f6e313105d656a731e177e123e566507a2b70fca38a366793ab4f9dd4f",
+  "dt/multiyear_rkPairTimeA/Guard2023.json.gz": "766c77b135a4590dd8811c843c2da61ec04087291ffc5d50c4c210f20b906962",
+  "dt/multiyear_rkPairTimeA/Guard2024.json.gz": "6f350ffc6ee79f6094e881f7e56e7f4c15f8721bb60219602d6763f89040389c",
+  "dt/multiyear_rkPairTimeA/difference2023.json.gz": "dd41b478dec7235978029fcd5d7e4332c8429567f55d4d767e845f0523983d27",
+  "dt/multiyear_rkPairTimeA/difference2024.json.gz": "d7270f02f4d0691aacda55139cf2a3d6da868437583870b1660f70e19aaa9fcb",
+  "dt/multiyear_rkPairTimeA/receipt.json": "82c9217d15ac2f17f1af6f5a2fc398d786a015062c3486d0f0039bf1637f68ed"
+ },
+ "job": "355607.pbs-8",
+ "later": 2024,
+ "methods": "Surface uses retrospectively reconciled historical records. Dated uses raw-dated conflict filtering. Guard adds framework exclusions for all original and 2023 rosters.",
+ "observation": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+ "older_changes": false,
+ "outputs": {
+  "cohorts.tsv": {
+   "rows": 25,
+   "sha256": "9da27ede2e152a5587db4c7631b6f976d77c3ee8d4e149c944a0f8cd1f84646a"
+  },
+  "contrasts.tsv": {
+   "rows": 6364,
+   "sha256": "1238044eb29d9264c68ab5edd68b9ac0c28a8846e91bc5d0548f25c34f7f6ec0"
+  },
+  "fits.tsv": {
+   "rows": 28,
+   "sha256": "e1d4b340a2d8c57e6763cc98fba00ae1cf8ab6f9dfdd2367e6f49145e856d22b"
+  },
+  "ranking.tsv": {
+   "rows": 360,
+   "sha256": "9ecefd061d3e67fa678bdd537ed8086566ffe54430a3b8f9d94ed2164c9ef2a9"
+  },
+  "schedule.tsv": {
+   "rows": 44,
+   "sha256": "968b0102b8f56f4144eaae7452d028962f4a3efcfc4473e643ff0ba41b89de82"
+  },
+  "shortlists.tsv": {
+   "rows": 8,
+   "sha256": "ad7328d96e53bb60c7e1a919a8782f7f1b4d2c38b3e67c8db1490f010de4f4cb"
+  },
+  "source.tsv": {
+   "rows": 6,
+   "sha256": "c8f03514547782e710b270ef5b406610d1c087b6a2000815880b8c06b89fe588"
+  },
+  "strata.tsv": {
+   "rows": 2066,
+   "sha256": "489abcd1e6e4e29d9cd9c7a17ee948df12988d86e2383ab32a667881b6a78177"
+  }
+ },
+ "production_changes": false,
+ "protected": 15874,
+ "registry": {
+  "anchor": "a40c18eddea9ebc2febbabb80e34e0be70a3afe8abbb17d97c2841a961311780",
+  "assays": "e87faab2d88c1b4eca7fc1d6cb616ce165332d02e8b36cec5b29cc7003b3dbd3",
+  "derived": {
+   "available": "ba87f66e105b893746ec7ecc27ce44d9ac7ac4f01c3df9f6f5532cc335d825b4",
+   "debut": "7a4bdc02cd80407b464439f6407e2958424a727ef0d91d6dc7d333542274f523",
+   "document": "928ebf19390ef19bcd75808018792cbf4c4535a306c1de1b0fcfe3746b825814",
+   "endpoint": "8ff96b690829c74d659cfea3221bc89fc5d768e3d1ea807c162763509aabe37a",
+   "group": "6adfd868168a19ee0dc7807a7b88c92579c357d2fad8f1dd6c82b077e9426bb6",
+   "i": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+   "observed": "2d2755147d803c7d203e4d7889c28f18dc2522e6838cac4a41d3fc26d035cb40",
+   "px": "274af2e4be8d8894eea4c924c9a2590d3ce35ec40bd502df44bea891e277fb86",
+   "representative": "950c8b8a452ac9cbfa2105b61a7c500335228968531f7b2633739b76e26107d0",
+   "source": "4ad151f4b27fbb90ceb8bcf24b6149a1c6d4bd8a552c4cdf9efdcce1db192bfb",
+   "t": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+   "y": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae",
+   "year": "ecc02f869815102d87a87c490f74166126248e4a5c327791337e9cba99043c1a"
+  },
+  "eligible": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+  "events": 690642,
+  "filters": "cab585ee49067bb234f1c82e3d1673f3d128de82159b1afb6bca2670b37d7ff1",
+  "fingerprint": "6baf4dae9afa989e64fa28bd81fec1c252abf14fb0f1048ef25bcd005563bcab",
+  "first": 2012,
+  "guard": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+  "identity": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+  "inputs": {
+   "address": "e16bb74db7cd890e6a6189c660ea47964658216d9daea18cfa9d05f1fb3f44ef",
+   "paired": "1cff8fde32848b37d3277f3e53ae096fdd6da44926dbb7836e495d8a4640bd61",
+   "receptor": "6249d72386aa314e993bcbe25bdf8c685c02e0cb6c8b0916642d9869fdc108b8",
+   "rows": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+   "sign": "1e9ec2a38155f87b56dd325402d86b49b670aff33b4e2d73e458bd9f95b91aae"
+  },
+  "last": 2023,
+  "ligand": "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+  "molecules": 440759,
+  "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+  "queries": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273"
+ },
+ "release": "c11c95e715fd1a93",
+ "reserved_open": false,
+ "scope": "2024 denotes the eligible later development roster. All paired changes are second minus first. Full sign choice and top-ten censored choice differ.",
+ "source": {
+  "forward_fit22.py": "86dc4b008310eee808a691a6ac60bfab1671d68ee674a1047d991dac7c73d410",
+  "forward_issue22.py": "91ae81f6096b5e89d6a406e5f4de3598af493f4f093840d12b6433de914040a6",
+  "prospect_exchange22.cpp": "ee5a6e842b1c6c28b40e51f3accefb902abac6b668b80de7a39a8b12e48697f8",
+  "receptor_forward22.py": "92966c7b974738bc19d83f92c8b382c278ea5c875890d41375bcad183adb8ecf",
+  "receptor_open22.py": "e7f7e35aaaa7cf03f69a4b6b7e145f370c33345411c1fa47d68d68e9acaecb2b",
+  "receptor_scan22.cpp": "97cd3fc9cb9a98f94d940ab772ea225c900c94e3d096c3d6fd50b7ded989e8b9",
+  "receptor_selection22.py": "afabf5e31fd91e7b986aba7bac8d27fe4ab536fed59d31ca989d672555f1c848",
+  "surface_assess22.py": "e3f3fbca1ec6117af25f29845c58f6555f0ed98a0f23ec68066abeba0069c638",
+  "surface_compare22.py": "be75e45a1c2d69c5b13b399678e1b94ce02011e825e5797b20267bfdf238bfdc"
+ },
+ "study": "e2bd3a7c0cf313ec73cace3adb7e0478e03913360b3c07ad7414d7106ff09426",
+ "uncertainty": "Paired cluster t intervals. Selected analytic comparisons include 4096 cluster bootstrap draws.",
+ "version": 16,
+ "width": 2117
+}

@@ -1,0 +1,9 @@
+# Only explicitly documented aggregates.
+!/cohorts.tsv
+!/contrasts.tsv
+!/fits.tsv
+!/ranking.tsv
+!/schedule.tsv
+!/shortlists.tsv
+!/source.tsv
+!/strata.tsv
