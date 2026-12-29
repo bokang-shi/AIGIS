@@ -26,6 +26,7 @@ from layout import (
     table,
     text,
 )
+from workshop import training_loss
 
 
 def maps(c, w, h):
@@ -456,4 +457,15 @@ def deploy():
 
 
 def sheets():
-    return [lineage(), labels(), omission(), softmax_fit(), sample(), target(), budgets(), reviewer(), deploy()]
+    return [
+        lineage(),
+        labels(),
+        omission(),
+        softmax_fit(),
+        sample(),
+        target(),
+        budgets(),
+        reviewer(),
+        training_loss(),
+        deploy(),
+    ]

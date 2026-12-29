@@ -29,6 +29,7 @@ from layout import (
     table,
     text,
 )
+from workshop import routes
 
 
 def circuit(c, w, h):
@@ -361,7 +362,7 @@ def editions():
 
 
 def sheets():
-    return [why(), architecture(), axes(), contract(), reading(), editions()]
+    return [why(), architecture(), axes(), contract(), reading(), editions(), routes()]
 
 
 def reading():

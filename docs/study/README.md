@@ -11,25 +11,25 @@ The six responsibilities follow [Architecture v1.0](../architecture.md). The [re
 
 | Question | Guide pages | Editable source |
 |---|---:|---|
-| Which procedure should I run? | 4–9 | [Orientation](start.py) |
-| How do structures become five fingerprint views? | 10–14 | [Molecular input](molecular.py) |
-| How do ligand evidence, protein relations and assay records interact? | 15–25 | [Reference evidence](evidence.py) |
-| How do 2,117 eligible targets become 112 offers? | 26–32 | [Nomination](nomination.py) |
-| Which offers reach the ten and in what order? | 33–41 | [Placement](placement.py) and [Agreement](agreement.py) |
-| What can an extra molecule change? | 42–49 | [Library voting](library.py) |
-| Which scores can affect the order? | 50–59 | [Selective ranking and response](selective.py) |
-| How does the 20,429-protein catalogue work? | 60–72 | [Reviewed coverage](proteome.py) |
-| Can I trace an actual structure through the release? | 73–95 | [Worked examples and operation](delivery.py) and [measured traces](crossing.py) |
-| What is fitted, stored and recomputed? | 96–104 | [Training](training.py) |
-| How should I calculate a comparison or uncertainty interval? | 105–120 | [Metrics and validation](measure.py) |
-| How did the current methods emerge? | 121–139 | [Research decisions](research.py) and [Agreement evidence](agreement.py) |
-| Where should I start reading the code? | 140–148 | [Repository map, glossary and discussion questions](appendix.py) |
+| Which procedure should I run? | 4–10 | [Orientation](start.py) and [route map](workshop.py) |
+| How do structures become five fingerprint views? | 11–15 | [Molecular input](molecular.py) |
+| How do ligand evidence, protein relations and assay records interact? | 16–26 | [Reference evidence](evidence.py) |
+| How do 2,117 eligible targets become 112 offers? | 27–33 | [Nomination](nomination.py) |
+| Which offers reach the ten and in what order? | 34–42 | [Placement](placement.py) and [Agreement](agreement.py) |
+| What can an extra molecule change? | 43–50 | [Library voting](library.py) |
+| Which scores can affect the order? | 51–60 | [Selective ranking and response](selective.py) |
+| How does the 20,429-protein catalogue work? | 61–75 | [Reviewed coverage](proteome.py) and [attention examples](workshop.py) |
+| Can I trace an actual structure through the release? | 76–100 | [Worked examples](delivery.py), [measured traces](crossing.py) and [acceleration](dispatch.py) |
+| What is fitted, stored and recomputed? | 101–110 | [Training](training.py) and [neural loss](workshop.py) |
+| How should I calculate a comparison or uncertainty interval? | 111–132 | [Metrics](measure.py) and [comparison exercises](interpretation.py) |
+| How did the current methods emerge? | 133–158 | [Research decisions](research.py), [Agreement](agreement.py) and [historical comparisons](specialists.py) |
+| Where should I start reading the code? | 159–168 | [Repository map, glossary and discussion questions](appendix.py) and [tests](dispatch.py) |
 
 Both PDFs use vector diagrams and embedded fonts. On a phone, open the file in a PDF reader and zoom a figure without losing detail. The [short reference](quick.py) shares the six-stage diagram and mode table with the full guide.
 
 ## Rebuild and check
 
-Use a separate documentation environment from the repository root. Building the PDFs requires the complete checkout, including its fonts, shield vectors and public example requests. It needs no model weights, job scheduler, private benchmark inputs or network after dependency installation.
+Use a separate documentation environment from the repository root. Building the PDFs requires the complete checkout, including its fonts, shield vectors, public example requests and aggregate research tables. It needs no model weights, job scheduler, private benchmark inputs or network after dependency installation.
 
 ```bash
 python -m pip install reportlab matplotlib fonttools brotli pypdf
@@ -44,6 +44,7 @@ The checks and builder are independent commands. The tested rendering stack used
 - [layout.py](layout.py) and [render.py](render.py) draw the pages and check available space, glyphs and line widths. For a revised edition, render all pages in a PDF viewer or with Poppler and inspect the figures and page breaks.
 - [check_examples.py](check_examples.py) uses the Python standard library. It compares [the recorded values](observed.py) and the printed operator comparisons with the four [standard results](../../examples/research/outputs/) and three [Agreement results](../../examples/research/agreement/). It checks canonical request digests, result-file hashes, receipt digests and the values rounded for print. It reconstructs three raw placement margins, checks all seven usable Selective spacings, derives a lower bound on one peer contribution and identifies six instances of admission from outside the molecular offers. It checks the release version, the engine and asset inventories, the Agreement source and weight inventory, and selected facts in the [verification ledger](../release-verification.json), [Agreement development table](../../research/phase22/evidence/response_voting/agreement.tsv) and [replay table](../../research/phase22/evidence/response_voting/replay.tsv).
 - [example_trace.py](example_trace.py) reads the [recorded example trace](../release-walkthrough.json). It reconstructs both six-by-six transition matrices from the directed reports, checks the self-return correction and verifies calibrated, transmitted and final scores against the public requests. This is part of the example check above.
+- [study_checks.py](study_checks.py) verifies the illustrative attention, training loss, integer and protein-pair arithmetic. It recalculates pilot speed factors and checks the [historical acquisition](../historical-comparisons.json), [experimental specialists](../historical-specialists.json), [installed procedures](../../research/phase22/evidence/operating_modes/), [Original benchmark](../../research/phase22/evidence/ranking/) and worked development comparisons against the aggregate records. The example check runs this automatically.
 - [check_structures.py](check_structures.py) recomputes the explanatory five-view similarities, fingerprint positions and first neighbour search on the example library. Run `python -B docs/study/check_structures.py` in the separate release chemistry environment. This optional check calls the repository fingerprint generator and NumPy reference search with six example structures only.
 - [check_publications.py](check_publications.py) reads both finished PDFs. It verifies metadata, page sequence, embedded fonts, working internal navigation, the page ranges above and selected sections and accessions. Run it without a folder argument to check the copies in this directory.
 

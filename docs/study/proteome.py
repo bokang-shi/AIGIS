@@ -26,6 +26,7 @@ from layout import (
     table,
     text,
 )
+from workshop import attention, attention_context
 
 
 def axis_diagram(c, w, h):
@@ -628,6 +629,8 @@ def sheets():
         replace(),
         graph(),
         network(),
+        attention(),
+        attention_context(),
         tail(),
         safeguards(),
     ]

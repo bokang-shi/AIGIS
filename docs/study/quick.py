@@ -245,7 +245,7 @@ def cli():
                 ),
                 (
                     'Repeated CPU requests',
-                    '`aigis-research batch series a.json b.json --installation cpu.json` reuses the loaded worker. Libraries stay separate.',
+                    '`aigis-research batch series a.json b.json --installation cpu.json` keeps libraries separate. Optional `--accelerated` needs a supported Linux CPU.',
                 ),
                 (
                     'Private browser',
@@ -325,7 +325,7 @@ def interpretation():
         1,
         'Which performance claim is defensible?',
         'Name the method, cohort and information supplied at prediction time. The installed mean model has no automatic entitlement to the score of its omitted-role study.',
-        'Guide Chapters 10 to 12   /   P18 · RESULTS.md   /   P20 · CLOSEOUT.md   /   P22 · response_voting/agreement.tsv',
+        'Guide Chapters 10 to 12   /   P18 · RESULTS.md   /   P22 · evidence/ranking and evidence/operating_modes',
         table(
             [33, 23, 44],
             ['Evidence', 'MAP@10', 'Scope'],
@@ -336,12 +336,12 @@ def interpretation():
                     'Historical production recovery comparison on the fixed Original task.',
                 ),
                 (
-                    'Fixed Original, Phase XX',
-                    '.770772 Independent\n.811315 Joint',
-                    '21,856 queries, 18,164 positives. Inherited development calibration. Highest exploratory Independent admission .771439.',
+                    'Fixed Original, Phase XXII',
+                    '.776792 Independent\n.821524 Joint',
+                    '21,856 queries, 18,164 positives. Archived leader and companion decisions. Inherited calibration. Gains concentrate in a few groups.',
                 ),
                 (
-                    'Raw grouped kernel',
+                    'Kernel, pooled',
                     '.678226 Independent\n.709592 Joint',
                     '21,841 eligible, 18,149 positive. Held-role development. Earlier period keeps its own model.',
                 ),
@@ -351,9 +351,9 @@ def interpretation():
                     '14,631 positives. Matched base .671951 and .710858. Gains in all five Joint layouts.',
                 ),
                 (
-                    'Joint average, pooled',
-                    '.710494',
-                    'As pooled kernel, 18,149 positives. More actives in ten, uncertain MAP advantage.',
+                    'Agreement, pooled',
+                    '.680712 Independent\n.714240 Joint',
+                    'Same pooled cohort. Joint average reaches .710494 and recovers 163 more actives with 66 more weak records.',
                 ),
                 (
                     'Reviewed Joint tail',
