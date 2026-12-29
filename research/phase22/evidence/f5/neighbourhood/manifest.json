@@ -1,0 +1,80 @@
+{
+  "assessment": "previously_reviewed_F5",
+  "assignments_sha256": "008302361df1142a9f2c7827dd5b4ebe1ca3338c799b8d919cf4ffc0f50025cf",
+  "calibration_source_sha256": "878fcab0b48d30be566e3a7d0f333d0d4b0fff45b858176994939a367872dbb7",
+  "eligible_sha256": "d4db2c968396c1708e92e81bbcf64ddfd3321d5a7b3ab20bb0faba518bb71e9f",
+  "estimand": "marginal and conditional response to neighbourhood omission",
+  "export_note": "Trim empty final lines and mark missing terminal fields NA. No numerical changes.",
+  "files": {
+    "DESIGN.md": {
+      "bytes": 6109,
+      "sha256": "eaa43dda4d9d955fcdfbb2f66fa2c247b6ec96331e0634732d568fce44de3dc1"
+    },
+    "METHODS.md": {
+      "bytes": 6915,
+      "original_sha256": "24d624fd06bb150f064ad85c7c38c3289a7ad78a8ba8285f26591dcbd623a14c",
+      "sha256": "644836c44470b02df6a0c830130b02237eff2b1ac9e4368b9b883a1343152821"
+    },
+    "README.md": {
+      "bytes": 5679,
+      "sha256": "3280d7f1f4ff8a2412621b3d1a4b1aee8dfbacba223932460a8446a4838042ad"
+    },
+    "calibration.tsv": {
+      "bytes": 10358,
+      "rows": 58,
+      "sha256": "21d94b3d3d4ef74746bb2664ebf6005e5d59f5ebc6c632e71e6c42b4baeb33e7"
+    },
+    "conformal.tsv": {
+      "bytes": 32521,
+      "rows": 198,
+      "sha256": "49d547df16df22c2f2104fe051bb784664a46c91564a1618e9232ee8dc02df9d"
+    },
+    "coverage.tsv": {
+      "bytes": 21255,
+      "rows": 144,
+      "sha256": "4e83d9b26d33f4ebf1dd0912f4de6a426630d5a50df3291b759e64069303d294"
+    },
+    "design.tsv": {
+      "bytes": 5883,
+      "rows": 27,
+      "sha256": "df9c1417feeef400c7ad8f5d1467b07853c019945e5ac09a1051c257cdd6f61a"
+    },
+    "metrics.tsv": {
+      "bytes": 9330,
+      "rows": 33,
+      "sha256": "5bd907cb973ec770d64f98fc70a702b8f18f0f8a817054458729b8cbbe7c708d"
+    },
+    "paired.tsv": {
+      "bytes": 30552,
+      "rows": 196,
+      "sha256": "7e2bd46d136f5760c4c2d552acf4cdefdb113d45963afa8063dbe3130fb60e87"
+    },
+    "subgroup_pairs.tsv": {
+      "bytes": 17726,
+      "rows": 112,
+      "sha256": "34e6ecab2744d08a69775e30db547e95a03e7443a966e47a6dceee3ab454baaa"
+    },
+    "subgroups.tsv": {
+      "bytes": 22229,
+      "rows": 126,
+      "sha256": "294faeb21c8a1f8981b21c2ab42df46475dc28cffef2db433c076e7e40c2710b"
+    },
+    "workload.tsv": {
+      "bytes": 45716,
+      "rows": 231,
+      "sha256": "3cd59d38ad7329266cef74fa3aaed27d1f6cb47523c552040691d0b3ea95809e"
+    },
+    "workload_pairs.tsv": {
+      "bytes": 34016,
+      "rows": 216,
+      "sha256": "a88869574fddb287ce608bdbcd8819991ac7415845573f75256a2d94c2de1864"
+    }
+  },
+  "grading_first_pass_sha256": "febcf432cc2dc4f6dc8629e2b4ee044537614195c5dcd9405779c291406f54bc",
+  "learners_sha256": "7bdf532eb3bea869f16eded5197117b2158890202047614c48b34ae5943056b1",
+  "models": 270,
+  "original_manifest_sha256": "bca97b22af8db09ebf4cba84833fc2204e39da3cfd65b95799f5475f0193b045",
+  "reviewed_target_sha256": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "score_lock_sha256": "2619787c4962beb4e96f1775e4d0c8d17ea70051b399fdd5dd3e891fd31ba219",
+  "scoring_source_sha256": "70ff4b7a7f2995cd2c974cb4729b7b08e1b9050621904c1b68b6bb6fee29fa60"
+}
