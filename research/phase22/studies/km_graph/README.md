@@ -22,7 +22,7 @@ python -B replay_graph22.py private --root "$XXII/results/km_graph"
 
 Use a scheduled Linux CPU worker with the original private environment, including Python 3.11, NumPy 1.26.4, SciPy, LightGBM 4.6.0, scikit-learn and threadpoolctl. All seven shared source files come from the F5 mechanism packet, but this application receives its own double-cold matrices. No F5 rows or prediction vectors enter the evaluation.
 
-The current project directory must contain the six crossed compatibility files and two score readers under `crossed`. The exact source bytes used in the scheduled jobs are included. The historical compatibility routines retain their original relative-path defaults. Bind their protected roots explicitly before starting. Do not place fitted assets, panel archives, probe outputs or per-query predictions in the repository.
+The checked-in compatibility copy of `crossed/reference19.py` requires an explicit `XIX` binding. Historical job receipts bind the original dependency byte for byte. The helper below reconstructs all eight files in a fresh scratch directory, taking that one original module from [Phase XX](../../../phase20/crossed/reference19.py). It validates every hash before printing the directory. Use a Git archive or an LF checkout. Set `XIX` and `XVIII` to the corresponding protected campaign roots. Do not place fitted assets, panel archives, probe outputs or per-query predictions in the repository.
 
 | Binding | Required protected resource |
 |---|---|
@@ -31,14 +31,15 @@ The current project directory must contain the six crossed compatibility files a
 | `XX_SCR` | Original regenerable crossed axes under `crossed`, matching the protected axes receipts |
 | `XXII` | Protected result root. Training, review and conditional-margin outputs live under `results/km_graph`. |
 | `SCR` | Private scratch root needed during import of earlier modules |
-| `CROSSED_CODE` | `$PWD/crossed` |
+| `CROSSED_CODE` | Verified temporary directory from `prepare_crossed22.py` |
 | `GRAPH_CODE` | `$PWD/../komet` |
 
 Use one BLAS thread per process. The original runs used 20 CPU cores and 15 GiB requested RAM per cohort during fitting, and 10 GiB during review. Run each line for both cohort names, one at a time per allocation. Model states are written once per held rectangle and checked before reuse. Leave all independent-evaluation bindings absent.
 
 ```sh
 set -eu
-export CROSSED_CODE="$PWD/crossed" GRAPH_CODE="$PWD/../komet"
+CROSSED_CODE="$(python -B prepare_crossed22.py)" || exit 1
+export CROSSED_CODE GRAPH_CODE="$PWD/../komet"
 export THREADS=20 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=-1
 unset F5_REVIEW
