@@ -57,3 +57,21 @@ do
   python dyad_read22.py "$dataset" dxB dxReadB short,long,paths,mixed 1
 done
 ```
+
+## Alternative ranking objectives with cluster effects
+
+`profile22.py` estimates six kernel designs under seven losses. Drug and receptor clusters are both excluded as in the earlier studies. Training-only cluster and entity intercepts absorb repeated measurements. Test entities share none of those intercepts. The fit can trade off binary response, within-molecule target ranking and within-protein ligand ranking. The same positive-definite curvature bound is shared across the objectives. Separate fits compare chemical features, a shared kernel without cluster effects, a shared kernel with cluster effects, protein reassignment, a stronger interaction and a function/structure emphasis.
+
+The synthetic derivative agrees with automatic differentiation, and a complete reversal of held labels leaves the synthetic coefficients and predictions unchanged. Apply the same source and digest requirements as above. Run the two halves independently in GPU allocations. The CPU grader checks all 96 cells and their withheld axes before scoring. The pooled score-mean estimand is separate from the historical mean within rectangles.
+
+```sh
+arms=chemistry,plain,mixed,rotated,pairs,functional
+for dataset in bindingdb biosnap
+do
+  python profile22.py "$dataset" logitA "$arms" 1 130 0 48
+  python profile22.py "$dataset" logitA "$arms" 1 130 48 96
+  python profile_read22.py "$dataset" logitA logitReadA 1
+done
+```
+
+The scripts preserve the dual coefficients, the kernel-construction seed and the training and evaluation indices per cell. Inspect the residual summaries before interpreting small differences.
