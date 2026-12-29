@@ -26,3 +26,15 @@ The archive requires NumPy, SciPy, threadpoolctl and PyTorch, and the establishe
 4. After training, run `SLOT=1 python universe22.py gatesA axisA MODE` on a CPU allocation. The placement code for earlier, independently signed proposals is in `compare22.py`. The new ranker and the earlier proposals have separate output contracts.
 
 The private receipts and issued top lists stay under `XXII/results/discovery`. The training matrices can be regenerated. No trained weights, private molecules or person-specific cluster paths appear in this source packet.
+
+## Pricing and admitting one unfamiliar receptor
+
+`combination22.py` compares five rankings per mode, fits shrinkage models of first reports using 2020 outcomes and signs every later proposal without reading the later outcomes. The variable called `priority` maximises forecast active yield less 0.35 times forecast weak yield among the first ten entries of each ranking. No novel receptor can replace one of the first nine supported predictions. The second policy family fuses the risk-set rankings with earlier calendars and retains 32 novel suggestions for review.
+
+```sh
+python combination22.py axisA unionA complete,rewired,static,early,regional,control
+python combination22.py axisA unionB sequence,conditional,frequency,native,coverage,partial
+python price_read22.py axisA unionA,unionB reviewA
+```
+
+The reader checks all twelve signed packets before joining the 2021–2023 development outcomes. Report novelty forecasts with their own denominators at each depth, and separately account for displaced known active and weak calls at ten. Chemical groups, protein identities and families answer different questions about sensitivity to dependence. Each interval is conditional on the learned forecasts. The comparisons reuse this development panel, so the signed forecasts should not be described as prospective external results.

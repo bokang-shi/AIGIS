@@ -36,3 +36,24 @@ python conditional_read22.py bindingdb attnA attnA aligned,reassigned,pointwise 
 ```
 
 Replace `bindingdb` with `biosnap` for the other cohort. Digest checks are part of the protocol. Receipts identify the specific code, input masks and output tensors. The attention fits store the exact training indices, view landmarks, projected-coordinate digests, initialisation seed, partner samples and parameters after epochs 3, 7 and 15. None of these archives are distributed here.
+
+## Direct tests of chemical fragments and protein words
+
+Use the development coordinate arrays only. The chemical source is the signed Phase XIX development SMILES list. The corresponding signed sequence roster supplies a unique sequence address per receptor. The dictionary builder never uses outcome labels. Its registry is vocabulary, with no location, frequency, weighting or fit parameters. A word observed only at an assessment receptor is ineligible for a fitted model.
+
+- `morpheme22.py` stores unfolded counts for five ligand and four protein token types. The protein words use exact letters, reduced alphabets and spaced patterns. The chemistry includes chirality for the Morgan, atom-pair and torsional features.
+- `dyad22.py` selects terms with at least four training clusters on the relevant axis. For up to 1,520 chemical features and 2,000 protein tokens, form the full contingency table of their joint presence. Screen observed intersections with at least five training records against three statistics derived inside the retained rectangle. These use ordinary label deviation, a regularised two-way residual and a within-axis contrast. Retain up to 6,600 interactions per fit. An intersection is a co-occurrence in assayed data. It does not imply physical contact between a fragment and a residue.
+- Estimate the regularised main-effects and conjunction model under binary logistic likelihood, then again with additional exact-drug and exact-receptor preference losses. Fit a drug-only predictor and repeat the combined fits using a fixed random bijection of the label-free receptor sequences. All outcomes, screens, pair samples and weights come from the training intersection. The matched seeds do not make aligned and rotated feature supports identical. This is a whole-pipeline control.
+- `dyad_read22.py` checks the training indices, label digests, lack of overlap, saved packet digests and per-component forecast sums. It constructs the 96 test cells for each method and separates the historical mean over cells from scores pooled over an allocation and averages over six forecasts. The two ways to pool give different estimates. BioSNAP compares reports with sampled pairs. Interpret BindingDB as discrimination between the measured classes.
+
+Using the same scheduled worker environment and access conditions as the earlier studies, run the feature builder with RDKit 2024.03.4. Preserve its output hashes and verify them against the input pins in the reader. The release and timing fields of independently regenerated signed receipts can change. Verify content first, then update any corresponding receipt pins in a new development version.
+
+```sh
+python morpheme22.py wordsB bindingdb biosnap
+for dataset in bindingdb biosnap
+do
+  seal=$(sha256sum "$XXII/results/crossed/wordsB/$dataset/signed.json" | cut -d' ' -f1)
+  python dyad22.py "$dataset" wordsB "$seal" dxB short,long,paths,mixed 1 0 96
+  python dyad_read22.py "$dataset" dxB dxReadB short,long,paths,mixed 1
+done
+```
