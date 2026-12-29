@@ -17,7 +17,7 @@ These are numerical comparisons of selected development policies. They do not co
 - [H1](../h1/README.md) improves three Kd rows. A single policy returns 30 of 180 measured weak records compared with 38 and 35 for PPB3 mean and maximum, respectively. Preference reaches .810550 versus .525999 for ConPLex over 29 panels. Two papers matter disproportionately.
 - [H6](../h6/README.md) gains one numerical lead on opposite preferences under the original equal-screen and pair convention. A pooled calculation favours PPB3. Choosing an active receptor still trails PPB3 and PPB4.
 - [F5 calibration repeat](../f5_receptor/support/README.md) raises precision from .942257 to .948969 versus historical Komet at .945365. At separate validation MCC cutoffs the paired difference is +.00360 [−.01708, +.02487]. Recall increases by .08068 [+.04533, +.12543]. The repeat follows earlier inspection of the same assessment. The A allocation loses on precision. The models used different training sets. The B result therefore earns a numerical lead with uncertain transfer. The earlier [eligibility sensitivity](../f5/RESULTS.md) reaches .956197 precision with different validation and assessment bank counts. At equal calls, a different AIGIS policy recovers 54 more reports. These alternatives earn no additional rows.
-- PKIS1 remains difficult. The [within-molecule preference ensemble](../kinase/preferences/README.md) reaches .408723 versus .413560 and .599805. PPB3 retains the AUROC advantage. The two METZ rows have no new score.
+- PKIS1 remains difficult. The [48-candidate tournament](../kinase/elite/README.md) reaches .411946 versus .413560 and .599805. PPB3 retains the AUROC advantage. The two METZ rows have no new score.
 
 ## Reading the data
 

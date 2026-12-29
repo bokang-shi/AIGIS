@@ -861,3 +861,6 @@
 !/kinase/preferences/paired.tsv
 !/kinase/preferences/scores.tsv
 !/kinase/preferences/strata.tsv
+!/kinase/elite/paired.tsv
+!/kinase/elite/scores.tsv
+!/kinase/elite/strata.tsv
