@@ -1,9 +1,25 @@
 {
   "programs": {
     "transfer/admissible22.py": "de4077e845de5b143dbb9099c4e8db009ecd4e2843c31c27b7e98e4b7e221901",
+    "transfer/capacity22.py": "642d2ac39cac473f97e2fa6dd3963d228ce5318afdc30b09cd51fa4d8699177d",
     "transfer/corroborate22.py": "4b87f06f53c54dad14db5d87445c1dc89f71df1d3c3ef1233ba09c4666c6e27c"
   },
   "recipes": {
+    "dBudgetB": {
+      "args": [
+        "evidenceB",
+        "matchedB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "79b4abeef7b7722e",
+      "script": "transfer/capacity22.py",
+      "wall": "00:15:00"
+    },
     "dEvidenceA": {
       "args": [
         "mediatedA"

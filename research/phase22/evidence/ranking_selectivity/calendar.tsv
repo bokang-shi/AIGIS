@@ -1,0 +1,9 @@
+source	first	last	total	undated	after_2023	through_2019
+B_exposure_document	1980	2023	295898	79077	0	202794
+CP_selected_observation	1976	2023	690642	0	0	475494
+W_active_first_compound	1974	2023	756188	193372	0	526111
+W_active_last_compound	1976	2023	756188	193372	0	472041
+W_all_first_compound	1974	2023	1193108	438735	0	708804
+W_all_last_compound	1976	2023	1193108	438735	0	539977
+W_weak_first_compound	1974	2023	436920	245363	0	182693
+W_weak_last_compound	1976	2023	436920	245363	0	67936

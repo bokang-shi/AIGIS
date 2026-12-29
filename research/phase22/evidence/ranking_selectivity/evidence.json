@@ -1,0 +1,368 @@
+{
+ "artifacts": {
+  "contact": {
+   "deep_none": {
+    "packet": "89cbb1d1f1ab9e83ba18ab99657f0d8fed01d7a3974e445d2d1dd08d3300d044",
+    "source": "cb2522f97404266e1d79bb7618befabe130114b5c18095606730855156e2eb32",
+    "weights": "de54699b3251d1d70c4ef0e008ac77d73da0023e66f5b1b57b1c43a40585f616"
+   },
+   "deep_select": {
+    "packet": "753d15951d29d42d18df3b4799902bf8e3d3ede7a694cfa3b717eb5d4e8d0775",
+    "source": "bbadee91d9a1abd2ebc1ff2a15e59666e0377b4175d9d0f991be0be63c3ae8d3",
+    "weights": "bf18240013c16225e2f0965a1bc7ab5ec12d89048c275d0841508b5b8d098948"
+   },
+   "deep_shuffle": {
+    "packet": "c2e55df36d861847f7197f5153252202e2aed1523060e51b4877a59321b53304",
+    "source": "e097bcaf3d8cbb761b1d0400cc01aa2978151fdaf2073bb0d6ed17cf773dbb19",
+    "weights": "739542a7c8ab683a6fffc3d5b763185d7ad2a56ff5b3b22647d916c0a2be8de0"
+   },
+   "deep_unary": {
+    "packet": "5b3ff92fdf280cef562e632b96a308676ae21bbbc007362fa75b4994fdec24a7",
+    "source": "b9dea74441d21b3a676212580f93d605ae751dfde4cea957642e17e8bc1facd2",
+    "weights": "ad25c2fe849863d3a643fd03ff48c94109c1cd5c5d82a9a048e3bcaebbfd150b"
+   },
+   "discovered": {
+    "packet": "c4762562125ea6662bd17c918d9a10025f6aeb9adec5a7cf6c075b1593e594be",
+    "source": "572995c8a431552dc327e9f083d7a39279987dea35892313bb6ab70ce84a139b",
+    "weights": "844133a89ef44f069b4856a2fb65a637809e9b191c4f0362751341ab538fab20"
+   },
+   "extended_chemical": {
+    "packet": "889b3ecaa7082be6292eca6277545fcdc0c433a0b6a5904453a858f55a0cbf65",
+    "source": "a21ea8d5beb428a964d8f7c09920b95106a7efea78190f30add22fe073f6d42a",
+    "weights": "aecaf8866668eddf984d02348dcbefcbc310367188da101b90d1f0e5d2aa1d32"
+   },
+   "extended_common": {
+    "packet": "d5e4ad9de88853333100830feca3c0f9562928a7e5670ddf9272e880b981780f",
+    "source": "a55eea96c47e6256c2181bd6a6a3fa380c73a874c136978ca6ceb29152b23656",
+    "weights": "719dc048386d35ed3281cd09afc8047c257f5fd51696228602d114f647a01fff"
+   },
+   "extended_documented": {
+    "packet": "cedd9a5b046a65529734e8fde76207963e48b9c46b9843582d4f55d82fad0527",
+    "source": "0aff0cf174c94b0bec04c59d2741525b5b8b36c349e8c96d40c682b9c48aca0a",
+    "weights": "8de058e3f3ceb888e294131aec5d357d0a5dc0dd1c9a6a4553c592cd2804b3c4"
+   },
+   "repeat": {
+    "packet": "b568d024d652d1319e13153d7dbbf9c52599e0fdfd4cbfcd343dec2a6f858132",
+    "source": "c01420d6a476bcf0201a9255be66d3e20f945f9f20d3eb3562324b1d1525d399",
+    "weights": "ae0cebe5eef0660de3db3687af9da8136c06bcff2ab5fbc42b423ebb79edb486"
+   },
+   "repeat_none": {
+    "packet": "89c9fc0c2edd87b08c644ac68ddb30849bcf502d3c0ab4e1d93bfb42cac9e7d7",
+    "source": "840f44d81e2b8733d22bea9e6156a9dc5e7e1d52174b645eb44b1f949f0f69e3",
+    "weights": "145c60588439de05e5c48733afe3f30acdafb8a8a0cb93f0544ef03669423cbf"
+   }
+  },
+  "fixed_response": {
+   "aligned": "f43b619ea6acef4125427a126157309a45fff323071f145ef067d8db026a69e4",
+   "full": "ac60ed39e54f0762d117d3354f58ec6d3ac33256c60fa908b434d12ba225a6d8",
+   "strict": "e5366d4025d9e4a74488016e51ae9403e20fae8e25ebd448ad6351aac1f7eca5",
+   "therapy": "ecf12e0c93c13569dd12fb07c681094691d62c5d72bbc946228a300b48cfebf9"
+  },
+  "geometry": {
+   "chemical": {
+    "files": {
+     "e22.npz": "033c14454913caf1207897b50c4dffe84e9231009488396e016a9e8a1601b8e4",
+     "e7.npz": "823040d0e392322387639e4e0af5ee7bf757cad765b021c1f5fd82f0c2d821cf",
+     "model.pt": "2cbba92475444cbb46d8cda7519a33532a0dba8571749fda8c4d1cc3b8ff3900"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "bd2331aa5145f363d600014750c80dc79797c76c8f4dfa86f133a5b1f4511321",
+    "seed": 6824,
+    "setup": "chemical",
+    "source": "4861cb255aa7e9e06a3cb31cfe9bf1e21721129e582cac9adbf9e90fa8ce6d4e",
+    "space": "b0e573f2c7f14ac83b19947a3ac1d21ae0b0404ed670915e08e1a0b0812d7060"
+   },
+   "combined": {
+    "files": {
+     "e22.npz": "926f739dacab7aa26ed8a14a0ee9e02184579751c78ce1910ab7a084c0ae52aa",
+     "e7.npz": "b116d5c3149645c99cd1b8b001fb9d45aeec27a5cee8bf291ebbcf94a613970a",
+     "model.pt": "edb55fad3d213a4a729b33183376178c044ab5b32cd2fd9a2a8efe9737c54195"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "combined",
+    "source": "015ac3aa7184294c945882dd3e4d4963466d10e0f8935826fb4f9ee0fd815994",
+    "space": "b0e573f2c7f14ac83b19947a3ac1d21ae0b0404ed670915e08e1a0b0812d7060"
+   },
+   "no_sign": {
+    "files": {
+     "e22.npz": "20b71b65ed0bdb010bc4aec3a67568d81acc650daa5fa499ddc983887b7c9aa4",
+     "e7.npz": "cf3b4e995d793abdf41da992344cdf8081fd49b5c96fd31e47271f9f2134cb47",
+     "model.pt": "7787148601a014cbb689a19b5fe2ecf743cdc1cf06b2d65dce48028b500ba12c"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.0,
+     0.0,
+     0.3,
+     0.0
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "no_sign",
+    "source": "529bfa11437ca215b04aa0fb3034a9a9ba9434ea4e00d19d9ca32069a733494c",
+    "space": "b0e573f2c7f14ac83b19947a3ac1d21ae0b0404ed670915e08e1a0b0812d7060"
+   },
+   "none": {
+    "files": {
+     "e22.npz": "b89b275c7c32da7de4127d6e7ed3ea176b31ebb8090ea774355663fd84aba032",
+     "e7.npz": "a931847e7349ed1e684ae170f1b94a7c9400332e0a1e6aadf841e02a3936f6ad",
+     "model.pt": "7966264d202405187457854c0f95875eea3b982b8216c14f271faf8cf45ecdef"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "none",
+    "source": "e0aa8193bfd7719bc87cff7702298df842d8bc24e3d9825a2df78fcca979ce83",
+    "space": "1e721b5c42e5ad14d2bfd8b112d8525b1e2ff3af30efe585b6bd48085d9291b4"
+   },
+   "paired": {
+    "files": {
+     "e22.npz": "bdfc860c4090130e425aa636eab3332174dc8557858e4ee73c96241fc9d34930",
+     "e7.npz": "115c33cfeeb9e1e2dfd4b93f197cc67e5fdfebb94f2e6435c5cfd9f172adc55b",
+     "model.pt": "ffedbacdd1968dad52a70020b8a4995f348fe3399dcd54574dc9bb4961e34712"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "paired",
+    "source": "17e4d1a1e3a0cdb227962dbe3fe7529df640841f30c560611ee16d74fd9b2ea2",
+    "space": "2607744c54baccf2daf48f4da05d0c0bade8ce3f4ffa9d2cb02bf79f978f199e"
+   },
+   "permuted": {
+    "files": {
+     "e22.npz": "645bf1c1b82cf4bbb9c7c06fd2739ec2f8985e7b097da64dfcc6fe2416742de8",
+     "e7.npz": "c0c1a046181efcfdda04263db33a4e1b4341ba2ab2bc7363523a1a1f926b88e8",
+     "model.pt": "06acd2024afe42d90233c05a03b2b63bbc858b1b2af5b68f3711e327ddbfd493"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "permuted",
+    "source": "56baa5321dd8df47f8549f0b19b575fa31d6c76ca9fef2d2596ac4d32da101c5",
+    "space": "4f38250aaf912496d21cac836a3c909b62eae6548141c4de66aee714b7a35d7b"
+   },
+   "permuted_bio": {
+    "files": {
+     "e22.npz": "bd16d7a310c267efda005d6cb54fd1f60ea478f5793051c97380832eced421ee",
+     "e7.npz": "cdc18782f782bb561cf8396084803899ab7482c510ab45333888f9e56defd2dc",
+     "model.pt": "06be6081ed7016dc65f73b19b31a00ee360ecb378fb683899a4ef58510a818f6"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "2c8bd02cf3dcf862e97c757a1f829425e1ee73ed448e008ec7de9d0516f89bb3",
+    "seed": 6824,
+    "setup": "permuted_bio",
+    "source": "fdfa74a666df763501f2b6bcb0c9dc5978e71404dace59439dfe933b1dc43f96",
+    "space": "b0e573f2c7f14ac83b19947a3ac1d21ae0b0404ed670915e08e1a0b0812d7060"
+   },
+   "shape": {
+    "files": {
+     "e22.npz": "989978b7a93bab5078b9eb96f5d8d7b8a70c2fab08951f35361e64b4de65f6ff",
+     "e7.npz": "0ea084abf787f7711ee9640d80fa0b26e9049e1005aef4f89bc0f85db49e5771",
+     "model.pt": "386ed174e36ef7a49e71c4d92854217384cf2f0fe6f4e421aff1eede15b35250"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "shape",
+    "source": "6ac60a1e0cc91c8614bee32570d6f100209980321d1e448518e88bd4da1fcdb5",
+    "space": "b7165edeba632e9935b92a0a9691e70530e8f2aa32ac03dca9799b83764dedd8"
+   },
+   "topology": {
+    "files": {
+     "e22.npz": "55db9fd437df7c4e000c08160783eb26c53141e46c5e84e28c2bc3f8ad86a7a0",
+     "e7.npz": "9aa25061d94aa4d7edf9bd4ce8791b277e30b234c411a2e87fc7191629b789b6",
+     "model.pt": "9ddc97d055a1b9b039f6798ea622f397de0b28cc04f4ce85e0d3e207fa5e7e30"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "topology",
+    "source": "9859fe497db2d43942bf6c16e3574c2b5c007766642f01cd8d3ab7e90a7b49d1",
+    "space": "e431137e486d6dec45df530a8391d87a610f1821e343d99b269b0cf24d8cf591"
+   },
+   "wrong_molecules": {
+    "files": {
+     "e22.npz": "06672c061ce0799a9b134d1c5f021112f279a93f7acfc798f6b383bb643000c3",
+     "e7.npz": "e5e10be276f1a1a2474ac123baf685df5a2677b4de1506566a776fd3042ceaf8",
+     "model.pt": "7cb081badd79d5cdb3030374cf48a156ec4bac6608ed4710ecc91e5fd7675ab3"
+    },
+    "loss": [
+     0.38,
+     0.5,
+     0.68,
+     0.31,
+     0.3,
+     0.26
+    ],
+    "protein": "e6bdfdfb12e2268bef3dc412639568f40fba0d8f6c27172194ad420a262af008",
+    "seed": 6824,
+    "setup": "wrong_molecules",
+    "source": "564e735d94437715d34a189723fc947e8fa9a00ec6101ea69eeeff40b7d5a4b6",
+    "space": "e168d8e41b548340548f0404a8378ee1e9e90ba0bb3ab71bdc8a76b8a6ed2311"
+   }
+  }
+ },
+ "checks": {
+  "blind_keys": "8932cdf8959ec6d631919d26e0b041e67d763bb18f9d11604d0bbb2389c8a702",
+  "full": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+  "outcomes": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+  "probes": "a40c18eddea9ebc2febbabb80e34e0be70a3afe8abbb17d97c2841a961311780",
+  "roles": "f10dd2e5ee75e4e6a2f565808a285bbdbe8112e082e036673ae9eaa8619a79fa"
+ },
+ "development": true,
+ "inputs": {
+  "geometry/refit/spatialC.json": "f6a7ee7878b078278db25b8af66f7ea567b3ef19f41cc9547a6455ed0ed7eb53",
+  "retrospective/chemical/e19.json": "a21ea8d5beb428a964d8f7c09920b95106a7efea78190f30add22fe073f6d42a",
+  "retrospective/common/e19.json": "a55eea96c47e6256c2181bd6a6a3fa380c73a874c136978ca6ceb29152b23656",
+  "retrospective/documented/e19.json": "0aff0cf174c94b0bec04c59d2741525b5b8b36c349e8c96d40c682b9c48aca0a",
+  "retrospective/inspection/dated.json": "017b9038eac90a472e467511e2992b930652a5a2a80745f2b5207e93e62e239f",
+  "retrospective/inspection/expanded_audit.json": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+  "retrospective/inspection/origins.json": "d32ba2eff5a3b8e78a37d40c92eac51f34db3c18c20a9a4273b2d73a9bc4a393",
+  "retrospective/selectivity/assessment/fullB.json": "6ecb324a12c5d1c91301976dd71e2eaf0bc7b840bf80eeb0083f20d88151c5e4",
+  "retrospective/selectivity/assessment/supportB.json": "be990df6f24698ae6fabb6112dfbf0d4b71dd51680abc6b54bd61cba43f609b5",
+  "retrospective/selectivity/chemical.json": "37eb530ccb325d6aab90d28753e60a0a9a496559870ec921899f0864b588fd3a",
+  "retrospective/selectivity/common.json": "3efd05bbbdd5ec69beb447d3cd5732378c035ef3a1be4fd46568461214d540b3",
+  "retrospective/selectivity/documented.json": "1bae48c94dc0afd7eb8377a1d59f85c0f7fa59e0c72c9d8940c4c9bd320d25ee",
+  "retrospective/selectivity/keys.json": "ffafe95793412fce4da92062fcd32b83dc06148cea2b6998dbc0a152c3ed6e74",
+  "retrospective/selectivity/response.json": "6c3d637a5f05b3b96d4ad73fdc8cd6530867fd6a21056be1865a9792b557ebdd",
+  "retrospective/specialists/heavyB.json": "8798f49cb03a6475ee06ae90e826c123f70b4aaa53dfbeac5435b01d05c597f5"
+ },
+ "outputs": {
+  "calendar.tsv": {
+   "rows": 8,
+   "sha256": "1bf5cbf686852daac73a75cec19c0a64eee621d7b7e4cbb2a3bd7ecf28a28131"
+  },
+  "controls.tsv": {
+   "rows": 144,
+   "sha256": "32bf41c6b1d382e5beac1d7239ec8bd51d6d6316e397a4571137263ddc9e7f5f"
+  },
+  "discrimination.tsv": {
+   "rows": 210,
+   "sha256": "18a7ba885f8d9d1aa5a50e45af462dc844dfe7e69d8cd9951818a658fb8001e7"
+  },
+  "geometry.tsv": {
+   "rows": 50,
+   "sha256": "506bacafbee2fba3d883e2a3469183c97dc0a804d769c874b7a22d18c421747d"
+  },
+  "groups.tsv": {
+   "rows": 35,
+   "sha256": "d04c551cff6d17da2a63de31956a416239355cffb7e82fe2e7c615621208d2c1"
+  },
+  "identity.tsv": {
+   "rows": 7,
+   "sha256": "d067d52e0e0342bf8913d198c06bd703facb67d24b46510ed40ff879acec09b4"
+  },
+  "models.tsv": {
+   "rows": 3,
+   "sha256": "77c4559fa0d9f4e2acc3a891b23647ab483d22ae0e818d1f19b178a3571b1017"
+  },
+  "probe.tsv": {
+   "rows": 520,
+   "sha256": "e12e0de5f5c35d288bdb3daf10f8d806d2962563e23c38ca153ad6689e331d6a"
+  },
+  "reversal.tsv": {
+   "rows": 120,
+   "sha256": "3dabc8bb1fec3a74a94f6d97b0999c8f0f46da52ecd0e3fbc8feb6f92849365e"
+  },
+  "selectivity.tsv": {
+   "rows": 930,
+   "sha256": "aa1e232b6d754d427c4da5a30b0cb76a4d80b8cd4f2f19aa46d9959d9abcf547"
+  }
+ },
+ "production_changes": false,
+ "reserved_open": false,
+ "source": {
+  "contact22.py": "f91214937c2e7cebe39c3c522ab751edca12a08e348dd339e8533878e10666da",
+  "contact_fit22.py": "9a21d6b7d790c7c945971de53b4e9113c595264ec0505f635b72e22799cdc4eb",
+  "contact_scale22.py": "f0ecb6ab26f23950eeb15cc0e002184495c317c048d9434c5755f0730815748c",
+  "extended_atoms22.py": "b3a86e9efd14037b7306a14125732b8b507194aedcf847a40e544963c1b70899",
+  "extended_blindread22.py": "d1f03da6397f699f652e88874fb7cbe268287fffedf7b91cfdb21d5b98cbc094",
+  "extended_calendar22.py": "3cf0b58a6a26c3a442b55a730d13d877e77569ccd600de9f862bde6f17dfe153",
+  "extended_cut22.py": "bb26bbf2d267f8be18294fe979f0558823d193cad258aa2c3ce6b623994e022d",
+  "extended_dates22.py": "ca473d7bea9511221cff110d7f28de65a50003e24cae866313edda291e11ec67",
+  "extended_firewall22.py": "fb57aeb1ad46bd2dc23ed5bbe6cd2930e17fd6a7e4a62b9133d5bb943fd196e2",
+  "extended_fit22.py": "0344cf852d40621b5517914d246af6ca9292482381852807453e3d966d2eb963",
+  "extended_identity22.py": "1fd04f1b3c13fd7277aac6b3d300f468c1654213fb16d36e5fc89f7e69281e1d",
+  "extended_labels22.py": "3a2c88a021a707f641e9b26935fdae50b6e312b1fa98d71f156ff6af6629f9f9",
+  "extended_material22.py": "81be192f11b8b7bb95ecc4bb0be77fb03a2e18aeb7400788e2c11ef751d12704",
+  "extended_net22.py": "3371a4fe917a07b0b3be330d8286456dedfba813f88211ead5859b1756ad6a8c",
+  "extended_pairs22.py": "d6fd2df7b699f3e04c15a07dca448260e677f79e8149ed02f65eafbd64451876",
+  "extended_period22.py": "fde8fe1490a5565ceeb6b8d83e5da4ab5849849af5d90d575acab0f28c3f1d86",
+  "extended_prestige22.py": "9c271fdec5c94942f41b70a6776c7e8b4f13805d80ecab2827dcd83b83eb6c10",
+  "extended_query22.py": "6c5dc88bc0b2b39d56681f8ebb5c2dcf7d242dc6d8c3dff8813872cc1bb9ba7c",
+  "extended_replay22.py": "4608bb5e5d7096867bacb06e8652a90c6feacaf4cd9bf8e30fd2b7d6b63f05a4",
+  "extended_response22.py": "ada4b5be5d8c1a6ec63d8926a85f13ed27c9fd2caa342fb9533019a15ad985b4",
+  "extended_specialists22.py": "08d7d1ac01f64497721af6398679ec0e36c6267c791cc4b0d84eec40423b9bae",
+  "extended_strata22.py": "64f5bb9ed63afd7c6b5b36a6fe547c11761236e80f9505e65b0723d17a6ae12d",
+  "extended_window22.py": "3460337eadefd035ee64a99f6aa794451f40fea1f50e6632800fade005ff59f5",
+  "geo_net22.py": "f274655f66b4c71bb65b4ba4e30e10dee990b3eb0ed61d715d451337058c3b19",
+  "geo_read22.py": "fe3e533a5f3ed8189904499b0ddc2671e1fd4952679bab0e0bd6967faea7519f",
+  "geom_fit22.py": "bd450f0250fed2b0ed446915a7e17fc578f0858f341094a951e24adf3d057925",
+  "molecular_attribution22.py": "78575804f2e68e39ec39abe1f2435d51dba67fa9e256deb78903ea489588b87b",
+  "molecular_geometry22.py": "1cff316a298784d390a2960600f5ad17a42f0b900c9911145460ce965e0eeb33",
+  "molecular_read22.py": "4cf6cc625c89d7ad12ee6bff95160d3d6393b119bdd4b8533804117659d80954",
+  "portable/signed_tail22.py": "85660230bcd1787b29cdaeed35ada016bee869d48761284bbfe3f7638d5983b0",
+  "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6",
+  "vault.py": "b04165f7c9c260f1364f782204f4a7a35d8414f6496df37702212f1e87bd2ca8"
+ },
+ "study": "18cdfd43e74d236dad15853d36f583102732280995abfe2bd83cc4809a22ddd5"
+}

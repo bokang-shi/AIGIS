@@ -241,3 +241,16 @@ Two [paired CPU checks](historical-portability.json) repeated the Windows and Li
 Counts again use the 13 first occurrences. The expert column uses the earlier Phase XX molecular combination before related admission. The two prefixes shared 1,259 query–target addresses out of 1,263 per run. On these shared addresses, 5,658 nonzero field differences were at most 0.001 and 6,192 exceeded 0.001. The latter set included one changed categorical source code. Using just those larger differences reproduced the same four ordered tens as replacing all 13 fields at the shared addresses. The complete 72-slot nomination arrays still differed. The cutoff is a retrospective diagnostic, with no rounding or filtering in the actual predictor.
 
 The result locates a sensitive point in the handoff. The historical `prior` field carries enough variation to change two leading choices by itself. Swapping the stored embeddings at this boundary leaves their earlier effects baked into the candidate fields, so their zero count cannot rule out upstream embedding effects. Neither device can be declared more accurate from this check.
+
+### A faster historical CPU pass
+
+A private [timing experiment](historical-portability.json) compared two implementations of the donor search. Both read the same frozen tensors from an omitted-role molecular prefix. The experimental implementation processes smaller groups of donors to reuse the CPU cache. It keeps each query separate during multiplication. This experiment changes neither the installed default nor the website.
+
+| 160 inputs | Reference | Smaller groups | Speedup | Dot-product step alone |
+|---|---:|---:|---:|---:|
+| Role zero | 571.56 s | 412.87 s | 1.38× | 172.31 → 7.00 s |
+| Role one | 549.99 s | 393.15 s | 1.40× | 157.23 → 6.82 s |
+
+One Linux node ran two simultaneous 12-thread workers on AMD EPYC 7742 processors with PyTorch 2.9.1, NumPy 2.4.6 and one BLAS thread. Each worker loaded a model once in about 191 seconds and ran both methods. Role zero ran the reference first and role one ran it second. Both kernels had a short warm-up before timing their dot products. The complete CPU pass includes this warm-up in the first method and excludes startup, GPU encoding and any Joint Prediction. Each timing has one observation. Peak memory across both passes was about 41 GiB per worker.
+
+Each pair agreed bit for bit on all 448,529,600 donor scores, all registered output fields and 59 ordered tens per row. An earlier run on another host agreed exactly on role zero. For role one both methods reproduced the same small discrepancy against that earlier run. Three alternative ordering policies each swapped two positions in one row. Neither the target set nor the leader changed. These measurements support a speedup on the tested host. They provide no new estimate of predictive accuracy or guarantee on other machines.
