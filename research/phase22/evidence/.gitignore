@@ -24,3 +24,6 @@
 !/h1/pair_audit.tsv
 !/h1/retrieval.tsv
 !/h1/issued_menu.tsv
+!/h1_libraries/overall.tsv
+!/h1_libraries/paired.tsv
+!/h1_libraries/signed.tsv
