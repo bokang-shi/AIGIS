@@ -1,0 +1,6 @@
+# Only explicitly documented aggregates.
+!/allocation.tsv
+!/contrasts.tsv
+!/roles.tsv
+!/subgroups.tsv
+!/summary.tsv

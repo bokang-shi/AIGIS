@@ -1,0 +1,147 @@
+{
+  "programs": {
+    "biology/CONDITIONAL.md": "4a02a6dfef394cbb13546c8aa1621045267357d637b17b8dff06c2bb28868725",
+    "biology/PEER.md": "687a71da169d266cafcbcbf8752c34523c28ec30dce9888a09a17f9d89cfa5f7",
+    "biology/PROTOCOL.md": "b5c41a48ea19d0331a694c3adc079d6cc90a63f2e01c456e2ee32206bd4cb39d",
+    "biology/REJECTION.md": "0bb7fffacc78dbaff142206d5e6ef86df7be7aeb706c906e12d75f78c9663576",
+    "biology/SIGN.md": "4021522967c7fa5ba0bb205370a2c82cfe941369e43ac1964da1dce353b9ae18",
+    "biology/TOURNAMENT.md": "55d60b79280d8c2cbff1884a43246624b892bea9d5ecdeead81e8bc0126e7bc7",
+    "biology/WITNESS.md": "cb2237719d4ad6197fb70326c3d99caacecb6ff47b130fb159be6aadedab89d5",
+    "biology/cohort22.py": "fa3c7736c86b7766c63282629ae80e0a4b161161d4fcd356d5583613d4c63812",
+    "biology/contest_bank22.py": "2f5e0d614e49691af5d8525acbebda76d7042c9e906ab0582fa5e55174bb0dc1",
+    "biology/contest_eval22.py": "6aeb08eb1f61aa592dd6059ebfe459c69482dab840a57b54afa1757abef701f9",
+    "biology/contest_fit22.py": "95c1d3222893a8167dd0989ecfc2c2fe6bc064ae7889229ff67524cd3c7b6861",
+    "biology/contest_loss22.py": "81f4a8600464e4a0aedd7db1bb8969e2baa72ba7ae40f2a5daa4a1afff825a47",
+    "biology/contest_send22.py": "9fc56728ea5a0220dc65b7f372c85bb697458bf18f1b238fd45c1dfdca566d03",
+    "biology/dominance22.py": "14d511a0fb3c451db1b4bed8412d902238e8d373405b94601c82d7268ee262ec",
+    "biology/fit22.py": "002fd6f58bb6b2da634aa50dd7ad1f7a941a5b1dd614d3d42d20aeab2be61f05",
+    "biology/fit_grid22.py": "aca6dd658a1a850fc93a26f5d3067afeeb6ec4c7e777e13868daf719dce68a8a",
+    "biology/grid22.py": "356b9ec625d6b09b9d4c8390d16671dd35c5751baf5693d8106bf2f599740869",
+    "biology/join22.py": "ca6b21be4de3b8d659745dd79dfcb2a523bb79422d21e7c5d5f84e202ddb0e0c",
+    "biology/join_read22.py": "f83a3603385290cb4dca0fa2059383a153f4a00cb5fbf7bcd7d74c93120a471d",
+    "biology/refit_contact22.py": "f13f41e485eb02735796d01f64968489239e45e48e857b8ca21df9ee1dc9264a",
+    "biology/signal22.py": "59ed0a556810d8b9cab9ba3543fa725dffade35e69847d9c50290e5d6ac72c70",
+    "biology/signal_issue22.py": "e8ba347ef5d6d861336dc9e4103a51c55ce46c256cf6babb64ee45a3af9e9f6a",
+    "biology/signed_join22.py": "d40e2dbcacf7785ffbc5a8068af63904df95034c7109135881c72d8672a1ed83",
+    "biology/survey22.py": "61c23bc12c813eedfe1ff168aebe6054c8d6ed526704d660e2c7c9a7d79d0dab",
+    "biology/witness22.py": "7029c1d0637d28ac708a688fc4701fa5412d031cb3eb34d179d91860a2743174",
+    "biology/witness_eval22.py": "b5ebe55f26a2edf4155afb580d844d4d154161f71ee3ce81b456bc419240aeea",
+    "biology/witness_fit22.py": "ec45fe3b2b3d21a4d2fcc98a80cb33b47ac90c6f4cd921c9d58c46253af28b00",
+    "biology/witness_send22.py": "6d7d32b86d659c862958afea9d08340501acd8ba183c9c4ba7c1515eafdd9c5c",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "bTorchP": {
+      "after": [
+        "bWitF",
+        "bWitB",
+        "bWitL"
+      ],
+      "args": [
+        "bTorchP",
+        "bTorchA",
+        "2300613",
+        "@SLOT@"
+      ],
+      "array": "1-4%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 30,
+      "program": "56702c1064244f53",
+      "script": "biology/witness_send22.py",
+      "wall": "00:40:00"
+    },
+    "bTorchRead": {
+      "after": "bTorchP",
+      "args": [
+        "bTorchRead",
+        "bTorchP",
+        "bTorchA",
+        "2300613"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 29,
+      "program": "56702c1064244f53",
+      "script": "biology/witness_eval22.py",
+      "wall": "00:25:00"
+    },
+    "bWitB": {
+      "args": [
+        "bTorchA",
+        "@SLOT@",
+        "2300613",
+        "0"
+      ],
+      "array": "2-3%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 57,
+      "program": "7dd87959ee766d89",
+      "script": "biology/witness_fit22.py",
+      "wall": "01:05:00"
+    },
+    "bWitD": {
+      "args": [
+        "bTorchA",
+        "1",
+        "2300613",
+        "0"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 40,
+      "program": "574935e4cd81d003",
+      "script": "biology/witness_fit22.py",
+      "wall": "01:05:00"
+    },
+    "bWitF": {
+      "args": [
+        "bTorchA",
+        "4",
+        "2300613",
+        "0"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 57,
+      "program": "574935e4cd81d003",
+      "script": "biology/witness_fit22.py",
+      "wall": "01:05:00"
+    },
+    "bWitL": {
+      "args": [
+        "bTorchA",
+        "@SLOT@",
+        "2300613",
+        "0"
+      ],
+      "array": "5-12%3",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 57,
+      "program": "7dd87959ee766d89",
+      "script": "biology/witness_fit22.py",
+      "wall": "01:05:00"
+    }
+  },
+  "reuse": {}
+}
