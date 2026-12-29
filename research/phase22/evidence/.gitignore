@@ -767,3 +767,9 @@
 !/discovery/series/exchange.tsv
 !/discovery/series/paired.tsv
 !/discovery/series/ranks.tsv
+!/h6_geometry/discriminants/arms.tsv
+!/h6_geometry/discriminants/paired.tsv
+!/h6_geometry/discriminants/summary.tsv
+!/kinase/discriminants/paired.tsv
+!/kinase/discriminants/scores.tsv
+!/kinase/discriminants/strata.tsv

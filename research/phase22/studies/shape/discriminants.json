@@ -1,0 +1,76 @@
+{
+  "programs": {
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae",
+    "shape/DISCRIMINANT.md": "723bed0f993663cc43006c4177f0b6837552b8b3b4acb6000a6d653098e77655",
+    "shape/TRIANGLES.md": "5bfbc06c369f2c75d51dc0b6f050b11eb0ab9eb4fb9772f9e9d8973d10bcd8ba",
+    "shape/basis22.py": "284cad6ac755b7a51878c8f0ae4365a9c63bd4f5b33f5e3c6513dc04a9022c0e",
+    "shape/discriminant22.py": "a049f7a9dbe79318ae281b7fb8f39f1040bb814a23d741ce920aac0542fc422a",
+    "shape/discriminant_read22.py": "0f1dc1e30f7f7ddd904f1b869fda5fc505ef7142fd98ba4d0f44f8b619f86502",
+    "shape/points22.py": "806f5dbd88ea7935e2e461770401b9ef2ec5b78d033afafd2b801caec0d505df",
+    "shape/similar22.py": "2d487358552f30095cf14bd87b3f251773534bf0c52a8bfdb0c798a9f360f4f3",
+    "shape/spatial22.py": "787ee8c3c19cae92ed46bdf9f6daa2de8f82de16600368aa31ca17589e7dc6fb",
+    "shape/triad_read22.py": "d8584b2c0784bd9ee5de520724370051116ffaa47b42c397cd417688f6454c05",
+    "shape/triangles22.cpp": "596f61a5c60e638beb2afb5d419091b7b36f105eb6b7d4ed66ba35396cb9ab2e",
+    "shape/vote22.py": "8577201c77475b86469310778122ee47c661136b9b6e7381fcbfa948f41ca1b8"
+  },
+  "recipes": {
+    "gBasisA": {
+      "args": [
+        "gBasisA",
+        "gPointsA",
+        "@SLOT@"
+      ],
+      "array": "1-4%3",
+      "cpu": 22,
+      "env": "fit",
+      "gb": 37,
+      "program": "259e3707f7440347",
+      "script": "shape/basis22.py",
+      "wall": "00:44:00"
+    },
+    "gLearnA": {
+      "after": "gBasisA",
+      "args": [
+        "gBasisA",
+        "gLearnA",
+        "@SLOT@"
+      ],
+      "array": "1-6%3",
+      "cpu": 20,
+      "env": "fit",
+      "gb": 32,
+      "program": "2e1e92fc44aef119",
+      "script": "shape/discriminant22.py",
+      "wall": "00:41:00"
+    },
+    "gReadChoice": {
+      "after": "gLearnA",
+      "args": [
+        "h6",
+        "gLearnA",
+        "gReadChoice"
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 23,
+      "program": "78544640751cd485",
+      "script": "shape/discriminant_read22.py",
+      "wall": "00:22:00"
+    },
+    "gReadKin": {
+      "after": "gLearnA",
+      "args": [
+        "kinase",
+        "gLearnA",
+        "gReadKin"
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 23,
+      "program": "78544640751cd485",
+      "script": "shape/discriminant_read22.py",
+      "wall": "00:22:00"
+    }
+  },
+  "reuse": {}
+}
