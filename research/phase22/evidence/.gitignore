@@ -233,3 +233,13 @@
 !/kinase/libraries/libraries.tsv
 !/kinase/libraries/paired.tsv
 !/kinase/libraries/scores.tsv
+!/f5_receptor/near/blocks.tsv
+!/f5_receptor/near/calibration.tsv
+!/f5_receptor/near/conformal.tsv
+!/f5_receptor/near/coverage.tsv
+!/f5_receptor/near/fixed_work.tsv
+!/f5_receptor/near/metrics.tsv
+!/f5_receptor/near/pairs.tsv
+!/f5_receptor/near/subgroups.tsv
+!/f5_receptor/near/uncertainty.tsv
+!/f5_receptor/near/workload.tsv
