@@ -22,3 +22,9 @@ Only run on scheduled workers with the original access-controlled input manifest
 4. After both evidence bundles succeed run `python choice/spatial_run22.py molecularA shapeChoiceA shapeReviewA` with 24 CPU cores. A six-worker dispatcher verifies or fits the full grid. Training certificates and compact predictions reside under `XXII/results/choice/shapeChoiceA`. The independent reader checks every role and signed prediction before writing `XXII/results/choice/shapeReviewA`. Keep the models under `XXII/models/choice/shapeChoiceA`.
 
 The structure bank covers 746,361 ordered records across all approved studies. Duplicate molecules on separate research axes count as separate records. Historical membership is defined by the explicit row ranges in `gather22.py`. Including other structure axes in the same store confers no right to use their outcomes. The selectivity study uses only the historical and six-screen axes. No independent test set, clinical claims or production update are involved.
+
+## Orientation and triangle study
+
+[Design](TRIANGLES.md) · [Execution record](triangles.json) · [Preference study](../../evidence/h6_geometry/triangles/README.md) · [Six kinase studies](../../evidence/kinase/triangles/README.md)
+
+Run the point extraction, site generation and vote stages in order with the original historical axis and the fixed B/C/P23 and kinase inputs. Run the two graders separately. The choice, kinase and native helpers are siblings under studies. Their historical inputs and the model archives require authorised access. The comparison tables are public.

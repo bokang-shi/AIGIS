@@ -92,14 +92,15 @@ def current(v,profile):
             'Exploratory order maximum. Equal screens and receptor pairs. Other screens contribute training. '
             'A fixed two-rule average also leads numerically. PPB3 leads if rows are pooled.')
     if v['panel']=='I3':
-        filename='kinase/scores.tsv'
         metric='map10' if v['metric']=='MAP@10' else 'auroc'
         opp='ppb3_mean' if 'PPB3' in v['competitor']else 'ppb4_max'
-        name='pool_full0.15' if metric=='map10'else 'pool_dose0.35'
+        folder='kinase/triangles/' if metric=='map10' else 'kinase/'
+        filename=folder+'scores.tsv'
+        name='ensemble__combined__light' if metric=='map10'else 'pool_dose0.35'
         a=one(filename,method=name,study='pkis1',sample='common')
         b=one(filename,method=opp,study='pkis1',sample='common')
         assert a['n']==b['n']=='184'and a['with_hits']==b['with_hits']=='123'
-        d=one('kinase/paired.tsv',group='pkis1',method=name,base=opp,metric=metric)
+        d=one(folder+'paired.tsv',group='pkis1',method=name,base=opp,metric=metric)
         return name,a[metric],b[metric],d['lo'],d['hi'],filename,(
             'PKIS1 on the common 364 kinases. Different training histories. '
             'Development choice among signed policies. MAP averages over the 123 positives.')

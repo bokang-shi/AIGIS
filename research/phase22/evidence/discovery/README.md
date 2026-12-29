@@ -36,3 +36,7 @@ On the familiarity-adjustment sweep, forcing a replacement of the last position 
 ## Admission under competition
 
 See the [annual neighbourhood and exchange study](ADMISSION.md) for the direct test of when an unfamiliar protein can enter a ten-target list.
+
+## Molecular series
+
+The [reciprocal-neighbour study](series/README.md) improves restricted top-ten recovery from 121 to 125 active pairs. It reaches the same 11 receptors and nine families, with no persuasive improvement in open-list admission.
