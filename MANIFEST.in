@@ -34,7 +34,7 @@ recursive-include examples/research/agreement status.tsv targets.tsv
 
 recursive-include docs/study *.pdf *.py LICENSE_DEJAVU
 recursive-include research/phase22/evidence *.tsv
-include docs/historical-comparisons.json docs/historical-specialists.json docs/historical-inventory.json docs/check_historical_inventory.py
+include docs/historical-comparisons.json docs/historical-portability.json docs/historical-specialists.json docs/historical-inventory.json docs/check_historical_inventory.py
 include docs/specialist-operator.json docs/specialist-transfer.json
 include docs/reviewed-batch.json docs/reviewed-acceleration.json
 include scripts/_reviewed_acceleration.cpp
