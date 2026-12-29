@@ -559,6 +559,206 @@
   ],
   "identical_within_device_repetition": true,
   "note": "Private fresh-input sensitivity probe. No outcome labels or claims of accuracy. The specialist routes have separate semantics from the public launcher.",
+  "paired_historical_cpu": {
+    "hardware": "One Linux node, two concurrent 12-thread processes with one BLAS thread. Each process loaded its own model once.",
+    "manifest_sha256": "5e13e6cb87bfe4b7dd68d00f1262540b628a29226207493cfe63c51703dce08c",
+    "method": "Preserve rowwise float32 products and float16 output. Traverse 8192-donor groups using one Torch thread per Python worker. Use 1024-donor tiles at 640 dimensions and 256 at 2048. Serial path for the incomplete final donor group.",
+    "parity": "Each paired comparison checks all ten tile hashes, every recorded primary and auxiliary tensor, all 59 ten-rank outputs, the row strings and field names. same_prior also requires equality to a separate earlier invocation.",
+    "records": {
+      "0": {
+        "cache": {
+          "differences_to_other_host": {},
+          "dot_seconds": 7.0024,
+          "peak_kib": 42666744,
+          "seconds": 412.8729
+        },
+        "control_sha256": "99ab8eac8b9ba181ce3d368375e5eec26dc30045809e361625bae506db3e8879",
+        "count": 448529600,
+        "different_fields": [],
+        "different_orders": [],
+        "donor_count": 1401655,
+        "dot_speed": 24.6071,
+        "environment": {
+          "modules": [
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.31.188.0"
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.30"
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            }
+          ],
+          "numpy": "2.4.6",
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "python": "3.11.5",
+          "threads": 12,
+          "torch": "2.9.1+cu128"
+        },
+        "order": [
+          "reference",
+          "cache"
+        ],
+        "query_block": 32,
+        "reference": {
+          "differences_to_other_host": {},
+          "dot_seconds": 172.3076,
+          "peak_kib": 42439044,
+          "seconds": 571.5641
+        },
+        "same_full_packet": true,
+        "same_prior": true,
+        "same_tiles": true,
+        "setup_s": 190.5059,
+        "source_sha256": {
+          "engine39.py": "76b1048541865c4980ac7c962300c4ad9e95eb159a5f0c72252732859391c949",
+          "roles39.py": "747bf6908868fa484d84b4248b811b5fef536f0aabcec718f1458aa37d0ccd7b",
+          "roster37.py": "7f553eab2f003cb68587e5b5d130ec64becf428d9fd253a60211909e8e10c73f",
+          "speed53.py": "c38444b0d24832ff42f6e0c5e901a59dcc83962d49e106d2a7fcd532a7b52574",
+          "tile51.py": "4ff2d73a12dd950d880df4d6da95844d532f9fc3df0714a38235e21643da70ce"
+        },
+        "stock_sha256": "57defee77bd5f4918be4623e5c3cbfd5bffc008151563cbc46a4cc7f52b71603",
+        "summary_sha256": "17f8c131630a6668f5a7059c1396591c400a1a01e99573364d8e7cdf09e1d045",
+        "total_speed": 1.3844,
+        "trial_sha256": {
+          "cache": "5f4eb366bf7f9fa3e542ada6f4a6761457caec29e1cf54a52021bb59310b90bf",
+          "reference": "cbd495011bf71515456c25671fca526f010ba965f7775f3e22fb95d3c8651b41"
+        }
+      },
+      "1": {
+        "cache": {
+          "differences_to_other_host": {
+            "average_ordering": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_balanced": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_screen": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            }
+          },
+          "dot_seconds": 6.8193,
+          "peak_kib": 42308200,
+          "seconds": 393.1512
+        },
+        "control_sha256": "f40ec30f63f9320cc2841f70a18a5004446d0f2edb00e4e2506737e3bdae6ea1",
+        "count": 448529600,
+        "different_fields": [],
+        "different_orders": [],
+        "donor_count": 1401655,
+        "dot_speed": 23.0566,
+        "environment": {
+          "modules": [
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.30"
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.31.188.0"
+            }
+          ],
+          "numpy": "2.4.6",
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "python": "3.11.5",
+          "threads": 12,
+          "torch": "2.9.1+cu128"
+        },
+        "order": [
+          "cache",
+          "reference"
+        ],
+        "query_block": 32,
+        "reference": {
+          "differences_to_other_host": {
+            "average_ordering": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_balanced": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_screen": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            }
+          },
+          "dot_seconds": 157.2302,
+          "peak_kib": 42309756,
+          "seconds": 549.9868
+        },
+        "same_full_packet": true,
+        "same_prior": false,
+        "same_tiles": true,
+        "setup_s": 190.4889,
+        "source_sha256": {
+          "engine39.py": "76b1048541865c4980ac7c962300c4ad9e95eb159a5f0c72252732859391c949",
+          "roles39.py": "747bf6908868fa484d84b4248b811b5fef536f0aabcec718f1458aa37d0ccd7b",
+          "roster37.py": "7f553eab2f003cb68587e5b5d130ec64becf428d9fd253a60211909e8e10c73f",
+          "speed53.py": "c38444b0d24832ff42f6e0c5e901a59dcc83962d49e106d2a7fcd532a7b52574",
+          "tile51.py": "4ff2d73a12dd950d880df4d6da95844d532f9fc3df0714a38235e21643da70ce"
+        },
+        "stock_sha256": "57defee77bd5f4918be4623e5c3cbfd5bffc008151563cbc46a4cc7f52b71603",
+        "summary_sha256": "6c5c08023013f0cb4045f9fb42844b061590b538c7a289bfb6956e7203aaad45",
+        "total_speed": 1.3989,
+        "trial_sha256": {
+          "cache": "9c5cfec203df8d4ae4c8b9c5b0e89936000be88e42016d5621675b866ab96cee",
+          "reference": "0b3e2509371f383bf30f4e7baf86d59012f1ff15729bd0f6e5d797bb5a658cb5"
+        }
+      }
+    },
+    "scope": "Two 160-row role-specific prefixes. No grade access or final Joint vote. One timing per method per role. Each process ran the original and alternate donor passes in the indicated order.",
+    "timing": "seconds excludes setup. First call includes both small warm-up kernels at each width. dot_seconds excludes the warm-up. Process peak KiB is cumulative."
+  },
   "policy": {
     "encoder": "proposal-populations-singleton-v1",
     "encoding_width": 1,
