@@ -32,3 +32,11 @@ The [six-model correction](lVoteA/paired.tsv) named `pre__logit__exposure` incre
 The best single-choice result among the [two-classifier alternatives](lPosA/summary.tsv) was .810470. The [paired history](oPairA/summary.tsv) reached .809675. Of the 84,578 choices, [37,041 have no same-endpoint historical discordance](oPairA/bins.tsv) and account for 62.9% of the original weighting. Even where both directions have support, historical sign transfer was unhelpful on average. The pooled primary rule scored .670962 versus .676219 for ordinary there. Neither new approach closes the single-choice deficit against .814402 and .817919.
 
 See [all six-model summaries](lVoteA/summary.tsv), [per-arm scores](lVoteA/arms.tsv), the [paired-history control](oPairA/paired.tsv) and the [recipe hashes](../../studies/choice/followup.json). Counts of alternative scores include repeated or coincident combinations, and every analysis uses the same development outcomes.
+
+## Limiting deterioration on difficult donor screens
+
+A [cross-screen fit](../../studies/choice/REGRET.md) trained a signed correction separately for each omitted screen. It excluded overlapping identities and scaffolds. The primary policy penalised donor screens where the correction made preference loss worse. On the six receiving screens it attained .792683 choice accuracy, down .015868 [−.023339, −.008398] against the ordinary predictor. Only one screen improved. Even the most favourable of the 88 corrections, including conservative variants, reached .808264 versus .808551 for the ordinary predictor.
+
+The highest reversal-order accuracy here was .841643 and the highest recovery of both preferences was .577540. Earlier experiments already reached .846179 and .581015 on these respective measures. None merits switching the single-choice or reversal policy. The current evidence supports retaining the separate sign-recovery specialist and seeking evidence that resolves single choices without calibrating on the receiving screen.
+
+[Scores](regret/summary.tsv) · [Omitted screens](regret/arms.tsv) · [Effects](regret/paired.tsv) · [Fit diagnostics](regret/optimisation.tsv) · [Run specifications](../../studies/choice/regret.json)

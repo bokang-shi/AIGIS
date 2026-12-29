@@ -1,0 +1,43 @@
+{
+  "programs": {
+    "choice/REGRET.md": "f6c4283cc45b97a9078983f05c99ed2c32fe4293030031b09b6107ce06208ca6",
+    "choice/regret22.py": "56fd7c7c79a59432938cc903f8a8b5cabe58e4b28083d2b88f7ebd6fdf36267f",
+    "choice/regret_read22.py": "2aeaf3d346dbc3e86b69fc4b1826822259f2d03fca230dac270c7fbc3c12a76c",
+    "choice/review19.py": "beed00b6c302839d97100d12fef633c2f183dbb51c328cf5b1873baec674272b",
+    "choice/six19.py": "5f851fd175c4bfca34764f9b13f1bdcb2747746a5590ac5a99bf77952741735b",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "hReadRegA": {
+      "after": "hRegretA",
+      "args": [
+        "hRegretA",
+        "hReadRegA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 22,
+      "program": "08c00b5e3e64fb49",
+      "script": "choice/regret_read22.py",
+      "wall": "00:20:00"
+    },
+    "hRegretA": {
+      "args": [
+        "hRegretA"
+      ],
+      "cpu": 24,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 38,
+      "program": "748a8f8c28ee60cd",
+      "script": "choice/regret22.py",
+      "wall": "00:58:00"
+    }
+  },
+  "reuse": {}
+}

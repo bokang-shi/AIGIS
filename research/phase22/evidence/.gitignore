@@ -666,3 +666,10 @@
 !/biology/conditional/roles.tsv
 !/biology/conditional/subgroups.tsv
 !/biology/conditional/summary.tsv
+!/h6_source/regret/arms.tsv
+!/h6_source/regret/optimisation.tsv
+!/h6_source/regret/paired.tsv
+!/h6_source/regret/summary.tsv
+!/kinase/competition/paired.tsv
+!/kinase/competition/scores.tsv
+!/kinase/competition/strata.tsv

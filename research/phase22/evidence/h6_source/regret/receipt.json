@@ -1,0 +1,50 @@
+{
+  "code": "2aeaf3d346dbc3e86b69fc4b1826822259f2d03fca230dac270c7fbc3c12a76c",
+  "estimated": 240,
+  "historical": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+  "inputs": {
+    "lVoteA": "925dead75cbb052c26a9ab039cca217173bcc77a91279abc9499a926c236fc92",
+    "oPairA": "3f7adc4b983fb79983bf85181660036ecfec9b44a744ce7a9137cb75dbc39895"
+  },
+  "issued": "220eab2a32563a1fd7d428b4c1ee9315122d5d6838c777845784fcc10ebbf73c",
+  "primary": "ordinary_context_single_robust_0.08",
+  "raw_receipt_sha256": "a4513138483a77fca077f393a6168eb0e775b2e16ccf4aefee68ee0837d5d8ca",
+  "rules": 88,
+  "sealed": {
+    "historical": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "labels": false,
+    "parameters": {
+      "1": "91372ea567b5aadc16a9a75cb2444fd94382e7bc8680c018d2ee653992fa4710",
+      "2": "4dd3e10f5694ba2bdae3e8713a6c416945df44ca30ee2f9c4785af6e2d54bda1",
+      "3": "1b18f3fb5a699b261537cf7e90df59472a90b4b3be0849cc94cf2fe4595bc892",
+      "4": "3aa67a86aff62290856445228c59d943b4018bc204f585f0cd873a322206dcd1",
+      "5": "01822983782942e64de403a50f5013a6c396e2545d302e4c7c318b477fb04f45",
+      "6": "1104e5ff9975b36427503efbe3d8144d7d58d263ef01fc355d1890fc6dd6fd0c"
+    },
+    "plan": "f6c4283cc45b97a9078983f05c99ed2c32fe4293030031b09b6107ce06208ca6",
+    "receipt": "ae4bc3a45e9fc1728a9940260831131eca091fc0104a316d0920c5da9f50b1cc"
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "4171521aeb050fba7f2682d5f93ac03ef98efd4336423cc37692874003d2a860",
+      "original": "4171521aeb050fba7f2682d5f93ac03ef98efd4336423cc37692874003d2a860",
+      "rows": 576
+    },
+    "optimisation.tsv": {
+      "export": "af35fdfedc8e732abdd5d44a0b1a05447749ed3484e3083a04e20ca08239ca48",
+      "original": "af35fdfedc8e732abdd5d44a0b1a05447749ed3484e3083a04e20ca08239ca48",
+      "rows": 240
+    },
+    "paired.tsv": {
+      "export": "4f751927baecb8d7c05c4723f7136e21c68fefe05607f599eab693f1a143f66f",
+      "original": "4f751927baecb8d7c05c4723f7136e21c68fefe05607f599eab693f1a143f66f",
+      "rows": 1524
+    },
+    "summary.tsv": {
+      "export": "d0514adef98a7719f386074f828667c1ffb5d27070b127280d7f55e399ccd3a0",
+      "original": "d0514adef98a7719f386074f828667c1ffb5d27070b127280d7f55e399ccd3a0",
+      "rows": 96
+    }
+  },
+  "train": "56fd7c7c79a59432938cc903f8a8b5cabe58e4b28083d2b88f7ebd6fdf36267f"
+}

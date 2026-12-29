@@ -1,0 +1,14 @@
+{
+  "generator": "ee072731cea89b64dfb2395d7cf08cf7e91aba9c411837283a52e73ae6f9118c",
+  "inputs": {
+    "conditional/summary": "a8e281accac3e520b7f6d32428cdbf5b2b0c1fc9f351a1332586814c9903b785",
+    "molecular/contrasts": "81599a341f0b3bef7655641fc2bf50fc0e4c9e733847407291d06d7862bf9644",
+    "peer/components": "b8491285d0201624e8017cf43f032830a3407739a8c159069cc7e26ab41b7e57",
+    "slices/slices": "71630f3b97f234cd9feccceb433650507aacee383dd3d1c5f49c1e39053aaf17"
+  },
+  "outputs": {
+    "Biological_evidence_and_peer_transfer.pdf": "641eeda9cbb4d54990c486c52ede1e5d74585940e73256c2c1309aeeb065b71c",
+    "Biological_evidence_and_peer_transfer.svg": "e82e6bf20628f9851e06c9f1fe52121d1a5eeb828d29c501e34c3c7012123110"
+  },
+  "renderer": "3.10.8"
+}
