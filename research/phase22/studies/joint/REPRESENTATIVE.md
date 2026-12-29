@@ -1,0 +1,10 @@
+# Sensitivity to which compounds share a library
+
+The initial 96-compound experiments found a positive alignment contrast for the `evidence` exchange rule in three library arrangements. Standard voting weakened the molecular alignment contrast. This follow-up fixes the operator before generating new arrangements. The development outcomes are already familiar. The new randomisations test composition sensitivity only.
+
+Keep the earlier molecular fields and calibrated edge models. Each model excludes its recipient role from training. Rebuild the libraries, the candidates for contact, their descriptors and the graph on each trial. One representative may vote per structure. Never cross a role or library boundary. Compute normalisers over the same library with the recipient owner removed.
+
+- Primary comparison. Average the aligned minus reassigned AP for each positive query over twelve additional 96-owner allocations, four permutations each of ordinary hash mixing, nearest-seed grouping and deliberate spreading. Cluster the resulting paired query contributions by the original group. Also report each layout, the minimum across repeats and the operator interaction with standard voting.
+- Prespecified exchange rule. Blend 55% two-hop opinion, 25% normalised geometric overlap with the receiving molecule and 20% one-hop opinion. Apply the original trust factor multiplied by 0.48 plus 0.52 times the sum of the geometric overlap. The matched reassigned rule uses the same coefficients and the reassigned molecular fields and edge learner.
+- Additional tests. Compare ordinary, geometric and confidence-weighted exchange. Score matched panel assignments, receiver-only fields without voting, response-aware expert margins and the low-conflict graph. Report the other three hash sizes separately. Include a replay of the original hash96 layout in all four roles. Exclude that replay from new layout counts.
+- Uncertainty. Variants share observations and training histories. Never count four layouts of one molecule as four independent molecules or regard a selected operator as externally validated. Preserve the earlier null contrast on whole libraries.

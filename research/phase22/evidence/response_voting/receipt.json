@@ -1,0 +1,16 @@
+{
+  "parent": "jMixA",
+  "sha256": "92df7991ec90a974396b68f18b303c1656ed8acb58d8bf3e978a718c66ceba36",
+  "sources": {
+    "combined22.py": "94c329969dfc6a59b33361f40976104e2a0d9d198d8fd306fb5b6dd8f6392266",
+    "comparison22.py": "ed62846c872303c5a1a8de7bf392ca02b0ffdf08fcd5b73b4e17db4f71c2a662",
+    "crossed22.py": "a8f77d80b25c6224bb2cb11336bc4dae2b5e4bdfd2af5cd6fb166c0c2b16f686",
+    "response22.py": "f7b808d8483b73a1ac71110b706586e5b831071eb26246c5c50c50d686905567"
+  },
+  "tables": {
+    "folds": "0db140c6f28b52b144bbc2bf59255a8099e4ee0dafa8db4f552d93ef24a130c5",
+    "metrics": "09ad008ba11d60c4a8dfcd58513c4750ef52157ffffb6ce06c855ebafe9ae354",
+    "paired": "a5148d0fb804d9619b2b1555c632559b30be07c2fb721bcb2c4abbc947c9b7b1",
+    "subsets": "5abdb3fc5a2cdc2ead890e97d430a98f10f2f10fef6cad2bd3b3521b3cbc8232"
+  }
+}

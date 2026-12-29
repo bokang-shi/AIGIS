@@ -1,0 +1,32 @@
+{
+  "code": {
+    "assessment22.py": "c6b39ed1ecbe5040ca03901bcf6d424c59b76bd19f06bd2a65249ec6759a9b95",
+    "io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "guard": "27331c99b87ba94c4eb9429d1f2468c582a3accf3a83046076e35db3fc54bc9c",
+  "issued": "a06340564e0eb47e4cd0378170fb9fd67b7ff0d287d41eec3db30a5af2153264",
+  "raw_receipt_sha256": "cb493446ffca1627cd6e32a417056fa3044cb675da907ad7681a4fda68fe9055",
+  "read": "07a961e9964d9584f6614d82eaa5cddd7720d4c49c38e0828d39b0dfc78728d1",
+  "tables": {
+    "folds.tsv": {
+      "export": "31e04f85f3f27f72090da9124517416121255153dd0ccf7ed887e5df63e28f7e",
+      "original": "31e04f85f3f27f72090da9124517416121255153dd0ccf7ed887e5df63e28f7e",
+      "rows": 920
+    },
+    "metrics.tsv": {
+      "export": "458d9406a78bacfa0514b0e5cde4946e7f3e157097726c0eecef1b90e3ff1126",
+      "original": "458d9406a78bacfa0514b0e5cde4946e7f3e157097726c0eecef1b90e3ff1126",
+      "rows": 230
+    },
+    "paired.tsv": {
+      "export": "93d9bd3d23a543b83e0759a27b1eac7a47ff28e2ae9e56c5547d5728a973a01b",
+      "original": "93d9bd3d23a543b83e0759a27b1eac7a47ff28e2ae9e56c5547d5728a973a01b",
+      "rows": 1368
+    },
+    "subsets.tsv": {
+      "export": "3dbfa921566ecf54bc6cb373081fa687ad54527dc587a557640dfdc6ca389cf3",
+      "original": "3dbfa921566ecf54bc6cb373081fa687ad54527dc587a557640dfdc6ca389cf3",
+      "rows": 1150
+    }
+  }
+}
