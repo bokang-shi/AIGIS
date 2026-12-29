@@ -1,0 +1,17 @@
+{
+ "grader": "0422d598bd5ea86dbb3d956bd233de7dd25191af9f728f29fd74ee67c2a51602",
+ "labels": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "locked": "f8cd24c94facb8c1f6d2163f903c8357d1b9f893b1ce5c2482094c1651709b12",
+ "production": false,
+ "reserved": false,
+ "tables": {
+  "contrasts": {
+   "rows": 144,
+   "sha256": "dbab87f1bb5f908e56c6ac413c7c7a7d0ce7ae4290616d69df71b844bade7ca9"
+  },
+  "decisions": {
+   "rows": 336,
+   "sha256": "9aafab7ebaa7c6d9ddf0ffd8472937e4675db93a20704c70a428d50e8e379ded"
+  }
+ }
+}

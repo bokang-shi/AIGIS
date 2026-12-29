@@ -1,0 +1,257 @@
+mode	fit	policy	field	group	old	new	a0	a1	w0	w1
+ind	normal	isolated_logodds_3_100_rescue	support	1-5	18	18	12	12	1	1
+ind	normal	isolated_logodds_3_100_rescue	support	101-500	4787	4858	3279	3291	282	341
+ind	normal	isolated_logodds_3_100_rescue	support	26-100	1350	1280	758	687	143	143
+ind	normal	isolated_logodds_3_100_rescue	support	501+	14555	14554	8761	8768	892	892
+ind	normal	isolated_logodds_3_100_rescue	support	6-25	1128	1128	786	786	82	82
+ind	normal	isolated_logodds_3_100_rescue	support	none	18	18	16	16	1	1
+ind	normal	isolated_logodds_3_100_rescue	family	GPCR	2179	2179	1381	1381	103	103
+ind	normal	isolated_logodds_3_100_rescue	family	Ion channel	904	904	533	533	54	54
+ind	normal	isolated_logodds_3_100_rescue	family	Kinase	6237	6237	3822	3822	287	287
+ind	normal	isolated_logodds_3_100_rescue	family	Nuclear receptor	360	360	198	198	6	6
+ind	normal	isolated_logodds_3_100_rescue	family	Other	3997	3996	2959	2906	201	260
+ind	normal	isolated_logodds_3_100_rescue	family	Other enzyme	6050	6051	3626	3627	543	543
+ind	normal	isolated_logodds_3_100_rescue	family	Other receptor	200	200	108	108	3	3
+ind	normal	isolated_logodds_3_100_rescue	family	Protease	1548	1548	815	815	179	179
+ind	normal	isolated_logodds_3_100_rescue	family	Transcription factor	170	170	83	83	15	15
+ind	normal	isolated_logodds_3_100_rescue	family	Transporter	211	211	87	87	10	10
+ind	normal	vote_3_070_080	support	1-5	18	18	12	12	1	1
+ind	normal	vote_3_070_080	support	101-500	4787	4810	3279	3280	282	290
+ind	normal	vote_3_070_080	support	26-100	1350	1357	758	753	143	146
+ind	normal	vote_3_070_080	support	501+	14555	14524	8761	8658	892	912
+ind	normal	vote_3_070_080	support	6-25	1128	1134	786	785	82	85
+ind	normal	vote_3_070_080	support	none	18	13	16	11	1	1
+ind	normal	vote_3_070_080	family	GPCR	2179	2171	1381	1383	103	103
+ind	normal	vote_3_070_080	family	Ion channel	904	898	533	518	54	53
+ind	normal	vote_3_070_080	family	Kinase	6237	6242	3822	3721	287	290
+ind	normal	vote_3_070_080	family	Nuclear receptor	360	358	198	198	6	6
+ind	normal	vote_3_070_080	family	Other	3997	4006	2959	2961	201	216
+ind	normal	vote_3_070_080	family	Other enzyme	6050	6055	3626	3624	543	558
+ind	normal	vote_3_070_080	family	Other receptor	200	197	108	108	3	3
+ind	normal	vote_3_070_080	family	Protease	1548	1546	815	815	179	181
+ind	normal	vote_3_070_080	family	Transcription factor	170	172	83	83	15	15
+ind	normal	vote_3_070_080	family	Transporter	211	211	87	88	10	10
+ind	without	isolated_logodds_3_100_rescue	support	1-5	18	18	12	12	1	1
+ind	without	isolated_logodds_3_100_rescue	support	101-500	4787	4858	3279	3291	282	341
+ind	without	isolated_logodds_3_100_rescue	support	26-100	1350	1280	758	687	143	143
+ind	without	isolated_logodds_3_100_rescue	support	501+	14555	14554	8761	8767	892	892
+ind	without	isolated_logodds_3_100_rescue	support	6-25	1128	1128	786	786	82	82
+ind	without	isolated_logodds_3_100_rescue	support	none	18	18	16	16	1	1
+ind	without	isolated_logodds_3_100_rescue	family	GPCR	2179	2179	1381	1381	103	103
+ind	without	isolated_logodds_3_100_rescue	family	Ion channel	904	904	533	533	54	54
+ind	without	isolated_logodds_3_100_rescue	family	Kinase	6237	6237	3822	3822	287	287
+ind	without	isolated_logodds_3_100_rescue	family	Nuclear receptor	360	360	198	198	6	6
+ind	without	isolated_logodds_3_100_rescue	family	Other	3997	3996	2959	2905	201	260
+ind	without	isolated_logodds_3_100_rescue	family	Other enzyme	6050	6051	3626	3627	543	543
+ind	without	isolated_logodds_3_100_rescue	family	Other receptor	200	200	108	108	3	3
+ind	without	isolated_logodds_3_100_rescue	family	Protease	1548	1548	815	815	179	179
+ind	without	isolated_logodds_3_100_rescue	family	Transcription factor	170	170	83	83	15	15
+ind	without	isolated_logodds_3_100_rescue	family	Transporter	211	211	87	87	10	10
+ind	without	vote_3_070_080	support	1-5	18	18	12	12	1	1
+ind	without	vote_3_070_080	support	101-500	4787	4812	3279	3280	282	288
+ind	without	vote_3_070_080	support	26-100	1350	1355	758	752	143	146
+ind	without	vote_3_070_080	support	501+	14555	14524	8761	8659	892	916
+ind	without	vote_3_070_080	support	6-25	1128	1134	786	785	82	85
+ind	without	vote_3_070_080	support	none	18	13	16	11	1	1
+ind	without	vote_3_070_080	family	GPCR	2179	2175	1381	1384	103	103
+ind	without	vote_3_070_080	family	Ion channel	904	897	533	519	54	54
+ind	without	vote_3_070_080	family	Kinase	6237	6238	3822	3721	287	292
+ind	without	vote_3_070_080	family	Nuclear receptor	360	358	198	198	6	6
+ind	without	vote_3_070_080	family	Other	3997	4002	2959	2960	201	215
+ind	without	vote_3_070_080	family	Other enzyme	6050	6059	3626	3624	543	558
+ind	without	vote_3_070_080	family	Other receptor	200	199	108	108	3	3
+ind	without	vote_3_070_080	family	Protease	1548	1545	815	815	179	181
+ind	without	vote_3_070_080	family	Transcription factor	170	171	83	82	15	15
+ind	without	vote_3_070_080	family	Transporter	211	212	87	88	10	10
+ind	family	isolated_council_2_200_rescue	support	1-5	18	18	12	12	1	1
+ind	family	isolated_council_2_200_rescue	support	101-500	4787	4840	3279	3287	282	327
+ind	family	isolated_council_2_200_rescue	support	26-100	1350	1297	758	705	143	143
+ind	family	isolated_council_2_200_rescue	support	501+	14555	14555	8761	8763	892	892
+ind	family	isolated_council_2_200_rescue	support	6-25	1128	1128	786	786	82	82
+ind	family	isolated_council_2_200_rescue	support	none	18	18	16	16	1	1
+ind	family	isolated_council_2_200_rescue	family	GPCR	2179	2179	1381	1381	103	103
+ind	family	isolated_council_2_200_rescue	family	Ion channel	904	904	533	533	54	54
+ind	family	isolated_council_2_200_rescue	family	Kinase	6237	6237	3822	3822	287	287
+ind	family	isolated_council_2_200_rescue	family	Nuclear receptor	360	360	198	198	6	6
+ind	family	isolated_council_2_200_rescue	family	Other	3997	3997	2959	2915	201	246
+ind	family	isolated_council_2_200_rescue	family	Other enzyme	6050	6050	3626	3627	543	543
+ind	family	isolated_council_2_200_rescue	family	Other receptor	200	200	108	108	3	3
+ind	family	isolated_council_2_200_rescue	family	Protease	1548	1548	815	815	179	179
+ind	family	isolated_council_2_200_rescue	family	Transcription factor	170	170	83	83	15	15
+ind	family	isolated_council_2_200_rescue	family	Transporter	211	211	87	87	10	10
+ind	family	vote_3_070_080	support	1-5	18	18	12	12	1	1
+ind	family	vote_3_070_080	support	101-500	4787	4813	3279	3282	282	289
+ind	family	vote_3_070_080	support	26-100	1350	1354	758	752	143	146
+ind	family	vote_3_070_080	support	501+	14555	14526	8761	8661	892	912
+ind	family	vote_3_070_080	support	6-25	1128	1133	786	785	82	85
+ind	family	vote_3_070_080	support	none	18	12	16	10	1	1
+ind	family	vote_3_070_080	family	GPCR	2179	2175	1381	1385	103	103
+ind	family	vote_3_070_080	family	Ion channel	904	894	533	518	54	53
+ind	family	vote_3_070_080	family	Kinase	6237	6243	3822	3721	287	290
+ind	family	vote_3_070_080	family	Nuclear receptor	360	358	198	198	6	6
+ind	family	vote_3_070_080	family	Other	3997	4002	2959	2961	201	217
+ind	family	vote_3_070_080	family	Other enzyme	6050	6054	3626	3623	543	557
+ind	family	vote_3_070_080	family	Other receptor	200	198	108	109	3	3
+ind	family	vote_3_070_080	family	Protease	1548	1549	815	816	179	180
+ind	family	vote_3_070_080	family	Transcription factor	170	173	83	83	15	15
+ind	family	vote_3_070_080	family	Transporter	211	210	87	88	10	10
+ind	swap	isolated_logodds_3_100_rescue	support	1-5	18	18	12	12	1	1
+ind	swap	isolated_logodds_3_100_rescue	support	101-500	4787	4858	3279	3291	282	341
+ind	swap	isolated_logodds_3_100_rescue	support	26-100	1350	1280	758	687	143	143
+ind	swap	isolated_logodds_3_100_rescue	support	501+	14555	14554	8761	8769	892	892
+ind	swap	isolated_logodds_3_100_rescue	support	6-25	1128	1128	786	786	82	82
+ind	swap	isolated_logodds_3_100_rescue	support	none	18	18	16	16	1	1
+ind	swap	isolated_logodds_3_100_rescue	family	GPCR	2179	2179	1381	1381	103	103
+ind	swap	isolated_logodds_3_100_rescue	family	Ion channel	904	904	533	533	54	54
+ind	swap	isolated_logodds_3_100_rescue	family	Kinase	6237	6237	3822	3822	287	287
+ind	swap	isolated_logodds_3_100_rescue	family	Nuclear receptor	360	360	198	198	6	6
+ind	swap	isolated_logodds_3_100_rescue	family	Other	3997	3996	2959	2907	201	260
+ind	swap	isolated_logodds_3_100_rescue	family	Other enzyme	6050	6051	3626	3627	543	543
+ind	swap	isolated_logodds_3_100_rescue	family	Other receptor	200	200	108	108	3	3
+ind	swap	isolated_logodds_3_100_rescue	family	Protease	1548	1548	815	815	179	179
+ind	swap	isolated_logodds_3_100_rescue	family	Transcription factor	170	170	83	83	15	15
+ind	swap	isolated_logodds_3_100_rescue	family	Transporter	211	211	87	87	10	10
+ind	swap	vote_3_070_080	support	1-5	18	18	12	12	1	1
+ind	swap	vote_3_070_080	support	101-500	4787	4809	3279	3277	282	289
+ind	swap	vote_3_070_080	support	26-100	1350	1355	758	752	143	146
+ind	swap	vote_3_070_080	support	501+	14555	14528	8761	8656	892	914
+ind	swap	vote_3_070_080	support	6-25	1128	1133	786	785	82	85
+ind	swap	vote_3_070_080	support	none	18	13	16	11	1	1
+ind	swap	vote_3_070_080	family	GPCR	2179	2172	1381	1383	103	103
+ind	swap	vote_3_070_080	family	Ion channel	904	896	533	518	54	53
+ind	swap	vote_3_070_080	family	Kinase	6237	6240	3822	3719	287	290
+ind	swap	vote_3_070_080	family	Nuclear receptor	360	359	198	198	6	6
+ind	swap	vote_3_070_080	family	Other	3997	4006	2959	2960	201	216
+ind	swap	vote_3_070_080	family	Other enzyme	6050	6059	3626	3622	543	559
+ind	swap	vote_3_070_080	family	Other receptor	200	197	108	108	3	3
+ind	swap	vote_3_070_080	family	Protease	1548	1544	815	815	179	181
+ind	swap	vote_3_070_080	family	Transcription factor	170	171	83	82	15	15
+ind	swap	vote_3_070_080	family	Transporter	211	212	87	88	10	10
+joint	normal	isolated_council_2_200_rescue	support	1-5	13	13	12	12	1	1
+joint	normal	isolated_council_2_200_rescue	support	101-500	4735	4749	3371	3375	308	319
+joint	normal	isolated_council_2_200_rescue	support	26-100	1299	1284	786	771	145	145
+joint	normal	isolated_council_2_200_rescue	support	501+	14574	14575	9474	9476	1029	1030
+joint	normal	isolated_council_2_200_rescue	support	6-25	1211	1211	937	937	97	97
+joint	normal	isolated_council_2_200_rescue	support	none	24	24	21	21	3	3
+joint	normal	isolated_council_2_200_rescue	family	GPCR	2136	2136	1432	1433	135	135
+joint	normal	isolated_council_2_200_rescue	family	Ion channel	957	957	643	643	51	51
+joint	normal	isolated_council_2_200_rescue	family	Kinase	6076	6076	4212	4212	303	303
+joint	normal	isolated_council_2_200_rescue	family	Nuclear receptor	328	328	198	198	6	6
+joint	normal	isolated_council_2_200_rescue	family	Other	4002	4002	3104	3093	206	217
+joint	normal	isolated_council_2_200_rescue	family	Other enzyme	6024	6024	3771	3772	635	636
+joint	normal	isolated_council_2_200_rescue	family	Other receptor	221	221	113	113	3	3
+joint	normal	isolated_council_2_200_rescue	family	Protease	1684	1684	891	891	218	218
+joint	normal	isolated_council_2_200_rescue	family	Transcription factor	223	223	147	147	14	14
+joint	normal	isolated_council_2_200_rescue	family	Transporter	205	205	90	90	12	12
+joint	normal	vote_3_070_080	support	1-5	13	13	12	12	1	1
+joint	normal	vote_3_070_080	support	101-500	4735	4739	3371	3372	308	310
+joint	normal	vote_3_070_080	support	26-100	1299	1312	786	787	145	147
+joint	normal	vote_3_070_080	support	501+	14574	14562	9474	9340	1029	1041
+joint	normal	vote_3_070_080	support	6-25	1211	1206	937	935	97	97
+joint	normal	vote_3_070_080	support	none	24	24	21	21	3	3
+joint	normal	vote_3_070_080	family	GPCR	2136	2136	1432	1430	135	137
+joint	normal	vote_3_070_080	family	Ion channel	957	956	643	643	51	55
+joint	normal	vote_3_070_080	family	Kinase	6076	6065	4212	4083	303	310
+joint	normal	vote_3_070_080	family	Nuclear receptor	328	330	198	198	6	6
+joint	normal	vote_3_070_080	family	Other	4002	4004	3104	3105	206	208
+joint	normal	vote_3_070_080	family	Other enzyme	6024	6034	3771	3768	635	635
+joint	normal	vote_3_070_080	family	Other receptor	221	220	113	113	3	3
+joint	normal	vote_3_070_080	family	Protease	1684	1685	891	892	218	219
+joint	normal	vote_3_070_080	family	Transcription factor	223	221	147	145	14	14
+joint	normal	vote_3_070_080	family	Transporter	205	205	90	90	12	12
+joint	without	isolated_council_2_200_rescue	support	1-5	13	13	12	12	1	1
+joint	without	isolated_council_2_200_rescue	support	101-500	4735	4739	3371	3372	308	312
+joint	without	isolated_council_2_200_rescue	support	26-100	1299	1294	786	781	145	145
+joint	without	isolated_council_2_200_rescue	support	501+	14574	14575	9474	9476	1029	1030
+joint	without	isolated_council_2_200_rescue	support	6-25	1211	1211	937	937	97	97
+joint	without	isolated_council_2_200_rescue	support	none	24	24	21	21	3	3
+joint	without	isolated_council_2_200_rescue	family	GPCR	2136	2136	1432	1433	135	135
+joint	without	isolated_council_2_200_rescue	family	Ion channel	957	957	643	643	51	51
+joint	without	isolated_council_2_200_rescue	family	Kinase	6076	6076	4212	4212	303	303
+joint	without	isolated_council_2_200_rescue	family	Nuclear receptor	328	328	198	198	6	6
+joint	without	isolated_council_2_200_rescue	family	Other	4002	4002	3104	3100	206	210
+joint	without	isolated_council_2_200_rescue	family	Other enzyme	6024	6024	3771	3772	635	636
+joint	without	isolated_council_2_200_rescue	family	Other receptor	221	221	113	113	3	3
+joint	without	isolated_council_2_200_rescue	family	Protease	1684	1684	891	891	218	218
+joint	without	isolated_council_2_200_rescue	family	Transcription factor	223	223	147	147	14	14
+joint	without	isolated_council_2_200_rescue	family	Transporter	205	205	90	90	12	12
+joint	without	vote_3_070_080	support	1-5	13	13	12	12	1	1
+joint	without	vote_3_070_080	support	101-500	4735	4738	3371	3372	308	309
+joint	without	vote_3_070_080	support	26-100	1299	1314	786	788	145	147
+joint	without	vote_3_070_080	support	501+	14574	14561	9474	9347	1029	1040
+joint	without	vote_3_070_080	support	6-25	1211	1206	937	935	97	97
+joint	without	vote_3_070_080	support	none	24	24	21	21	3	3
+joint	without	vote_3_070_080	family	GPCR	2136	2132	1432	1431	135	137
+joint	without	vote_3_070_080	family	Ion channel	957	956	643	643	51	55
+joint	without	vote_3_070_080	family	Kinase	6076	6065	4212	4086	303	309
+joint	without	vote_3_070_080	family	Nuclear receptor	328	330	198	198	6	6
+joint	without	vote_3_070_080	family	Other	4002	4004	3104	3106	206	207
+joint	without	vote_3_070_080	family	Other enzyme	6024	6037	3771	3771	635	635
+joint	without	vote_3_070_080	family	Other receptor	221	221	113	113	3	3
+joint	without	vote_3_070_080	family	Protease	1684	1685	891	892	218	219
+joint	without	vote_3_070_080	family	Transcription factor	223	221	147	145	14	14
+joint	without	vote_3_070_080	family	Transporter	205	205	90	90	12	12
+joint	family	isolated_council_2_200_rescue	support	1-5	13	13	12	12	1	1
+joint	family	isolated_council_2_200_rescue	support	101-500	4735	4736	3371	3371	308	309
+joint	family	isolated_council_2_200_rescue	support	26-100	1299	1298	786	785	145	145
+joint	family	isolated_council_2_200_rescue	support	501+	14574	14574	9474	9476	1029	1029
+joint	family	isolated_council_2_200_rescue	support	6-25	1211	1211	937	937	97	97
+joint	family	isolated_council_2_200_rescue	support	none	24	24	21	21	3	3
+joint	family	isolated_council_2_200_rescue	family	GPCR	2136	2136	1432	1433	135	135
+joint	family	isolated_council_2_200_rescue	family	Ion channel	957	957	643	643	51	51
+joint	family	isolated_council_2_200_rescue	family	Kinase	6076	6076	4212	4212	303	303
+joint	family	isolated_council_2_200_rescue	family	Nuclear receptor	328	328	198	198	6	6
+joint	family	isolated_council_2_200_rescue	family	Other	4002	4002	3104	3103	206	207
+joint	family	isolated_council_2_200_rescue	family	Other enzyme	6024	6024	3771	3772	635	635
+joint	family	isolated_council_2_200_rescue	family	Other receptor	221	221	113	113	3	3
+joint	family	isolated_council_2_200_rescue	family	Protease	1684	1684	891	891	218	218
+joint	family	isolated_council_2_200_rescue	family	Transcription factor	223	223	147	147	14	14
+joint	family	isolated_council_2_200_rescue	family	Transporter	205	205	90	90	12	12
+joint	family	vote_3_070_080	support	1-5	13	13	12	12	1	1
+joint	family	vote_3_070_080	support	101-500	4735	4736	3371	3369	308	319
+joint	family	vote_3_070_080	support	26-100	1299	1312	786	788	145	147
+joint	family	vote_3_070_080	support	501+	14574	14566	9474	9343	1029	1038
+joint	family	vote_3_070_080	support	6-25	1211	1205	937	935	97	97
+joint	family	vote_3_070_080	support	none	24	24	21	21	3	3
+joint	family	vote_3_070_080	family	GPCR	2136	2134	1432	1430	135	134
+joint	family	vote_3_070_080	family	Ion channel	957	955	643	643	51	54
+joint	family	vote_3_070_080	family	Kinase	6076	6066	4212	4083	303	310
+joint	family	vote_3_070_080	family	Nuclear receptor	328	328	198	198	6	6
+joint	family	vote_3_070_080	family	Other	4002	4014	3104	3105	206	217
+joint	family	vote_3_070_080	family	Other enzyme	6024	6037	3771	3769	635	636
+joint	family	vote_3_070_080	family	Other receptor	221	212	113	113	3	3
+joint	family	vote_3_070_080	family	Protease	1684	1684	891	892	218	219
+joint	family	vote_3_070_080	family	Transcription factor	223	221	147	145	14	14
+joint	family	vote_3_070_080	family	Transporter	205	205	90	90	12	12
+joint	swap	isolated_council_2_200_rescue	support	1-5	13	13	12	12	1	1
+joint	swap	isolated_council_2_200_rescue	support	101-500	4735	4746	3371	3374	308	316
+joint	swap	isolated_council_2_200_rescue	support	26-100	1299	1288	786	775	145	145
+joint	swap	isolated_council_2_200_rescue	support	501+	14574	14574	9474	9476	1029	1029
+joint	swap	isolated_council_2_200_rescue	support	6-25	1211	1211	937	937	97	97
+joint	swap	isolated_council_2_200_rescue	support	none	24	24	21	21	3	3
+joint	swap	isolated_council_2_200_rescue	family	GPCR	2136	2136	1432	1433	135	135
+joint	swap	isolated_council_2_200_rescue	family	Ion channel	957	957	643	643	51	51
+joint	swap	isolated_council_2_200_rescue	family	Kinase	6076	6076	4212	4212	303	303
+joint	swap	isolated_council_2_200_rescue	family	Nuclear receptor	328	328	198	198	6	6
+joint	swap	isolated_council_2_200_rescue	family	Other	4002	4002	3104	3096	206	214
+joint	swap	isolated_council_2_200_rescue	family	Other enzyme	6024	6024	3771	3772	635	635
+joint	swap	isolated_council_2_200_rescue	family	Other receptor	221	221	113	113	3	3
+joint	swap	isolated_council_2_200_rescue	family	Protease	1684	1684	891	891	218	218
+joint	swap	isolated_council_2_200_rescue	family	Transcription factor	223	223	147	147	14	14
+joint	swap	isolated_council_2_200_rescue	family	Transporter	205	205	90	90	12	12
+joint	swap	vote_3_070_080	support	1-5	13	13	12	12	1	1
+joint	swap	vote_3_070_080	support	101-500	4735	4739	3371	3372	308	313
+joint	swap	vote_3_070_080	support	26-100	1299	1314	786	788	145	147
+joint	swap	vote_3_070_080	support	501+	14574	14560	9474	9348	1029	1039
+joint	swap	vote_3_070_080	support	6-25	1211	1206	937	935	97	97
+joint	swap	vote_3_070_080	support	none	24	24	21	21	3	3
+joint	swap	vote_3_070_080	family	GPCR	2136	2133	1432	1433	135	137
+joint	swap	vote_3_070_080	family	Ion channel	957	956	643	643	51	55
+joint	swap	vote_3_070_080	family	Kinase	6076	6065	4212	4085	303	309
+joint	swap	vote_3_070_080	family	Nuclear receptor	328	330	198	198	6	6
+joint	swap	vote_3_070_080	family	Other	4002	4008	3104	3105	206	211
+joint	swap	vote_3_070_080	family	Other enzyme	6024	6037	3771	3772	635	635
+joint	swap	vote_3_070_080	family	Other receptor	221	217	113	113	3	3
+joint	swap	vote_3_070_080	family	Protease	1684	1683	891	892	218	218
+joint	swap	vote_3_070_080	family	Transcription factor	223	221	147	145	14	14
+joint	swap	vote_3_070_080	family	Transporter	205	206	90	90	12	12

@@ -1,0 +1,3 @@
+# Only explicitly documented aggregates.
+!/contrasts.tsv
+!/decisions.tsv

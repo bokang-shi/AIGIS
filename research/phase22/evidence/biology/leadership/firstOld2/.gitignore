@@ -1,0 +1,5 @@
+# Only explicitly documented aggregates.
+!/contrasts.tsv
+!/details.tsv
+!/families.tsv
+!/policies.tsv

@@ -1,0 +1,29 @@
+{
+ "inputs": {
+  "admitC": "e9d3b4865321729634178af8d4dea42f3685d153f8d5093d1012440749b3f8e6",
+  "firstCompare2": "eaecd7476ee4f367b40b0d493c0c61776f5e4e293007c2b841bf67bc84855b24",
+  "firstOld2": "173338a2d01dff8b08e3bc4b0f5ca01a4a8f6e4e0fca297b75522c0f8c30b1ac"
+ },
+ "labels": false,
+ "orders": {
+  "ind_reference": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba",
+  "ind_reference_plain_00_margin": "ae9d8ec5988e4bfed2465e4b355f52598035e2c4eceba34def4ea277c4ff4d30",
+  "ind_reference_plain_10_margin": "10c3ea32787cb74bae441049ff3b70fea665d812fb938a395d795d4933a8548f",
+  "ind_reference_plain_35_protected": "ccd87727be5aaeb79b11fa7c19243884052509a6f3759eda9d2ee6eed84fd2e4",
+  "ind_replay": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba",
+  "ind_xx": "794c72311bd262b2fbff9f1a56f8c37e59180240d6ec48cabe2600bbea3b40ca",
+  "joint_leader": "01c24b5008068b2aa15999888d3acfdf33fbc3ddc3a19fb305fa43cf6c14d282",
+  "joint_leader_margin_35_evidence": "8ee656ac25085eaddf0d8328049e982462fd3f702009631d867b9af1255d5519",
+  "joint_leader_plain_00_yield": "f4872769e9fd569a80ce8facf97814924e45c5ecb1bdf54953683698b93f5829",
+  "joint_leader_plain_10_yield": "4c093705834eeb7cb1c5f767d3bdee6f31ddb41edf606c86df998e9290a1d24f",
+  "joint_reference": "96519d897c8246d71f75f2e322541de6a149b776e13548c79510cd4938cded56",
+  "joint_reference_margin_35_evidence": "56c48e85a4fc5d1d2b478f1e53047f7c7697c1c6c08732a6f0438273b952aa2a",
+  "joint_reference_plain_00_yield": "2cd6f32c9fd1657ecb0690aed948452fc5ff089120d6fb836883ff5d818e3b3a",
+  "joint_reference_plain_10_yield": "fcd29180a075f077bf2cf6c2e505a1856e8fa5517ac6d9d00bf2255656c4e518",
+  "joint_replay": "e12c0795e252dc231c55a45a1dabd9a66d26804d008f5f1c1c90244568aec36c",
+  "joint_xx": "56db761e4dca1b211caf1ea6bd9a9fb58a1d1ca0fa81d0f0d222dbf1fa35755c"
+ },
+ "packet": "fbdc17f69e5efcf9818fa1a3a44ee10d8f3a746120b559fbe5591f73c0ddcd30",
+ "post_selection": true,
+ "program": "36d4c71b60b1df76b5256309b9c60bc0a2ad2fedd8470ebe55d9e41c1d73f4d1"
+}

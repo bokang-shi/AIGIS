@@ -1,0 +1,26 @@
+{
+ "development": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "grader": "dcf366521ce5fb88671562736b32eab270f44b7c2b6beb9aad507080dc25dd42",
+ "primary": "vote_3_070_080",
+ "production": false,
+ "reserved": false,
+ "seal": "1bbd0b1013f11062a952d6a520607a81ef54747899b6fa0428408e91e017fd8d",
+ "tables": {
+  "contrasts": {
+   "rows": 48,
+   "sha256": "a56eac166250c8f43137f1756ac396fcf8c4d836d003f2d0a6004636cfc5d0e7"
+  },
+  "details": {
+   "rows": 928,
+   "sha256": "a58673826ef12669bdc8b7735c041bc9431b985791877ba0d63e91e794789c0f"
+  },
+  "families": {
+   "rows": 256,
+   "sha256": "450228ccdba4b1fdd3d6c6e0ce930852a066accfb4352c02221d2caec4ee5776"
+  },
+  "policies": {
+   "rows": 1536,
+   "sha256": "654e1ef0a03a368117d08566670696521b1cd62d32ca06aca44b96efa1aa0cc9"
+  }
+ }
+}

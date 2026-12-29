@@ -1,0 +1,22 @@
+{
+ "labels": false,
+ "plan": "3ff9d0bff46495af01b22c87bfcfa13d202b950573d351f22519636037a306b9",
+ "receipts": {
+  "ind": {
+   "actions": "3d07d9d98de968b8c4a05ccb46c91ae9075139138e216a312b912dd5fb78e5d1",
+   "before": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba",
+   "possible": 45393,
+   "rows": 168,
+   "with_new": 17036
+  },
+  "joint": {
+   "actions": "bdfa5116ba18939e93dea9a848c2a33cee673893b9fa708f8a2045fcd21fa01b",
+   "before": "96519d897c8246d71f75f2e322541de6a149b776e13548c79510cd4938cded56",
+   "possible": 46538,
+   "rows": 168,
+   "with_new": 17217
+  }
+ },
+ "script": "ffc71ed79ac56d5d6c7cc283a0cfb4e033bb5dad3444dba71b5ca14a21238097",
+ "source": "1bbd0b1013f11062a952d6a520607a81ef54747899b6fa0428408e91e017fd8d"
+}

@@ -1,0 +1,22 @@
+{
+ "grader": "36d4c71b60b1df76b5256309b9c60bc0a2ad2fedd8470ebe55d9e41c1d73f4d1",
+ "labels": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "locked": "269186fe1efc551f1f1a9e36521e57db4f9ecb6b6f67941d0c74ebbed0d4249b",
+ "post_selection": true,
+ "production": false,
+ "reserved": false,
+ "tables": {
+  "effects": {
+   "rows": 126,
+   "sha256": "b6d062dba1564d34fdbb8249c2ab241d61ae1b3bfca329a82680c444b2bc6be3"
+  },
+  "scores": {
+   "rows": 16,
+   "sha256": "e06afb2a4dae4ca0c6a4d006a4f1c2907e3e717aba6961b7582b855b0790a708"
+  },
+  "subgroups": {
+   "rows": 588,
+   "sha256": "9bd52e6aa8f9a37388aed7dd5fe58d3169290879acfa14ba8ebbdcddc9c88f15"
+  }
+ }
+}
