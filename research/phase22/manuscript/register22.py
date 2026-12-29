@@ -48,6 +48,18 @@ def current(v,profile):
             'Prespecified research policy on previously reviewed clean drugs. Common D training. '
             'The separate D-only selection rule did not choose this policy.')
     if code=='R08446':
+        if profile=='repeat':
+            folder='f5_receptor/support/guardRepeatA/'
+            filename=folder+'paired.tsv'
+            r=one(filename,method='B_both_full',policy='fixed_MCC',reference='Komet',metric='precision')
+            trial=one(folder+'summary.tsv',method='B_both_full')
+            assert r['n']==trial['n']=='5340'
+            assert trial['tp']=='1748.0' and trial['predicted']=='1842.0'
+            assert abs(float(r['observed'])-float(trial['precision']))<1.e-9
+            info=('B repeat after earlier inspection of the same evaluation. Equal bank counts on both '
+                  'AIGIS panels. Komet uses different training. Alternative A loses on precision. '
+                  'Paired crossed interval holds thresholds fixed.')
+            return 'B_both_full',r['observed'],r['baseline'],r['low'],r['high'],filename,info
         filename='f5/ledger/primary.tsv'
         experiment,name=('H','B_cautious')if profile=='comparable'else ('D','eligible_cautious')
         r=one(filename,experiment=experiment,method=name,rule='mcc')
@@ -130,13 +142,13 @@ def build():
     assert len({v['key']for v in baseline})==len(baseline)==23
     assert Counter(v['result']for v in baseline)==Counter(ahead=10,level=1,behind=10,unscored=2)
     output={};counts={}
-    for profile in ['comparable','sensitivity']:
+    for profile in ['comparable','sensitivity','repeat']:
         values=[comparison(v,profile)for v in baseline]
         summary=Counter(v['now']for v in values)
         assert summary['closed']==2 and sum(summary.values())==23
         counts[profile]={k:summary[k]for k in ['ahead','level','behind','closed']}
         output[profile+'.tsv']=pack(values)
-    record=dict(design='One row per original deficit. The two ledgers differ only in the F5 rule.',
+    record=dict(design='One row per original deficit. The three ledgers differ only in the F5 rule.',
         previous=dict(ahead=10,level=1,behind=10,closed=2),current=counts,
         tables={k:sha256(v).hexdigest()for k,v in output.items()},utf8_lf=DATA)
     output['register.json']=(json.dumps(record,sort_keys=True,indent=2)+'\n').encode()

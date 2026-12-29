@@ -1,0 +1,603 @@
+{
+  "application": 5340,
+  "assessment": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "readme": "9e3532578a18c0c6ac50a332d7df9a11cbaf1eac59b2977fbd41354e61e62575",
+  "reference": "cde04270fb13ecc2c731f231771510920cd482fa6aa0403587e011e2a5bbfddd",
+  "reports": 2578,
+  "reviewed_development": true,
+  "sampled": 2762,
+  "studies": {
+    "confidenceA": {
+      "choices": "e095d22dd1a6c7f3f7cb385c210ffc1a4b9159c32ec63b70cffbcb99ffe3e748",
+      "files": {
+        "calibration.tsv": {
+          "rows": 32,
+          "sha256": "38e6bb05998b1750d096880066f278dc1043aec200a52f1538bb752174503c01",
+          "source": "public"
+        },
+        "conformal.tsv": {
+          "rows": 192,
+          "sha256": "4075b604f4faae9316a071d65b0cac7d8b5d0df53e8d7fb3dd046a65c84667c4",
+          "source": "public"
+        },
+        "coverage.tsv": {
+          "rows": 256,
+          "sha256": "4595d488a5400f86c8a182799370f58e0e008315034416a0a0d40af47dd2f244",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 78,
+          "sha256": "6125fa56ceb599107afe98ef81fc74253f0f159079a815a5d5f01910c4951517",
+          "source": "public"
+        },
+        "decomposition.tsv": {
+          "rows": 525,
+          "sha256": "281cbc5767dd5702f07ef758cac39019fd22929e857b4a0ef43dd68818fa47ba",
+          "source": "affinity"
+        },
+        "equal_reports.tsv": {
+          "rows": 78,
+          "sha256": "0fe8eff67d4257f77ad3301403036e6c87701375fc7584c3841e1bd4303ad1f8",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 312,
+          "sha256": "83e9f3f6262dfe2232f0718cb9c8805683e57c9daad350508bf3a57fb440cc4e",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "original_sha256": "642c366119c9fee5b3d3af622c4379c7756ea8b4cceed3d9f5a9d3b0f3f02304",
+          "role_labels": 17,
+          "rows": 32,
+          "sha256": "650a345ec7f212c888bb21d6cd3e816dce5c98a57e94082937d2a08759941e16",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 32,
+          "sha256": "7376dcc8e55139a13cb9fb7d3d8c3c0af63d2bc7eb8563aa3f89c0db6b8a79c7",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 420,
+          "sha256": "ea6c8e0ab71cd7a292593a50b7a377e681c7a08fa0a0d9662f3f3819ee646c17",
+          "source": "public"
+        },
+        "stratum_budget.tsv": {
+          "rows": 75,
+          "sha256": "6e4e650f4606d82432de60f3e13a1de26c1986d15a39ef6dc210768661ed2739",
+          "source": "affinity"
+        },
+        "subgroups.tsv": {
+          "rows": 224,
+          "sha256": "6775ebcfbf7aa84566b652f29263807ac21ddd1ba188787a108a522c037e88a9",
+          "source": "public"
+        },
+        "training_references.tsv": {
+          "rows": 60,
+          "sha256": "1857060dcefa418d4f4cf370179f1116d022aee6d4b7177b21afff46a9cf3e56",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 780,
+          "sha256": "2abd96e769ed8ec61c0156d8f5bdf6c720c0b9e1edb7f21f030649ee2c83bc47",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 224,
+          "sha256": "100fc3b87c09de3eb15bab72417af102213eeb5af13b90ef3770020b67c3b370",
+          "source": "public"
+        }
+      },
+      "methods": 32,
+      "readouts": {
+        "affinity": "75344876fc3c4298e09219c022d446c397dddb0aed3f3a54c7f15d5702dd42ce",
+        "intervals": "bb6f968590e80e4504033ff14dae73b937d640cc5dcb6d96c0c88af58bab92b2",
+        "public": "f008379a3c4c2b2b7bfd7837595cdab14c5c317b849773f59d1ae403322f5e61"
+      },
+      "replay_seal": "9c14e5bbde81430f67aca6d330a5cd3359ffdff44c0479164aff33991dfa7f6f",
+      "seal": "afafde51b0402e631e42b25cb67076ade9e80bbd200ff072a193c1591f255417"
+    },
+    "corroboratedA": {
+      "choices": "5729810813b792b2e2ffd9f89bb3035d381c311a3f0a49ed8946aa390f3ceca6",
+      "files": {
+        "calibration.tsv": {
+          "rows": 78,
+          "sha256": "6b9c0e32ce39b19896909731f7af81a295b722caf724c05d42f7800b178bd60b",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 72,
+          "sha256": "81658f3eb5c653d6a5652b24e17115092bef168ddd73d43f28a5b09892235e02",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 72,
+          "sha256": "ce9b7e25fc0d16dc305a114a693de3f57f1b4f6e38d8c1e85d21ec9438c45cb5",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 288,
+          "sha256": "50285393f09299ca6cf4cbe47fdc90f0f3d0f31ff3102cffe689f2651b8ad182",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "original_sha256": "e21d76c1b9f95c73067635dba08a3315ee28ea9d742900b17f14729abc602666",
+          "role_labels": 65,
+          "rows": 78,
+          "sha256": "835cdc12043e6a54f350fe679c7c51519beaf8f5ad85eeffd8f9c745da133c8a",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 78,
+          "sha256": "61a58848635b2c0cc0dae9d2cced2bed9d06e2d467199e84277897ce8d931ea8",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 1015,
+          "sha256": "d62bd9bd7de181b5b936ac37fea4da2aea8e80a3201b19df29554e764f11c4f2",
+          "source": "public"
+        },
+        "selection.tsv": {
+          "rows": 66,
+          "sha256": "85428ee8326b46a58c2e498961a143757af2ee25b3a029b83416643138286e58",
+          "source": "public"
+        },
+        "subgroups.tsv": {
+          "rows": 546,
+          "sha256": "44351410f92d257dcb9eab74ca49de9bb6960a5c82802f336ee8232e43d19f36",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 720,
+          "sha256": "6c8371071e3003aa9f6689df772b0700c25cd8956df7b531a466e659e68bb7e0",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 546,
+          "sha256": "690fce273c441f461e5f9ea88b7637895d3f26c2ed118494017cc19a0888c8b6",
+          "source": "public"
+        }
+      },
+      "methods": 78,
+      "readouts": {
+        "intervals": "51c08228f0561ee7959a2f6b256751cf5c50ed4ca002aa6eb28968cabdda1964",
+        "public": "45b30fb2fa9fde9127d5a5c7a2df1d7aff0a558ac0cf8388facb38641ea42506"
+      },
+      "replay_seal": "5ca54123d28f20ce72a013d24aab68a6d9d1d3f627dc1afbc8ccef8414d51b02",
+      "seal": "3d9e9962d7451d1abccc0ff0011b68ea7949a7b6097fecda93e6b4928567fd42"
+    },
+    "densityA": {
+      "choices": "0d244d45058ee809a0870429d9fc29f58f0d37387dfbd0d31267cea389d8e9c3",
+      "files": {
+        "calibration.tsv": {
+          "rows": 55,
+          "sha256": "106b6e912829ab942eeed0a875a2b33cde0579833de7140fe9d8e0086be7b2de",
+          "source": "public"
+        },
+        "conformal.tsv": {
+          "rows": 204,
+          "sha256": "d1f2418965098a489feedb4c50f43476e2d3207ea75b51a91d98375d19ca9370",
+          "source": "public"
+        },
+        "coverage.tsv": {
+          "rows": 272,
+          "sha256": "e520e39aa94911671539a285a63fc5b007f25955ffdc714e291e7f58df69e270",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 87,
+          "sha256": "4a2a8a2b293c14d25f06f2d4ba64393417637a07b1bd894307f40268fdb85384",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 87,
+          "sha256": "1a44d8826e080c2fbfe2dcce8843935ff6146fc304dc855db06b6b6c28545785",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 348,
+          "sha256": "b708989b0b8e52fc9227177b1f211aea2ff04c2ba3a12b93849ae8a914f37818",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "original_sha256": "430218488db25441416f4e0f4fda1676f084907edbbb543f362ae4fc6c6431b4",
+          "role_labels": 20,
+          "rows": 34,
+          "sha256": "7fc35f6670d1be6f70402e0cfec0f939c0edd7c50e9091d5a85995c31233fe23",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 34,
+          "sha256": "bc38cd8948bf687dffb5b0ecdb48e0453d5b4d4361d446805d7d7ed5614e3458",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 476,
+          "sha256": "5d25fe9584d281f00374bb4417769409a1678686c0d39d5af80997a96298972e",
+          "source": "public"
+        },
+        "subgroups.tsv": {
+          "rows": 238,
+          "sha256": "3805c8ee0bce2edad486ec0335ece6030df31e1e7b3b7c7bd7d9478323a7e631",
+          "source": "public"
+        },
+        "training_calibration.tsv": {
+          "rows": 25,
+          "sha256": "77b7f9db29f85917692d31ccee7c5ea2ccad850a9413a49bc494f7fbb30a73c9",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 870,
+          "sha256": "d654fbbb75a3db196e3396a5830d6da879fd780f67e6dc46b2002f73057f407e",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 238,
+          "sha256": "a9c428fa572df2367dbb7b1b487bf05760c334e52b5302d51efdff58658e2748",
+          "source": "public"
+        }
+      },
+      "margins": "206008c9d33c5290d91a7d7996c61956622e7e9371c7c933d525c2b2a1906a45",
+      "methods": 34,
+      "readouts": {
+        "intervals": "3bcedab0cc132f5de5aba10244ffd6830a3081116d4852620c6a05b40378a55b",
+        "public": "8d2d7f5f540bc5a709881c4eaf0d8b2890b2ba4db8e1d81a0e1921d4bd2e7d06"
+      },
+      "receipt": "87b43c33679752283b7f9d9574ceb8dd2bdf9ff87b6b839097078b186b66f303",
+      "replay_seal": "e60f1d5e1762faf60ae3babca1fcce8dd4320da55e45899344314896a4e00f38",
+      "seal": "e9fc1d135c54cbe1060655b73d609cc71703eb1b20f15c92cc36164ccce99462"
+    },
+    "directA": {
+      "choices": "309771a9336fbfa6af94344d7adae363a56e6ac6762f95ef7f65351c7fdd5040",
+      "files": {
+        "calibration.tsv": {
+          "rows": 35,
+          "sha256": "99b4cc98855ecd7ec66f6f4e57963353055667b5fdeb2ab0abeb144128474a21",
+          "source": "public"
+        },
+        "conformal.tsv": {
+          "rows": 144,
+          "sha256": "decba268b8aa6fb8fef236bccd470c4309c6183cf0c44f8531ca68f813e8f56d",
+          "source": "public"
+        },
+        "coverage.tsv": {
+          "rows": 192,
+          "sha256": "f7d26c91016e9bb6595ecd93a5c9546e1d58e4598f04abf3eff0c550219cd42c",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 57,
+          "sha256": "feb17322a709b6cf690511986d2c0df38413ffe2a621bb61eb6cd361c2916921",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 57,
+          "sha256": "9d0b6f50c32fcffc1016c7a327c57b4f33e4fd7a8d1ec88e90adc1cf50e44c75",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 228,
+          "sha256": "45c9f39f34b7853f2ad28b21de37f19693a8132fb309a4e0754c16e075849409",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "rows": 24,
+          "sha256": "88e2c66751b4bea2c99f1ae95ec0d15af8863b7f7f594b9c117ce3c8bfe50dc0",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 24,
+          "sha256": "1a774817cbd67451034386993fe7cbd008fe3486d17b0aedbdaf92e95dbd7b3a",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 287,
+          "sha256": "96be2b4e77b87d1074a1e9e52214d78644f7b34d6ae4be4efb8a1032df7411c7",
+          "source": "public"
+        },
+        "subgroups.tsv": {
+          "rows": 168,
+          "sha256": "8d9a79916710823eefbd67a648848cff54dc49e543555cac92a114a24e20fd7a",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 570,
+          "sha256": "05af37b19aa20693a14a9fbffb3ab0fc2133f780fe4a3f8f51fedee414611ac0",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 168,
+          "sha256": "5777952a05ce79297251ad614ee20d9e6e8eadc9c8bfc1a63006a363e304f9e9",
+          "source": "public"
+        }
+      },
+      "margins": "8aa5c48025434983405ef61a28043764cc65034e36af04de5b064612d52c2698",
+      "methods": 24,
+      "readouts": {
+        "intervals": "9d7e6960ad6ced911ebfb223ad9368e070478d6d5883fff535bffcff0101e818",
+        "public": "fd8eb42cc5b3491b3e407f3f9c0abb5a418b5099746cd316fad77fe515a850f2"
+      },
+      "receipt": "2ee4d75720e16feb4d52faddcb103dcd7d5b4f143eb8de691c64d87b796e980e",
+      "replay_seal": "85b1075510e5735982eb3526e881a043d890cd9ac7ccec8a7038e67e37889ca4",
+      "seal": "096097e95669d516c5b9a05256ddd57e89ae50df6b98d2b8cc808c25ea75567b"
+    },
+    "guardA": {
+      "choices": "aab8bcf2bc4bd3a226dd82542821c0701291250270c1c8c5a6df47a83673afd4",
+      "files": {
+        "calibration.tsv": {
+          "rows": 62,
+          "sha256": "056d40e8caa0d063f4f9f446a5e6148a5f4982925381a25dfd471986a0996c7e",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 135,
+          "sha256": "27c0c5b2969e08a0f1499447066154db3a6731b0216c7df44af53450fe58b0bc",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 135,
+          "sha256": "cd11bebcaa21c5e1bd22f44da06ac5c73aac4594dc1613ae20bc0a9f271fa7bc",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 540,
+          "sha256": "139c8e4ef0d4b482fa8428137bd6aeb6b1f696b39480c4473429b5cca5948841",
+          "source": "intervals"
+        },
+        "group_deletion.tsv": {
+          "rows": 330,
+          "sha256": "c4a8c03ba16dc10217965ba1e3011eb18eb18976dd404c4f422c7b95ed49a7f1",
+          "source": "extra"
+        },
+        "matched.tsv": {
+          "original_sha256": "f72af64c9e66a548d362bde354db51ced0e1f18b3524ec6626daa839e682ec45",
+          "role_labels": 49,
+          "rows": 62,
+          "sha256": "5bc0c9d85c5d8b9b85804d81133d2ea83c75cf864a3c00de04505285badd29cf",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 62,
+          "sha256": "6eb019bfa15b516559ebbd40ca9d1857acf07ba3580da44ddc4266c13726386e",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 847,
+          "sha256": "b8b9849aa049a056d61448e7946531a020331311aee02d3733219ec6f415779e",
+          "source": "public"
+        },
+        "partitions.tsv": {
+          "rows": 80,
+          "sha256": "9bbd968933aa1b1b1c5c0c167db7e3ae4c96aa1e8fa5f244133af0e69c7225ef",
+          "source": "public"
+        },
+        "selection.tsv": {
+          "rows": 50,
+          "sha256": "cc9e8b173724751e4ab8f03d1e7e5a9e2cebfa5a59a709ef32d343645e194807",
+          "source": "public"
+        },
+        "study_coverage.tsv": {
+          "rows": 33,
+          "sha256": "4f11a9f3471053a95096688facfa17798dc4e4d8de0254816a239f30cb8082dc",
+          "source": "extra"
+        },
+        "study_uncertainty.tsv": {
+          "rows": 330,
+          "sha256": "d7f6973e7f0962e8292bac25962fa8fdac8059b8ae8a1688984953dd5d7956de",
+          "source": "extra"
+        },
+        "study_workload.tsv": {
+          "rows": 132,
+          "sha256": "d2e470c968c2b0a2df94299d7284eed6494028794acc49fad6e5392c846eece2",
+          "source": "extra"
+        },
+        "subgroups.tsv": {
+          "rows": 434,
+          "sha256": "728c9aff279182754cba41c24af540fe74592826fe7f91de8e2aa54f1285f3be",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 1350,
+          "sha256": "ee54e87b42a28cd350860eef464f9c7dbb87f6a7fef0f44e7e9d823945e4c2ef",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 434,
+          "sha256": "6c46b59618f993dcb15e89191ea6e63ae7e4f3892da48cf47de4de0971b0934b",
+          "source": "public"
+        }
+      },
+      "margins": "00f9858048bd43afa5d262f77a452e056951c6de1b2309db6191d3e992ad6a7a",
+      "methods": 62,
+      "readouts": {
+        "extra": "c8236c1ce60a001ad327539ec9e111e7e857e5879ae3d98e4f0aafd041faa0b8",
+        "intervals": "1a220799f53ef888a36df7d13b08f9818c5bd145922655f6e05ff210fd652ba2",
+        "public": "ccf9713fa8db5d58976638d519aff2eb2859334b6e6e1dba6b01bb7a4fe8ee5d"
+      },
+      "receipt": "6dddc24a6653c810d1c284bb42ce0a473fd5d41b520af2d0083480adfefb7778",
+      "replay_seal": "c13ed7b0a77da4a31b4a85d9051e0862ade75c38cb6e87ede1e0eac5b34448a5",
+      "seal": "fbfc4b0737fc7cdfde3a89178ef3c718513c5072ae141144fde56d9ca5233af1"
+    },
+    "guardRepeatA": {
+      "choices": "90dfb962446e88ccf90f36f30883785c66615f081faaabf172b561d20cae3d7f",
+      "files": {
+        "calibration.tsv": {
+          "rows": 94,
+          "sha256": "6ec288307531a69c2a2bb332a98def6386362f28a870dedde5684f45a50c576a",
+          "source": "public"
+        },
+        "crossings.tsv": {
+          "rows": 128,
+          "sha256": "8ef4f25212400ab4941c911aed2e25554090afffde5eac5a2f8e4572204ce85a",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 90,
+          "sha256": "8f766d4688a5df1b0b7c3d2dbfdbbe99b64b51c3de96bbcb8edaf137f41bb9dc",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 90,
+          "sha256": "cab20b4c560dcbe10b6a755715c495d15c648f29fb20546b5b872536cb0de844",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 360,
+          "sha256": "af7ab5af242ed3c431af21b3bad3951c0e6868006c0e518d25b615f6e7e96739",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "original_sha256": "b6b8879cf492a8a3ba90551bf7c817f7e24e33e6f156a7987d1256872bc88f3f",
+          "role_labels": 81,
+          "rows": 94,
+          "sha256": "07a77ccc8b411f53a4735a4361ed9fdf8150c042081549bf6d0ed712c408a4fd",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 94,
+          "sha256": "f6c7ea93b0b32c1368d4722ecee440819d7d397ff335eb504746c588bc7a050d",
+          "source": "public"
+        },
+        "opportunities.tsv": {
+          "rows": 6,
+          "sha256": "919fc6375711dfb61b1da9c13acda4dbf54b66dd1fdaa353387455de6fb3f82d",
+          "source": "register"
+        },
+        "paired.tsv": {
+          "rows": 126,
+          "sha256": "d2bf858db642a7193109f5e28611fcede2a71075d91c47fdf2618a2ab7a1628a",
+          "source": "register"
+        },
+        "pairs.tsv": {
+          "rows": 1260,
+          "sha256": "19ef38ea88cb2010593fa160f290b7c2c2f554274575b618555a54056f2060be",
+          "source": "public"
+        },
+        "subgroups.tsv": {
+          "rows": 658,
+          "sha256": "b8d9fa5b77e4e016be3d9214e8dc796a9c4be591fb8a4da9cda786a288476fa8",
+          "source": "public"
+        },
+        "summary.tsv": {
+          "rows": 7,
+          "sha256": "b3eeaaed1f210831f539353e181cb1ab7b9055b36ec3e6d10867d4f817ee8695",
+          "source": "register"
+        },
+        "uncertainty.tsv": {
+          "rows": 900,
+          "sha256": "71b60f638fe41c8365f915f46c28d01dad24f0b01bf73ac626969efcda260861",
+          "source": "intervals"
+        },
+        "volume.tsv": {
+          "rows": 61,
+          "sha256": "47041d38ca04a8b74e21046d99d781bdac400f795ddfcb9b6771b27a650f4807",
+          "source": "register"
+        },
+        "workload.tsv": {
+          "rows": 658,
+          "sha256": "c7112f24f0065f6a2f6184e7e60c82321760768f16e3ed0ac185856053f39b79",
+          "source": "public"
+        }
+      },
+      "margins": "ab744bd3178451713318ed1e483b77dfe17554149cf689cf86724ab1d8f25f95",
+      "methods": 94,
+      "readouts": {
+        "intervals": "b9f6c053eef0ca88e25875d8282a3534d1244fe6fef7bfd687cfc86b2dfde771",
+        "public": "21a5fa80976b4c40697f3e2c54903a10e45a8eac9ab8789455196b5d05b65325",
+        "register": "1b89eb3885219a4ae8a410f4e6059c2a334b0acd36eaddc3394856cfac2b8e66"
+      },
+      "receipt": "3233a70a1c325429a5435fa7629c00cc5825a4b1596295795ea8217b9aa33b8b",
+      "replay_seal": "109199162c7002b147feeec4d0d59e40c316bbf5e693ed0f5fee19e0b083689a",
+      "seal": "3fa856c6bfc8fd8acc1f530f4f46a893a12eef399f89315611e276b7eaba8620"
+    },
+    "rankA": {
+      "choices": "0c519e6cc5cd5106a628cfdc086a1fa8822376a4610d686617bb66f6d600dfdd",
+      "files": {
+        "calibration.tsv": {
+          "rows": 49,
+          "sha256": "cd1599814fa095a7b19a8e499f8249f3e00e2fccf766a024abd8e66d26fd2402",
+          "source": "public"
+        },
+        "conformal.tsv": {
+          "rows": 186,
+          "sha256": "e0ba806367a8b4c21f564fc70fae8a156b2b18d5c44a1c9d76d2b898047faa58",
+          "source": "public"
+        },
+        "coverage.tsv": {
+          "rows": 248,
+          "sha256": "1f15b6da2af808da31eaccce706f532a99b0d10ccb1525fcb00f169f75441f13",
+          "source": "public"
+        },
+        "crossover.tsv": {
+          "rows": 75,
+          "sha256": "dfa59d41d783a5297ef94dab02b0eb7253080d0b48205477d44bf250e501adc6",
+          "source": "public"
+        },
+        "equal_reports.tsv": {
+          "rows": 75,
+          "sha256": "2fc798178ca156e4a61e244cd8556dd4e5b5baaf0a404c9bfff490d6359c10ee",
+          "source": "intervals"
+        },
+        "fixed_work.tsv": {
+          "rows": 300,
+          "sha256": "284296bcdd8f5a9dda136d11c5018badf8b226e457dd38fec392e1267d32001e",
+          "source": "intervals"
+        },
+        "matched.tsv": {
+          "original_sha256": "5cecd6577c61edfc8981ab2ef521053d415616988d8ebf3578ed6377939427a1",
+          "role_labels": 18,
+          "rows": 31,
+          "sha256": "acd6611cbabd4596a567ba63f12c0c0568cca2ce03053f3e7914b86a58a5aa09",
+          "source": "public"
+        },
+        "metrics.tsv": {
+          "rows": 31,
+          "sha256": "3011650d96d7f58739e7c6681712aa86410238398ea67558e720b477d1b10429",
+          "source": "public"
+        },
+        "pairs.tsv": {
+          "rows": 441,
+          "sha256": "f2b11922a7770260beaa5980c6e5dca9d86f90ef5a78f8bbf3dfd146def1822a",
+          "source": "public"
+        },
+        "partial_pairs.tsv": {
+          "rows": 375,
+          "sha256": "dada1cfe3908fe7ede4683d6416b39e11a42bfeb2bde64861dceba3f45a3c372",
+          "source": "partial"
+        },
+        "partial_roc.tsv": {
+          "rows": 155,
+          "sha256": "b9b7c53e1af0c83f8db795fddb0a42732476bde1142d415fa5ebcc79714321de",
+          "source": "partial"
+        },
+        "subgroups.tsv": {
+          "rows": 217,
+          "sha256": "0230eb92f9ee9f696969f369a9ee9c3302ff16055c12e890d13181e6034320ad",
+          "source": "public"
+        },
+        "uncertainty.tsv": {
+          "rows": 750,
+          "sha256": "c1821ce2b85e78fb9f12fdbd240c39c4e0167b25a88552fbeb46239dd8f65c55",
+          "source": "intervals"
+        },
+        "workload.tsv": {
+          "rows": 217,
+          "sha256": "adf30e8b3ea7268dcc848cca4bad8b7640f38d01176bfc7d243399b3265f0efc",
+          "source": "public"
+        }
+      },
+      "margins": "a7dddb472eb1a8c6cdad65686467cf81388c035b8660510febdf9e7dd4f2d9c8",
+      "methods": 31,
+      "readouts": {
+        "intervals": "31216e6432c91ad5b21f1233d866d75a4f65e7b93b8fafe73257b2ed283f73f4",
+        "partial": "c6c85d2064572ba9a7cf2b3c1b798b384e8d1732f0051ae2ad016e385b570eab",
+        "public": "f9bdb89b0024cd5d517d5009eb7156ff3ed2163f3de226169a7bdbc4b6ad7b3c"
+      },
+      "receipt": "34943d39c39a555a160b4614e5b9fe33a61113e18ee1aea7ddecdc755ffe9794",
+      "replay_seal": "99728323c6a2ee5bb02949880f7cf0ca16d82e5033ee3350afce4f69e8bc673e",
+      "seal": "bf4f9d8747f19bc81dbf771a9cc8f3e3a000148cffbad97ca9ac4458582fbe0e"
+    }
+  },
+  "training": 19375,
+  "validation": 2768
+}
