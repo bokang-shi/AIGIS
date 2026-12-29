@@ -1,0 +1,111 @@
+{
+ "bridge": "8c897917496244f58404cf8dbce8e766b1e49909e463d25d3e3628f3bbb994e9",
+ "caveat": "The locked transfer concerns an additional native build of existing development queries. Earlier benchmark work may have used the same query outcomes.",
+ "commit": "8e8b17d9b9239fb409f95529eed3f7f01263ce67",
+ "comparison": {
+  "chemical87.py": "01c4ff86730aaf4edf1454464ece11edd2a7da0b51d107ba5a25140807cc885a",
+  "community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+  "community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+  "graph_nomination22.py": "07154bb0e3fd7c69cbc9a61c7830c58bbb3562639158f40cbd7977842477fc36",
+  "link115.py": "4601bfadab5804bd0910021d3039d39458812f2f09ad73cfb73b05c136a0c707",
+  "probe119.py": "b4d8070fccfeed7b9d9d7558768e9618896f9f44edf07a9a2cae4ac6d3340704",
+  "probe137.py": "704c65ff7095aa3a89dfa3224d92532cead932c131d544a254be5d9e0753fdd0",
+  "raw_h22.py": "49fee05493fa7900a0a53656d80ab9f58dc20246a970fbd8897b6c1895ba3882",
+  "rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+  "rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+ },
+ "development": true,
+ "evaluation": [
+  2,
+  3
+ ],
+ "freeze": {
+  "cohort": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+  "design": "Development transfer on the remaining native held roles. No reserved evaluation.",
+  "evaluation": [
+   2,
+   3
+  ],
+  "frozen": {
+   "portable/rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+   "portable/rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932",
+   "rival_export22.py": "9b9674f8f3ee1daf557e1404f971ce5edbb6a4a8494b52df828e2ac4856fdd9e",
+   "rival_metrics_live22.py": "dcf150895974176465f8d429756e349d1bbe62d4e3f9608b6712923b47518ce4",
+   "rival_rebuild22.py": "2ca60811c067d7a076490461167e96f5992ec57e504e1686b55767b5423c11e8",
+   "rival_score22.py": "3f4e963607933fd176d9adb4fe22bc7d4140bf53845d44efb1e74205f0d9ab92",
+   "rival_train22.py": "beabc18e385b62e4b305320f3f3e3292630b0383ce5e1097d955c6b6f7e8beb2"
+  },
+  "packages": "2bdf88c4354a00af314f54c133d18823dcfdf9c13ab279c64427c1a6a3e50c92",
+  "primary": "Macro average precision over eligible positive queries at ten",
+  "recipes": {
+   "community": "order_combined_3_60",
+   "independent": "order_mixed_1_30",
+   "joint": "order_opposed_3_60"
+  },
+  "selected_inputs": {
+   "0": "9801aa89ca97237a48596e78061daa43079ea9b7a29615157ef2fe0fe9b5d67b",
+   "1": "12c25a009633b86cf093ddb9bc8ad8bf5a9e905b02c74d782d1d084b935752ca"
+  },
+  "selection": [
+   0,
+   1
+  ],
+  "selection_ledger": "3a245dc6b622cb445e645b0fc75cf108abe4e9153ec4da02d1c75c7523e7a5a7",
+  "utc": "2026-12-29T13:45:13Z"
+ },
+ "inputs": {
+  "corroboration/portable/reconstructed/combined_0.json": "3066ece373778d4b4c71f6259e3bc0354a049fc1aac36ec823daf21cdbbbf9a9",
+  "corroboration/portable/reconstructed/combined_01.json": "3a245dc6b622cb445e645b0fc75cf108abe4e9153ec4da02d1c75c7523e7a5a7",
+  "corroboration/portable/reconstructed/combined_0123.json": "a71f016077b33af0b3cb2bc64350ed8a3da4e3c5cab2bca6804340f6f33459d0",
+  "corroboration/portable/reconstructed/combined_1.json": "559927dd7eacbc1c48b085d4f460115947fff25b158e3fbd72c7457442710868",
+  "corroboration/portable/reconstructed/combined_2.json": "657524f9922dd0d58d8625f621268417b990c70f24edc146ed6f62eda755354d",
+  "corroboration/portable/reconstructed/combined_23.json": "671c8edb5ceb18acc7a949ceda0d28764c96c309bd8c70e7cc76c2f948a3f543",
+  "corroboration/portable/reconstructed/combined_3.json": "7bb4a958d75aafe0ae5fbdb6102246ef6c25c8cd5dd23f8072135c41b6fa578c",
+  "corroboration/portable/reconstructed/detail_0.json": "2b3116005a007663d2d8c3655ea1b47212c09a30cf65416d3311ed7a3cc5d2c8",
+  "corroboration/portable/reconstructed/detail_01.json": "24b3cfbc57b3947aacdebdb212856ca964d8fe6f33fc98537bf3140ca36d02b7",
+  "corroboration/portable/reconstructed/detail_0123.json": "63e7704c5013dbdd51523a68267ba0908b0e0e62b475d0b59d2fc3de918c205c",
+  "corroboration/portable/reconstructed/detail_1.json": "dd7ce6456f24501dfc9bddf9dde700993e8d8ca482ccdbe2791fc192d41bb96b",
+  "corroboration/portable/reconstructed/detail_2.json": "f9fcedae8487abecae8a3e351972d790e4ca0bf0ebdad21565db672115fcedce",
+  "corroboration/portable/reconstructed/detail_23.json": "831e6f32ae5d6acc3e6a0c31547bc807f808b72e8cd1f76ec341c7decf895b84",
+  "corroboration/portable/reconstructed/detail_3.json": "8add328aa6b00eec8e44e6fe38406da89bcc5446182efcc7c0ec4a8f93bbdb9d"
+ },
+ "issued": {
+  "0": "9801aa89ca97237a48596e78061daa43079ea9b7a29615157ef2fe0fe9b5d67b",
+  "1": "12c25a009633b86cf093ddb9bc8ad8bf5a9e905b02c74d782d1d084b935752ca",
+  "2": "a382a974bf2035f17a5aaf21324b41f00de44db0db7e4bf27287a2b031327d46",
+  "3": "df47c62c8379e1c5e5013e108cff5af45a7a35251234dad66410a6a9f3adc276"
+ },
+ "metric": "AP denominators use all measured positives. Preference assigns half credit when neither opposing target is retrieved.",
+ "older_changes": false,
+ "outputs": {
+  "checks.tsv": {
+   "rows": 12,
+   "sha256": "1ec129b2e8ca32553bcc50ed21a7e1eeec308a806f4a83f18aec302434fe2023"
+  },
+  "curves.tsv": {
+   "rows": 1680,
+   "sha256": "8b6e946b9ee94707ef8391a8c89ad8e68403adf66b7696137e68ce04941e7563"
+  },
+  "headline.tsv": {
+   "rows": 21,
+   "sha256": "5776065bce935afae889e7367989e8c832e47f20d2f36aa79f39d59e89d4238f"
+  }
+ },
+ "production_changes": false,
+ "protected": 15874,
+ "registration": "860c280fc9f4e49518c72abdbe878437eac183e7d423d19772b4705bd3ecb5ac",
+ "resampling": "4096 paired chemical-group bootstrap draws and 32768 cluster sign flips. Holm adjustment over three AP contrasts per displayed subset.",
+ "reserved_open": false,
+ "selection": [
+  0,
+  1
+ ],
+ "source": {
+  "portable/community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+  "portable/rank_comparison22.py": "72dc6950873931876e7c242f6fe3c85f508793d8edb7f50f29f54f1b3f8480e0",
+  "portable/rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+  "portable/rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+ },
+ "study": "a673f50cda2b9bf3f3832ba8d4be22ed5f4812a549b683dd1e72edcbed14da42",
+ "version": 18
+}

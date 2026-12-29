@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/checks.tsv
+!/curves.tsv
+!/headline.tsv

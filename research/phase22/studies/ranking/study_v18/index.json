@@ -1,0 +1,52 @@
+{
+ "antecedent": "e0ac36383231fff2e4d62ca3dd9855186a639483a1854043d923fae99ed8476f",
+ "calendar_index": "a1a47d5b9b500f1147ac814226eb569b5dcbc3e6b5a1165b1b3f3370389fe3d4",
+ "context_index": "9a45d563b3a9cda03b13c0151edb62ac02698ea38ed7bbe373e3404ec5ae244b",
+ "evidence": "a230c48e0dbf900a0680bb5d5297b0f26140c8039ef4d3431d1bbe8499e544e3",
+ "fusion_index": "f70046e281923ad524ff6fa2a826be58615233b689828210ed7d579239c0ce47",
+ "incidence_index": "85c5812ccd6165b3751ef66b0b7cde71efc325312270596c96b882b7c934b501",
+ "legacy_index": "49e931036ae8a16dd086efa86e2e0e176a06c85b544135217344f4defaa19518",
+ "orders_index": "e5a272f1ed7f7c87b939ffd3840dca5a5f09d98e7bc2622b1cb02d8c1130f69c",
+ "previous_index": "89c24e6095eaecfccf041a70a822891bc8cfd05f74fb31c96010f96cf55f4adc",
+ "raw_index": "42a0bb4682f07c2e968dd476106f0f6a4e227f130fe7c6e1e694c903983fd80a",
+ "shared_index": "2449150b1218e511dc766401dd12c3d8e7c56a2a91b07230d9698c1fa566bc52",
+ "sources": [
+  {
+   "bundle": "study_v18",
+   "change": "unchanged",
+   "module": "evidence_v18_22.py",
+   "public_sha256": "a673f50cda2b9bf3f3832ba8d4be22ed5f4812a549b683dd1e72edcbed14da42",
+   "research_sha256": "a673f50cda2b9bf3f3832ba8d4be22ed5f4812a549b683dd1e72edcbed14da42"
+  },
+  {
+   "bundle": "study_v18",
+   "change": "unchanged",
+   "module": "portable/community_posterior22.py",
+   "public_sha256": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+   "research_sha256": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a"
+  },
+  {
+   "bundle": "study_v18",
+   "change": "unchanged",
+   "module": "portable/rank_comparison22.py",
+   "public_sha256": "72dc6950873931876e7c242f6fe3c85f508793d8edb7f50f29f54f1b3f8480e0",
+   "research_sha256": "72dc6950873931876e7c242f6fe3c85f508793d8edb7f50f29f54f1b3f8480e0"
+  },
+  {
+   "bundle": "study_v18",
+   "change": "unchanged",
+   "module": "portable/rival_order22.py",
+   "public_sha256": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+   "research_sha256": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e"
+  },
+  {
+   "bundle": "study_v18",
+   "change": "unchanged",
+   "module": "portable/rival_select22.py",
+   "public_sha256": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932",
+   "research_sha256": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+  }
+ ],
+ "survey_index": "7a8d3e92f36c83abcd989b4f1253ac064e9a467bdcc279ca848b73221369fa01",
+ "version": 18
+}

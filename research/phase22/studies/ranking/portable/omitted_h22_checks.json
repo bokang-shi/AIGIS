@@ -1,0 +1,242 @@
+{
+  "code": {
+    "chemical87.py": "01c4ff86730aaf4edf1454464ece11edd2a7da0b51d107ba5a25140807cc885a",
+    "community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+    "community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+    "graph_nomination22.py": "07154bb0e3fd7c69cbc9a61c7830c58bbb3562639158f40cbd7977842477fc36",
+    "raw_h22.py": "49fee05493fa7900a0a53656d80ab9f58dc20246a970fbd8897b6c1895ba3882",
+    "rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+    "rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+  },
+  "controls": "Per-role arrays in ascending master query order. SHA-256 of little-endian signed int64 query IDs, signed int16 target IDs, C layout.",
+  "outcomes": false,
+  "policies": {
+    "community": "order_combined_3_60",
+    "independent": "order_mixed_1_30",
+    "joint": "order_opposed_3_60"
+  },
+  "roles": [
+    {
+      "community_positions": 137430,
+      "community_sha256": {
+        "average": "1d9cbd1b1a681009431a4c84536bca1873ca5f9b944a86f965ef82bedcb11dba",
+        "biological": "ae4f2a131249c5984b1954e315e010579e12eadc428d1f5e03ce6e4cd5c126ff",
+        "combined": "b4b4bcb0d1df46cb1680a95e167764d1b21f1c9a3b682a123cf12060b31436e9",
+        "prior": "867718cfb2ae0fc8458a7426c46b795e42d468cc9109685b5ba5f5c3000be9aa"
+      },
+      "comparison_receipt": "9801aa89ca97237a48596e78061daa43079ea9b7a29615157ef2fe0fe9b5d67b",
+      "final_positions": 137430,
+      "graph_positions": 146592,
+      "graph_sha256": "2cba348f6cf2e4060c55f41f3c0165c80115aca3dc6a89ffa4114f8822b6ebaf",
+      "held_rows_sha256": "c126baed7b56095b99ea7ffd20146d46ffd1f54a6956759ebab3b07d56a3b346",
+      "operator_receipt": "1d5f6aafaa3bd593c8da5571e83b5b3af00a880f37109ffd2de5cddd82e0f691",
+      "orders": {
+        "community": {
+          "changed_lists": 3307,
+          "changed_positions": 11397,
+          "fixed_ranks": 3,
+          "order_sha256": "9007ce672f52f00bba909b463d70a55e5684519e3795c6e2fa80c6de75742f50",
+          "parent_sha256": "b4b4bcb0d1df46cb1680a95e167764d1b21f1c9a3b682a123cf12060b31436e9"
+        },
+        "independent": {
+          "changed_lists": 3599,
+          "changed_positions": 12847,
+          "fixed_ranks": 1,
+          "order_sha256": "6c35e8d4d55416a73ee1861aa987eba9cf430e4e234a09c49099e173286a7191",
+          "parent_sha256": "cc43b597ac84f84372ad5697fc3eeaaaf661177e6d134e9e448104e88530569b"
+        },
+        "joint": {
+          "changed_lists": 3407,
+          "changed_positions": 11762,
+          "fixed_ranks": 3,
+          "order_sha256": "aee4ef53d145417e5c6dd8a8cc9e6cf47026f670db71a95b21ca7e8a0658af8e",
+          "parent_sha256": "867718cfb2ae0fc8458a7426c46b795e42d468cc9109685b5ba5f5c3000be9aa"
+        }
+      },
+      "role": 0,
+      "rows": 4581,
+      "seconds": 91.559,
+      "threads": 20
+    },
+    {
+      "community_positions": 137460,
+      "community_sha256": {
+        "average": "cfcf705adf37ca7af90fa023809a4577caedbb836570bb8d2ecc8a70eb976616",
+        "biological": "54365659cef978fc966db9d7a4d2a4a26048fe1222d1f3af1bcadb4d4983c055",
+        "combined": "951ac927ace2b09b65dc4f28263776effb95852bec0bff511cd32269a6ea111c",
+        "prior": "46b171b59d0313af1491d374c01c4cc32fdf92312e28aeeb87b7f73c0f63ef15"
+      },
+      "comparison_receipt": "12c25a009633b86cf093ddb9bc8ad8bf5a9e905b02c74d782d1d084b935752ca",
+      "final_positions": 137460,
+      "graph_positions": 146624,
+      "graph_sha256": "4a7944e574ad0ff9e154409485370a2759e3a38936d14e1cf0b18d2f24da9c9c",
+      "held_rows_sha256": "90987f0a290f4cf6a4a3e5da7dec2a35a8c8b6801e6a91346775cd5befa31d7a",
+      "operator_receipt": "d6bf52406af73659f02db75dc315a612aa7649f5fc227215fd39d16f49ca9fcd",
+      "orders": {
+        "community": {
+          "changed_lists": 3687,
+          "changed_positions": 12789,
+          "fixed_ranks": 3,
+          "order_sha256": "09d02b29b7f10d9b3f51ebaa36b986f48da12fdef0eb764a4ab85b13b344a951",
+          "parent_sha256": "951ac927ace2b09b65dc4f28263776effb95852bec0bff511cd32269a6ea111c"
+        },
+        "independent": {
+          "changed_lists": 3825,
+          "changed_positions": 14728,
+          "fixed_ranks": 1,
+          "order_sha256": "5859fbd4164fc1bf16d9d3d9ea551e61028da4b977f992f1998cf3836d3735a7",
+          "parent_sha256": "750cca44e87776bb9e5874abf031acd167d6f98c93f696d2f9c93703ef22a303"
+        },
+        "joint": {
+          "changed_lists": 3773,
+          "changed_positions": 13288,
+          "fixed_ranks": 3,
+          "order_sha256": "a0ff99a959355f02bd92cf5cf3e78551542ec849314e7ff2db81804871d5fe0d",
+          "parent_sha256": "46b171b59d0313af1491d374c01c4cc32fdf92312e28aeeb87b7f73c0f63ef15"
+        }
+      },
+      "role": 1,
+      "rows": 4582,
+      "seconds": 137.984,
+      "threads": 20
+    },
+    {
+      "community_positions": 137400,
+      "community_sha256": {
+        "average": "8d416d9d7b1d5eca3dcf10a6fa20ada636ed431e7efadfd4927903bcf5aacc03",
+        "biological": "b120cb83f7512b459ba0598c84fc17200034ef826a70f69626bd7046c6cae803",
+        "combined": "b1fa322c5cbceb3bd5dcc25cfd2617c3450ef8fe0e4dc98b576d9c03ba5a85af",
+        "prior": "b562da211496d80f25cbb5c0517ab5c6c2c524fad7c447d6a2e5c859de5fa8f3"
+      },
+      "comparison_receipt": "a382a974bf2035f17a5aaf21324b41f00de44db0db7e4bf27287a2b031327d46",
+      "final_positions": 137400,
+      "graph_positions": 146560,
+      "graph_sha256": "fc33cc540fef410c9169c82912fd7e0348018c16f457760ae223d3aa1eb03922",
+      "held_rows_sha256": "0405804a3e880cd8be42e9e4fc7181c0d44e0e45182860e55655bd9a98800f09",
+      "operator_receipt": "5eb527819fb57f6f47ab4f37c775f547c4365c907c4d8c0ff6eae7c237c4c95f",
+      "orders": {
+        "community": {
+          "changed_lists": 3519,
+          "changed_positions": 12144,
+          "fixed_ranks": 3,
+          "order_sha256": "9225ecdc1aa1c56fde5a7aefccaf66c5821b95ca9edf634939bf5c4c984231c4",
+          "parent_sha256": "b1fa322c5cbceb3bd5dcc25cfd2617c3450ef8fe0e4dc98b576d9c03ba5a85af"
+        },
+        "independent": {
+          "changed_lists": 3701,
+          "changed_positions": 13929,
+          "fixed_ranks": 1,
+          "order_sha256": "23b52cc9ac3f2d45bd5ce058079e4ad8ef14af38890849230f7d19d51f993d66",
+          "parent_sha256": "23fcea755f76da6b1c5b915bb749a935347f2fdbbf8d91f74738a2435839d35f"
+        },
+        "joint": {
+          "changed_lists": 3561,
+          "changed_positions": 12497,
+          "fixed_ranks": 3,
+          "order_sha256": "0c3e0fc08f1ec64931e7cc84a471ea99da0b418f650cbe067cc92d82da41fbb2",
+          "parent_sha256": "b562da211496d80f25cbb5c0517ab5c6c2c524fad7c447d6a2e5c859de5fa8f3"
+        }
+      },
+      "role": 2,
+      "rows": 4580,
+      "seconds": 94.665,
+      "threads": 20
+    },
+    {
+      "community_positions": 137400,
+      "community_sha256": {
+        "average": "4bbdb30cc2200c8256ece06364a8ea8a0014f4b37a2613c36ed1fa57240c6012",
+        "biological": "f38a2c6dd9610589a9b90c952cd73d8788cbf27f72aeefde6aeccbfc2caf722c",
+        "combined": "24ff16a790b31e0b6443908a6cb3d638dd38d9d5e4f95bde6083589a19dd78c1",
+        "prior": "b192bb938ab076917312b9e6ddfd4a18ba7001cfee9789b98b8612a531cc18b2"
+      },
+      "comparison_receipt": "df47c62c8379e1c5e5013e108cff5af45a7a35251234dad66410a6a9f3adc276",
+      "final_positions": 137400,
+      "graph_positions": 146560,
+      "graph_sha256": "51abba39ba401815a8d08f01600f809868e109bb532187498e67f508a0025be9",
+      "held_rows_sha256": "09981e969008fa5b10a2720e0cc59fd0b61b3be8a9894154e4ddb7b5c2238e78",
+      "operator_receipt": "b8df2444d25ed02c6a9251175c146dcb380ab20497c213c5ba34cab9bf519c49",
+      "orders": {
+        "community": {
+          "changed_lists": 3689,
+          "changed_positions": 13064,
+          "fixed_ranks": 3,
+          "order_sha256": "a55bf3ac046d050b4873821cc5fbad3c7a04d2ca1f692a6d0e02aecef49885b4",
+          "parent_sha256": "24ff16a790b31e0b6443908a6cb3d638dd38d9d5e4f95bde6083589a19dd78c1"
+        },
+        "independent": {
+          "changed_lists": 3722,
+          "changed_positions": 13541,
+          "fixed_ranks": 1,
+          "order_sha256": "a33b6783c5e5c3af296a0563d8ffa4a79551418c837950382e9a93a871baf962",
+          "parent_sha256": "64a1778f9f5cd6310709574185a2c1c47b3c9425e169ab346b04b0222d52f49c"
+        },
+        "joint": {
+          "changed_lists": 3757,
+          "changed_positions": 13309,
+          "fixed_ranks": 3,
+          "order_sha256": "2770e21514f0daea67ac6c7ac6698b290cf7df56b47e5a20a9bd61650c7ca80c",
+          "parent_sha256": "b192bb938ab076917312b9e6ddfd4a18ba7001cfee9789b98b8612a531cc18b2"
+        }
+      },
+      "role": 3,
+      "rows": 4580,
+      "seconds": 101.303,
+      "threads": 20
+    }
+  ],
+  "schema": "technical-omitted-replay-v1",
+  "scope": "Historical development chemistry on the 2117-eligible axis, after licensed H admission.",
+  "sensitivity": {
+    "comparison_sha256": "1bc0401eb6d5808ae0f864586cfd44be0dab0121f8152974463372e44c6a300f",
+    "direction": "Symmetric difference of Windows versus Linux, same held role",
+    "methods": {
+      "community": {
+        "changed_sets": 1871,
+        "converged": 170,
+        "different_after": 3060,
+        "different_before": 3201,
+        "diverged": 29,
+        "same_before": 1379
+      },
+      "independent": {
+        "changed_sets": 1542,
+        "converged": 100,
+        "different_after": 2287,
+        "different_before": 2366,
+        "diverged": 21,
+        "same_before": 2214
+      },
+      "joint": {
+        "changed_sets": 1868,
+        "converged": 194,
+        "different_after": 3034,
+        "different_before": 3200,
+        "diverged": 28,
+        "same_before": 1380
+      }
+    },
+    "queries": 4580,
+    "role": 2
+  },
+  "totals": {
+    "community_positions": 549690,
+    "final_positions": 549690,
+    "graph_positions": 586336,
+    "orders": {
+      "community": {
+        "changed_lists": 14202,
+        "changed_positions": 49394
+      },
+      "independent": {
+        "changed_lists": 14847,
+        "changed_positions": 55045
+      },
+      "joint": {
+        "changed_lists": 14498,
+        "changed_positions": 50856
+      }
+    },
+    "rows": 18323
+  }
+}
