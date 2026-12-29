@@ -1,0 +1,264 @@
+{
+  "issued": {
+    "frSliceA2": "117eaf24924ca7d0a175701abc30187f187660de74580d3168a7626aadc80899",
+    "frSliceB": "7d0e288b5ac3b46b899c87ffa81224d63a33dd130abb0944a58ea94ec43919ae",
+    "frSliceC": "a76c246ade53f6d5e77f0a6c1c40e1548313f42a9d5b01e178cde2a5ab8eccd2",
+    "frSliceD": "3ecbdc39de246f5f14d68468cb15c5549a2556dac131b5baaa7767d8ca0be256",
+    "frSliceE": "1604830644a060771faee5336adf305bfad56af9992e48b3ea23f1e68bd450d1"
+  },
+  "normalisation": {
+    "response/dose22.py": {
+      "change": "Trim trailing space on one line",
+      "public": "a2ffb6ce41c8c14b51ac926f34a0cc65bbc784c6f11de8fef1b092f84f51fec1"
+    }
+  },
+  "preparation": {
+    "response/amount22.py": "08b7e5ca93484c7e0d3a3b9d07cc60a19d491776cb69bcbc872afbfeda8105bd",
+    "response/project_level22.py": "2f664c252b5e73b1e4758fcc2d591692b0ea0866efa8cbdf81498be28777b620",
+    "response/propensity22.py": "ecaaad7ba50bae2be8bc6aaf551c7dd2d9bb4228c81677d5460784a303af8933",
+    "response/read_amount22.py": "b26c22b9fcb63b03abcc23f4e966d17f0985b3c90aa7a7b3823cfefb46c68d3b"
+  },
+  "private_required": {
+    "grade_cells.npz": "f6c2c7b0568c0ce7d512a564997266bc988759d13bf66edda1f56edb253afe60"
+  },
+  "programs": {
+    "response/LANDMARK.md": "9770f3cbbc7984ac5d7d7739f341c5c72e3fa227ca0084477d78eaf19656e0ec",
+    "response/dose22.py": "74efc3de42cf89bd49ebb0f9c21664dad552f951a993ad70cd18872271239c26",
+    "response/field22.py": "df51ecf07b76e68aaed8beb549c8cdad8086a32202270c616591eb3287f30f46",
+    "response/field_read22.py": "34c36099f5816de04ab847a27afb06657eefd7874abc2583a963675fa31fbd3b",
+    "response/field_team22.py": "89bf23802ad5d42da4536242137164b2235355db7810822e6b125069f945ebdb",
+    "response/fraction22.py": "2db19d5941a050f7e9cc1db96eb09284d6472a1f196aaf2f5899bb86360d410a",
+    "response/fraction_bank22.py": "a550c661a4db17d83e3b6e84236f3f60c4d25a36efacf1deaa2c5f36f0fdca66",
+    "response/landmark22.py": "cf946e2398caa8ab605ba89550a1e210b006ed41fae2c39c66c757c7e44ab1b9",
+    "response/paired_dose22.py": "8037c28f06115108b35dfd8faf8de9f1900971673129c1c66d93c03c020f78f8",
+    "response/slice22.py": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+  },
+  "recipes": {
+    "frBankA": {
+      "args": [
+        "amountA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 27,
+      "program": "9483677967a29abb",
+      "script": "response/fraction_bank22.py",
+      "wall": "00:18:00"
+    },
+    "frMapB": {
+      "args": [
+        "amountA",
+        "frMapA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 20,
+      "program": "eb1a8e4cfc8031bb",
+      "script": "response/landmark22.py",
+      "wall": "00:20:00"
+    },
+    "frSliceA2": {
+      "after": "frTowerA2",
+      "args": [
+        "frTowerA",
+        "basic,complete",
+        "584311",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "eb1a8e4cfc8031bb",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frSliceB": {
+      "after": "frTowerB",
+      "args": [
+        "frTowerA",
+        "chemical,relabel",
+        "584311",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "195604e17234a11e",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frSliceC": {
+      "after": "frTowerC",
+      "args": [
+        "frTowerA",
+        "scramble,moved",
+        "584311",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "195604e17234a11e",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frSliceD": {
+      "after": "frTowerD",
+      "args": [
+        "frTowerA",
+        "special,ordered",
+        "584311",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "195604e17234a11e",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frSliceE": {
+      "after": "frTowerE",
+      "args": [
+        "frTowerA",
+        "curve,texts",
+        "584311",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "195604e17234a11e",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frTowerA2": {
+      "after": "frMapB",
+      "args": [
+        2,
+        2,
+        10,
+        "response/field_team22.py",
+        "frTowerA",
+        "basic,complete",
+        584311,
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "eb1a8e4cfc8031bb",
+      "script": "ops/team22.py",
+      "wall": "02:00:00"
+    },
+    "frTowerB": {
+      "args": [
+        2,
+        2,
+        10,
+        "response/field_team22.py",
+        "frTowerA",
+        "chemical,relabel",
+        584311,
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "195604e17234a11e",
+      "script": "ops/team22.py",
+      "wall": "02:00:00"
+    },
+    "frTowerC": {
+      "args": [
+        2,
+        2,
+        10,
+        "response/field_team22.py",
+        "frTowerA",
+        "scramble,moved",
+        584311,
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "195604e17234a11e",
+      "script": "ops/team22.py",
+      "wall": "02:00:00"
+    },
+    "frTowerD": {
+      "args": [
+        2,
+        2,
+        10,
+        "response/field_team22.py",
+        "frTowerA",
+        "special,ordered",
+        584311,
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "195604e17234a11e",
+      "script": "ops/team22.py",
+      "wall": "02:00:00"
+    },
+    "frTowerE": {
+      "args": [
+        2,
+        2,
+        10,
+        "response/field_team22.py",
+        "frTowerA",
+        "curve,texts",
+        584311,
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "195604e17234a11e",
+      "script": "ops/team22.py",
+      "wall": "02:00:00"
+    }
+  },
+  "reuse": {}
+}

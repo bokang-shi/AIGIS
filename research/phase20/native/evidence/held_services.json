@@ -1,0 +1,12 @@
+{
+ "groups": 3,
+ "independent": "d1fda4220fe9ad94d1a8be87d1aea14ee07d08a08314e83c883b58c59d3b27ec",
+ "labels": false,
+ "library": {
+  "54": "4fbac00e18744a8b36c97199ace99a11be2ebbcef2eb14106b2bffdc22b6acf3",
+  "112": "64f835407404ca64797c4ac90b958119b85ee6caad234f1fb1a7e7a8c2052fde",
+  "326": "aed1febcb3b7bd68505b674cbdc3c969640349b2c323f0dd893875eeadee1208"
+ },
+ "orders": "5b6bb1c07095fa84fadfa9f92d07f1238364483088700296c614ff0431e74500",
+ "script": "5e253612c3ebe5ffd6cc033def422b4ea938980bd0084a08bc3d8bbf672b5ca0"
+}

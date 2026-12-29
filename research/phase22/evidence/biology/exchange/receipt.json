@@ -1,0 +1,48 @@
+{
+  "code": "0271f07120fbfa3a18d63b31b2ecd40fadd383575ba4cb704fc39d46fbe4cb83",
+  "issued": "1f74bf74d999ab0dd144d3741694539a92feea45f80df39c718e72da5842eb2d",
+  "plan": "1ba58431f7a831f0f409bc58cb9bbc6d656a175cce62460811921a1dc10376ca",
+  "raw_receipt_sha256": "2538b6bd696db1f8b848e6c6177f4a165c3eb965f4eeb41e7e1cee32524ffc96",
+  "sealed": {
+    "controls": "0f464aec13052f278c4b82b67582b22bf89ef44e7a2a2b27c5fb332a5292b90c",
+    "inputs": {
+      "ind": "ad37e6a07f8491de60ea240f66c8c08e3ee959b5fc91d0c92cf9547f4835c6b5",
+      "joint": "1730741d822cf9adb1941865a5ced5fe733939e9a4912fe043ca993f0c4cf30e"
+    },
+    "labels": false,
+    "plan": "1ba58431f7a831f0f409bc58cb9bbc6d656a175cce62460811921a1dc10376ca"
+  },
+  "stage": "development_within_role_disjoint_groups",
+  "tables": {
+    "availability.tsv": {
+      "export": "da567c9f40a77dfe11cd8e6b172babbfcb499b608c1b9f11e5f55e458acf645e",
+      "original": "da567c9f40a77dfe11cd8e6b172babbfcb499b608c1b9f11e5f55e458acf645e",
+      "rows": 60
+    },
+    "conditional.tsv": {
+      "export": "bae440730f4ca776ff5aab277150b03bbb1afab7ee2fe4205c958fe0194a98b6",
+      "original": "bae440730f4ca776ff5aab277150b03bbb1afab7ee2fe4205c958fe0194a98b6",
+      "rows": 1280
+    },
+    "effects.tsv": {
+      "export": "7c2ec221de9764f04581d6b14c8ea83e5769474d7bcaaa188b00d4b54c9e9c7a",
+      "original": "7c2ec221de9764f04581d6b14c8ea83e5769474d7bcaaa188b00d4b54c9e9c7a",
+      "rows": 4494
+    },
+    "roles.tsv": {
+      "export": "030d23ed54bb70da857439c55af6693a5e5bfbdc10c4e0a725933855f02b3516",
+      "original": "030d23ed54bb70da857439c55af6693a5e5bfbdc10c4e0a725933855f02b3516",
+      "rows": 10272
+    },
+    "subgroups.tsv": {
+      "export": "81b5ef248edba7fd608025443aacf04a1e69f2ff5c71757bb7ecfe49eb1681d9",
+      "original": "81b5ef248edba7fd608025443aacf04a1e69f2ff5c71757bb7ecfe49eb1681d9",
+      "rows": 1408
+    },
+    "summary.tsv": {
+      "export": "9a9ef9429a5e77d15e6e86c3ac46f6af2749f49a50bfcc7e15ef0e5171d20942",
+      "original": "9a9ef9429a5e77d15e6e86c3ac46f6af2749f49a50bfcc7e15ef0e5171d20942",
+      "rows": 642
+    }
+  }
+}

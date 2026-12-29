@@ -1,0 +1,43 @@
+{
+  "locks": {
+    "duel": "759c0d66bd84e4093bebd8a282ba56416f4bfd236d739f292890a6d7b1bdcd37",
+    "geometry": "c1cff1006499604631734509bb849d1090b7f6fcecd8b37dee66e91fb6ef7778",
+    "reporting": "9e6a7e164ef93fa6deb9031eb263de06a1bc2e604e7c301cd2ab281f35e15147"
+  },
+  "outputs": {
+    "ceilings.tsv": "262eee7b073aa1f68191e8f428fb7e3a3bd85436fc61f5460c6040248617021c",
+    "priority.tsv": "6314bcb59f3e6f94b7947b9ce3460f7eb4bc00b35e9fb91267175a82262788d6",
+    "strata.tsv": "e48c3a6de924819efa6d43dc181340ee8ac463f2dbcbf3bbf92f3ac8a3e4a65a"
+  },
+  "policy": "15f2fb21d0a590f0fbce95edad5a5eb3bc249648f3efb85a019ffb8c968425c5",
+  "program": {
+    "PROTOCOL.md": "ea33befff913fbab7e75f21db8150292ae19f194bbcae73546350644c1e97b15",
+    "READOUT.md": "95be9f049c62d550542790176710f75dc26d11f2ced66b1e81a2b647c4aa3b83",
+    "core22.py": "fb94b0809e93acca58176aa827f80b99adb5ea47708068fd789853027e1480b0",
+    "joint_grade22.py": "7ecca40b1134587b92599549f9b853e0232251a02e70d8c973f1947f4ed4646a",
+    "review22.py": "2c1bbabc0bdd515883f024439bf83332386445972a7417a9670270a87aa47562"
+  },
+  "summary": {
+    "clusters": 85,
+    "conditions": "Previously examined public 100-drug D comparison with seven-network PPB3 refit. Core training only.",
+    "draws": 6000,
+    "interpretation": "Grouped development analyses. Percentile intervals are descriptive and conditional. Simultaneous errors are centred bootstrap maxima over these fixed policies only.",
+    "nominal_population": 100,
+    "nonidentical_leaders": 33,
+    "policy_count": 67,
+    "radius": 0.09296116871014241,
+    "source_hashes": {
+      "comparator": "53a58aed60ebd8d989bb73c58771374c625db7663df8b2bb13831ba20b1aa013",
+      "forecast": "c202c204544b833ee32fd36ea7c44acdeac32fd6b8c46d00e6e3e9329599f39c",
+      "judgment": "e4a993fb4a5fd1bab2ef25dad536c073de69455558b6d220d456bc5cf25a2edd",
+      "phase20": "e8e0a0d049f4ae4f97070badf4fb308bca5a7a447b4484984a182fa33a0f1e98",
+      "reader20": "d14a9ba31491ed23888d50492740a5816bc2f2f5a444a7384c27089b553fdf08",
+      "source": {
+        "clusters": 85,
+        "n": 100,
+        "scaffolds": "8a7f0a298d6170cc17f8dcc1d4223b477825229a0d5a607d64d2f120a710885b",
+        "truth": "fdb3be4d34ff72a44a4d95adce591583dd6211146288278c3eec08af553a4d9b"
+      }
+    }
+  }
+}

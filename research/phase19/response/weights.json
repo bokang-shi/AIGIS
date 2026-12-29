@@ -1,0 +1,118 @@
+{
+  "accession_sha256": "327c963fae2e8dc18dd3e9f625370bc2786895050c3a2e5028a5d5c4c585cff8",
+  "basis_sha256": "a8bdffc3bbe842742f4277c3ce71a8ea9a0fb795814a5b840426e256cf695bc1",
+  "epochs": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "members": [
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_731921/e6.pt",
+      "seed": 731921,
+      "sha256": "0bea268475cf71c36286b47849b70f45095c8675b620620d7406b0480612edbd"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 12,
+      "name": "moleculeV_731921/e12.pt",
+      "seed": 731921,
+      "sha256": "20cef31968cd26f7245c468b37c1359dba634a1348f5a445be3213de68299cb8"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_731921/e18.pt",
+      "seed": 731921,
+      "sha256": "f26a392e071177041080c9336cd750afd08a55543543f776d0fbc23d915d14f2"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 24,
+      "name": "moleculeV_731921/e24.pt",
+      "seed": 731921,
+      "sha256": "7221ea656e369653b2887f3556e909e59ed7bba5b9f16bbcab4319dba6f8e2fb"
+    },
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_832367/e6.pt",
+      "seed": 832367,
+      "sha256": "0842e29a0f07149b978d90938a8bc455278ae50bdc3dcea3d87a7be355a54677"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 12,
+      "name": "moleculeV_832367/e12.pt",
+      "seed": 832367,
+      "sha256": "88ecf56889c74d9f195c546bf90dc2c8023ef64a014146caf5494675aec2bec6"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_832367/e18.pt",
+      "seed": 832367,
+      "sha256": "0fa3cb7aa3a970865f0b3572b1ed8470292072f57a201a41de2309bccbd1b2f2"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 24,
+      "name": "moleculeV_832367/e24.pt",
+      "seed": 832367,
+      "sha256": "4bd858c69714d402a57789dbc87e82bacce70d4003901466370abd53db994146"
+    },
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_901213/e6.pt",
+      "seed": 901213,
+      "sha256": "013385ed50b8e5d13f6f3d541f0bc08f2e88b2e61dda661b1a0f64e2263b4790"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 12,
+      "name": "moleculeV_901213/e12.pt",
+      "seed": 901213,
+      "sha256": "2903867fce03ec36fbbd4a3cebc0aaa81406a7e095edaec9e3874e8fb702a432"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_901213/e18.pt",
+      "seed": 901213,
+      "sha256": "24355ef5651bfe5dcfd3d41e272949a39626f6d777ecb715f38ce454b59ab76e"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 24,
+      "name": "moleculeV_901213/e24.pt",
+      "seed": 901213,
+      "sha256": "2d6d950746bf8bfc70fb29627e6af6500ea80226d1599b1637815321937c9222"
+    }
+  ],
+  "proteins": 2607,
+  "schema": "aigis.response.moleculeV.1",
+  "seeds": [
+    731921,
+    832367,
+    901213
+  ],
+  "training_sha256": "0fdd6016c14b13abc82d5cb36fefad7d93fe46a2eccd6638504d680a408e72b7",
+  "version": "moleculeV",
+  "views": [
+    "r2",
+    "feat",
+    "path",
+    "pairs",
+    "torsion"
+  ],
+  "weights": [
+    0.1,
+    0.3,
+    0.35,
+    0.25
+  ]
+}

@@ -32,6 +32,31 @@
   .terminal .site-footer p { line-height:2; }
   .terminal .project-heading h1 { font-size:clamp(41px,6vw,70px); }
 }
+/* Release workspace and the read-only example explorer */
+.release-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:22px 0 32px}
+.launch{display:inline-flex;align-items:center;padding:10px 20px;background:var(--forest);color:#fff;border:1px solid var(--forest);border-radius:3px;text-decoration:none;font-weight:700}
+.launch:hover,.launch:focus{background:var(--jade);color:#fff}
+.commands{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--porcelain);padding:16px 20px;border-left:3px solid var(--jade);font:14px/1.65 var(--font-technical)}
+.result-explorer{display:grid;grid-template-columns:minmax(268px,340px) minmax(0,1fr);gap:clamp(22px,3.2vw,48px);max-width:1160px;margin-bottom:36px}
+.result-inputs{background:var(--porcelain);border:1px solid var(--line);padding:22px;align-self:start}
+.result-inputs label,.result-inputs code{display:block}
+.result-inputs label{margin:16px 0 5px;font-size:16px;font-weight:700}
+.result-inputs select{font:inherit;font-size:16px;width:100%;min-height:40px;padding:8px;background:white;color:var(--ink);border:1px solid var(--control-line);border-radius:3px}
+.result-inputs img{width:100%;height:auto;background:#fff;margin:18px 0 10px;display:block}
+.result-inputs code{font:13px/1.6 var(--font-technical);overflow-wrap:anywhere}
+.result-inputs p:last-child{font-size:15px;margin:16px 0 0}
+.result-output,.result-inputs{min-width:0}
+.result-explorer .eyebrow{font:700 14px/1.3 var(--font-heading);text-transform:uppercase;color:var(--jade);letter-spacing:.065em;margin:0 0 12px}
+.result-output h2{margin:5px 0 12px;font-size:clamp(25px,3.2vw,35px)}
+.result-output table{font-variant-numeric:tabular-nums;margin:12px 0}
+.result-output td,.result-output th{padding:9px 10px;text-align:right}
+.result-output td{font:14px/1.4 var(--font-technical)}
+.result-output :is(td,th):nth-child(2){text-align:left}
+.result-output tbody tr:first-child{background:var(--celadon);font-weight:700}
+.result-output #caption{font-size:15px;color:var(--muted)}
+.terminal .result-inputs,.terminal pre.commands,.terminal .result-inputs select,.terminal .launch,.terminal .result-output tbody tr:first-child{background:#142f24;color:#dbffea}
+.terminal .eyebrow,.terminal #caption{color:#9fe4c8}
+@media(max-width:800px){.result-explorer{grid-template-columns:1fr}.result-inputs img{height:152px;object-fit:contain}.result-inputs{padding:16px}.result-output td,.result-output th{padding:8px 5px;font-size:13px}.result-output table{min-width:370px}.release-nav{gap:12px}.project-heading .release-nav{grid-column:1/-1}}
 @media screen and (max-width:600px) {
   .terminal .project-heading h1 { margin-bottom:76px; }
 }

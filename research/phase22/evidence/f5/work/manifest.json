@@ -1,0 +1,43 @@
+{
+  "calls": 1629,
+  "chemical_groups": 2882,
+  "draws": 8192,
+  "interpretation": "Exploratory. Phase XXII scores chosen after viewing public outcomes. Equal-work yield is distinct from own-threshold classification.",
+  "interval": "Paired group percentile, single-axis and product weights. No refitting or search correction.",
+  "locks": {
+    "A": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61",
+    "D": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7"
+  },
+  "outputs": {
+    "classification.tsv": "757f39caab8af32206a2ab313117eeb0553a16367fb579c0a9e9cbde4eab3a66",
+    "equal.tsv": "d04e31447055f3e3f0fe776d26acd21edcf844c60e7fe7d5032c3379f679bee1",
+    "exchanges.tsv": "c7dbdfe1d0f65a97edf68600a1794ecb5df10fa24d33f9466d4b1047d4fc3771",
+    "paired.tsv": "f5f93e7082a02aa580fec7193e39b46c885538c11f9095106b16b719f8de1d4a"
+  },
+  "panel": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "point": "count_Komet",
+  "population": "BioSNAP public ConPLex unseen-protein F5",
+  "positives": 2578,
+  "prior": "Phase XX history_repeat",
+  "prior_budget": "8df00e60bd5edd17353652bace4fb2e3d3bd78e59a2f3b63d74185ea531bd8d1",
+  "prior_lock": "c399227956adf7725caffad5297c4331217a72dd8bfe121d87fca1e5a989e9ee",
+  "proteins": 436,
+  "ranking": "Equal workload at observed fraction with proportional ties, reranked on every draw",
+  "registered_deficit": "R08446",
+  "scored": 5340,
+  "seed": 172021,
+  "source": "a8eeb41762e915c51cdb0dca3e870c409ac33935b8e5480e434c2ab6db9ec52d",
+  "split": [
+    19375,
+    2768,
+    5340
+  ],
+  "starts": [
+    411341,
+    520577,
+    770473,
+    868663,
+    954851
+  ],
+  "trained_input": "893e4af0048a69c0ab224d7ac7db8f241340626a6bcda7d0ccb83dce00bc76f1"
+}

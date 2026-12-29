@@ -1,0 +1,70 @@
+{
+ "code": "f122755c74d98d6520102abbe1aa753b07eb2858fff360faa28f11736ef3d390",
+ "cohorts": {
+  "bindingdb": {
+   "chemical_matches": 199,
+   "distinct": {
+    "chemical_max": 0.8727272748947144,
+    "chemical_threshold": 0.98,
+    "eligible": 6287,
+    "molecules": 3640,
+    "proteins": 712,
+    "sequence_max": 0.9238573312759399,
+    "word_threshold": 0.98
+   },
+   "molecules": 7476,
+   "proteins": 1231,
+   "sequence_matches": 225,
+   "source_records": 14928,
+   "strict": {
+    "chemical_max": 0.5479452013969421,
+    "chemical_threshold": 0.55,
+    "eligible": 6110,
+    "molecules": 3529,
+    "proteins": 695,
+    "sequence_max": 0.5233368277549744,
+    "word_threshold": 0.6
+   },
+   "undetermined": 0
+  },
+  "biosnap": {
+   "chemical_matches": 200,
+   "distinct": {
+    "chemical_max": 0.8727272748947144,
+    "chemical_threshold": 0.98,
+    "eligible": 4610,
+    "molecules": 1656,
+    "proteins": 1009,
+    "sequence_max": 0.9238573312759399,
+    "word_threshold": 0.98
+   },
+   "molecules": 2541,
+   "proteins": 1279,
+   "sequence_matches": 225,
+   "source_records": 9766,
+   "strict": {
+    "chemical_max": 0.5479452013969421,
+    "chemical_threshold": 0.55,
+    "eligible": 4266,
+    "molecules": 1547,
+    "proteins": 997,
+    "sequence_max": 0.5623665452003479,
+    "word_threshold": 0.6
+   },
+   "undetermined": 0
+  }
+ },
+ "fingerprint": "711f5c37beffed30fcb5fc2bd0e56dfb5cc4fc403efc5b687263c043d83c9689",
+ "panels": {
+  "bindingdb": [
+   "2f74b026d5e6fbe8fad9d806466923ba18b6f7be27e4d19ebd8974bd9036611e",
+   "6140de30c8c0d34880be13cc5dc4dae1d90f4b4071ff817bd3c89681982db67e"
+  ],
+  "biosnap": [
+   "a6538d7e114fa0a114562b4b83cdd1199b3a54d329bbef626f03e05a6a4d0a0c",
+   "6296af6bd1222a351eaea12b827cd7c4298dbdce014371c6ce573f8f9042b11b"
+  ]
+ },
+ "rdkit": "2024.03.4",
+ "source_outcomes": false
+}

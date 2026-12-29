@@ -1,0 +1,28 @@
+{
+ "aggregate": "dc8225589cf2a0104fc930b142795c54cf4e9d444ac17f0df96e56546a0d5314",
+ "all_cells": 37401,
+ "attribution": "229a149694bb1f7d22a834eb20ec9170be12dc72bd8d637ad168a62d7d6fd233",
+ "chemistry": [
+  "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+  "8f5d06ca013af21d19dd449e20e0b6312dc8865469db5af20c92e1a8008a0924"
+ ],
+ "closest": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+ "comparisons": "29484a2bb7439d3e215e5d68e4741057f5bf9c7c5430a92f9303a4016d00fe21",
+ "computed": "b38a11096847ee30a45a5fe51e76317b07cff85117afc0258d95bbe6dae78bc7",
+ "distance_checks": 160,
+ "events": 31224,
+ "exploratory": true,
+ "fit": false,
+ "late": 18323,
+ "lines": 90,
+ "positives": 14631,
+ "profiles": {
+  "early": "e9792b6a0bf496880d3b60713ca945acb5bd00f3b95ca232be33d728770dd840",
+  "late": "7ecaa5ba131c9701b6067ae297c62b9d1ce6720f874f6000047421f12c1f3b18"
+ },
+ "reference": "b32de55e807b00669c1bffd6f344e847ff738b653cb72e8d757f0bb5d21e2a5f",
+ "remote_all": 5266,
+ "score": "80fccd815d2a0894a3fba9f3a042eab58defdb1cb01488469883e9396085babe",
+ "script": "cf2c0e77aab9bd941fc727837561a191adaa15eae05d7e361c9fe4505f97a6cb",
+ "source": "ba08779c3347fc52e3d79e589420ea6c035b18ccb453ebe78c6458164e02e7dc"
+}

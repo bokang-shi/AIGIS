@@ -1,0 +1,254 @@
+{
+  "phase20_support": {
+    "crossed/base20.py": "0441fd9b50085d57ca0fd2592dc4517798c33c2ac183e7bd4d4fab3064ddd537",
+    "crossed/cluster19.py": "058c8a847298cbf82054d90c16d943e4a0a150c5101d7ea1d2b696f7d8994dc6",
+    "crossed/coldmetric.py": "5c4052b48326985c2f676523211f37f2d4790b492aa823575e4760b0b1aa5c25",
+    "crossed/manifest.json": "9a484494a22a2396eaa05c7fa6d5b3cf2254ce9538afadaf8c9eb7b86276b01e",
+    "crossed/reference19.py": "ee4cb2323ee8152ac4277942253b52e5c7922dcd2a226a3f766f8b0bb36db06d",
+    "crossed/score20.py": "7afa93e3f9217c7d8b9d119f7e2dde22f1208f0d755e98024e2024795cb96834"
+  },
+  "source": {
+    "condition22.py": "dc61584fa8177e8162c547425f907cf2192237499e4eee9a4e29479dc0030f69",
+    "conditional_read22.py": "b7a30dd35e06da54059890abf0e5f82da4df5b76cd7984b04dc12b9ce53030c1",
+    "density22.py": "0a1694fc14e37e1a549b43f148d79fdc078b4ce92e6ec12277dc71d67a5bc729",
+    "report22.py": "dca3b4a604f6438f86e04d5a87eb6283eed688099098f11a481eff8cf90fbcd6",
+    "variance22.py": "e2ebb0607c43c324fea36b30abaf17ddc52712736daa5e3b31440d082398f098"
+  },
+  "superseded_reader": {
+    "reason": "Prior column lookup corrected before evaluation. Submitted forecasts retained.",
+    "release": "9e4dc06f604c68c4",
+    "replacement": "a03185b0317f4ad5"
+  },
+  "work": {
+    "ctBindA": {
+      "arguments": [
+        "bindingdb",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        0,
+        24,
+        1,
+        0,
+        15
+      ],
+      "entry": "crossed/condition22.py",
+      "release": "c5fbe15597ff9e7b"
+    },
+    "ctBindB": {
+      "arguments": [
+        "bindingdb",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        24,
+        96,
+        1,
+        0,
+        15
+      ],
+      "entry": "crossed/condition22.py",
+      "release": "b8ec45002e27ece3"
+    },
+    "ctBioA": {
+      "arguments": [
+        "biosnap",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        0,
+        24,
+        1,
+        0,
+        15
+      ],
+      "entry": "crossed/condition22.py",
+      "release": "c5fbe15597ff9e7b"
+    },
+    "ctBioB": {
+      "arguments": [
+        "biosnap",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        24,
+        96,
+        1,
+        0,
+        15
+      ],
+      "entry": "crossed/condition22.py",
+      "release": "b8ec45002e27ece3"
+    },
+    "ctReadBind": {
+      "arguments": [
+        "bindingdb",
+        "attnA",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        1,
+        15
+      ],
+      "entry": "crossed/conditional_read22.py",
+      "release": "8abbedfcb84b275b"
+    },
+    "ctReadBio": {
+      "arguments": [
+        "biosnap",
+        "attnA",
+        "attnA",
+        "aligned,reassigned,pointwise",
+        1,
+        15
+      ],
+      "entry": "crossed/conditional_read22.py",
+      "release": "8abbedfcb84b275b"
+    },
+    "dBindA": {
+      "arguments": [
+        10,
+        10,
+        2,
+        "crossed/density22.py",
+        "bindingdb",
+        "densityA",
+        10
+      ],
+      "entry": "ops/team22.py",
+      "release": "8e4b7b605a32994d"
+    },
+    "dBioA": {
+      "arguments": [
+        10,
+        10,
+        2,
+        "crossed/density22.py",
+        "biosnap",
+        "densityA",
+        10
+      ],
+      "entry": "ops/team22.py",
+      "release": "8e4b7b605a32994d"
+    },
+    "dReadB2": {
+      "arguments": [
+        "bindingdb",
+        "densityA",
+        "density",
+        "densityA"
+      ],
+      "entry": "crossed/report22.py",
+      "release": "a03185b0317f4ad5"
+    },
+    "dReadS2": {
+      "arguments": [
+        "biosnap",
+        "densityA",
+        "density",
+        "densityA"
+      ],
+      "entry": "crossed/report22.py",
+      "release": "a03185b0317f4ad5"
+    },
+    "vBindA": {
+      "arguments": [
+        "bindingdb",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        1,
+        4,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fe56abc339d1cc36"
+    },
+    "vBindB": {
+      "arguments": [
+        "bindingdb",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        2,
+        4,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fd8a1cbcbdd129c7"
+    },
+    "vBindC": {
+      "arguments": [
+        "bindingdb",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        3,
+        4,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fd8a1cbcbdd129c7"
+    },
+    "vBindD": {
+      "arguments": [
+        "bindingdb",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        4,
+        4,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fd8a1cbcbdd129c7"
+    },
+    "vBioA": {
+      "arguments": [
+        "biosnap",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        1,
+        2,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fe56abc339d1cc36"
+    },
+    "vBioB": {
+      "arguments": [
+        "biosnap",
+        "remA",
+        "aligned,reassigned,chemistry",
+        30,
+        2,
+        2,
+        96,
+        1.5
+      ],
+      "entry": "crossed/variance22.py",
+      "release": "fd8a1cbcbdd129c7"
+    },
+    "vReadBind": {
+      "arguments": [
+        "bindingdb",
+        "remA",
+        "variance",
+        "remA"
+      ],
+      "entry": "crossed/report22.py",
+      "release": "fd8a1cbcbdd129c7"
+    },
+    "vReadBio": {
+      "arguments": [
+        "biosnap",
+        "remA",
+        "variance",
+        "remA"
+      ],
+      "entry": "crossed/report22.py",
+      "release": "fd8a1cbcbdd129c7"
+    }
+  }
+}

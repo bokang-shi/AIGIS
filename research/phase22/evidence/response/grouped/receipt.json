@@ -1,0 +1,27 @@
+{
+  "archive": "91c285b992f3202fe142a8ab0d13b23190dbd0d2a2da00e4550481565b0aae68",
+  "code": "d7f479599fc9692d10f0042d9c55331cde96782dd2980463b66b06c5d35bbf9d",
+  "inputs": {
+    "migrateA": "145f71254a3faa7ec91fdc320bbd65880a25587b5b26c7954f937873cb1fccf0",
+    "offsetA": "c68bb9256de5833a4694422ad81487a7d5149d2f0eb0d115e5e96ec4cb0cf00a",
+    "remixA": "95b0a90a830a357510a15c3d0e1474e5c461b2bc48f1318ecdc90aa1b7cb7649"
+  },
+  "raw_receipt_sha256": "d2b8551e0c2e4bec4f4ebebcdaf5213ab78ab81f3fe71f2c300dafbeae9a2c8e",
+  "tables": {
+    "anchors.tsv": {
+      "export": "12a1373aa5895ea0a9b0b5ff329e9c4ec6fbd4aad8b461f687eb04c01be191c8",
+      "original": "12a1373aa5895ea0a9b0b5ff329e9c4ec6fbd4aad8b461f687eb04c01be191c8",
+      "rows": 22
+    },
+    "contrasts.tsv": {
+      "export": "6c260fc33e10341cb482358bb6c40eb944a0e61e3664ae93ae4d90bc9b698cf4",
+      "original": "6c260fc33e10341cb482358bb6c40eb944a0e61e3664ae93ae4d90bc9b698cf4",
+      "rows": 53
+    },
+    "influence.tsv": {
+      "export": "046f55106e01dc06e4f351433bde2c82028f03c968ec4f33a6552d34ba878838",
+      "original": "046f55106e01dc06e4f351433bde2c82028f03c968ec4f33a6552d34ba878838",
+      "rows": 68
+    }
+  }
+}

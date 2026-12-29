@@ -1,0 +1,295 @@
+{
+  "archive": "bdd9e53055acede87109749d397eb241ab5ac95397c7123d5f8a5f348faf5f74",
+  "arm": "F5_graph",
+  "connectivity": 2882,
+  "development_only": true,
+  "files": {
+    "cold/diagnostics/eligibility.tsv": {
+      "bytes": 16468,
+      "rows": 250,
+      "sha256": "3fce27e46c551b0fc5d9c253aaf03e8e3d9437cf1c4fcfb00f73f42bdfbbcc90"
+    },
+    "cold/diagnostics/exposure.tsv": {
+      "bytes": 326,
+      "rows": 12,
+      "sha256": "798c956b7201448c3ad24c4d4a86df1b04c8892b0d685f5c2a3d2a4dcfcb2140"
+    },
+    "cold/diagnostics/turnover.tsv": {
+      "bytes": 1898,
+      "rows": 24,
+      "sha256": "2ed1524955de1b9fa192b20afdd1c95a2b4a7542bdbc5988c7fa45abb736ffd8"
+    },
+    "cold/intervals/paired.tsv": {
+      "bytes": 40247,
+      "rows": 259,
+      "sha256": "1d843772780f271de146d386be6af9704c3c3a05143e5d262210ac7808bdbf29"
+    },
+    "cold/intervals/simultaneous.tsv": {
+      "bytes": 9974,
+      "rows": 74,
+      "sha256": "5f60f41f4d7f90ecbd2cc058aa05526791c7806840169d1c49be84a990d312f0"
+    },
+    "cold/public/summary.tsv": {
+      "bytes": 4117,
+      "rows": 18,
+      "sha256": "8aec1f5242fcb077724c3d15f57a1591536ef8a02c46a9272f62e6add54f12c1"
+    },
+    "cold/public/validation.tsv": {
+      "bytes": 2187,
+      "rows": 18,
+      "sha256": "f919243f7d4f01c777ecd697657512687ddb850c6cf396974a30472197145767"
+    },
+    "cold/public/workload.tsv": {
+      "bytes": 12714,
+      "rows": 198,
+      "sha256": "5656d33fa4c0eca9e35cb033762d2856069faf5cafa7cf016f3675f553da71d5"
+    },
+    "consensus/intervals/paired.tsv": {
+      "bytes": 65414,
+      "rows": 428,
+      "sha256": "1f753ffefe111672198a5d6efbb82c02f2db11c47e80fb1ca6d0cd9a4a4f317b"
+    },
+    "consensus/intervals/simultaneous.tsv": {
+      "bytes": 8453,
+      "rows": 64,
+      "sha256": "a52127d0ebff308630a939c4e2888ff035ef931263bad4472c9e80de4d3a2d40"
+    },
+    "consensus/public/selected.tsv": {
+      "bytes": 1756,
+      "rows": 7,
+      "sha256": "05a449f79a35ee683552db14de60f3b6e71504a92ea15336fd6e6de961e0db31"
+    },
+    "consensus/public/summary.tsv": {
+      "bytes": 8911,
+      "rows": 40,
+      "sha256": "60456d9880808a66e659efe8e6ebef7ca46c8aab8bc56fa83363d9f809ec3e56"
+    },
+    "consensus/public/validation.tsv": {
+      "bytes": 6554,
+      "rows": 34,
+      "sha256": "c8269641f398d95cfe0d23ecfb599257b5eeabc46388c637d62523ce43f3a336"
+    },
+    "consensus/public/workload.tsv": {
+      "bytes": 8537,
+      "rows": 120,
+      "sha256": "8392893b6b9a9f94554cec1f5775c3901c031392a1e720b9ffb3bc6e4f28032e"
+    },
+    "degree/intervals/calibration_paired.tsv": {
+      "bytes": 31652,
+      "rows": 200,
+      "sha256": "7bf5c0a1af1073f01b4fb9aa6d43d455f3228747a1ae76823a78233691db5221"
+    },
+    "degree/intervals/crossed.tsv": {
+      "bytes": 153877,
+      "rows": 945,
+      "sha256": "cce08ada0a7e1c2d489a955555c7807c25854af94d04795ebe40d8784ede06b1"
+    },
+    "degree/public/calibration.tsv": {
+      "bytes": 4507,
+      "rows": 34,
+      "sha256": "246ba711bc71d2f2c6942badeeecbbbbbf69aa44c66fcd6ac401570ac2749574"
+    },
+    "degree/public/drift.tsv": {
+      "bytes": 1536,
+      "rows": 26,
+      "sha256": "69f9c8cd2c7c3e89fc14d5a6b8ef769dc02599d418aa6e50025eca15a1aeb550"
+    },
+    "degree/public/eligibility.tsv": {
+      "bytes": 149299,
+      "rows": 400,
+      "sha256": "da3b5b3f0837823162cee996b9e5701f68cf4048784beea5ec15fade6c61a8fb"
+    },
+    "degree/public/materials.tsv": {
+      "bytes": 5586,
+      "rows": 25,
+      "sha256": "0e3f995e395a56f1a2639e3a2547eeec49ccf75dacd878a708bc2b039f0dbc10"
+    },
+    "degree/public/novelty.tsv": {
+      "bytes": 16048,
+      "rows": 72,
+      "sha256": "96f160c62d6f878336dbe9e8c04553d35222c4719d153566af2f5005b535743a"
+    },
+    "degree/public/paired.tsv": {
+      "bytes": 60071,
+      "rows": 441,
+      "sha256": "32e23fae5e2429970e722a43db9df4e8c779f6ba30c7cf9d6ddf8656b815b37b"
+    },
+    "degree/public/positive_coverage.tsv": {
+      "bytes": 22893,
+      "rows": 162,
+      "sha256": "179486c7042feeb53ecf9a76eb50d212edf29ff8586c29a9f262b548d9876eb5"
+    },
+    "degree/public/reliability.tsv": {
+      "bytes": 32051,
+      "rows": 340,
+      "sha256": "f5afb6ac71ecb9f9bad44211aca91ca9e3d5718729a909855b8477b3f7d05ea0"
+    },
+    "degree/public/selective_coverage.tsv": {
+      "bytes": 26525,
+      "rows": 162,
+      "sha256": "f79d8909dda090ca84a5591c2a8a5a3a888941a473a76eac125262f80f2f468f"
+    },
+    "degree/public/subgroups.tsv": {
+      "bytes": 88582,
+      "rows": 576,
+      "sha256": "30fa3be5e927f3399656dfa493b8e957ae0a0896d193b17fc39b7f383be40878"
+    },
+    "degree/public/summary.tsv": {
+      "bytes": 6185,
+      "rows": 18,
+      "sha256": "02e1af2d6a11fbf65d62a075c6619215477657bbe44e16efd0ad990d766f4147"
+    },
+    "paths/intervals/calibration_paired.tsv": {
+      "bytes": 50044,
+      "rows": 316,
+      "sha256": "4dc032edeed0e1b5b0b6e05030ece8c6e3649332b7b930e399ad92448083a599"
+    },
+    "paths/intervals/crossed.tsv": {
+      "bytes": 255038,
+      "rows": 1560,
+      "sha256": "c4d3ec45b87514024379d234aaa4b1f1baadffe2b5a379929a4f4186a35f578d"
+    },
+    "paths/movement/banks.tsv": {
+      "bytes": 16810,
+      "rows": 300,
+      "sha256": "e465bee4bc9766d40974659a957637126cd6fe3dcc01457adf1d8f4bacbc5207"
+    },
+    "paths/movement/pooled.tsv": {
+      "bytes": 1429,
+      "rows": 12,
+      "sha256": "e432af8f4b62c10f9eb15cd34f9b0ae2d8a56aea9fa4ee52d123e613a1358f40"
+    },
+    "paths/public/calibration.tsv": {
+      "bytes": 7729,
+      "rows": 58,
+      "sha256": "14cd5d5ea79142e96b45201d8c19f58dcde0161ae80b9e2d5e4ca46110dd6527"
+    },
+    "paths/public/edges.tsv": {
+      "bytes": 8141,
+      "rows": 50,
+      "sha256": "fe3f5f5e868c7b579e093514353756a1fb6f32d05a765f644640b7fb075236f1"
+    },
+    "paths/public/novelty.tsv": {
+      "bytes": 26988,
+      "rows": 120,
+      "sha256": "db07b53593faa73ab99d3fa575d0b2f7b37fd30cf309aad3fd27ce2c0090e2b3"
+    },
+    "paths/public/paired.tsv": {
+      "bytes": 99915,
+      "rows": 728,
+      "sha256": "9e3c70a44cf738706a31a0083ec04719c64460eead6b19a5d88cedbfddd264e8"
+    },
+    "paths/public/positive_coverage.tsv": {
+      "bytes": 38918,
+      "rows": 270,
+      "sha256": "f5bf0facef9e0657d71b8b9e568d7352cb1046dc4b4bb22c9b02afb4e8106cb0"
+    },
+    "paths/public/reliability.tsv": {
+      "bytes": 53555,
+      "rows": 559,
+      "sha256": "731bfe782a5a23179db8158e78c8bca3f0001e799f951f2536a9b8f02eb0f28a"
+    },
+    "paths/public/selective_coverage.tsv": {
+      "bytes": 44720,
+      "rows": 270,
+      "sha256": "6bb9bfe7845fea206a50bc3076bbd5a29ff7fb02dd12ec166c161eb6edf0d454"
+    },
+    "paths/public/subgroups.tsv": {
+      "bytes": 149020,
+      "rows": 960,
+      "sha256": "7888e572bb25c236cbe4c5595b255e9936fda6ce300c33ed6f59a36f9d0fc16d"
+    },
+    "paths/public/summary.tsv": {
+      "bytes": 10241,
+      "rows": 30,
+      "sha256": "8e8fbb2e3ae260ef47254b006835e49a3ecd82d4fc2994555c8f2f3304836714"
+    },
+    "paths/selection/paired.tsv": {
+      "bytes": 19530,
+      "rows": 146,
+      "sha256": "a7a79b632df99e0bd527db32bab0bcaa7022a70b620a0e6e5b6759758c5968fe"
+    },
+    "paths/selection/simultaneous.tsv": {
+      "bytes": 18747,
+      "rows": 146,
+      "sha256": "f3bc26378cd2b151df5e9a121db6eec69c0470f4af09f5f0710ab411010348f7"
+    },
+    "paths/selection/unique.tsv": {
+      "bytes": 6321,
+      "rows": 74,
+      "sha256": "663afb21ce7167570dcd5ed6724bdd71d94f4381e3ea72f6f81fde2f7d119f7c"
+    },
+    "portability/drift.tsv": {
+      "bytes": 8158,
+      "rows": 45,
+      "sha256": "6f46cde81eda52f897220c8c027502bf869013709a25d6fe29a38012dfa6e66d"
+    },
+    "swap/diagnostics/acceptance.tsv": {
+      "bytes": 537,
+      "rows": 8,
+      "sha256": "ac22f0923d72fce8abc07ee0e83c998e02856e0131dd03b65b42e68037e5cacc"
+    },
+    "swap/diagnostics/chain_distances.tsv": {
+      "bytes": 305,
+      "rows": 6,
+      "sha256": "0cb796744e587402d30044228d0090d0b8a23a08e97751e9a0db4c44afe565ae"
+    },
+    "swap/diagnostics/mixing.tsv": {
+      "bytes": 2340,
+      "rows": 32,
+      "sha256": "5804bf5035a37bc7cb0b8bd4bc80c91e4026a8cddf5ad5649575f6b78091bc05"
+    },
+    "swap/diagnostics/mobility.tsv": {
+      "bytes": 9922,
+      "rows": 200,
+      "sha256": "c8baaf326cea6e538c4682afe4567e18fdd4d6937cd903aabeb3e97a7ce6ee71"
+    },
+    "swap/diagnostics/networks.tsv": {
+      "bytes": 188374,
+      "rows": 2400,
+      "sha256": "66acfee4b382d266e1c59980bd086b1af26e002cc12c150310805a0477ac4f9e"
+    },
+    "swap/diagnostics/occupancy.tsv": {
+      "bytes": 3726,
+      "rows": 100,
+      "sha256": "7729d20e7c82a49c343a7a79d97e5d40c37c5dc045ccc3bf0229cde3a066ed00"
+    },
+    "swap/diagnostics/turnover.tsv": {
+      "bytes": 8331,
+      "rows": 96,
+      "sha256": "5de093e2a92ab5774edf5c2d4d1184d99a2b4f8a9a1bf819802654891ae0a5c4"
+    },
+    "swap/intervals/paired.tsv": {
+      "bytes": 24816,
+      "rows": 161,
+      "sha256": "477e9aa7060f18107506ab6ca6be3a34ffb030f6e66c21c9fafe3f7e3be3c4b4"
+    },
+    "swap/intervals/simultaneous.tsv": {
+      "bytes": 6229,
+      "rows": 46,
+      "sha256": "82bfd7d27d749e58f008c9011cb49d990868db5bd93c45187c56737d4d076dd8"
+    },
+    "swap/public/summary.tsv": {
+      "bytes": 6097,
+      "rows": 27,
+      "sha256": "16f1b9ce8ca68528dd9ceaf4308cd5ff5a5d98be75c71776c01f9dcea247bd94"
+    },
+    "swap/public/validation.tsv": {
+      "bytes": 3244,
+      "rows": 27,
+      "sha256": "4c162d8946e38d97a9dd1547153331633665c83e154dee984bc0057e00d243fc"
+    },
+    "swap/public/workload.tsv": {
+      "bytes": 18578,
+      "rows": 297,
+      "sha256": "dc44bd8ea6e9ce09f26804feabeddeccc584b5d5319a1bda50cec46bc76241c9"
+    }
+  },
+  "held": 5340,
+  "positive": 2578,
+  "proteins": 436,
+  "readme": {
+    "bytes": 12360,
+    "sha256": "0b803060ec1d089357a033b0bd3d6dbd2216e1446c5c12a1600f12fbde884f3b"
+  }
+}

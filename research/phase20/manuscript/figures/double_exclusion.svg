@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="482" viewBox="0 0 1060 482" role="img" aria-labelledby="title description">
+<title id="title">Observation graphs help on BioSNAP but lose on BindingDB</title>
+<desc id="description">Development pairs exclude both the compound and protein clusters from supervised learning. Edges compare graph connections with direct attention. Increment compares the combined model with its prior anchor.
+Intervals reflect six repeated partitions. BioSNAP uses sampled negatives. The source rosters carry different labels.</desc>
+<rect width="1060" height="482" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="33" fill="#007366" font-weight="700" font-size="14" text-anchor="start">AIGIS     /     DEVELOPMENT EVIDENCE</text>
+<text x="30" y="70" fill="#132E42" font-weight="700" font-size="28" text-anchor="start">Observation graphs help on BioSNAP but lose on BindingDB</text>
+<text x="30" y="99" fill="#456279" font-weight="400" font-size="17" text-anchor="start">Development pairs exclude both the compound and protein clusters from supervised learning.</text>
+<text x="30" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="start">Design contrast</text>
+<text x="305" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Pairs</text>
+<text x="559.0" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="middle">Paired AUROC difference</text>
+<text x="1028" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Change  [95% interval]</text>
+<rect x="20" y="144" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="254" width="1020" height="55" fill="#F4F8F9"/>
+<line x1="352.0" y1="144" x2="352.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="352.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.02</text>
+<line x1="421.0" y1="144" x2="421.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="421.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.015</text>
+<line x1="490.0" y1="144" x2="490.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="490.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.01</text>
+<line x1="559.0" y1="144" x2="559.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="559.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−0.005</text>
+<line x1="628.0" y1="144" x2="628.0" y2="364" stroke="#456279" stroke-width="1.8"/>
+<text x="628.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="697.0" y1="144" x2="697.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="697.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.005</text>
+<line x1="766.0" y1="144" x2="766.0" y2="364" stroke="#DCE5E9" stroke-width="1"/>
+<text x="766.0" y="387" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0.01</text>
+<text x="30" y="177" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">BindingDB · edges</text>
+<text x="305" y="177" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,928</text>
+<line x1="374.78" y1="172" x2="609.67" y2="172" stroke="#AC471A" stroke-width="3"/>
+<line x1="374.78" y1="167" x2="374.78" y2="177" stroke="#AC471A" stroke-width="2"/>
+<line x1="609.67" y1="167" x2="609.67" y2="177" stroke="#AC471A" stroke-width="2"/>
+<circle cx="492.22" cy="172" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="177" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">−0.0098  [−0.0183, −0.0013]</text>
+<text x="30" y="232" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">BindingDB · increment</text>
+<text x="305" y="232" fill="#456279" font-weight="400" font-size="16" text-anchor="end">14,928</text>
+<line x1="528.9" y1="227" x2="651.46" y2="227" stroke="#AC471A" stroke-width="3"/>
+<line x1="528.9" y1="222" x2="528.9" y2="232" stroke="#AC471A" stroke-width="2"/>
+<line x1="651.46" y1="222" x2="651.46" y2="232" stroke="#AC471A" stroke-width="2"/>
+<circle cx="590.18" cy="227" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="232" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">−0.0027  [−0.0072, +0.0017]</text>
+<text x="30" y="287" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">BioSNAP · edges</text>
+<text x="305" y="287" fill="#456279" font-weight="400" font-size="16" text-anchor="end">9,766</text>
+<line x1="644.06" y1="282" x2="735.8" y2="282" stroke="#007366" stroke-width="3"/>
+<line x1="644.06" y1="277" x2="644.06" y2="287" stroke="#007366" stroke-width="2"/>
+<line x1="735.8" y1="277" x2="735.8" y2="287" stroke="#007366" stroke-width="2"/>
+<circle cx="689.93" cy="282" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="287" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0045  [+0.0012, +0.0078]</text>
+<text x="30" y="342" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">BioSNAP · increment</text>
+<text x="305" y="342" fill="#456279" font-weight="400" font-size="16" text-anchor="end">9,766</text>
+<line x1="631.94" y1="337" x2="649.63" y2="337" stroke="#007366" stroke-width="3"/>
+<line x1="631.94" y1="332" x2="631.94" y2="342" stroke="#007366" stroke-width="2"/>
+<line x1="649.63" y1="332" x2="649.63" y2="342" stroke="#007366" stroke-width="2"/>
+<circle cx="640.78" cy="337" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="342" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.0009  [+0.0003, +0.0016]</text>
+<line x1="30" y1="407" x2="1028" y2="407" stroke="#DCE5E9" stroke-width="1"/>
+<text x="30" y="434" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Edges compare graph connections with direct attention. Increment compares the combined model with its prior anchor.</text>
+<text x="30" y="457" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Intervals reflect six repeated partitions. BioSNAP uses sampled negatives. The source rosters carry different labels.</text>
+</g>
+</svg>

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "0.5.0.dev15"
+version = "1.0.0"
 description = "AIGIS: modular research framework for chemical, biological and pharmacological target evidence"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -12,6 +12,13 @@ dependencies = ["numpy>=1.26.4,<3", "rdkit==2024.3.4"]
 # Licensing/IP review is pending. No licence is assigned by this metadata.
 
 [project.optional-dependencies]
+ordering = [
+  "numpy==2.4.6", "scipy==1.17.1", "lightgbm==4.6.0", "networkx==3.6.1", "torch==2.9.1",
+]
+research = [
+  "numpy==1.26.4", "scipy==1.17.1", "lightgbm==4.6.0",
+  "threadpoolctl>=3.1,<4", "scikit-learn==1.2.0", "pandas==2.2.2",
+]
 phase15 = [
   "numpy==2.4.6", "scipy==1.17.1", "pandas==3.1.2", "lightgbm==4.6.0",
   "torch==2.9.1", "scikit-learn==1.9.1", "threadpoolctl>=3.1,<4",
@@ -39,6 +46,8 @@ pharmacology = ["numpy==1.26.4", "pandas==2.2.2"]
 ml = ["numpy==1.26.4", "scipy==1.17.1", "scikit-learn==1.2.0", "joblib==1.6.0"]
 
 [project.scripts]
+aigis-historical = "aigis.release.historical:main"
+aigis-research = "aigis.release.cli:main"
 aigis-xv = "aigis.phase15.__main__:main"
 aigis = "aigis.cli:main"
 aigis-gui = "aigis.gui.cli:main"
@@ -47,8 +56,17 @@ aigis-gui = "aigis.gui.cli:main"
 Homepage = "https://bokang-shi.github.io/AIGIS/"
 Repository = "https://github.com/bokang-shi/AIGIS"
 
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.cmdclass]
+build_py = "release_build.EngineBuild"
+
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["aigis", "aigis.*", "research.phase19.response", "research.phase19.independent", "research.phase20",
+           "research.phase20.joint", "research.phase20.native", "research.phase20.response",
+           "research.phase22.studies.ranking.portable"]
 
 [tool.setuptools.package-data]
 "aigis.phase15" = ["native/*.cpp", "configs/*.json"]
@@ -62,3 +80,13 @@ where = ["src"]
 "aigis.fusion" = ["bundles.json"]
 aigis = ["configs/*.json"]
 "aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "static/fonts/*/*.woff2", "static/fonts/*/OFL.txt", "demo/*.json", "demo/*.svg"]
+"aigis.release" = ["*.json", "*.cpp", "stage/*.html", "stage/*.js", "stage/*.css"]
+"research.phase19.response" = ["weights.json"]
+"research.phase20" = ["closest20.cpp"]
+"research.phase20.joint" = ["manifest.json", "paired_manifest.json", "relay_runtime_manifest.json",
+                            "residual_manifest.json", "conditional_geometry20.cpp", "context_kernel20.cpp"]
+"research.phase20.native" = ["evidence/kernel_service.json", "evidence/error_service.json", "chemical_matrix20.cpp",
+                             "distribution.json", "population.json", "acquisition.json", "isolated.json",
+                             "tiled.json", "resident.json", "capture_bits20.cpp", "capture_ordinal20.cpp",
+                             "packed_intersection20.cpp"]
+"research.phase20.response" = ["weights.json"]

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "README.md": "b201d4dfc0233d11d28a510dfb73a5f21202f36354609e82a8745e729529461e",
+    "delete_one.tsv": "d99311edc099609ec32102ba87e67e358cab1ab2778b61d03bea4e833c6640cf",
+    "kd_source_pairs.tsv": "f111bdf21db6f8378dfedae84508c4a0a8bcb9688e8a9c86b1ef36791d32e22d",
+    "ledger.tsv": "873c9f2f0a1781c32292bdceb0c09814b9746d4f5f9d29434f22e4bee2b10dc2",
+    "paired.tsv": "4510749a8aef2a6b07805da076d8d80e40c565a9030358723acf65ed21f5688e",
+    "retrieval.tsv": "6c8a3c72b8a7c5015bc77e207068ebd5c78df3021477b8552f76090f54df2cb6"
+  },
+  "rows": {
+    "delete_one": 12,
+    "kd_source_pairs": 84,
+    "ledger": 96,
+    "paired": 330,
+    "retrieval": 30
+  },
+  "source": "9a86c3c8a1661fdb12baf1fa2a8591318c01b5759b27d376aaf0a3c605ffd52b",
+  "unique": 90
+}

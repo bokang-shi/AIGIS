@@ -1,0 +1,28 @@
+{
+  "chemistry": [
+    "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+    "8f5d06ca013af21d19dd449e20e0b6312dc8865469db5af20c92e1a8008a0924"
+  ],
+  "comparisons": 402,
+  "distances_checked": 160,
+  "exact_additive_map": true,
+  "profiles": {
+    "early": "e9792b6a0bf496880d3b60713ca945acb5bd00f3b95ca232be33d728770dd840",
+    "late": "7ecaa5ba131c9701b6067ae297c62b9d1ce6720f874f6000047421f12c1f3b18"
+  },
+  "queries": 21841,
+  "records": 37401,
+  "results": "b32de55e807b00669c1bffd6f344e847ff738b653cb72e8d757f0bb5d21e2a5f",
+  "scores": {
+    "direct": 0.6425430849986757,
+    "protein": 0.6524598474738272,
+    "scrambled": 0.641742203509061
+  },
+  "scripts": {
+    "SUPPORT.md": "58655c73458803b35428f162e7f185c085df248d565dab65530a2f45f1af8498",
+    "attribution20.py": "229a149694bb1f7d22a834eb20ec9170be12dc72bd8d637ad168a62d7d6fd233",
+    "closest20.cpp": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f"
+  },
+  "source": "49416b2769f896ff940b1721ef792c00fe795a95ced86fa5277cfc2cfc4fe76f",
+  "training": false
+}

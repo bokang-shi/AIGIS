@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "changed": 0,
+      "key": "independent0",
+      "n": 4581,
+      "seconds": 48.065,
+      "sha": "829e4f3f5d89528b979f4fd1e89da7c5bd4fc4334a4531ee051a6869bf5fd580",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "joint0",
+      "n": 4581,
+      "seconds": 62.169,
+      "sha": "f043c640325101bbfac896174dc45e0fc34ddbcf5543d3e9907cbbb449930e02",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "independent1",
+      "n": 4582,
+      "seconds": 79.237,
+      "sha": "d8ce7eec0d1a5cabefb321d4dbb5e9cc465e66bd181c378094aec7c974e9a16c",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "joint1",
+      "n": 4582,
+      "seconds": 95.712,
+      "sha": "30463b93573147eb845799f76af359efcadabf4c64a8f36fc9641c80aed17b9a",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "independent2",
+      "n": 4580,
+      "seconds": 113.297,
+      "sha": "16d8e079c1c4cfa3950f9ce0be9b6ba43f2fdb5303eb33a0009f361a1c891aaa",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "joint2",
+      "n": 4580,
+      "seconds": 130.295,
+      "sha": "b129ed907395f4f4727c02838ce304c4509d4d89fce4df50329852c01207dbd8",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "independent3",
+      "n": 4580,
+      "seconds": 146.935,
+      "sha": "b2572da41d6b9d0bae13791486486411fb77635077bd6eeaca91bb6c5a27d3e0",
+      "slots": 0
+    },
+    {
+      "changed": 0,
+      "key": "joint3",
+      "n": 4580,
+      "seconds": 162.417,
+      "sha": "152660b478f2f817b30fefc64d8e46f46d6d5fc1ca2f5fda7128f1a9036b27a5",
+      "slots": 0
+    }
+  ],
+  "inputs": "b1481539b0a80a9bd400f53e9dd17f1040998c4a680ad7c787b9eefb49f5d398",
+  "kernel": "39540f39d174f2be462302eeadfa487a8f535b6a19d35535fda1f696c3ea0158",
+  "labels": false,
+  "lookup": "b005814c82acdce2b19554d22dfa49a4bf8316dcd6728d85195cfed7152bf6a5",
+  "original_sha256": "5c09b9f6b607bf089dfe0d30f5d17c45e5b6ae783be695f5b4b36c5b159438bc",
+  "peak_mib": 2290,
+  "programme": "302ce0201416b57260f1b25d8f893863ffca250f8793307a3cbb7a50f4efff49",
+  "reference": "6b81974ed6330b3c9c078efa31d86f35faeb7f7533253b8f3811493536544ec8"
+}

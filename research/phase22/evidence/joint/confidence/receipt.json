@@ -1,0 +1,35 @@
+{
+  "code": {
+    "combined22.py": "94c329969dfc6a59b33361f40976104e2a0d9d198d8fd306fb5b6dd8f6392266",
+    "comparison22.py": "ed62846c872303c5a1a8de7bf392ca02b0ffdf08fcd5b73b4e17db4f71c2a662",
+    "credible22.py": "e059d5fb9a3092dae40c97f2473d6427e1f65e3f0fbec51cccf4faee1bc8ba7f",
+    "crossed22.py": "a8f77d80b25c6224bb2cb11336bc4dae2b5e4bdfd2af5cd6fb166c0c2b16f686",
+    "response22.py": "f7b808d8483b73a1ac71110b706586e5b831071eb26246c5c50c50d686905567"
+  },
+  "excerpt": {
+    "name": "response_contrasts.tsv",
+    "rows": 1968,
+    "sha256": "2c5874387e9eaadf21171098befbf49a75fd4102c4a6f17fe497fb658931ed2f",
+    "source": "891e75782df4067324931bc1bbe5e8b5711350b78a74f5c2e183218c0fe5a3d5"
+  },
+  "issued": "7cbcfff72188d7be48d10e4b8d48366e42f2e58698e821370b137b5aa09e95f8",
+  "raw_receipt_sha256": "ae210a74e4069e15269738de8656bdd2c67bf1323c47c1f4275dc7258c2b0523",
+  "source": "jCredA",
+  "tables": {
+    "folds.tsv": {
+      "export": "39119ca9d899894b31ca9c1bd2197274deb93b989d1c4629e010458dec7ee26e",
+      "original": "39119ca9d899894b31ca9c1bd2197274deb93b989d1c4629e010458dec7ee26e",
+      "rows": 3740
+    },
+    "metrics.tsv": {
+      "export": "7979e514b4f5f5db262a91b6d6b322805d01d29adbd54e641a22337e3dfe0b17",
+      "original": "7979e514b4f5f5db262a91b6d6b322805d01d29adbd54e641a22337e3dfe0b17",
+      "rows": 935
+    },
+    "subsets.tsv": {
+      "export": "cf01d10a65e94c934f6e842307dc71bfb1edb2c6cfa3c62779332824b20924bb",
+      "original": "cf01d10a65e94c934f6e842307dc71bfb1edb2c6cfa3c62779332824b20924bb",
+      "rows": 4675
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "geometry_index": "crossed/unpaired_geometry_a/verified.json",
+  "geometry_sha256": "d006ff038d321ef0d66c5e70b640fe0c969ab3d57de2cacd566185bafc205168",
+  "release_folder": "releases/ca1eb70e5412331f/crossed",
+  "release_sha256": "ca1eb70e5412331fb449c67c627b63e65b5ab3ce6a87e93ba7eb596397991629",
+  "verification_only": {
+    "sa_pool19.py": "d0ee1243064e0bc345c319c25a11270d95c98482a7a9f32b93bf667769db94ad",
+    "t5_pool19.py": "86f756e0ed14e88e59b1cd312e00cb90ca8dfe25e74e110c71911b0d4ad57bad",
+    "uni_coordinates19.py": "5b3a99e1edce5885133a20bbd97f7fcb3bfed8060416eb110a383c5c907a3eab",
+    "uni_infer19.py": "896a66fc24ce7fce1f29d3555ddf855c4c349d55ed0eeb0ef2f90f86ab3c4f4c",
+    "uni_record19.py": "6dff1dcc321fffa279ad909fd4e64227a808a4bfcaa908fcbf23ac30f654c549"
+  }
+}

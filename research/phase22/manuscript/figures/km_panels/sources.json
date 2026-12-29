@@ -1,0 +1,10 @@
+{
+  "expanded": 50,
+  "files": {
+    "contrasts.tsv": "d2b0932a16a5aeea09db6495ec85253b09a99a7037f7043c055f1b48c85cdf08",
+    "pair_weighted.tsv": "79f1a20cf4ceb8e9848e0850de60bc74c82b097f2ed31e8f01f434e8692e3ffe",
+    "scores.tsv": "90d2a70f326c3cdb145ff62ecd09548f957230d47928fc86d329446908e01b16"
+  },
+  "panel_manifest": "2b50813e5d051386edceb97014a95684290d61a868ce5a6ca3fb109ac187887f",
+  "sha256": "4a8629818fe14d427d374e9ff6037f626d475e66ae2289a0126c1f67047a55ad"
+}

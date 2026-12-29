@@ -1,0 +1,132 @@
+{
+  "archival_inputs": {
+    "calendar/C_positive/2015.json": "0c6acfd68cea2442eb18c8835204844c34d2470ea29e3d6e22f6a0196ff3fd4f",
+    "calendar/C_positive/2017.json": "deef4d627a4fd1844764c89fbba65b63063ea2db48d96c18641a0004317e10bc",
+    "calendar/C_positive/2019.json": "ec0c5317a3f2a2a1d17581b08c1a544c1614a6b809139ec4830b102ccc647865",
+    "calendar/C_positive/2021.json": "21baaa045d22b0fb4c66006cd782b3fcedde3895b87656841a41155f74025e5b",
+    "calendar/C_positive/2022.json": "d9c13dfd1d5bc50797094dbd4f7834c98f42f5c1a87f9f7d2d1312b0d928af81",
+    "calendar/C_positive/2023.json": "81c63f6ff6fb9b0e5e540ef794177942047b77528b4363bdffec7da80e05ddf0",
+    "calendar/P_positive/2019.json": "0c9cb67601d1c2c0d0f6842f818f250e32b3428943c6026c5dafb8b3db1e234a",
+    "calendar/P_positive/2021.json": "8f6b9faa1dc6fd762c81f232fee032f92cf4f7118900ba81eccaea544c45f286",
+    "calendar/P_positive/2022.json": "13057db003693723a686aca0e4eae774300bbfabfc7b81a0c53ed0c3cda03a2f",
+    "calendar/P_positive/2023.json": "85467f276f0a4a33b8fe5c225f3fd3982a3243b2ba8abf97cf208f4c65497f3b",
+    "calendar/all_document/2015.json": "d6618ce69b5ce8d35101e1288e71e6d1d218e12ea1a1bf6affdbe8b1074987fd",
+    "calendar/all_document/2017.json": "fa9ed07b97e85b117445ca889e8af0c36ea6e5363d17fa6235b393833156b65e",
+    "calendar/all_document/2019.json": "1a9b13fb5affc9483ca58e472a8722985775e8e629e6eeff23392ca84ab43811",
+    "calendar/all_document/2021.json": "47da4557221928964efc9089a34ad420971b44a01867422608a5520217a0dc51",
+    "calendar/all_document/2022.json": "20deb675c37a67b29276d630602fb482a8ef73fc3bdb1fcc9ba893d0d367e4e8",
+    "calendar/all_document/2023.json": "8173f4b8bf1635fcee78477f46ac613487cca9bac6fc1a08e09c114c28c2cd9a",
+    "calendar/all_negative/2015.json": "53338be2056cf42434a5a59bae39b0c71af8e7adb0fe2a4572bfbe06245df15c",
+    "calendar/all_negative/2017.json": "17b5e52e3bffb4b9945730abc7c15d1b2232f499a530a9fb1b09b78f1f0127df",
+    "calendar/all_negative/2019.json": "521d0f6b6c3ed46cd1734ea3c5b0bcce3b4a496c0a50a4085efd458ee9d25d56",
+    "calendar/all_negative/2021.json": "ae83e4f4b7002180e3e064f7773177b398a1a682c48be82392ca2381a931fc34",
+    "calendar/all_negative/2022.json": "3e98fc7ac7f7187b79dbda18e3e1909ed0d496564db24ef0399e71eb46f5c216",
+    "calendar/all_negative/2023.json": "4198d588fa047a2abcbe8f016cd390c5fbf215db3805e71a587bbcc01f1984d6",
+    "calendar/all_positive/2015.json": "5a213db294e9bc4dae0407d697799ef22a4f3ec07f27b04193fb18569ab9ba02",
+    "calendar/all_positive/2017.json": "46aed16e2ac370f87d07cf5f3cf3594f32526eecb2e2303fcf27189b5833da0e",
+    "calendar/all_positive/2019.json": "2831364fd17197ccee5dd6957add27b8ee74bc9cce0c4c6f3446750fad81deef",
+    "calendar/all_positive/2021.json": "d81c6562936a2368e34f05f23aa4478ed73c73e6a3adc11e3b4479c8aafd53d1",
+    "calendar/all_positive/2022.json": "12d183baae3d79a0f848c1d9fb843af6c277e0146370988372e149b1677bd878",
+    "calendar/all_positive/2023.json": "0981a19c3d365c9b2234e73c4b2e74a1f640a850dfcab556ec2b3c81888715e9",
+    "calendar/all_sole_active/2015.json": "3f045db851da83d2469af7859919051eb3370963d1074c75287afc7de36b0e5e",
+    "calendar/all_sole_active/2017.json": "2c332cd1605eac5b0c10e11c1025df76831f87825995e86cb54e09e0909b4986",
+    "calendar/all_sole_active/2019.json": "107ba7d680baf18ad7208d87e77b17ebf6faa28caef4a516258ab7d0b377e210",
+    "calendar/all_sole_active/2021.json": "53af3f22a5313cba6428332da37ed7b5ea5d15db6b01d3326938822598bedc01",
+    "calendar/all_sole_active/2022.json": "7c12a6418b6bee278a81ee158729f919a9720183065e947e1af2f75b6cc9c3b7",
+    "calendar/all_sole_active/2023.json": "47231bd08243682a116b7b3fb4498b41850591406389c228f863e14ef7e1d9f7",
+    "calendar/assessment/all_positive_ind.json": "a0e58ed238ddaec4391b5752769804d1b8c8deae04cb39387ead4b6a04256e84",
+    "calendar/assessment/all_positive_joint.json": "c6eb7c940af54a4ae89daca89f5855698aa32b73f6757908887ad8221a44c429",
+    "calendar/panel.json": "ec98223e6d7908af609854dc0bdbc5351230fd16bbc978c2b895ef12f9e6e975",
+    "calendar/policies/all_positive_ind.json": "7e7481560508b765141c5a0aaa21c101fdcba4e4390b0875e8fe8a88fd590478",
+    "calendar/policies/all_positive_joint.json": "16ff96935c42f50991b7c2b46284cf9bf94867615c797fec29d462e1c783ce72",
+    "calibrations/contact_all.json": "edfcb69842bb28b2f888ff5ee8766c3886e8236e3428a03bfedd813271c3796b",
+    "calibrations/graph_12.json": "8e5528bafae8825c887a494f2dec5c8235694bd311950a3e0b60bb82152eb655",
+    "calibrations/graph_all.json": "0ce8a9e17fcf25c84d0590154f77cf16d0a40f3a2c0d82b1f9c941a3868f7c0d",
+    "dt/contact_aligned/complete.json": "67b155fe2d1600993892fedacef4e7097529455cadc0d4fe947993b42819f672",
+    "dt/contact_biological/complete.json": "635e7ee2c6f2a0f3c9fae9e0e2a2fb6ad2e0b780fd02642e0e853505b98dfdc8",
+    "dt/contact_discovered/complete.json": "572995c8a431552dc327e9f083d7a39279987dea35892313bb6ab70ce84a139b",
+    "dt/contact_no_attention/complete.json": "df15195b4b01b06b2eeb82f2ed0743fbfe708fd6ae597af15ca5b22c74e176cb",
+    "dt/contact_no_domains/complete.json": "e70e4300496174e2588bb5d6fc27785a4bcdfd9450e831daa056add31850ac99",
+    "dt/contact_no_esm/complete.json": "bd0107b744efba2f0359e4a4e5d219ec885bbdf339a4f29b43c179e18bd5d583",
+    "dt/contact_no_polarity/complete.json": "5f6933fbf6276178e1ca5242b1e705baabb78d866264fb5d8c429d2dfa2ddb7f",
+    "dt/contact_none/complete.json": "50978a24a2a06a205a63434b9f7bbe0c1dfecf6a4175ce0765fe7b421a880ac0",
+    "dt/contact_shuffled/complete.json": "9ffe242bd8370c74af074dbde4d401caccabee4310c3272b3cd3beea7d76fc56",
+    "fragments/chemical_only/e12.json": "e5fd76d733f81ed74d6cdddf830db41ffe56d5e8113862be3e5789a69122a55b",
+    "fragments/chemical_only/e19.json": "a5d588e44a93ffc1bb2fab0453cedb83de019d2d3cd47904fc2d00df05e65d50",
+    "fragments/enter/e12.json": "4eabb45103f61597c2713f22b077f2e0843f361192a0facf1a1015f6a54410b2",
+    "fragments/enter/e19.json": "20c14b19d6fcf2afdcc6e7cfc6b8bea66086d02bb9c67574d0e36b2a94f310e8",
+    "fragments/no_bitset/e12.json": "1befd3881c0532507ada537313e1290e68194ddfffa20f26cb5fad06158a2b1b",
+    "fragments/no_bitset/e19.json": "0b0f7aa33fc3cb75dabaccf15ff6cd2369ec473ac4376f88f476369911f108a1",
+    "fragments/no_graph/e12.json": "cb98ac491592dc0f8e157a75e92651199a5c5200fd4e6739d651ec247291e68c",
+    "fragments/no_graph/e19.json": "57043ae2e0a5d8539927b447f5825b24b35ca9d3a53e62650ac2eba009c08353",
+    "fragments/permuted/e12.json": "71f6e518e581b47bd6d64a33db62691254f6b4cd20daf80177755485c4ef83dd",
+    "fragments/permuted/e19.json": "fd0cb5810d170e078ed90d02bafbc0886fbe11de01408bdd30e28f27732379e3",
+    "surface/exchange/family1/grade_3c986d1e252c.json": "2e29e24fc5fc30ac6a4aa9a301fa5fc467b7f4d3e0b48a48ed8cbb19f8b1520e",
+    "surface/exchange/full/grade_3c986d1e252c.json": "a3d78d4a864de8e4a5f595b1ce035629f426e1b2e6669091e9fee3b7c64fffd6",
+    "surface/exchange/prot0/grade_3c986d1e252c.json": "c22f7af49bd5c79da46005ea6bbb32000c09678bcb0ae916d1330e65de7a1c52"
+  },
+  "development_only": true,
+  "export_note": "Trim empty final lines and mark missing terminal fields NA. No numerical changes.",
+  "original_manifest_sha256": "008aaee3b0d59b436332b0c97469416fe74aacf0523e53657fb544a54882a871",
+  "outputs": {
+    "calendar_fits.tsv": {
+      "rows": 204,
+      "sha256": "fac03bd571b4c7db0fb805b3d9dd2c4e29d823afd123459c1a714f1a9e433b68"
+    },
+    "conditional_activity.tsv": {
+      "original_sha256": "a9a93f1b6d701c56f364603c872d0097dcf1c5e949ad9c12f3b2514d4fe5a650",
+      "rows": 950,
+      "sha256": "54901e917defa97e1385deaae5712d6820767643ce4b9e8a96a37d3b5adcb03b"
+    },
+    "historical_turnover.tsv": {
+      "original_sha256": "31c4dac707a47cb97990180e2136132fb5cc4d4fd00d8c79bc031eaadf3918a3",
+      "rows": 308,
+      "sha256": "37881f89366bde3310b43113831f657d3628d10487a67c663bf61cde3b10a15d"
+    },
+    "molecular_issues.tsv": {
+      "rows": 19,
+      "sha256": "2c6cc737e9bcd0746f5d1d5268aa52f0d206d3f3644ee80757ef40967d205ec1"
+    },
+    "molecular_retrieval.tsv": {
+      "original_sha256": "01132c19b15ea429bc172f0204f991ad3a713558f1ac8cdc1930f725888f9a72",
+      "rows": 1340,
+      "sha256": "450c81a9cede6074b24b89c1cd0ff719ded8f59a7000199bdf8220246d0ebf83"
+    },
+    "reversals.tsv": {
+      "rows": 2232,
+      "sha256": "db750ffabcc484cb1d2247110403e0925bc4f260f649cb793eae4ac177acc7bf"
+    },
+    "selectivity.tsv": {
+      "rows": 260,
+      "sha256": "661109574f99284453de0832c9410ab78335bed7213f948164c7d95f4fe882e4"
+    },
+    "trend_transfer.tsv": {
+      "rows": 616,
+      "sha256": "60e4c68e85d9cde772f12f68534a7540a88876d39c29d09ace4da06075846f29"
+    }
+  },
+  "production_changes": false,
+  "scripts": {
+    "calendar_fit22.py": "dd9dbdfc3e860c624a7ae81491a482f9e3053d78a842c86cc731cd8adc678452",
+    "calendar_patent22.py": "d012a33dbdafee1530c19f050cf62be963f937e625f5fc0eaa135c99b14a78ab",
+    "calendar_policy22.py": "5a26003a91137dff24b64793ffc3c67c0fdbb7590e09c7f1750440914f668b04",
+    "calendar_read22.py": "f075d83f6aed8fdf663afad22d8d9fdbd0bbf974d239248259738c04283d9fe2",
+    "contact22.py": "f91214937c2e7cebe39c3c522ab751edca12a08e348dd339e8533878e10666da",
+    "contact_fit22.py": "9a21d6b7d790c7c945971de53b4e9113c595264ec0505f635b72e22799cdc4eb",
+    "dock22.py": "1f6c8b65a3c0ec38351f0da1923daf6d84180de10d76ce1a45728a9e23257623",
+    "exchange_data22.py": "da221733027fc187263669c0918d3cf2d33087416e6c2dfda1917aa6bb36123e",
+    "exchange_fit22.py": "09a4857575ebc61dbe44ebd99fa90a02b9143c05bd5c2069594e20bc842edbd9",
+    "exchange_grade22.py": "2c87f2f4d7e7e30f7c064b31c2e477fd16d9764e6f704c6a3bf647373ce61b5b",
+    "exchange_model22.py": "5a84af9eb52c34b23ae5e49fc042da0d1db74e9fcef805278e1ce72ca218b8c4",
+    "fragment_data22.py": "48176d0e90f596413cace1c77d83b58975b0c7de6b2c72603e9b6af4d9d0375a",
+    "fragment_fit22.py": "74047ad19e5c30154b6adf5afe60c07790cb76329796351957832681ad8ffc84",
+    "fragment_net22.py": "231d2d82e183875af73d82fa3b5902a32f2718dfd7bbcfcf304da95c012698f2",
+    "ligand_graph22.py": "62bea44b5bd0a4fbe4c694b205061c6c4f8c2ffc33045e3209ce91ee2a4840e7",
+    "molecular_attribution22.py": "78575804f2e68e39ec39abe1f2435d51dba67fa9e256deb78903ea489588b87b",
+    "molecular_read22.py": "4cf6cc625c89d7ad12ee6bff95160d3d6393b119bdd4b8533804117659d80954",
+    "reversal22.py": "43cb4fd336397fec40f73dceb34a80b2046711bdeea7feec945b198389e4500d",
+    "surface22.py": "e3ff3957d4bb62116e1e77f70236870e5d4632d05cf69feca0b1aa907e0c79cf",
+    "survey_calendar22.py": "f03f5be7b4fa35781656c676c7932d0f94818184932c042c18229cd80beb1ae6"
+  },
+  "source": "fbb98f0560ec91f516fa19d7459625fcc968446cf7408c8fb46de03b5a9b6a8b"
+}

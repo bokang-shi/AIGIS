@@ -1,0 +1,17 @@
+method	chosen_c	leaders	ranks	changed_after_pruning
+report_relative	37791	2551	202953	0
+report_absolute	63697	3607	334927	0
+report_slack	52080	3130	275016	0
+paper_bound	46663	2462	234830	0
+report_mean	37305	2498	199340	0
+report_worst	36934	2549	196630	0
+both_slack	49722	2992	261403	0
+both_bound	45200	2297	226578	0
+pruned_report_relative	37779	2551	202914	28
+pruned_report_absolute	63625	3606	334557	72
+pruned_report_slack	52032	3130	274763	62
+pruned_paper_bound	46646	2462	234747	17
+pruned_report_mean	37265	2498	199124	66
+pruned_report_worst	36904	2549	196475	42
+pruned_both_slack	49678	2992	261161	56
+pruned_both_bound	45137	2297	226253	63

@@ -1,0 +1,77 @@
+{
+  "fixed": 21856,
+  "forecast_only": 3533,
+  "held_outcomes": false,
+  "issued": "26b459853e21605e3d522fe429febdb8307c06f16d1ff3d054a139fa3142563d",
+  "panel": 18323,
+  "policies": 896,
+  "positive": 14631,
+  "raw_receipt_sha256": "05284a76cf9f0595cd63f965f7b2ce2398ee521b973300d89316361b4320f02c",
+  "sealed": {
+    "anchor": {
+      "ind": [
+        0.7767804918641066,
+        13546,
+        1460,
+        19751,
+        7778,
+        0.867082329969084,
+        0.8603350962327626
+      ],
+      "joint": [
+        0.8220681329738607,
+        14546,
+        1647,
+        20430,
+        8227,
+        0.8949241625840942,
+        0.8940906839391295
+      ]
+    },
+    "forecast": {
+      "augmented": "a0c022e4e68df063f5b9c84bc660d5a4eb6762a337b5664ab5cf300b3433bf80",
+      "augmented.placement": "a9ac72b55725a0950c458499deebd7657e16ef454656b6c0730ce8383c5cb953",
+      "biology": "669ba561b173ab834666c309b1ef9ec6677ceea2fe44d70fd578a0a5b20f437c",
+      "direct": "0e1380737cfaf0fdab121ad352dbcc7aec8d87ee6390e4bc89a594336b1206da",
+      "full": "5b82debb5fbeb8c973c30f0c51c8628d8cc2cd9cbf3f124d2769f42b3e496839",
+      "full.placement": "bbad86a58616d1e59b624e26bfca3f293b4a592e17b94fa04ceb4b8f40d3a873",
+      "matched": "65949ac5b41933eac96acc8aace1f56dde0f82fd5a8f4a0e78c33c2486f08f23",
+      "panel": "658d202bacdeb60b85a09f827c4c96eb98a287c17e24f295a4e6ebe4c8eba16d",
+      "union": "ae829007d771d066d4bed8d58e54e6b959fe3ce3a7823b7b51c6d07178992182"
+    },
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inputs": [
+      "d140d67d46f4042eec5c113c751155cecd85c74993ec89d6e4975736846972de",
+      "34845527206269b4b2d7c821b20b15ca1a8f7e900c07fe64e9bba2cdc4b007d4"
+    ],
+    "labels": false,
+    "plan": "4021522967c7fa5ba0bb205370a2c82cfe941369e43ac1964da1dce353b9ae18"
+  },
+  "tables": {
+    "effects.tsv": {
+      "export": "a5146d44dd6713c2ae81644a916b899dd184733a14600b64d2667e50740b98ca",
+      "original": "a5146d44dd6713c2ae81644a916b899dd184733a14600b64d2667e50740b98ca",
+      "rows": 4480
+    },
+    "roles.tsv": {
+      "export": "01f4f380fbea49a98630e1fb845851de758bb510048c85caf8d5e29442e30983",
+      "original": "01f4f380fbea49a98630e1fb845851de758bb510048c85caf8d5e29442e30983",
+      "rows": 17920
+    },
+    "summary.tsv": {
+      "export": "4a44c842c47b1ea73f597887dd190d4ce8a346c556923de64c012cab22313fa6",
+      "original": "4a44c842c47b1ea73f597887dd190d4ce8a346c556923de64c012cab22313fa6",
+      "rows": 896
+    }
+  }
+}

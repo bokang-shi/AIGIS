@@ -1,0 +1,30 @@
+{
+  "code": {
+    "combined22.py": "94c329969dfc6a59b33361f40976104e2a0d9d198d8fd306fb5b6dd8f6392266",
+    "comparison22.py": "ed62846c872303c5a1a8de7bf392ca02b0ffdf08fcd5b73b4e17db4f71c2a662",
+    "credible22.py": "e059d5fb9a3092dae40c97f2473d6427e1f65e3f0fbec51cccf4faee1bc8ba7f",
+    "credible_read22.py": "3fa34a71e985d3f9fec4b82ce88580484d57ae4d9074ab4d5a64cf6116d61f14",
+    "crossed22.py": "a8f77d80b25c6224bb2cb11336bc4dae2b5e4bdfd2af5cd6fb166c0c2b16f686",
+    "response22.py": "f7b808d8483b73a1ac71110b706586e5b831071eb26246c5c50c50d686905567"
+  },
+  "issued": "e88d63fc52d348636deb87a5321d63751664ba71af3891cf319dab54eb20fdc7",
+  "raw_receipt_sha256": "974cb6a64d11ec59d897ca2b0b145db2ba79d98009f5b2163952f407b48f35c4",
+  "source": "jCredA",
+  "tables": {
+    "effects.tsv": {
+      "export": "7bbf6c145ec388d7009effe98496602b6a610f40fbc472df3724049edbddb724",
+      "original": "7bbf6c145ec388d7009effe98496602b6a610f40fbc472df3724049edbddb724",
+      "rows": 4655
+    },
+    "folds.tsv": {
+      "export": "ee771d6aec9e29bf0dcaf9cc14c6f48092b49644284ec910aa18a9b75ada6ae6",
+      "original": "ee771d6aec9e29bf0dcaf9cc14c6f48092b49644284ec910aa18a9b75ada6ae6",
+      "rows": 10640
+    },
+    "interaction.tsv": {
+      "export": "41a84e26916182dfcafcee7dbed87d1e38f28027a23208d7c4f42924076bc366",
+      "original": "41a84e26916182dfcafcee7dbed87d1e38f28027a23208d7c4f42924076bc366",
+      "rows": 2100
+    }
+  }
+}

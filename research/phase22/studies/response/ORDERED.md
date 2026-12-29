@@ -1,0 +1,7 @@
+# Does the new ordering objective transfer across seeds?
+
+One exploratory pass of the 18-epoch concentration learner favoured the high emphasis on opposing preferences in the drug-wise comparison. The useful signal came from the Ki margin, standardised within a molecule and combined with the historical choice score at 30% weight. This observation selected the intervention. Leave the seed 584311 out of this five-seed follow-up.
+
+Use seeds 430211, 503789, 747401, 791123 and 863617 for all arms, identical complete assay and molecular coordinates, 18 epochs, 10 threads, full receptor and assay outputs and the same retrieval-independent comparison. The primary response is the within-molecule standardised Ki margin with the existing 70/30 mixture. Examine the mixed-drug and IC50 panels first, then individual endpoints, within-receptor and reversal effects. Report variation across starts. Contrast the high emphasis on opposite selectivity with the lower historical setting at the same two percentage weights. Under high emphasis compare the original biological vectors with no biological vectors and reallocated vectors. Separately remove both percentage terms and separately shuffle reported fractions. Keep all measured concentrations, activity signs and masks fixed.
+
+These remain development experiments. Each condition uses historical data only during learning. Evaluate all eligible pairs after outputs are sealed. Do not interpret a head labelled Ki as a validated measurement of IC50.

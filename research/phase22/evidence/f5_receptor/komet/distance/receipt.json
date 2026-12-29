@@ -1,0 +1,30 @@
+{
+  "development_only": true,
+  "draws": 4096,
+  "exploratory": true,
+  "files": {
+    "accounting.tsv": {
+      "rows": 36,
+      "sha256": "49bd2c3c7926454939772c3372820d6818e944dd48c4fdba57cd7e2c9db934bf"
+    },
+    "effects.tsv": {
+      "rows": 90,
+      "sha256": "b959863b50c5b744515822230f6ac109d6b9e460cd58ba67a04c6c4ab51b9a9f"
+    },
+    "scores.tsv": {
+      "rows": 12,
+      "sha256": "a3026b327c58e83eba6ef062bff42d734b8080d7efe6ade1e9218cb44cbb67d8"
+    }
+  },
+  "inputs": {
+    "core": "893e4af0048a69c0ab224d7ac7db8f241340626a6bcda7d0ccb83dce00bc76f1",
+    "lock": "d01542623d1692bf11f2c1c4fdb348c8cf934f6bd6bafad14aa475abe39861be",
+    "review": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+    "scores": "0910e1303508a9342fea11170870cb68e6501cd97e669a2ed3ddb3572f9c9897",
+    "strata": "8d6a37a93e867f746ec7c412e8a301e407e425bd075a57bcce2a0fe81adc8be6",
+    "subgroups": "7888e572bb25c236cbe4c5595b255e9936fda6ce300c33ed6f59a36f9d0fc16d",
+    "summary": "8e8fbb2e3ae260ef47254b006835e49a3ecd82d4fc2994555c8f2f3304836714"
+  },
+  "seed": 972551,
+  "source": "20c1b3f2a8d5af83f68094ca2a090199ef632cf5087e0de63f996662c4ed2681"
+}

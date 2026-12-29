@@ -1,0 +1,202 @@
+{
+ "algorithm": "proposal-populations-singleton-v1",
+ "cpu_method": "cpu-scalar-view-support-v1",
+ "excludes": [
+  "held20",
+  "benchmark requests",
+  "historical ranks",
+  "development diagnostics"
+ ],
+ "exports": [
+  "check_encoder",
+  "check_smiles",
+  "bridge",
+  "Session",
+  "OPERATION",
+  "ALGORITHM",
+  "metadata"
+ ],
+ "independent": {
+  "raw_finish19.py": {
+   "bytes": 11245,
+   "sha256": "0426a28b3bc76e0301ca3421ff6b781aca77ce0191d5836c21e6f3ca8dfea3df",
+   "terminal_lfs": 1
+  },
+  "raw_packet19.py": {
+   "bytes": 4647,
+   "sha256": "abceca7d48c1aa3bfdca7f69ce37f060137eabd1ed3eb419a7e2108f604da40f",
+   "terminal_lfs": 1
+  },
+  "raw_rows19.py": {
+   "bytes": 3091,
+   "sha256": "4054a168a959dfc33644b28cad22f305f0ff58c318bd77af65bfd5f87017cec4",
+   "terminal_lfs": 1
+  }
+ },
+ "launch": [
+  "population_encode20.py",
+  "--config",
+  "CONFIG",
+  "--request",
+  "CANONICAL.smi",
+  "NEW_FOLDER",
+  "1",
+  "--launch"
+ ],
+ "line_endings": "LF, preserve terminal_lfs before hashing",
+ "native": {
+  "bounded20.py": {
+   "bytes": 4454,
+   "sha256": "0f4a2aad190a9051884db239b3d6ac398d2fe11501d02c572d44ecc765802a8d",
+   "terminal_lfs": 2
+  },
+  "contract20.py": {
+   "bytes": 7934,
+   "sha256": "fdc480cbdfe7b2737cdaa0b7d2564f5b4749e8309678abf96696c81f422a5d12",
+   "terminal_lfs": 2
+  },
+  "deterministic20.py": {
+   "bytes": 5259,
+   "sha256": "6e3b4d65b46248f56333f0af1fb4df2ba19c9389f6639cc65172bdd362a43e95",
+   "terminal_lfs": 2
+  },
+  "emit20.py": {
+   "bytes": 7124,
+   "sha256": "5bd6cc69a4f528b0ad8b665c5d312331329cc7710eb8815f86554876e4e572ab",
+   "terminal_lfs": 2
+  },
+  "encode20.py": {
+   "bytes": 8536,
+   "sha256": "ac129df18bf6f9e8f796ff35ededd2b9b42a2b08c0f9836dbe3933c3944209d8",
+   "terminal_lfs": 2
+  },
+  "history_encode20.py": {
+   "bytes": 8448,
+   "sha256": "ceaed411e9ebab283cce97be798fc8a0e15fe19c1fd7f78795c201844be04dd1",
+   "terminal_lfs": 2
+  },
+  "history_vectors20.py": {
+   "bytes": 5069,
+   "sha256": "4f914ad1e6a0bebd42682bd109949309112a9814666b733865b108794bc5cea7",
+   "terminal_lfs": 2
+  },
+  "panel_support20.py": {
+   "bytes": 3668,
+   "sha256": "8287f043529b85d4adabe8301c92f961da391983f1032f894eedc5886fe01d14",
+   "terminal_lfs": 1
+  },
+  "panel_tiles20.py": {
+   "bytes": 4324,
+   "sha256": "b6f9f7f69429559b5a302c378b2e98051a48102f93331a4f46ad0a10ef1899e9",
+   "terminal_lfs": 2
+  },
+  "population_encode20.py": {
+   "bytes": 8021,
+   "sha256": "635d89b37ded735571756435df5351a913b51bfe659768be92c25126f1f28c52",
+   "terminal_lfs": 1
+  },
+  "population_projected20.py": {
+   "bytes": 1585,
+   "sha256": "b4dda38c7296a2d29f3b53ce91a3f8599fbd3855b9b35e0a51d75998e8969755",
+   "terminal_lfs": 2
+  },
+  "population_service20.py": {
+   "bytes": 5027,
+   "sha256": "9763b3b729b2a3ea50e706027aab35868193f6da708c828f03f2a6b5f07f3b0f",
+   "terminal_lfs": 1
+  },
+  "projected_service20.py": {
+   "bytes": 1413,
+   "sha256": "89daf83b8803a2881a609faac1def9c927165a6323469e5593c40377ee9149be",
+   "terminal_lfs": 2
+  },
+  "resolved20.py": {
+   "bytes": 7373,
+   "sha256": "8458432470bfefdbd2cb223f206143856b8eb1c0ad2daa99f3b94e1d9b3abd92",
+   "terminal_lfs": 1
+  },
+  "role_stages20.py": {
+   "bytes": 6895,
+   "sha256": "e17e871123d02ae2069deeded051fc5cdbd571d645a6315bc2cf63177d27217a",
+   "terminal_lfs": 2
+  },
+  "serve20.py": {
+   "bytes": 12109,
+   "sha256": "0806494f924b41324cfb4426ed2c53dc614b9b75b73583c0e3517dfd1a286e8f",
+   "terminal_lfs": 2
+  },
+  "source_kernels20.py": {
+   "bytes": 3560,
+   "sha256": "51a29514f8b5b609f5d3e5225891df3f5ad6fd4fcb0f7a5c7db2bee934d06613",
+   "terminal_lfs": 1
+  },
+  "tanimoto20.py": {
+   "bytes": 831,
+   "sha256": "5d3aa6d2d1a8875c3e13c2b3fdae8b18103395cce78102c8399af2857b2bf854",
+   "terminal_lfs": 1
+  }
+ },
+ "notes": "Requires the immutable installed models, donor resources and Phase XIX service dependencies. No fitted parameters or request data included.",
+ "options": {
+  "fold": null,
+  "local_policy": "historical",
+  "mode": "frozen",
+  "threads": 12
+ },
+ "projected": "population_projected20",
+ "projected_exports": [
+  "CPU_METHOD"
+ ],
+ "ranking": {
+  "FOREST": "e9ed9c320cd21f457291e47365e4057b938479549a01bad8e7861147a262c61b",
+  "JOINT": "f8fa4b5adfd2444c",
+  "OPERATION": {
+   "balanced": "registered_dominance_admitted",
+   "recovery": "registered_dominance"
+  },
+  "SUPPORT": "0426a28b3bc76e0301ca3421ff6b781aca77ce0191d5836c21e6f3ca8dfea3df"
+ },
+ "required_external": {
+  "calibrated": {
+   "CASCADE": "1c69b3f77f3cc89de5f028a8edbca9fdb1ef6a5fe8ac5e769456ac8cdc59ce0e"
+  },
+  "contract": {
+   "BLOCKS": "4054a168a959dfc33644b28cad22f305f0ff58c318bd77af65bfd5f87017cec4",
+   "FILE": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+   "META": "25334fe963053674978c0d2c2dea5778d01bf364c7fb0cd0e509b3637d94e895",
+   "ORDER": "a2f237ef4159abd2904beaefac966c257dd161c9528797c083c22ebd2f765995",
+   "PRIOR_STAMP": "9b7afb204f8fbe698474ac3dc2f0ba8616674ebec8d789547d43656e37181d8d",
+   "SERIALIZER": "abceca7d48c1aa3bfdca7f69ce37f060137eabd1ed3eb419a7e2108f604da40f"
+  },
+  "graph": {
+   "ENGINE": "1b374a7aace6c1005eab62076dea96720a4a4277fe0a48ef82667c909fa277a0",
+   "SOURCE": "d3b81a47658d6be8909e82c543fd13b93db0fcd926615ff9bf452dd135eafc69"
+  },
+  "projections": {
+   "PINS": {
+    "anchored": "9fa6beee07ac846a39ec77b78c30724c876f5fe0bd6c1abd4bec3fc4a25140e4",
+    "competition": "5a9ed23bb43ff9a52d09fb4a3ab6d3ea5dc4399a3abffd2651e4c14363f16ef6",
+    "local": "cb766b01094ce00678a32ad696352b4da3e28b74d0079eb432dc951491026f3a",
+    "memory": "20e5b37ad617a2ce25399b08eb1115467f4d371bb6056c4243c5e9ecf72c4ec7",
+    "neighbours": "3143bb7e5b21853528f69041fcc546cf323bbde38365661cee6aacb338125929",
+    "studies": "813d07f7be08eec1d17fbbae0a216bd826a90233e92ef04c2b1de62e91ce0105"
+   }
+  },
+  "recipe": {
+   "ALGORITHM": "proposal-populations-singleton-v1",
+   "DETERMINISTIC": "6e3b4d65b46248f56333f0af1fb4df2ba19c9389f6639cc65172bdd362a43e95",
+   "ENCODER": "635d89b37ded735571756435df5351a913b51bfe659768be92c25126f1f28c52",
+   "GIB": 5.5,
+   "POPULATION": "expert448",
+   "RDKIT": "2024.03.4",
+   "STAGED": true
+  }
+ },
+ "scope": "frozen-only",
+ "session": [
+  "predict",
+  "joint",
+  "display"
+ ],
+ "standard": "population_service20"
+}

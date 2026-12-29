@@ -1,0 +1,29 @@
+{
+  "examples": {
+    "library": {
+      "issued": 6,
+      "method": "CLI",
+      "ranking_sha256": "05c3cae6006a5bd36b71ef6177c538396e1328ff68934f128c3e593b1782a076",
+      "receipt_sha256": "7342fb45de0f2c554438c303aad167f868dc8b5868bcd60b31454dfcaf7fba7d",
+      "source_wheel_sha256": "33a5d7d5cdbd9cdfdbd911e6a6d97bdd261df76c276c060484974c309b94e136",
+      "submitted": 6
+    },
+    "selective-response": {
+      "issued": 6,
+      "method": "CLI",
+      "ranking_sha256": "4ddac8d76f70275e15e4b6eeb7fac18b8b327391dd9c1d4531c34f3f7b16f756",
+      "receipt_sha256": "6fad771584935be98d348c673b0cba5ec54d0cd08578ee23f1d1ac64574755ff",
+      "source_wheel_sha256": "33a5d7d5cdbd9cdfdbd911e6a6d97bdd261df76c276c060484974c309b94e136",
+      "submitted": 6
+    },
+    "single": {
+      "issued": 1,
+      "method": "CLI",
+      "ranking_sha256": "b992fd57a57d369a37e09fb030b22aad6b3c6ebbb9b40e924c1e219835ac4214",
+      "receipt_sha256": "1f75db918b56f0f17e239dea9e53897c99b73361c98d1e09de9fbfefbc31a855",
+      "source_wheel_sha256": "33a5d7d5cdbd9cdfdbd911e6a6d97bdd261df76c276c060484974c309b94e136",
+      "submitted": 1
+    }
+  },
+  "schema": "aigis-example-proof-v1"
+}

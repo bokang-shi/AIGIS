@@ -1,0 +1,15 @@
+{
+  "entries": 1010712,
+  "prior": "b32de55e807b00669c1bffd6f344e847ff738b653cb72e8d757f0bb5d21e2a5f",
+  "rank_matches": 655230,
+  "reader": "25f159950b72534df593814239a0ee287359dbcdbc4cabe9d19e8ce7698122e9",
+  "release": "345865.pbs-8",
+  "scripts": {
+    "GATE.md": "9a03986f0c66bbba0e0dce4f986ce5abf9f48673ee05e4d62958b73f87321a51",
+    "attribution20.py": "229a149694bb1f7d22a834eb20ec9170be12dc72bd8d637ad168a62d7d6fd233",
+    "closest20.cpp": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+    "gate20.py": "c31e8f8927289f250ad5ca88ec97959f262eaa00723f8fd60e1e3c1032a5385f"
+  },
+  "signals": "9bfbc080f2749ea055f19f3f74501ae2a825e444a9c76e6b24504285d73e4816",
+  "study_checks": 33120
+}

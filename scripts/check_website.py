@@ -50,6 +50,15 @@ def main():
     data=json.loads((source/'demo/examples.json').read_text())
     assert len(data['examples'])==3
     assert all(p['synthetic'] for e in data['examples'] for p in e['predictions'].values())
+    try:
+        from scripts.build_website import examples
+    except ModuleNotFoundError:
+        from build_website import examples
+    if (SITE/'assets/rankings.json').read_text(encoding='utf-8') != examples():
+        errors.append('Published rankings differ from the verified examples.')
+    for name in range(1, 7):
+        if not (SITE/f'assets/example-{name:02d}.svg').is_file():
+            errors.append(f'Missing example structure {name}')
     if errors:raise SystemExit('\n'.join(errors))
     print(f'{len(pages)} HTML pages, links/anchors/assets and synthetic boundaries checked.')
 

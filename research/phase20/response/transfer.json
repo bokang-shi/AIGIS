@@ -1,0 +1,106 @@
+{
+  "axis": "327c963fae2e8dc18dd3e9f625370bc2786895050c3a2e5028a5d5c4c585cff8",
+  "backbones": [
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_731921/e6.pt",
+      "seed": 731921,
+      "sha256": "0bea268475cf71c36286b47849b70f45095c8675b620620d7406b0480612edbd"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_731921/e18.pt",
+      "seed": 731921,
+      "sha256": "f26a392e071177041080c9336cd750afd08a55543543f776d0fbc23d915d14f2"
+    },
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_832367/e6.pt",
+      "seed": 832367,
+      "sha256": "0842e29a0f07149b978d90938a8bc455278ae50bdc3dcea3d87a7be355a54677"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_832367/e18.pt",
+      "seed": 832367,
+      "sha256": "0fa3cb7aa3a970865f0b3572b1ed8470292072f57a201a41de2309bccbd1b2f2"
+    },
+    {
+      "bytes": 16399437,
+      "epoch": 6,
+      "name": "moleculeV_901213/e6.pt",
+      "seed": 901213,
+      "sha256": "013385ed50b8e5d13f6f3d541f0bc08f2e88b2e61dda661b1a0f64e2263b4790"
+    },
+    {
+      "bytes": 16399610,
+      "epoch": 18,
+      "name": "moleculeV_901213/e18.pt",
+      "seed": 901213,
+      "sha256": "24355ef5651bfe5dcfd3d41e272949a39626f6d777ecb715f38ce454b59ab76e"
+    }
+  ],
+  "base_index_sha256": "43de6c092ffb503a471157128df5e12c4c0627743de1d0a9f9e59ad177411b74",
+  "fitting": "bebc1861ed58928ea387a2dd473fb91fff8d1f13f04837c675968f7e70a65bc1",
+  "heads": [
+    {
+      "arm": "choice",
+      "bytes": 1029999,
+      "file": "choice_731921/head.pt",
+      "fit": "d20a63f23ddd120d33b54760c2b390ebdd63ea2249931c58f3800082735ae671",
+      "seed": 731921,
+      "sha256": "1b7c5868c96d8c6bde50d54d6d5c5e4f769a5277642316e2bd3b454ae465b51b"
+    },
+    {
+      "arm": "choice",
+      "bytes": 1029999,
+      "file": "choice_832367/head.pt",
+      "fit": "10a93c29615ac17db4de7073f6a2c001f66f6accca2be13c89b50a1766a00140",
+      "seed": 832367,
+      "sha256": "8091f1b85926da01189c2795722a6e5d142084df71f386011033e27ff763d146"
+    },
+    {
+      "arm": "choice",
+      "bytes": 1029999,
+      "file": "choice_901213/head.pt",
+      "fit": "5d20b11c6c827cd91fa74a150b2a555287fc6d3465a5c24839b3d611f17fe256",
+      "seed": 901213,
+      "sha256": "e06c959a231200c7403ddc5c2a6d33b9a67d5064472b991e3a4fe8a87960ba4c"
+    },
+    {
+      "arm": "paired",
+      "bytes": 1029999,
+      "file": "paired_731921/head.pt",
+      "fit": "09956fcae248b4b4ed69e356d0f67417cb014984f8d0df4295a225fed5fe2829",
+      "seed": 731921,
+      "sha256": "36ceb60ce2a43719e91034cd7aaa843e5f2e5109c8db392fc407a78cc9fc0c09"
+    },
+    {
+      "arm": "paired",
+      "bytes": 1029999,
+      "file": "paired_832367/head.pt",
+      "fit": "e87fb76de77e7bdd7efc8aa62931eed9c3b6118cdb80b0473fc7adbd3d717a84",
+      "seed": 832367,
+      "sha256": "6590d19b5f911d8b6b8d1760bf05e77abde2bc9a7e6c30c9c15e270ae62890e4"
+    },
+    {
+      "arm": "paired",
+      "bytes": 1029999,
+      "file": "paired_901213/head.pt",
+      "fit": "7581445015383293bafcf78a960f23b79502e610f149f49d5a75d7403da63af4",
+      "seed": 901213,
+      "sha256": "dee6da99e165edb51e58b9f6bf7d5ae1502f3ed14ab8ecbedbbd73258414c06b"
+    }
+  ],
+  "review": "6821bf3447c273dbdb31f376fcf9a041c60149781437168f2c56ae4a24a9c05f",
+  "seeds": [
+    731921,
+    832367,
+    901213
+  ],
+  "version": "response-transfer-20.1"
+}

@@ -1,0 +1,61 @@
+{
+  "balanced": "balance__native_new_sign__slots+integrated__combine",
+  "best": "observed__enter+integrated__combine",
+  "catalogue": 2637,
+  "earlier_rows": 3532,
+  "eligible": 2117,
+  "later_rows": 18324,
+  "method": "Independent Prediction",
+  "model_id_format": "later+earlier",
+  "positive": 18164,
+  "production": "adapt_views+original",
+  "queries": 21856,
+  "release": "research, saved out-of-fold decisions only",
+  "rows": [
+    {
+      "active": "19460",
+      "hit1": "0.7208214049768773",
+      "map10": "0.758003094720121",
+      "name": "balance__native_new_sign__slots+integrated__combine",
+      "recall10": "0.855136539761347",
+      "weak": "7529",
+      "weak1": "1516.0"
+    },
+    {
+      "active": "19466",
+      "hit1": "0.7208764589297512",
+      "map10": "0.7581214607187997",
+      "name": "balance__native_new_sign__tail+integrated__combine",
+      "recall10": "0.8553475799140301",
+      "weak": "7584",
+      "weak1": "1516.0"
+    },
+    {
+      "active": "19476",
+      "hit1": "0.7207663510240035",
+      "map10": "0.7577923104863855",
+      "name": "observed__enter+original",
+      "recall10": "0.8556659752748169",
+      "weak": "7802",
+      "weak1": "1516.0"
+    },
+    {
+      "active": "19495",
+      "hit1": "0.7208764589297512",
+      "map10": "0.7582914357930497",
+      "name": "observed__enter+integrated__combine",
+      "recall10": "0.8562862498105286",
+      "weak": "7819",
+      "weak1": "1516.0"
+    },
+    {
+      "active": "19363",
+      "hit1": "0.7130587976216692",
+      "map10": "0.7519254371031532",
+      "name": "adapt_views+original",
+      "recall10": "0.8512075226579191",
+      "weak": "7723",
+      "weak1": "1511.0"
+    }
+  ]
+}

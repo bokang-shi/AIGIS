@@ -1,0 +1,13 @@
+subset	cluster	method	groups	win_min	win_max	maximum_loss	maximum_tie	all_55	at_least_one_loss	tie_only	unchanged_direction
+screened	document	paper_top	2018	54	55	1	0	2016	2	0	2016
+screened	document	paper_unanimity	2018	53	55	1	1	2014	3	1	2014
+screened	document	pruned_paper_bound	2018	53	55	2	1	2011	4	3	2011
+screened	document	pruned_report_slack	2018	53	55	2	1	1995	17	6	1995
+screened	document	top	2018	54	55	1	0	2016	2	0	2016
+screened	document	uncertain	2018	53	55	2	0	3	2015	0	2013
+screened	scaffold	paper_top	19671	54	55	1	0	19670	1	0	19670
+screened	scaffold	paper_unanimity	19671	54	55	1	0	19668	3	0	19668
+screened	scaffold	pruned_paper_bound	19671	53	55	2	1	19663	3	5	19663
+screened	scaffold	pruned_report_slack	19671	53	55	2	1	19655	11	5	19655
+screened	scaffold	top	19671	54	55	1	0	19669	2	0	19669
+screened	scaffold	uncertain	19671	52	54	2	1	0	19671	0	19669

@@ -1,0 +1,60 @@
+{
+  "axis": 2117,
+  "baseline": "protein",
+  "clearance": "external raw and neutral alias screening",
+  "locations": {
+    "coefficients": "nErrLearnB/60be837052c48b78/345966.pbs-8/coefficients",
+    "frequency": "nTailFit/ff4eb520ecda8b03/345771.pbs-8/deployment",
+    "models": "nErrFit/2557f795877c8c4c/345999.pbs-8/deployment"
+  },
+  "locations_relative_to": "results/native",
+  "mode": "mean",
+  "molecular_backend": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+  "public_data": false,
+  "scope": "Additional chemistry scorer on top of the pinned molecular posterior",
+  "signature": "d40ea30bf78bcd93a96547aa787abb0e4c002ffc01c8372f81658434b59c8a39",
+  "source_lf": {
+    "error_fields20.py": "39e8bc068bf6854bd32df8b4d9a607b03e60a237b47228f0e6e92e86d8ba3522",
+    "error_live20.py": "bd1534194e3c9601bc5bb1f5f956db47e24871247426c07c43f1cc1c460fe972",
+    "error_panel20.py": "aa40ca35746da8aeb75259d33e98aba92a208a58f1e908cc73a9748c1faa6124",
+    "error_scalar20.py": "fa83491965be0e3f995e8228950dcdce749bc96e3919daabc5a93de9e336d67d",
+    "posterior_one20.py": "4c861de85f2825ff761b5e15d5c080ae88a4853b098947d3a7a2e0c1ac0ef78b",
+    "tail_score20.py": "526b85ba38eda6402cdd3f699122de2d0bf48db81d260a668919319dc76467f4"
+  },
+  "source_release": "425a9cfa22f5d25c",
+  "version": 1,
+  "weights": {
+    "coefficients": {
+      "chemistry0.npz": "31e830bfd3f22cdf86799948dea966b5e41e93ae6efe77ebcb4530ba93f1b725",
+      "chemistry1.npz": "564092995b5a79f8ba8a3d587f7efc9e7838d9f2f0a02b0ce857aaddf1237c17",
+      "chemistry2.npz": "48e18a35e583b1120f0c459d76ecf7098414c3df7c2a367f87b3dfe65579bfce",
+      "chemistry3.npz": "562dbafbb97dd586eda42975e0b5d58e3ef1a5fbde2cd1f08812fe0bc9f99577"
+    },
+    "frequency": {
+      "group0/frequency.npz": "84e967118d3ed71c8adf4726adc501367c88b992e1e4bf9eea8f4aeb47275d85",
+      "group1/frequency.npz": "42af3da79b71b61f72795475194cacc310ac27b9a64f310f29c4419c8ec3e763",
+      "group2/frequency.npz": "a924bbe11db7ad19b5c77aa0c8648c35fe44b56d2f0348e9e70eea68101f16f7",
+      "group3/frequency.npz": "a406426d6523c0434bea44a46e3800927c9501f7517d98c967963ef1c215825f",
+      "manifest.json": "0dc86adb0dcb26bb3340ea3c2ca7bdac29e0e238993bef03c75cbcb3b637707f"
+    },
+    "models": {
+      "group0/assigned.txt": "b075e089d331a50fa0e5d8b2a49fe38a02b74cd2cdc123d16d0151107436e00b",
+      "group0/count.txt": "4897e695e593fcccf4c4bc10cfaf6fd0266141a899c83183f5c19c8908fbd8cf",
+      "group0/rate.txt": "0c7eb8317a618d6957b9ffbcd2c034fab3fb01e9ce6771d76d1eb59508d426be",
+      "group0/rotated.txt": "394bbe0b02f8b047bb25f34cc47bdfc4670d4baa07600bfde5c59a83d9fa498e",
+      "group1/assigned.txt": "c154a37f7a557863cd864db07043b06e42b523c5200d74a706030e3415311414",
+      "group1/count.txt": "ff7bdab496a5d843bb6f92226d9a2b197916f1f9d25d432b9a6cbe7b7579ccc2",
+      "group1/rate.txt": "49cc95f670b31417b58b4cbab0f79e823e3f69337b64f2be5cffdb78fc57c0db",
+      "group1/rotated.txt": "838a8a3c50ea46be80e449a3c5d5b24deb49f266ffb6b37f3ec2388cfb6dbf41",
+      "group2/assigned.txt": "e6c56ab85b1d5b961f21daa4788204dda4f564befdd79154ae6e910744df6170",
+      "group2/count.txt": "ac3fc147b70709e44ea6f2f58e9b08a4a98890f64aa0c9e0c7e996e42fc7e5a1",
+      "group2/rate.txt": "4517f4e121cc7278345c27f2f5d2ce8b13529174231df04e0bff64040b639600",
+      "group2/rotated.txt": "b7de171c0ae390d3667dc0589e6352eb47d3a5e66e8012a4af91d976f7c46e02",
+      "group3/assigned.txt": "c9d2ec20bfbe172b1bdb732b36af45000ceee07e8c2440448da3ec9be79b31f4",
+      "group3/count.txt": "f44208b87442b9d96876682b5214790852ca7322c18515ee44f3288677778ccf",
+      "group3/rate.txt": "235f409b8e10bf8ac6604cd1a7487c98dd666c46493661f2607203b3a329ea18",
+      "group3/rotated.txt": "75f8646a8e289055d34e5f5a97ef7815890fdc75afc3e585ff5181f72ceba206",
+      "manifest.json": "d40ea30bf78bcd93a96547aa787abb0e4c002ffc01c8372f81658434b59c8a39"
+    }
+  }
+}

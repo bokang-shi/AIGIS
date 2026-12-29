@@ -1,0 +1,1604 @@
+{
+  "code": "3d3a35bcb4bf86786c7ae29ba580f842b32bda466b6b910b3979ce615489cbe1",
+  "issued": "f4427132cebac7ba4a452b9cb7a9e5a85ac67687e041a0601af56efd087d6c36",
+  "methods": 42,
+  "observations": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "plan": "5aaae88835e637d2496368ecafc1e19b2611481a62909a7280fd68d110b541b8",
+  "positive": 30451,
+  "raw_receipt_sha256": "40a55c8eb8bba980289a605bd47b811abfa9f0ea069e588e583c608360b6d8c1",
+  "sealed": {
+    "history": "ffab66c289308537d82bdf9578f7ca153e206de4630752c77e9b47db095f8ff5",
+    "inputs": {
+      "2022": {
+        "keys": [
+          "rank_active",
+          "rank_rare",
+          "rank_weak",
+          "receptor_active",
+          "receptor_rare",
+          "receptor_weak",
+          "signal_active",
+          "signal_rare",
+          "signal_weak",
+          "all_active",
+          "all_rare",
+          "all_weak",
+          "moved_active",
+          "moved_rare",
+          "moved_weak"
+        ],
+        "sample": [
+          {
+            "active": 152,
+            "cells": 55009,
+            "chemical_intersection": 0,
+            "compounds": 20849,
+            "observations": 191,
+            "receptor_intersection": 0,
+            "receptors": 62,
+            "removed_groups": 0,
+            "signed": "5783b4e4fbb8128b9923354d985bc02034a21712da8dae37ae61bff2cf1e9c27",
+            "weak": 39,
+            "year": 2021
+          }
+        ],
+        "signature": "f220844e671585362648e048953a2e5cdd17f10b51f969ce3a58997549609070"
+      },
+      "2023": {
+        "keys": [
+          "rank_active",
+          "rank_rare",
+          "rank_weak",
+          "receptor_active",
+          "receptor_rare",
+          "receptor_weak",
+          "signal_active",
+          "signal_rare",
+          "signal_weak",
+          "all_active",
+          "all_rare",
+          "all_weak",
+          "moved_active",
+          "moved_rare",
+          "moved_weak"
+        ],
+        "sample": [
+          {
+            "active": 152,
+            "cells": 72296,
+            "chemical_intersection": 0,
+            "compounds": 21366,
+            "observations": 191,
+            "receptor_intersection": 0,
+            "receptors": 97,
+            "removed_groups": 0,
+            "signed": "dd67dcd329a86c722e25cff1f3fb3e06a6ebeda41afa89501cd9cb2c849a01ca",
+            "weak": 39,
+            "year": 2021
+          },
+          {
+            "active": 239,
+            "cells": 12256,
+            "chemical_intersection": 0,
+            "compounds": 9357,
+            "observations": 269,
+            "receptor_intersection": 0,
+            "receptors": 33,
+            "removed_groups": 0,
+            "signed": "c29e1037bd0e7856f34f6a12d23556408372c7563f9b5e050fd185db093cfba5",
+            "weak": 30,
+            "year": 2022
+          }
+        ],
+        "signature": "7cedede3726b55c613edeb31e72af61e1b344b9b10af55e13ae005121cf2767e"
+      }
+    },
+    "labels": false,
+    "languages": [
+      "prior",
+      "annual",
+      "mutual",
+      "vote",
+      "mutual_vote",
+      "support",
+      "unusual",
+      "tail",
+      "excess",
+      "rarity",
+      "concordance",
+      "correction",
+      "rank_direct",
+      "rank_balanced",
+      "rank_light",
+      "rank_broad",
+      "rank_primary",
+      "rank_signed",
+      "receptor_direct",
+      "receptor_balanced",
+      "receptor_light",
+      "receptor_broad",
+      "receptor_primary",
+      "receptor_signed",
+      "signal_direct",
+      "signal_balanced",
+      "signal_light",
+      "signal_broad",
+      "signal_primary",
+      "signal_signed",
+      "all_direct",
+      "all_balanced",
+      "all_light",
+      "all_broad",
+      "all_primary",
+      "all_signed",
+      "moved_direct",
+      "moved_balanced",
+      "moved_light",
+      "moved_broad",
+      "moved_primary",
+      "moved_signed"
+    ],
+    "plan": "5aaae88835e637d2496368ecafc1e19b2611481a62909a7280fd68d110b541b8",
+    "records": {
+      "2022": {
+        "all_balanced": {
+          "choice": {
+            "biology_100": "22240e56f48fec84b8fe409041911836ff433d6a1bb63f0086c7fd770a937236",
+            "biology_1000": "666c1fb0d3f27d9b6e9d52ee6d5580401329f696d2c2c575f1a6d67336004ca4",
+            "biology_3500": "25b35f669d044e10eb6e85964ee9e39cdfebc85064a29267f9946e3bf6d3927b",
+            "biology_500": "3c0e85cbe33916fe827e8fb0e1b4568c9ff2b59287f0625fd2309529c78d9bea",
+            "confidence_100": "d01c0fa31c851d269e2f57b5b1c6a638a42be8c9a025dbd21295463999c0ab7b",
+            "confidence_1000": "3b97e235f0450afc5dfd8eade06492b4c80591a2c1d645e7d1795462093ea80b",
+            "confidence_3500": "8948aa0d8c9d28a9a71d6aa494834fad29ad6928e97341c208a56d4c8cae162f",
+            "confidence_500": "bda437b70b9f73b8d5184751f695383b6b079d07423c5526ef9c90eceb6dcc9e",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "3a8675c65991dfee6b8d8c184a609b4e44f7af5848b66aa0250e3e5135477abc"
+        },
+        "all_broad": {
+          "choice": {
+            "biology_100": "1c193125414f3e77658cba4ebfc201d41dfa19ba27129bdf82cd76b27813a9bf",
+            "biology_1000": "2cfee1c31a0890adf7b2ebf44574f579043b85d4127db118dc037daed19c7ce1",
+            "biology_3500": "165a5819a27fa887f269674d97a6c4d8eee47636365911d991e5c23408ae6698",
+            "biology_500": "e5a19e498695ed8ee6d6d19c0932c157840287b2cfa595c06325fbd4e05dfecb",
+            "confidence_100": "0cea45b7adbe02d3722d090456d767d158067447cb548e54906ddaebaa2f8240",
+            "confidence_1000": "11e6dcf89f0f50decfc0e97213ad41218e85b29f02fd1436b1544d4f5e7cd901",
+            "confidence_3500": "3531e9062f90f7a1e5ed52b77303ad3761a6511e7dfff467115b0ba78f33334a",
+            "confidence_500": "47831e022559ab694f4be4957952cbd6af960689aed0cafff126c5b92f9d850f",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "2db3e651a67fb468f364c29c2dffaa307785e10a769435f62cb791b8106cf9a2"
+        },
+        "all_direct": {
+          "choice": {
+            "biology_100": "4059119f993587626dd98d204f4ac0a94b07a5afc492b3ce655496082caeefeb",
+            "biology_1000": "42dcb5fd85fbf76c505dcaa53035f86ece7384efe300091c5e38c76d648ccfdc",
+            "biology_3500": "3f5e731c93373d014e030fc9b1d28307353e160f93ae3b8d8a86797890a93c54",
+            "biology_500": "07a1020eb78ce946e1bda985deb9a16eb19467ebb58ee67f9b98e660ef7553db",
+            "confidence_100": "d1673891d13abd026f95fa73da447d6b16b6118780df38b1a7edd47d8fc26252",
+            "confidence_1000": "430d1d44237ff85b420b30315c5a2ff34571286d2a743b16f82370d6b689aeeb",
+            "confidence_3500": "d85873542db4b5123a9b36111f5630f2c4c6565304b428edd11cbfa5731d208d",
+            "confidence_500": "9112573ae5c4d425385071bb8861d6dc92a0cc2c4fffa3efb3c8f319e474f50c",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "31f72decf7a375dd4f6b901364adf33c639a0287065792b244f85933a6e5ea14"
+        },
+        "all_light": {
+          "choice": {
+            "biology_100": "769231fbaa743260c9d98c51ff72fc6c141179bad4af3969b99fa5bc8b1c9b1a",
+            "biology_1000": "624363dde365624d4779285e8c647323282c0b1df279e015092e664e958baecc",
+            "biology_3500": "24115e65b26ef0454e3b4a2a226e9a69d96fd38ecb13b3a8dc69bc7c95562485",
+            "biology_500": "9d3954d067fb1d2010cc479a485bb6c8000d8ae330f19fe3e24dcaca9603d294",
+            "confidence_100": "92b70857936b7e3d4bfdb9946f1f497b524b5a4a19c6c7acfb19dea46aee1755",
+            "confidence_1000": "b3a4b6b14131ed2b2979fa741b6e09f02827c4e04c5dfbc5e2156872bce8b7ef",
+            "confidence_3500": "41612b3bccfceeb313de59e0e90015803c2980097963c5995cbf562d86340f7a",
+            "confidence_500": "8dc6048c8cd9bd3414408ace7eb9c869088b793787349c42ff96d966f4b1c62f",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "8f8a4d056f9db91066cc0e069fb55cba1260e44b138aa64e8094f4dde2242fb6"
+        },
+        "all_primary": {
+          "choice": {
+            "biology_100": "42b3963978af9039945f83b58ceb700093a4d49afb9ce8e52554f72d35c31b39",
+            "biology_1000": "172cb284a77e674d00a803e8ed19a9c9aacaa18bce3ca9f991d10e2043033c48",
+            "biology_3500": "b2980792536726c04db4ca7ddc49ea8badd06709636ed7480594ab0d8320fee9",
+            "biology_500": "c3180c3a0d72150631c73b7ed0c8718d1d7a6bd04738c5b9e1ed9f10a9188419",
+            "confidence_100": "f22a29f71afcc68dc24477955bb5895019a5f6891ab4145c03ee6b8c7d0e997b",
+            "confidence_1000": "1b2a7ec8338ab0cdb7bc4311c5863bab7aa6c5ed7335277991aa9a982f8d306e",
+            "confidence_3500": "851d17562b505dbdd00178d22a4e43d00b34552aef4f26a34b2662a810a0c17d",
+            "confidence_500": "15ffbb7e319628e00768178d8090881ca1fb97fef03bb42b1e65d648416b15b7",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "7b68f4df213d1228be1f873f6411b45ff4e8801621f5d05b33c75bfc4442cea7"
+        },
+        "all_signed": {
+          "choice": {
+            "biology_100": "89e53b6937e0f52dc28ed3c407b42f4586bfc3c75cb8983e0b8c05658491c7f2",
+            "biology_1000": "49fa3ddbe4380d9634d396d9ca1fdb5155b51238356832a1b26667aaaae5e823",
+            "biology_3500": "90b15b53f6f8cbc50f04cac7a1bf0032913ced1ea1ccf4d8af094538e9267744",
+            "biology_500": "dfd39530e4dd327a4eb765ba43395c723ce33d47b139e9742e4bdb9bf307ca64",
+            "confidence_100": "7cc32888809f50501ad90fc7e62850b88a9fcd3f8fa8d976e351d4014720da33",
+            "confidence_1000": "95a0cfb3214a5de9f197496ae490a526a6339fb8baab04e46c646c215b1fd93f",
+            "confidence_3500": "646ee0a933ae043e7c5f07639d1a9b12bfc16046e2fcea90bced7eba04e20bc8",
+            "confidence_500": "cdb8eda13bb5e2276bac0b310101f041f509655b1f6be89fc934f746aa8ee263",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "a7e25c37a6c90f5d233e5dcf1999f1c408a5db7f9dea9a1ccef36c888273eaf8"
+        },
+        "annual": {
+          "choice": {
+            "biology_100": "941b86458788c240609174158de388373fb089319e2cd4356790f38a1b5a0061",
+            "biology_1000": "b217978d471c2b8caf2fb4b6e72f3e27e7632df421dc0ab29a8587f65194d400",
+            "biology_3500": "f8872c9600acf2192aa1fe69b446bc12317571cf7cdb29c5fbdbd5f041f764d1",
+            "biology_500": "c46e3bafbf9b2f51e098d2c4f399e5cd9efaab48178cccac79f6fdbc9156946d",
+            "confidence_100": "252f9cb0391aa5f0c8e980ee95f5cb89fbc3da72dc43fdfcbd292ca722dfc842",
+            "confidence_1000": "cfccdef291b06341c8ed5c35c7661ef553efe15e287de986c58610ebc79dc93c",
+            "confidence_3500": "fffb7967ea49706a36e41aafb99ee485e6278c556b99483c2cc599e65bdb1fee",
+            "confidence_500": "c6c3489649817adae690a06f5806d1672c9ee8a63a203834bcc7641c136e175d",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "0b3090fadf75d993738c6458630c8e6bb2eeca93e84eb164baa0a5d098e9961f"
+        },
+        "concordance": {
+          "choice": {
+            "biology_100": "e10baa58fc61cf87ed11133ffa6d0790eb88db93e77b8a2015276097cc3be11e",
+            "biology_1000": "7240bae912c9f4709fb262027baf47bb5fd2e355a9b1afe34d28a58a97c6e41a",
+            "biology_3500": "68ac9d10636130a0285547ddc248d6de3fb542d70bec02a31baa2ee2f8ffa853",
+            "biology_500": "2bca2982b9c6707e9dd98f40ed8f8dc260b4d22ca0d440c19bda82b23a675241",
+            "confidence_100": "f447a1add413c52a84eb4502cbd5962acd9fd7613b3b83bb2fecc6adae360761",
+            "confidence_1000": "ccc9b6e497a957f7235a555b2b7cb4b0b1df9267bca1f6d5bcee6223ceb7d255",
+            "confidence_3500": "09527de2c86f1ec35ea499884c1ba1778fba40045b7a7ce9632d1082fd77e7ec",
+            "confidence_500": "815158644a53fb729e5b642917b789432ad40c42174846f7650413044b40083e",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "3b8ca1d83bd908946cc7a483dc2610f7dd0fe950cc263a376e6ee7e72e49f802"
+        },
+        "correction": {
+          "choice": {
+            "biology_100": "f3bcd82652f047f444ab8d78c8eb7c3d7ba61934545b1e12c8906996678a021c",
+            "biology_1000": "8557102226a0d69ac6be4c3f470e7b552547587fde193032bd8fcb6a5d4ceb1d",
+            "biology_3500": "6a2eecef473fe42e37b5633686ff6cf0413ee41d2dd1d0caadc1b4df01d00233",
+            "biology_500": "30873ee9b04e7b9076a07b3c775c8b5c30b7025fb4320f447e8a6bb0348e9332",
+            "confidence_100": "9b1b51f0b32321684b80aecaadf525724767d33731a7338d81e05d89b5c901cf",
+            "confidence_1000": "90ecb1a8d7375ae446e24345b1691bb3278bad177312b3a0c9c586500a7dabfc",
+            "confidence_3500": "6d4866caae5084ee71dbdd471f6450b4787474d1eee36dd533f0822e1a285843",
+            "confidence_500": "1c4577a20e86327f08425ec7e4072e41584cdca33a8ffa5dd6f320c7c066319d",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "956573775fff781bc2da00ee57a06f48b8e112722db40b9bffa611a16502da1b"
+        },
+        "excess": {
+          "choice": {
+            "biology_100": "ed08ce07498a7cdc00b82c11ea47369c9fa556d558f25d91cb7fd8e66f71237d",
+            "biology_1000": "f1c154a59cfff774bbad1fe1ef19938b2f3d3cc3b69620bb0701a3a40bb4ff28",
+            "biology_3500": "496c17d99ed1c3317ac9ba70326b55ac9a4f6dbac911d6c601446e1ee83e58e2",
+            "biology_500": "857f7d8ec20f12d6d19b8cc43b1c4108c52230b1fa6874b98a24a5d33330f84f",
+            "confidence_100": "bb2cae9c47d9c9f8b5530f1ee5c5cc5080512e4f5a8ced2ff755dfacf10ac276",
+            "confidence_1000": "620608f90dce54ff76b77817687ff40cbbd893d68a7273ff9b3dc33bd9ac7aee",
+            "confidence_3500": "3294755369862b85cabf7288f3c95279606d2e1170f48d25f06c5ed94f0e7f2d",
+            "confidence_500": "8c07d8314adb8d19675d02aedae77746c4fc3b795dd0aed27b64536e84c2a02a",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "d6822f11755596c32b529974f87dab9ace2641c0a4e35fc43d5952bb0f91fafc"
+        },
+        "moved_balanced": {
+          "choice": {
+            "biology_100": "f1c5de2718c1084af098a20c3271c9b02e04a198ff87a087b5ab2c857d01ff87",
+            "biology_1000": "043d1f0b3b3715ff954cf59b0260e75000e844b317030da830cd0c9003545ff4",
+            "biology_3500": "bf5d6c2a316b1f1750e3c94d568187d5514ca9e61e5a02babbb20f71e3fd8357",
+            "biology_500": "01490e59d4cd52b2e0b3eee3a13baaa7e37d325e46bb4142839636e59dba75d3",
+            "confidence_100": "1ff7de7085807aad7a0886766909220189878864358ed43e042ef187f60cda54",
+            "confidence_1000": "d063d9858078aef0865dcfffacd064ce3b252e28cb92b88150384ba0b4a0738d",
+            "confidence_3500": "0acfde8405b77d96e6c5fb333fea828a045c4089d72448a4649e12a412112f1a",
+            "confidence_500": "f264be43f3979484c90153c753d7d239f723c83db17e9310d30f9b54aeb9a4e4",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "6c95d7c1734c54807333e00c1be3b8f2246b509d0971834a4dd2c5ece06f8704"
+        },
+        "moved_broad": {
+          "choice": {
+            "biology_100": "e0515716202e74915305153422c1f120d46084773cc4a69a13bdcf6fd60fb4dc",
+            "biology_1000": "8f01b985d14bbacd4e16222ad631448cb04e82edf830233b33bba2ee48dc8fa3",
+            "biology_3500": "0929f7f27997287c78f4e615ff99c940988d037efb5d19c8b887d2d54fd051d0",
+            "biology_500": "607a3259dc0fed1d1978cec9c2fd83ec1a986dd90caf72b3ef0e5194777e5b19",
+            "confidence_100": "b16f22aaeac8d4691fd87c5b028db30079c12f6f70315d92626b95318fc2159c",
+            "confidence_1000": "17c2792b244ceebbb902397249e2f6d4b09239959bc5c4ddf0e679b9b3b45580",
+            "confidence_3500": "50c9a87238c9747e46d91a7c34dbd01fe72aa96c3acfa531a1de77782c47cd69",
+            "confidence_500": "bbaae10f1ad50f7e4f79a4454618defb564dd96827ebd0ed67873721a7d6bda9",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "682c79e0c1fc3eb58bfb16f10628d19baf5b2bd9c3fb0271e4fb8a2bdfd2e822"
+        },
+        "moved_direct": {
+          "choice": {
+            "biology_100": "7a06cdca8a4012c68f4b468ab25eb9cb24e924bf7500f9ddc6cd48dc68a1f5dd",
+            "biology_1000": "f74560149563dca1e2f6e925723057b3f5b64a7b8ad3be124fdb6ce076e03c0e",
+            "biology_3500": "80350cb5bbf704c93ede9bae877e628102ad33c4660293ffa4707fa99ae6df74",
+            "biology_500": "9ceabacdca67bdbf1e5e21fb35e7cdad689dccdfff95df14c878184f682716ff",
+            "confidence_100": "1fd03088dbc8dceb4207cbed1def60afce6b38309fbd3afe12b894352baab182",
+            "confidence_1000": "9f770ca891d52b59d6cf6194fb0ede8ee918d6ca5712cce44a25d90c8cfd8778",
+            "confidence_3500": "690ecda256e0131403856cf64c2a53e9159930ba8a594752a9fc7afe281878ac",
+            "confidence_500": "1ee59148ed9cf13279b9cda0240823fd03dcc92bcd773d58931c7624947c30aa",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "9ad3bea753629378205d8c6a6840fc49093c96d755870cf697d41f97236c4efa"
+        },
+        "moved_light": {
+          "choice": {
+            "biology_100": "27a37cf997c9d9af7bc6f239c9ffe9db6daa4e9b5663163eeee64d9ff085e3bb",
+            "biology_1000": "57ff1035966016d6c2ffb58261855753fae50b8442cf086cd2d05c7aab240fdd",
+            "biology_3500": "f0a564f20a390854b16126acb176b4b85d4d2c9ed86f121d36ea1236ee97af78",
+            "biology_500": "041eff7ef3372fc614fba9bdba9b79ec50fdf3a8a305cc55553e267f01a75bec",
+            "confidence_100": "e359fba5bbffbd59673c2a425c6fc5917e6cf6ec3e28a0e61b0853ee4dc817f9",
+            "confidence_1000": "565dc8ceeb28dcd2f215953cd3dda232609c5fb574eaee1198346c5fbdbd55c8",
+            "confidence_3500": "5ab656f60729b33b1b01b555422038bc77f36e8a484807596df936f77e7e712d",
+            "confidence_500": "6e87d2cbd79f9a0841cd921c7f235ec80b4a813d3767c953472062cbad23955a",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "7554c2a626cdcddecd3554c8501e1a0e91bc401f723e740cf5c905f0d8515e2b"
+        },
+        "moved_primary": {
+          "choice": {
+            "biology_100": "bade03f60ae510c8625547d93affb3275ed9f3e8e54b11bdf86b7097882c86af",
+            "biology_1000": "c8b6f3be925e6a307fe16af7b1e1b0ff524ae0dbfde72f23bf6c9bcf9f2e2287",
+            "biology_3500": "4a8b2805b28b18a49b33633abfae6103e90fd47803e4f7d55408e57bcd2dd5ce",
+            "biology_500": "6d3d7ff3f51ef4845a429754d7cff16272c20bf389efb4cf84dcbc024b63ef12",
+            "confidence_100": "54e7cc96153edeb0afced991a181790baeb97c71ad00e1067d3b25ef1d47e62d",
+            "confidence_1000": "7a07346b7db3ed4f5c657a8f5fa96c0ac671fadd58ecddfebda3fc8426e8d877",
+            "confidence_3500": "0a61a1d6eab48e4f438a7c2ea59d186e9ab4defe96471d16f2153f2e3d5b49cb",
+            "confidence_500": "d5368a9d9c22f6dbca21736ceb8dd2f2c57398b280b7ae05593c796da304566f",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "709e4a61bfaa4b3907bbc3453a343f1958b49c6af3bec92aad2271a23b3acd4c"
+        },
+        "moved_signed": {
+          "choice": {
+            "biology_100": "4be7aebcaafd958af3b8f06a09f4f349373146a0bf0692a02cd8559a7a008d08",
+            "biology_1000": "e5de7145bffccdb18db4fe744d2917c8d86b978ccdb14b1166bb58a376f0e015",
+            "biology_3500": "4f924dba91b37b7172e26392f36128724d4e4d79d42a7905448c8a3363e52a7b",
+            "biology_500": "569ec57b78cd074d9b5aa4f023fb77cd4d6978a2b801909b22360c5154b5bacb",
+            "confidence_100": "c2adf82bb3ae5c9f7fec4c0ed4947797e4e7954facc3e08374c65685d53f56b7",
+            "confidence_1000": "069240a8ac8c10f03e1c68125cd413fb5d9b25c7cca985f5455a2414c40c08d3",
+            "confidence_3500": "b6f4bc5aafdd488c34a2b50f0f84af1381e37975c54d5fe0fcd23188a96bbdb3",
+            "confidence_500": "fee1812872e0b138192840c199a30116a5ab29f6e7df5c33835f02133e35c151",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "3436941bdad5cd2ae6c05ba5c777b9e35002ba399e717bdfc6dd1e6b7af75106"
+        },
+        "mutual": {
+          "choice": {
+            "biology_100": "941b86458788c240609174158de388373fb089319e2cd4356790f38a1b5a0061",
+            "biology_1000": "b4678b1209964abba7d95c23da4fdc93b5115124115276eb81c8638e26a96ba3",
+            "biology_3500": "b5f27d7314918408f667f0874c6bd0f33a77f8e80da80c6254ff02fdc7e37385",
+            "biology_500": "c46e3bafbf9b2f51e098d2c4f399e5cd9efaab48178cccac79f6fdbc9156946d",
+            "confidence_100": "252f9cb0391aa5f0c8e980ee95f5cb89fbc3da72dc43fdfcbd292ca722dfc842",
+            "confidence_1000": "9dad3fdcb2d5a9f82fd0c42df003a1edd220986cf8f95e8a714a8c6c3179c921",
+            "confidence_3500": "e7038ab8745bba86cded8061c84724ec82c6bb23078dee7ce32eb1b59af9f4f4",
+            "confidence_500": "b12de896063006e137bdd6097d92c6f7a6f1fcafdfe27939828a25646d22352b",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "825b353b4059aa9c2ec873223e6acc8efd55087cd80c90e1a6fd93986aec1514"
+        },
+        "mutual_vote": {
+          "choice": {
+            "biology_100": "27e4dd171ff5e5c8e318e949ed1f301aca8eaa8fb717eef4f938159a5b2a5e8d",
+            "biology_1000": "df2591b9d3b75e72808ef6bc7b3095a53a27fe01aea14a1d4401594b6888f2cf",
+            "biology_3500": "8e22abbb05883fd81ed671ecbd9dfdc8999c0009d649286d11ee8d88fc377d5d",
+            "biology_500": "2e674fe19cddb0c5744e06decfea12fce844bef9b9ea5c35becf24d8a1d62e35",
+            "confidence_100": "d69acdcc7366a4f8a184ca202081f421a0a93b955b4658715cd271154904fdf1",
+            "confidence_1000": "5e3e4e78081544f5a436a6af3df7ac431d65c17309610b97a3318746e5333a38",
+            "confidence_3500": "a58d795508d2d733f63b9484107d0f798c5287e5d32a9ebc8971b53a95426b33",
+            "confidence_500": "8c31a798cba3b9d6f8254f3d4e79e43dc715cb6767eeb2732156f1a8c2ea8518",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "232ebd9c246b6d14fbbd09e9a88b10e53f63f14419b5cc0f3df3f87d417301ac"
+        },
+        "prior": {
+          "choice": {
+            "biology_100": "fa7bcdca0cab904811a85afd344c5c12c3e56b48660efab2d4799e4571b07753",
+            "biology_1000": "c1bd1d87dd47707d55b9949f67f80384672dcaa0287ab5e6a6c9161c2bb20d21",
+            "biology_3500": "b3bf40036c48928893aa4231d0e3dcbb3766b7727da90ae5aab5443943eadcdd",
+            "biology_500": "1115130e08fe66c4539747f0e9b38f499a8f407c6d577cf329294ab631b0d78d",
+            "confidence_100": "fd0da28abe3e18c1fe5eddf87196d7f6066c2133b3df081a141c04cdcf9f0ab3",
+            "confidence_1000": "a2baa1828fabbcdde5aa26ef4d719ef4212fde5d90e806e2bc9af0d53cc4a3d3",
+            "confidence_3500": "e683315ab935b9b73e639cadb8870035dfa8349b1cd98c8f1da6528f8eb2189d",
+            "confidence_500": "c0ed4c255f9944a645a13cb04a54c848d32aa6c050a100ae913c813e7e93d57f",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "a4b5138bf17810a148a9804710bc661505dcf507873d83e519c48382039e843a"
+        },
+        "rank_balanced": {
+          "choice": {
+            "biology_100": "d9b2e18d13a542b860bf9530a7092e121d5635be52549f16a6d23d6b63d74902",
+            "biology_1000": "07e06dbf558b02c832a1b4726f46d37d975eb61c983d5222614f17a8e74cd5b1",
+            "biology_3500": "15d7690b63c171360ebf48f8f307d9209d2ed9a3f71283e38ffd7b58b0b5603e",
+            "biology_500": "b11e39b2cadecb6d15590b9dca76e489cbffd4c0f460ddb3efaa2dbea4e831d4",
+            "confidence_100": "d9c356237a7e1a7cc4ef992d47d3890851ce172d4dc7b7f8350bd345e365a39c",
+            "confidence_1000": "dab8f902c33ef01677f330a2e4d3235abb795b693181294002466cc56330a0c9",
+            "confidence_3500": "03223ded9dfb8ee9821a13a1cd79fa48ca7f8edc0b46240fd906f66f5fcdc9e7",
+            "confidence_500": "a398e5d20065e65975c4a7744f0e675b0775c5adce96708c58b624c07a5dc9ad",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "be6db35d5dbac9eaf85e61a107fe2d375153ffc3fe0f6737d85fbd75ad4a9409"
+        },
+        "rank_broad": {
+          "choice": {
+            "biology_100": "3f6613955807737be9dec39c33fe7f8b46b2fc716aa31ebbf09cde7f2c38d5e5",
+            "biology_1000": "403384da6dce51fc04c05c3beab0de8113f6bed7d67b5371a7194db239a6b5c7",
+            "biology_3500": "93ed7ca1ee434405349be4d7c81f327876f4d8877ebd99b5ce674e50584818d5",
+            "biology_500": "4e2dece69ff302d5748cf67410bc02f29537626277993a39bbe5fd6b6f4624f9",
+            "confidence_100": "d13a27e2c3a0676c5301946dba7a6fd810427cff8d318c758708a81a9f0adec6",
+            "confidence_1000": "ffb2027da2d5c473be5d9e4b0a52403c1b36e2d273a4701273c91b21cfff64cb",
+            "confidence_3500": "0fe7924b65115231f367066a132fc807659640e88a7fe5832691b7f8ae282e44",
+            "confidence_500": "2059cacdc9dd20935746b11eb0eb823fa2483940922408b89eb3e5c45fba5a78",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "7addc76032ffde9ce0ded6922548c5701efdf0e9da64f81a0fab21b48a535f39"
+        },
+        "rank_direct": {
+          "choice": {
+            "biology_100": "79dcad6a79e69b5ab0a7baba75683c96710a3d3badea59d7e5acc1fbf1c84d12",
+            "biology_1000": "137fe5e50e031fd40756b1bd6bb31bfda3f1901383e97c5999a84f78674a2ee7",
+            "biology_3500": "e17bc1ac5f8ca1855a6e12c187e6e613aacb5e1cad56671a9bdbd8d55a56c4c4",
+            "biology_500": "7427f457abde82ec94d74a1a98d50c71417aa8691b8ed8c64519491bb9dfeaa6",
+            "confidence_100": "164f768197a22fc52a656e911026dc30c615aeabb203f5c2802e465bb44fb4d4",
+            "confidence_1000": "44a9bf6c49c5e8f1484bc8eb850d255fb6ed89f1ab4b9988afbc3be8b520b617",
+            "confidence_3500": "66e82c68b11316ca648570999fda588ca63ecbdb25b351813f60e3066412f99a",
+            "confidence_500": "fd22ef56b72fae71a7fceb68639c622aac50c8dbdb0c8674fbc21051c17e6313",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "0409f2af5adb4067e7f880f875399d04c8cd08aef050ca189ac1964baa22fae6"
+        },
+        "rank_light": {
+          "choice": {
+            "biology_100": "40b93128056c5cd7adca7d9338a39273b785690e76b0bfc72b0d72673c7f7663",
+            "biology_1000": "077b1dd27504c71fabf6adc80e6d97a955cfedb89010fa6cc8ba22e24e1fe186",
+            "biology_3500": "4a12910a482e308357dd0db047c4ae05cf03743a073d6762c9c0e5b1d9f346be",
+            "biology_500": "50f7a2a95041c6174892a223b9dca27251c27d8411a62db7fc3feec7c95b92d2",
+            "confidence_100": "d0c535dc9436b9cf50a1894f3e3739e1b03fad2a9b1ee2c0168166de979ff876",
+            "confidence_1000": "1c24dd65f1df1951fa889971e45c72fbe2a858032458e77eba6e0035bd4b5f6b",
+            "confidence_3500": "6cde7260b99987d12748136c71b317dd51486e199aa3265d795a64c12c85aa33",
+            "confidence_500": "8abc7c8e9869cafa5bbe5a657e17f082e5dca913248789964a58c79648597029",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "1726696061c3143028fe60de8cf3995215947b679a2bd25d56d30c6d26447ed7"
+        },
+        "rank_primary": {
+          "choice": {
+            "biology_100": "7ab6f2146514257a432579fa95c0de30740dfd6bf761e5e6adb5896f68b77434",
+            "biology_1000": "e6982edc908f1a93803fd3a33dcf27bacde1a58baf3d048bc7d7a75c7160b701",
+            "biology_3500": "7ef434270195d90cc167197adcfeb5f8ff285d45d270201acd6fea83dd241576",
+            "biology_500": "c066286713fe57c43bd3a9b7c0854dad555a07b12943c093d1dc10543767d545",
+            "confidence_100": "45bdad17a509da05e9b64bbb184ed18044822af3b6a13bd091a5267406edb3c8",
+            "confidence_1000": "602ebb2612c648c01482a8e4316bf6921a1a2b58750dc8dfb486fe0eb1a7f65c",
+            "confidence_3500": "b6ce26e079f460c97a769e4ac6dd5d7f93f36baee9585b985a68e15212551b3b",
+            "confidence_500": "9927e2ee7ba19291b099f2c69ac884fedb52b9d0130ea09eb21c45a56f5ddcb3",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "8a4d8b27af0de80a72981262bd077cdd737aa7c9d70e198c95a7f4ff5731738e"
+        },
+        "rank_signed": {
+          "choice": {
+            "biology_100": "5660d9df762025becbb20e1998ea96c676a3438f5a0a529b35f388b1ea45f29f",
+            "biology_1000": "c0ac3f94335d4bf8a56dbcbec828a314092187c4ceb6de61d305b1d38fc71809",
+            "biology_3500": "c3eaef68f087745e89da954d97f859580c87e0a14514a912925a00d3292e77f3",
+            "biology_500": "ea593eefaad1d6fd70d14ecf9deb7c86204140ad6353c792e2e743d4e684a1f2",
+            "confidence_100": "1baab871d1d3fa2dc076b6acb1e395321ed2f0c07d97caade2261e8ecff139b1",
+            "confidence_1000": "d9d7078c2a5daa5754354c9a663559365b848b915b6f96ea31e567de1ec585fb",
+            "confidence_3500": "e58a7596a7347a269102ff2dfdacb9bae3200c9c4a02c1a9db06b124449e3150",
+            "confidence_500": "30c5da2aa85031b5540395d8ed301daad1acf9497ab18e5de60a688bbe5280c7",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "9f2c1e93180aade81aba38583996a77317ae992890a8f19b8a232135b187d53a"
+        },
+        "rarity": {
+          "choice": {
+            "biology_100": "d357f51d1730a800e3fe3bc8b1c16d64381592d22ada31619c11252a75050bc7",
+            "biology_1000": "c4d9e87765f54f22315115807afbadf57392ac4ab2ec2adee6963fc9159bf8f9",
+            "biology_3500": "df85141baf794f9b8979d0d3c8e2ce616b2847dc58912211702e96c8e211d8e1",
+            "biology_500": "522959a807fc0fc2d1a40b9364e2321d820b84d0ab411e46e40ab8fadc06e94a",
+            "confidence_100": "0a0cbb9ea4ec3e886e33f7436b62dd30009ee68dcdc0d18f0a11cc5a58957994",
+            "confidence_1000": "b00f9b02f76e2133c758f69324e758bd641f6aab86a165f120992fb56465311a",
+            "confidence_3500": "ea6ddad376267dd9eeefaeeeec7f84d3a334626624d78b4d732125ca2f1efd78",
+            "confidence_500": "d3d53c94be8bd2b0081bb1d7203e8f9b42848463ef185a13e12cb48f7abb6b65",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "960ec6ca673219f3268c4c89b41554f1a23d8c7f8278fc808a3571398bae7fa3"
+        },
+        "receptor_balanced": {
+          "choice": {
+            "biology_100": "781f21c25dcbb562f5abb2f50709ce7bb1abff67d5b6232ceaae044596fde09d",
+            "biology_1000": "a85835dea069be07a7a6dbf1f06c909ff648229d073884d2a3dce75ef63dc78c",
+            "biology_3500": "bc4c637ec9b0893c9f187df030b687bf5b781a85a7451c2fdde90d1e2a5f6883",
+            "biology_500": "24bb16a70b5b4fe7bb3cc21ca22a6ae5c467e74006864aa81f7399123e7bf305",
+            "confidence_100": "083d3c19b4412c93a52bdb1fe18905cb67f2b5aad3cd6805d7e51ea9c9e74a52",
+            "confidence_1000": "a97ed8a8710fa9a8145d022f914597e8ed6118d8a61a01382a80795e4574eb93",
+            "confidence_3500": "521c5bf0027d22d11eeb41b19c1dd43a779651e1123dd96202997e5d7a63e973",
+            "confidence_500": "cecab7078957df0c025c76034b56e45b21d192f082539800da1a7d164f42c0a4",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "c5f14665475b8c58ff1ad641213ab48ec639ccf603ad7c8e7e5a17e9aff2065b"
+        },
+        "receptor_broad": {
+          "choice": {
+            "biology_100": "b0b97031ac2311a272d2fcf1f683a95d15ab4877ce67d749b8a655b1aa4e11d5",
+            "biology_1000": "9a9eb5ed896bd4b265fa6655e5b43bf9afbb4f172782e19989c302b7b5a835b7",
+            "biology_3500": "c493e5004908a86a1638f1f5aefdd11b59a8b70965402344272e6fc0be45afc3",
+            "biology_500": "b98941d2aae3b97395cf3a25e946a1e96394cfb80b55ec48004a2b7426e661b9",
+            "confidence_100": "68d8b3687fd9e65083e3a355c05f2d8a795a97055f0db2c1cd29ea359f3af2be",
+            "confidence_1000": "18d5e015e0a96fb9475819afa6872fdd54ef5e9420bc8cd67b918424e88c56e9",
+            "confidence_3500": "e8ae5102d8d9518de4772d4e7c98369bd056523b76f6146de3212b11ffd91578",
+            "confidence_500": "5a3ae7c3eac44ec4cbc1328dd21178d487920d9ed5f7d8e9fd7787ed619590eb",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "fe7bfa0dce1b5a69bb95cecfc9ce2c56019b39580864ad4ad51c7b0f25bd5675"
+        },
+        "receptor_direct": {
+          "choice": {
+            "biology_100": "bfb57fee67b87bb3e87ccccc1e72385b4278eb407157f5adfe7030de4e95cf80",
+            "biology_1000": "76e3446ee1e7c288061bc0dc6e07e7701a8540bc960a5545833ff4a67d973dd1",
+            "biology_3500": "32b40b7fa322be61d6eff77d1affd7fbad8e8b1e7f27228b409178bc89171517",
+            "biology_500": "aab7d8e3e562fa6e3e8f479c97e9ef3d601df958413749d324d742c2a3246813",
+            "confidence_100": "e3d59caea21f28c3cbe4cda6f08761580ef8cc900bc86ec27ab81b5d6be7152b",
+            "confidence_1000": "cb2f410c966c4e53fd927fdd69c35128e5f1d82136192f4ea6abdf5678e3dfee",
+            "confidence_3500": "678b11dfbea232e8ced2f5f78d83b2a2c56b214faa9166c2d4a4542d59702308",
+            "confidence_500": "bc590cb24b18eef2de7461e9ada69df27630d73c88ec023ba131ca6c91d9b276",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "0a25cb7e6b9f905ce1ff294e34650c8a1c770e3e188deae5729672b31bb65a92"
+        },
+        "receptor_light": {
+          "choice": {
+            "biology_100": "db49e2c76dae00757891ca91ab6c8a88d1be54d1aafdfff7829cd4778a321523",
+            "biology_1000": "581dea47078d8967d5678e1ba16bfe9a8d1514547919ffaa6fcebbfb31a9ffcd",
+            "biology_3500": "6e7091d11b3db34a1d2af69d1c6ee611395f8649ac08fec802b62ab052222b43",
+            "biology_500": "4ccc7698dff4e75bc8466e72d8e724583216efe19bda3081be29260fa9b76376",
+            "confidence_100": "80a35a576c463d8803011893547f4d531b7f9cd6f7104da511e4f7d216faeacb",
+            "confidence_1000": "68e611af941bf91f43e6691d15f74a8551cecbec1fea4070bff75866f68154c1",
+            "confidence_3500": "aa0b90c58e3999142af2d770d92abc017ed2e77ab2ac15f04c52bb98be44a90a",
+            "confidence_500": "df7b682ce77ae02a9e4bdf373c8db2e969c4436a75aeb199aa5b96fe403fc54a",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "d39bd1b021f2094ccf3822da7238d541dd20cf8f2a9c9a7904f5fcecfbdafdf0"
+        },
+        "receptor_primary": {
+          "choice": {
+            "biology_100": "15605fc0ecf1dfc61c82baeefbbe03dd39594387a7f5e35296e500282beb6d95",
+            "biology_1000": "8a0c676163fe1cdd0131c6bbf0b6749fa1fdc9f6cc00a9e1f68c506fbe97dd03",
+            "biology_3500": "0700822439d3248a09463e2da2b98fff694c26821ddbc841c6c5b100b5f31886",
+            "biology_500": "af5bd71536b58d7f1d67fb42c736bf7791e287844cef880d410a2508884fc446",
+            "confidence_100": "937638b26f0efce940899f3d683d7be78e38969e337a4266d7c79b7dbb87bcf3",
+            "confidence_1000": "a4569b29c456f32621155b7791e7d1df43340f6de8aa16332685f1e0da2cf271",
+            "confidence_3500": "d85d7b19767aaa9f97b05b4ae8b3b4887cb7beb7b12ca19b51ba7ea87e2fab61",
+            "confidence_500": "f4ea5b4eb46c9705cb7ec5b920421944327cf54051cd0a1443f92330ba565305",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "35d617b373adc56d8a73c93ce5faed033b4a468e2ba5ba895477b76610d99c89"
+        },
+        "receptor_signed": {
+          "choice": {
+            "biology_100": "98e3b3151f5bb6be981c38879482b40e592828c2f30ba0025a1594fda6b9ca08",
+            "biology_1000": "2a2fa71b7960ad6f988616b19abcb00906178dfb8f1ea0cd36744d0716f7e495",
+            "biology_3500": "afd12e766cbc5dea7b0e7408646cbd065916824780982818b3ced68fb4bd41a9",
+            "biology_500": "d397e6ee1aff3bc15af9b43c5bf3da6ab00240ef20422601fc26408f727e451c",
+            "confidence_100": "c39b635c2aa6923c9dac70da1dad4d65696976e686f8e752f879b7f746deb5f7",
+            "confidence_1000": "4fef2bdadef4ea489aaeb8096812472651f499e9a3584859188645611711fb34",
+            "confidence_3500": "9af0be709bc85b4c83b6d6e127f87607c53403bfa6e39eede98eca9714c54bae",
+            "confidence_500": "7fbcccb93e999673bcd0b2a8eb27b4da2006e86f27d8737869f68f467a96b5b6",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "6e66d6df05d880fdfd054428c084a07d6da7d30ab7ecaecc55b3b2f75d0e6f2c"
+        },
+        "signal_balanced": {
+          "choice": {
+            "biology_100": "2d2405cea9f01522e67253e9ffdafe61afa5162f57fb963500b9edb51550b36a",
+            "biology_1000": "35e2ad7eff5de70af522a2c0dabd1fc59d9caeef9f1d323e0ad8f342e0b07fad",
+            "biology_3500": "7633c672cb2058293b770e0b9d4861ff681dcf8c3aed645c27d4e0b28ddf3ff7",
+            "biology_500": "2fe208d6626cef17a39ff247cb56c695b5142b9462cd9a3f01fb5dc4d03be5a6",
+            "confidence_100": "2faa97e7ab629bb1fad14636ad1040658cee8b50fa171c5a64e95bef9afc15d1",
+            "confidence_1000": "7f1f229c2cda2a319a70652034442af7f2e0d1550dbddf0831f03f12bbd95254",
+            "confidence_3500": "c93865ecf0fc8113dcd7d84cd8f4436386ee60e4faad5bb7daf4f53a363d86c3",
+            "confidence_500": "f34e426d241c6d5f1e3c59a11a21de117355084576ad9cf7bf4f7fed297402d7",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "199635d585a1b6c1d12c0a2e94925d29a51e441ac0c22d1fbdd8f39b73301455"
+        },
+        "signal_broad": {
+          "choice": {
+            "biology_100": "a914de0bc49b40540c956ceec744a707771868b007b735f3fc537eed5b5af650",
+            "biology_1000": "49ed77defa94fa068e745cbf7a977e3f36a2cd7c8e3d1377de9efcbc9d830aad",
+            "biology_3500": "a03e283afe841ee0dc22230126c0bbe960b316c635278c044dd152946e160180",
+            "biology_500": "9744b329fd349125f159e0236c23c7798d24e5fdf687beb62f67df5e89b2cfbf",
+            "confidence_100": "a8e6ed91ca82a9b0d364b335d322edf74ddeb846724fd84354062f700f394394",
+            "confidence_1000": "187ea2e3630b01c05f28e10a70ccd29027168e1fa2a906cc4542c6879b1f4aec",
+            "confidence_3500": "0589fdc098cdb8edd6883f1af32ff9e8c746c573511cf8b9e6af97decef53539",
+            "confidence_500": "e99c25324f03794334a277793db3f6816f901a56c33666ed612ad90ea0146399",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "784c4eb96ec7ca0fb280d7e8d333cc75730804a60fc2afc181f190b042128043"
+        },
+        "signal_direct": {
+          "choice": {
+            "biology_100": "d2664be20c4584772a9431e9f70fbe07dd987cb2d82dda839ed6ac1d151d7f66",
+            "biology_1000": "93c5619e4d3dee7e91d9505194d87bc4dd0debc75e6710cf506ab3eefacb8f48",
+            "biology_3500": "29b7da1d7bae9bd0956560ca14ab7fc36efba8ab6b0c48f761b4f6140dce5773",
+            "biology_500": "57e8d246afe1557ac5315b8b82b3faee085238a6c833903d7c4a0cccdd5e842a",
+            "confidence_100": "73d89743f15ceed56861abde223e28ae4207d44080962cb63406b5a8642b0966",
+            "confidence_1000": "16c160ef070b8205ef203a411d2d88db287d0f61c0430e429f75ce9fc532f4e7",
+            "confidence_3500": "5dc3ec9ce70cfbeef5f1247a882b2e2130f88b7d2b4d024819377efef07cedc9",
+            "confidence_500": "f6ccfff719c6cb973176713c5c90d0e279ba9e29564a1cebbdb087364e9dcfe0",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "0d6324f6cc78857566056a8fb488586087b79ccb32d3ef99a9ba1bb7c335d9d1"
+        },
+        "signal_light": {
+          "choice": {
+            "biology_100": "2a398b35846dfbd69e4b2d5a7cd4300886c9b3ac9685e991a4a10036407d7055",
+            "biology_1000": "2a5ce14faf7ee023163da6eb1ac0ed63e17e8a3fc488a134ff7f041af91fcad1",
+            "biology_3500": "465694f8eb04b4b15e2b87d63568d3b9d15162ddad474e7774640cb7d61194bd",
+            "biology_500": "6d1b7a672ad0e39a413aa97b6e7d6cc21545dba1ffc40f546948bc3a6b4e97c6",
+            "confidence_100": "4d5837158a8b8e504727f4a37ac68c2e269fc25318a7d84060ddead6aa9cab3c",
+            "confidence_1000": "301314b2fdc84430dba7166ce9830d0cf219e2de3bea54b2920329ae42d1b05e",
+            "confidence_3500": "6bb5247679df67131be9d7cf76a7a6d4ec6aba1dfb26341ebf3ed1531eaca4c9",
+            "confidence_500": "6cb56d3c5204636deae165888e6e8a98116dccd69bd83dbdee31107ca6dc5b0d",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "a9ef846a0f542b2bce5c9badd50e5ec4b0a524427712a621aff9e3be0cd61d7e"
+        },
+        "signal_primary": {
+          "choice": {
+            "biology_100": "150640d2633c24df0f373b9f5d8dc7cf045524d9a224435703985dd9f5339b12",
+            "biology_1000": "1d3c5611e0c4c2ac316637e925de87248b319fd2f5a70bfef8dc4a1f636ab6b8",
+            "biology_3500": "20e94019974fbd3e048b7627432059ab2d684322cc677590095738be4649b353",
+            "biology_500": "86a73018b3bd4721eab0fc65a0d034f8d19688b42f7ee69c9cf826d95c11fe06",
+            "confidence_100": "6bb4424bd38edc696578edd01709cbc192c816c08bd1d7c1fbc64d57b33a241e",
+            "confidence_1000": "fe5f49647d8deaa113bd7c94bfabf60ed254cf3e65aa1b0ea88261a6849d538f",
+            "confidence_3500": "29b068f9377487be6572b597fb4da88042293f965a05ba041db19543d2a476dc",
+            "confidence_500": "6ca50091a5ef93d73aa9a77e18849a7686351a8f09c483776739d063c4014fd4",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "2856eec5ffa42431b0886a91a0ef5c64ceafae1bb76fe7428f2cc3f7ec92b3e2"
+        },
+        "signal_signed": {
+          "choice": {
+            "biology_100": "92e03255975ab72fc9e5828998d1bdb6511a0e150b7b18cf67179e244d2f9483",
+            "biology_1000": "c9d059cfa114e3a5fe0adc0ea361bcfb0095e245d0cf163ccf898e02f9cdbfac",
+            "biology_3500": "9bfee4ab22a5e3d826ed902e1166971d477fb15a2e17da4924281b4fe81c0dc5",
+            "biology_500": "3c2801b4e886ab64250e65ac43432f5a57629fa9f4136b04b815f9777d6e91b0",
+            "confidence_100": "a5154d934df85faa0225ebc43c684addc6549f220419baea2017c51f3f163652",
+            "confidence_1000": "b39f035bfc546662ebb5ff682708e52a574d731dc99b259eba34efc41c080a7c",
+            "confidence_3500": "b4f53f7f7ff22e0842380588181c93cd77ec59ff5b17016a5417754cdd793321",
+            "confidence_500": "52fa3c9b620cd0d56ce2415525b5a56e5de4fb505eb5548826803ff676d3f524",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "e52c8ea6d5d5ee67df8eaa9dc96536e9b702eed1943526384cec044d717b30f4"
+        },
+        "support": {
+          "choice": {
+            "biology_100": "83694f979685b30012d1b1fc5728f27d9d4792b6f9bd0084a7ea0dc6671b9e36",
+            "biology_1000": "5b9fefb63b661d1795e99472236ca5403418ac3df55310c809be2b47dcd065af",
+            "biology_3500": "2cce4a884c004f87961403577373a1415c8613ce2eacec6f74c1661bd857a18f",
+            "biology_500": "69e33226a1fecb9a5a14d6ef74d28128ff06fdbc86feff7128ca0169e2f784fc",
+            "confidence_100": "8f3269ce4cda6e4ec269d11dbab7a5afc1028e3523fc584d29291ef42596b95e",
+            "confidence_1000": "b6a6a59252266855e161842b5588af5abd7227cd5cc92d0479a4eafb241b29ec",
+            "confidence_3500": "b8640c50dee7327b697373e6bf6a8e951ac9f7ec6e8fd3a0ef9b892497b599fc",
+            "confidence_500": "283118ebc51c466f2e5b9dc7c31f61587600bcc2d59c98dd0901ccf08abb4937",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "23e607de6f263116c4f299e53c2566fdb8e94b5036bd90d1bce010757d84d684"
+        },
+        "tail": {
+          "choice": {
+            "biology_100": "467d1318fbefe959971eb00833c8ca085c468e9aa40ea55de89c04378daea97f",
+            "biology_1000": "ab446f6222bbf6495520bad128a2e42cded8ba44931da55b2244ba1d6a8470f1",
+            "biology_3500": "41bd987246f56de63c8d507b9d5175d2868188348990fd45cd96dcfa9eb06cf2",
+            "biology_500": "1260047db2016a3303758f943d3edc4de8c703517d8b0378fd83090a2bcfbba0",
+            "confidence_100": "ed493fe68562de4e56723c118a419e754cb3dc92cb3e2604b3cf00cd2b96652a",
+            "confidence_1000": "e2377ac994fef339352d0571013b894409867f55da72387257c6399b74e57ed3",
+            "confidence_3500": "536fef0dc17a1977839d3173170144e5c78ee6051fcb268a5a13feb36137b359",
+            "confidence_500": "9c8aee0062c3caae09ec567503b504c1330a99c4931f823702124e641c0eb1f2",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "239292ec00b70a3b699e75ab702c3384127be442021513f06366890a2fa27fbe"
+        },
+        "unusual": {
+          "choice": {
+            "biology_100": "1bb89a554a6bc085439fd24628cbfca53bd3fef82afd96a0ab74dcf8a031ed54",
+            "biology_1000": "e6a743696a5320d0a2e9a938c78550a942ec16450f23a2a0e346526048f0d7b5",
+            "biology_3500": "9b4629fd08a8d2cd39bdf7da035c6e7c02c96eda304433b23f71ba4c08db20f7",
+            "biology_500": "7b573f4b15a389fd8636a2bc4e5669e519246be3c7aeb0fe283e0891676b09ee",
+            "confidence_100": "056009c9d3aa5f7f4ca1ab3a8ef4c4beaca8067eb1ee249919ff56c59a83b1f0",
+            "confidence_1000": "ce27ec8092118ba6fba1de7bedb5c7a7bf1f5da3187536574e5c53bdc18a5658",
+            "confidence_3500": "192db58420bb17724a4af1d4953d16d68183696f095ac13bf36a85e5d6bdb122",
+            "confidence_500": "3ed6a103feebf297b6d98ea310153396178f40dd28bb62c549bef32a1ae9203e",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "968cdb0cef02f33ecd2e5f3b9c1924f7962990f352731728f94cd43a12a6f205"
+        },
+        "vote": {
+          "choice": {
+            "biology_100": "53e4b8422f50eef21f2ef09c88fc6bfb4223c0e7a428b50bde4aa2bde55ff9d0",
+            "biology_1000": "dc1b05b8430c8a2b154216b8ef5ab11b48145de007a886d71f5ca7c1a0262e39",
+            "biology_3500": "fdabb30ec4af6d0f7bb0f443b0325623578f05569abde665460a1109401cdc43",
+            "biology_500": "15f0f537f0f3aae16cbf712d8c8444f9932c00d064963ab76585ff6b75e7b73e",
+            "confidence_100": "565bb1d9c0d4666a6dab7f8a5bc97555ac711c56080608c24a39f85be7c7d60c",
+            "confidence_1000": "d2e7483f998537c40518907034d34bd9c42770f27a7625aa8af74a9f51d2e3f0",
+            "confidence_3500": "0846554256b7b7ce6092761defee4ef252710036f7903408d27264855d109877",
+            "confidence_500": "8db5aed478786377b5e347cebe4aeb3ded6c1cd6fcff90e5316745ee1fa10905",
+            "cost_100": "831a97eb5292f7f3461d63b47349840741ce3035189803c28abad16af7f7a82c",
+            "cost_1000": "1a8fee66002107e63c42c792b5bb3249de7e804a024bf6e142748f61739f3112",
+            "cost_3500": "6d03345009f69587bbb45a824b43fee59556e5a03efe329af9ee426af10031ad",
+            "cost_500": "be9c83e1f5baf29b9e4b4c1cca227dc222508d4f726d67f7d05028b5f8273aff"
+          },
+          "list": "3313d7a1aa73f93e571eec8e691f79aab3d14dd258a533108a9c09f6c649da65"
+        }
+      },
+      "2023": {
+        "all_balanced": {
+          "choice": {
+            "biology_100": "beca0f44a23d27e50b528aee1cdc249045a5c91bd69c4336e2dd6b982eab5c89",
+            "biology_1000": "88db80007d7445bcbb04c93d2b5b396489b1daf13c1db279e2f2be1ddeb5612f",
+            "biology_3500": "a76e912cb3c8613a2d31c1ae6fabd210331496314e560e95430a561c94515a71",
+            "biology_500": "09592a48e456510ec003731510173cc5ecb075909ee8febab6051be3528b5895",
+            "confidence_100": "eea972cfe4fafea892bc0cd3b776b098e0fbe036680bf2f5a2b64215efe6338a",
+            "confidence_1000": "83cd985ba8e91d2c9407df6bfcb059516356e63c9e20025ad9633c9e9152b09f",
+            "confidence_3500": "33e30c8b4b415f886d7c89e1bfa3d3a22f323676048f85b450085c7368f953ec",
+            "confidence_500": "35b2c06435dadb3a9ca2b367ca803eaeb17c3d657164b36fb452cbfce88c5fcc",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "05ca7502830d624c70a28c428e89df1ea4049ed8007cbaae6b1da6a5816ee332"
+        },
+        "all_broad": {
+          "choice": {
+            "biology_100": "fad1990fc4322fd5e304e0c66f45586add58992889b897fc6526b762bb609dd5",
+            "biology_1000": "bdd36dc2f43519221d7af0768ae790be7e9c11c74962332b80506d081be398d4",
+            "biology_3500": "4a6ee508459cdcc245ceb2e37a7d714e440b7d4ccf1cce4accbeeba277112bb3",
+            "biology_500": "6c9888fb877832ccddbdcd25b3041ecd7d7d90d87c1a2c3d308050ecac861f7c",
+            "confidence_100": "973873149f97efae802970156dabba4e09fb108e4497dcbeb5a3dacc6e49fb1d",
+            "confidence_1000": "1a092e7e86200fcb7c9de21f49fb86910aef657827eef986111c0ceae41063ca",
+            "confidence_3500": "6b0bb90f13e46d5541d7560139b1be2cb488233519a4831faac5e7a6e7112222",
+            "confidence_500": "872f30b5265e5caf1683876f584ce28f33546674f9885cdb41cfa3b16d5067de",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "8f9b67663b030e58e19daa44370f7474bf96638e1bbe8305b084f19b577821a8"
+        },
+        "all_direct": {
+          "choice": {
+            "biology_100": "5a1a459054c88be76007d78fc67e6d5a948101ab6a163efec65dfcbbf6926452",
+            "biology_1000": "6b534fb596bf6a000453191eed10627097050ef6ca159647ec2774147f419461",
+            "biology_3500": "bdb93be933205554c8e07d3bf0e082db6f4de6dc2855eb351f3309869c71972e",
+            "biology_500": "96d431b0e8cdb9ae74bc3f8a7d159826671d5d1d2e86c85d245fee89ad0475b5",
+            "confidence_100": "b7c09ea41de018668a890cd840df07078d041f8bb5bb9c6cc1186f02b6d53e17",
+            "confidence_1000": "dd6ecde839563e5be8cab52c87179fa2b6eabc0974800f318c357212ab42e044",
+            "confidence_3500": "4d2bb399bbbadaaf7d9104497aa7eebd69b88c3e166e8bd95b3a6f15789db27f",
+            "confidence_500": "dc195761f2fd7bcd2d6bff2b58b7f018789c2e0c6e79e4f9a098a816c5d71cfd",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "d404ae0ffa6f164b9fe61d3a13b696cfb0a1ea626e6dd8e0c3bf314a53ba05cc"
+        },
+        "all_light": {
+          "choice": {
+            "biology_100": "e724ecc9a75543032903d541981dbff351412d9f25710c9f17e2170f28867cd4",
+            "biology_1000": "09348d33d128a815953f6db1521b34863a18779ca53616565e72e22190ad75e6",
+            "biology_3500": "32edff457e546b7a686901386239266c1690bdd307081359d1ec85fbbea9a902",
+            "biology_500": "2117f000dfea68c6482d4391c5d1854d6e934d83f7fb4fd548f26399834d786b",
+            "confidence_100": "3f5e70b2535a13a1ef287e63b2ca26ac0e471cab6495a9509e9d879efa7bbf93",
+            "confidence_1000": "4061b2006b3903f06f44af78e1d1939a310bc604dc4b4a83e0dea82344a3e4f6",
+            "confidence_3500": "a7dd34d4bd9abb2590cb39d9cbd3ed5f93fde9bf3be2a74b92074aac14a68d18",
+            "confidence_500": "98714a9b50a2e996e6c402a228af50b0fc9292bf97d69f84b37de746df289ef9",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "ae248e2d5befa5619384fee16d0efcd1bb633a3957c9a2e59971521776b770bd"
+        },
+        "all_primary": {
+          "choice": {
+            "biology_100": "01757f8d7cfc7000e7b0e37d0fc039f10fc256693aed2ca863ad2e748a655dbb",
+            "biology_1000": "48e670ecd2d09116767fc08f020e3ebd7c937a6a1be91ddf0f301629e44a500e",
+            "biology_3500": "4ea2e9fb7729e8d854bb257e8f589194ac89adae72c02cc48c778277a202088a",
+            "biology_500": "8e034b47dcd7935c4cdd39873a6988e271bd877bc578da732656519ee0353e9d",
+            "confidence_100": "cfa90d28124e5c6dc1fdc64629df81654c098c01bd607290faf18d39e7465de2",
+            "confidence_1000": "958d0ea12455d9509f6a27bd4ec3496b0ec08840b0e7d844f2be907866ce82a9",
+            "confidence_3500": "9d94484718ff08bdee5a898c32dbe98e30804e0797a38f9455e7f1ac78f0adca",
+            "confidence_500": "b2c0d6482d0c88cb0f463581e3dbf36c76eb91578f5672e3c543337f7d3e7d14",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "64e46fcf4e320fc60a0837b679b807871acf5b314bf6ba8d3b855a108e85b24b"
+        },
+        "all_signed": {
+          "choice": {
+            "biology_100": "d2047a39b6b86d349b2360496c4b99ffcfefa8e0d7b8c3220c8e254c9b70c039",
+            "biology_1000": "e3ebfc375c8f90aa2a9f351918d25c9ea4d2d008bddf54578064389e2b76a869",
+            "biology_3500": "5808d47281c7f71375ca6cf5809d09e5351ab7af87a2c03c14b67e12af211dec",
+            "biology_500": "6b38ca44550670b0096ffff89068f067bbb0151271d5b4eee3752909d3116018",
+            "confidence_100": "8d7c12bd52fee95b0939356c0b2cd2707301aa843041a7f3ab80881c51122852",
+            "confidence_1000": "6dae961613868716d7fe4bc5a27f0028d9c490a43bae1176259f701686b97407",
+            "confidence_3500": "dcff4a668549994de9d32b30ee24e6a750096606a759be6c17458fe3f72e8a60",
+            "confidence_500": "1c8737cd78e59a72fb78e8ad134bdede5fc01e7e97038b0d2bbdb14459fbe264",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "483a98af14a928d0dbe4727cdd600b1f06b54e94fd454935c6b8e8ab165133ac"
+        },
+        "annual": {
+          "choice": {
+            "biology_100": "d14efa01a1bb45b3dafacfa9be23d95a0aeb9c838a9aa17b314e951d4436fd74",
+            "biology_1000": "fbf9557d4f7c1e16d3e0cb3c0aefb23309e6599246829800a595b7f02de9a1a7",
+            "biology_3500": "7c46a8c3e343e930b0bc4459119d0a0714859599768ec0224b67c8d14ef852e0",
+            "biology_500": "ae7ad9ece37520c9f542991a458362033d2acfa44514c1dab7ab338b2d23e3ae",
+            "confidence_100": "6b18020c99e02a67d7bed8a88e53b5eb1b15b65cefe54201ee5cc8455b9f6dd5",
+            "confidence_1000": "9c869c6bbf2f60420361d131d5cf8f1d52a61e231c2023c25b194c1f15a83500",
+            "confidence_3500": "e33ff226c78904947dc2313b216c10983cff5e9ebf6b6e3b504a3c6795bc954e",
+            "confidence_500": "ce3db3a59e947e000e0f2347f6eb59a208abbff59c0dece9ef5ff3f1840665fd",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "65740fc1a568b035725161c9160175beb0a29bbbf34e11e8db288026d4c5bb58"
+        },
+        "concordance": {
+          "choice": {
+            "biology_100": "ed948d51d0a64d7acbe9008ee38d36dcc4f25fb68e4bc1d729b9e895a80b4209",
+            "biology_1000": "eef35d11d6f24dbe18d1c0ec64acb397d613e16922f80327b27ddc25be810dd3",
+            "biology_3500": "f7c15f339f73fc5c47efbeb1209277923b2c66be4e9964db312404d69adc195e",
+            "biology_500": "6d757329d2366f7559f1916ad252de154a6cfde1b0adf164d01341b0f4088e36",
+            "confidence_100": "a0030871e1541ffa60a2f3209da04eafd659152f7f00727ef01e6c4fca328c6f",
+            "confidence_1000": "b69c5adf5e3b2375496ff65307d4d590cdc1f9ba0a064f3f6b0d88b64cbab3cc",
+            "confidence_3500": "bfe7f1e3158f018aec80c1eba3e7de9e879256199a0e15960ec4f1478821df7f",
+            "confidence_500": "119e06d785ac09eb4d9d21810064df92f36190dfd506c8174c9e18849d16c004",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "be2a4c2d3e2863a2238a9d43838aca3311bda4bf961230091796f3b91d142b1a"
+        },
+        "correction": {
+          "choice": {
+            "biology_100": "0f013219f6453ef6c3ff4668517171f9aa0fa4ab1608e3b0434dcf6749201c20",
+            "biology_1000": "888b6467e15b2837908aecd30223ef626bfe54bf99149b8cacdb1111efb0b6fb",
+            "biology_3500": "7e6eac62252916ca9c2dc506100b73ca7268f54f65245d64ac21ffc1d72df738",
+            "biology_500": "0ebaaf0b97911f4b1d0223766dd39cb78039a0762e0a04bdd10883388e4a99b1",
+            "confidence_100": "70baeef2a98474e3ddbef5487f488f3ca477adfe6e588ba763e91a71efcceafc",
+            "confidence_1000": "c6e7463491770f5f5e42763122ac88f3b9b58edc7cd9560ad59a007245429550",
+            "confidence_3500": "6141cbc181402da1f348d8e164c9b2762046d19c0a2eeb70d0de4767e8d42608",
+            "confidence_500": "8be681325e38e539c3d03a8a156c1fd63316f413a504161a16d412ee6f762539",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "9ea25d916306946c563c1934880dbfd5962005a4ecb0d41b2a0d7ccaf4151812"
+        },
+        "excess": {
+          "choice": {
+            "biology_100": "a6839b692f49b37220e279b939a1895c7d453488c750b241c263cc10cb941b1a",
+            "biology_1000": "a4ff00b2d4a438620e1ee204f7ea81df45a42e2698323cb3cfb7f1952f431e01",
+            "biology_3500": "d40c11115096f89850974c2d53dc1aa066246f30e5e6b926e3e39fcbe7e17acf",
+            "biology_500": "e5d92e11bb07efab5f8c40d401b6a01adbeed76ad7f4e3e44b771001b5544d2e",
+            "confidence_100": "d2124ed5f2f7e17de2da70a44ea14e824f601eff490a1dc17697865aa10e0266",
+            "confidence_1000": "28ce80327d986dd6a16835cd798ea73d59b0834a5b1b60909339d2395772266a",
+            "confidence_3500": "481f0dfcd9f1d304cea64ca46f95bed751043df920cac783b605487334f60479",
+            "confidence_500": "2d090a1e5289d6edb162b318baf03b546a7c25de5e647bbdcdbaa89edbe9e26b",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "176d2590a369470dfa5d86ed15c236e19087e813cf5600e78260ba1b22efca9e"
+        },
+        "moved_balanced": {
+          "choice": {
+            "biology_100": "67bf574faf9e93522dd69885280ac667a30d858f9572befd38073d6f5eaf97ca",
+            "biology_1000": "72bed98a426a02d727fee268f6adc1ea42555e6b1227bfbcadcd2272d5650400",
+            "biology_3500": "3a89e16519df765fcc195b5099884bd2d154053efc2a73c5215520e79a2fae67",
+            "biology_500": "fbe83d5f176c678273b44e1599817bc4ada7f137dbc742754466ac67b264b6a7",
+            "confidence_100": "b3bc8f27d5d64e7bce95fa946cb5db2121b5d1ac3e98e88f9aacffe9127b3cec",
+            "confidence_1000": "97b3d38b5c68c73edb2ac4a31261659543f511d1a925332e55a5d0c494f3d344",
+            "confidence_3500": "93322289a839162335742033b1417f09173149577e281aabd7186c6065e8c821",
+            "confidence_500": "dde79f89afbe664fa53c63093573b9c5152011e2200c3b8bda06466c36d2cbac",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "c1f32074d2fd1106b8288a4b1be798c35a2bb01076c00ec1d7d6a53eabda3c34"
+        },
+        "moved_broad": {
+          "choice": {
+            "biology_100": "89c27b6f633660311d158e22073502a379c82802ef8953caba2d23d6f78622eb",
+            "biology_1000": "572e0a65dc9bb9bff16e8ad90624a4cc2e4f7d71e9c52cd9016032cb91e4a1be",
+            "biology_3500": "290e5ad9d2fafd1cf68cc1d67f0192f7bfeae040a698f0484451478017443cd7",
+            "biology_500": "226f83d5558d44b87fe846061457f6fb8faa16d15dd9c2077b95e0e28acb4d4d",
+            "confidence_100": "d94c15480687f0234a4eb5a49a209342511f586245188ec92d03db882f527062",
+            "confidence_1000": "252b5811c3210069b5921073d5cf04a710d55ed964ef8e4ca7e3cf7f4a7437f9",
+            "confidence_3500": "81ad50bb73cef2beaf332fa675c81cde992f0b7209c9102645cd8cfdbdcb7776",
+            "confidence_500": "cb3df6380a93cacf0522588650227c273d78dbfd6be0df6d003b166935287158",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "764d21393103b88e0046bbb8354d7a7cb3bb62014774dc33190271a9313a0f93"
+        },
+        "moved_direct": {
+          "choice": {
+            "biology_100": "acc0c949f2e6bb1af50c1b0434625cc4bc2a54473e0d4f0bf40727aa13ce167b",
+            "biology_1000": "1a52f8d08d86871a5b556a81b6514a65559c72226d09278222dd786595b82d9b",
+            "biology_3500": "08c89510bbcb92c1a16d1456cdfee0269bdc0024e119659ccd57e8cebe527bf1",
+            "biology_500": "397ca710f2a4bd0ddc54809286d9ef768c2d6f608a74554a516bc19ebf87cee2",
+            "confidence_100": "fbc2013bcba9a498319a9b75e588f2ac2806d06764ef1a4da2901d24357245bf",
+            "confidence_1000": "d769a847e1084afa78d376ae5b5b3caa972fbb8e243c3b090db67d9445044724",
+            "confidence_3500": "4ea04b4d588fa31a6780e6dba27e8cdb749933769d465a5cceaa558a7d511e7e",
+            "confidence_500": "3a0045b19ef1be9ed8417bec6751cc04e5384dbbbf5b53f815369c9cc70c6ecc",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "c444fcabc88b771471d6a913eb38ad79b9b3fbe08fdc2f500d44ac6f03261f04"
+        },
+        "moved_light": {
+          "choice": {
+            "biology_100": "20956e99fc9c8e96f932b6b375235c10a60eeb00166881383defbe585b1178c1",
+            "biology_1000": "9f0a94a1783c45884426604bb1362c44dc5fede29cded26f7627d840df1fae48",
+            "biology_3500": "e11d109b56800e93bb1cc4ee9a0e51673a3e1a4e863d1a893603775bb535e0c1",
+            "biology_500": "1f30eae233d245a8d6f547cb0a706ced9681174af57c1a21f0ee53e8d917a045",
+            "confidence_100": "901563288178f1fc6c506df0118318dc5456ba7a7dc482653e02f4a7e990b651",
+            "confidence_1000": "1cead0650f68f68cba3abdab09f6409b529c9b484071d374fc0515f1be85903f",
+            "confidence_3500": "c8efe0a0b8a1c468cfedc1480215f2ac9dbfc4fc76045f6a9299f173159dee5f",
+            "confidence_500": "cb92ab3865245fa586c2258b6742e231546da3d7edcf07efca5bc7f29fc89a9a",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "af5ec6caf75ccb5f4d642a17d267e215e3a57b64e5442919b82d2890949e956a"
+        },
+        "moved_primary": {
+          "choice": {
+            "biology_100": "a5a10563d9e10b5690af1cce6965892c73e2c103fe2bac40c7fc91fb04cb569e",
+            "biology_1000": "589ec2702187d773d3217ec1d8e671faab7c1b9b8bffe6ebc0fc5cb5177e1273",
+            "biology_3500": "92731fdc8afca4d58232f1611458f9aed6f7c5f859606a3b4a652a8933b6d6d2",
+            "biology_500": "d6870333c5d262c992e8d8b26ef0eb18122373acde6df10487b1ecb94928e2f8",
+            "confidence_100": "072ff32ef376992fc1c8b59fcd73293c10b17029fba4990f5a3760f0760a62f8",
+            "confidence_1000": "24d955fdf091c18cd09b333a74b07e451aa4207f5cc660d36a49846d53b01d8a",
+            "confidence_3500": "92499c92add15e05711647c5de74cf142841b23d765c24993814cd9652100b53",
+            "confidence_500": "12c94a585e305f2e319c188eedf4983dfa2ae8fe827a3e1066620e0cd980a58c",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "3683f44e342a399798717d4f06b8efe1a6e3ae4348b403ac2db60cb54ef1ac48"
+        },
+        "moved_signed": {
+          "choice": {
+            "biology_100": "0561ac1a3cd68252ec3561ba8dab031b91e432ff58be9addfd87759494cdcac4",
+            "biology_1000": "40cbd0e13ddefa411f3103043a4ad71dfe74c844dcbd542b7b170074c677265d",
+            "biology_3500": "11c5739136db47fb2034bd16a04bfb8646ec824164b68b1f0d4e7755e29a4b65",
+            "biology_500": "ac027d22d8557c1e1e67d5b8bf7e69d59c52a483d2de6db58acc3c33b9ae29af",
+            "confidence_100": "72734f81e74d63706628e73e2f4fa496e2b862135154a9411e93610f1feeb15d",
+            "confidence_1000": "a997d9905522b3408268b4fdf24487a5f9d3ac5e880cfe6e773477abcd925642",
+            "confidence_3500": "aeeff578fb920118289dafae4546cc168ca25347a55d93762802fe6d1c9b32a2",
+            "confidence_500": "2ee69e6631bc64f203ce07d7904bb0b8e785588e6665e8f9db9f74002d50d23f",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "6fd9db71ae51737a510d628014a6c247b28b5db39b001d6361ae0c2aeb701d69"
+        },
+        "mutual": {
+          "choice": {
+            "biology_100": "d14efa01a1bb45b3dafacfa9be23d95a0aeb9c838a9aa17b314e951d4436fd74",
+            "biology_1000": "fbf9557d4f7c1e16d3e0cb3c0aefb23309e6599246829800a595b7f02de9a1a7",
+            "biology_3500": "ab030dcf02e477b58564c5031e1cdd32a75208db6028a4608e9f30c4df96af23",
+            "biology_500": "ae7ad9ece37520c9f542991a458362033d2acfa44514c1dab7ab338b2d23e3ae",
+            "confidence_100": "6b18020c99e02a67d7bed8a88e53b5eb1b15b65cefe54201ee5cc8455b9f6dd5",
+            "confidence_1000": "9c869c6bbf2f60420361d131d5cf8f1d52a61e231c2023c25b194c1f15a83500",
+            "confidence_3500": "e33ff226c78904947dc2313b216c10983cff5e9ebf6b6e3b504a3c6795bc954e",
+            "confidence_500": "ce3db3a59e947e000e0f2347f6eb59a208abbff59c0dece9ef5ff3f1840665fd",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "ba0aed14ed0bb3d5ffb199a81d3012748d65fd30046810737848b30df0438684"
+        },
+        "mutual_vote": {
+          "choice": {
+            "biology_100": "943f845118cfb969173dbcfdc9590dbc5174b3acdcbaacc29d11f22903dc44e7",
+            "biology_1000": "55f70dbf5428ae97d37c74ac7a972721ba5a0133acc15dedacd4a56b316915de",
+            "biology_3500": "c03f40877efc4a277a66201377c412a55f95b6406cc3525a68d8eaf8038d4198",
+            "biology_500": "0dadfe8bd31829837597c6cc8883c0d0c8f4c9dc05f44d77943ffe2955be8470",
+            "confidence_100": "b6406743a274654adf9cfc74ad860db073ff06451458677f6d6b80565892f894",
+            "confidence_1000": "34308cc07cf5dce35e8b04bd317605a724fee3f7a4d2b9514e329db5ad2157f4",
+            "confidence_3500": "3156317da36a33571983dea809097844a323cf7cdfbc3a59fbb9b25dedd5371c",
+            "confidence_500": "a599c5f25107ac29ebf4cbbedf67b3e532d0cbb0af1a20602843e5713101dc81",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "932bc5c2a6888f6c5324201e1d9b1e940fd527c0e1318ad11c67dc9018046431"
+        },
+        "prior": {
+          "choice": {
+            "biology_100": "12c43adc2695d1ddcd0c3f07c7a408dc18fb963677a0ecb48bbc93f56ba71479",
+            "biology_1000": "30c539714d511af64785c4235a09021823ef78ef1b704415be3cb09e384a3249",
+            "biology_3500": "16cddebd54c78de9a2c71e432fa05b7435717abd0f5ee33dc850d648a3bd15ac",
+            "biology_500": "a6a70b82e12d035d092440eed7c17807e1a7cb5b8c84065f70b33095b515d1a2",
+            "confidence_100": "bbb52b051ef65f71dce3a7fae371b0878aea73dd73ee981e82f43ed19876754e",
+            "confidence_1000": "4a79c5cd15d09e0cfd966ccdfbc4c23fe79ec35dda342fa7e18fa60903eaa6a5",
+            "confidence_3500": "b318747c6cc9b58739d13b127e4df5eec25a93d9a47aac9a5a32a0e015eebbbd",
+            "confidence_500": "a7d49bc533a495ec55256d6862f13283ca16dcbb295fe4fffa8d418986ef5cff",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "c630d423f8c152bb807e1847da8b1357ccb7021fe17ee83ed24f6465eb093430"
+        },
+        "rank_balanced": {
+          "choice": {
+            "biology_100": "207f58c6295c97d0264605b15b5357ffefc78eb5979b4a1a0e18c456d7e9b2d8",
+            "biology_1000": "31da414389817a72fbe8572c5e164700291fbace5db30a9c8467be6184758876",
+            "biology_3500": "2f53a8767eb0e06523fc70e5004fc784bdbed33359c615247ae8cf216cfd8ee2",
+            "biology_500": "b9cda307c66ff3a9b7aa1389f538e5fba2f2f3a1bf89bf8486da5865d88c50aa",
+            "confidence_100": "d1eab7c7671bc97906afb97f2710e059e5f6d31b471514c3cb5dc0cd2d170a00",
+            "confidence_1000": "32d17fa2e9097f51ad78675816a22194c4014792825c11c089ab04cb50d2c463",
+            "confidence_3500": "d47e506c3a6e51e9f272ec52c1edc26dd443b8f63a229b5f794cf307c7871075",
+            "confidence_500": "6c7b47376e60f7673780d014ff90edb011a15d0c178b5e4b6f0512acd53040c0",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "a2ece50f91e3407a4e501fb7bfd85b7b562fcaadc65d3f853d4f20b68fd28efa"
+        },
+        "rank_broad": {
+          "choice": {
+            "biology_100": "657cab503d18ce25aa0161e6b0f62dae54d1fe36316af94c289319aba3e4df8d",
+            "biology_1000": "955a29d4a7ad8f202835d406ae1feeffbadc4c4bc6c7dfc2b19837fb3a4c70cd",
+            "biology_3500": "456206dc11cce97110799c14a498d96b88d0ceca13c900ba9da090e33133b37a",
+            "biology_500": "7ead5222ab38af0f9b3b41077db7e936a3de74afc0051cc2ba208bb07c013ca1",
+            "confidence_100": "deb7fc03e0c9b136c1009cb53ab63fdef5a1a4432400e3c154ef91b2e6dce453",
+            "confidence_1000": "8cfbd4c4c0b9aa39e9e91d552fd1081ab7efd60a432954d92415e941208981e0",
+            "confidence_3500": "3e1a813b51dc272dfc87ead5345fd3b13084b79c482b1bf076ae3cc0f72ff807",
+            "confidence_500": "11f3980ecd9f0be9e98ee2be88dc0c61b015f21278d721b98080c4f90c10116a",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "4c310327f1e47c6347d8faba6d54c4ff4b46fb3986a5f70631af9c2e6e63bfa6"
+        },
+        "rank_direct": {
+          "choice": {
+            "biology_100": "a79a7ea57c12d4e8ba78c269fa5b2ccd60a5e5f47ef143fdaa02bcd70f170729",
+            "biology_1000": "cead811298c901c04397efc58750e65f8b1ca79c85d6d049d927933cadba48b8",
+            "biology_3500": "6356021f362d7418a7d6c03263796b9943ce971421e91bec03ea7edaee952b2f",
+            "biology_500": "9c33c03f270ad50df6a960f6224f2ccf500bda760098fe258d8a5c0d1ad0f5de",
+            "confidence_100": "3e27f8e3fd1e2e8401108ffb845bdf30ca35082a3b7d6b6337c78aa5d65e4398",
+            "confidence_1000": "61f33aa71e129b9064251b27048afcabd94eda0c827708ca6ecc7bb2158fbde5",
+            "confidence_3500": "f2eb6e150e52f639e4dd8f020ebbd8f8b2b6f3babde49d1484d13e14c19d5aed",
+            "confidence_500": "a422c6258b7471366c6793ec09b6f9cbab0578a3da3048b618828747dc6f8d77",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "ce302405bcf55612bb9e345183413d2dddcb88fa79b21789c5feec5b147467d1"
+        },
+        "rank_light": {
+          "choice": {
+            "biology_100": "a05e7b163f279eb4f2675f524b292cd00ff299f026311337cf7fe4e284955f87",
+            "biology_1000": "e55de38caec2ad9706a8aa2577c4537ab736a7466b5080039948dcbf5061ed62",
+            "biology_3500": "8e7cc5b79fa4267cc42605f9d9584ccde8ef92767b12bdb2bcc259aba12535e8",
+            "biology_500": "a35952cca391d6a07df24a18b67007edd2b3f5f2bf673a7ca144545167050f5a",
+            "confidence_100": "9562926db5d2b8be245f3059fa3d6e38cf14744f640bb3b46e6318bf4ab6d4f8",
+            "confidence_1000": "be238ec01655926a562c63b72b534bc0d8ab4d95e916c74e382f282b0851c169",
+            "confidence_3500": "77be7a6bb8a8f5a7664932047bbcfe17a136da201fd62aed92b9e001c8585a83",
+            "confidence_500": "d8297957608e3f59d990687b9edc9f2f4fac57caaf73af177dfd4b258665f2a2",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "d0079073bead00b03d8d795df4f69f1d1ba3f24848d3fa6ab426e4d3505a3125"
+        },
+        "rank_primary": {
+          "choice": {
+            "biology_100": "d5349be0e31b233bb663a0fa39651dd8bc52343621f57eef690870d1e4e22856",
+            "biology_1000": "64209694058d17205622a0d24cefba6f6b17bbc5da3d280be17c3ccccbba92eb",
+            "biology_3500": "bd31ccf1e204731189af36e62012d93b0f580ac34cb19039fb93c351ca6a56d3",
+            "biology_500": "434c1b7ab7b09ce6177c7aaf12b5ce0dc924dc9f3f78e82edc4e88f96791f8a5",
+            "confidence_100": "e32949e5e28eb07814e5a91d896f60dba086e8693382990333e988492b70cfad",
+            "confidence_1000": "c3e8a4da252ec709d18ac333c59a9f8fefe099d3643ed3294c1ec370a921f0de",
+            "confidence_3500": "06e08ce055a1a725e29d8b3d1954d766ea21dd3561455ce6e736be495273e018",
+            "confidence_500": "c0a3a1c60e6de5bed1bf6c29dec13dd8d4156fc88f5adae6296e136b60a58639",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "32e99e3aa21e0b34b0f6943a517623856b57b253d1ccc858f9862a57b0ee44f1"
+        },
+        "rank_signed": {
+          "choice": {
+            "biology_100": "0c74eff3ea9ae658628829f7e265cb0a6cc81ee1d9d476e0e46b9974a9131534",
+            "biology_1000": "bce6da5426c97d40ba91c34d336effc315eb633fe0298a034df2a99f772b1474",
+            "biology_3500": "e3f5f3844e1b3e15689f4c0fd3096bafbea7b91a6dc94052f9a8268c32bef71f",
+            "biology_500": "4e9ba93f5fc1fc28897e23bb40ec4035c9e81c0baa6fd2dbb44540626f243119",
+            "confidence_100": "a546d012173867f2641a90acc347dd9349dcb29bf28573dfc3a02b6fd08efcac",
+            "confidence_1000": "ee19c703979f150a137ee8c6ec31ad23f0a5e1536d6e3d9a72b896e0d41864fb",
+            "confidence_3500": "e1233c4a3afb55b169e9de7ed7dd166c6cf39dac9594bcf414b984aa651381e6",
+            "confidence_500": "5d79513ada18ad065f72568c898840b09a1cbf8b84e1be14dfaff24c6b8bdb1c",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "d95fe14b7398c046f192ffaf15c58d5a411756fd71733567d18dbaddd95af72a"
+        },
+        "rarity": {
+          "choice": {
+            "biology_100": "f378881abbd33ccc0a3a91301e886fb02fc0150a37f7b72c40cac173f20aa128",
+            "biology_1000": "1e3c63fefb7011844a11bc58ad989548cb1d7778d969a6b72a016ba360cbb031",
+            "biology_3500": "24cd6b2bb272462f63d987f298ac51982e68ff434dac16e9a1fe9197fe275bfd",
+            "biology_500": "8906ca9379f89b193c50e3e8e478a8720b6a07e76046104847ababaf91384031",
+            "confidence_100": "177652505d7baa5f8e837782a4c2455029fe30f56d110a48c7cdeda087596ff1",
+            "confidence_1000": "c3c35f550b3393533d987f7b458dc633ae85089dc0f540eb73df34d9b9162e98",
+            "confidence_3500": "58646de6a5f808b9f320eb44b5cb16f31892d5bb24c9e4b7a18893206c32ec03",
+            "confidence_500": "2fe3f4c1ff4b98877b892904ed1dbf4d373dd0dc45ce5ec100a3ea89cfbffb87",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "de15f601ae84756ec1f2f1bf2e8b7f703faa6c1dbbd05bf6a2fbf9d8c1f27a52"
+        },
+        "receptor_balanced": {
+          "choice": {
+            "biology_100": "7fce9162de3c8bdd9a6db0d6979811a308c45c36ee5802fcca76ee36e8791ce0",
+            "biology_1000": "6dfdf1d5a18b07631c85c6e1eee6bf87c25f088034954844e0b3ec5f0ff02ea6",
+            "biology_3500": "262647f44de7c5c5cfb424d919ee11e4543accd4413560aa05c60b8958a83850",
+            "biology_500": "d525c77427008a6b62a485dbd1b2226766f8eaa6fa6c5415de36d6f315a7ef24",
+            "confidence_100": "28ce44c279e546317fa25f614e83b768774432fdb5fa17d6fe1d1735355b41e9",
+            "confidence_1000": "0ebc1afff9cf266a340ef833315fabd92d01753098d7b4af9aad11885e09c310",
+            "confidence_3500": "33a2cc6c3959d93904ae77166a13ff5acee9ab47411f27c30767dadc62cc2e3a",
+            "confidence_500": "f79fb0beb5046d7287e17ab447817f1734ca9b1704fc5a8a7da1dc99d1c8747c",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "3e74601c34396e90a7f73f9895399c92447fca2f239c1f07f7e63db4a11a8ec8"
+        },
+        "receptor_broad": {
+          "choice": {
+            "biology_100": "4a706f1e77aeda0cded6fec759c5554af1ab6519abc09914161abc164d30e5ba",
+            "biology_1000": "83086ec863f8d9d2b40f7763ef258731eefe86c670102b8070e1acfe959396c0",
+            "biology_3500": "7c1ef58c929be7152559fbfec2d05cba51a1e401411c52542f66354009c4032c",
+            "biology_500": "d020b1c154b7d3a09cd32f8014a1ae5a51afd3bf192bf962c045b96b90f61032",
+            "confidence_100": "035d7981c4343f4b9b0d8c4c4b3b2455c68bbe4071f57f4c28eecdbcc43880dd",
+            "confidence_1000": "ef7162c87a2e87dcb6a3b72a7b4133fe25274506443e7eef2ac0dd9d244015f1",
+            "confidence_3500": "f06b18bd23b260b20f09b6f2afa47b0f6567a008e35e110bf2c0ab29c6721656",
+            "confidence_500": "0187e1d9271f1a900b89e5c2e315e454543f034a8c8cc3581c4ed9a08926d211",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "6cbdea357f1d5aaa5465b90b193bd96ab1743bc56addfc1dc51b0347c6e07e60"
+        },
+        "receptor_direct": {
+          "choice": {
+            "biology_100": "74d9c031efc3b45fd8f17d0eb29063d0b4ddf9e70bd34397291940a104b7e9bb",
+            "biology_1000": "90c77a77c591b86ea301c5eccc37ba3033834fb644a560fe9cf3d867402da56e",
+            "biology_3500": "45022c870a35b2a83f58973c4aa5e9af1a62a62a17cc1782d36ce41657cbbb49",
+            "biology_500": "f982ca06920160d969ffbda87cc208f3eec2936deb0d37fb4bb567212e46d971",
+            "confidence_100": "dca22d0ea2806fe1423cbae8562a8f7f40827f7b5a58d516b24487d2ac10fceb",
+            "confidence_1000": "e4ea54ccced32712e4d9c6a63b96c22735038a49d0d7103e329aa00788139b32",
+            "confidence_3500": "8e20fba00844861b5ec6f144cd1ae05332d35d02519338d75082f4e54ebda887",
+            "confidence_500": "bc7f8d61de421536d1864a9d068f06cc615a3a6d589f143b4c05d23d1c90fbc4",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "865b4b650fb5db200acd6301a6b43f90ee6d99e89f229b00ccf115bd5e60270b"
+        },
+        "receptor_light": {
+          "choice": {
+            "biology_100": "e253ae3f9822dad030963e170e92df20190a2873299bc5225024037378d79f5b",
+            "biology_1000": "9ddabf9db3e7b78d59365bf6c1b1dae3c5f6933e93f6acf07584fae8608abf4e",
+            "biology_3500": "8d75a31ee25f0be1eaf0ce1b7554a6c6797b5007a0e5613b62f7e2faab165c54",
+            "biology_500": "da0ce61e421d802c5bfbcac3e7968ee3c01bc1fc29534e7651654505dd6328f7",
+            "confidence_100": "02eb0c98f62348d7ae40c77e5dfcfc192eefc39c5ef62568415c5a696454fb3a",
+            "confidence_1000": "a772871b0c81c8fdca098ae07545a24ecd37367459418e84cb8043ea318fdd24",
+            "confidence_3500": "f7b1664d7234a0fa080acaa7994725fdeb74a4a7f6cf1d42f596cba3616cd0eb",
+            "confidence_500": "843a405a9c427a1afd9e738e5b2a02026415f44146dfdb2be756aae58ab8b80a",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "77e0e1cebfc98891549e5e7b77d7b7dc7fa26e0d662712359a63343ea4eb142c"
+        },
+        "receptor_primary": {
+          "choice": {
+            "biology_100": "a97b29a602fe08196375a878a6e4351f9b3fc1f857811070357da88cf1f0e760",
+            "biology_1000": "95c9345aeb3fbda99e668d9a4a563460d2663245c461d5f459adb9003922cd8e",
+            "biology_3500": "3862a7502d6fec6394fe6a6de022db8ffb96a6ed6963d7d4420a300ea4e7a017",
+            "biology_500": "f8da859ebd135af6ca9e65dac162b8a2314181d913a7e92be088c1b9daa003f3",
+            "confidence_100": "ef8ebb006a82a6adb5d3cb87f59ba85fe629be9581506d37ca86a2859b4c04f2",
+            "confidence_1000": "27dca1c1623a0caf4e78b7bc30c8ebfe6771ea761ea4fe14daa7273dd977163a",
+            "confidence_3500": "eec2ca0c07229aab99c82fe7becb655a971be7f226ea7f9389dfefa4fe2436b5",
+            "confidence_500": "f4242d4798943042a179cd7b2d83bcc0fa322301a996e91cc2e2aa0002c47a20",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "419fa8d1c11fc908f1da7eb4dac4e10b5a56ac32cb1c9ac65a0846695d83b001"
+        },
+        "receptor_signed": {
+          "choice": {
+            "biology_100": "3da8acfc45dd7655c059f9435c1a698d54d301acf8d31642781786c4f22f3e65",
+            "biology_1000": "6dd7b0f87eea12cd32aa79ec175f80919e2cf79a3f259416d58301f4a0ac4e54",
+            "biology_3500": "8995ab1dd62e1f2386672998b4d5822e122aaac20b9b51ec47d9c07d54338230",
+            "biology_500": "0a4b4ea4df282d6a9cabc942a7d8add01f624130f3d42201c2092ac9943635a9",
+            "confidence_100": "f8b69900e4252d8c90224a9f2ea90f7941600d18d501cfb8bc66b1b2cacab858",
+            "confidence_1000": "4e1cc6b473315c92a57f6f28ff2778115fd618216926f7d750e4efa625828bb6",
+            "confidence_3500": "a88d9f488a3eb4912911ae57a18133335713e2ea4f1d87fd5940aec72291019b",
+            "confidence_500": "1c4aeee5a30b6fc7f468dd16f715a8257af741546f0ab2ff62b4a15514e000da",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "74e017a6d84e862f8af96ca717eee721404ef20ce84f59d4f75147fbbf80e182"
+        },
+        "signal_balanced": {
+          "choice": {
+            "biology_100": "a63c343fc25e7666fd231e9a25a97a98558147242f2baca53579de60da38733d",
+            "biology_1000": "73f188898d1b8a637ba6469549b2c28e4cb4bcca34e09759dc07993dd3039b6f",
+            "biology_3500": "82075f257125ff5c9026a6a8e190757a50e74e1ef01c9f0ab9057b59aac04ee0",
+            "biology_500": "c6c7cc5e03149d1837cf7b354fce10a75743b79e998cacacd05fd9601168e665",
+            "confidence_100": "29440285d9a955b9d460edaa4bb29be6e1d2a5251a4c8318abd39fdc82c68b02",
+            "confidence_1000": "b301768653832ae2ebc439dfbe29b389fe8df8ccb701dcff9b402396c6066582",
+            "confidence_3500": "138b658b06390e2432155d1a7f69e3285bbece8269ecaf51890180fb10ae1c83",
+            "confidence_500": "ebe391252ea3d64c2bf785990fe50477a35d05e54816e98f8a7c1dea0d1ca7a8",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "2fdac89a2a7b9a481eb4c75438f3da8e2944a2d8d0d5ff903adaa5db909e4c04"
+        },
+        "signal_broad": {
+          "choice": {
+            "biology_100": "6700c8b8c66f4743c1aec462efc887b874d5708c4b9af10cd7d256a579ee6c04",
+            "biology_1000": "60fc8ced7a359db63832d2244fdd3f044efdb3f7a6d9384d3e0a3823b8298b73",
+            "biology_3500": "aa3a89b610cab02e4cc9e4f2dab2df904751d34222d94103442e1d36f2858a56",
+            "biology_500": "1a9bb42f6c7e00b1f0303c1a7ee095facf5536eff59bb22e893046de54ce0733",
+            "confidence_100": "7500b3ac4c78e1e3770f9fdbd79315165bdd114126b46cc6151a25a49217be8d",
+            "confidence_1000": "e7fd72021ff08c68f2a3376861756579f80b479af81bd05bf5a435d9cd6c2984",
+            "confidence_3500": "67a4ac0861b977a3afe5c5b314855eefb220bd7af1607abc644fb90658a832f9",
+            "confidence_500": "67e79fa2a0d6ea7a79c68b599518625c837f5238fb703a63a89085979ca3803c",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "9bca7f0eda88677120034c73b52c493ab2745ab2077cafcc7eb65e503c327831"
+        },
+        "signal_direct": {
+          "choice": {
+            "biology_100": "ddbb6f8a26969b3b6aba68c328c76e43d39c46d944a3d2c9e88bfbdde39f9cc0",
+            "biology_1000": "30cc7755e63b20828d834fa4be904d9543484bd30922002bfc39b72944cd14bd",
+            "biology_3500": "55149b75ec02c4b8d2db8d9fe2a89f437ebb1b14bea2295a97778ec5546115cb",
+            "biology_500": "8f836f5265463954ace9e60a2fda653eb4062a63d2104b39f4dfda9512dbd5fc",
+            "confidence_100": "67d254d3703af8e59e9cc96c9fb9d36311e4c2b058ad7e367b1f3582d711417b",
+            "confidence_1000": "7b52a7e76700b8b8bc4b765f7f455aa4afa068f6e616c81d55ba117a6ca7f32e",
+            "confidence_3500": "a9a10c8b044fc25ffda31665c937ddb0a4955d6e2530553c72a5e03f3e281627",
+            "confidence_500": "c1c3fb44e6cac44e630f0b6c91b85a4e72b5d7ae0b472b02c0e27373ce3a9679",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "4d32ef8439ca92b81150865afc8986b4dbfb72f7d4fef9c45ddaceeee27a7cff"
+        },
+        "signal_light": {
+          "choice": {
+            "biology_100": "9dae20b3cad83d261a00108a0ac7f7534b45512dc014bb7098422e96b168affc",
+            "biology_1000": "13428d4be5040f78927076ed716eec6b8e4d65554c09f0374a38cfe59f6a8665",
+            "biology_3500": "f1dcd84cc140c3ec6932b596077700f774a4f9b4456da1e822a3c6d01965c348",
+            "biology_500": "d3098f61e02dfc6ec60fd912286fe588658196ba175fcb8bb1992777f5f06cb8",
+            "confidence_100": "3a7a106a594dcc0cf4ab6faea69d4c4aacaa817dfcd23c1b7b1d94e87736ccc8",
+            "confidence_1000": "a9fbd8e6b90ec12cf22620c1fed118b00cf098fc405183d6be820a979592d676",
+            "confidence_3500": "490d74703e99853dec4a5028447b5a1a2406bec2355941f3835c1626b5c08034",
+            "confidence_500": "fd56249b04311d07b048c48c36c3176481affc244e51683497e543bc552182d2",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "85098dc18b67e16a5169331c5e7abe2e1c1192d674a7d78eddd872d33fe2115b"
+        },
+        "signal_primary": {
+          "choice": {
+            "biology_100": "5114950b2f8cad7071be6654c3707e5d1be57eeb2f42c785139d99295f9708c1",
+            "biology_1000": "ed013ef4c037e39448a2aa3ca5561d1a62f2c66fee5b1a16239a19d7f832551e",
+            "biology_3500": "446f89114fed2215d664bcdc74a4889346abbad92223093531eca7d737fde989",
+            "biology_500": "e588c742da80af0fd32c3c088de3b98150c67dfb87ecc6b97ce9aa6c1ec69349",
+            "confidence_100": "d4687aa24dd58c6be05b36961a449473b2d14d03a77af63e20406f3f1015e46b",
+            "confidence_1000": "f1164029333b8a75a30f7116066f67e5b93abfa24248f2402329756b2a8ecc1b",
+            "confidence_3500": "74645b7471dee5045978b9dc3af382e45f3178ce950896103955e3fb923eaf12",
+            "confidence_500": "65b45a0d995378836ec9d20edbf0ec72acb2745ec66a8867df8f8381a47311c3",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "0b5c4c66eea8f7eae190ca8d3e3b1844453744e6ebd4860af28b77ef2c303b5a"
+        },
+        "signal_signed": {
+          "choice": {
+            "biology_100": "eefa52d309226ba8e96341856f1d57fad1a67e71360cf1f38d7ad502d8cd1f8e",
+            "biology_1000": "a071412e4d7d09f077f5ba4d28ba8283e924aff47011c6551900aa8014140f15",
+            "biology_3500": "4db102e37ef81ab67ac31ec28fb5a300c8255395e2ea9dff7856bd6ae6765d01",
+            "biology_500": "58307beb5ce9b327f37f5462b61b6e74608baf49021475808d4cd491c1f79e36",
+            "confidence_100": "b893b57bc3697ff4dbc4c3b63052f8183a4c9ec79a1585ccd701af07f6805840",
+            "confidence_1000": "2e7dd95b66eccba9974abb23cf57041af5076ab6916878eb4f08061eb6cd136a",
+            "confidence_3500": "cb92fede05efbb5365008948725334ba5d63ef973f45e8068ef4266b5096244e",
+            "confidence_500": "a60d5d04c4a454e9849213be8d3391de18e0e0be6288567a5354e5c2abe1184e",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "f18356e85201ecca7bb1eb7ae1561c617a4ab68752be6ec3f42b48291469c97a"
+        },
+        "support": {
+          "choice": {
+            "biology_100": "295a50bcfd3b21e91b5f16c3682dbeddf1d0f2bc313463b63f917893794d652d",
+            "biology_1000": "9fcc69bbb5ca97d77769cc5763770de3b0650185913e278fa4723afafff32d9f",
+            "biology_3500": "cbf5363aa01c841f53059e530d8f5ac1cf3fa184914b8094fc25816c9268dcb3",
+            "biology_500": "7ce979172d76383aeca967f2e90197983ed248acffa2afbf82d12e3820009f86",
+            "confidence_100": "7471085738061f0de2ef4ef0eb83810e19bad626a50111d72cbca43dd841da5d",
+            "confidence_1000": "97ab5dde0c3420a18f40fc0dad127d627755972a36baa584743d8a135e1abac8",
+            "confidence_3500": "bc16556c998a9bed793cbb5dbff596d2d737d820ec4507aadf759a7d760c5618",
+            "confidence_500": "6758428335630d9f033dbd7ca0ccd3b971274086218ce308e4142480954412a6",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "12e38b626631cdeb93cac20c1a6d6502339df95ba85336204f9253f960f9acc2"
+        },
+        "tail": {
+          "choice": {
+            "biology_100": "8e9140464c2d13a611f24c2e8615369230a8ad6ab4c0d0067e69c2d448d26d05",
+            "biology_1000": "f258e29da3bb59126342358755090199e2aa88d1c6305f0aac621520918b2e30",
+            "biology_3500": "2cb638530356957d04682d2620986dfc8e11185c92a5af5c6ee19081aed3bed5",
+            "biology_500": "d4beaca6bbf7952ae3af8e88a47d1f0ba93eacc1b3a376662cfb19200706d5ee",
+            "confidence_100": "bec2cfd066577c3ac07195f078b73ec29791981218891da06cbd91707f4ad040",
+            "confidence_1000": "9b6803b66cf0f699e6746f857a6e872784937f21a41ebc7e7cdafacd814d9838",
+            "confidence_3500": "0438a5437a52628688fdb96f75228ccb1a67d271567bd9dc020fde4265f46103",
+            "confidence_500": "600af691038ef605973585140624a7afa465f9b2376fd214d81cea82847571e9",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "8bc3e3651193ed0a0d3f2c1784729489514d6a890195ca1bb29f472503ed46b3"
+        },
+        "unusual": {
+          "choice": {
+            "biology_100": "18055558851fa1b6c1d44f4805812d5f42f0bf68242e77114d542c2d8fda89e9",
+            "biology_1000": "aaccf371f519a348500bb13c746c02efe0d02659ee472a399853c1e536de48aa",
+            "biology_3500": "8976aacacc513d7b5e1edc3fe175432f2850d3e376223e8e88d627d99920505d",
+            "biology_500": "f90fc28cadf306504d533a5ddef72e8a3825a4def6bc591ae0b83bad0cd8c001",
+            "confidence_100": "6a0c2d7c0a37d1bb77d8e779168234eb07cedb9f7e6383fe927cc53f3aee3458",
+            "confidence_1000": "875d2a9bf4d99e1f1408bb6262507afe161358dcc668430ac7b080ed3a1ca0e2",
+            "confidence_3500": "a9beb11f8e44eb762a92f51754f61d18f78cd7e5e7f9f7bd3545c16def3a335e",
+            "confidence_500": "da380f1c4b4b4322b0a2090d8447cc25c39280c4c5947c81334bdf48a37228a9",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "35d9f319a80d26e91a6f0cb376916cb7c9214a940967f27b7eb98c3b35ec522e"
+        },
+        "vote": {
+          "choice": {
+            "biology_100": "6821667518c63cb6e565e1d5756e2cfc65b3fd09b1c3c881447da1d2bdf213d9",
+            "biology_1000": "bf4f4ec18d57456eb3f58a26a9ad2ad1719aacf37bb649550c0af106efbe93a8",
+            "biology_3500": "583fae17f4601e78a1b86798ca508484673b63a9095f1e960640885a211a4219",
+            "biology_500": "10513737a462c5b6639ba3c3308e2035f729cbc3fac52717e513edaf05ccfe73",
+            "confidence_100": "10cd658feb804b47e42f65c37b447f84df22b42429349e9371d84e0cf9910da1",
+            "confidence_1000": "e33fdf05c8be3f7c41b8a2f99740e90b4a01ae8f17135eb732ac375270440775",
+            "confidence_3500": "6e6d1a1420e8ade3426c98b2ba31bedb6a05cdd143262f716cc1a224d4ef0af2",
+            "confidence_500": "2d8c1e9f5ef51c6eed9d2a1b2c01be5b6fc34e8ab03456752371672e31077d4b",
+            "cost_100": "887d1220b7a44f5d8ec427503d2330139acc645a46b81784941644099942937b",
+            "cost_1000": "102654ce5946e8722bf033c5ae9d10a730aa77ff68aa20236c3b4ac551b7183f",
+            "cost_3500": "e5a61faf4ad30bcf759863192fc73b3eb53e982946c80d2282e9504343f0d29c",
+            "cost_500": "82e75fb8164e54a1d4305168a54628ccf81831fffc6d027ed2004033dc030893"
+          },
+          "list": "08666cd68c9cb3ed20a361f0ac3662e64a0db30621b98761a3d58f16be67c90e"
+        }
+      }
+    },
+    "slot": [
+      "6238469063cd6884db9b5d41638f24e198031cace2835377c27760b2753abcce",
+      "0f2fa225912f78d87a87ae6ddb8701643e38c6892556d8a5f2d44771911072f7"
+    ],
+    "source": "3d3a35bcb4bf86786c7ae29ba580f842b32bda466b6b910b3979ce615489cbe1"
+  },
+  "tables": {
+    "exchange.tsv": {
+      "export": "d5a91c63bee8e89d04c80b36d04daa21ed60471f57de636b6a7d5dbf3ac9264b",
+      "original": "d5a91c63bee8e89d04c80b36d04daa21ed60471f57de636b6a7d5dbf3ac9264b",
+      "rows": 504
+    },
+    "paired.tsv": {
+      "export": "3b0e8f929366244028c757ac806a792117e4ad11c38d3186d52d8c333e1d407b",
+      "original": "3b0e8f929366244028c757ac806a792117e4ad11c38d3186d52d8c333e1d407b",
+      "rows": 1968
+    },
+    "ranks.tsv": {
+      "export": "159c218369feab067744332b384268e225dab61c901e35c9ce67ee695a6b27ff",
+      "original": "159c218369feab067744332b384268e225dab61c901e35c9ce67ee695a6b27ff",
+      "rows": 507
+    }
+  },
+  "test_rows": 38814,
+  "years": [
+    2022,
+    2023
+  ]
+}

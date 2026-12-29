@@ -1,0 +1,59 @@
+{
+  "code": "a9068a43077982c0548e9e11e471d150a142f9fb068834a8b10f9605e34fcf47",
+  "draws": 8192,
+  "raw_receipt_sha256": "ac29ce077c450e94d227c049786da49440f1f9f8ebde7afea9e3e61311ceddfd",
+  "rdkit": "2024.03.4",
+  "scoring": [
+    "60490af52530fd43e6eb6b98abdb63b0737186022b07f171e0db9f600865331e",
+    "5f851fd175c4bfca34764f9b13f1bdcb2747746a5590ac5a99bf77952741735b",
+    "e7ef79b5b5d54f36fd2facca4d1f72ffe16ba53355ba7faec49ede19694d6150",
+    "82cf5acc7d49215e3ffb1c8b44848626663d439eb9367d7b9739f5d400e1432b"
+  ],
+  "seed": 28713,
+  "sources": {
+    "assays": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "controls": "1562cd4e555e9cf4b10ff3afa5d6bd41ba7ab0f90b134f36f1bc70ec2d6d3374",
+    "current": "1af37999ed5a5ac1c08724791550347ca92ab6c1c926242589c60565c72af70e",
+    "events": "8e1ee065f2f994804ac954970417f194a49c5ebfd5a201132dc803d6610e6d2b",
+    "ligands": "1a2c0be8702012f2aaf8f20b4e8b051a8bb1fb1a29025896c8eef526dba8fc18",
+    "metadata": "5bff356ed919c768a34ffbae17709ecbb261170ffce367b4e3a49cf0d4075e7b",
+    "policies": "e79716b89efd6304e22975b12248c28cbb7fe5b612a2be0107d67e435601cc94",
+    "prior": "568888476ab87c1e0679641cb6a1bb3e6f2b18707fd8634ba57eaf4759f0a8e3",
+    "proteins": "dce5b61530b73d5071169e81774378772c1644582e75cb541a3760a8f444f772",
+    "reports": "747daf37c580315c6788dc733d359b70d2bc8c3cbc05446cce363e650f49f019",
+    "surface": "eeb06811d5d38e03587c0b859ec6ba181ab2a8fbf0fb62e1d0744e527dc9a958",
+    "types": "5855c1ef7aeda66f80119b559f3b08d0ae1ee09dc03b6d473d095f320cc6f290"
+  },
+  "tables": {
+    "coverage.tsv": {
+      "export": "50e36c1700739066f6e5db1d86e33693acf342f53bb9d722574b59583eda1591",
+      "original": "50e36c1700739066f6e5db1d86e33693acf342f53bb9d722574b59583eda1591",
+      "rows": 54
+    },
+    "fixed.tsv": {
+      "export": "c4d4ca11303192d3e8be17209ee892134486e2089c80d3bfd843a172457a32e7",
+      "original": "c4d4ca11303192d3e8be17209ee892134486e2089c80d3bfd843a172457a32e7",
+      "rows": 378
+    },
+    "paired.tsv": {
+      "export": "67fc206e829821d27cb6c5b59fc93effee65b02c6428f489d7d2986c1ce59c6d",
+      "original": "67fc206e829821d27cb6c5b59fc93effee65b02c6428f489d7d2986c1ce59c6d",
+      "rows": 648
+    },
+    "polarity.tsv": {
+      "export": "d4451c93bcab8fce76df4999e642bf9c706c9bb0a0ee313498bb11f7567983a2",
+      "original": "d4451c93bcab8fce76df4999e642bf9c706c9bb0a0ee313498bb11f7567983a2",
+      "rows": 63
+    },
+    "preference.tsv": {
+      "export": "9be127527e8d59bf6b419aab173fa1da981e62ce8228c1fd01fcb636851de318",
+      "original": "9be127527e8d59bf6b419aab173fa1da981e62ce8228c1fd01fcb636851de318",
+      "rows": 176
+    },
+    "selectivity.tsv": {
+      "export": "95bf631f4c1aa9980b039ba5cceec3d13622904d578a8cbf702c30959beb2ad6",
+      "original": "95bf631f4c1aa9980b039ba5cceec3d13622904d578a8cbf702c30959beb2ad6",
+      "rows": 264
+    }
+  }
+}

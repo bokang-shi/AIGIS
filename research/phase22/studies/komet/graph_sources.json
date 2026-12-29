@@ -1,0 +1,206 @@
+{
+  "files": {
+    "COLD.md": {
+      "bytes": 4372,
+      "sha256": "424a54dc532b757b2775de1669159cd4460adbf3d44ec12edfe45d5d590b4208"
+    },
+    "CONSENSUS.md": {
+      "bytes": 3900,
+      "sha256": "f79ce6eb9d7554a4afe46fd4b374e1dd55670ba67148a0b049d1127bdc252c41"
+    },
+    "DEGREE.md": {
+      "bytes": 6208,
+      "sha256": "871ce0d3d2c79c3eb8692bebb9d1eecf54c45deece0d3a8a654e53fff993d9e3"
+    },
+    "GRAPH_REPLAY.md": {
+      "bytes": 7185,
+      "sha256": "82ac36f097fbad60678d0c8ceda6df9c0b675e00550d9ac97bae8c411a390052"
+    },
+    "PATHS.md": {
+      "bytes": 5829,
+      "sha256": "2b9e9bf16e6d1466d4edc3ed77be7c04c1901ea2798d019c99e3240570012a77"
+    },
+    "SWAP.md": {
+      "bytes": 5105,
+      "sha256": "7262d55b9f6ddf01bca6cd907309b943a2bf5f007c8fc1b9eb8b644b0d4fa9c1"
+    },
+    "cold_fit22.py": {
+      "bytes": 7559,
+      "sha256": "78c1fef7b953692c8e5145c5439eb1bd3868f6ee230e2c9e4fc60fa02a99b925"
+    },
+    "cold_graph22.py": {
+      "bytes": 6184,
+      "sha256": "5f5c7a0a34532a163c30455831dd28634bea8fe3985083985c6ef1c64c958344"
+    },
+    "cold_roles22.py": {
+      "bytes": 7008,
+      "sha256": "46921f752fe3f78e2f168899c23888a26535b604ebef930706dc88f3a0e8aaec"
+    },
+    "conditional_resampling22.py": {
+      "bytes": 3754,
+      "sha256": "b0ee92ba779bba0fb79357f601ce4991ecc1d7eb2dc8ac9d9f7d7406fc117054"
+    },
+    "consensus_bindings.json": {
+      "bytes": 926,
+      "sha256": "7f7c1dd044bc55bf3a4b55a04f1b4a4f258fd3bb0bf267a1702e8bf2be91d816"
+    },
+    "consensus_core22.py": {
+      "bytes": 8626,
+      "sha256": "fbbd0b19c5f69ab4d8b263d37dc565dc88988ae7c6e76bba70b709c4f9c18c14"
+    },
+    "consensus_review22.py": {
+      "bytes": 1473,
+      "sha256": "25ae778f31878ae9113bd0c28c924f22ee19ba1127ccd8f4e2e7fa38ec3a0760"
+    },
+    "degree_context22.py": {
+      "bytes": 6515,
+      "sha256": "149724310647f9e42d979d96d2b912131a10b9cd31df23d79720a8c83d8313d7"
+    },
+    "degree_edges22.py": {
+      "bytes": 6037,
+      "sha256": "ec812f2a07afd23cdb7d356449ce2ec9e5abf81512d0b919dcd87a9230245712"
+    },
+    "degree_issue22.py": {
+      "bytes": 6982,
+      "sha256": "f8e3f71aa726c564ef9a567629a96a7621e80dcb8d05651a0f177a551926e626"
+    },
+    "degree_model22.py": {
+      "bytes": 3241,
+      "sha256": "36fb3791eca18eaf313c2e95d140b371f9c117082f17bae5c95151939e158186"
+    },
+    "degree_prepare22.py": {
+      "bytes": 2481,
+      "sha256": "79b51b253a93fa3a7022c348e5377cf1db50c8ddb215df7db6d0172e0aae3438"
+    },
+    "degree_review22.py": {
+      "bytes": 8840,
+      "sha256": "9c7a910cdeb3f40ee6ab4296f8a282ce3de7f9b5118f67544237915a7873a363"
+    },
+    "degree_sources22.py": {
+      "bytes": 4651,
+      "sha256": "2873331a24722a6a23c9ad7e94555bfcd0c90a957ef95cb13e145ade790c11a8"
+    },
+    "degree_train22.py": {
+      "bytes": 8318,
+      "sha256": "979cb2639e650104c8d2b21f395b10512197d4ff239a9083799fffb4a33301d5"
+    },
+    "graph_archive.json": {
+      "bytes": 45728,
+      "sha256": "bdd9e53055acede87109749d397eb241ab5ac95397c7123d5f8a5f348faf5f74"
+    },
+    "graph_archive22.py": {
+      "bytes": 2858,
+      "sha256": "e659c43d45d30659f55da5c8324b370193eb3ced764301d3c2b589d37da9555b"
+    },
+    "graph_controls22.py": {
+      "bytes": 12046,
+      "sha256": "3c26acbcd019764ccdc5fd372c561d279f1a6ab4a8295d85071b0f97ad469a09"
+    },
+    "graph_diagnostics22.py": {
+      "bytes": 5024,
+      "sha256": "f0bd2b768b8047917c256e2b2ebdf45b0d83b64844f9f3798a08229c71b89755"
+    },
+    "graph_inspect22.py": {
+      "bytes": 7498,
+      "sha256": "ac367259bd32917873f5878ef3d9cf61ae881e8ad71d857f33ac6da3a5f25b88"
+    },
+    "graph_selection22.py": {
+      "bytes": 3390,
+      "sha256": "253f4461c094b2d99f5179b63246d3daaf203fa8d1cfefc2a60f32a08a0d0fd6"
+    },
+    "movement22.py": {
+      "bytes": 4242,
+      "sha256": "b014166bca808b0acc59fb8f05331a2d5f6db90c8aef729e9cd7f8f9ad9bcb7d"
+    },
+    "path_fields22.py": {
+      "bytes": 7017,
+      "sha256": "7a03550c104324533b2fbf567ab8a25864b69da60a99d88b06ca84e14b0c3ab7"
+    },
+    "path_issue22.py": {
+      "bytes": 7656,
+      "sha256": "fc8c8cbb4895a4b844ad627fffbf615d3fcaad4e19df29291927f08803e3d5b9"
+    },
+    "path_model22.py": {
+      "bytes": 3659,
+      "sha256": "ff7bd1ed59c467648f78cf702a5571bd5c51c9f733ceebe79b1f1a5314b2ec13"
+    },
+    "path_review22.py": {
+      "bytes": 2933,
+      "sha256": "39279e83b04b5386ca7acc747626cc84c401adfd43dbf92c1f0bb0c41a46ecde"
+    },
+    "path_train22.py": {
+      "bytes": 8700,
+      "sha256": "1a7c39db7096de620cd55e73eec77f4cc66826cc40153aa8a8377765bed1eefe"
+    },
+    "swap_fields22.py": {
+      "bytes": 4979,
+      "sha256": "85751c78afd8ee6bdb77da1f7e9b0bb15c06a511c8099a6f4c7785d1db52c969"
+    },
+    "swap_fit22.py": {
+      "bytes": 11191,
+      "sha256": "60c2aa7796af7aea35e7b9c7b9711ee4082e56190e1063fe26ac639a865156ad"
+    },
+    "swap_graph22.py": {
+      "bytes": 6990,
+      "sha256": "f23641ed9d3c7ce38404b3a724068c978c546366b75bc9c04b9f8e52f35528f1"
+    },
+    "test_cold22.py": {
+      "bytes": 2584,
+      "sha256": "f60fc70e6820e9af6d3b082f99f8d796f9165edd126c38ee0ef2303dece18f4d"
+    },
+    "test_degree22.py": {
+      "bytes": 4437,
+      "sha256": "7fba3780bd123de55fbf817dd3498ac4bb45c26d282970c4089f216d934c5cb0"
+    },
+    "test_paths22.py": {
+      "bytes": 3472,
+      "sha256": "b81bd5f0c2dc80f5f482ede66596890a30c432922f4a1d5d129fb6da926e04d8"
+    },
+    "test_swaps22.py": {
+      "bytes": 1824,
+      "sha256": "d52a7d7d74d1a25c552b1a1743dae0fee07267f66cb61df8475467c1d76fbf12"
+    }
+  },
+  "private_inputs": false,
+  "unchanged_source": [
+    "COLD.md",
+    "CONSENSUS.md",
+    "DEGREE.md",
+    "GRAPH_REPLAY.md",
+    "PATHS.md",
+    "SWAP.md",
+    "cold_fit22.py",
+    "cold_graph22.py",
+    "cold_roles22.py",
+    "conditional_resampling22.py",
+    "consensus_bindings.json",
+    "consensus_core22.py",
+    "consensus_review22.py",
+    "degree_context22.py",
+    "degree_edges22.py",
+    "degree_issue22.py",
+    "degree_model22.py",
+    "degree_prepare22.py",
+    "degree_review22.py",
+    "degree_sources22.py",
+    "degree_train22.py",
+    "graph_archive22.py",
+    "graph_controls22.py",
+    "graph_diagnostics22.py",
+    "graph_inspect22.py",
+    "graph_selection22.py",
+    "movement22.py",
+    "path_fields22.py",
+    "path_issue22.py",
+    "path_model22.py",
+    "path_review22.py",
+    "path_train22.py",
+    "swap_fields22.py",
+    "swap_fit22.py",
+    "swap_graph22.py",
+    "test_cold22.py",
+    "test_degree22.py",
+    "test_paths22.py",
+    "test_swaps22.py"
+  ]
+}

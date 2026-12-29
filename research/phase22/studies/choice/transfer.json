@@ -1,0 +1,128 @@
+{
+  "programs": {
+    "choice/axis4096.py": "ca977bd6ac56918ab8315698fae171482ebec85ddd163de9ab0698f973bcf6ca",
+    "choice/class_read22.py": "de268bb019e1c991a336a793695b1bc7af3642519cf2733cdd868a4f9058d6f8",
+    "choice/classifier22.py": "2a7665dd6c987bc8cf581892f651161023ed7a3f5a0cd2d21fd5675f565c4fe0"
+  },
+  "recipes": {
+    "hClassA": {
+      "args": [
+        "class4A",
+        "p3_1"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hClassB": {
+      "args": [
+        "class4A",
+        "select_1"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hClassC": {
+      "args": [
+        "class4A",
+        "p3_2"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hClassD": {
+      "args": [
+        "class4A",
+        "relative_1"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hClassE": {
+      "args": [
+        "class4A",
+        "all_1"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hClassF": {
+      "args": [
+        "class4A",
+        "select_2"
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 23,
+      "gpu": 1,
+      "program": "6a296197eb13b749",
+      "script": "choice/classifier22.py",
+      "wall": "01:12:00"
+    },
+    "hGroup4": {
+      "after": [
+        "hClassA",
+        "hClassB",
+        "hClassC",
+        "hClassD",
+        "hClassE",
+        "hClassF"
+      ],
+      "args": [
+        "class4A",
+        "check4B",
+        "p3_1,select_1,p3_2,relative_1,all_1,select_2"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "2195f88afadd42b1",
+      "script": "choice/class_read22.py",
+      "wall": "00:26:00"
+    },
+    "hSingle4": {
+      "after": "hClassA",
+      "args": [
+        "class4A",
+        "check4A",
+        "p3_1"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "2195f88afadd42b1",
+      "script": "choice/class_read22.py",
+      "wall": "00:26:00"
+    }
+  }
+}

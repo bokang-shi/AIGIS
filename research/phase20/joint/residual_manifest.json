@@ -1,0 +1,22 @@
+{
+  "algorithm": "calibrated molecular estimate plus one non-returning transfer",
+  "history": "Original later only",
+  "schema": "raw receptor IDs, one [10] row per approved position",
+  "implementation": "residual_relay20.predict_later",
+  "sources": {
+    "residual_relay20.py": "7d4cafb2446a03ba1337e60e286f0fd6aeee67de28ba6f932af871cba752e00d"
+  },
+  "relay": "da3fbba9423b37e1e25c3035a4441c4bc0f089319b049b7f6b8760c74dde1c7f",
+  "calibrator": {
+    "module": "error_fields20.Calibrator",
+    "signature": "d40ea30bf78bcd93a96547aa787abb0e4c002ffc01c8372f81658434b59c8a39",
+    "sources": {
+      "error_fields20.py": "39e8bc068bf6854bd32df8b4d9a607b03e60a237b47228f0e6e92e86d8ba3522",
+      "error_live20.py": "bd1534194e3c9601bc5bb1f5f956db47e24871247426c07c43f1cc1c460fe972",
+      "error_panel20.py": "aa40ca35746da8aeb75259d33e98aba92a208a58f1e908cc73a9748c1faa6124",
+      "error_scalar20.py": "fa83491965be0e3f995e8228950dcdce749bc96e3919daabc5a93de9e336d67d",
+      "posterior_one20.py": "4c861de85f2825ff761b5e15d5c080ae88a4853b098947d3a7a2e0c1ac0ef78b",
+      "tail_score20.py": "526b85ba38eda6402cdd3f699122de2d0bf48db81d260a668919319dc76467f4"
+    }
+  }
+}

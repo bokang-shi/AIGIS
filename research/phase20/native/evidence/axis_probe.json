@@ -1,0 +1,61 @@
+{
+ "archives": [
+  "broad.npy",
+  "library.npz",
+  "measured.npy"
+ ],
+ "bank": "d7458e299a34158d22740f366bf53523e63b01e9d7f1b875312650f80e20e6bc",
+ "biology": false,
+ "elapsed": 25.665935426019132,
+ "exact": 1219392,
+ "fields": [
+  "address",
+  "eligible",
+  "primary",
+  "ptr",
+  "roles",
+  "target"
+ ],
+ "implementation": "747507d64bf736cfd3e6e4fb8306d98ed688f553773dae5fc614fdacced3facc",
+ "labels": false,
+ "mode": "probe",
+ "n": 64,
+ "original": "8d6d9d2e1ea89feb7dac472678b42c436e09307f1a0038c0835cc67860e84eb9",
+ "role": {
+  "0": {
+   "peak_mib": 2205,
+   "rows": 16,
+   "seconds": 20.715394465019926,
+   "sha": "47c427e349821c41a5d7e9d1c818dcc55fe0b993375a71caa21321f47fa6a54f",
+   "total": 22.160810236120597,
+   "verified": 304848
+  },
+  "1": {
+   "peak_mib": 2205,
+   "rows": 16,
+   "seconds": 20.80120477010496,
+   "sha": "cf22f3e370d59b1d5eaf12e8849500e9e4048b79a9afef678ff137fc3dea749f",
+   "total": 22.319375112187117,
+   "verified": 304848
+  },
+  "2": {
+   "peak_mib": 2205,
+   "rows": 16,
+   "seconds": 20.933934698812664,
+   "sha": "080111dc68e8c713c3dd37f60416312bd1f85dbfc07845b393ac914035ce4b65",
+   "total": 22.51018863194622,
+   "verified": 304848
+  },
+  "3": {
+   "peak_mib": 2205,
+   "rows": 16,
+   "seconds": 20.84017950994894,
+   "sha": "6b00b240856795d4c139ccd5e80c803cd16607b3c19c4ab1fd818dd8e1f38154",
+   "total": 22.50231606909074,
+   "verified": 304848
+  }
+ },
+ "script": "a5c49a13fc0e9c4000d21c20a0b3700e46d29cc768f3ff8d73c111a799e1ff45",
+ "source": "4e29b73fd407dc4513e0bc98af6770b911fcd0a66b077441dbb6e924fc2b86b6",
+ "weight": "e8dd7a0cd6a449aa48e52d096b4e3b3d74d2487a55c246cd43925de600a53926"
+}

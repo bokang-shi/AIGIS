@@ -1,0 +1,61 @@
+{
+  "code": "d3d17e573ad50eca5c52ca8602d14bdfe093b28587e131f8ea29337c1860f14d",
+  "comparisons": 19,
+  "issued": "e4ee81bc61257f9cb493242af9abf09c3f26b80c1cbeb920de3885fbfbc5e971",
+  "pairs": 31224,
+  "plan": "5042bc5f4854e8ecbaac0341de3efdad5cce8e941fc7a5681682e6a82f2a0f02",
+  "raw_receipt_sha256": "2c96a047c8e8f4419911f24043a4a3c9b989d0b7ed417e87dbacf73b663b7766",
+  "sealed": {
+    "assay": "126db7e6e61482d094066af34515b5b482609e71c8794844feac1c1228f16a0f",
+    "interventions": [
+      "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+      "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+    ],
+    "keys": [
+      "direct",
+      "biology",
+      "matched",
+      "full",
+      "full.placement",
+      "full_control",
+      "functional",
+      "functional.placement",
+      "family",
+      "annotation",
+      "domain",
+      "seq",
+      "esm",
+      "panel",
+      "augmented",
+      "joint_chem",
+      "joint_aligned",
+      "joint_misplaced",
+      "joint_fixed",
+      "joint_protein"
+    ],
+    "labels": false,
+    "orders": [
+      "22d00628351f397d6ba7d88f14c29b1054daa0ddd384959cd5b0cbe95981816f",
+      "52ed14741f88f31e9054f99da0efbbbdfef8d470a08795a4949130166ae00f5e"
+    ],
+    "plan": "5042bc5f4854e8ecbaac0341de3efdad5cce8e941fc7a5681682e6a82f2a0f02"
+  },
+  "tables": {
+    "components.tsv": {
+      "export": "00ce88b499d5868498ccb8677f6138dad02c5e1b25e2f096d183126f4e5ebbbc",
+      "original": "00ce88b499d5868498ccb8677f6138dad02c5e1b25e2f096d183126f4e5ebbbc",
+      "rows": 9500
+    },
+    "slices.tsv": {
+      "export": "71630f3b97f234cd9feccceb433650507aacee383dd3d1c5f49c1e39053aaf17",
+      "original": "71630f3b97f234cd9feccceb433650507aacee383dd3d1c5f49c1e39053aaf17",
+      "rows": 2375
+    },
+    "thresholds.tsv": {
+      "export": "3e4eec6aa68000ddfaba0fa69e6e56caee168e0d21a3d4c33541df2e4a3e538e",
+      "original": "3e4eec6aa68000ddfaba0fa69e6e56caee168e0d21a3d4c33541df2e4a3e538e",
+      "rows": 9
+    }
+  },
+  "views": 64
+}

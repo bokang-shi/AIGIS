@@ -1,0 +1,35 @@
+{
+  "files": {
+    "CAPTION.md": {
+      "bytes": 4615,
+      "sha256": "c24c102c9ff766c62973e227491b49966c17bf6d36d48e4a0b57df70280e589c"
+    },
+    "draw_precision.py": {
+      "bytes": 8291,
+      "sha256": "a2add4733fb7b7d16361bbf58501c95539a8bc96dcbb8908ee87e59df4235033"
+    },
+    "extract_precision.py": {
+      "bytes": 5328,
+      "sha256": "1fc9a4b05b1fcafd0dcb17af3a794592a200e48bb30e9ddf801cd95d6c7ba4c4"
+    },
+    "F5_precision_and_coverage.pdf": {
+      "bytes": 39639,
+      "sha256": "b4ccf82ef5fa15f406344550e134a60b6d43f520a8a316b481da4a9a280b1092"
+    },
+    "F5_precision_and_coverage.svg": {
+      "bytes": 126454,
+      "sha256": "60edd90254eb9dde2f36e5534eb397ae2fe0ef7d431b12977e58d57a899978d4"
+    },
+    "plot.tsv": {
+      "bytes": 2052,
+      "sha256": "7881c762d2a89ba3191be18c48385d94d33d5389277688db5e0b682dffb056d1"
+    },
+    "sources.json": {
+      "bytes": 1292,
+      "sha256": "d3cf3f2bf24c775153eb49323867e7b15af9cd694876bdab3b08dc9a0ecea411"
+    }
+  },
+  "development_only": true,
+  "software": "Python 3.11 / Matplotlib 3.11.2",
+  "description": "F5 previously reviewed development aggregates. No private records."
+}

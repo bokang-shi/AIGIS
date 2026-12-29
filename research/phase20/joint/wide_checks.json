@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "small": {
+      "batch": 16,
+      "blocked": 8,
+      "inputs": 22,
+      "issued": 14,
+      "mode": "Joint Prediction",
+      "operation": "average_relay_selective",
+      "positions_sha256": "7c2cce678ccd1d0809eac133f5fee45a0dca68b1130fed83dc73c2374607c94c",
+      "response_margins": 0,
+      "seconds": 55.414,
+      "slots": 140,
+      "voters": 12
+    },
+    "wide": {
+      "batch": 32,
+      "blocked": 185,
+      "inputs": 512,
+      "issued": 327,
+      "mode": "Joint Prediction",
+      "operation": "average_relay_selective",
+      "positions_sha256": "7c2cce678ccd1d0809eac133f5fee45a0dca68b1130fed83dc73c2374607c94c",
+      "response_margins": 3270,
+      "seconds": 114.682,
+      "slots": 3270,
+      "voters": 12
+    }
+  },
+  "driver": "15978e28e5f87d79bc95a3ddbf09296aa35fedf7c8c7a878f067724f49d40a47",
+  "evidence": "145873bfa9a2d7d81a1019c8e0441e26643861b6141436169aa10b8a730c6ef0",
+  "implementation": {
+    "candidate.py": "22c0fd81a141791dff1e2f5799036291e6a44242c89b5c174d595734d7fd7425",
+    "direct.py": "fc224a4c9c61d7217f95a4f9c04459a1c7b3ae525beb3592a10b6c0184be5640",
+    "interface.py": "960eb8dba15e279bfb1fe43c8133970754d2cd0c65e59513063332b88f1ef15c"
+  },
+  "inputs_repeated": true,
+  "labels": false,
+  "peak_kib": 3104008
+}

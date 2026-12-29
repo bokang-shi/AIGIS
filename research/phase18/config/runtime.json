@@ -1,0 +1,122 @@
+{
+  "architecture": "1.0",
+  "development_only": true,
+  "k": 10,
+  "launchers": {
+    "ops/use_community18.pbs": {
+      "archived_launcher_sha256": "ce8ca5d4d0a118dab1e37075828691c72d37f7828dd2d7b3bb45821e266a9810",
+      "evidence_through": 2024,
+      "options": [
+        "recovery",
+        "selective",
+        "balanced",
+        "consensus",
+        "tail"
+      ],
+      "sealed_release": "ebc1acea10cc0956",
+      "template_sha256": "3728fea591eb25a13c00a14f54116b3eb3f34d6f309df2dd45b370de48fe3b97"
+    },
+    "ops/use_research18.pbs": {
+      "archived_launcher_sha256": "e42c01854aaa4d5c56df455658fb18a4614c77fda801d02c56068075a022fbdc",
+      "evidence_through": 2023,
+      "options": [
+        "union_balanced"
+      ],
+      "sealed_release": null,
+      "template_sha256": "ca7793cca4b70ea1e04347ad86584a0e9e014e66bb0f281e6d63b712b03febd1"
+    },
+    "ops/use_stable18.pbs": {
+      "archived_launcher_sha256": "b651e2581724404b57cfb879ff9e102f2244ae7339066749b01fd063bea2e57d",
+      "evidence_through": 2023,
+      "options": [
+        "broad_spare"
+      ],
+      "sealed_release": "808fe4fe052d00fb",
+      "template_sha256": "5977ce0afc5da521b406dc482603147183d306f5f48064b725c3d052eafa1c12"
+    },
+    "ops/use_updated18.pbs": {
+      "archived_launcher_sha256": "2164acd315e8e62593d015125a61972d67bbc0710b47aae817de68b998aa284c",
+      "evidence_through": 2024,
+      "options": [
+        "protected update"
+      ],
+      "sealed_release": "20bb42c83778ed25",
+      "template_sha256": "a2217848918e48bd6ea1b6019db1f556e874e99c7d21dfb6a95f83454821a5ef"
+    }
+  },
+  "production_changed": false,
+  "production_commit": "635623746256a9ca88e7ac137099340606c92008",
+  "reviewed": 20429,
+  "reviewed_release": "2026_04",
+  "software": {
+    "lightgbm": "4.6.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "rdkit": "2024.3.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "torch": "2.9.1"
+  },
+  "source_dependencies": {
+    "20bb42c83778ed25": {
+      "engine/allocation18.py": "5fdbce780bb3cac33bbd360ccb1d43b1eb5f6e204dadff3042b25bcf2cb99562",
+      "engine/biomodal.py": "44c67bb831bef48838cfaad3ee21648e71886902141284547ce0081e870347b5",
+      "engine/decision18.py": "5774af50dbc17b539a5234e1bd1897c949fb734048a8ebf5c9f86a037d7c9672",
+      "engine/fitting.py": "083b2f4cc33ff5c6da8bba8508badde5adf92bde8eeb14167e0a4d85d5c35a9c",
+      "engine/panel18.py": "a7310b233878d06517fbd81a0b398a0f7636fb0ad67b6c0da9817665abd58e6c",
+      "engine/paths18.py": "9bde71e51cbb84043d520c2c688d271988ed9205525c860a34032e92ba402651",
+      "engine/portable18.py": "d69313b135850a352ba9e8a3a76cf6e3b5e013a7d3b747708d675b701150de9e",
+      "engine/pred18.py": "1d7d62b840eabdc43613c6cbe525739ce513764ede1729aea74aa5479c8c23be",
+      "engine/receiver_scores.py": "d3a08c6e23192cb503f007ab09fe8def125ca1efe0d33dfc3f2ed7b995388e93",
+      "engine/slatefusion.py": "0efa7bbe5a21e02a9ce3b1c4466d4d9dde9fc728562a1b715437db175a79c71c",
+      "renewal/decision18.py": "f6ddce92f42da2793d142e1f30535fc353710750b7f14ed8e10c2ce9c6ea8334",
+      "renewal/kernel18.py": "9bbc8c3bc53a81fc24d2c73f0c26c58578304478621b55547a8304c41c9dce46",
+      "renewal/live18.py": "4d87bd003394e90a4956d77f4325d3f249bf5ca14be667178ca2d7a9c9d86ebd",
+      "renewal/portable18.py": "84d51e508d4e8ab3016a45554862c7b7e202b4fd2b1b15e70695c957c5d5f30a",
+      "renewal/shield18.py": "3aba13d78085a06ec3edcfb9247cc21b6b78bb571f545e39790439829bfc3a14"
+    },
+    "808fe4fe052d00fb": {
+      "engine/paths18.py": "9bde71e51cbb84043d520c2c688d271988ed9205525c860a34032e92ba402651",
+      "evaluation/first_ballot18.py": "07512892e99474d68f313a49e205592dbafcd0ea31e8fb4489618148993c07ae",
+      "evaluation/joint_broad_identity18.py": "d7de898edb0b8113c91f0cdd5b5182314945f09afa372dcd7056d2a5482a9690",
+      "evaluation/joint_context18.py": "9b54747025bf556e91161b219442238eeec6c5fb3aaddd218ee12e77ae0ecaec",
+      "evaluation/joint_context_vote18.py": "4c98b9b8f80e55cff2efdfec11a1b2567553c3a08a7525e7bdf58d3e6a4ee12d",
+      "evaluation/joint_fixed_vote18.py": "f8918b75c4d091e30a0f02a5704b71bc5cd73b4eb6bcbb8f89d6e9bb2e255ea0",
+      "evaluation/joint_lineage18.py": "70e6f255416790ee50b405514d814fe2f96f7cddc6aac2c64bd5ce2274b68361",
+      "evaluation/joint_novel_api18.py": "47423c0ffc162077849b02246df797870bfca7850be15d4cdcc419be02fdc131",
+      "evaluation/joint_novel_evidence18.py": "d8d3510867bd6647bdd5e0bd13c20278a21621bc07edcfad37fa5293f8d4832f",
+      "evaluation/joint_panel_evidence18.py": "9e1358fa4e6dabf6042ff33ab03bab5cec7db6d25c51a1147008865633653d5a",
+      "evaluation/joint_panel_lane18.py": "bdd9637be0ced8604bc37de032a345f7833c433740f2581b6afde8852c17fb9b",
+      "evaluation/joint_panel_policy18.py": "30a755d5dbcd5e4748826ef15d857f08bd1460ee6ce213c1f282bc0007df5480",
+      "evaluation/joint_panel_response18.py": "db892fa3f2194f10dbe6db5bd1d7f217378507c962b0b6e21d1a60ba5ae10f37",
+      "ops/extension18.json": "b4b16418397b671d7682c7fd007118f1f04b541ecbe1c240b842848b9748eda4",
+      "ops/extension18.py": "8661f677bfbd0d5c11e05253c2bc8dca7f2f911157bdc70465974bc9e560105e"
+    },
+    "ebc1acea10cc0956": {
+      "community/decide18.py": "7876cd40486a4e36995a12251dcc7a46017205a0090c6b2b8299a956bf1c2364",
+      "community/fusion18.py": "f694918d35a81e300b74af1003a1dec2443980ec4fab13c32e97a045a8a09129",
+      "community/net18.py": "b6e17d06244690d3e6f84b604ad3adbb23580f7e2a2514a4b43bb01d4d61df58",
+      "community/portable_graph18.py": "6e9b1dec83fc49e84132741b6910128c808523d4e9c593e34c9cd4b118b3f318",
+      "community/predict18.py": "1470b3aa76a36d79e735b0693e754a934b6c2c28afa2e531de27c24846a886a9",
+      "engine/allocation18.py": "5fdbce780bb3cac33bbd360ccb1d43b1eb5f6e204dadff3042b25bcf2cb99562",
+      "engine/biomodal.py": "44c67bb831bef48838cfaad3ee21648e71886902141284547ce0081e870347b5",
+      "engine/decision18.py": "5774af50dbc17b539a5234e1bd1897c949fb734048a8ebf5c9f86a037d7c9672",
+      "engine/fitting.py": "083b2f4cc33ff5c6da8bba8508badde5adf92bde8eeb14167e0a4d85d5c35a9c",
+      "engine/panel18.py": "a7310b233878d06517fbd81a0b398a0f7636fb0ad67b6c0da9817665abd58e6c",
+      "engine/paths18.py": "9bde71e51cbb84043d520c2c688d271988ed9205525c860a34032e92ba402651",
+      "engine/portable18.py": "d69313b135850a352ba9e8a3a76cf6e3b5e013a7d3b747708d675b701150de9e",
+      "engine/pred18.py": "1d7d62b840eabdc43613c6cbe525739ce513764ede1729aea74aa5479c8c23be",
+      "engine/receiver_scores.py": "d3a08c6e23192cb503f007ab09fe8def125ca1efe0d33dfc3f2ed7b995388e93",
+      "engine/slatefusion.py": "0efa7bbe5a21e02a9ce3b1c4466d4d9dde9fc728562a1b715437db175a79c71c",
+      "evaluation/joint_broad_identity18.py": "d7de898edb0b8113c91f0cdd5b5182314945f09afa372dcd7056d2a5482a9690",
+      "renewal/decision18.py": "f6ddce92f42da2793d142e1f30535fc353710750b7f14ed8e10c2ce9c6ea8334",
+      "renewal/kernel18.py": "9bbc8c3bc53a81fc24d2c73f0c26c58578304478621b55547a8304c41c9dce46",
+      "renewal/live18.py": "4d87bd003394e90a4956d77f4325d3f249bf5ca14be667178ca2d7a9c9d86ebd",
+      "renewal/portable18.py": "84d51e508d4e8ab3016a45554862c7b7e202b4fd2b1b15e70695c957c5d5f30a",
+      "renewal/shield18.py": "3aba13d78085a06ec3edcfb9247cc21b6b78bb571f545e39790439829bfc3a14",
+      "residual/admit18.py": "46cd3616f05122454a58aed741394b076d30f2dcf37df9fd2b02fbeb7c6b2b84",
+      "residual/response_api18.py": "1987a5734ff60dba6d4039398c7bc8f425b65dd72043070a11201001fe7b2e0c",
+      "residual/sign18.py": "3bbb1ced2efcda08b2fa33a9e323e69afe08f9e7d8a26fd695f93896954f7ea4"
+    }
+  }
+}

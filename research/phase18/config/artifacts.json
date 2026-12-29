@@ -1,0 +1,139 @@
+{
+  "algorithm": "sha256",
+  "description": "Paths relative to the protected campaign root. benchmark/ refers to a separately staged development benchmark. Bundles verify their parent and weight manifests.",
+  "files": {
+    "benchmark/bank_dev.npz": {
+      "bytes": 17738744,
+      "sha256": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f"
+    },
+    "benchmark/bank_later.npz": {
+      "bytes": 11674358,
+      "sha256": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73"
+    },
+    "inputs/registry/full/axis.npz": {
+      "bytes": 7495876,
+      "sha256": "e6c37e9d4c7f170a8a3fed7fbb15290e3703990c23ef0f3f8bf4f40418d8b2ad"
+    },
+    "publication/bundles/ensemble-7fbe04baa7d21cda/manifest.json": {
+      "bytes": 3099,
+      "sha256": "7fbe04baa7d21cda6d777bb1aac958106d0761c2ea60fb30a82209e81e9826e2"
+    },
+    "publication/bundles/ensemble-af5af7fab2f44bfe/manifest.json": {
+      "bytes": 2746,
+      "sha256": "af5af7fab2f44bfee767ef3363b19d0bdca33d294c16fc80f1475f56a5d2262c"
+    },
+    "publication/bundles/library-2854b6ff99e84e7c/manifest.json": {
+      "bytes": 1073,
+      "sha256": "67725099771321fa94a8cd191f5c89296445dbb9fd02b14b0b40c42ce5107f78"
+    },
+    "workstation/arena/forecasts.npz": {
+      "bytes": 14841418,
+      "sha256": "0294b755a2b97abea36a81983231d825f9bf610cd24cd4d5aa9853873e3ca7e2"
+    },
+    "workstation/arena/weights/blind_101833.pt": {
+      "bytes": 157041,
+      "sha256": "674f033f843ae0ac9a1b59118f25d79e676932b77d1d2acb9397799a13c9ac56"
+    },
+    "workstation/arena/weights/blind_190121.pt": {
+      "bytes": 157041,
+      "sha256": "e29d7d7782bc2f32d5fc87c5d30d8a631ae1649de1ce09508fe5215955d0ecbe"
+    },
+    "workstation/arena/weights/blind_794789.pt": {
+      "bytes": 157041,
+      "sha256": "ca5f67831c745fefe61246f550550742af4355c34c76bdbc273a8cc8d1c5a936"
+    },
+    "workstation/arena/weights/coarse_101833.pt": {
+      "bytes": 157069,
+      "sha256": "e7c6fb320d24cc42fabb738a2117db32dbe9035cd9f13c32ef340f3ff07704a5"
+    },
+    "workstation/arena/weights/coarse_190121.pt": {
+      "bytes": 157069,
+      "sha256": "6b0b3f487667dc3c033535112aa6d96e69250f2cded986938d0aaa8c19c22a35"
+    },
+    "workstation/arena/weights/coarse_794789.pt": {
+      "bytes": 157069,
+      "sha256": "d4c7bef796716f2dd1659be22d8721127f39b2739a1dc206c994a6122c982f80"
+    },
+    "workstation/arena/weights/context_101833.pt": {
+      "bytes": 157097,
+      "sha256": "e59ee5dc5436ec2fba1c4d303b29a197e4827d11fe647c456fd7e77793dbe799"
+    },
+    "workstation/arena/weights/context_190121.pt": {
+      "bytes": 157097,
+      "sha256": "c4cbd4bdfcb856fb5b9833e964da4d17ec7cd7dae9d7b78dad634d7ffa25d614"
+    },
+    "workstation/arena/weights/context_794789.pt": {
+      "bytes": 157097,
+      "sha256": "3349c343086be7ae8475be377f2f2bca2f343f4ebd22af0b538e4f148c993f11"
+    },
+    "workstation/arena/weights/density_101833.pt": {
+      "bytes": 29925,
+      "sha256": "b4d97d752e84d88da00e81cf505a09e69ce7f60a13007ffc77951ac417bb9332"
+    },
+    "workstation/arena/weights/density_190121.pt": {
+      "bytes": 29925,
+      "sha256": "1d2d094be09b04361c12f0aea9bb5c2138af77c18e07ca1fa704710b06de3c06"
+    },
+    "workstation/arena/weights/density_794789.pt": {
+      "bytes": 29925,
+      "sha256": "2be9f41e7e532c7d3877201e57374dedd23318aaaab9e515b5ed5658d9d2387d"
+    },
+    "workstation/arena/weights/roles_101833.pt": {
+      "bytes": 157041,
+      "sha256": "d0b0f29447e205236c87ae01b06fff137528fa0670935165dabafe438ed550b1"
+    },
+    "workstation/arena/weights/roles_190121.pt": {
+      "bytes": 157041,
+      "sha256": "43291cc97dc7605977226065d5a3710a518f206910aad281ae77764af0ef558f"
+    },
+    "workstation/arena/weights/roles_794789.pt": {
+      "bytes": 157041,
+      "sha256": "faf299ab6c128495abb95584e5dcce4cd25c8f71b67cdb851e635e0f34acd9ee"
+    },
+    "workstation/community/consensus_stable.json": {
+      "bytes": 1759,
+      "sha256": "1a301bb530f50a0223eb137d44752e233d4fb3cc696be62d63b38da549f6379c"
+    },
+    "workstation/envelope/orders.npz": {
+      "bytes": 2315600,
+      "sha256": "7031f650c3b7027cf1525f7aa43129c20209dc3afb5646713f8feeb45d1c6c8b"
+    },
+    "workstation/evaluation_extension/diversity/service_replay.json": {
+      "bytes": 2762,
+      "sha256": "1a91e3b5976eecf9b9e66b8cfb85c8ba9c58783768af30d59d7fa4b5d1e1b791"
+    },
+    "workstation/fixed/beyond/profiles.npz": {
+      "bytes": 45562806,
+      "sha256": "f7b7123c2ba030e6509cff8a5de6bc20134e7a7afe4f022e56cb720c713457ba"
+    },
+    "workstation/fixed/prefix/admission_selected.npz": {
+      "bytes": 3195960,
+      "sha256": "aafb697fe0a2f71b6614e8e7b326f57b0e61972bd3ce84e83d39ea9dc977321a"
+    },
+    "workstation/fixed/prefix/intercept_actions.npz": {
+      "bytes": 18573673,
+      "sha256": "5f5327dd76fdda321d392271bcc79337c1059453cbbaedd518ede75c2419b5dd"
+    },
+    "workstation/fixed/prefix/posterior_decisions.npz": {
+      "bytes": 9674138,
+      "sha256": "258f7b96e1c4684056eb630ee3fc35e903b28bade66021eb2bc21725b9eca487"
+    },
+    "workstation/fixed/prefix/ranks.npz": {
+      "bytes": 5820098,
+      "sha256": "3202ced164ed16515db08645990dab5097ec402464b0b66c62763c52e33035a4"
+    },
+    "workstation/orthology/agreement.npz": {
+      "bytes": 16367967,
+      "sha256": "914c14002c18949dccf60610e4c0d044ade419a92a5285024291a0b3e237350b"
+    },
+    "workstation/renewal/pack.json": {
+      "bytes": 2114,
+      "sha256": "cd37f1473a43afb06c1acbc8e0e0a0d8208657df67ab26e866760259441c0f1e"
+    },
+    "workstation/residual/course.json": {
+      "bytes": 2700,
+      "sha256": "ada1bb04152caceb3d8b340fdd0eba1c3bdf4ba29f3c5769e83a44de27a9dd32"
+    }
+  },
+  "format": 1
+}

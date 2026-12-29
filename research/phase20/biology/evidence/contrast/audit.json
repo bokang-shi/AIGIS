@@ -1,0 +1,14 @@
+{
+ "input": "bd7e3316f387d66c7120f3845e6f4cbf50bf5a7b69b1a00ea4dff99f16e8459a",
+ "job": "346219.pbs-8",
+ "protocol": {
+  "CONTRAST.md": "067f3ae7bfaf4a25a5f6c19637eb334963a1860c239417f5f4c9ad34ed72ce35",
+  "attribution20.py": "229a149694bb1f7d22a834eb20ec9170be12dc72bd8d637ad168a62d7d6fd233",
+  "closest20.cpp": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f",
+  "contrast20.cpp": "a7d3206519e83179c03f2e3960d6e2d8051318f8133a9e5d66ecfcffc21ca78a",
+  "contrast20.py": "53691689204818da42a7f2eda8b11450e3c53be5ac5325917cd5e279e51814e0",
+  "gate20.py": "c31e8f8927289f250ad5ca88ec97959f262eaa00723f8fd60e1e3c1032a5385f"
+ },
+ "reader": "b32de55e807b00669c1bffd6f344e847ff738b653cb72e8d757f0bb5d21e2a5f",
+ "source": "a7ba2f21935fb3942d65f5f8a8bedb71acbf1d6d9cfcacf51ef24e542f9ed831"
+}

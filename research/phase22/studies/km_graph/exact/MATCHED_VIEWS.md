@@ -1,0 +1,23 @@
+# Which protein views survive exposure-matched reassignment?
+
+The exact mobile interaction fit found strong transfer of protein identity on the report-versus-sampled-nonreport panel. Its receptor reassignment exchanged every training-side channel. The result cannot identify the contribution of catalogue annotation at fixed sequence. The narrower question below follows the original development comparison. All its evaluations are exploratory.
+
+## Endpoint identities and feature families
+
+Take the exact product method, mobile edges, incidence basis, curvature one and 64 training landmarks from [the earlier experiment](SUBSPACE.md). Recover the five drug representations and twelve protein representations from their signed training bank. Reproduce the full and six-channel catalogue-only scores before testing any differences. Retain the same reference and applied rows. No prediction uses other receiving molecules or their exposures.
+
+The first six protein views combine local sequence similarity, two pattern matrices, their existing weighted combination, ESM and ProtBert. The next six combine domain, molecular function, pathway and three ESM summaries over the whole protein, annotated domains and candidate cavities. All twelve keep their original weight. The six catalogue views are not exclusively non-sequence information. The last three include protein language representations. The degree of coverage also varies by protein.
+
+Use isolated families, the sequence background plus family additions, a physical interaction graph, dated functional terms and the archived cavity control. Three individual functional views retain their original definitions. Domain combines Pfam and InterPro, molecular function combines general and experimental ontology terms, and the pathway channel combines Reactome, biological process and cellular location. The physical channel combines complex membership, physical associations, BioGRID and experimental STRING links. Catalogue dates and control construction are inherited from the archived development registry. No causal inference about protein geometry, time or interaction mechanism follows from these channels alone.
+
+## Matched reassignment
+
+Reassign the six catalogue representations together across **training** protein identities. Use one common permutation for every record of a training receptor. Keep the query representation, all original anchor columns, all molecular features, every sequence-only feature, raw addresses, labels and fitted choice of historical cycles fixed. Train every model again from scratch under the reassignment.
+
+For the principal comparison, group historical receptors by their **exact number of positive and total training rows**, exact availability pattern of all six normalized catalogue views, and presence in the mapped catalogue. A block of size one stays fixed. Every larger block is shuffled with a random nonzero cyclic shift after a random ordering. No identity remains unchanged within such a block. Zero-valued representations can still coincide. Count actual changes separately, including on the mobile rows. A second condition keeps the identical coverage pattern and catalogue presence while using floor log₂ bins for total training degree and four bins of positive fraction. This gains movement for large receptors at the cost of exact matching. Use twelve independently seeded maps per condition per reference bank.
+
+For each map refit both the catalogue-only and sequence-plus-catalogue score. Compare the true assignment with the mean forecast over maps and with all twelve individual refits. Within a condition both arms use identical maps. An average has more fits. The empirical fraction above the aligned result is descriptive. The maps are not posterior samples. Immutable high-degree receptors and identical mappings constrain this intervention. Report movement separately for the top degree decile and all mobile edges.
+
+## Readout
+
+Primary biological contrast is the full score versus the mean of the exact matched controls preserving the sequence background. Primary ranking measure is within-drug concordance. Also report AUROC, AP and within-protein concordance, with cluster intervals and the six allocation signs. The secondary no-sequence-background contrast assesses the earlier catalogue-only fit. Measure a fixed correction equal to one quarter of the difference between aligned and mean matched forecasts added to the Phase XX anchor. Score ordinary pairs and previously studied held four-edge cycles separately. Equal edge weighting and disjoint-group subsets are the critical checks on motif concentration. Include direct comparison against the cavity control in isolation and with the remaining eleven views unchanged.

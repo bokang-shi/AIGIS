@@ -1,0 +1,25 @@
+{
+  "assignments": "d1a7d09df1212d73bb54a6d1bbe5b106b1512f2e1fae9930a6a44f8b8e0b600b",
+  "code": "642d2ac39cac473f97e2fa6dd3963d228ce5318afdc30b09cd51fa4d8699177d",
+  "events": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "known": "3c7a7fd0b3e347b5d2e97f5dc0e9379819de05961f13cac4e9278fa6802d8f88",
+  "raw_receipt_sha256": "fe536f1910fa5e3600de5d305a7260097004559f69570c3ec026d3dfb9319040",
+  "registrations": {
+    "actual": "3389bb32aa5f47a6bbbe3398164a8056efd719f60a40927261ce4ef4d1c0ba86",
+    "donor": "3935f15c17a2cdd29e2dadbfe739b1e9d9dc02fed4a61a8eacea9a02366a0088",
+    "query": "421692002d511f1587b6f63015342603fedc16fffa5dac06af0972f73d600ced"
+  },
+  "seed": 32623,
+  "tables": {
+    "conditional.tsv": {
+      "export": "e9707cc8bd24649bb6608fcdd5eef7c068a7f9e01858d99b89e2fbea697edb3a",
+      "original": "e9707cc8bd24649bb6608fcdd5eef7c068a7f9e01858d99b89e2fbea697edb3a",
+      "rows": 35
+    },
+    "prices.tsv": {
+      "export": "1f8c6a090fbc7cecfc8ff1bdb60420d5224cb351100a6b966381534b6f42e176",
+      "original": "1f8c6a090fbc7cecfc8ff1bdb60420d5224cb351100a6b966381534b6f42e176",
+      "rows": 924
+    }
+  }
+}

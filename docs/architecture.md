@@ -2,15 +2,28 @@
 
 **Version 1.0 · 21 December 2026** · [Implementation reviewed at 71e1670](https://github.com/bokang-shi/AIGIS/tree/71e1670d0a8e0a6ff3adbb65cad98979c3f3d8c6)
 
-AIGIS ranks human proteins for a small molecule. It uses the molecule's structure, the targets of similar compounds, relationships between proteins and measured responses. It first chooses ten targets, then refines their order.
+AIGIS ranks human proteins for a small molecule using its structure, the targets of similar compounds, relationships between proteins and measured responses. Each engine selects ten targets for an eligible input. The final ordering and evidence fields depend on the model and objective.
 
 **Independent Prediction** scores each molecule independently using stored chemical and biological evidence. **Joint Prediction** also shares evidence between related, unlabelled query molecules.
 
-**Research status, 22 December 2026.** The six stages and their interfaces remain frozen. The full molecular refit is complete. The [pre-proteome checkpoint](pre-proteome.md) adds an optional two-bank review inside stages 4 and 5. The diagrams and the original architecture PDF describe the configuration at the freeze. Independent evaluation and [proteome expansion](proteome-plan.md) remain open.
+**Software status** · [Version 1.0.0](release-1.0.md) implements these six responsibilities on Established and Reviewed coverage. The diagrams, equations and historical candidate counts below describe the original configuration at the architecture freeze. The [pre-proteome checkpoint](pre-proteome.md) adds an optional two-bank review within stages 4 and 5.
 
 ![Shared six-stage AIGIS architecture for Independent Prediction and Joint Prediction](figures/aigis-architecture.svg)
 
-*Figure 1. Shared prediction architecture.* Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention. The candidate counts shown are for Independent Prediction.
+*Figure 1. Shared six-stage architecture at the freeze.* The original implementation combines broad association prediction, measured-endpoint prediction and multiview molecular attention. The candidate counts shown apply to the reference Independent Prediction route.
+
+## Release 1.0.0
+
+| Frozen stage | Current implementation |
+| --- | --- |
+| 1. Molecular input and representation | [Input contract](../src/aigis/release/contracts.py) validates parent SMILES, row identity and request limits. Each worker reconstructs its registered molecular representation. |
+| 2. Molecular prediction and ligand evidence | The established CPU path uses the registered molecular posterior and guarded ligand support. The separate H worker reconstructs frozen molecular acquisition. Their banks and exclusions differ. |
+| 3. Protein-aware candidate generation | Established ranks 2,117 eligible targets on the 2,637-entry historical axis. Reviewed uses the 20,429-protein catalogue. Its support and identity flags remain visible. |
+| 4. Integration, admission and ranking | [Agreement](agreement.md) recalibrates molecular and peer evidence. Joint Prediction shares context within the supplied library. The scheduled H path can use Community admission and [protected ordering](../src/aigis/release/ordering.py). |
+| 5. Pharmacological refinement and selectivity | Established Selective protects the first three and can change lower membership. Reviewed Independent has a separate Selective option. A requested response margin is an annotation and never itself the final rank. H is Balanced only. |
+| 6. Ranked output | Every submitted ID receives a decision. Issued rows have ten distinct UniProt accessions, with route-specific evidence. [Browser and CLI](private-staging.md) use the same receipt checks and downloads. |
+
+The [installation guide](research-release.md) describes all seven supported mode, coverage and objective combinations. H is an engine for two of those combinations. Changing the runtime or provider leaves the architecture and the two prediction strategies intact.
 
 ## What the freeze covers
 
@@ -119,7 +132,9 @@ The single-molecule Python interface returns `rank`, `protein_index`, `chembl_ta
 
 **Illustrative example.** A protein initially at rank 6 can move to rank 4 through dose evidence and become protected. An unselected candidate can subsequently enter at rank 8 if its utility is 1.10 and the displaced candidate scores 0.60. That 0.50 gain clears the threshold. These numbers illustrate the rule. The scores have no units of affinity.
 
-## What runs today
+## Pre-proteome configuration
+
+The following inventory records the 22 December reference. For the current model choices see [Release 1.0.0](#release-100).
 
 The selected development result combines predictions from several held-out groups. The Python interface uses one fitted configuration for a new molecule. Matching the development result requires the same fitted components and scoring rules.
 
@@ -175,14 +190,14 @@ Stage 4 receives one **logical record per query and protein** from stage 3. The 
 
 **Unfamiliar proteins.** The experimental [external ranking interface](phase17-unseen-proteins.md) uses a shared molecule-protein model and evidence from measured donor proteins. Its recipient blocks accept a sequence embedding and aligned sequence, embedding, family, function, physical-interaction and pathway similarities. Sequence-only inputs are supported. This scorer can evaluate a new protein without allocating it a trained output neuron.
 
-## Open decisions before proteome expansion
+## Design questions recorded before proteome expansion
 
 1. **Comparability.** Learn a common scale or admission rule on held-out development proteins before mixing the two routes. Raw external scores and catalogue logits have different meanings.
 2. **Protein identity and coverage.** Pin the accession release and donor order. Resolve isoforms, missing annotations and overlapping candidates. Keep the external index separate and allow missing display annotations.
 3. **Transfer beyond families.** Measure recovery separately for sparse proteins, new proteins with a represented family and wholly unseen families. Check how adding new candidates affects recovery of the original targets.
 4. **Refinement with missing evidence.** Define and test the fallback for proteins without paired measurements. A missing contrast cannot establish a preference. The current dose lookup and fixed-width competition code need an adapter for mixed ranking.
 
-These decisions belong within stages 3 to 5. Full-proteome ranking remains unvalidated. No change to the six-stage workflow or ranked output is required to test it.
+These questions were recorded before the Reviewed catalogue was integrated. The current build can issue predictions on the wider axis. Whether retrieval generalises to poorly supported proteins remains a separate evaluation question.
 
 ## Implementation map
 

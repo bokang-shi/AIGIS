@@ -1,0 +1,122 @@
+{
+  "check": "The isolated 1,024-row replay matched all signed orders and the ten 1,536-row evaluation tables byte for byte.",
+  "code": {
+    "EXPOSURE.md": "6b78ae003d41270dbb80cedb7427b911b65e403a5acfcb255e1ef9fcfa4a72ce",
+    "README.md": "f9c7f7af00e9c199d669e49ecff5d97fbfbdef47ba19f9730d84f1f14660d890",
+    "RELIABILITY.md": "aeb28eaea8fa8c66cc74df866941c70ceb26293848d0547bb5a6ce7d6fa23234",
+    "assess_h1.py": "b703371545d582082df9df1aad13089b247fd09288158d67532e8f035accdc20",
+    "check_h1.py": "8ba0285a54e85f1ed1bfd3f92d64e00fbd6ecb40489ec8bfe68168b8874b961a",
+    "exposure_h1.py": "6f51c13c2364a3f9d538e3333602645920cd2fe1e0898f7a8fa067d2adca1e37",
+    "history_h1.py": "0e65fb2bb757af0a770ca5f94b802cda1f1a6f2a969d0826f80beecdb4e6210f",
+    "paths_h1.py": "e1d8a2cd51ba81f23436db104912d177725abb67c9e70715f0a5d757a0febfed",
+    "transfer_h1.py": "c49d44960ce93b6db9eaf4d25747da0d28cf8cb05bfc0daaf14cc787f5936f2b"
+  },
+  "external_reader": "9552e125ea5d2b8d27dd79bca8869779e122317de690712c0db8b78ed4b34352",
+  "grades": {
+    "comparisons.tsv": {
+      "rows": 4180,
+      "sha256": "9ce3927b98bb79c54f0171bf6d653f77317f5a942137f204b795c5c84969bc8c"
+    },
+    "contrasts.tsv": {
+      "rows": 1050,
+      "sha256": "c233dae5c53ea0378307fe8da612045c00a0073c13be82a6868675cb6a079c62"
+    },
+    "delete_one.tsv": {
+      "rows": 32,
+      "sha256": "629f2da0f945db6974ae421a5a5001bc1fd1d8183785268c9545bc1d073a14d2"
+    },
+    "deletion_histogram.tsv": {
+      "rows": 141,
+      "sha256": "eb4bbd703ed9e8439709e78c32ff3c9a54eb85a1bcc28a6ee8f0a293b877a038"
+    },
+    "endpoints.tsv": {
+      "rows": 1360,
+      "sha256": "9965896867f2581c9c60efe590f81b77014039b60d071a70b0ee169d76e15054"
+    },
+    "kd_source_pairs.tsv": {
+      "rows": 218,
+      "sha256": "65065d4ac120f307ead684b4e03a7673044536d5e2b907c8bb855a31d71fa2a1"
+    },
+    "master.tsv": {
+      "rows": 220,
+      "sha256": "77d2fc6179b6ed1f351bf7a773ac78f343f5e2c529a649b2a6861c58c7d38447"
+    },
+    "overlap.tsv": {
+      "rows": 5,
+      "sha256": "5594e196a8adffdac96f76573298aafd6a2941a2618445a0d44bb638de96d50e"
+    },
+    "retrieval.tsv": {
+      "rows": 460,
+      "sha256": "dbb76bddbc9794ccfb56c6709012c2753a34585a6b24352a33984cf275e5d680"
+    },
+    "tally.tsv": {
+      "rows": 228,
+      "sha256": "b33298a5a227379ff8da7f97040e3da18068479c8d74a01afef7bdf15520fc27"
+    }
+  },
+  "h1_modules": {
+    "assays22.py": "d5435d19bf0595670e07db5fee49df1a1a44e4c4e3942942e7691666fa3b145b",
+    "lists22.py": "e73a7027c29bd3a42cdf4da93694aab67cd3440703d8747796a2d5c93a173021",
+    "rare22.py": "7278f713a72b475be0e4542af4635e265e7a0481bb546902e720dfc07638d028",
+    "sibling22.py": "d3018571dacb9beb4fe32291d54f175fe15b7b651ffa2a7e3bb27dbc3847f25f"
+  },
+  "identity": "50016264943b465d3e244e3d72a49a50bdf98de4a20d24eb9f7293b1abafca28",
+  "masks": {
+    "drop": "7e4c18fd2445b6aa2bb4e53644a0972eecfaab940cb5ae0f483439e405f1a538",
+    "fp": "89a28b8aabcf8cd4e7d807001df2924de79f92f734ca1b413e1eb3b62cba0932",
+    "guard": "4741fead1cc0e2287e1de1332a0ba50237b4ea3cb33b124a8a5e6b67cba43d2d",
+    "old_key": "029a721893239bef85dec3e2a28c49ae61b41056bebe09d9b83d9757c5665929",
+    "older_assay": "8971abc139f1c90d97857e29e28d6af8908c5a49f8aca714bc12f410989c85aa",
+    "older_doc": "75a472ab3dd7e5251cd7662f419f87b3f958618fea1ac98025f0ad64bb1e5c67",
+    "older_record": "8971abc139f1c90d97857e29e28d6af8908c5a49f8aca714bc12f410989c85aa",
+    "prior_source": "e0ce0f3fb571543e6eb253206dfde660a14b54eb5a1e108450c2adf804a714ec",
+    "registered": "e72d4f7c635f8a5006a0b1d0e2e0f88aae71d847391af0e30ad788d6c5bd05f6",
+    "relevant_training": "e0ce0f3fb571543e6eb253206dfde660a14b54eb5a1e108450c2adf804a714ec",
+    "strict": "01b42bb49f74b2e1bbc4751db9da30b44ac1957263060844e02ca5c07aba9116",
+    "trained_assay": "8971abc139f1c90d97857e29e28d6af8908c5a49f8aca714bc12f410989c85aa",
+    "trained_doc": "75a472ab3dd7e5251cd7662f419f87b3f958618fea1ac98025f0ad64bb1e5c67",
+    "trained_record": "8971abc139f1c90d97857e29e28d6af8908c5a49f8aca714bc12f410989c85aa"
+  },
+  "orders": {
+    "anchor_only": "ae009c1b200ab176426f32396f5c1d1e5f4ff55379399d4efbe48fc210e09229",
+    "both_bound": "668bbbbc7f2d7608d554c34020434f8e9feb0330a1ee044ba8ae2c5d3a5326b3",
+    "both_slack": "c2d982ded2c650d4fdcd32cb08f4d612c2d2cc6b6124edfae9658098648c978a",
+    "certain_corrected": "4ac0dd0f8d65678fdcb58be84b1d56307da6a02ee85ee74aabc7e32735dc182a",
+    "paper_bound": "c04f700de79d5d052cd67cd5cbbbbe9245ee90f15ee59f0b481352be0cdf3391",
+    "pruned_both_bound": "ef0f55b554ef4fbc555b31f1067df415261eb01de4a21efd9933596f2971e2c7",
+    "pruned_both_slack": "17fb913352927cfc14ff1f217c3ab39d8cf1fb995b26fe3e58e315c180c48dc4",
+    "pruned_paper_bound": "6e106d10fdd8f92e84b83293d740f995428e52b46e37aad93baa2fafbdc5ad40",
+    "pruned_report_absolute": "8d13d3ed43e11ebdf600b57c45ab304e6abf746319dd4ef076b4dd37020754d9",
+    "pruned_report_mean": "f4cbb77f5a690d4155825039d070377f8eae018e03a921431ae46ebb172ff92d",
+    "pruned_report_relative": "072eb3519ffd5d22113c1bca4ddd8ea5fa2ff6707f4ac42893b692397d4eead0",
+    "pruned_report_slack": "0d55e11bce7a18fb68fd6660be4f1dc40a219d4fbdeee1fb56b1f03b205e271e",
+    "pruned_report_worst": "75b1147198653117ce9e68f3a29512ed3955d0a00e8c0e25b1d06d3460f4a820",
+    "report_absolute": "675218a46e27dcc094cab2aae2a1ecbf71ca470427af473552ed8acbc1de8939",
+    "report_mean": "69075e1ea59200a802a4c6a04f597b6cda5f4e33adf022e66d693c657cae9f1e",
+    "report_relative": "ca4d019da7803d14a8d0c7857ed4c00945a8ef1930ca68123d690a136ca96110",
+    "report_slack": "dfc20e4aeefb78005df2f381b2d3aac5bffe7a6ce632ec93c869c44ce06c8f3a",
+    "report_worst": "4889feec0b0cf69d8a804282627ad3eba94406c7e4789ee05c84df8ae1a03795",
+    "strict_corrected": "05a2681724f1e37498e0a3d8cf50d1fb6dfe912e7b0fb30060ec42a2feacc4b2"
+  },
+  "original_grades": "bb8f0b52aabbc44225f7ad5f07fb4eca3d20c80e4200380711bd5f75120994af",
+  "original_scripts": {
+    "clock_archive22.py": "32c628602969c80b21d7ddc9c2c72e30ef830c404c3c77d7f8098c74c6f4332c",
+    "grade_h1.py": "fd36c9d3737fbda5ad6318a41ce5c2a37dac04459b43f7453fbee9f626f84b60",
+    "history_sources22.py": "2d384659cb71128c2d88e85671e6265da3bfe921baff8777701958a1a4913b4f",
+    "issue_reliability22.py": "4274ca2cfe969d4cccb0258cdee9100a2cf1186d6011508715836cc5c288ca1f",
+    "review_reliability22.py": "f22c787d0fd98817e040d85b9f84ceada17d1a5fa55fb4b2a73f062e22bf5894"
+  },
+  "proof": "c30d495f7b3207c3a12227e0e541ef2ac183fbfee7e9b8f4ac7caa6348351633",
+  "reference": "b49eba1ab0108c1af77f74eeb011e3f22b57364e9a899159a5f20de73633de4a",
+  "scope": "Research-only transfer on the frozen H1 development archive",
+  "seven_inputs": {
+    "compact.json": "d3edcabd5c06dda5df281af6c13d53c7edeadcee5e55ea73118c517634f75660",
+    "disagreement.npz": "c6bd12955c297e8c15fb94e7ec200e46cf40aa078561ae1b2759494cd4774ed2",
+    "primary.npz": "3e525cd409adf5737af72b30071ce235fa8942cd4d9484ecdb8a7689419fdb71",
+    "public.npz": "aff425ceaa2fc08a9d658244340f3f692f8b817e6182c12b0318b888b166a0f4",
+    "relations.npz": "0e8afde0b9fc667dd5729188df0c896fb0ba1435d2003e30fa2993015f509375",
+    "training.json": "0fdd6016c14b13abc82d5cb36fefad7d93fe46a2eccd6638504d680a408e72b7",
+    "training.npz": "10d765ea5307adce50d56ffbba27cc46c83cbe554bf09036fe32261ec2d8f189"
+  },
+  "source_only": "fcea98853de41ab07b900d85003f61ff9b5a1acb38a586f91023cf1bda48ff97"
+}

@@ -1,0 +1,2009 @@
+{
+  "absolute_embedding_and_query_drift": {
+    "article": {
+      "changed_scalars": 3,
+      "maximum": 0.006755948066711426,
+      "median": 0.0
+    },
+    "molecular_graph": {
+      "changed_scalars": 11569,
+      "maximum": 1.9371509552001953e-07,
+      "median": 0.0
+    },
+    "molecular_text": {
+      "changed_scalars": 10050,
+      "maximum": 9.5367431640625e-07,
+      "median": 6.705522537231445e-08
+    },
+    "probability": {
+      "changed_scalars": 9,
+      "maximum": 0.011052116751670837,
+      "median": 0.0
+    }
+  },
+  "acquisition": {
+    "addressed_pairs_per_run": 1263,
+    "broad": {
+      "all_rows": {
+        "leader_changes": 0,
+        "order_changes": 10,
+        "replacements": 0,
+        "set_changes": 0
+      },
+      "first_occurrences": {
+        "leader_changes": 0,
+        "order_changes": 9,
+        "replacements": 0,
+        "set_changes": 0
+      }
+    },
+    "candidate_lists": {
+      "leader_changes": 0,
+      "order_changes": 12,
+      "replacements": 4,
+      "set_changes": 3
+    },
+    "common_pairs": 1259,
+    "common_pairs_with_different_source": 1,
+    "general": {
+      "all_rows": {
+        "leader_changes": 0,
+        "order_changes": 3,
+        "replacements": 2,
+        "set_changes": 2
+      },
+      "first_occurrences": {
+        "leader_changes": 0,
+        "order_changes": 2,
+        "replacements": 1,
+        "set_changes": 1
+      }
+    },
+    "shared_score_drift": {
+      "bio": {
+        "changed_scalars": 456,
+        "maximum": 2.384185791015625e-07,
+        "median": 0.0
+      },
+      "chem": {
+        "changed_scalars": 1257,
+        "maximum": 0.0012121200561523438,
+        "median": 0.00015616416931152344
+      },
+      "drug": {
+        "changed_scalars": 1259,
+        "maximum": 0.0007417201995849609,
+        "median": 0.0001074075698852539
+      },
+      "first": {
+        "changed_scalars": 1256,
+        "maximum": 0.2645440101623535,
+        "median": 0.003952503204345703
+      },
+      "front": {
+        "changed_scalars": 1254,
+        "maximum": 0.35729217529296875,
+        "median": 0.0030984878540039062
+      },
+      "guard": {
+        "changed_scalars": 371,
+        "maximum": 1.1920928955078125e-07,
+        "median": 0.0
+      },
+      "initial": {
+        "changed_scalars": 1256,
+        "maximum": 0.6852421760559082,
+        "median": 0.0036416053771972656
+      },
+      "leader": {
+        "changed_scalars": 1253,
+        "maximum": 0.2519721984863281,
+        "median": 0.003757476806640625
+      },
+      "measured": {
+        "changed_scalars": 357,
+        "maximum": 0.2048664689064026,
+        "median": 0.0
+      },
+      "prior": {
+        "changed_scalars": 1257,
+        "maximum": 0.28617095947265625,
+        "median": 0.0060367584228515625
+      },
+      "record": {
+        "changed_scalars": 618,
+        "maximum": 0.6798093318939209,
+        "median": 0.0
+      },
+      "sort": {
+        "changed_scalars": 1255,
+        "maximum": 0.2099924087524414,
+        "median": 0.002349853515625
+      }
+    }
+  },
+  "cpu_operator": {
+    "rank_overlap": {
+      "Independent Prediction": {
+        "W": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 17,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 14,
+            "set_changes": 7
+          }
+        },
+        "W_complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 17,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 14,
+            "set_changes": 7
+          }
+        },
+        "W_complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 18,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 15,
+            "set_changes": 7
+          }
+        },
+        "admission": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "admission_complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "admission_complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 16,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 13,
+            "set_changes": 7
+          }
+        },
+        "complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 16,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 13,
+            "set_changes": 7
+          }
+        },
+        "corroborated": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "historical_expert": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 5,
+            "set_changes": 5
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 4,
+            "set_changes": 4
+          }
+        },
+        "native": {
+          "all_rows": {
+            "leader_changes": 2,
+            "order_changes": 11,
+            "replacements": 8,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 2,
+            "order_changes": 10,
+            "replacements": 7,
+            "set_changes": 7
+          }
+        },
+        "pair_diagnostic": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "starting_order": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        }
+      },
+      "Joint Prediction": {
+        "W": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "W_complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "W_complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission_complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission_complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "historical_either": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "historical_expert": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 5,
+            "set_changes": 5
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 4,
+            "set_changes": 4
+          }
+        },
+        "historical_supply": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "native": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "pair_diagnostic": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "starting_order": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        }
+      }
+    },
+    "system": "Linux",
+    "threads": 20
+  },
+  "distinct_canonical": 13,
+  "encoders": {
+    "left": {
+      "canonical_receipt_sha256": "558de811afbf9272413ed92f5c168327b056ccedf789f83dc98cb32182b7c2b5",
+      "cpu_peak_gib": 42.44109,
+      "cpu_receipt_sha256": "fb3c9bb25c2faace044046f49653c613bae8451e640ca22924cea599a0800f27",
+      "encoding_seconds": 305.172,
+      "raw_reads": 413724,
+      "system": "Windows",
+      "threads": 3,
+      "total_operator_seconds": 790.4039999999999,
+      "verification": "stamp",
+      "versions": {
+        "cuda": "12.8",
+        "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      }
+    },
+    "right": {
+      "canonical_receipt_sha256": "f4d77e15396d9f0224e279cf42aed6bf1599efc611a8fe07c06bd4226f17df72",
+      "cpu_peak_gib": 42.16204,
+      "cpu_receipt_sha256": "a3bc5e4d09be67fd873c9a60f1afac51cde91166f380cabaccce20f5277e5a2b",
+      "encoding_seconds": 589.3439,
+      "raw_reads": 413760,
+      "system": "Linux",
+      "threads": 6,
+      "total_operator_seconds": 758.478,
+      "verification": "full",
+      "versions": {
+        "cuda": "12.8",
+        "device": "NVIDIA L40S",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      }
+    }
+  },
+  "field_count": 27,
+  "identical_fields": [
+    "distB",
+    "distC",
+    "distP23",
+    "distW",
+    "fp",
+    "input_smiles",
+    "q"
+  ],
+  "identical_within_device_repetition": true,
+  "linux_repeat": {
+    "checks": [
+      {
+        "changed_fields_from_earlier_linux": [],
+        "exact_rows_linux": 14,
+        "exact_rows_windows": 0,
+        "menu_sha256": "85d0e9efef772897d93c41975ca8014a776cb7bbea560a2ce57809d8f04b77f6",
+        "ordered_input_positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "payload_fields": 27,
+        "payload_values": 76695,
+        "prefix_sha256": "bbea7bb525f7502f7de2809cee8f0f8196fc32bcbb65ecae8ec70d59b081723f",
+        "proof_sha256": "95b32db968e5ac36e23effab7df8ab717a851f6e96b13ac9d5ae574ab24840b6",
+        "seconds": 450.0448,
+        "seed": 181,
+        "source_menus": 14
+      },
+      {
+        "changed_fields_from_earlier_linux": [],
+        "exact_rows_linux": 3,
+        "exact_rows_windows": 0,
+        "menu_sha256": "1b5086aa810a1f16d2c21c5450bd7df2f19cecbcde4aa45f6914da7e4ce2bbd8",
+        "ordered_input_positions": [
+          5,
+          2,
+          0
+        ],
+        "payload_fields": 27,
+        "payload_values": 16515,
+        "prefix_sha256": "f0ac4998349b052643fd7f33c67964bc82ff0d2b3853b5416ca1e87ad77aaf97",
+        "proof_sha256": "aea80853aadc7187c55605d622771872311d9fd251259604d601f712bcc158e9",
+        "seconds": 167.8573,
+        "seed": 5531,
+        "source_menus": 14
+      }
+    ],
+    "comparison": "Exact dtype, shape and memory bytes after restoring local row indices. Source menus from the two new invocations also agree at all three common reordered positions. No grade arrays.",
+    "interpretation": "The tested L40S setup repeats across these invocations. This does not establish cross-device or unrestricted batch equivalence.",
+    "report_sha256": "782d519c04a4779f14360770155541d654de0ceec7bdadbe5b865d4ef03d07f0",
+    "source": {
+      "probe43.py": "691e368798b11a1501434779582632d3a65463474fb46f8208ec7f1b095bbee9",
+      "submit43.py": "3ee750771bcd51e0fee6239c86afff9395a66f2a47de839a9bfc9cb68c001d8d",
+      "tracelib43.py": "70957f68dfec5e7cd90e7918e71ad81eea80ebe9375e44044e75289b5effa9f8"
+    },
+    "versions": {
+      "capability": [
+        8,
+        9
+      ],
+      "cublas": ":4096:8",
+      "cuda": "12.8",
+      "deterministic": true,
+      "device": "NVIDIA L40S",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "rdkit": "2024.03.4",
+      "system": "Linux",
+      "threads": 3,
+      "torch": "2.9.1+cu128"
+    }
+  },
+  "note": "Private fresh-input sensitivity probe. No outcome labels or claims of accuracy. The specialist routes have separate semantics from the public launcher.",
+  "paired_historical_cpu": {
+    "hardware": "One Linux node, two concurrent 12-thread processes with one BLAS thread. Each process loaded its own model once.",
+    "manifest_sha256": "5e13e6cb87bfe4b7dd68d00f1262540b628a29226207493cfe63c51703dce08c",
+    "method": "Preserve rowwise float32 products and float16 output. Traverse 8192-donor groups using one Torch thread per Python worker. Use 1024-donor tiles at 640 dimensions and 256 at 2048. Serial path for the incomplete final donor group.",
+    "parity": "Each paired comparison checks all ten tile hashes, every recorded primary and auxiliary tensor, all 59 ten-rank outputs, the row strings and field names. same_prior also requires equality to a separate earlier invocation.",
+    "records": {
+      "0": {
+        "cache": {
+          "differences_to_other_host": {},
+          "dot_seconds": 7.0024,
+          "peak_kib": 42666744,
+          "seconds": 412.8729
+        },
+        "control_sha256": "99ab8eac8b9ba181ce3d368375e5eec26dc30045809e361625bae506db3e8879",
+        "count": 448529600,
+        "different_fields": [],
+        "different_orders": [],
+        "donor_count": 1401655,
+        "dot_speed": 24.6071,
+        "environment": {
+          "modules": [
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.31.188.0"
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.30"
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            }
+          ],
+          "numpy": "2.4.6",
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "python": "3.11.5",
+          "threads": 12,
+          "torch": "2.9.1+cu128"
+        },
+        "order": [
+          "reference",
+          "cache"
+        ],
+        "query_block": 32,
+        "reference": {
+          "differences_to_other_host": {},
+          "dot_seconds": 172.3076,
+          "peak_kib": 42439044,
+          "seconds": 571.5641
+        },
+        "same_full_packet": true,
+        "same_prior": true,
+        "same_tiles": true,
+        "setup_s": 190.5059,
+        "source_sha256": {
+          "engine39.py": "76b1048541865c4980ac7c962300c4ad9e95eb159a5f0c72252732859391c949",
+          "roles39.py": "747bf6908868fa484d84b4248b811b5fef536f0aabcec718f1458aa37d0ccd7b",
+          "roster37.py": "7f553eab2f003cb68587e5b5d130ec64becf428d9fd253a60211909e8e10c73f",
+          "speed53.py": "c38444b0d24832ff42f6e0c5e901a59dcc83962d49e106d2a7fcd532a7b52574",
+          "tile51.py": "4ff2d73a12dd950d880df4d6da95844d532f9fc3df0714a38235e21643da70ce"
+        },
+        "stock_sha256": "57defee77bd5f4918be4623e5c3cbfd5bffc008151563cbc46a4cc7f52b71603",
+        "summary_sha256": "17f8c131630a6668f5a7059c1396591c400a1a01e99573364d8e7cdf09e1d045",
+        "total_speed": 1.3844,
+        "trial_sha256": {
+          "cache": "5f4eb366bf7f9fa3e542ada6f4a6761457caec29e1cf54a52021bb59310b90bf",
+          "reference": "cbd495011bf71515456c25671fca526f010ba965f7775f3e22fb95d3c8651b41"
+        }
+      },
+      "1": {
+        "cache": {
+          "differences_to_other_host": {
+            "average_ordering": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_balanced": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_screen": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            }
+          },
+          "dot_seconds": 6.8193,
+          "peak_kib": 42308200,
+          "seconds": 393.1512
+        },
+        "control_sha256": "f40ec30f63f9320cc2841f70a18a5004446d0f2edb00e4e2506737e3bdae6ea1",
+        "count": 448529600,
+        "different_fields": [],
+        "different_orders": [],
+        "donor_count": 1401655,
+        "dot_speed": 23.0566,
+        "environment": {
+          "modules": [
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.30"
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openmp",
+              "num_threads": 12,
+              "prefix": "libgomp",
+              "version": null
+            },
+            {
+              "internal_api": "openblas",
+              "num_threads": 1,
+              "prefix": "libscipy_openblas",
+              "version": "0.3.31.188.0"
+            }
+          ],
+          "numpy": "2.4.6",
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "python": "3.11.5",
+          "threads": 12,
+          "torch": "2.9.1+cu128"
+        },
+        "order": [
+          "cache",
+          "reference"
+        ],
+        "query_block": 32,
+        "reference": {
+          "differences_to_other_host": {
+            "average_ordering": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_balanced": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            },
+            "average_ordering_screen": {
+              "cells": 2,
+              "changed_rows": 1,
+              "leaders": 0,
+              "sets": 0
+            }
+          },
+          "dot_seconds": 157.2302,
+          "peak_kib": 42309756,
+          "seconds": 549.9868
+        },
+        "same_full_packet": true,
+        "same_prior": false,
+        "same_tiles": true,
+        "setup_s": 190.4889,
+        "source_sha256": {
+          "engine39.py": "76b1048541865c4980ac7c962300c4ad9e95eb159a5f0c72252732859391c949",
+          "roles39.py": "747bf6908868fa484d84b4248b811b5fef536f0aabcec718f1458aa37d0ccd7b",
+          "roster37.py": "7f553eab2f003cb68587e5b5d130ec64becf428d9fd253a60211909e8e10c73f",
+          "speed53.py": "c38444b0d24832ff42f6e0c5e901a59dcc83962d49e106d2a7fcd532a7b52574",
+          "tile51.py": "4ff2d73a12dd950d880df4d6da95844d532f9fc3df0714a38235e21643da70ce"
+        },
+        "stock_sha256": "57defee77bd5f4918be4623e5c3cbfd5bffc008151563cbc46a4cc7f52b71603",
+        "summary_sha256": "6c5c08023013f0cb4045f9fb42844b061590b538c7a289bfb6956e7203aaad45",
+        "total_speed": 1.3989,
+        "trial_sha256": {
+          "cache": "9c5cfec203df8d4ae4c8b9c5b0e89936000be88e42016d5621675b866ab96cee",
+          "reference": "0b3e2509371f383bf30f4e7baf86d59012f1ff15729bd0f6e5d797bb5a658cb5"
+        }
+      }
+    },
+    "scope": "Two 160-row role-specific prefixes. No grade access or final Joint vote. One timing per method per role. Each process ran the original and alternate donor passes in the indicated order.",
+    "timing": "seconds excludes setup. First call includes both small warm-up kernels at each width. dot_seconds excludes the warm-up. Process peak KiB is cumulative."
+  },
+  "policy": {
+    "encoder": "proposal-populations-singleton-v1",
+    "encoding_width": 1,
+    "equivalent_recipe": true,
+    "graph_cache": "e211029f4440f8eabef9d79d7bcf1c12d2e2f00e10800c9f25584db011243728",
+    "nomination_population": "expert448",
+    "rdkit": "2024.03.4",
+    "resource_count": 870,
+    "resources_manifest": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+    "target_budget": 10,
+    "training_role": "frozen"
+  },
+  "qualification": "Both the accelerator and host environment changed. Order changes do not establish a hardware cause.",
+  "rows": 14,
+  "schema": "historical-h-portability-v1",
+  "sensitivity_experiment": {
+    "changed_cells": {
+      "bio": {
+        "above_005": 0,
+        "changed": 456,
+        "large": 0,
+        "small": 456
+      },
+      "chem": {
+        "above_005": 0,
+        "changed": 1257,
+        "large": 5,
+        "small": 1252
+      },
+      "drug": {
+        "above_005": 0,
+        "changed": 1259,
+        "large": 0,
+        "small": 1259
+      },
+      "first": {
+        "above_005": 39,
+        "changed": 1256,
+        "large": 899,
+        "small": 357
+      },
+      "front": {
+        "above_005": 30,
+        "changed": 1254,
+        "large": 856,
+        "small": 398
+      },
+      "guard": {
+        "above_005": 0,
+        "changed": 371,
+        "large": 0,
+        "small": 371
+      },
+      "initial": {
+        "above_005": 31,
+        "changed": 1256,
+        "large": 896,
+        "small": 360
+      },
+      "leader": {
+        "above_005": 35,
+        "changed": 1253,
+        "large": 864,
+        "small": 389
+      },
+      "measured": {
+        "above_005": 17,
+        "changed": 357,
+        "large": 346,
+        "small": 11
+      },
+      "prior": {
+        "above_005": 37,
+        "changed": 1257,
+        "large": 924,
+        "small": 333
+      },
+      "record": {
+        "above_005": 102,
+        "changed": 618,
+        "large": 594,
+        "small": 24
+      },
+      "sort": {
+        "above_005": 31,
+        "changed": 1255,
+        "large": 807,
+        "small": 448
+      },
+      "source": {
+        "above_005": 1,
+        "changed": 1,
+        "large": 1,
+        "small": 0
+      }
+    },
+    "columns": "Changes relative to Windows among 13 distinct structures. order counts different ordered lists. set counts different memberships. leader counts different first IDs.",
+    "conditions": {
+      "cutoff_above": "absolute change > 0.001",
+      "cutoff_below": "0 < absolute change <= 0.001",
+      "cutoff_material": "absolute change > 0.05",
+      "embedding_only": "graph and text inputs only",
+      "joint_scores": "All 13 attached fields on the 1259 shared addresses, not a Joint Prediction vote",
+      "origin_only": "article and probability",
+      "ragged_only": "all candidate addresses and attached fields",
+      "ragged_structure_only": "Linux addresses, retaining Windows values on common addresses",
+      "replace": "One field at a time on shared addresses",
+      "shared_ragged_only": "attached fields at common query and target addresses only",
+      "ten_menus_only": "general and broad menus only"
+    },
+    "controls": "Independent repetitions reproduced the complete signed Windows and Linux endpoints. No labels. No merged prefix is offered in software.",
+    "detail": {
+      "controls": {
+        "cpu_threads": 20,
+        "device": {
+          "machine": "x86_64",
+          "numpy": "2.4.6",
+          "os": "Linux",
+          "python": "3.11.5",
+          "rdkit": "2024.03.4"
+        },
+        "sha256": "f105c8e6f2ae87ed220782a2e256116a6764ad0ed5b6e210b925c988751ad88e"
+      },
+      "probes": {
+        "Linux": {
+          "changed_fields": [
+            "article",
+            "bio",
+            "broad",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "general",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "molecular_graph",
+            "molecular_text",
+            "prior",
+            "probability",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 10,
+              "set": 7
+            },
+            "base": {
+              "leader": 3,
+              "order": 9,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            }
+          },
+          "sha256": "691b9baa0458cbcdba30c9549e27c34ffa6555c7db7aa0071b29b680bb41fef9"
+        },
+        "Windows": {
+          "changed_fields": [],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "03f2064f6b128f7e718306056abbb3ebecb86c2a3773976746325e4e6cae1222"
+        },
+        "cutoff_above": {
+          "changed_fields": [
+            "chem",
+            "first",
+            "front",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 12,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "d7613b42e440beca8e46445f0e7cb4d05d0790084f1ffc318b7387415b085536"
+        },
+        "cutoff_below": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "5b6f60466581759091f99d652362d29cf53b16077f39ab00720fe157fa079947"
+        },
+        "cutoff_material": {
+          "changed_fields": [
+            "first",
+            "front",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            },
+            "base": {
+              "leader": 3,
+              "order": 6,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 5,
+              "set": 1
+            },
+            "initial": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            }
+          },
+          "sha256": "d048174bff58c111202da179072c7018379270c52f36733240e278fae27c440a"
+        },
+        "joint_scores": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "56493117433aa4b2de50c166a342ab5ab54b2b1c729f0aa84d968afffa2756d7"
+        },
+        "replace_bio": {
+          "changed_fields": [
+            "bio"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "f5ef82fe284442c593cc822bb408907f6a3dbb1fa8d04e2b12ad12e366e4a25e"
+        },
+        "replace_chem": {
+          "changed_fields": [
+            "chem"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "b81c000115c19702e40ce2b19b285d11536aa85999faef828a976bbcfab04538"
+        },
+        "replace_drug": {
+          "changed_fields": [
+            "drug"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "f0f14f799aa97473affc4c5141440bd9229fb90e8f0d6d4a31d5acd1c2b304ca"
+        },
+        "replace_first": {
+          "changed_fields": [
+            "first"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "base": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "e54aa8ce640e9725defd98580d6bbee65de532e3479219fdd9098bc32677ce66"
+        },
+        "replace_front": {
+          "changed_fields": [
+            "front"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            },
+            "native": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            }
+          },
+          "sha256": "67f62fb186e26cc7be8bd6132f7a04400b679a1f9bb13881eeeaefd60168a0ca"
+        },
+        "replace_guard": {
+          "changed_fields": [
+            "guard"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "3429ee57e5bc4d792049187dde4a9bc6b9c86e1ac0e232fb6b957aca6393cf0c"
+        },
+        "replace_initial": {
+          "changed_fields": [
+            "initial"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            }
+          },
+          "sha256": "ffa4403eba444c55fda9b985427914afc4bcb9ab1846c0c9f73fa49acca0fdfb"
+        },
+        "replace_leader": {
+          "changed_fields": [
+            "leader"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 2
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 9,
+              "set": 2
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "283b62c66cdcda86f4102c0f25d09b435573f9f0d31b60143d993926f8789ef1"
+        },
+        "replace_measured": {
+          "changed_fields": [
+            "measured"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "base": {
+              "leader": 0,
+              "order": 1,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            }
+          },
+          "sha256": "ff3bcb0dbb57be28114cc9cf391a89c0457da5e4d939ba22238930a9136ffeec"
+        },
+        "replace_prior": {
+          "changed_fields": [
+            "prior"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 8,
+              "set": 4
+            },
+            "base": {
+              "leader": 2,
+              "order": 5,
+              "set": 2
+            },
+            "ids": {
+              "leader": 0,
+              "order": 12,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 8,
+              "set": 2
+            },
+            "native": {
+              "leader": 2,
+              "order": 7,
+              "set": 2
+            }
+          },
+          "sha256": "02cad9f7134032aff641e6614d43f046fca83789504fcf1df57cde01d4a8bee5"
+        },
+        "replace_record": {
+          "changed_fields": [
+            "record"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            }
+          },
+          "sha256": "dddfbdb4b0a5485b150a1fbe3e4d41011426c94690d63fcc204034c611469cb5"
+        },
+        "replace_sort": {
+          "changed_fields": [
+            "sort"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c3a6624a737b1f8fc003d80359dffce9c5d428bcd9c41d9215665ed148402dda"
+        },
+        "replace_source": {
+          "changed_fields": [
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c4a6ebd2e8d0ce83cb028e445eb6d434ab286fc34aefc2f879656c36fccc629b"
+        }
+      }
+    },
+    "matched": 1259,
+    "overview": {
+      "controls": {
+        "cpu_threads": 20,
+        "device": {
+          "machine": "x86_64",
+          "numpy": "2.4.6",
+          "os": "Linux",
+          "python": "3.11.5",
+          "rdkit": "2024.03.4"
+        },
+        "sha256": "51a205b55b3db6eaaafa9fb04cb988ad4d832f6c9db8b06374ba4c188a0f0e7d"
+      },
+      "probes": {
+        "Linux": {
+          "changed_fields": [
+            "article",
+            "bio",
+            "broad",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "general",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "molecular_graph",
+            "molecular_text",
+            "prior",
+            "probability",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 10,
+              "set": 7
+            },
+            "base": {
+              "leader": 3,
+              "order": 9,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            }
+          },
+          "sha256": "d13f8b416ae42bcd708255b399929cbf3f32f57f28a4078b1174e0ae50833ab4"
+        },
+        "Windows": {
+          "changed_fields": [],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c5aaac2a07b47614c3cbf4a6b1d68f4fa225d510cda9723748f5ee9ad255073f"
+        },
+        "embedding_only": {
+          "changed_fields": [
+            "molecular_graph",
+            "molecular_text"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "27366d0754054285a0437ff9ce81ca7d3b59c85e363ca49cc64c595ee6bcc1c3"
+        },
+        "origin_only": {
+          "changed_fields": [
+            "article",
+            "probability"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "d3e20dfc5c77bd8aac53506a0850e0dcdc327ae98810f51e69eec2333a40a782"
+        },
+        "ragged_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "5622a2d1cb060f22d338b859300f2ba6b82d025b967c32663741aec896f27840"
+        },
+        "ragged_structure_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 1,
+              "set": 1
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c47f1064a32c4e2bfa3e6dc81bab2d29a0a312979edd4cd22e3a6ec19f9d5573"
+        },
+        "shared_ragged_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "dbf0c9bf330c805a2631bfd565ff4091da424cccce4349e6bb4d33efc1fede36"
+        },
+        "ten_menus_only": {
+          "changed_fields": [
+            "broad",
+            "general"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 2
+            },
+            "base": {
+              "leader": 0,
+              "order": 4,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "007c3a0a7c1eef054aad7aea401d29b7d8ab64f88b15bed4510ba77f351c4a84"
+        }
+      }
+    },
+    "rank_equality": {
+      "all_attached_matches_cutoff_above": true,
+      "all_attached_matches_transplanted_candidate_array": true,
+      "original_matches_cutoff_below": true,
+      "scope": "Four ordered tens including the duplicated row. Equality does not extend to every raw nomination or score.",
+      "top_ten_arrays": [
+        "initial",
+        "native",
+        "admitted",
+        "base"
+      ]
+    },
+    "reference": "Each probe starts from the Windows prefix. The frozen CPU process uses the same trusted resources and evaluates one altered set of input fields.",
+    "source_type": "source is a categorical address. Its single changed value also passes the numerical cutoffs.",
+    "stages": {
+      "admitted": "Admitted ten",
+      "base": "Earlier historical expert ten, before related admission",
+      "ids": "Raw 72 positions",
+      "initial": "Registered starting ten",
+      "native": "Native witness ten"
+    },
+    "total_left": 1263,
+    "total_right": 1263
+  }
+}

@@ -1,0 +1,207 @@
+{
+ "AIGIS_NATIVE_PRIOR": {
+  "default": "$XX/inputs/native/acquireA",
+  "files": {
+   "ordinal.npz": {
+    "bytes": 15844,
+    "sha256": "8fdc60b3e17c54ea331b6b62fe67af80b23dbd1cdad109243c21e9cffa8dbb5b"
+   },
+   "scales.json": {
+    "bytes": 9118,
+    "sha256": "b667403ee684faeb22c24287a4500219ef7d484b9a990b462f772315e9a79ea8"
+   }
+  }
+ },
+ "AIGIS_NATIVE_REFERENCE": {
+  "default": "$XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8",
+  "file_bytes": {
+   "centres.npz": 11258,
+   "graph.npy": 5741179008,
+   "learn.npy": 1794118528,
+   "summary.json": 1517
+  },
+  "sha256": {
+   "centres.npz": "057761a3f9c2cca973be03d8a69a583d0333546f7766f26a1479839fcc2b875e",
+   "graph.npy": "07560951aa5c2f31ac3178cd942df4be703607db1d87db9e377f0390de50f136",
+   "learn.npy": "156f256eaa35fc3f2480f0eec56100ccaa3de9f754b5349d853535e4ed21a9fb",
+   "summary.json": "8d544bc18d5ad46274454233c8b3e0fd5c9937120e7bee38324dd8c70d951a6f"
+  }
+ },
+ "additional_members": [
+  {
+   "additional_members": [
+    "count",
+    "graph",
+    "language",
+    "patid",
+    "y"
+   ],
+   "bytes": 29992722,
+   "path": "resources/phase15_2026-12-19/molecular/mapping.npz",
+   "root": "WORK"
+  }
+ ],
+ "aliases": "Same canonical isomeric SMILES policy as E. Keep all historical witness vetoes.",
+ "base": "evidence/population_service.json",
+ "base_sha256": "c043b967ff2ccbc2a7a1efd7d7f9add4710ce4e315551118e0fb74e1b31de1d3",
+ "check": {
+  "columns": 94,
+  "distinct": 20,
+  "job": "344253.pbs-8",
+  "molecules": 22,
+  "output": "b7eb939f0d2f939f69eafeaa2996cad714d87ce9b1856dc19130a290ddee8679",
+  "receipt": "756284eb99651d37206e7cde9513331b16b03f7ff43ff2a8a237697c021038c8",
+  "release": "bab28200babd6f1e",
+  "source": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+  "summary": "d97e823137b2f0b2300f97532690bf979b6d916afb1ceb41b531a28a17bb0aad",
+  "times": {
+   "duplicate": {
+    "independent_s": 208.55332542816177,
+    "joint_s": 1.6719205570407212,
+    "names": "014def408e24c9bb1237a87ad36de1fe96df52f54e11a86e978d7d1bed60985c",
+    "speakers": 20
+   },
+   "reversed": {
+    "independent_s": 171.19728809781373,
+    "joint_s": 1.1591704208403826,
+    "names": "014def408e24c9bb1237a87ad36de1fe96df52f54e11a86e978d7d1bed60985c",
+    "speakers": 20
+   },
+   "singleton": {
+    "independent_s": 114.42546983016655,
+    "joint_s": 0.07402692502364516,
+    "names": "014def408e24c9bb1237a87ad36de1fe96df52f54e11a86e978d7d1bed60985c",
+    "speakers": 1
+   }
+  }
+ },
+ "encoder": "Unchanged E",
+ "excludes": [
+  "held role inputs",
+  "benchmark row lookups",
+  "reference score packets",
+  "response outcomes of incoming molecules"
+ ],
+ "extra_observed": [
+  {
+   "additional_members": [],
+   "bytes": 12300,
+   "path": "source/src/aigis/phase15/molecular/encoders.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 13784,
+   "path": "source/src/aigis/phase15/molecular/engine.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 6541,
+   "path": "source/src/aigis/phase15/molecular/evidence.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 13570,
+   "path": "source/src/aigis/phase15/molecular/models.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 7961,
+   "path": "source/src/aigis/phase15/molecular/objectives.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 9831,
+   "path": "source/src/aigis/phase15/molecular/training_data.py",
+   "root": "LAST"
+  },
+  {
+   "additional_members": [],
+   "bytes": 75055232,
+   "path": "resources/phase15_2026-12-19/molecular/fusion01/23/hidden.npy",
+   "root": "WORK"
+  },
+  {
+   "additional_members": [],
+   "bytes": 117805551,
+   "path": "resources/phase15_2026-12-19/molecular/fusion01/model.pt",
+   "root": "WORK"
+  },
+  {
+   "additional_members": [
+    "early",
+    "raw",
+    "y"
+   ],
+   "bytes": 24537943,
+   "path": "resources/phase15_2026-12-19/molecular/w_input/observations.npz",
+   "root": "WORK"
+  }
+ ],
+ "install": "Add the native source files beside the projected population service. Keep LF and all terminal LF bytes.",
+ "native": {
+  "acquisition_live20.py": {
+   "bytes": 5029,
+   "sha256": "32b1aab574a3c1735d6711f5bae4bff2d3e0f05f31e04698ae1572c2fa2356a3",
+   "terminal_lfs": 2
+  },
+  "capture_bits20.cpp": {
+   "bytes": 909,
+   "sha256": "61a96b88942cef5535219daf380cac2912335463336ab2984e3ab6b289952c31",
+   "terminal_lfs": 1
+  },
+  "capture_null20.py": {
+   "bytes": 4336,
+   "sha256": "80b95f750e90aacd0bccae71fb9a2e0653ba95debef2927771511663575d3730",
+   "terminal_lfs": 2
+  },
+  "capture_ordinal20.cpp": {
+   "bytes": 2710,
+   "sha256": "0913985c73906e1676ff9c59858aadbb8d846072cbcc159ebf4271001f68f59f",
+   "terminal_lfs": 1
+  },
+  "capture_ordinal20.py": {
+   "bytes": 6254,
+   "sha256": "093c5b4f9cf4cc0657d430a8afcfeee7679c1fc62cd07cab35a8639250877f29",
+   "terminal_lfs": 1
+  },
+  "capture_population20.py": {
+   "bytes": 7970,
+   "sha256": "4857322183aac1b3ad8c027f918e2c2a1c77db3e08b1f8d31ab0c21e820e1dc7",
+   "terminal_lfs": 1
+  },
+  "capture_rule20.py": {
+   "bytes": 4059,
+   "sha256": "c748b79aced236d7be7de94a70d50da1763223108039c7b524d6506512dc4aae",
+   "terminal_lfs": 1
+  },
+  "capture_search20.py": {
+   "bytes": 9768,
+   "sha256": "4f717039de9582b1be9bcc4ed59f917735f126d3dc2b0700ff6f5134b88124e8",
+   "terminal_lfs": 1
+  },
+  "capture_study20.py": {
+   "bytes": 2952,
+   "sha256": "011278c49c32af28e8896595fb8be3b58f45bc26ce4eafc869981b96035f12fc",
+   "terminal_lfs": 1
+  },
+  "fresh_donors20.py": {
+   "bytes": 5703,
+   "sha256": "fdaa1c6490f5a3871e29bc52d92a4088db8b38790b2203aa1b035003e0f6f8bb",
+   "terminal_lfs": 1
+  },
+  "fresh_prior20.py": {
+   "bytes": 4949,
+   "sha256": "5d8c3ee5dfaa4fe9b5dc1b0d52e2114637e0f82838d66b2e2febfbf6057b2114",
+   "terminal_lfs": 3
+  }
+ },
+ "profile": "frozen, fold=None, Linux CPU, 12 threads, g++17 with OpenMP, executable scratch",
+ "session": "acquisition_live20.Session",
+ "status": "Private research extension, uses historical development calibration. Not an independent efficacy estimate.",
+ "trace_limit": "Observed file differences under shared roots. The two additional directories below are required."
+}

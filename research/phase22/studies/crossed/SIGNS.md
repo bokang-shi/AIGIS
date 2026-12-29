@@ -1,0 +1,5 @@
+# Stability of the single donor permutation
+
+The first BindingDB strict-donor contrast added 1.30 times the difference between an aligned sign map and one sign permutation. Estimate whether this finding survives the arbitrary permutation. Keep all other transformations and allocations fixed. Replay that specific permutation. In addition to the unrestricted donor randomisation, permute within donor molecules and within donor proteins to preserve their respective sign frequencies and every address.
+
+Report the distribution across 64 donor permutations in each class, the aligned map alone and the aligned map minus the mean of the randomised maps. Include every dose of the earlier 1.30 adjustment without retuning. Assess AUROC, average precision and ranking within both axes across all six allocations. Also examine centred interaction estimates. Use the allocation-level forecasts without choosing per-allocation strengths. Interpret the randomisation as a sensitivity assessment. It cannot remove selection from this development study or establish donor exchangeability.

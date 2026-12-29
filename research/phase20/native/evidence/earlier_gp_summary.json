@@ -1,0 +1,24 @@
+{
+ "alerts": [
+  14,
+  1
+ ],
+ "checks": 7,
+ "early": "48c10d95e5479cd449c9ddcd20ab13b50562cfd1557ca7cdc543624a19300529",
+ "first": "protein",
+ "fixed_later": "protein",
+ "labels": "development only",
+ "late": "8d6d9d2e1ea89feb7dac472678b42c436e09307f1a0038c0835cc67860e84eb9",
+ "model": "4beea93ef22947b42f4e3991d4ed15b55d5ca715665ad3962e7fca4b30d93bf5",
+ "n": 21841,
+ "positive_n": 18149,
+ "prior": "b97eacb8b3a12caec049450b02b15dfffe410200044454d737971a8282a7026d",
+ "roles": 4,
+ "script": "12c3747602787be6436839a57ac89f050b666eaecd8b6446974241718dc8d806",
+ "tables": {
+  "folds": "513c1f5deb64295953cb6140f61cbf422ed6e329ee9298e98c94f7d5e1a74df6",
+  "metrics": "4f832870e4e9826d61bbbec2847246e916420b6f20169226d21ee902caa62f37",
+  "paired": "b7777a3d643923abae23b57899884d6782b3319622690ffe58a5ccbe7c620888"
+ },
+ "tuned_here": false
+}

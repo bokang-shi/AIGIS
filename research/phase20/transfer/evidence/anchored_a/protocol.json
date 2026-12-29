@@ -1,0 +1,224 @@
+{
+ "alerts": 75,
+ "arms": [
+  "positive",
+  "positive_graph",
+  "chemical",
+  "full",
+  "permuted",
+  "sham",
+  "global",
+  "annotation",
+  "segments",
+  "alternative",
+  "past",
+  "scrambled"
+ ],
+ "authority": "c8fca3d0ebc89436f7f6ba59d8a909a222ea43e4b06b291ea3495835322b7afe",
+ "calibrated": false,
+ "combinations": {
+  "consensus": [
+   "positive",
+   "positive_graph",
+   "chemical",
+   "full"
+  ],
+  "contexts": [
+   "full",
+   "global",
+   "annotation",
+   "segments"
+  ],
+  "ligand": [
+   "positive",
+   "chemical"
+  ],
+  "locations": [
+   "global",
+   "segments"
+  ]
+ },
+ "correspondence": "full vs permuted",
+ "development": "468d4aa378e6f8f500ceb3091d15917f71e7bbeb06d5e4d06270c2ae4463319f",
+ "issuer": "ba0a2fe2c45cff8a8ba3cd2376a3667b1e5fe985f53dc538b717a3aeea75e0f6",
+ "measured": 24193,
+ "primary": "full vs chemical, eligible only",
+ "queries": 21470,
+ "reference": "bdc7bb58e7dc8f93a41637614cd4b35a3fd95dce6ded926cb0dd2c9f667078ed",
+ "reserved_used": false,
+ "review": "157aabef84efdc86910175cdb93436ec93e9aa7c4cca7778cf6e6ae09bd356fc",
+ "terms": {
+  "batch": 224,
+  "episodes": 15,
+  "model": "ff219c45e8d54c12b5aaeb04f516bea8e78675f476b540236cdf5f4622141e1e",
+  "plan": {
+   "alternative": [
+    true,
+    "random",
+    true,
+    false
+   ],
+   "annotation": [
+    true,
+    "function",
+    true,
+    false
+   ],
+   "chemical": [
+    true,
+    "none",
+    true,
+    false
+   ],
+   "full": [
+    true,
+    "all",
+    true,
+    false
+   ],
+   "global": [
+    true,
+    "sequence",
+    true,
+    false
+   ],
+   "past": [
+    true,
+    "all",
+    false,
+    false
+   ],
+   "permuted": [
+    true,
+    "permuted",
+    true,
+    false
+   ],
+   "positive": [
+    false,
+    "none",
+    true,
+    false
+   ],
+   "positive_graph": [
+    false,
+    "all",
+    true,
+    false
+   ],
+   "scrambled": [
+    true,
+    "all",
+    true,
+    true
+   ],
+   "segments": [
+    true,
+    "regions",
+    true,
+    false
+   ],
+   "sham": [
+    true,
+    "region_exchange",
+    true,
+    false
+   ]
+  },
+  "pretrain": 8,
+  "protocol": "ceaf4b5b3f032e7ac508acc7ef5a6c2072fdab892f753562eec3b2737734b6b3",
+  "reader": {
+   "batch": 192,
+   "model": "8f8e5f265d5e4bd38187d1fd0c6e7bf6995341e3386daa8c1ad7ef352ad5c080",
+   "plan": {
+    "alternative": [
+     true,
+     "random",
+     true,
+     false
+    ],
+    "annotation": [
+     true,
+     "function",
+     true,
+     false
+    ],
+    "chemical": [
+     true,
+     "none",
+     true,
+     false
+    ],
+    "full": [
+     true,
+     "all",
+     true,
+     false
+    ],
+    "global": [
+     true,
+     "sequence",
+     true,
+     false
+    ],
+    "past": [
+     true,
+     "all",
+     false,
+     false
+    ],
+    "permuted": [
+     true,
+     "permuted",
+     true,
+     false
+    ],
+    "positive": [
+     false,
+     "none",
+     true,
+     false
+    ],
+    "positive_graph": [
+     false,
+     "all",
+     true,
+     false
+    ],
+    "scrambled": [
+     true,
+     "all",
+     true,
+     true
+    ],
+    "segments": [
+     true,
+     "regions",
+     true,
+     false
+    ],
+    "sham": [
+     true,
+     "isometry",
+     true,
+     false
+    ]
+   },
+   "preregistration": "73d5ab61e192779dff6ee43abe6ce561951d73cf37078c528788e52ae074d072",
+   "rate": 0.003,
+   "seeds": [
+    28001,
+    89083,
+    285113
+   ],
+   "source": "a3bbae421a09d3337eb768ab3de553a42e437bbce7162b1e57a20484be44b19a",
+   "steps": 18
+  },
+  "seeds": [
+   27103,
+   77141,
+   90473
+  ],
+  "tag": "anchored_a"
+ }
+}

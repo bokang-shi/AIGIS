@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "assays": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "metadata": "5bff356ed919c768a34ffbae17709ecbb261170ffce367b4e3a49cf0d4075e7b",
+    "policies": "e79716b89efd6304e22975b12248c28cbb7fe5b612a2be0107d67e435601cc94",
+    "proteins": "dce5b61530b73d5071169e81774378772c1644582e75cb541a3760a8f444f772",
+    "reports": "747daf37c580315c6788dc733d359b70d2bc8c3cbc05446cce363e650f49f019"
+  },
+  "methods": {
+    "both_search": "explore_order_edge_48_2.0_all_0.95",
+    "choice_search": "explore_choice_post_16_2.0_all_0.36",
+    "reversal_nested": "order_mean_12",
+    "reversal_search": "explore_order_reverse_16_0.3_all_0.95"
+  },
+  "raw_receipt_sha256": "6c977b76a1ae474479178491acb8268a3f5e9b6f606447b5a3034ab57eb5fd67",
+  "source": "60490af52530fd43e6eb6b98abdb63b0737186022b07f171e0db9f600865331e",
+  "tables": {
+    "coverage.tsv": {
+      "export": "dddc8ef04a68ef400a31933670da2cab073f5c03967cf45670aa1d59cb8c7e8b",
+      "original": "dddc8ef04a68ef400a31933670da2cab073f5c03967cf45670aa1d59cb8c7e8b",
+      "rows": 7
+    },
+    "paired.tsv": {
+      "export": "f10d3d4037b83c161a9c6ce46b72911468184c11dd7c0261467a212960410227",
+      "original": "f10d3d4037b83c161a9c6ce46b72911468184c11dd7c0261467a212960410227",
+      "rows": 540
+    },
+    "parts.tsv": {
+      "export": "5215bff3d7db71eb9348acf1ed9db9609bf656aaf3348d8c9083abc3913ccbb7",
+      "original": "5215bff3d7db71eb9348acf1ed9db9609bf656aaf3348d8c9083abc3913ccbb7",
+      "rows": 840
+    },
+    "scores.tsv": {
+      "export": "7b75a7954137852638f4780038b055f930d30a11ba411ffb2815013b575edb31",
+      "original": "7b75a7954137852638f4780038b055f930d30a11ba411ffb2815013b575edb31",
+      "rows": 360
+    },
+    "screens.tsv": {
+      "export": "1d9e9e51507c11f63c5160f7fd59009a1d0b54f1c430b61fea9683dccafb53b0",
+      "original": "1d9e9e51507c11f63c5160f7fd59009a1d0b54f1c430b61fea9683dccafb53b0",
+      "rows": 840
+    },
+    "sensitivity.tsv": {
+      "export": "7ebc7bd077c6773795c6221e6e34b4ed9cfc8cd7b01ea603761233b7f958d011",
+      "original": "7ebc7bd077c6773795c6221e6e34b4ed9cfc8cd7b01ea603761233b7f958d011",
+      "rows": 900
+    }
+  },
+  "usage": "Post-scoring development strata only. Exposure is a ChEMBL 34 reconstruction."
+}

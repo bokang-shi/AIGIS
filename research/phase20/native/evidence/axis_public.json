@@ -1,0 +1,101 @@
+{
+  "external": {
+    "biology/attribution20.py": "229a149694bb1f7d22a834eb20ec9170be12dc72bd8d637ad168a62d7d6fd233",
+    "biology/closest20.cpp": "ceeb339e09d74de31ba0bae4e3a37c61dfc9d3c7708996fb7616f184cb05a64f"
+  },
+  "groups": {
+    "checks": [
+      "RECEPTOR_ABLATION.md",
+      "verify_axis20.py",
+      "verify_common20.py",
+      "KERNEL_DISTANCE.md",
+      "verify_distance20.py",
+      "verify_cross20.py",
+      "axis_public20.py"
+    ],
+    "reports": [
+      "evidence/axis_metrics.tsv",
+      "evidence/axis_paired.tsv",
+      "evidence/axis_folds.tsv",
+      "evidence/axis_movement.tsv",
+      "evidence/axis_subsets.tsv",
+      "evidence/axis_pool.tsv",
+      "evidence/axis_summary.json",
+      "evidence/axis_issued.json",
+      "evidence/axis_fit.json",
+      "evidence/axis_models.json",
+      "evidence/axis_probe.json",
+      "evidence/axis_query.json",
+      "evidence/axis_common_decomposition.tsv",
+      "evidence/axis_common_scope.tsv",
+      "evidence/axis_common_summary_rows.tsv",
+      "evidence/axis_common_locked.json",
+      "evidence/axis_common_summary.json",
+      "evidence/axis_history_events.tsv",
+      "evidence/axis_history_summary.json",
+      "evidence/axis_cross_bands.tsv",
+      "evidence/axis_cross_summary.json"
+    ],
+    "runtime": [
+      "chemical_axes20.py",
+      "chemical_projection20.py",
+      "local_only20.py"
+    ],
+    "study": [
+      "chemical_refit20.py",
+      "chemical_axis_issue20.py",
+      "chemical_axis_read20.py",
+      "local_audit20.py",
+      "chemical_direct_check20.py",
+      "chemical_common20.py",
+      "chemical_distance20.py",
+      "chemical_cross20.py"
+    ]
+  },
+  "parent": {
+    "evidence/kernel_public.json": "99a8bfbaa71f74b10b65fff6003b2194b27e66b4df308acc1bb82cd85afae61d"
+  },
+  "root": "native",
+  "scope": "Later 18323 held-role receptor ablation. Public source and aggregate measurements only.",
+  "source_lf": {
+    "KERNEL_DISTANCE.md": "6bd0dc7ae81463f2ae49a6a88c85a30117db1cc79664478f1e6b6902f9f8af0f",
+    "RECEPTOR_ABLATION.md": "48651fceda13ba7cdc2fd13f2a9d031a786bb0e78852f7919fc5bca2ee15245e",
+    "axis_public20.py": "23a4498f9c9104ce8d217077ecc993d0fb9e6fbdc6c4f9537efabba5dac6dc77",
+    "chemical_axes20.py": "6743672f106dbf0d38f41414621e6f9113f0dccf5c32fdc934d0077e2c3765d5",
+    "chemical_axis_issue20.py": "3df887c434c4065b46b79f1e0d55ea8140e7f50c8dea8eb610df745627eef55b",
+    "chemical_axis_read20.py": "2c5eaf9652dc1b23be175f9074fcd14569974a176e4ef3db24a9da44884c5de1",
+    "chemical_common20.py": "8714b80d882e9a4c0b37f573ffc3d19838be31d90ab8d627365bec3cd4e562f7",
+    "chemical_cross20.py": "a00adde3edaeab8f6a170e4ceb0e476d7fa63d7ecf8b0852cd836b9be7c1ad78",
+    "chemical_direct_check20.py": "3252377f95598ed47c254cb9b569c00149419d2c9644a7328f60c413d12cf003",
+    "chemical_distance20.py": "cf2c0e77aab9bd941fc727837561a191adaa15eae05d7e361c9fe4505f97a6cb",
+    "chemical_projection20.py": "58bd850cd2eab02c58d48e0b69ef1de28ec1ca98706bebd2f02714f4634e8219",
+    "chemical_refit20.py": "28f649d50fe7fbac59eb20eaf1c99ffe78b78c04707e831239fa5af0b58f845f",
+    "evidence/axis_common_decomposition.tsv": "a3beee5857f77008c845461fb4f6c6c318764932f2875e3f973cd4049d045a5c",
+    "evidence/axis_common_locked.json": "37506df5c04fd67361335bb18d94f23fe6df4dcb14a11ca0cf1532123acd98c7",
+    "evidence/axis_common_scope.tsv": "25870e78ba2f3633641edba5a4384725b59a464c3d1034f89473f3c3fc187c28",
+    "evidence/axis_common_summary.json": "29484a2bb7439d3e215e5d68e4741057f5bf9c7c5430a92f9303a4016d00fe21",
+    "evidence/axis_common_summary_rows.tsv": "3fc37e449216a0cdcaba28e9d697e7ca85243963a472d55d8ddda34f072dd5d3",
+    "evidence/axis_cross_bands.tsv": "ccc9046b5e6d205869ebc2525ea7ac3a4ccad0678fbf626e9e2ddb1af814d5c7",
+    "evidence/axis_cross_summary.json": "c95fbc661fc93934b89c715d420b111fc6cfc667875379ef8d9e00a0809840a3",
+    "evidence/axis_fit.json": "3d3bdc3ff2718c0db38077515390495402dfbe0a5c2a8cffd7fee1a9c254dbf1",
+    "evidence/axis_folds.tsv": "054d25cac06f6cec9834a3156cd2b8ea298333cfe5603d53fd7e1f22d70fc81d",
+    "evidence/axis_history_events.tsv": "dc8225589cf2a0104fc930b142795c54cf4e9d444ac17f0df96e56546a0d5314",
+    "evidence/axis_history_summary.json": "92602fd12beffe4708afe889cdad235d66fa9fa7852013220ff489cde63dcc0d",
+    "evidence/axis_issued.json": "ba08779c3347fc52e3d79e589420ea6c035b18ccb453ebe78c6458164e02e7dc",
+    "evidence/axis_metrics.tsv": "d28f9a289540da1b3ed816d423e1013ac816fa26ef93581d2a62ef5cee9c2656",
+    "evidence/axis_models.json": "c8d6a1594983cb082f1aea8a5057b6bf5c60a1cdd4e492feed6d4987c541c952",
+    "evidence/axis_movement.tsv": "4fe3a00ec08df09609dc7e2cec39b54739072c95144e47a2fcd0333bb2229cfe",
+    "evidence/axis_paired.tsv": "916c83861451e22cc79093d3ccc5cff0a5325c4869164b9075b592eaaeac336b",
+    "evidence/axis_pool.tsv": "0c95bb7f589a299206961f69f338332e72f2e36a767d47a912b3b8898bbdcadd",
+    "evidence/axis_probe.json": "6d9249e913da934ebc995cf51ed0d3137c17c246374e187ba9534ab2a817ce93",
+    "evidence/axis_query.json": "19249164d9b66eafb6c5ba6fd61a96555b993f09979c5f9e8b8cd359b4f88fd3",
+    "evidence/axis_subsets.tsv": "d6c8a6b10638253ce6989f60428916bd93e57966981fff15260cefda09e5b4c9",
+    "evidence/axis_summary.json": "80fccd815d2a0894a3fba9f3a042eab58defdb1cb01488469883e9396085babe",
+    "local_audit20.py": "a5c49a13fc0e9c4000d21c20a0b3700e46d29cc768f3ff8d73c111a799e1ff45",
+    "local_only20.py": "747507d64bf736cfd3e6e4fb8306d98ed688f553773dae5fc614fdacced3facc",
+    "verify_axis20.py": "c8aaa6a7d038d1240c9be8349a571f5376b6a36caa95c70f3a33538cb928c3d0",
+    "verify_common20.py": "3d5f0d5511361252f69ebcaacba19e3b76f8113762a7103d71fcd9ea59fa03af",
+    "verify_cross20.py": "dae7f11317268b40e3694e81ebba2e925a3a38e74b077330b0e55a887d182cc9",
+    "verify_distance20.py": "7edb0bfdd36962f73c021582656f3729c825b6e5194d504230283b0e7f1534c6"
+  }
+}

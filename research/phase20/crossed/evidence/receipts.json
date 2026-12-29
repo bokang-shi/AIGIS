@@ -1,0 +1,210 @@
+{
+  "annotation_profiles_a/report/bindingdb": {
+    "forecasts": "15d202a447f4e90ed7acbc0d0f1722fbeed10cd09048da173ac7687de56f7b4f",
+    "paired": "01c0acb98046397ffe856cb5bbe3dca1a05a89e6ade162f0d80beed462219808",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "394ec42689005f18e05785ed8a3313644a27347909ec707dbb93826a4fffd64f",
+    "records": 96,
+    "summary": "d67ef2fbb20550b12610f4ccbcdc8848a366363c3351f92088576c7a86132ae2"
+  },
+  "coexposure_a/report/bindingdb": {
+    "forecasts": "e7aef16a75fdffc4494ecfdc0d4cba334dc2b018618d7daeb30d9275a0a3020d",
+    "paired": "9405f283411b66f048b30e8acfb34175f76799c40eb69e484195ab27fd1a221b",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "4a58871a029c8523d4a0607af6414e8c9fe0affb279b0d280657863a60b291b7",
+    "records": 96,
+    "summary": "737eb001c31dff4c89100fbf046b00fa1910f512e63c95777e7c9f29b8868c6c"
+  },
+  "coexposure_a/report/biosnap": {
+    "forecasts": "745778677bdb4eee997555b3bc63441a5970b197f5805ae2b3721ded2fa61cbd",
+    "paired": "1b3e9fc67fde4069834f31b8b76951112a52fead4ccdb9a4ca09e2c4823bf1f8",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "7a4a7c4dcc6274365c2ecf72fd426ab89054db80cad7ac61646bfb779807a3e9",
+    "records": 96,
+    "summary": "c85835221f305c02ba0978b8ade60f4422528335f161c82610eaee6a220588e0"
+  },
+  "compromise_a/report/bindingdb": {
+    "forecasts": "54b247c11fa80616c4c57ccfbe3366fd2002823ffa688fd7035f40690aa7d39c",
+    "paired": "bce83f703aa95c792204c7b7f5da50736d81002ea79defd3b47a627d01452acd",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "59135531cd80b40ea0c055aaef37c32f1efd077ca37feb40a1945c9326f60806",
+    "records": 0,
+    "summary": "21fa20892023c310c7b1ba02b5ecd189a5a3fd4f1949fd52ff3439948278eb62"
+  },
+  "compromise_a/report/biosnap": {
+    "forecasts": "16210a74e4ada74733134eef478206212c688aa8b50ffed6f517552f269e4719",
+    "paired": "9071548cca10ab08be648d17b1c5c6dfee6fa0312dec717d52189748380a537f",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "0e39e2668409d99f15742d05838be03f4c418eefa63d1e4f42e15cb773ef4f35",
+    "records": 0,
+    "summary": "64ec32d0f6bb1b5e094bd072798a008b8dc4295fa417887086b52138e31abbba"
+  },
+  "conditioned_a/report/bindingdb": {
+    "forecasts": "fe0d690d4d48e97419eb040119ae8142921d9810950b14f582b1e6ac4cd29829",
+    "paired": "f144a59d6d7e87173845148806f535a4b457a0f588049e5a4e020a3882b59731",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "d4cca375d117fa494bbcd6bc0f06aedcdf6fa0ff2ccb55e2622b87be5e7c444a",
+    "records": 96,
+    "summary": "3297bcc849da177f325b88fa5d022af7289eac58a9d46a01b43de1e9e6f90d5d"
+  },
+  "examples_a/report/bindingdb": {
+    "forecasts": "70fe227808bf1170ba97d536e641783d832596cfe7f6ad503e55c5c3b0ccf97d",
+    "paired": "07440c9f4ccbe075cae51d96602fdc6d889c4255ea9fe21388eddf68eb46e2c0",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "84baf9ae625c830a783df7e4aa5269c7b2022190e9d333e98875e3356cf6a887",
+    "records": 96,
+    "summary": "5c1d11c85604a23021aee603a8f6ba7d532c6fee86cc04f32ffe8e056bbe1c27"
+  },
+  "examples_a/report/biosnap": {
+    "forecasts": "87444e8b8781c55afb10ac8eec5eaac9d2fac30477472713653e4f1ff60bf3d2",
+    "paired": "bbe28554750be6af5010d395c17eef87ae7aa27ba243236f1412e9b8988bc751",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "56c5ef3f73be79d5d317ad556263b37b72680d60cb667bafdc5ce0094cbf6950",
+    "records": 96,
+    "summary": "18113e06cc3c4b54351c17be79ff006ac2107442520a7bdc778999e139ccafc0"
+  },
+  "integration_a/report/bindingdb": {
+    "forecasts": "093a6cac17056b4f0518cf11e2973780061cc77785dec8be448cfbde503fa917",
+    "paired": "53d5b83542e3ec90ba763b8919c05c94b4c5cdad190a2c5fbaad5f1098e6f23b",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "c44e696fe2fc70eb28b613a46b4ae2c14dc56a304556c383c6dcd9851319ffea",
+    "records": 96,
+    "summary": "3e1a582a4da7015138d2c6970ea0822fa26100473a3e7ca0e4f025ad9370baf7"
+  },
+  "location_a/report/bindingdb": {
+    "forecasts": "d988a86a57b7b2a4003e07e3ca312ea7b5963216da629337b30b09cbcb9ea4a0",
+    "paired": "372f7405e57aa1e39a108d5c8bef3a4104eb092273d71a457b13d1991d4f6e46",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "ee2b9dd66079f12b50c77df3e6dc49c0a06cd54c15e3f260d8ab33ef502edf2b",
+    "records": 96,
+    "summary": "70b3bbf924cea8b09cd0dd1c48fe37259719be0c2fce03f32af2696911bf66fc"
+  },
+  "location_a/report/biosnap": {
+    "forecasts": "c9d1bdc79ff4832242ebe86e6c377b01b183fccb18cd9b51b4388b751e392639",
+    "paired": "a2901a28f1f08f25bb98e4ff6d1793cb1f1da0f51cc9878c1a5592ce196e0ff5",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "638b18357829ece19e20c6a67353ebf6c00828b986bbae27c65ed38d1fe07f06",
+    "records": 96,
+    "summary": "5e815e14eab9de387fb4313aa25062b78c7eb884ad879bc370d6c1e0e2e5a426"
+  },
+  "panel_controls_a/report/bindingdb": {
+    "forecasts": "3cb0766e936b3152769e935831c96060475fa5bb91ab97a30f9a66929d45e9db",
+    "paired": "cf285b8f46b0cf88ef590077588f729f90db50f46fb1b97e484d6a4a766865e5",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "0f6efc76834270182d8f85070d748c2548f8e0a6a8942a1fe99aefc9c199b52a",
+    "records": 96,
+    "summary": "85018ff222f97bd3ed807dafd51c4b6e688574f518d69f68c6cce2ce52dd1be9"
+  },
+  "preferences_a/report/bindingdb": {
+    "forecasts": "f5010c82b035cf167d320bf8090895639773f1fdb8ec7b0a90761a7473211390",
+    "paired": "dc45e9c122fb88e10ce4019c9b3ba18486b92f2e3231ba54d6bb95d6224f411f",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "ce58c6842ad3103f7cc3f2025714062a906d02ffc59b7105a1c004908ea3b86e",
+    "records": 96,
+    "summary": "22dcb0c16c0ce3cb8af4a67b808af3797536b1f8302f4703da79bc5bdb4966b4"
+  },
+  "preferences_a/report/biosnap": {
+    "forecasts": "a701ab05e9d7ea0d6041db7af58a54f2ffb1c3dd2068f7f72a8476e89b5f6a90",
+    "paired": "0de8901f3d9076eaf1ddcae9077f1a1250e176a9488cc343e1f6d4b02cac32d4",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "73ea6c322ddea4eb9e89f1556d7cb8d95a2faa1104b95707fb1d757ab3ae4295",
+    "records": 96,
+    "summary": "4f1ed75eaf3b630805da3939f549496d18dbb07ea5922080bf2442baea455b3b"
+  },
+  "profile_a/report/bindingdb": {
+    "forecasts": "a725fb9d90c02bfef39e925620c3a176d49c922acbad7db7885441f531ca111f",
+    "paired": "72dc062feba918676258854c76d90bdcad6e5c13cc7e1c80c93cf0c22b3cee20",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "2cfd5f86404d96b8047fac27882baae2537224d554c9ed730217bdd94af0e602",
+    "records": 96,
+    "summary": "1b41285e4ab2beef8ae54323b611bff55f33d53e08e20768159b982eab12ad12"
+  },
+  "regime_a/report/bindingdb": {
+    "forecasts": "4e2c981432f526be195a93d4b94c079508ad07d2934dd541e69de175e3b66b48",
+    "paired": "1447194bc1091d300456259a3961c98bc09b00d5a6f77f994a8a286effda2aef",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "796db693c97a97e774b92ed8f63d91b2bf0840746742ce46448abb6c5990b40c",
+    "records": 96,
+    "summary": "cc08f95b6938f5400b3dee3c35963e4d3583011686c96e3896e0dd1f1fe9f427"
+  },
+  "regime_a/report/biosnap": {
+    "forecasts": "a7bcd1704eaa183f41be458e1cfaee1efa2d8390c1cbb58d708014d8897c01e6",
+    "paired": "0f666c557a9576a373ce4830d46479b6560282b34a7495c71f77bff4015af33a",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "8b4e0d44fd7f70a405cd5d8d043c07c199733c730d4df6c80672a65b1ee461fa",
+    "records": 96,
+    "summary": "6d89873a1e116a0d7bfded1b165b200047e0dc7fe4276ce44a065ec43f34793e"
+  },
+  "regime_location_a/report/bindingdb": {
+    "forecasts": "a42fcd8e5b564a07d5fce05054be05e65361ec3d0bfd4a73f1dc1ea4e8f5041c",
+    "paired": "88256042b5deebd974c20c3955e928fec59e78741183f5a26c881d0feb8344aa",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "1da69e68ce45cfce68a49db84ea109a7a8a1ca88bc9a0546e6e7df3b8ae341cd",
+    "records": 96,
+    "summary": "e8945e858058b9f643d33ece6fb416640dd2db51fa9d94612ca4d57f763a2e1c"
+  },
+  "repeat_profiles_a/report/bindingdb": {
+    "forecasts": "039752216805aad29c20dfad4363e622731d5a86a4beb82a1242d74a0a5e89af",
+    "paired": "444436774dff78616eb79a0c7789c43a642a1229bba56918a1d24f8fadb39d2b",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "3a9ed0c7425b40f92296a59e5dccc992e91a576d07a205dc037ae1355c9deb96",
+    "records": 96,
+    "summary": "e2f2510d7c30ca1148a86365e20e3a221f4e5e7853fd18bdb95bc58a47bc4d9c"
+  },
+  "series_a/report/bindingdb": {
+    "forecasts": "81d91a99235af260fe2b74fafbb25ae7e87762b1c4706be05f65a9d4ba1f3e50",
+    "paired": "d2a362116ff8ac114578ebd557b850008b035fcadba5af6792f21465757ff80b",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "c78787e365f315b7a4eb52573309227c6ab6fc5f6a3993ec58677d42e10ee205",
+    "records": 96,
+    "summary": "793d0e6094275dc1bc3f5363bbff2b7d38f9d3a897914f99803d018bab51abe8"
+  },
+  "series_a/report/biosnap": {
+    "forecasts": "03bf1b9a7be64bc2d9c87b6a4cc3de83e26410d916cf9dc178408e4eeba359f3",
+    "paired": "201d6774973964b94e14ff91a67459fae6a449dcecc32006adfc764547d624a9",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "8de6cf1f98afe1c0858e687533d965c635725170c9c5d3654aed8574efa9d473",
+    "records": 96,
+    "summary": "14ff25286e9e4c8031919bdd1d0ce46e1a8e91805f291c0dda1273f7d7d6f6f9"
+  },
+  "shape_a/report/bindingdb": {
+    "forecasts": "9d63dec1a8421ef7068200ebfca87cd0901f48c9a49623c84566399556e79eff",
+    "paired": "c6a15f8d935e2ec00919d051ab50c3c4bea0d109d3b121958c0fa1d11ef2239e",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "f4168482a606974fc3983af3b48580f0a488d24caf1f7e6109707f92c0bea30e",
+    "records": 96,
+    "summary": "fe2a45495a2d3675aa5deab66d0247a7c7a0ae7afa86ecf859291911a5849c11"
+  },
+  "trails_a/report/bindingdb": {
+    "forecasts": "bf05396e8ff32c62e8e2798cd69ddd6a58f91de6acda5d91d0825d12254a7020",
+    "paired": "24d57a68aaa88208a604f916c7b430443a38d38da480110ebfd4b9d77a4d7646",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "bc451efe5689b710e706a14cc8bf1dd909e2ddb96fc7fed5cf81716b32d53283",
+    "records": 96,
+    "summary": "de4f2c27314956035d83bece3067fa00507673321f6ff40757e74e9dfcfb9d1d"
+  },
+  "trails_a/report/biosnap": {
+    "forecasts": "482976c1e2158d9c310d28b2355397aca7758a1c1cd371203f7725564478aa7e",
+    "paired": "0588e85b66ecb3b86bec3a2237fa796769a610cd80bd863f483185b110198693",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "f061d43d45025e97e00c7781dbabc02752a66deb3fc214d9bf439439346aa561",
+    "records": 96,
+    "summary": "2fbac9b87489afac476d0ed5445be5d4bdd37a4625bdcc16ee45b16aea65da80"
+  },
+  "trails_b/report/bindingdb": {
+    "forecasts": "49e3548e0506b59904ce1cf8418158ecc783e23ec06b5806b21b49152bf169a2",
+    "paired": "aa3741c1b50b4fd622b9b33305c192ede02f20e56d7206a64c0f353106d339c0",
+    "parent": "2ada06085a4f79cc53df7ae4d020eea225ce48fc72db7ec06b8a7db09a55b0d2",
+    "receipt": "050a9ff9dd8f911083555982b4a55256a9a10c90fed3aee1f37225371b7258fd",
+    "records": 576,
+    "summary": "241572c6965500c2570b7b1c4f6ff831470252322e9e0ee1f7b06162dbfb7efa"
+  },
+  "trails_b/report/biosnap": {
+    "forecasts": "77180b8b85ce3f083b3af698d8419f3db0a54e03ed01051f439d73573ed11e3a",
+    "paired": "22e41ee2ab6522814a0e1fd34bab3b2fcc3bc4690cebebb04abb068fa61f2bb6",
+    "parent": "b5f8043e09c7a9270ec0fd455ea22a91922a1f103bb50f4a1b150341dc41915b",
+    "receipt": "0bbd679d04e4273621930fcb7f1bcab22479dc1a8b6225ac0cac35ac0a0d018d",
+    "records": 576,
+    "summary": "d14d793b93fd77377d2f445880ae6ae7e8201a5c93c56cc309f2ee66134fbfd8"
+  }
+}

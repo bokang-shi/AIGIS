@@ -1,0 +1,606 @@
+{
+  "audit_sha256": "77034d5877764cc301865b7b15f07222e16f8caeeb33734fd5b5e8371b261095",
+  "cases": {
+    "Balanced seven with response": {
+      "alerts": 0,
+      "cells": 70,
+      "comparable_count": 1,
+      "median_seconds": 71.465114,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": true,
+      "returned": 37,
+      "runs": [
+        {
+          "index": 5,
+          "profiled": false,
+          "seconds": 71.465114,
+          "worker": "first"
+        }
+      ],
+      "size": 7
+    },
+    "Balanced single": {
+      "alerts": 0,
+      "cells": 10,
+      "comparable_count": 3,
+      "median_seconds": 14.672186,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 1,
+          "profiled": false,
+          "seconds": 23.172191,
+          "worker": "first"
+        },
+        {
+          "index": 6,
+          "profiled": true,
+          "seconds": 13.979517,
+          "worker": "first"
+        },
+        {
+          "index": 4,
+          "profiled": false,
+          "seconds": 16.907332,
+          "worker": "second"
+        },
+        {
+          "index": 8,
+          "profiled": false,
+          "seconds": 14.672186,
+          "worker": "second"
+        },
+        {
+          "index": 1,
+          "profiled": false,
+          "seconds": 27.594647,
+          "worker": "separate"
+        },
+        {
+          "index": 7,
+          "profiled": false,
+          "seconds": 13.723829,
+          "worker": "separate"
+        }
+      ],
+      "size": 1
+    },
+    "Balanced six": {
+      "alerts": 0,
+      "cells": 60,
+      "comparable_count": 3,
+      "median_seconds": 61.050344,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 4,
+          "profiled": false,
+          "seconds": 61.050344,
+          "worker": "first"
+        },
+        {
+          "index": 6,
+          "profiled": false,
+          "seconds": 62.552565,
+          "worker": "second"
+        },
+        {
+          "index": 6,
+          "profiled": false,
+          "seconds": 60.231434,
+          "worker": "separate"
+        }
+      ],
+      "size": 6
+    },
+    "Independent 39 repeated": {
+      "alerts": 0,
+      "cells": 390,
+      "comparable_count": 1,
+      "median_seconds": 391.890379,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 5,
+          "profiled": false,
+          "seconds": 391.890379,
+          "worker": "separate"
+        }
+      ],
+      "size": 39
+    },
+    "Joint 39 repeated": {
+      "alerts": 0,
+      "cells": 390,
+      "comparable_count": 1,
+      "median_seconds": 369.497677,
+      "mode": "Joint Prediction",
+      "peer_count": 36,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 4,
+          "profiled": false,
+          "seconds": 369.497677,
+          "worker": "peer"
+        }
+      ],
+      "size": 39
+    },
+    "Joint fifteen with duplicate": {
+      "alerts": 0,
+      "cells": 150,
+      "comparable_count": 2,
+      "median_seconds": 144.531329,
+      "mode": "Joint Prediction",
+      "peer_count": 13,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 2,
+          "profiled": false,
+          "seconds": 141.507513,
+          "worker": "peer"
+        },
+        {
+          "index": 6,
+          "profiled": false,
+          "seconds": 147.555145,
+          "worker": "peer"
+        }
+      ],
+      "size": 15
+    },
+    "Joint fourteen with duplicate": {
+      "alerts": 0,
+      "cells": 140,
+      "comparable_count": 1,
+      "median_seconds": 135.370441,
+      "mode": "Joint Prediction",
+      "peer_count": 13,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 1,
+          "profiled": false,
+          "seconds": 146.592373,
+          "worker": "peer"
+        },
+        {
+          "index": 5,
+          "profiled": false,
+          "seconds": 135.370441,
+          "worker": "peer"
+        }
+      ],
+      "size": 14
+    },
+    "Joint reordered fourteen": {
+      "alerts": 0,
+      "cells": 140,
+      "comparable_count": 1,
+      "median_seconds": 130.035377,
+      "mode": "Joint Prediction",
+      "peer_count": 13,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 3,
+          "profiled": false,
+          "seconds": 130.035377,
+          "worker": "peer"
+        }
+      ],
+      "size": 14
+    },
+    "Joint six with response": {
+      "alerts": 0,
+      "cells": 60,
+      "comparable_count": 2,
+      "median_seconds": 69.100139,
+      "mode": "Joint Prediction",
+      "peer_count": 4,
+      "response": true,
+      "returned": 39,
+      "runs": [
+        {
+          "index": 2,
+          "profiled": false,
+          "seconds": 67.817077,
+          "worker": "first"
+        },
+        {
+          "index": 7,
+          "profiled": false,
+          "seconds": 70.383201,
+          "worker": "first"
+        },
+        {
+          "index": 1,
+          "profiled": false,
+          "seconds": 73.203117,
+          "worker": "second"
+        },
+        {
+          "index": 7,
+          "profiled": true,
+          "seconds": 63.099977,
+          "worker": "second"
+        }
+      ],
+      "size": 6
+    },
+    "Selective single with response": {
+      "alerts": 0,
+      "cells": 10,
+      "comparable_count": 5,
+      "median_seconds": 17.014045,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": true,
+      "returned": 5,
+      "runs": [
+        {
+          "index": 3,
+          "profiled": false,
+          "seconds": 14.602114,
+          "worker": "first"
+        },
+        {
+          "index": 8,
+          "profiled": false,
+          "seconds": 17.014045,
+          "worker": "first"
+        },
+        {
+          "index": 2,
+          "profiled": false,
+          "seconds": 18.086705,
+          "worker": "second"
+        },
+        {
+          "index": 2,
+          "profiled": false,
+          "seconds": 21.864387,
+          "worker": "separate"
+        },
+        {
+          "index": 8,
+          "profiled": false,
+          "seconds": 14.099459,
+          "worker": "separate"
+        }
+      ],
+      "size": 1
+    },
+    "Selective six": {
+      "alerts": 0,
+      "cells": 60,
+      "comparable_count": 2,
+      "median_seconds": 67.198138,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": false,
+      "returned": 0,
+      "runs": [
+        {
+          "index": 5,
+          "profiled": false,
+          "seconds": 69.869615,
+          "worker": "second"
+        },
+        {
+          "index": 3,
+          "profiled": false,
+          "seconds": 64.52666,
+          "worker": "separate"
+        }
+      ],
+      "size": 6
+    },
+    "Simple molecule with response": {
+      "alerts": 0,
+      "cells": 10,
+      "comparable_count": 2,
+      "median_seconds": 15.791428,
+      "mode": "Independent Prediction",
+      "peer_count": 0,
+      "response": true,
+      "returned": 1,
+      "runs": [
+        {
+          "index": 3,
+          "profiled": false,
+          "seconds": 16.814373,
+          "worker": "second"
+        },
+        {
+          "index": 4,
+          "profiled": false,
+          "seconds": 14.768483,
+          "worker": "separate"
+        }
+      ],
+      "size": 1
+    }
+  },
+  "cumulative_profile_seconds": {
+    "joint_six": {
+      "field_raw18.py:jaccard": {
+        "calls": 12,
+        "seconds": 17.20371
+      },
+      "horizon_net18.py:forward": {
+        "calls": 15,
+        "seconds": 19.55989
+      },
+      "predict18.py:rank": {
+        "calls": 1,
+        "seconds": 62.3007
+      },
+      "proteome_service18.py:search": {
+        "calls": 6,
+        "seconds": 4.56047
+      },
+      "receiver18.py:prepare": {
+        "calls": 18,
+        "seconds": 5.06486
+      }
+    },
+    "single": {
+      "field_raw18.py:jaccard": {
+        "calls": 2,
+        "seconds": 2.74436
+      },
+      "horizon_net18.py:forward": {
+        "calls": 15,
+        "seconds": 5.51406
+      },
+      "predict18.py:rank": {
+        "calls": 1,
+        "seconds": 13.64383
+      },
+      "proteome_service18.py:search": {
+        "calls": 1,
+        "seconds": 0.75449
+      },
+      "receiver18.py:prepare": {
+        "calls": 3,
+        "seconds": 0.86021
+      }
+    }
+  },
+  "launcher": {
+    "audit_sha256": "53edd36cb75b40eccd4b1b12051843746882b7087fb76f83a7353b75d5bffdeb",
+    "exact": true,
+    "prior_cli": 9,
+    "prior_outputs": 14,
+    "queries": 53,
+    "report_sha256": "b516088cb673c585aad18ce589d4976dc011046b1961be938b7b922ef1e963b7",
+    "source_sha256": {
+      "_reviewed_worker.py": "be494b244167c6f78b6e13968de3930d91c8c76409575d80221196c07bd9d423",
+      "reviewed_batch.py": "5ba7b34cd18f1f903a1f0a1d484c7061aea4f279e496d237704cca3283028a86"
+    },
+    "tests": {
+      "library": {
+        "elapsed_seconds": 318.875,
+        "tested_requests": [
+          {
+            "case": "Joint fourteen with duplicate",
+            "predictions_sha256": "0692cd803f2f8c0d1feb4ce57f7fb8e5296b340a2c95b6c7749a2d36418f1407",
+            "reference_cli": false,
+            "response_margins": 0,
+            "targets": 140
+          },
+          {
+            "case": "Joint six with response",
+            "predictions_sha256": "c52897294cae241abb59d932973ec08ad1262ad1db5f565352af8dc32e7d4ff2",
+            "reference_cli": true,
+            "response_margins": 39,
+            "targets": 60
+          }
+        ],
+        "verified_offline": true
+      },
+      "mixed": {
+        "elapsed_seconds": 233.013,
+        "tested_requests": [
+          {
+            "case": "Balanced single",
+            "predictions_sha256": "49dd298c5479a9b14a8129c32ab2ef42d3294412b9b19552f801c5320b2dfc98",
+            "reference_cli": true,
+            "response_margins": 0,
+            "targets": 10
+          },
+          {
+            "case": "Selective single with response",
+            "predictions_sha256": "1664dce2d255f07e16b6b7b83f1f9df7ff0368cf7653b71eac7ec51b2300ab02",
+            "reference_cli": true,
+            "response_margins": 5,
+            "targets": 10
+          },
+          {
+            "case": "Joint six with response",
+            "predictions_sha256": "c52897294cae241abb59d932973ec08ad1262ad1db5f565352af8dc32e7d4ff2",
+            "reference_cli": true,
+            "response_margins": 39,
+            "targets": 60
+          },
+          {
+            "case": "Balanced single",
+            "predictions_sha256": "49dd298c5479a9b14a8129c32ab2ef42d3294412b9b19552f801c5320b2dfc98",
+            "reference_cli": true,
+            "response_margins": 0,
+            "targets": 10
+          }
+        ],
+        "verified_offline": true
+      },
+      "pure": {
+        "elapsed_seconds": 214.16,
+        "tested_requests": [
+          {
+            "case": "Balanced single",
+            "predictions_sha256": "49dd298c5479a9b14a8129c32ab2ef42d3294412b9b19552f801c5320b2dfc98",
+            "reference_cli": true,
+            "response_margins": 0,
+            "targets": 10
+          },
+          {
+            "case": "Balanced six",
+            "predictions_sha256": "38f2459c02c08fef0eb3e87e6ff5f4c7f468db15588eafc3c41a8aff090838dd",
+            "reference_cli": false,
+            "response_margins": 0,
+            "targets": 60
+          },
+          {
+            "case": "Balanced single",
+            "predictions_sha256": "49dd298c5479a9b14a8129c32ab2ef42d3294412b9b19552f801c5320b2dfc98",
+            "reference_cli": true,
+            "response_margins": 0,
+            "targets": 10
+          }
+        ],
+        "verified_offline": true
+      },
+      "response": {
+        "elapsed_seconds": 303.19,
+        "tested_requests": [
+          {
+            "case": "Selective single with response",
+            "predictions_sha256": "1664dce2d255f07e16b6b7b83f1f9df7ff0368cf7653b71eac7ec51b2300ab02",
+            "reference_cli": true,
+            "response_margins": 5,
+            "targets": 10
+          },
+          {
+            "case": "Balanced seven with response",
+            "predictions_sha256": "db4a54dda4fc4cece60441b4a006396f6079277a0a8d4cb0d7da7b9f6589a0ff",
+            "reference_cli": false,
+            "response_margins": 37,
+            "targets": 70
+          },
+          {
+            "case": "Simple molecule with response",
+            "predictions_sha256": "655953d322eb5f44c70e90308d39d43907519b776d071adea6af2b42dc9ffd8e",
+            "reference_cli": false,
+            "response_margins": 1,
+            "targets": 10
+          },
+          {
+            "case": "Selective six",
+            "predictions_sha256": "445c69d24bdbb1380e615418a385a103bec1ab3ae663f89db4e7e01abc773cdf",
+            "reference_cli": false,
+            "response_margins": 0,
+            "targets": 60
+          },
+          {
+            "case": "Selective single with response",
+            "predictions_sha256": "1664dce2d255f07e16b6b7b83f1f9df7ff0368cf7653b71eac7ec51b2300ab02",
+            "reference_cli": true,
+            "response_margins": 5,
+            "targets": 10
+          }
+        ],
+        "verified_offline": true
+      }
+    }
+  },
+  "prior_cli_matches": 15,
+  "program_sha256": "1470b3aa76a36d79e735b0693e754a934b6c2c28afa2e531de27c24846a886a9",
+  "registered_outputs": 12,
+  "repeated_output_consistent": true,
+  "report_sha256": "15f360fd44dfe057817b6c0f57bd5a9421c8dbc2e20fd18b0e8ad80d5d1f72d4",
+  "requests": 30,
+  "rows": 224,
+  "schema": "aigis.reviewed.warm-replay/1",
+  "scope": "Development smoke checks without labels. Four simultaneous processes. Each processes separate requests serially. First app load and contract export excluded from request timings. The two annotated profiling calls and first requests per process are excluded from later medians. Some rows duplicate the same compounds. Timings are not a throughput promise.",
+  "target_records": 2240,
+  "wheel_sha256": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280",
+  "workers": {
+    "first": {
+      "joint_setup": true,
+      "model_seconds": 90.396125,
+      "numpy": "2.4.6",
+      "peak_process_kib": 13030652,
+      "sequence": [
+        "Balanced single",
+        "Joint six with response",
+        "Selective single with response",
+        "Balanced six",
+        "Balanced seven with response",
+        "Balanced single",
+        "Joint six with response",
+        "Selective single with response"
+      ],
+      "threads": 5,
+      "torch": "2.9.1+cu128"
+    },
+    "peer": {
+      "joint_setup": true,
+      "model_seconds": 88.048427,
+      "numpy": "2.4.6",
+      "peak_process_kib": 12475204,
+      "sequence": [
+        "Joint fourteen with duplicate",
+        "Joint fifteen with duplicate",
+        "Joint reordered fourteen",
+        "Joint 39 repeated",
+        "Joint fourteen with duplicate",
+        "Joint fifteen with duplicate"
+      ],
+      "threads": 5,
+      "torch": "2.9.1+cu128"
+    },
+    "second": {
+      "joint_setup": true,
+      "model_seconds": 90.254792,
+      "numpy": "2.4.6",
+      "peak_process_kib": 13029288,
+      "sequence": [
+        "Joint six with response",
+        "Selective single with response",
+        "Simple molecule with response",
+        "Balanced single",
+        "Selective six",
+        "Balanced six",
+        "Joint six with response",
+        "Balanced single"
+      ],
+      "threads": 5,
+      "torch": "2.9.1+cu128"
+    },
+    "separate": {
+      "joint_setup": false,
+      "model_seconds": 88.047247,
+      "numpy": "2.4.6",
+      "peak_process_kib": 13042332,
+      "sequence": [
+        "Balanced single",
+        "Selective single with response",
+        "Selective six",
+        "Simple molecule with response",
+        "Independent 39 repeated",
+        "Balanced six",
+        "Balanced single",
+        "Selective single with response"
+      ],
+      "threads": 5,
+      "torch": "2.9.1+cu128"
+    }
+  }
+}

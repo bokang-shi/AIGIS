@@ -1,0 +1,16 @@
+{
+  "parent": "jCrossB",
+  "sha256": "3a97537ae2fb9b3d1ba800f0457fe0e5ce4368e6b15396dc73cd210513a68173",
+  "sources": {
+    "crossed22.py": "a8f77d80b25c6224bb2cb11336bc4dae2b5e4bdfd2af5cd6fb166c0c2b16f686",
+    "live22.py": "0b6d643cf8ff920b4b3ada428fc8f1c67a3a4b03eae25b752cefe7ad5325fc27",
+    "study22.py": "16e4df9d2820721fc0d864d1fc5cc0ac491b0e00c7b415ef45a6f18125ea886a"
+  },
+  "tables": {
+    "effects": "e3890068c827fd4ab2d3c88571d316883d7ed5ce2c181c5c04167bf3f26dc6cf",
+    "folds": "9b8034fde4a1361d04c8aa144dc6bd6b34236d534c63fc1851ffe11c6a040916",
+    "metrics": "4961abb26b660b22ec103cd56d9906f1becd6d7d9791162c12dc7492437d26b7",
+    "paired": "4092f69319f8f6aa4e874e96e98a896236deaa3bdb43cdad6b6dcabfb08151f7",
+    "subgroups": "58cb363d7dd7736beffaa5439346236a864dc5e3d65f2cad4463458386571a31"
+  }
+}

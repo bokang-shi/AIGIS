@@ -1,0 +1,80 @@
+{
+  "archive": "99fcd6b3647b154120ef482ca3172917de9e40ffbfa72ec9212f391c1e4db828",
+  "inputs": {
+    "all_1": "68090f4b157f2b1d3c1e22714fb4823b620f3f366f962b64c8b81afdfb6268ef",
+    "p3_1": "adf902644e65e73483dedfacdb80345eaaebae6c6bef3748e42dd14d96691f62",
+    "p3_2": "834c31fc040bf6d1ad79c5a276020ab1aaac4d81b1721800cb98bf970a7c7f32",
+    "relative_1": "0d850beb8c956a51a81ada8649e5cecc7f4e0cc0e1a146ad6ea7507f8c95e4b9",
+    "select_1": "2014b28d89094eb4647d7aac63ff93de72b21c729532d2b706171f817fc2aa82",
+    "select_2": "1847c9db7d3fd61373eaf62eb856c8ee4147f4e3a7fd91cb500667ef8ed95e2b"
+  },
+  "issued": "925dead75cbb052c26a9ab039cca217173bcc77a91279abc9499a926c236fc92",
+  "issuer": "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be",
+  "kept": [
+    "pre__correction__join0.12",
+    "pre__placebo__join0.12",
+    "pre__early_local__join0.12",
+    "pre__late_local__join0.12",
+    "pre__early_permuted__join0.12",
+    "pre__late_permuted__join0.12",
+    "pre__innovation__join0.12",
+    "pre__logit__join0.12",
+    "component__early_angular_profile__join0.36",
+    "component__late_angular_contrast__join0.13",
+    "component__late_steep_prior__join0.13",
+    "component__early_mild_measured__join0.13",
+    "component__logit_raw",
+    "p3__logit__exposure",
+    "pre__logit__exposure",
+    "select__logit__exposure",
+    "component__logit_center__join0.36",
+    "pre__logit",
+    "pre__late_local__exposure",
+    "select__innovation__exposure"
+  ],
+  "primary": "pre__correction__join0.12",
+  "prior": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+  "raw_receipt_sha256": "f864220c2df27068c7d3bbdb3e1040c5cd33226e15e796ded5a7d299e7f57f50",
+  "reader": "ecacedea56c8f6c257b950d3246b914f101f712a9067436a4df50ecd76f9741f",
+  "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+  "sealed": {
+    "axes": "e65e86b085fcc709dc24f173d8996ebacffd987bed9db28c02ca5f5d9c13694f",
+    "fields": 742,
+    "forecasts": "baa6447696f2544bed910f2c6a38ef0d75b5eb120b448746d3c1df3cdc78da28",
+    "inputs": {
+      "all_1": "68090f4b157f2b1d3c1e22714fb4823b620f3f366f962b64c8b81afdfb6268ef",
+      "p3_1": "adf902644e65e73483dedfacdb80345eaaebae6c6bef3748e42dd14d96691f62",
+      "p3_2": "834c31fc040bf6d1ad79c5a276020ab1aaac4d81b1721800cb98bf970a7c7f32",
+      "relative_1": "0d850beb8c956a51a81ada8649e5cecc7f4e0cc0e1a146ad6ea7507f8c95e4b9",
+      "select_1": "2014b28d89094eb4647d7aac63ff93de72b21c729532d2b706171f817fc2aa82",
+      "select_2": "1847c9db7d3fd61373eaf62eb856c8ee4147f4e3a7fd91cb500667ef8ed95e2b"
+    },
+    "labels": false,
+    "network": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+    "prior": "lSpaceA",
+    "queries": 1329,
+    "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "shape": [
+      742,
+      84842
+    ]
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "c91e8c4953978f7bfcd26b7bfb8de4d35a3ae1acb1db6634b9d949903136e9a4",
+      "original": "c91e8c4953978f7bfcd26b7bfb8de4d35a3ae1acb1db6634b9d949903136e9a4",
+      "rows": 4488
+    },
+    "paired.tsv": {
+      "export": "a2f92004e4ac05d05ff28a3dc6d78d29c77b32a9f66f4aef7fe6182634453151",
+      "original": "a2f92004e4ac05d05ff28a3dc6d78d29c77b32a9f66f4aef7fe6182634453151",
+      "rows": 312
+    },
+    "summary.tsv": {
+      "export": "22c7378ab9a03384e41504be9f355c39add8276fa3b74d144d5f710019fa430c",
+      "original": "22c7378ab9a03384e41504be9f355c39add8276fa3b74d144d5f710019fa430c",
+      "rows": 748
+    }
+  },
+  "tests": 741
+}

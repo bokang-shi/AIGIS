@@ -1,0 +1,364 @@
+{
+  "programs": {
+    "response/ANALOGUE.md": "2c77254f2a9a0dd75b9ae563d7a8da4352f8bf6f2306b46a48f875d888d300db",
+    "response/CONTRAST.md": "ada764794812fc0363ed1a32a08b9919e320905daeedd49539baad28948d9a08",
+    "response/LANDMARK.md": "9770f3cbbc7984ac5d7d7739f341c5c72e3fa227ca0084477d78eaf19656e0ec",
+    "response/ORDERED.md": "9ddaa4fd2282daef56e3748c2adc7648854ce331f3867edd9f61c7a95aca5aa8",
+    "response/analogue22.cpp": "e76c828079f7d1e454dd942cca736fc35df5729ad3311a6774cabdb83fc9e137",
+    "response/analogue22.py": "b71fa43e85c189ea4429b31bff61a0fe0c7a8b7dc461966fce0ebf7fe938f1c6",
+    "response/analogue_issue22.py": "e3efa8020bd3ad95b0b67f8e6f02b30fe7375399f72d132cc6e9f9fbb3cf8775",
+    "response/analogue_read22.py": "ea27042c7bfcb4eb8a6cb4316abda65b317c35333180240a89de30f5b458b17d",
+    "response/field22.py": "df51ecf07b76e68aaed8beb549c8cdad8086a32202270c616591eb3287f30f46",
+    "response/field_read22.py": "34c36099f5816de04ab847a27afb06657eefd7874abc2583a963675fa31fbd3b",
+    "response/field_team22.py": "89bf23802ad5d42da4536242137164b2235355db7810822e6b125069f945ebdb",
+    "response/fraction22.py": "2db19d5941a050f7e9cc1db96eb09284d6472a1f196aaf2f5899bb86360d410a",
+    "response/fraction_read22.py": "fa1953283d9609ca947a44e4010a3cdb98fc5132ac1d6e7940d7658ed82359db",
+    "response/landmark22.py": "cf946e2398caa8ab605ba89550a1e210b006ed41fae2c39c66c757c7e44ab1b9",
+    "response/lens22.py": "24952fb9c97b6432d5c39be77525d1ccd2372b4c32d3780c5c6a82bf99141cfb",
+    "response/lens_read22.py": "25361a5b583bbac781ac9ea31812a6c862e0b7048c0b2303f37df941bbccb7f0",
+    "response/lens_repair22.py": "7afdde820102beead7f7a389c52d8d4aa71c72e2da6b9acd02b7c904857edfc2",
+    "response/lens_select22.py": "9a249111f582d7b07f67599f877ea47c8d70334837b8175d3808f929c9aa400b",
+    "response/ordered_team22.py": "d1872d16670715fe32689b1718829b007255306dd409e800b16340cffab873d3",
+    "response/slice22.py": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+  },
+  "recipes": {
+    "frExactBank": {
+      "args": [
+        "frExactBank"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 14,
+      "program": "94432662d1cd1e5d",
+      "script": "response/analogue22.py",
+      "wall": "00:18:00"
+    },
+    "frExactRead": {
+      "after": "frDirectA",
+      "args": [
+        "frDirect",
+        "frExactRead"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "908df9a3f88e7f71",
+      "script": "response/analogue_read22.py",
+      "wall": "00:14:00"
+    },
+    "frIssueA": {
+      "after": "frTrainA",
+      "args": [
+        "fractionA",
+        "basic,complete",
+        "346711,854117",
+        21
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "def3e131ad315797",
+      "script": "response/fraction_read22.py",
+      "wall": "00:20:00"
+    },
+    "frIssueB": {
+      "after": "frTrainB",
+      "args": [
+        "fractionA",
+        "curve,texts",
+        "346711,854117",
+        21
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "def3e131ad315797",
+      "script": "response/fraction_read22.py",
+      "wall": "00:20:00"
+    },
+    "frIssueC": {
+      "after": "frTrainC",
+      "args": [
+        "fractionA",
+        "chemical,relabel",
+        "346711,854117",
+        21
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "def3e131ad315797",
+      "script": "response/fraction_read22.py",
+      "wall": "00:20:00"
+    },
+    "frIssueD": {
+      "after": "frTrainD",
+      "args": [
+        "fractionA",
+        "scramble,moved",
+        "346711,854117",
+        21
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "def3e131ad315797",
+      "script": "response/fraction_read22.py",
+      "wall": "00:20:00"
+    },
+    "frLensAll": {
+      "args": [
+        6,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "context,pooled,base,chemical,reassigned,silent",
+        "AUTO",
+        "%SLOT%",
+        "22"
+      ],
+      "array": "2-4%2",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "1186a88e8b2f0577",
+      "script": "ops/team22.py",
+      "wall": "01:32:00"
+    },
+    "frLensB": {
+      "args": [
+        5,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "context,base,chemical,reassigned,silent",
+        "1",
+        "%SLOT%",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "ad8083b06f2ae380",
+      "script": "ops/team22.py",
+      "wall": "01:35:00"
+    },
+    "frLensC": {
+      "args": [
+        5,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "context,pooled,chemical,reassigned,silent",
+        "2",
+        "%SLOT%",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "ad8083b06f2ae380",
+      "script": "ops/team22.py",
+      "wall": "01:35:00"
+    },
+    "frLensCheck": {
+      "after": [
+        "frLensPre",
+        "frLensOne",
+        "frLensAll"
+      ],
+      "args": [
+        "lensA",
+        "context,pooled,base,chemical,reassigned,silent",
+        "460411,707717,820957,987613",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "1186a88e8b2f0577",
+      "script": "response/lens_read22.py",
+      "wall": "00:19:00"
+    },
+    "frLensD": {
+      "args": [
+        5,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "context,pooled,base,reassigned,silent",
+        "3",
+        "%SLOT%",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "ad8083b06f2ae380",
+      "script": "ops/team22.py",
+      "wall": "01:35:00"
+    },
+    "frLensOne": {
+      "args": [
+        4,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "base,chemical,reassigned,silent",
+        "0",
+        "%SLOT%",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "1186a88e8b2f0577",
+      "script": "ops/team22.py",
+      "wall": "01:04:00"
+    },
+    "frLensPre": {
+      "args": [
+        2,
+        2,
+        10,
+        "response/lens22.py",
+        "lensA",
+        "context,pooled",
+        "0",
+        "%SLOT%",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 30,
+      "program": "5029d81812e8d66e",
+      "script": "ops/team22.py",
+      "wall": "00:53:00"
+    },
+    "frLensRec": {
+      "args": [
+        3,
+        3,
+        10,
+        "response/lens_repair22.py",
+        "%SLOT%"
+      ],
+      "cpu": 30,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 42,
+      "program": "f1175b6e082c8b6c",
+      "script": "ops/team22.py",
+      "wall": "00:42:00"
+    },
+    "frLensSeal": {
+      "after": [
+        "frLensB",
+        "frLensC",
+        "frLensD",
+        "frLensRec"
+      ],
+      "args": [
+        "lensA",
+        "context,pooled,base,chemical,reassigned,silent",
+        "460411,707717,820957,987613",
+        "22"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 19,
+      "program": "6bee509834efaff5",
+      "script": "response/lens_select22.py",
+      "wall": "00:19:00"
+    },
+    "frPrRead": {
+      "after": "frPriority",
+      "args": [
+        "frPriority",
+        "ordered,moderate,orderedChemical,orderedRelabel,orderedSilent,orderedScramble",
+        "430211,503789,747401,791123,863617",
+        18
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "dbd766005d089d7c",
+      "script": "response/field_read22.py",
+      "wall": "00:20:00"
+    },
+    "frPriority": {
+      "args": [
+        6,
+        2,
+        10,
+        "response/ordered_team22.py",
+        "frPriority",
+        "@SLOT@",
+        "%SLOT%"
+      ],
+      "array": "1-5%3",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "dbd766005d089d7c",
+      "script": "ops/team22.py",
+      "wall": "01:35:00"
+    }
+  },
+  "reuse": {}
+}

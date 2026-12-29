@@ -1,0 +1,14 @@
+{
+  "files": {
+    "research/phase22/studies/ranking/portable/chemical87.py": "01c4ff86730aaf4edf1454464ece11edd2a7da0b51d107ba5a25140807cc885a",
+    "research/phase22/studies/ranking/portable/community_admission22.py": "d7704363f025e2d819b70a6b3100b72e97e3338070ffc579ff0b20cd294a04b0",
+    "research/phase22/studies/ranking/portable/community_posterior22.py": "84768201e138903c6479e99d7875de54fe8b490c08e85bcf1aa1da158fa22c3a",
+    "research/phase22/studies/ranking/portable/graph_nomination22.py": "07154bb0e3fd7c69cbc9a61c7830c58bbb3562639158f40cbd7977842477fc36",
+    "research/phase22/studies/ranking/portable/raw_h22.py": "49fee05493fa7900a0a53656d80ab9f58dc20246a970fbd8897b6c1895ba3882",
+    "research/phase22/studies/ranking/portable/rival_order22.py": "a041e2b7601ec42cbd360664e7aca70cd80555937932535e3c99d410ba957e8e",
+    "research/phase22/studies/ranking/portable/rival_select22.py": "437bcf2d5ec3bcfb67b90c0c5364fe92322b4576147327d4da4ec64e5e689932"
+  },
+  "graph": "97dc7d41c7591b3a8d5e8aba58e4367ec5c671b3dfc7ed59ccff815eecfbf8da",
+  "ranking": "2bdf88c4354a00af314f54c133d18823dcfdf9c13ab279c64427c1a6a3e50c92",
+  "source": "001ff0a197123adbfd299d349df2fe39ecadd685"
+}

@@ -1,0 +1,410 @@
+{
+  "eligible_for_validation": false,
+  "historical": {
+    "E": {
+      "nomination_changed": {
+        "additions": 9,
+        "changed_outside_rows": 1,
+        "first": 0,
+        "n": 14,
+        "outside_added": 1,
+        "outside_after": 1,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 5,
+        "rows": 14,
+        "sets": 9,
+        "slots": 66
+      },
+      "pooled": {
+        "additions": 140,
+        "changed_outside_rows": 3,
+        "first": 19,
+        "n": 326,
+        "outside_added": 1,
+        "outside_after": 49,
+        "outside_before": 50,
+        "outside_removed": 2,
+        "position_only": 145,
+        "rows": 269,
+        "sets": 124,
+        "slots": 1209
+      },
+      "same_nomination_and_order": {
+        "additions": 97,
+        "changed_outside_rows": 2,
+        "first": 14,
+        "n": 221,
+        "outside_added": 0,
+        "outside_after": 40,
+        "outside_before": 42,
+        "outside_removed": 2,
+        "position_only": 98,
+        "rows": 183,
+        "sets": 85,
+        "slots": 815
+      },
+      "same_nomination_reordered": {
+        "additions": 34,
+        "changed_outside_rows": 0,
+        "first": 5,
+        "n": 91,
+        "outside_added": 0,
+        "outside_after": 8,
+        "outside_before": 8,
+        "outside_removed": 0,
+        "position_only": 42,
+        "rows": 72,
+        "sets": 30,
+        "slots": 328
+      },
+      "sample_112": {
+        "additions": 53,
+        "changed_outside_rows": 0,
+        "first": 13,
+        "n": 112,
+        "outside_added": 0,
+        "outside_after": 4,
+        "outside_before": 4,
+        "outside_removed": 0,
+        "position_only": 46,
+        "rows": 93,
+        "sets": 47,
+        "slots": 445
+      },
+      "sample_160": {
+        "additions": 73,
+        "changed_outside_rows": 3,
+        "first": 6,
+        "n": 160,
+        "outside_added": 1,
+        "outside_after": 45,
+        "outside_before": 46,
+        "outside_removed": 2,
+        "position_only": 66,
+        "rows": 130,
+        "sets": 64,
+        "slots": 588
+      },
+      "sample_54": {
+        "additions": 14,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 54,
+        "outside_added": 0,
+        "outside_after": 0,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 33,
+        "rows": 46,
+        "sets": 13,
+        "slots": 176
+      }
+    },
+    "complete": {
+      "nomination_changed": {
+        "additions": 5,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 14,
+        "outside_added": 0,
+        "outside_after": 0,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 4,
+        "rows": 9,
+        "sets": 5,
+        "slots": 36
+      },
+      "pooled": {
+        "additions": 16,
+        "changed_outside_rows": 0,
+        "first": 1,
+        "n": 326,
+        "outside_added": 0,
+        "outside_after": 50,
+        "outside_before": 50,
+        "outside_removed": 0,
+        "position_only": 24,
+        "rows": 40,
+        "sets": 16,
+        "slots": 133
+      },
+      "same_nomination_and_order": {
+        "additions": 4,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 221,
+        "outside_added": 0,
+        "outside_after": 42,
+        "outside_before": 42,
+        "outside_removed": 0,
+        "position_only": 13,
+        "rows": 17,
+        "sets": 4,
+        "slots": 44
+      },
+      "same_nomination_reordered": {
+        "additions": 7,
+        "changed_outside_rows": 0,
+        "first": 1,
+        "n": 91,
+        "outside_added": 0,
+        "outside_after": 8,
+        "outside_before": 8,
+        "outside_removed": 0,
+        "position_only": 7,
+        "rows": 14,
+        "sets": 7,
+        "slots": 53
+      },
+      "sample_112": {
+        "additions": 4,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 112,
+        "outside_added": 0,
+        "outside_after": 4,
+        "outside_before": 4,
+        "outside_removed": 0,
+        "position_only": 5,
+        "rows": 9,
+        "sets": 4,
+        "slots": 28
+      },
+      "sample_160": {
+        "additions": 8,
+        "changed_outside_rows": 0,
+        "first": 1,
+        "n": 160,
+        "outside_added": 0,
+        "outside_after": 46,
+        "outside_before": 46,
+        "outside_removed": 0,
+        "position_only": 11,
+        "rows": 19,
+        "sets": 8,
+        "slots": 66
+      },
+      "sample_54": {
+        "additions": 4,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 54,
+        "outside_added": 0,
+        "outside_after": 0,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 8,
+        "rows": 12,
+        "sets": 4,
+        "slots": 39
+      }
+    },
+    "ordinal": {
+      "nomination_changed": {
+        "additions": 6,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 14,
+        "outside_added": 0,
+        "outside_after": 0,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 2,
+        "rows": 7,
+        "sets": 5,
+        "slots": 36
+      },
+      "pooled": {
+        "additions": 57,
+        "changed_outside_rows": 0,
+        "first": 10,
+        "n": 326,
+        "outside_added": 0,
+        "outside_after": 50,
+        "outside_before": 50,
+        "outside_removed": 0,
+        "position_only": 116,
+        "rows": 170,
+        "sets": 54,
+        "slots": 525
+      },
+      "same_nomination_and_order": {
+        "additions": 37,
+        "changed_outside_rows": 0,
+        "first": 5,
+        "n": 221,
+        "outside_added": 0,
+        "outside_after": 42,
+        "outside_before": 42,
+        "outside_removed": 0,
+        "position_only": 77,
+        "rows": 113,
+        "sets": 36,
+        "slots": 337
+      },
+      "same_nomination_reordered": {
+        "additions": 14,
+        "changed_outside_rows": 0,
+        "first": 5,
+        "n": 91,
+        "outside_added": 0,
+        "outside_after": 8,
+        "outside_before": 8,
+        "outside_removed": 0,
+        "position_only": 37,
+        "rows": 50,
+        "sets": 13,
+        "slots": 152
+      },
+      "sample_112": {
+        "additions": 22,
+        "changed_outside_rows": 0,
+        "first": 5,
+        "n": 112,
+        "outside_added": 0,
+        "outside_after": 4,
+        "outside_before": 4,
+        "outside_removed": 0,
+        "position_only": 43,
+        "rows": 63,
+        "sets": 20,
+        "slots": 184
+      },
+      "sample_160": {
+        "additions": 24,
+        "changed_outside_rows": 0,
+        "first": 5,
+        "n": 160,
+        "outside_added": 0,
+        "outside_after": 46,
+        "outside_before": 46,
+        "outside_removed": 0,
+        "position_only": 52,
+        "rows": 76,
+        "sets": 24,
+        "slots": 246
+      },
+      "sample_54": {
+        "additions": 11,
+        "changed_outside_rows": 0,
+        "first": 0,
+        "n": 54,
+        "outside_added": 0,
+        "outside_after": 0,
+        "outside_before": 0,
+        "outside_removed": 0,
+        "position_only": 21,
+        "rows": 31,
+        "sets": 10,
+        "slots": 95
+      }
+    }
+  },
+  "historical_evidence": "165f8957067662aa6a32140ab74e792519d71c8d7be9cf61b5026884168611e7",
+  "historical_scores": "b48c8a8f362eb0b561a14bc8ff2035289d045617d6c6c3df7b8003db8fc3900e",
+  "method": "registered_dominance",
+  "service": {
+    "adaptive": {
+      "applied": {
+        "adaptive_protected": 14,
+        "primary_guard": 8
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 2,
+        "positions": 126,
+        "rankings": 21,
+        "sets": 12
+      },
+      "response": {
+        "available": 140,
+        "overlap_guard": 80
+      }
+    },
+    "agreement": {
+      "applied": {
+        "agreement_reporting": 14,
+        "registered_dominance": 8
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 7,
+        "positions": 111,
+        "rankings": 20,
+        "sets": 15
+      },
+      "response": {
+        "available": 140,
+        "overlap_guard": 80
+      }
+    },
+    "balanced": {
+      "applied": {
+        "registered_dominance_admitted": 22
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 6,
+        "positions": 116,
+        "rankings": 20,
+        "sets": 14
+      },
+      "response": {
+        "available": 220
+      }
+    },
+    "joint": {
+      "applied": {
+        "previous_prefix": 22
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 2,
+        "positions": 124,
+        "rankings": 19,
+        "sets": 13
+      },
+      "response": {
+        "available": 220
+      }
+    },
+    "recovery": {
+      "applied": {
+        "registered_dominance": 22
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 6,
+        "positions": 115,
+        "rankings": 20,
+        "sets": 14
+      },
+      "response": {
+        "available": 220
+      }
+    },
+    "reporting": {
+      "applied": {
+        "protected_reporting": 14,
+        "registered_dominance": 8
+      },
+      "n": 22,
+      "relative_to_population_projection": {
+        "heads": 6,
+        "positions": 114,
+        "rankings": 20,
+        "sets": 15
+      },
+      "response": {
+        "available": 140,
+        "overlap_guard": 80
+      }
+    }
+  },
+  "service_evidence": "0e328b16a2cb129016f629df3281fd10e62ba4f44086fd8a3e20e279ab49485d",
+  "service_seconds": 383.32978647307027,
+  "source_files": 52,
+  "type": "Engineering diagnostics only"
+}

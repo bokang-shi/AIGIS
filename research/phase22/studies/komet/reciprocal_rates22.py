@@ -1,0 +1,188 @@
+"""Fixed opportunity and paired decision readouts, restricted to the reciprocal score packet."""
+
+import numpy as np
+import reciprocal_common22 as L
+
+T,V,N,D,S=L.T,L.V,L.N,L.D,L.S
+FRAC=np.asarray(L.COSTS)/N
+
+
+def measures(scores, labels):
+    calls = int(scores.sum())
+    tp = int(scores @ labels)
+    return dict(
+        calls=calls,
+        recovered=tp,
+        unreported=calls - tp,
+        precision=tp / calls if calls else None,
+        recall=tp / labels.sum(),
+    )
+
+
+def assessment(card, arr, y, d, t, engine, pairs=None):
+    X = arr['scores'][V:]
+    names = card['names']
+    metrics, errors, sizes, flags = engine.get_stats(X, arr['cut'], y, d, t)
+    assert sizes['protein_macro'][0] == 422 and sizes['drug_macro'][0] == 770
+    np.testing.assert_array_equal(flags, arr['flags'][:, V:].T)
+    rows = []
+    for j, k in enumerate(names):
+        selected = flags[:, j].astype('d')
+        point = measures(selected, y)
+        assert point['precision'] == metrics['precision'][j] and point['recall'] == metrics['recall'][j]
+        row = dict(
+            method=k,
+            method_class=card['identity'][k],
+            records=N,
+            reports=int(y.sum()),
+            validation_cutoff=arr['cut'][j],
+            calls=point['calls'],
+            tp=point['recovered'],
+            fp=point['unreported'],
+            **{name: values[j] for name, values in metrics.items()},
+        )
+        for i, cost in enumerate(L.COSTS):
+            hit = arr['weights'][j, i] @ y
+            row['reports_' + str(cost)] = hit
+            row['precision_' + str(cost)] = hit / cost
+            row['recall_' + str(cost)] = hit / y.sum()
+        rows.append(row)
+    effects = []
+    for left, right in pairs:
+        i, j = names.index(left), names.index(right)
+        for key, values in metrics.items():
+            half = 1.96 * np.linalg.norm(errors[key][:, i] - errors[key][:, j])
+            change = values[i] - values[j]
+            n, p = sizes[key]
+            effects.append(
+                dict(
+                    method=left,
+                    reference=right,
+                    metric=key,
+                    records=N,
+                    mixed=n,
+                    comparisons=p,
+                    observed=values[i],
+                    baseline=values[j],
+                    difference=change,
+                    low=change - half,
+                    high=change + half,
+                )
+            )
+    return dict(summary=rows, paired=effects)
+
+
+def confidence(card, arr, y, val):
+    rows = []
+    abstain = []
+    for j, k in enumerate(card['names']):
+        cutoff = arr['cut'][j]
+        prediction = arr['flags'][j, V:]
+        for i, pct in enumerate(L.COVERAGE):
+            target = arr['threshold'][j, i]
+            level = arr['level'][j, i]
+            vc, ac = arr['calls'][j, i, :V], arr['calls'][j, i, V:]
+            vk, ak = arr['retained'][j, i, :V], arr['retained'][j, i, V:]
+            assert (np.mean(vc) >= pct / 100 - 0.5 / V) and (np.mean(vk) >= pct / 100 - 0.5 / V)
+            np.testing.assert_array_equal(ac, arr['scores'][V:, j] >= target)
+            rows.append(
+                dict(
+                    method=k,
+                    target_percent=pct,
+                    threshold=target,
+                    validation_coverage=np.mean(vc),
+                    validation_precision=(vc @ val) / vc.sum(),
+                    records=N,
+                    reports=int(y.sum()),
+                    coverage=np.mean(ac),
+                    **measures(ac, y),
+                )
+            )
+            accepted = prediction & ak
+            results = measures(accepted, y)
+            hit = results['recovered']
+            miss = int(np.sum(ak & ~prediction & (y > 0)))
+            assert hit + miss == int(ak @ y)
+            abstain.append(
+                dict(
+                    method=k,
+                    target_percent=pct,
+                    cutoff=cutoff,
+                    minimum_distance=level,
+                    validation_coverage=np.mean(vk),
+                    records=N,
+                    retained=int(ak.sum()),
+                    withheld=N - int(ak.sum()),
+                    coverage=ak.mean(),
+                    retained_reports=hit + miss,
+                    missed_retained=miss,
+                    conditional_error=(miss + results['unreported']) / ak.sum() if ak.any() else None,
+                    **results,
+                )
+            )
+    return dict(positive_coverage=rows, selective_coverage=abstain)
+
+
+def product(card, arr, y, engine, draws=S.B, pairs=None):
+    # Resample whole receptor and molecular groups. Shared identifiers have shared
+    # weights between validation and assessment in the reestimated-cutoff arm.
+    assert pairs
+    methods = list(dict.fromkeys(k for pair in pairs for k in pair))
+    bank = {}
+    for k in methods:
+        i = card['names'].index(k)
+        x = arr['scores'][:, i]
+        bank[k] = (S.Order(x[:V]), x[V:], arr['flags'][i, V:], engine.rank(x[V:]))
+    _, t, d, _ = D.packet()
+    validation = D.validation()
+
+    def run(w):
+        outputs = {}
+        v, ap = w[:, :V], w[:, V:]
+        for k, (order, x, locked, rank) in bank.items():
+            fixed = S.stats(ap, y, locked[None, :])[:, :3]
+            renewed = S.stats(ap, y, x[None, :] >= order.cutoff(v, validation)[:, None])[:, :3]
+            budgets = engine.allocation(rank, ap, y, FRAC)
+            outputs[k] = np.concatenate((fixed[:, None, :], renewed[:, None, :], budgets), 1)
+        return outputs
+
+    initial = run(np.ones((1, V + N)))
+    for name in methods:
+        np.testing.assert_allclose(initial[name][:, 0], initial[name][:, 1])
+        j = card['names'].index(name)
+        np.testing.assert_allclose(initial[name][0, 2:, 2], arr['weights'][j] @ y, atol=1e-8)
+    rng = np.random.default_rng(S.SEED)
+    assert draws % S.BLOCK == 0
+    sample = {k: [] for k in methods}
+    for offset in range(0, draws, S.BLOCK):
+        values = run(S.product(d[T:], t[T:], rng))
+        for k in methods:
+            sample[k].append(values[k])
+        if (offset + S.BLOCK) % 512 == 0:
+            print('Paired', offset + S.BLOCK, flush=True)
+    samples = {k: np.concatenate(v, 0) for k, v in sample.items()}
+    results = []
+    for left, right in pairs:
+        delta = samples[left] - samples[right]
+        lo, mid, hi = np.quantile(delta, [0.025, 0.5, 0.975], axis=0)
+        for j, how in enumerate(('fixed_MCC', 'reestimated_MCC', *('fixed_' + str(c) for c in L.COSTS))):
+            for i, stat in enumerate(('precision', 'recall', 'reports')):
+                a = initial[left][0, j, i]
+                b = initial[right][0, j, i]
+                results.append(
+                    dict(
+                        method=left,
+                        reference=right,
+                        policy=how,
+                        metric=stat,
+                        draws=draws,
+                        observed=a,
+                        baseline=b,
+                        difference=a - b,
+                        low=lo[j, i],
+                        median=mid[j, i],
+                        high=hi[j, i],
+                        fraction_positive=(delta[:, j, i] > 0).mean(),
+                    )
+                )
+    return dict(crossed=results)

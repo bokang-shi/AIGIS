@@ -1,0 +1,50 @@
+{
+  "current": {
+    "comparable": {
+      "ahead": 15,
+      "behind": 6,
+      "closed": 2,
+      "level": 0
+    },
+    "repeat": {
+      "ahead": 16,
+      "behind": 5,
+      "closed": 2,
+      "level": 0
+    },
+    "sensitivity": {
+      "ahead": 16,
+      "behind": 5,
+      "closed": 2,
+      "level": 0
+    }
+  },
+  "design": "One row per original deficit. The three ledgers differ only in the F5 rule.",
+  "previous": {
+    "ahead": 10,
+    "behind": 10,
+    "closed": 2,
+    "level": 1
+  },
+  "tables": {
+    "comparable.tsv": "497d503e157f7168eb1b7f0ff52136f148bdba2e14fb9ab90f5cec8994b47a1f",
+    "repeat.tsv": "9ed482a34f66995b77b6f39aa564d315c6a37721be27b7f32c2a6ee63e85e6f1",
+    "sensitivity.tsv": "b07e94cb687d45e2a480566282acfd4ef85ce88dd8abc856d75dad53dacfa91a"
+  },
+  "utf8_lf": {
+    "c2/reporting/metrics.tsv": "ed112a3ce85ce09a0920b03d4debdf6df1fdf46e0773fcc4081b48914d9e38dd",
+    "c2/reporting/paired.tsv": "a0cb2d864c9273345398df57a6d7c901351685c9c5760eb478afc5fd2943f5eb",
+    "f5/ledger/primary.tsv": "0d5c4c9d3ac75af9f01d4a3ddd2ae547de9210eece61da80d40a106bf86089b6",
+    "f5_receptor/support/guardRepeatA/paired.tsv": "d2bf858db642a7193109f5e28611fcede2a71075d91c47fdf2618a2ab7a1628a",
+    "f5_receptor/support/guardRepeatA/summary.tsv": "b3eeaaed1f210831f539353e181cb1ab7b9055b36ec3e6d10867d4f817ee8695",
+    "h1/contrasts.tsv": "0499f78049a8f0ad2b72a80e09c8eeb6cfaec5773ccfe476298184292e2677b8",
+    "h1/metrics.tsv": "df9545c023df58538f3ef8b069fada042e775ae6724626e1974eb72cb25a6ce2",
+    "h6/nested_a/paired.tsv": "53143e1ebad03400708b0b103d394ad3f5f712ba7a6536e5258fd1b5a2999663",
+    "h6/nested_a/summary.tsv": "bbd5bd8cc679cc35e4c77266ce7bcf7044de84d0a9d95c3adbd8a1918302fcbe",
+    "kinase/elite/paired.tsv": "4b9206d58cb0bc29a837e7061cc3315a7c7194d492c3d02fcc3b4997f828c4f1",
+    "kinase/elite/scores.tsv": "31c5e6a85480127983c9e29ddf8312eb10315d3c828d81de857c5cbcddd84f88",
+    "kinase/paired.tsv": "b334caf07f519fed7c4b11158fbd0f6ee75d110645f96acc597233b35c36462c",
+    "kinase/scores.tsv": "68f83ce1caf956bca02c975b39a0e3ee70acba040a05abf78561600ed5b810ff",
+    "revisited.tsv": "5b5272237d4ace091389cbb9740d9bfce40725e6373306ec7f7796e735930615"
+  }
+}

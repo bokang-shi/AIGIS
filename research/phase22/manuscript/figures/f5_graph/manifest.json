@@ -1,0 +1,41 @@
+{
+  "development_only": true,
+  "effects": 20,
+  "family": "F5 held-protein graph controls",
+  "files": {
+    "CAPTION.md": {
+      "bytes": 5280,
+      "sha256": "f015911363aa5ce10aa16f1e13886748e1bc575835c05b9b01178dad0ea90ba4"
+    },
+    "F5_graph_controls.pdf": {
+      "bytes": 42307,
+      "sha256": "217478ae9e507a053c63119fecdb3d5faa0165fe29b910f91ba10ac488ca046e"
+    },
+    "F5_graph_controls.svg": {
+      "bytes": 158570,
+      "sha256": "554c77d719abd8e18f261a5556252116cc906e64449e88bc4301dd561ed07c4f"
+    },
+    "audit_graph.py": {
+      "bytes": 4737,
+      "sha256": "31faab1fc814107de628af7d1f884ac537ba097291094ddf07d6c0b1bc4f6e67"
+    },
+    "draw_graph.py": {
+      "bytes": 9563,
+      "sha256": "0f09872e1f01f4fe257b241b96990d45316c23b1208f9b5f3850186baf5c738a"
+    },
+    "extract_graph.py": {
+      "bytes": 5320,
+      "sha256": "51310b4076adec342eed5dec1af80b8504fffa4a02f2f294723164ab095b0132"
+    },
+    "plot.tsv": {
+      "bytes": 3367,
+      "sha256": "f52a6062ef2c45b4030303cf153754298c5f30320fec29dcabeed1401f09273b"
+    },
+    "sources.json": {
+      "bytes": 989,
+      "sha256": "82d92acf800f3ae8f2c93614450f0b1b8b891a5f78d5835a9aeb4d9bc401bbf9"
+    }
+  },
+  "intervals": 26,
+  "panels": 4
+}

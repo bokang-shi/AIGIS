@@ -1,0 +1,35 @@
+{
+  "builder": "7adab0dc207d2c49520699ee7928421998c882eebf36e66a0f24ba040ff691a1",
+  "current": {
+    "ahead": 10,
+    "behind": 10,
+    "level": 1,
+    "unscored": 2
+  },
+  "historical": {
+    "Loss": 23,
+    "Tie": 9,
+    "Win": 448
+  },
+  "previous": {
+    "higher utility": 3,
+    "lower utility": 16,
+    "not rescored": 4
+  },
+  "sha256": "5b5272237d4ace091389cbb9740d9bfce40725e6373306ec7f7796e735930615",
+  "sources": {
+    "assay_follow": "0bed45eb7d03697a1a028b973ab4a0a15a6b5aa57f486c8fa64906edecf259b9",
+    "binary/comparison": "7758b5aa95684bec11fac80850ca9afaddd12098782779fb37daf9c717daf96d",
+    "binary/effects": "aaa3210f871f7534631834ce1e917ccff199cd2c9664c9a54d0cdbad4ea7aa2d",
+    "choice": "9e7a6c77e124fe16dd6da03d20d6fc9f3b1f270e2317cb74f9d71b0af21cd1a2",
+    "choice/paired.tsv": "f53ae7ab46d5dc23ce4df29ee25f7d7208d9d1506a19f8cfd294fab7f99a7817",
+    "choice/summary.tsv": "74032ff6617fb73f6bf37667105da92483dcd81d298358e007ad10f009608b39",
+    "drug100": "e8e0a0d049f4ae4f97070badf4fb308bca5a7a447b4484984a182fa33a0f1e98",
+    "drug100/comparisons.tsv": "b7d37e2630ea0d390b04dcedcb108521b8ea9e2909c864592d129687779d84c1",
+    "drug100/metrics.tsv": "6d587cd27bbda1913c82bffa73434f27d7cf7e9bfb470b3e8dd6a31897e977a2",
+    "kinases": "292d08b61d4b94c2f881e46c0667677d089800a4543f38aa3d9281aab478a3ea",
+    "kinases/paired.tsv": "26af3b241bf7488fe0f03716ff81fec98b2cdb607bd2b54f6252d05d2b7ec63e",
+    "kinases/summary.tsv": "1bf6295df5b82f2747b6a8b33fdef2662143853ed3270bbf87dfdf79c4bc9fc5",
+    "negative-register": "0477c17c6b02481f3987ba913452e36e825aa5b0c3fb5f7b32c81e59bdb3de09"
+  }
+}

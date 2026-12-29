@@ -1,0 +1,66 @@
+{
+  "earlier_receipts": {
+    "consensusA": [
+      "b2f0c29ba037cb05187bfff6b729e39711a5c0cea9ffc2bfa5812d67c73da697",
+      "32e7d8b9d9f6c675850fcb4aadae14388219a0d691336bc2cf4db2d5ea381aa9"
+    ],
+    "contextA": [
+      "029d2373361edac6ee12492229262c9db4976202f80956fd4b666cd30e9aecc8",
+      "e4cd037db7e83a828e9cff2e853f8f74b318dd56b34ef527dbbcd9a9af754cb4"
+    ],
+    "opinionA": [
+      "94865597dbb225555077a2f50b4b29c51c64be7d2e6fdfa19aab6ba19c483e7e",
+      "5990f53dab649ab295e3dd46e46dbd4eae558b60f700e3a990707894883fb306"
+    ],
+    "reliabilityA": [
+      "4a729a0ff5c4dee5b1004e9873f3a392aa04a25b1fba260f0b833f449a5a324c",
+      "b2a36bacac3f29fafb285706d7c5ea3caeab6abb8921025de17a3c56b7f6dfa1"
+    ],
+    "routeA": [
+      "6638143e2e58ab00688a0a5b53ee53aa872852eefa8718c8ade9a42248c8afa4",
+      "5c13556c39418b15ef96d01e263acece7ae986a74f90493e0c31b222209f1c47"
+    ]
+  },
+  "files": {
+    "README.md": "17bb64454e7834accacb1c1fd577c66e0abc52f18a7e1da632731b6858829b98",
+    "banks.tsv": "dfbf23ba151403f5ec85f224931b835a82de8f05c986d46ec44eb33dfefbf77d",
+    "delete_one.tsv": "629f2da0f945db6974ae421a5a5001bc1fd1d8183785268c9545bc1d073a14d2",
+    "deletion_histogram.tsv": "eb4bbd703ed9e8439709e78c32ff3c9a54eb85a1bcc28a6ee8f0a293b877a038",
+    "endpoints.tsv": "b5599a63ec77fe469c0e3f500d8fe1829fd652e2c7f929b54a63d360ce43c02e",
+    "internal.tsv": "0eb6a7f2182a2c42d1c1852d7cfd862264dec0d8b2cb3167ef46f1a0dd96ef1f",
+    "kd_source_pairs.tsv": "65065d4ac120f307ead684b4e03a7673044536d5e2b907c8bb855a31d71fa2a1",
+    "masks.tsv": "c3edde29c562f93167fefa86c6a07a909db182342181a0ec74c518cd58cbfea5",
+    "overlap.tsv": "5594e196a8adffdac96f76573298aafd6a2941a2618445a0d44bb638de96d50e",
+    "paired.tsv": "142cba7ceb76b499c3233a00ef72a8764f5a3dec0b6acf6040110f2e45454fe4",
+    "registered.tsv": "2b23e7cf0af42c532d513e43cbb27c95e7c9379f457b1a4d3c2fa6c419f609b7",
+    "retrieval.tsv": "88702afe9e4b96359801cf50f0ad5e84e2ffc6fe08e45d83cb444504770539e0",
+    "scope.tsv": "cb7c039492bb1b9b91c749d7650ebe84200475ef060b2240f800e726ee4b87d9",
+    "screened.tsv": "527987963b14dc1a1d5add7e8ba16750921a83974f32cf1426f2f5f0caa609bc",
+    "search.tsv": "e4e78ea409c05da20f45fc08843b3ac916db5aad80c7c71b7b91bc9be9225aa0",
+    "tally.tsv": "b33298a5a227379ff8da7f97040e3da18068479c8d74a01afef7bdf15520fc27",
+    "votes.tsv": "9a286106389fab8956c8b7450f575d0955507b8bff902765d457b0f9d2cdb39b"
+  },
+  "masks": "50016264943b465d3e244e3d72a49a50bdf98de4a20d24eb9f7293b1abafca28",
+  "match": "Historical development only, different training, common evaluation",
+  "order": "fcea98853de41ab07b900d85003f61ff9b5a1acb38a586f91023cf1bda48ff97",
+  "proof": "c30d495f7b3207c3a12227e0e541ef2ac183fbfee7e9b8f4ac7caa6348351633",
+  "rows": {
+    "banks.tsv": 4,
+    "delete_one.tsv": 32,
+    "deletion_histogram.tsv": 141,
+    "endpoints.tsv": 350,
+    "internal.tsv": 420,
+    "kd_source_pairs.tsv": 218,
+    "masks.tsv": 13,
+    "overlap.tsv": 5,
+    "paired.tsv": 880,
+    "registered.tsv": 55,
+    "retrieval.tsv": 120,
+    "scope.tsv": 1,
+    "screened.tsv": 55,
+    "search.tsv": 130,
+    "tally.tsv": 228,
+    "votes.tsv": 16
+  },
+  "source": "adb90544a82e7c998fe28f9fa419f03c0cbf236fc30b2064223c071cefc82c25"
+}

@@ -1,0 +1,379 @@
+{
+  "achiral_difference": {
+    "bits": [
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    "bytes": [
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    "rows": 4
+  },
+  "against_live": {
+    "achiral_canonical": {
+      "bits": [
+        0,
+        0,
+        0,
+        446,
+        220
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        323,
+        138
+      ],
+      "rows": 7
+    },
+    "achiral_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        446,
+        222
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        323,
+        141
+      ],
+      "rows": 8
+    },
+    "native": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "pre_serialization": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "refreshed_canonical": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "refreshed_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "renumbered_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "saved": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "source_order_saved": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    }
+  },
+  "against_stored": {
+    "achiral_canonical": {
+      "bits": [
+        0,
+        0,
+        0,
+        446,
+        223
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        323,
+        143
+      ],
+      "rows": 8
+    },
+    "achiral_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        446,
+        221
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        323,
+        142
+      ],
+      "rows": 7
+    },
+    "native": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "pre_serialization": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "refreshed_canonical": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "refreshed_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "renumbered_source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "saved": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "rows": 8
+    },
+    "source": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    },
+    "source_order_saved": {
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 0
+    }
+  },
+  "code": "9d0f8e06f20aeadb769066c0949a1ddf7bbc27d0fa1c8299382a6828d8f844a5",
+  "convention": "07c2d86ac9dd6513bf3df7e1a9a71d7b2873e055f183f73baca291d37f64cd3d",
+  "labels": 0,
+  "roles": "fa9ea4663253bf268060171ad8928f890f2da1a3c9f8fcab22ee367fcecc6cea",
+  "source": "ce74dca860e2dbe21545a147ce43250327b8cfe2a3c9fb791be3dca6cf6821e7",
+  "summary": {
+    "action": 8,
+    "canonical": 8,
+    "canonical_no_chiral": 1,
+    "full_key": 8,
+    "refs": 8,
+    "single": 8,
+    "source_differs": 8,
+    "unassigned": 1
+  },
+  "toolkit": "2024.03.4"
+}

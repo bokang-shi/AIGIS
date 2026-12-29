@@ -1,0 +1,31 @@
+{
+ "backend": "082d0c676620c63c8fa2b25c7d67d75af7fc78ef07ebe225b275297a53f4a8ee",
+ "cases": {
+  "dense": {
+   "checked": 116736,
+   "resident": 0.009084716904908419,
+   "standard": 0.09487522579729557
+  },
+  "empty": {
+   "checked": 1216,
+   "resident": 0.0006820871494710445,
+   "standard": 0.050803663209080696
+  },
+  "reference": {
+   "checked": 22528,
+   "resident": 1.4533948712050915,
+   "standard": 37.366105746943504
+  },
+  "ties": {
+   "checked": 8512,
+   "resident": 0.01754897926002741,
+   "standard": 1.6931545278057456
+  }
+ },
+ "kernel": "7a376fa5216de9e6286eacffcb8c66719e34b96cc35de9d6b03aeccd3260750b",
+ "labels": 0,
+ "peak_mib": 23090,
+ "runtime": 183.37221473734826,
+ "script": "7277c204e9452594f8c2b6678b3fbc874e4346e3949dcb5dc833d5d5618fdb09",
+ "setup": 142.03536782134324
+}

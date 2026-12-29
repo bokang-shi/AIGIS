@@ -1,0 +1,28 @@
+# Can a model tell which omitted evidence changes its own decision?
+
+## Scope
+
+This follow-up uses the same, already inspected 5,340 BioSNAP held-protein development pairs. Earlier matched H precision came close to Komet under the official maximum Matthews correlation coefficient (MCC) threshold. Discounts based on the strongest molecular support in two different receptor groups barely changed precision and hurt recall. Here the question changes. We ask whether each specific removal of a set of relevant training examples changes a pair's predicted score in a useful way. We then fit a reliability correction on training receptors left out of the underlying models.
+
+The historical labels represent reports and sampled non-reports. An absent report cannot establish inactivity. No other evaluation is used. This protocol specifies a new development test after inspection of earlier experiments. Its controls help separate mechanisms. It cannot establish the benefit on an independent cohort.
+
+## Six legal reference banks
+
+Reconstruct each original H score exactly from one outer and five inner omitted-receptor predictions, for both assignments A and B. The outer receptor group is entirely absent. Each inner prediction removes one additional group, defined by a different sequence hash. Each bank uses two objectives and three starts. Every validation and assessment pair receives the same number of forecasts. Direction B, chosen because of its earlier performance, is primary. The earlier A assignment is a sensitivity analysis.
+
+For each inner group compute the strongest aligned chemical times receptor support among reports, reports on other molecular connectivity groups and sampled records. Compute nearest receptor support separately. Each concentration is computed only on outer-training records in that group. Keep the identity of the group responsible for the strongest evidence. The prior two-group analysis ignored this identity when computing the final score. Here we join it to the prediction obtained by deleting that specific group. Check the evidence summaries against the independently archived corroboration experiment.
+
+## Two ways to use a deletion
+
+1. **Direct challenge.** Compare the original H margin with the lower margin after removing the most supportive group. For a single bank, take the lower of the two objective means after subtracting one across-start standard deviation per objective. Repeat after rotating group identities by one place, and after deleting the strongest sampled or nearest-receptor group. Include the lower envelope and lower two-bank mean as stress tests. A continuous sensitivity score scales the downward shift by the fraction of best support lost.
+2. **Learned reliability.** Fit a 72-step, seven-leaf residual logistic model using the earlier conservative H margin as its fixed offset. The first arm uses only the distribution of raw margins. A second arm adds marginal support concentrations without joining them to the corresponding deletions. A third joins the two, including score losses at the strongest support and covariation across all five losses. The fourth uses the same fields and cyclically rotates group identities within every row before joining. The rotation preserves all support and score distributions in each row while breaking their correspondence.
+
+Within each outer group, use an independent eight-way sequence hash with seed 302221. For a query in subgroup q take exactly 2,560 training rows from the other seven subgroups of the same outer group by a seeded permutation. Both calibration and application rows were absent from the underlying six references. No calibration label comes from a queried receptor. The smallest calibration pool has 2,620 candidates. Each of the three starts gets an independent training sample, identical across feature arms. Keep the same model count, hyperparameters, offsets and training labels across controls. This gives two directions × 40 calibration cells × four feature arms × three starts, a total of 960 correction fits. Validate all predictions after serialising and reloading each checkpoint.
+
+For each arm retain full correction, half correction, a veto that only accepts downward corrections and a cautious veto that additionally discounts one standard deviation across calibration starts. The primary comparison is the **B paired veto** versus Komet at each model’s own official threshold. Compare the veto against raw H and against the marginal and rotated controls. The A paired veto repeats the experiment with a different allocation. The B direct challenge tests the intervention without additional learning.
+
+## Decision and reading
+
+Seal all scores, thresholds, grouped validation results and source digests before reading assessment outcomes. The threshold in every arm is the highest score attaining maximum MCC across complete tied blocks on 2,768 validation pairs. The primary result uses that unchanged cutoff. A separate exploratory method choice uses the grouped validation lower-precision criterion and the same five held folds as the corroboration analysis, excluding rotated and sampled controls. Give the full method inventory and identify any assessment-selected extremes.
+
+Report sample sizes, precision, recall, MCC and discrimination. Compare at Komet's 1,629 observed calls and at 1,540 recovered reports as retrospective workload diagnostics. Include paired uncertainty with validation threshold reselection. The selection within this panel, reuse of trained nuisance quantities and a mismatch in validation protein coverage all limit interpretation. Protect the independent reserve and existing software defaults.

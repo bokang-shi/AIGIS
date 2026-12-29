@@ -1,0 +1,962 @@
+{
+  "cohort": {
+    "groups": 330,
+    "mixed_n": 1589,
+    "n": 4581,
+    "positive_n": 3699,
+    "reported_active": 4305,
+    "reported_weak": 3438
+  },
+  "contrasts": [
+    {
+      "affected_groups": 217,
+      "changed_leader": 20,
+      "changed_lists": 554,
+      "changed_ranks": 1705,
+      "changed_sets": 216,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.00015949825432841276,
+        "hurt": 9,
+        "low": -0.0005139484060210624,
+        "mean": -0.00017722507584632486
+      },
+      "method": "graph",
+      "new": "H",
+      "reference": "archive"
+    },
+    {
+      "affected_groups": 323,
+      "changed_leader": 195,
+      "changed_lists": 3827,
+      "changed_ranks": 16352,
+      "changed_sets": 1777,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 40,
+        "high": 0.0053123608502260704,
+        "hurt": 29,
+        "low": -0.0005822750698564294,
+        "mean": 0.0023650428901848207
+      },
+      "method": "graph",
+      "new": "H",
+      "reference": "E"
+    },
+    {
+      "affected_groups": 1,
+      "changed_leader": 0,
+      "changed_lists": 1,
+      "changed_ranks": 3,
+      "changed_sets": 1,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "method": "graph",
+      "new": "H",
+      "reference": "F"
+    },
+    {
+      "affected_groups": 209,
+      "changed_leader": 22,
+      "changed_lists": 537,
+      "changed_ranks": 1660,
+      "changed_sets": 193,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.00048367826587986275,
+        "hurt": 8,
+        "low": -0.0010370238719424193,
+        "mean": -0.0002766728030312783
+      },
+      "method": "paired_distant",
+      "new": "H",
+      "reference": "archive"
+    },
+    {
+      "affected_groups": 324,
+      "changed_leader": 182,
+      "changed_lists": 3823,
+      "changed_ranks": 16342,
+      "changed_sets": 1776,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 45,
+        "high": 0.006624162870723023,
+        "hurt": 25,
+        "low": 0.0005635440885438181,
+        "mean": 0.0035938534796334204
+      },
+      "method": "paired_distant",
+      "new": "H",
+      "reference": "E"
+    },
+    {
+      "affected_groups": 1,
+      "changed_leader": 0,
+      "changed_lists": 1,
+      "changed_ranks": 3,
+      "changed_sets": 1,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "method": "paired_distant",
+      "new": "H",
+      "reference": "F"
+    },
+    {
+      "affected_groups": 210,
+      "changed_leader": 16,
+      "changed_lists": 547,
+      "changed_ranks": 1660,
+      "changed_sets": 204,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 7,
+        "high": 0.00040716948407983224,
+        "hurt": 5,
+        "low": -0.0007892976439857699,
+        "mean": -0.0001910640799529688
+      },
+      "method": "registered_dominance",
+      "new": "H",
+      "reference": "archive"
+    },
+    {
+      "affected_groups": 323,
+      "changed_leader": 187,
+      "changed_lists": 3852,
+      "changed_ranks": 16383,
+      "changed_sets": 1758,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 46,
+        "high": 0.005577992571606543,
+        "hurt": 31,
+        "low": -9.231147089435159e-05,
+        "mean": 0.0027428405503560956
+      },
+      "method": "registered_dominance",
+      "new": "H",
+      "reference": "E"
+    },
+    {
+      "affected_groups": 2,
+      "changed_leader": 0,
+      "changed_lists": 2,
+      "changed_ranks": 5,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "method": "registered_dominance",
+      "new": "H",
+      "reference": "F"
+    },
+    {
+      "affected_groups": 216,
+      "changed_leader": 16,
+      "changed_lists": 564,
+      "changed_ranks": 1693,
+      "changed_sets": 237,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.00037252984869583564,
+        "hurt": 5,
+        "low": -0.0008394084988672675,
+        "mean": -0.00023343932508571594
+      },
+      "method": "registered_dominance_admitted",
+      "new": "H",
+      "reference": "archive"
+    },
+    {
+      "affected_groups": 324,
+      "changed_leader": 187,
+      "changed_lists": 3895,
+      "changed_ranks": 16531,
+      "changed_sets": 1928,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 46,
+        "high": 0.005589462836653377,
+        "hurt": 31,
+        "low": -0.00014304588712747745,
+        "mean": 0.0027232084747629494
+      },
+      "method": "registered_dominance_admitted",
+      "new": "H",
+      "reference": "E"
+    },
+    {
+      "affected_groups": 2,
+      "changed_leader": 0,
+      "changed_lists": 2,
+      "changed_ranks": 5,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "method": "registered_dominance_admitted",
+      "new": "H",
+      "reference": "F"
+    },
+    {
+      "affected_groups": 213,
+      "changed_leader": 16,
+      "changed_lists": 561,
+      "changed_ranks": 1686,
+      "changed_sets": 242,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.000409512140979801,
+        "hurt": 4,
+        "low": -0.0007862763458056439,
+        "mean": -0.00018838210241292147
+      },
+      "method": "registered_dominance_native",
+      "new": "H",
+      "reference": "archive"
+    },
+    {
+      "affected_groups": 323,
+      "changed_leader": 187,
+      "changed_lists": 3848,
+      "changed_ranks": 16436,
+      "changed_sets": 1902,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 46,
+        "high": 0.005634427415714592,
+        "hurt": 31,
+        "low": -0.0001081948145968863,
+        "mean": 0.002763116300558853
+      },
+      "method": "registered_dominance_native",
+      "new": "H",
+      "reference": "E"
+    },
+    {
+      "affected_groups": 2,
+      "changed_leader": 0,
+      "changed_lists": 2,
+      "changed_ranks": 5,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "method": "registered_dominance_native",
+      "new": "H",
+      "reference": "F"
+    },
+    {
+      "affected_groups": 323,
+      "changed_leader": 740,
+      "changed_lists": 4569,
+      "changed_ranks": 32758,
+      "changed_sets": 4270,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 76,
+        "high": 0.03299259100462064,
+        "hurt": 35,
+        "low": 0.009792235010132388,
+        "mean": 0.02139241300737651
+      },
+      "method": "whole_library",
+      "new": "previous_prefix",
+      "reference": "H_independent"
+    },
+    {
+      "affected_groups": 319,
+      "changed_leader": 709,
+      "changed_lists": 4554,
+      "changed_ranks": 32474,
+      "changed_sets": 4266,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 72,
+        "high": 0.029193460046125032,
+        "hurt": 35,
+        "low": 0.008460206539009515,
+        "mean": 0.018826833292567274
+      },
+      "method": "whole_library",
+      "new": "old_union",
+      "reference": "H_independent"
+    },
+    {
+      "affected_groups": 325,
+      "changed_leader": 740,
+      "changed_lists": 4573,
+      "changed_ranks": 32770,
+      "changed_sets": 4284,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 75,
+        "high": 0.03243896993529648,
+        "hurt": 36,
+        "low": 0.009374300775649286,
+        "mean": 0.02090663535547288
+      },
+      "method": "whole_library",
+      "new": "previous",
+      "reference": "H_independent"
+    },
+    {
+      "affected_groups": 325,
+      "changed_leader": 739,
+      "changed_lists": 4573,
+      "changed_ranks": 32757,
+      "changed_sets": 4284,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 75,
+        "high": 0.03244804667812633,
+        "hurt": 36,
+        "low": 0.00938453427110777,
+        "mean": 0.020916290474617048
+      },
+      "method": "whole_library",
+      "new": "corroborated",
+      "reference": "H_independent"
+    },
+    {
+      "affected_groups": 323,
+      "changed_leader": 739,
+      "changed_lists": 4569,
+      "changed_ranks": 32756,
+      "changed_sets": 4270,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 76,
+        "high": 0.03299259100462064,
+        "hurt": 35,
+        "low": 0.009792235010132388,
+        "mean": 0.02139241300737651
+      },
+      "method": "whole_library",
+      "new": "confirmed_prefix",
+      "reference": "H_independent"
+    }
+  ],
+  "definition": {
+    "changes": "Mismatched slots, lists, first choices or unordered target sets. Aggregate equality does not imply identical lists.",
+    "counts": "Measured active or weak interactions at rank one or within ten across all queries. Unmeasured targets have neither label.",
+    "delta_map10": "New minus reference. Approximate 95% paired group sandwich interval with a Student t multiplier. Descriptive after model selection.",
+    "hit1": "Fraction of positive queries with an active first choice.",
+    "map10": "Average precision at ten divided by all measured active targets per query, averaged over positive queries.",
+    "pair_preference": "Active over weak pair ordering among mixed queries. Two targets absent from the top ten receive a half-credit tie.",
+    "recall": "Mean fraction of measured active targets recovered within ten among positive queries."
+  },
+  "established_targets": 2117,
+  "independent_blocks": 30,
+  "library": {
+    "calls": 1,
+    "members": 4581,
+    "order": "original supplied library, then canonical row alignment",
+    "representatives": 4429
+  },
+  "mechanical": {
+    "graph": {
+      "E": {
+        "active1": 2748,
+        "active10": 3677,
+        "covered_queries": 3195,
+        "hit1": 0.7429034874290349,
+        "map10": 0.7733492303082058,
+        "pair_preference": 0.8782208037399982,
+        "recall": 0.8540223226354613,
+        "weak1": 291,
+        "weak10": 2003
+      },
+      "F": {
+        "active1": 2751,
+        "active10": 3680,
+        "covered_queries": 3196,
+        "hit1": 0.7437145174371452,
+        "map10": 0.7757142731983905,
+        "pair_preference": 0.8809688633162515,
+        "recall": 0.8544728948621892,
+        "weak1": 301,
+        "weak10": 2009
+      },
+      "H": {
+        "active1": 2751,
+        "active10": 3680,
+        "covered_queries": 3196,
+        "hit1": 0.7437145174371452,
+        "map10": 0.7757142731983905,
+        "pair_preference": 0.8809688633162515,
+        "recall": 0.8544728948621892,
+        "weak1": 301,
+        "weak10": 2009
+      },
+      "archive": {
+        "active1": 2751,
+        "active10": 3681,
+        "covered_queries": 3197,
+        "hit1": 0.7437145174371452,
+        "map10": 0.7758914982742369,
+        "pair_preference": 0.8806542000059935,
+        "recall": 0.854743238198226,
+        "weak1": 301,
+        "weak10": 2010
+      }
+    },
+    "paired_distant": {
+      "E": {
+        "active1": 2741,
+        "active10": 3679,
+        "covered_queries": 3197,
+        "hit1": 0.7410110840767775,
+        "map10": 0.7725573317398811,
+        "pair_preference": 0.8782208037399982,
+        "recall": 0.8545630093075348,
+        "weak1": 292,
+        "weak10": 1999
+      },
+      "F": {
+        "active1": 2752,
+        "active10": 3682,
+        "covered_queries": 3198,
+        "hit1": 0.7439848607731819,
+        "map10": 0.7761511852195144,
+        "pair_preference": 0.8820701849021545,
+        "recall": 0.8550135815342628,
+        "weak1": 303,
+        "weak10": 2003
+      },
+      "H": {
+        "active1": 2752,
+        "active10": 3682,
+        "covered_queries": 3198,
+        "hit1": 0.7439848607731819,
+        "map10": 0.7761511852195144,
+        "pair_preference": 0.8820701849021545,
+        "recall": 0.8550135815342628,
+        "weak1": 303,
+        "weak10": 2003
+      },
+      "archive": {
+        "active1": 2752,
+        "active10": 3683,
+        "covered_queries": 3199,
+        "hit1": 0.7439848607731819,
+        "map10": 0.7764278580225458,
+        "pair_preference": 0.8808115316611225,
+        "recall": 0.8552839248702996,
+        "weak1": 303,
+        "weak10": 2006
+      }
+    },
+    "registered_dominance": {
+      "E": {
+        "active1": 2749,
+        "active10": 3679,
+        "covered_queries": 3198,
+        "hit1": 0.7431738307650716,
+        "map10": 0.7738665337121001,
+        "pair_preference": 0.8795319008660731,
+        "recall": 0.8546981809755533,
+        "weak1": 295,
+        "weak10": 1999
+      },
+      "F": {
+        "active1": 2755,
+        "active10": 3681,
+        "covered_queries": 3198,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7766093742624561,
+        "pair_preference": 0.8812835266265094,
+        "recall": 0.8548784098662444,
+        "weak1": 303,
+        "weak10": 2002
+      },
+      "H": {
+        "active1": 2755,
+        "active10": 3681,
+        "covered_queries": 3198,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7766093742624561,
+        "pair_preference": 0.8812835266265094,
+        "recall": 0.8548784098662444,
+        "weak1": 303,
+        "weak10": 2002
+      },
+      "archive": {
+        "active1": 2755,
+        "active10": 3683,
+        "covered_queries": 3199,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7768004383424092,
+        "pair_preference": 0.8803395366957354,
+        "recall": 0.8552839248702996,
+        "weak1": 304,
+        "weak10": 2004
+      }
+    },
+    "registered_dominance_admitted": {
+      "E": {
+        "active1": 2749,
+        "active10": 3677,
+        "covered_queries": 3194,
+        "hit1": 0.7431738307650716,
+        "map10": 0.7737617434856554,
+        "pair_preference": 0.8796690041655427,
+        "recall": 0.8536869681638538,
+        "weak1": 295,
+        "weak10": 1942
+      },
+      "F": {
+        "active1": 2755,
+        "active10": 3679,
+        "covered_queries": 3195,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7764849519604183,
+        "pair_preference": 0.881420629925979,
+        "recall": 0.8540699545565725,
+        "weak1": 303,
+        "weak10": 1943
+      },
+      "H": {
+        "active1": 2755,
+        "active10": 3679,
+        "covered_queries": 3195,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7764849519604183,
+        "pair_preference": 0.881420629925979,
+        "recall": 0.8540699545565725,
+        "weak1": 303,
+        "weak10": 1943
+      },
+      "archive": {
+        "active1": 2755,
+        "active10": 3682,
+        "covered_queries": 3197,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7767183912855039,
+        "pair_preference": 0.880476639995205,
+        "recall": 0.8547458128966644,
+        "weak1": 304,
+        "weak10": 1947
+      }
+    },
+    "registered_dominance_native": {
+      "E": {
+        "active1": 2749,
+        "active10": 3674,
+        "covered_queries": 3194,
+        "hit1": 0.7431738307650716,
+        "map10": 0.7736901668690667,
+        "pair_preference": 0.8796367886361594,
+        "recall": 0.8535266931860606,
+        "weak1": 295,
+        "weak10": 1927
+      },
+      "F": {
+        "active1": 2755,
+        "active10": 3677,
+        "covered_queries": 3195,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7764532831696254,
+        "pair_preference": 0.8815457460517248,
+        "recall": 0.8539772654127886,
+        "weak1": 303,
+        "weak10": 1928
+      },
+      "H": {
+        "active1": 2755,
+        "active10": 3677,
+        "covered_queries": 3195,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7764532831696254,
+        "pair_preference": 0.8815457460517248,
+        "recall": 0.8539772654127886,
+        "weak1": 303,
+        "weak10": 1928
+      },
+      "archive": {
+        "active1": 2755,
+        "active10": 3679,
+        "covered_queries": 3196,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7766416652720383,
+        "pair_preference": 0.8806017561209506,
+        "recall": 0.8543827804168437,
+        "weak1": 304,
+        "weak10": 1931
+      }
+    },
+    "whole_library": {
+      "H_independent": {
+        "active1": 2755,
+        "active10": 3679,
+        "covered_queries": 3195,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7764849519604183,
+        "pair_preference": 0.881420629925979,
+        "recall": 0.8540699545565725,
+        "weak1": 303,
+        "weak10": 1943
+      },
+      "confirmed_prefix": {
+        "active1": 2844,
+        "active10": 3759,
+        "covered_queries": 3257,
+        "hit1": 0.7688564476885644,
+        "map10": 0.7978773649677948,
+        "pair_preference": 0.8866979831580208,
+        "recall": 0.8719937177358101,
+        "weak1": 306,
+        "weak10": 2032
+      },
+      "corroborated": {
+        "active1": 2844,
+        "active10": 3752,
+        "covered_queries": 3252,
+        "hit1": 0.7688564476885644,
+        "map10": 0.7974012424350353,
+        "pair_preference": 0.8866979831580208,
+        "recall": 0.8704167149422625,
+        "weak1": 306,
+        "weak10": 2030
+      },
+      "old_union": {
+        "active1": 2824,
+        "active10": 3759,
+        "covered_queries": 3257,
+        "hit1": 0.7634495809678291,
+        "map10": 0.7953117852529856,
+        "pair_preference": 0.8816633701938924,
+        "recall": 0.8719937177358101,
+        "weak1": 299,
+        "weak10": 2030
+      },
+      "previous": {
+        "active1": 2844,
+        "active10": 3752,
+        "covered_queries": 3252,
+        "hit1": 0.7688564476885644,
+        "map10": 0.7973915873158912,
+        "pair_preference": 0.8866979831580208,
+        "recall": 0.8704167149422625,
+        "weak1": 306,
+        "weak10": 2030
+      },
+      "previous_prefix": {
+        "active1": 2844,
+        "active10": 3759,
+        "covered_queries": 3257,
+        "hit1": 0.7688564476885644,
+        "map10": 0.7978773649677948,
+        "pair_preference": 0.8866979831580208,
+        "recall": 0.8719937177358101,
+        "weak1": 306,
+        "weak10": 2032
+      }
+    }
+  },
+  "molecular_fields_H_vs_F": {
+    "aligned_addresses": 315482,
+    "exact_numeric": 50074828,
+    "feature_fields": 204,
+    "head": true,
+    "largest_numeric_change": 1.0,
+    "matched_feature_cells": 64358328,
+    "order_differences": {
+      "combined": {
+        "leaders": 0,
+        "rows": 2,
+        "slots": 4
+      },
+      "initial": {
+        "leaders": 0,
+        "rows": 2,
+        "slots": 5
+      },
+      "reporting": {
+        "leaders": 0,
+        "rows": 1,
+        "slots": 3
+      }
+    },
+    "related": true,
+    "same_nominees": 4580,
+    "same_slots": 329830,
+    "total_slots": 329832
+  },
+  "optional_research": {
+    "contrasts": [
+      {
+        "affected_groups": 326,
+        "changed_leader": 0,
+        "changed_lists": 3911,
+        "changed_sets": 455,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 27,
+          "high": 0.0010879033253153557,
+          "hurt": 16,
+          "low": 0.00014349984242195663,
+          "mean": 0.0006157015838686562
+        },
+        "new": "reporting",
+        "reference": "initial"
+      },
+      {
+        "affected_groups": 328,
+        "changed_leader": 74,
+        "changed_lists": 4048,
+        "changed_sets": 465,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 33,
+          "high": 0.003085385552897477,
+          "hurt": 23,
+          "low": -0.001423371223270279,
+          "mean": 0.000831007164813599
+        },
+        "new": "combined",
+        "reference": "initial"
+      },
+      {
+        "affected_groups": 87,
+        "changed_leader": 0,
+        "changed_lists": 396,
+        "changed_sets": 396,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 0,
+          "high": 4.343537809872848e-05,
+          "hurt": 1,
+          "low": -0.0001335498234443174,
+          "mean": -4.505722267279447e-05
+        },
+        "new": "combined__W_any",
+        "reference": "combined"
+      },
+      {
+        "affected_groups": 326,
+        "changed_leader": 0,
+        "changed_lists": 4312,
+        "changed_sets": 4312,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 7,
+          "high": 0.0007078336813641921,
+          "hurt": 8,
+          "low": -0.00031072935887463047,
+          "mean": 0.00019855216124478085
+        },
+        "new": "combined__tail",
+        "reference": "combined"
+      },
+      {
+        "affected_groups": 78,
+        "changed_leader": 0,
+        "changed_lists": 315,
+        "changed_sets": 315,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 0,
+          "high": 4.343537809872848e-05,
+          "hurt": 1,
+          "low": -0.0001335498234443174,
+          "mean": -4.505722267279447e-05
+        },
+        "new": "related__W_any",
+        "reference": "related"
+      },
+      {
+        "affected_groups": 9,
+        "changed_leader": 15,
+        "changed_lists": 15,
+        "changed_sets": 9,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 0,
+          "high": 0.00032745004783573035,
+          "hurt": 2,
+          "low": -0.0013637661693100026,
+          "mean": -0.0005181580607371361
+        },
+        "new": "combined__arbitrated",
+        "reference": "related"
+      },
+      {
+        "affected_groups": 191,
+        "changed_leader": 20,
+        "changed_lists": 517,
+        "changed_sets": 263,
+        "delta_map10": {
+          "groups": 264,
+          "helped": 10,
+          "high": 0.0003742540005780658,
+          "hurt": 7,
+          "low": -0.0008149565499586362,
+          "mean": -0.00022035127469028517
+        },
+        "new": "related",
+        "reference": "prior_archive"
+      }
+    ],
+    "notice": "Separate technical variants. Expert denotes historical Phase XX admission, distinct from the current Agreement model.",
+    "scores": {
+      "combined": {
+        "active1": 2764,
+        "active10": 3684,
+        "covered_queries": 3200,
+        "hit1": 0.7472289808056232,
+        "map10": 0.7774403814272698,
+        "pair_preference": 0.8803710030267613,
+        "recall": 0.8554641537609908,
+        "weak1": 303,
+        "weak10": 2005
+      },
+      "combined__W_any": {
+        "active1": 2764,
+        "active10": 3683,
+        "covered_queries": 3200,
+        "hit1": 0.7472289808056232,
+        "map10": 0.777395324204597,
+        "pair_preference": 0.8804758907968473,
+        "recall": 0.8553740393156452,
+        "weak1": 303,
+        "weak10": 1976
+      },
+      "combined__arbitrated": {
+        "active1": 2760,
+        "active10": 3689,
+        "covered_queries": 3204,
+        "hit1": 0.7461476074614761,
+        "map10": 0.7771207755277775,
+        "pair_preference": 0.8651667715544368,
+        "recall": 0.85680685899664,
+        "weak1": 308,
+        "weak10": 2044
+      },
+      "combined__tail": {
+        "active1": 2764,
+        "active10": 3689,
+        "covered_queries": 3204,
+        "hit1": 0.7472289808056232,
+        "map10": 0.7776389335885147,
+        "pair_preference": 0.8654814348646948,
+        "recall": 0.85680685899664,
+        "weak1": 303,
+        "weak10": 2043
+      },
+      "initial": {
+        "active1": 2755,
+        "active10": 3681,
+        "covered_queries": 3198,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7766093742624561,
+        "pair_preference": 0.8812835266265094,
+        "recall": 0.8548784098662444,
+        "weak1": 303,
+        "weak10": 2002
+      },
+      "prior_archive": {
+        "active1": 2765,
+        "active10": 3690,
+        "covered_queries": 3205,
+        "hit1": 0.7474993241416599,
+        "map10": 0.7778592848632049,
+        "pair_preference": 0.865458958913962,
+        "recall": 0.8570772023326767,
+        "weak1": 304,
+        "weak10": 2041
+      },
+      "related": {
+        "active1": 2764,
+        "active10": 3689,
+        "covered_queries": 3204,
+        "hit1": 0.7472289808056232,
+        "map10": 0.7776389335885147,
+        "pair_preference": 0.8654814348646948,
+        "recall": 0.85680685899664,
+        "weak1": 303,
+        "weak10": 2043
+      },
+      "related__W_any": {
+        "active1": 2764,
+        "active10": 3688,
+        "covered_queries": 3204,
+        "hit1": 0.7472289808056232,
+        "map10": 0.7775938763658418,
+        "pair_preference": 0.8655863226347806,
+        "recall": 0.8567167445512944,
+        "weak1": 303,
+        "weak10": 2016
+      },
+      "reporting": {
+        "active1": 2755,
+        "active10": 3684,
+        "covered_queries": 3200,
+        "hit1": 0.7447958907812923,
+        "map10": 0.7772250758463248,
+        "pair_preference": 0.8816296562677934,
+        "recall": 0.8554641537609908,
+        "weak1": 303,
+        "weak10": 2005
+      }
+    }
+  },
+  "posterior_roles": [
+    0
+  ],
+  "provenance": {
+    "admission_grade": "faa81e832690f86bb9c81e17e91ae648bfcb2a4f7a9c4d4eab063edad98c2d13",
+    "admission_issue": "8877b2b96a240af197017635fe1e7cf4d963aa2baed972b284ff03b44c472fbd",
+    "audit": "2a7ca4d47adc12440be4caf9c345b88f96b136d6f66d6dc2f0fa604d480c8b59",
+    "code": {
+      "assemble22.py": "850fe180bdd6da58a72a412f97b64698db74c15640a60e9d5e2e2c76f43d4d9c",
+      "assessment22.py": "c6b39ed1ecbe5040ca03901bcf6d424c59b76bd19f06bd2a65249ec6759a9b95",
+      "audit22.py": "c3fb3898a90b5277a84488ab649f628dd069ba9159e67318517d435c638b6963",
+      "historical22.py": "9ace449ee649ec599bce4df0e639ddfa36fafe4606c001379a1d3d756802e794",
+      "io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+    },
+    "independent": "72875e960ecec017531294b63058b8b26903f93df9b8498546783c224ccd74ce",
+    "joint": "fb13dba88ffb74569462f172ed6bccb0c2e1a28728052c056ee45d3cb1372b2b",
+    "recalculation": "3ddd260018024c017057ac9b2503f4c2db7cffeaf07e25cdf891752ed9522395",
+    "tables": {
+      "differences": "64cfcae9a0e447a6e62d0428977758dae89689af4fba6b561ac9fb5c94625b37",
+      "features": "e48690b27f5b50e0148b974c0f46738783ac72a08c0c25233b58e05abe569f81",
+      "metrics": "f9a1d2de6c7a7197876a3fcb4c148c21c99ec34097003a8f991a06cc7687cba8",
+      "paired": "dcddc1fe645aa6e154462e6f824d624fd25b3a9d03495f4a74705e581b25e35d"
+    }
+  },
+  "schema": "aigis-historical-role-zero-1",
+  "scope": "Technical replay on an inspected development role. Some historical decisions were calibrated on the full development cohort."
+}

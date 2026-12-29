@@ -1,0 +1,71 @@
+{
+  "fixed": 21856,
+  "forecast_only": 3533,
+  "held_outcomes": false,
+  "issued": "99ef7a7c051dbc67821f7f4c19a46c20af7aeeca3bc7a39a1805b48c40da521d",
+  "panel": 18323,
+  "policies": 599,
+  "positive": 14631,
+  "raw_receipt_sha256": "ac0222472e47225bbff798bbc9dd55001ace8aa3d9aeef7b3695272239e8677c",
+  "sealed": {
+    "anchor": {
+      "ind": [
+        0.7767804918641066,
+        13546,
+        1460,
+        19751,
+        7778,
+        0.867082329969084,
+        0.8603350962327626
+      ],
+      "joint": [
+        0.8220681329738607,
+        14546,
+        1647,
+        20430,
+        8227,
+        0.8949241625840942,
+        0.8940906839391295
+      ]
+    },
+    "forecast": {
+      "annotation": "aa90241eb11ec98daba91df7a75b9296441a1888cce2a8bded21a06695abfc22",
+      "annotation.placement": "0face783d491c2497eec4cdae53e4fbf071a7b1f0d845401ff45c7cbaff247cc",
+      "family": "0397a55612366288862d29993f923e4c84b520a4ac5cb5ad3b52efdb13a9769e",
+      "family.placement": "611e9701705c11b7b8eaf4605b8ec948dec59f98e74a14b31b644a1edc2dc4cb",
+      "functional": "781879edfca2ba8740b8673023496eefaf60ace78d865cfb0d01ee66f07bed86",
+      "functional.placement": "0f05e278eb1089dca2f10b2d5de7a302327144b441bc8c29bc8800d50d172316"
+    },
+    "indices": [
+      36,
+      37,
+      39,
+      49,
+      27,
+      28
+    ],
+    "inputs": [
+      "d140d67d46f4042eec5c113c751155cecd85c74993ec89d6e4975736846972de",
+      "34845527206269b4b2d7c821b20b15ca1a8f7e900c07fe64e9bba2cdc4b007d4"
+    ],
+    "labels": false,
+    "plan": "4021522967c7fa5ba0bb205370a2c82cfe941369e43ac1964da1dce353b9ae18"
+  },
+  "tables": {
+    "effects.tsv": {
+      "export": "b92439dc683ff4326f057400a60b3de20dfe7981bccecf0b549731e762c64775",
+      "original": "b92439dc683ff4326f057400a60b3de20dfe7981bccecf0b549731e762c64775",
+      "rows": 2995
+    },
+    "roles.tsv": {
+      "export": "28e038e17af0b81fc60810b1da86214eb6a6ae89673e6fe62f734a7b74a955f2",
+      "original": "28e038e17af0b81fc60810b1da86214eb6a6ae89673e6fe62f734a7b74a955f2",
+      "rows": 11980
+    },
+    "summary.tsv": {
+      "export": "55debf95eb20e36f95378f5797a87533c8f2a6449e7770233ca650e42e8db94c",
+      "original": "55debf95eb20e36f95378f5797a87533c8f2a6449e7770233ca650e42e8db94c",
+      "rows": 599
+    }
+  }
+}

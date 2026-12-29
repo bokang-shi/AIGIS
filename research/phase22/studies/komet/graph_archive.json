@@ -1,0 +1,1467 @@
+{
+  "decisions": {
+    "cold": {
+      "archive": "b5431b5a50ff1bf54bf98dd291c47f3b851cd0e5a1d76f1d5ba22ef411473e7b",
+      "controls": {
+        "budgets": [
+          100,
+          250,
+          500,
+          1000,
+          1500,
+          1629,
+          1842,
+          2000,
+          2338,
+          2500,
+          3000
+        ],
+        "comparisons": [
+          [
+            "cold_joint",
+            "warm_joint"
+          ],
+          [
+            "cold_joint",
+            "cold_rewired"
+          ],
+          [
+            "cold_joint",
+            "cold_path_null"
+          ],
+          [
+            "cold_chemical",
+            "warm_chemical"
+          ],
+          [
+            "cold_receptor",
+            "warm_receptor"
+          ],
+          [
+            "cold_marginal",
+            "warm_marginal"
+          ],
+          [
+            "cold_direct",
+            "warm_direct"
+          ],
+          [
+            "cold_reports",
+            "warm_reports"
+          ],
+          [
+            "cold_sampled",
+            "warm_sampled"
+          ],
+          [
+            "cold_rewired",
+            "warm_rewired"
+          ],
+          [
+            "cold_path_null",
+            "warm_path_null"
+          ],
+          [
+            "cold_joint",
+            "cold_direct"
+          ],
+          [
+            "cold_joint",
+            "cold_chemical"
+          ],
+          [
+            "cold_joint",
+            "cold_receptor"
+          ],
+          [
+            "cold_joint",
+            "cold_marginal"
+          ],
+          [
+            "cold_joint",
+            "cold_reports"
+          ],
+          [
+            "cold_joint",
+            "cold_sampled"
+          ],
+          [
+            "cold_reports",
+            "cold_sampled"
+          ],
+          [
+            "cold_reports",
+            "cold_marginal"
+          ],
+          [
+            "cold_sampled",
+            "cold_marginal"
+          ],
+          [
+            "cold_direct",
+            "cold_marginal"
+          ],
+          [
+            "cold_rewired",
+            "cold_marginal"
+          ],
+          [
+            "cold_marginal",
+            "cold_chemical"
+          ],
+          [
+            "warm_joint",
+            "warm_direct"
+          ],
+          [
+            "warm_joint",
+            "warm_chemical"
+          ],
+          [
+            "warm_joint",
+            "warm_receptor"
+          ],
+          [
+            "warm_joint",
+            "warm_marginal"
+          ],
+          [
+            "warm_joint",
+            "warm_reports"
+          ],
+          [
+            "warm_joint",
+            "warm_sampled"
+          ],
+          [
+            "warm_reports",
+            "warm_sampled"
+          ],
+          [
+            "warm_reports",
+            "warm_marginal"
+          ],
+          [
+            "warm_sampled",
+            "warm_marginal"
+          ],
+          [
+            "warm_direct",
+            "warm_marginal"
+          ],
+          [
+            "warm_rewired",
+            "warm_marginal"
+          ],
+          [
+            "warm_marginal",
+            "warm_chemical"
+          ],
+          [
+            "warm_joint",
+            "warm_rewired"
+          ],
+          [
+            "warm_joint",
+            "warm_path_null"
+          ]
+        ],
+        "roles": "1bfd9a1bbdbd0a2971fefc0f9d5c267e4b2fd44ce66863cd948bd8b3fbe4a4d3",
+        "vectors": {
+          "cut": "f044a7268e1056ab148f29e817f6498a3ddbc8d46637d7f426b487fcebdc6e6d",
+          "flags": "f9f54359cc3e7e6c934dccf2a81f9efbbdfcbe2f0f2641781b60f34049af8ae7",
+          "scores": "94a21b04e10b499f07169002ac75398b80c81db05705fb704a6d3cef641a8d3f",
+          "weights": "8494540d8af8f9ca9129ba961a661e496b96b974756871e5c0144b5723ae29aa"
+        }
+      },
+      "names": [
+        "cold_chemical",
+        "cold_receptor",
+        "cold_marginal",
+        "cold_direct",
+        "cold_reports",
+        "cold_sampled",
+        "cold_joint",
+        "cold_rewired",
+        "cold_path_null",
+        "warm_chemical",
+        "warm_receptor",
+        "warm_marginal",
+        "warm_direct",
+        "warm_reports",
+        "warm_sampled",
+        "warm_joint",
+        "warm_rewired",
+        "warm_path_null"
+      ],
+      "path": "degreeColdA/locked",
+      "seal": "7f4d2994ad4baffb81c5d91ddc5cf530ce84f109b9ee16786cec573d3554b7f6"
+    },
+    "consensus": {
+      "archive": "5cb993fe0689bbd8b1d79ba93f48788cd749a0c8a0b6d4a2a25e8435d1249993",
+      "controls": {
+        "bindings": "7f7c1dd044bc55bf3a4b55a04f1b4a4f258fd3bb0bf267a1702e8bf2be91d816",
+        "budgets": [
+          1629,
+          1842,
+          2338
+        ],
+        "decisions": {
+          "cut": "3514276ec35bafeaacfd3125a59a5f4825caca43ebd760f64e2da49656b60ea2",
+          "flags": "cf3072f7e386c2a15f88e985c86c85d3092165db8b3790ca4633e772459b0bc8",
+          "scores": "8f2b8eb92270fd9a2f8d15fac61af962ea691b3457eb5a22dc780c8d9cc5e1c9",
+          "weights": "b1a2917eff9600d2f73cf679dc2f968db42fcf1a77afe77d1707ab57fd79b7c9"
+        },
+        "methods": {
+          "A_anchor": "393f5d8ed5e88a41647f1ab87edf94832a7049e31ab803cafb0afcd021073829",
+          "A_dual_average": "44cb0090c34f88265ed46dea70224aec30c6d5b04a7cd377b17634ed0aac1696",
+          "A_dual_dispersion": "036479052950de3d33c78fcc692261e3ebf2d25d07787fe39b45952812ad7598",
+          "A_dual_lower": "a50826fad72bbcd7740194f91a3feebc7cb53a88291e567c2ed3252faa6eff0e",
+          "A_dual_odds": "159d444f9437862e1fa0d711a53026b8318cc3f49874107e0cdf61b143c67822",
+          "A_graph_average": "7a2b53ff1e3c23692a358db68ab42c047e8ded85be90154e5cb8e3e4c175da24",
+          "A_graph_dispersion": "bcb8f5e0ca03ae3f444879a04ac160dd6ffb502106ef897e1f88ec58332c0897",
+          "A_graph_lower": "aa9c05674c3d9793072e7ee69f9173be8c5d2853d5b453de01bc12a51f4285d0",
+          "A_graph_odds": "32a6ad617c58ee87cccd46449e8bf617a1a3b0c987296928c6e118c7187dabdd",
+          "A_paired_average": "e7a02ec9b3991d15094c3ad9c4077ece0cc9493d4e23858943e82b99b8b2ffee",
+          "A_paired_dispersion": "2ef1f598c75594b695c282cd8db910fd5fc86d05793cafd71a4745d88571c3b5",
+          "A_paired_lower": "7481fa467d5b7136ffa2d75645c8de5adf69c449e594505d1711cdce6b94f212",
+          "A_paired_odds": "fec3adedac6ae5c5d9f707ff04c8aa94a55ed5c15b40cab90e04da60c461b7f3",
+          "A_rank_average": "5fdc3b5a009a3bb3f98d7999ae7f0b64679692a93ad2afb9118bef343c1b8bd4",
+          "A_rank_dispersion": "26fc1d0e16767a4b588219687c7ff03db80b21b6ec8263db1ae6c80ed06a3716",
+          "A_rank_lower": "4b9940960bfa7c563abeb3fd569a6b2ca38fe1486c1f7b81f032279e3c9911db",
+          "A_rank_odds": "43d873be23199f913643c792f28b0c5a9cce06032fda1076595cacda11744be2",
+          "B_anchor": "1659ab31e2d11abb1332301b5c5cdfcfc84756ebb264c9a76d5ab7e7110f2a6c",
+          "B_dual_average": "55bf9ab745be935f4b96ad0bc0ea464e857df724bfaaf358882f991c151f478f",
+          "B_dual_dispersion": "1ddcca3ea9cc3e39b3600e279a4a4d4bd887b6f0fc05874dd5e05b31214d013b",
+          "B_dual_lower": "f00b66bd87d372c18721796835c1431bafc5c96d36f01b38c8e92784acc49af1",
+          "B_dual_odds": "7d01d5ba9674d494d59916b0ee5cff283a2616b2e6c387dcf05f916e5ed85192",
+          "B_graph_average": "8297e24c48b002c66b714f0238bd8b86f6c53756ba84509c06ce249b6716aedf",
+          "B_graph_dispersion": "d879f4cc3399e829c0ca945d2ee883299fe9fe4aae74312fee5cb87e993b2f39",
+          "B_graph_lower": "7ed5101b6bbc23b3d9673090c2b2a6842e2e519efa3ea334719e293a17926afc",
+          "B_graph_odds": "32e7e4118c7fb70f8a7c2e6a1ac5131b9ab288731238dc498ea30b3a4968ff2c",
+          "B_paired_average": "d3a518ad40d2fbef38861c5a1b8c3d0fc7d853d6392068bf87a83d99cc43ca6b",
+          "B_paired_dispersion": "794e30089aa9c95c4b49cbeb38f09dacb2524c4b7011195c1880e2764ee9eeb9",
+          "B_paired_lower": "14c96474d1aab6dd6c03964ee53e36f946860080a1ab63b3d741dc7e8ef06c88",
+          "B_paired_odds": "3aef75c27157d6c20fe4c1d0671a0e56a9b2124794745df0869020eedee78955",
+          "B_rank_average": "82e5fb6f3cb622968c434b06dbede5cb04430bd9478bf8f12844e22c1b234e59",
+          "B_rank_dispersion": "ba45d663ad03f941074293c3eb587d88fe44c4ba6a030cc83378ccf096c41f64",
+          "B_rank_lower": "ad59371b5082fd4ba6d2ffde354e43134f73b9b09d7f6ebf04b2f5199ce6ef2c",
+          "B_rank_odds": "8546da9cf29438967a04d40ebac542f84f13ba7c8baf052bc0c281d63e7762ee",
+          "Komet": "3004e20b90a117515002af64843f7a1c2bb907aacc45eef06b249646a18f7fd9",
+          "dual": "e7f52e2f2a81bc32c399121849c8bfbc03910009b0b429e992777dd402695931",
+          "graph": "9e62c267befe71ddcfdecca067e25a929483d289e2ad0ab96fce1305c694ceec",
+          "paired": "3daba115f84091a68f21007fc6d18f77b0801d299cb279d1057e3f6fefb2872c",
+          "rank": "05ccaa15df6941b70de8cbaf92f17d524854991069fe4475b76cd6f77a364b26",
+          "tail": "c386cb5c6adc56f75b10d04c811913dd01a5b012b4265b191bf7a9d8d7b381a8"
+        },
+        "selected": {
+          "A_mcc": "A_dual_odds",
+          "A_precision": "A_anchor",
+          "A_precision_p10": "A_dual_odds",
+          "A_transfer": "A_rank_lower",
+          "B_mcc": "B_rank_dispersion",
+          "B_precision": "B_anchor",
+          "B_precision_p10": "B_rank_lower"
+        }
+      },
+      "names": [
+        "B_anchor",
+        "B_paired_average",
+        "B_paired_odds",
+        "B_paired_dispersion",
+        "B_paired_lower",
+        "B_dual_average",
+        "B_dual_odds",
+        "B_dual_dispersion",
+        "B_dual_lower",
+        "B_graph_average",
+        "B_graph_odds",
+        "B_graph_dispersion",
+        "B_graph_lower",
+        "B_rank_average",
+        "B_rank_odds",
+        "B_rank_dispersion",
+        "B_rank_lower",
+        "A_anchor",
+        "A_paired_average",
+        "A_paired_odds",
+        "A_paired_dispersion",
+        "A_paired_lower",
+        "A_dual_average",
+        "A_dual_odds",
+        "A_dual_dispersion",
+        "A_dual_lower",
+        "A_graph_average",
+        "A_graph_odds",
+        "A_graph_dispersion",
+        "A_graph_lower",
+        "A_rank_average",
+        "A_rank_odds",
+        "A_rank_dispersion",
+        "A_rank_lower",
+        "Komet",
+        "paired",
+        "dual",
+        "graph",
+        "rank",
+        "tail"
+      ],
+      "path": "consensusA",
+      "seal": "f5eb24c27e7bf12256598fc7c8a66ce144aa96e5938a1ee67680b4a21fe273d6"
+    },
+    "degree": {
+      "archive": "576cc6a360dd131af7e0af3d6e870537006a13e355c95f9fac899faa57e87e08",
+      "controls": {
+        "budgets": [
+          1629,
+          1842,
+          2338
+        ],
+        "identity": {
+          "B_both_full": "prior_AIGIS",
+          "Komet": "historical_Komet",
+          "consensus": "degree_study",
+          "distinct": "degree_study",
+          "dual": "degree_study",
+          "dual_lower": "degree_study",
+          "graph": "degree_study",
+          "marginal": "degree_study",
+          "null": "degree_study",
+          "observed": "degree_study",
+          "paired": "degree_study",
+          "proper": "degree_study",
+          "proper_lower": "degree_study",
+          "rank": "AIGIS_only",
+          "reassigned": "degree_study",
+          "reference": "degree_study",
+          "support": "AIGIS_only",
+          "tail": "AIGIS_only"
+        },
+        "pairs": [
+          [
+            "dual",
+            "null"
+          ],
+          [
+            "proper",
+            "dual"
+          ],
+          [
+            "dual_lower",
+            "dual"
+          ],
+          [
+            "proper_lower",
+            "proper"
+          ],
+          [
+            "consensus",
+            "dual"
+          ],
+          [
+            "paired",
+            "reassigned"
+          ],
+          [
+            "dual",
+            "paired"
+          ],
+          [
+            "distinct",
+            "paired"
+          ],
+          [
+            "paired",
+            "marginal"
+          ],
+          [
+            "paired",
+            "observed"
+          ],
+          [
+            "observed",
+            "marginal"
+          ],
+          [
+            "dual",
+            "graph"
+          ],
+          [
+            "reference",
+            "Komet"
+          ],
+          [
+            "reference",
+            "B_both_full"
+          ],
+          [
+            "reference",
+            "tail"
+          ],
+          [
+            "marginal",
+            "Komet"
+          ],
+          [
+            "marginal",
+            "B_both_full"
+          ],
+          [
+            "marginal",
+            "reference"
+          ],
+          [
+            "marginal",
+            "tail"
+          ],
+          [
+            "observed",
+            "Komet"
+          ],
+          [
+            "observed",
+            "B_both_full"
+          ],
+          [
+            "observed",
+            "reference"
+          ],
+          [
+            "observed",
+            "tail"
+          ],
+          [
+            "paired",
+            "Komet"
+          ],
+          [
+            "paired",
+            "B_both_full"
+          ],
+          [
+            "paired",
+            "reference"
+          ],
+          [
+            "paired",
+            "tail"
+          ],
+          [
+            "reassigned",
+            "Komet"
+          ],
+          [
+            "reassigned",
+            "B_both_full"
+          ],
+          [
+            "reassigned",
+            "reference"
+          ],
+          [
+            "reassigned",
+            "tail"
+          ],
+          [
+            "distinct",
+            "Komet"
+          ],
+          [
+            "distinct",
+            "B_both_full"
+          ],
+          [
+            "distinct",
+            "reference"
+          ],
+          [
+            "distinct",
+            "tail"
+          ],
+          [
+            "dual",
+            "Komet"
+          ],
+          [
+            "dual",
+            "B_both_full"
+          ],
+          [
+            "dual",
+            "reference"
+          ],
+          [
+            "dual",
+            "tail"
+          ],
+          [
+            "null",
+            "Komet"
+          ],
+          [
+            "null",
+            "B_both_full"
+          ],
+          [
+            "null",
+            "reference"
+          ],
+          [
+            "null",
+            "tail"
+          ],
+          [
+            "proper",
+            "Komet"
+          ],
+          [
+            "proper",
+            "B_both_full"
+          ],
+          [
+            "proper",
+            "reference"
+          ],
+          [
+            "proper",
+            "tail"
+          ],
+          [
+            "graph",
+            "Komet"
+          ],
+          [
+            "graph",
+            "B_both_full"
+          ],
+          [
+            "graph",
+            "reference"
+          ],
+          [
+            "graph",
+            "tail"
+          ],
+          [
+            "dual_lower",
+            "Komet"
+          ],
+          [
+            "dual_lower",
+            "B_both_full"
+          ],
+          [
+            "dual_lower",
+            "reference"
+          ],
+          [
+            "dual_lower",
+            "tail"
+          ],
+          [
+            "proper_lower",
+            "Komet"
+          ],
+          [
+            "proper_lower",
+            "B_both_full"
+          ],
+          [
+            "proper_lower",
+            "reference"
+          ],
+          [
+            "proper_lower",
+            "tail"
+          ],
+          [
+            "consensus",
+            "Komet"
+          ],
+          [
+            "consensus",
+            "B_both_full"
+          ],
+          [
+            "consensus",
+            "reference"
+          ],
+          [
+            "consensus",
+            "tail"
+          ]
+        ],
+        "primary": [
+          "dual",
+          "null"
+        ],
+        "scores": {
+          "B_both_full": "1659ab31e2d11abb1332301b5c5cdfcfc84756ebb264c9a76d5ab7e7110f2a6c",
+          "Komet": "3004e20b90a117515002af64843f7a1c2bb907aacc45eef06b249646a18f7fd9",
+          "consensus": "aefa342cdac687002e4c0aeaae5debf30eaed4eafaf1e8d535b089a9edcb7125",
+          "distinct": "f7e85926de052d45c5a71c7c7437b6077c31c1d0a31963db169568b3d8034347",
+          "dual": "e7f52e2f2a81bc32c399121849c8bfbc03910009b0b429e992777dd402695931",
+          "dual_lower": "c10702e7dddc1f2f0de327162ce41401fc3f2bdb96aa89ad2072d520b6460f21",
+          "graph": "9e62c267befe71ddcfdecca067e25a929483d289e2ad0ab96fce1305c694ceec",
+          "marginal": "8691576cbd4ed66fe36ab92129ecb63a43b4b2909e6fb79cbd1d1fd777f0ba1d",
+          "null": "8301617f68412df2273898683619c7c3502b590ff3759cde5d6f4de74740c49e",
+          "observed": "0c39bad428875a5f74c4e6bc386ce0729e908a87094885f55e3e9a1e7845082c",
+          "paired": "3daba115f84091a68f21007fc6d18f77b0801d299cb279d1057e3f6fefb2872c",
+          "proper": "764ddba448570273c0353fb83519f18103ad3cf85c1668045c50b83367d57e51",
+          "proper_lower": "b8587413f65e61b920cc5c418d0386b04c7b9f72b9b0278a5799b5b0a4966123",
+          "rank": "05ccaa15df6941b70de8cbaf92f17d524854991069fe4475b76cd6f77a364b26",
+          "reassigned": "46d58196223039a3191cfb49ba6e3f2c5919920f7b1ef524dfff14422c819ae5",
+          "reference": "f8e01ee63d6989412f302f917cd06f4a289d88e6b755c59110f5cb3f867476f5",
+          "support": "e932332e13f1346f574888f137f797096e1753b386e5885dd2d6ee7ec04db05d",
+          "tail": "c386cb5c6adc56f75b10d04c811913dd01a5b012b4265b191bf7a9d8d7b381a8"
+        },
+        "vectors": {
+          "calls": "200c495ad477868b1a1dace1ae3926c24aa850551824b1f86dd98dd35614e0d9",
+          "cut": "b85f0f03a1d829a2428a87ea43a15dafc477a5d37334ad1eb9e489c8a6bd969c",
+          "flags": "7032b5b47b4145bf2775f0de692eef2479dfc71e336a59837acabefd7b49ac90",
+          "level": "f5eece95fe0acf028f71215c8401b255a54aa754d8ed703b78e8807738aa6a48",
+          "retained": "7c351f698063fd1d8a8cc0c1663f5dc9485532000b4698e3c9ca19cb1630c721",
+          "scores": "b784208e1ede73b53eb98ff476a63aeeea87c707b32c3d2cebc5cda38b6a855d",
+          "threshold": "42a6653da49b2d0e2c9c20231ee32792d71d2514892dfb96e8e6eae615823e1d",
+          "weights": "65179520cbe3de937abfe68b6be02340009c5275884d9dbc51766437746ec9d5"
+        }
+      },
+      "names": [
+        "Komet",
+        "B_both_full",
+        "support",
+        "rank",
+        "tail",
+        "reference",
+        "marginal",
+        "observed",
+        "paired",
+        "reassigned",
+        "distinct",
+        "dual",
+        "null",
+        "proper",
+        "graph",
+        "dual_lower",
+        "proper_lower",
+        "consensus"
+      ],
+      "path": "degreeA/locked",
+      "seal": "0fbb8d4a6368e659a215deec98d80a4e86f6da22e1240b0ac04a0e279637ec40"
+    },
+    "paths": {
+      "archive": "0910e1303508a9342fea11170870cb68e6501cd97e669a2ed3ddb3572f9c9897",
+      "controls": {
+        "budgets": [
+          1629,
+          1842,
+          2338
+        ],
+        "identity": {
+          "B_both_full": "prior_AIGIS",
+          "Komet": "historical_Komet",
+          "chemical": "standalone",
+          "dual": "with_AIGIS_offset",
+          "dual_consensus": "with_AIGIS_offset",
+          "dual_control": "with_AIGIS_offset",
+          "dual_probability": "with_AIGIS_offset",
+          "dual_probability_lower": "with_AIGIS_offset",
+          "dual_walk": "with_AIGIS_offset",
+          "dual_walk_lower": "with_AIGIS_offset",
+          "expected": "standalone",
+          "graph": "standalone",
+          "graph_blend": "standalone",
+          "graph_control": "standalone",
+          "graph_one": "standalone",
+          "graph_other": "standalone",
+          "graph_walk": "standalone",
+          "margins": "standalone",
+          "nonreturn": "standalone",
+          "null_graph": "standalone",
+          "null_walk": "standalone",
+          "one": "standalone",
+          "paired": "degree_study",
+          "receptor": "standalone",
+          "reports": "standalone",
+          "return": "standalone",
+          "sampled": "standalone",
+          "support": "AIGIS_only",
+          "tail": "AIGIS_only",
+          "walk": "standalone"
+        },
+        "pairs": [
+          [
+            "graph",
+            "null_graph"
+          ],
+          [
+            "dual_walk",
+            "dual_control"
+          ],
+          [
+            "graph_walk",
+            "graph_control"
+          ],
+          [
+            "graph",
+            "expected"
+          ],
+          [
+            "graph",
+            "graph_one"
+          ],
+          [
+            "graph",
+            "graph_other"
+          ],
+          [
+            "graph",
+            "reports"
+          ],
+          [
+            "graph",
+            "sampled"
+          ],
+          [
+            "reports",
+            "sampled"
+          ],
+          [
+            "graph",
+            "margins"
+          ],
+          [
+            "margins",
+            "chemical"
+          ],
+          [
+            "margins",
+            "receptor"
+          ],
+          [
+            "chemical",
+            "receptor"
+          ],
+          [
+            "walk",
+            "null_walk"
+          ],
+          [
+            "walk",
+            "one"
+          ],
+          [
+            "return",
+            "one"
+          ],
+          [
+            "nonreturn",
+            "one"
+          ],
+          [
+            "walk",
+            "nonreturn"
+          ],
+          [
+            "walk",
+            "return"
+          ],
+          [
+            "graph_walk",
+            "graph"
+          ],
+          [
+            "graph_walk",
+            "walk"
+          ],
+          [
+            "graph_blend",
+            "graph_walk"
+          ],
+          [
+            "dual_walk",
+            "dual"
+          ],
+          [
+            "dual_probability",
+            "dual_walk"
+          ],
+          [
+            "dual_consensus",
+            "dual_walk"
+          ],
+          [
+            "dual_probability_lower",
+            "dual_probability"
+          ],
+          [
+            "dual_walk_lower",
+            "dual_walk"
+          ],
+          [
+            "dual",
+            "graph"
+          ],
+          [
+            "dual_walk",
+            "graph_walk"
+          ],
+          [
+            "chemical",
+            "Komet"
+          ],
+          [
+            "chemical",
+            "B_both_full"
+          ],
+          [
+            "chemical",
+            "paired"
+          ],
+          [
+            "receptor",
+            "Komet"
+          ],
+          [
+            "receptor",
+            "B_both_full"
+          ],
+          [
+            "receptor",
+            "paired"
+          ],
+          [
+            "margins",
+            "Komet"
+          ],
+          [
+            "margins",
+            "B_both_full"
+          ],
+          [
+            "margins",
+            "paired"
+          ],
+          [
+            "expected",
+            "Komet"
+          ],
+          [
+            "expected",
+            "B_both_full"
+          ],
+          [
+            "expected",
+            "paired"
+          ],
+          [
+            "graph_one",
+            "Komet"
+          ],
+          [
+            "graph_one",
+            "B_both_full"
+          ],
+          [
+            "graph_one",
+            "paired"
+          ],
+          [
+            "graph_other",
+            "Komet"
+          ],
+          [
+            "graph_other",
+            "B_both_full"
+          ],
+          [
+            "graph_other",
+            "paired"
+          ],
+          [
+            "graph",
+            "Komet"
+          ],
+          [
+            "graph",
+            "B_both_full"
+          ],
+          [
+            "graph",
+            "paired"
+          ],
+          [
+            "null_graph",
+            "Komet"
+          ],
+          [
+            "null_graph",
+            "B_both_full"
+          ],
+          [
+            "null_graph",
+            "paired"
+          ],
+          [
+            "reports",
+            "Komet"
+          ],
+          [
+            "reports",
+            "B_both_full"
+          ],
+          [
+            "reports",
+            "paired"
+          ],
+          [
+            "sampled",
+            "Komet"
+          ],
+          [
+            "sampled",
+            "B_both_full"
+          ],
+          [
+            "sampled",
+            "paired"
+          ],
+          [
+            "one",
+            "Komet"
+          ],
+          [
+            "one",
+            "B_both_full"
+          ],
+          [
+            "one",
+            "paired"
+          ],
+          [
+            "return",
+            "Komet"
+          ],
+          [
+            "return",
+            "B_both_full"
+          ],
+          [
+            "return",
+            "paired"
+          ],
+          [
+            "nonreturn",
+            "Komet"
+          ],
+          [
+            "nonreturn",
+            "B_both_full"
+          ],
+          [
+            "nonreturn",
+            "paired"
+          ],
+          [
+            "walk",
+            "Komet"
+          ],
+          [
+            "walk",
+            "B_both_full"
+          ],
+          [
+            "walk",
+            "paired"
+          ],
+          [
+            "null_walk",
+            "Komet"
+          ],
+          [
+            "null_walk",
+            "B_both_full"
+          ],
+          [
+            "null_walk",
+            "paired"
+          ],
+          [
+            "graph_walk",
+            "Komet"
+          ],
+          [
+            "graph_walk",
+            "B_both_full"
+          ],
+          [
+            "graph_walk",
+            "paired"
+          ],
+          [
+            "graph_control",
+            "Komet"
+          ],
+          [
+            "graph_control",
+            "B_both_full"
+          ],
+          [
+            "graph_control",
+            "paired"
+          ],
+          [
+            "dual",
+            "Komet"
+          ],
+          [
+            "dual",
+            "B_both_full"
+          ],
+          [
+            "dual",
+            "paired"
+          ],
+          [
+            "dual_walk",
+            "Komet"
+          ],
+          [
+            "dual_walk",
+            "B_both_full"
+          ],
+          [
+            "dual_walk",
+            "paired"
+          ],
+          [
+            "dual_control",
+            "Komet"
+          ],
+          [
+            "dual_control",
+            "B_both_full"
+          ],
+          [
+            "dual_control",
+            "paired"
+          ],
+          [
+            "dual_probability",
+            "Komet"
+          ],
+          [
+            "dual_probability",
+            "B_both_full"
+          ],
+          [
+            "dual_probability",
+            "paired"
+          ],
+          [
+            "graph_blend",
+            "Komet"
+          ],
+          [
+            "graph_blend",
+            "B_both_full"
+          ],
+          [
+            "graph_blend",
+            "paired"
+          ],
+          [
+            "dual_consensus",
+            "Komet"
+          ],
+          [
+            "dual_consensus",
+            "B_both_full"
+          ],
+          [
+            "dual_consensus",
+            "paired"
+          ],
+          [
+            "dual_walk_lower",
+            "Komet"
+          ],
+          [
+            "dual_walk_lower",
+            "B_both_full"
+          ],
+          [
+            "dual_walk_lower",
+            "paired"
+          ],
+          [
+            "dual_probability_lower",
+            "Komet"
+          ],
+          [
+            "dual_probability_lower",
+            "B_both_full"
+          ],
+          [
+            "dual_probability_lower",
+            "paired"
+          ]
+        ],
+        "primary": [
+          [
+            "graph",
+            "null_graph"
+          ],
+          [
+            "dual_walk",
+            "dual_control"
+          ]
+        ],
+        "scores": {
+          "B_both_full": "1659ab31e2d11abb1332301b5c5cdfcfc84756ebb264c9a76d5ab7e7110f2a6c",
+          "Komet": "3004e20b90a117515002af64843f7a1c2bb907aacc45eef06b249646a18f7fd9",
+          "chemical": "29f04bd78dd305a8419c2be6c37fffe8a48f6e368d55303bd49da9252a6fbff6",
+          "dual": "e7f52e2f2a81bc32c399121849c8bfbc03910009b0b429e992777dd402695931",
+          "dual_consensus": "f880e300d98185fa0c91a5d5d5ab6d88387eac8f0d08a388b64b4ecc26952950",
+          "dual_control": "4bb6c2ec5fd366714b9617049ca8ca9d5791cbac350fc03d389776f992284d93",
+          "dual_probability": "301fce7493de944fa8913816ade560c150dfb72f0929be9db1930ba4bdbc3495",
+          "dual_probability_lower": "8df355d850700da3be0139d3eb5ad71b31c5bee1b051650e75e5bca99e2b7134",
+          "dual_walk": "2d6f6af88f70153f0fe9a3314f5cb525cc4dc9fc735043d5834f745ba0f19f70",
+          "dual_walk_lower": "66f23ce22bdb887d33c6bf20858e2f55c42944b13fedc5e2803e3932c14b0ec7",
+          "expected": "4ae859f6b6e9792f2ce8550c806cbf8abd80cb639bfa81716ef6e34e2fabb82a",
+          "graph": "9e62c267befe71ddcfdecca067e25a929483d289e2ad0ab96fce1305c694ceec",
+          "graph_blend": "f591aacc4997e615eb0c6da5b4f3ae886013a177c977597f83be465b06068dfe",
+          "graph_control": "fa1da19bc43bce851e9aad0a583ee94bb52de0ce602b656cf1c5b950d3955c82",
+          "graph_one": "1d9c0340901e788eac828eb3e1c217f88d5d2fc094cb5652d74006d48dfcb6a7",
+          "graph_other": "b6f1bda2701278e4f6f89919a866a9398c40a88664d444358f6d2c0b113c187d",
+          "graph_walk": "abe7ed6c091a6685971a0918861364aeaa0c5e9c3b50364836cdc4833c2344e1",
+          "margins": "572dc8030309e4714092dcd87a96492626bf4362e7a7cb56e91b04325137a406",
+          "nonreturn": "b4aa391c99553e397f5a1f08cabd1151dc28ae24592728246d867c1f4567c4de",
+          "null_graph": "f28befa1eeea3268068db65495f87af6a2bc7ae3e0edaf1e347e24dd6ffb32ba",
+          "null_walk": "c42ef949b404bf2595647db7cafc595327ca45731bf4f78b49eaf561cf10e1f1",
+          "one": "7973fad3c4817fea01fae3aba585f349cdca548e92b95d9533968151955bf268",
+          "paired": "3daba115f84091a68f21007fc6d18f77b0801d299cb279d1057e3f6fefb2872c",
+          "receptor": "5aec851049a22c2fca92d85c1fcd6cf71f40a53505f2e65eb4ab59b6dff54968",
+          "reports": "2a202621d7167ed766afef1902260ffc9cd4291db9fcdf253e6367c064d30caf",
+          "return": "7ab5214cfa9bb41a8a3eb1ecdff540525c71c5db10bc2b4c966e4e63a4c427d2",
+          "sampled": "d3db2e6b3c3b958dad0f4d583e21ce4ca59bab0ea22ce97d202d2d5f0a98c339",
+          "support": "e932332e13f1346f574888f137f797096e1753b386e5885dd2d6ee7ec04db05d",
+          "tail": "c386cb5c6adc56f75b10d04c811913dd01a5b012b4265b191bf7a9d8d7b381a8",
+          "walk": "265e03ecf5f5184fb98825eb567090f7d28852151dbe8eb5c7e3fb4e7d143482"
+        },
+        "vectors": {
+          "calls": "139a2d2334ea00894a5439f55a8650bf3f11270163f34a4de8574b852514a606",
+          "cut": "d88c29e06b84934aa75e8cd124c371fd1a36e80e675c59889e5716d400c36375",
+          "flags": "75f187fb984aad9abb098295907aa7e0c676dc1495335f696eb9612282379c3f",
+          "level": "401cd61d7c27ebacc35d6a1e4e6aae9c5896f65c9022a0210ca1aa61ad0fd9b5",
+          "retained": "41f33f99bdc36866ed2e9022f631f8363970803a586f5158a48581b4bbb9e669",
+          "scores": "32f6b51f674f32f06db1bc95cad735a532fa00a4a1643a2e76f2601deae4385c",
+          "threshold": "adb887243e1b96f8d4018214dfb2a5994b11ef9f88c5e4fcaf0bcc690d3f80f5",
+          "weights": "4ef15d7a2ca7d7aef422b5724e1bc2cf864797b0f9afd7d5e37bd14b2390fe2e"
+        }
+      },
+      "names": [
+        "Komet",
+        "B_both_full",
+        "support",
+        "tail",
+        "paired",
+        "chemical",
+        "receptor",
+        "margins",
+        "expected",
+        "graph_one",
+        "graph_other",
+        "graph",
+        "null_graph",
+        "reports",
+        "sampled",
+        "one",
+        "return",
+        "nonreturn",
+        "walk",
+        "null_walk",
+        "graph_walk",
+        "graph_control",
+        "dual",
+        "dual_walk",
+        "dual_control",
+        "dual_probability",
+        "graph_blend",
+        "dual_consensus",
+        "dual_walk_lower",
+        "dual_probability_lower"
+      ],
+      "path": "degreePathA/locked",
+      "seal": "d01542623d1692bf11f2c1c4fdb348c8cf934f6bd6bafad14aa475abe39861be"
+    },
+    "swap": {
+      "archive": "2876f8793653d614ad183556fb14275f580c28c685ef87bc18794f56bb2e2be8",
+      "controls": {
+        "budgets": [
+          100,
+          250,
+          500,
+          1000,
+          1500,
+          1629,
+          1842,
+          2000,
+          2338,
+          2500,
+          3000
+        ],
+        "comparisons": [
+          [
+            "graph_one",
+            "swapmean_graph_one"
+          ],
+          [
+            "graph_one",
+            "swap0_graph_one"
+          ],
+          [
+            "graph_one",
+            "swap1_graph_one"
+          ],
+          [
+            "graph_one",
+            "swap2_graph_one"
+          ],
+          [
+            "graph",
+            "swapmean_graph"
+          ],
+          [
+            "graph",
+            "swap0_graph"
+          ],
+          [
+            "graph",
+            "swap1_graph"
+          ],
+          [
+            "graph",
+            "swap2_graph"
+          ],
+          [
+            "walk",
+            "swapmean_walk"
+          ],
+          [
+            "walk",
+            "swap0_walk"
+          ],
+          [
+            "walk",
+            "swap1_walk"
+          ],
+          [
+            "walk",
+            "swap2_walk"
+          ],
+          [
+            "graph_walk",
+            "swapmean_graph_walk"
+          ],
+          [
+            "graph_walk",
+            "swap0_graph_walk"
+          ],
+          [
+            "graph_walk",
+            "swap1_graph_walk"
+          ],
+          [
+            "graph_walk",
+            "swap2_graph_walk"
+          ],
+          [
+            "dual_walk",
+            "swapmean_dual_walk"
+          ],
+          [
+            "dual_walk",
+            "swap0_dual_walk"
+          ],
+          [
+            "dual_walk",
+            "swap1_dual_walk"
+          ],
+          [
+            "dual_walk",
+            "swap2_dual_walk"
+          ],
+          [
+            "clean",
+            "clean_swap"
+          ],
+          [
+            "clean",
+            "graph_one"
+          ],
+          [
+            "clean_swap",
+            "swap0_graph_one"
+          ]
+        ],
+        "roles": "97402500ea748a5996db7b9316443318dcfb4602de0aeeb4f28b7f7ec75bbce6",
+        "vectors": {
+          "cut": "0e7b1119951ad166f3ec03a6ca245c4f45d21a95fe6f6059a84c9412a0d2b8ca",
+          "flags": "9b63ffecf32d0d3318924aa8256cdbb6bfb1fe3b4d1b013966e527a5731ecd9c",
+          "scores": "72ddbe7363303eae6c54ba468ebf7a64a0586b5011892ca40e2ef768db2f5fdc",
+          "weights": "db4fcb2d10e1a691c643f009469f8af7c81090d0c23a61082ea4bb50b01d30c6"
+        }
+      },
+      "names": [
+        "graph_one",
+        "graph",
+        "walk",
+        "graph_walk",
+        "dual_walk",
+        "swap0_graph_one",
+        "swap0_graph",
+        "swap0_walk",
+        "swap0_graph_walk",
+        "swap0_dual_walk",
+        "swap1_graph_one",
+        "swap1_graph",
+        "swap1_walk",
+        "swap1_graph_walk",
+        "swap1_dual_walk",
+        "swap2_graph_one",
+        "swap2_graph",
+        "swap2_walk",
+        "swap2_graph_walk",
+        "swap2_dual_walk",
+        "clean",
+        "clean_swap",
+        "swapmean_graph_one",
+        "swapmean_graph",
+        "swapmean_walk",
+        "swapmean_graph_walk",
+        "swapmean_dual_walk"
+      ],
+      "path": "degreeSwapA/locked",
+      "seal": "d7d4d3fcfa08af6c5534b94d745bf4f596d8b6a039f319e92f1b64a0a88e1dfa"
+    }
+  },
+  "development": true,
+  "exposed": 5340,
+  "inputs": {
+    "degreeA": {
+      "design.json": "b6d1424bee1f6802f26a445345573c06a581348b49d8fe9f1bf205aafca1e36a",
+      "receipt.json": "97c42ddb82af9dda857f318386fa192ec09615927c7857e3fc06920a0eec4022",
+      "result.npz": "9924c825bf26d8344a8672c2297979876ae2dbd637a9f17a333a8642fbebc9a6",
+      "roles.json": "8766c4fe4796a5d4a02f44f06146bce01ecc6aea631cd21faf5391531361bf78"
+    },
+    "degreeColdA": {
+      "design.json": "005b83f7af4f557703238f13825ac995ccafa3ad45a9c255e6cba8ff9c04eb57",
+      "receipt.json": "0ba881ec3ace61c40b0f1c8890c8c13dfccabec782a023482c0b44a017d3fb3b",
+      "roles.json": "1bfd9a1bbdbd0a2971fefc0f9d5c267e4b2fd44ce66863cd948bd8b3fbe4a4d3",
+      "scores.npz": "233ced5d92298ddd8d33a39454f0f13932f1fad196b3df7a3944b5fff061fa16"
+    },
+    "degreePathA": {
+      "design.json": "cd6494c7dba1f5ae98d3fa277c8e7892a4b9860670589393a80f407f60b7b393",
+      "receipt.json": "ae4cd511eafaf6ae97be389776def62f23382d26826a615226268e6dfb264a4f",
+      "scores.npz": "4a7cfba7582ad5663526f11cab65a8176af662832fa2922e1aae8ea2b211decb",
+      "topologies.json": "ee58ec9ddd6c375f4810d1cb87ddedaea2a26e513aed18dcc298e85b643394c0"
+    },
+    "degreeSwapA": {
+      "design.json": "440bc01e13e387774ade75d64739a1de5e153945303d224475c017244fc90fff",
+      "receipt.json": "98aaa6de1b58e101ac4bf66e51c359102b75a231c1b204ba6e58713dababc092",
+      "roles.json": "97402500ea748a5996db7b9316443318dcfb4602de0aeeb4f28b7f7ec75bbce6",
+      "scores.npz": "4ed074d3fe641741708329de3bc3c7767236c0df8bfd4f3761434a9683430ba7"
+    },
+    "in_degrees": {
+      "transfer.json": "ee8ff71b4103922fd2249a96f411f699d4e11b28376285a8c277bcb071328802",
+      "transfer.npz": "a4cdfe9d02e3ff0673b32f1e9ac8fc7d53ac1d4afd27c195597597d04fca113f"
+    },
+    "pilotGPU": {
+      "A0B0_7931.json": "e8936d094319e0dd154e2be1a61657e6c05b26bd929fc74c7b155d6d1f3eae8b",
+      "B0_7931.json": "4b3527ec99e9446f76b15aeead8fe006d12b4389167ab0561c2dcb48a45d8579",
+      "F_7931.json": "19b40c9410afecf1526b61fa0ab2f83bbf31a0168d3e5acc8ea4f7e244b90877",
+      "design.json": "5be34f5ab7903c9ed685e2a8c1fc3a26f340fb274e0c520af0821a78e33a9be9",
+      "pilot.json": "f0a2b745d59d296f6eccfe6a18cbd1705effe3208e50f3baf6d0ccb8980b5fe4",
+      "pilot.npz": "2d46ce832a0120c44d7ad67d0cb9bc576f335cdd92d64b2e1fa6306cd2f390dc",
+      "protein.json": "f60e0e38ae702da306538cb00ff61ed0f7a68df785d19ad39aa93ad4398b4d68"
+    }
+  },
+  "receipts": {
+    "consensusA/intervals/manifest.json": "6c37473c3ddf4d808db4fc0f37c5ec43745083987bbb82f69276a7b9044be75f",
+    "consensusA/public/manifest.json": "df2365c62985baf16b76f2bbc92f9488cb3cb92f2ce854ab483a3efa207a03a1",
+    "degreeA/intervals/manifest.json": "9f23247dbfecd1833dce532c196a5aecbefdc27b53f43eaef5624185baa21729",
+    "degreeA/public/manifest.json": "cf4a5140fe8de23429fb5a571ac1705685dea3cc434430e973b8a63463cde7e0",
+    "degreeColdA/diagnostics/manifest.json": "33a5874c91f1a4da528548cd4cba69d97380e09b0ecfc6c812e845d30079ed86",
+    "degreeColdA/intervals/manifest.json": "8ff74cb7dd3e907608bd65da232115bf7fa43cdafaf98690b763f02b97d9fe72",
+    "degreeColdA/public/manifest.json": "e37b074f63191cb5ae49e3da4037ee4f6c8d6ab0b05e4c0d172222c71da456fe",
+    "degreePathA/intervals/manifest.json": "d858937c92e26dd45fbe180415983822b11cd0151608f025d6566a3d91ae5ac5",
+    "degreePathA/movement/manifest.json": "7c9fe67f4a25f57f827c22acec928b080c4d5daa50fc1d1a02aa65d9ebeba478",
+    "degreePathA/public/manifest.json": "b52940b922bed3d9713844a24eae667ce94f1e5503569ace078d14533795bde2",
+    "degreePathA/selection/manifest.json": "5c633fac6dafef7666862324027d314c596e987a2663233b59d52aaa04149132",
+    "degreeSwapA/diagnostics/manifest.json": "25c550388b10bd9e0a79bd6fac2a9029b4f7afd19d6ab5ae69c2ffd057dca256",
+    "degreeSwapA/intervals/manifest.json": "0a027cc720cf7f0c83a69a7f817fe0da26e47b9dcb9d4a7fe9c306717f58ac1d",
+    "degreeSwapA/public/manifest.json": "5c3f1524e3323b8068cd3bf84fded64bacbec19d0e40973f2335668d58bd5c98",
+    "portability_whole/manifest.json": "d7ea0f67d2e985cce7f332bd68c0544abe76fa98d860707e5183a58656d92cf2"
+  },
+  "tables": {
+    "consensusA/intervals/paired.tsv": "1f753ffefe111672198a5d6efbb82c02f2db11c47e80fb1ca6d0cd9a4a4f317b",
+    "consensusA/intervals/simultaneous.tsv": "a52127d0ebff308630a939c4e2888ff035ef931263bad4472c9e80de4d3a2d40",
+    "consensusA/public/selected.tsv": "05a449f79a35ee683552db14de60f3b6e71504a92ea15336fd6e6de961e0db31",
+    "consensusA/public/summary.tsv": "60456d9880808a66e659efe8e6ebef7ca46c8aab8bc56fa83363d9f809ec3e56",
+    "consensusA/public/validation.tsv": "c8269641f398d95cfe0d23ecfb599257b5eeabc46388c637d62523ce43f3a336",
+    "consensusA/public/workload.tsv": "8392893b6b9a9f94554cec1f5775c3901c031392a1e720b9ffb3bc6e4f28032e",
+    "degreeA/intervals/calibration_paired.tsv": "7bf5c0a1af1073f01b4fb9aa6d43d455f3228747a1ae76823a78233691db5221",
+    "degreeA/intervals/crossed.tsv": "cce08ada0a7e1c2d489a955555c7807c25854af94d04795ebe40d8784ede06b1",
+    "degreeA/public/calibration.tsv": "246ba711bc71d2f2c6942badeeecbbbbbf69aa44c66fcd6ac401570ac2749574",
+    "degreeA/public/drift.tsv": "69f9c8cd2c7c3e89fc14d5a6b8ef769dc02599d418aa6e50025eca15a1aeb550",
+    "degreeA/public/eligibility.tsv": "da3b5b3f0837823162cee996b9e5701f68cf4048784beea5ec15fade6c61a8fb",
+    "degreeA/public/materials.tsv": "0e3f995e395a56f1a2639e3a2547eeec49ccf75dacd878a708bc2b039f0dbc10",
+    "degreeA/public/novelty.tsv": "96f160c62d6f878336dbe9e8c04553d35222c4719d153566af2f5005b535743a",
+    "degreeA/public/paired.tsv": "32e23fae5e2429970e722a43db9df4e8c779f6ba30c7cf9d6ddf8656b815b37b",
+    "degreeA/public/positive_coverage.tsv": "179486c7042feeb53ecf9a76eb50d212edf29ff8586c29a9f262b548d9876eb5",
+    "degreeA/public/reliability.tsv": "f5afb6ac71ecb9f9bad44211aca91ca9e3d5718729a909855b8477b3f7d05ea0",
+    "degreeA/public/selective_coverage.tsv": "f79d8909dda090ca84a5591c2a8a5a3a888941a473a76eac125262f80f2f468f",
+    "degreeA/public/subgroups.tsv": "30fa3be5e927f3399656dfa493b8e957ae0a0896d193b17fc39b7f383be40878",
+    "degreeA/public/summary.tsv": "02e1af2d6a11fbf65d62a075c6619215477657bbe44e16efd0ad990d766f4147",
+    "degreeColdA/diagnostics/eligibility.tsv": "3fce27e46c551b0fc5d9c253aaf03e8e3d9437cf1c4fcfb00f73f42bdfbbcc90",
+    "degreeColdA/diagnostics/exposure.tsv": "798c956b7201448c3ad24c4d4a86df1b04c8892b0d685f5c2a3d2a4dcfcb2140",
+    "degreeColdA/diagnostics/turnover.tsv": "2ed1524955de1b9fa192b20afdd1c95a2b4a7542bdbc5988c7fa45abb736ffd8",
+    "degreeColdA/intervals/paired.tsv": "1d843772780f271de146d386be6af9704c3c3a05143e5d262210ac7808bdbf29",
+    "degreeColdA/intervals/simultaneous.tsv": "5f60f41f4d7f90ecbd2cc058aa05526791c7806840169d1c49be84a990d312f0",
+    "degreeColdA/public/summary.tsv": "8aec1f5242fcb077724c3d15f57a1591536ef8a02c46a9272f62e6add54f12c1",
+    "degreeColdA/public/validation.tsv": "f919243f7d4f01c777ecd697657512687ddb850c6cf396974a30472197145767",
+    "degreeColdA/public/workload.tsv": "5656d33fa4c0eca9e35cb033762d2856069faf5cafa7cf016f3675f553da71d5",
+    "degreePathA/intervals/calibration_paired.tsv": "4dc032edeed0e1b5b0b6e05030ece8c6e3649332b7b930e399ad92448083a599",
+    "degreePathA/intervals/crossed.tsv": "c4d3ec45b87514024379d234aaa4b1f1baadffe2b5a379929a4f4186a35f578d",
+    "degreePathA/movement/banks.tsv": "e465bee4bc9766d40974659a957637126cd6fe3dcc01457adf1d8f4bacbc5207",
+    "degreePathA/movement/pooled.tsv": "e432af8f4b62c10f9eb15cd34f9b0ae2d8a56aea9fa4ee52d123e613a1358f40",
+    "degreePathA/public/calibration.tsv": "14cd5d5ea79142e96b45201d8c19f58dcde0161ae80b9e2d5e4ca46110dd6527",
+    "degreePathA/public/edges.tsv": "fe3f5f5e868c7b579e093514353756a1fb6f32d05a765f644640b7fb075236f1",
+    "degreePathA/public/novelty.tsv": "db07b53593faa73ab99d3fa575d0b2f7b37fd30cf309aad3fd27ce2c0090e2b3",
+    "degreePathA/public/paired.tsv": "9e3c70a44cf738706a31a0083ec04719c64460eead6b19a5d88cedbfddd264e8",
+    "degreePathA/public/positive_coverage.tsv": "f5bf0facef9e0657d71b8b9e568d7352cb1046dc4b4bb22c9b02afb4e8106cb0",
+    "degreePathA/public/reliability.tsv": "731bfe782a5a23179db8158e78c8bca3f0001e799f951f2536a9b8f02eb0f28a",
+    "degreePathA/public/selective_coverage.tsv": "6bb9bfe7845fea206a50bc3076bbd5a29ff7fb02dd12ec166c161eb6edf0d454",
+    "degreePathA/public/subgroups.tsv": "7888e572bb25c236cbe4c5595b255e9936fda6ce300c33ed6f59a36f9d0fc16d",
+    "degreePathA/public/summary.tsv": "8e8fbb2e3ae260ef47254b006835e49a3ecd82d4fc2994555c8f2f3304836714",
+    "degreePathA/selection/paired.tsv": "a7a79b632df99e0bd527db32bab0bcaa7022a70b620a0e6e5b6759758c5968fe",
+    "degreePathA/selection/simultaneous.tsv": "f3bc26378cd2b151df5e9a121db6eec69c0470f4af09f5f0710ab411010348f7",
+    "degreePathA/selection/unique.tsv": "663afb21ce7167570dcd5ed6724bdd71d94f4381e3ea72f6f81fde2f7d119f7c",
+    "degreeSwapA/diagnostics/acceptance.tsv": "ac22f0923d72fce8abc07ee0e83c998e02856e0131dd03b65b42e68037e5cacc",
+    "degreeSwapA/diagnostics/chain_distances.tsv": "0cb796744e587402d30044228d0090d0b8a23a08e97751e9a0db4c44afe565ae",
+    "degreeSwapA/diagnostics/mixing.tsv": "5804bf5035a37bc7cb0b8bd4bc80c91e4026a8cddf5ad5649575f6b78091bc05",
+    "degreeSwapA/diagnostics/mobility.tsv": "c8baaf326cea6e538c4682afe4567e18fdd4d6937cd903aabeb3e97a7ce6ee71",
+    "degreeSwapA/diagnostics/networks.tsv": "66acfee4b382d266e1c59980bd086b1af26e002cc12c150310805a0477ac4f9e",
+    "degreeSwapA/diagnostics/occupancy.tsv": "7729d20e7c82a49c343a7a79d97e5d40c37c5dc045ccc3bf0229cde3a066ed00",
+    "degreeSwapA/diagnostics/turnover.tsv": "5de093e2a92ab5774edf5c2d4d1184d99a2b4f8a9a1bf819802654891ae0a5c4",
+    "degreeSwapA/intervals/paired.tsv": "477e9aa7060f18107506ab6ca6be3a34ffb030f6e66c21c9fafe3f7e3be3c4b4",
+    "degreeSwapA/intervals/simultaneous.tsv": "82bfd7d27d749e58f008c9011cb49d990868db5bd93c45187c56737d4d076dd8",
+    "degreeSwapA/public/summary.tsv": "16f1b9ce8ca68528dd9ceaf4308cd5ff5a5d98be75c71776c01f9dcea247bd94",
+    "degreeSwapA/public/validation.tsv": "4c162d8946e38d97a9dd1547153331633665c83e154dee984bc0057e00d243fc",
+    "degreeSwapA/public/workload.tsv": "dc44bd8ea6e9ce09f26804feabeddeccc584b5d5319a1bda50cec46bc76241c9",
+    "portability_whole/drift.tsv": "6f46cde81eda52f897220c8c027502bf869013709a25d6fe29a38012dfa6e66d"
+  },
+  "training": 19375,
+  "validation": 2768
+}

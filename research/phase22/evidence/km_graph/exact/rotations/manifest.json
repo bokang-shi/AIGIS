@@ -1,0 +1,107 @@
+{
+  "development_only": true,
+  "files": {
+    "bindingdb/alternatives.tsv": {
+      "bytes": 17233,
+      "rows": 129,
+      "sha256": "2f1f0b60aed79f94c664e1aa9331d6d500d100326e3b64d8d67852478f1d584f"
+    },
+    "bindingdb/comparisons.tsv": {
+      "bytes": 130611,
+      "rows": 310,
+      "sha256": "e5f7d96ed3cc48b2744266547e79199d9ad842695cc0117758d1bc1a000228c8"
+    },
+    "bindingdb/eligibility.tsv": {
+      "bytes": 10648,
+      "rows": 96,
+      "sha256": "6f3e99a77d7f1e76dbe44c8fbf4f3ad396d7d47f3c31de7b4f3065e4e94606ea"
+    },
+    "bindingdb/placement.tsv": {
+      "bytes": 27298,
+      "rows": 256,
+      "sha256": "49806b0e580dc48df72ae47ab7b0fb5d6d570ba05f0c90ef26a3761c13a8d28c"
+    },
+    "bindingdb/seeds.tsv": {
+      "bytes": 26652,
+      "rows": 192,
+      "sha256": "fa76e73d620b0e5c5b4e490ac85a0d01d4cc79958dc576df6ec7f1a6127a5d89"
+    },
+    "bindingdb/summary.tsv": {
+      "bytes": 5600,
+      "rows": 32,
+      "sha256": "7314fd283038008980bb6c2e0f3c606e9e13970e77744de9825a47aa5a9af28a"
+    },
+    "bindingdb/support.tsv": {
+      "bytes": 4719,
+      "rows": 192,
+      "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+    },
+    "bindingdb/turnover.tsv": {
+      "bytes": 9605,
+      "rows": 40,
+      "sha256": "676775b4416850250d50f4cfa3ff2ceb6b6ed172bd0a19361dc30f2fb1cb748d"
+    },
+    "bindingdb/whole.tsv": {
+      "bytes": 4290,
+      "rows": 32,
+      "sha256": "ea18d66db91ad1790122c6d5a49622a9511b12c56cfeac5de4eb98f0e0398d0b"
+    },
+    "bindingdb/whole_contrasts.tsv": {
+      "bytes": 125626,
+      "rows": 310,
+      "sha256": "f18885357debfce269eaa3f0d8f4adfc09a342211f6a71220acfe3f1eec2ab35"
+    },
+    "biosnap/alternatives.tsv": {
+      "bytes": 17131,
+      "rows": 129,
+      "sha256": "c98bd64a0df13ad8c6fbb6e6064b929b61b31b2fe41dee18a5a61922fdf14f53"
+    },
+    "biosnap/comparisons.tsv": {
+      "bytes": 129585,
+      "rows": 310,
+      "sha256": "0f6652d5b7534dbba3be2107f0598ea66e60d994f031a6e85fcd78bf8afee630"
+    },
+    "biosnap/eligibility.tsv": {
+      "bytes": 10632,
+      "rows": 96,
+      "sha256": "1f88aa48a30e81f05a58a5fa0c4c10cecf5693bdc08b3385409f3de0fe8e6a36"
+    },
+    "biosnap/placement.tsv": {
+      "bytes": 22541,
+      "rows": 256,
+      "sha256": "84ccc4c0c76d26913af24946f04e7ee7bacc8b243310008b857f26d266e039fe"
+    },
+    "biosnap/seeds.tsv": {
+      "bytes": 26507,
+      "rows": 192,
+      "sha256": "b3c9f63038bb9b57b459c47f546363cd622afe39c848a394c558ebab63d07257"
+    },
+    "biosnap/summary.tsv": {
+      "bytes": 5487,
+      "rows": 32,
+      "sha256": "4b9f4ade69c6d4197b41bf67ea1a72738be13f6139dd0c648dfbe820489a48b1"
+    },
+    "biosnap/support.tsv": {
+      "bytes": 4581,
+      "rows": 192,
+      "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+    },
+    "biosnap/turnover.tsv": {
+      "bytes": 9620,
+      "rows": 40,
+      "sha256": "b922e5bf31ed7cfed101884db4d4dd53d9e2005d26d5e79c147e15b486f201c3"
+    },
+    "biosnap/whole.tsv": {
+      "bytes": 4256,
+      "rows": 32,
+      "sha256": "74790db3fe5d7a920796b01babb3af33d836cb066fa3c039cba647b0b119e915"
+    },
+    "biosnap/whole_contrasts.tsv": {
+      "bytes": 125250,
+      "rows": 310,
+      "sha256": "620d0ad8642e28015ef8e855a2d12ffa362062a58266364750763ea4641833d9"
+    }
+  },
+  "proof": "27f0bb998fb5c88e8d6493dc9e29c12e46a7c0a153854c8c692154656d3f7887",
+  "readme": "3c82ed8b37f710dd2b5eab5010048c3e7a5720bbdff62bd86348d2865e8f3d3b"
+}

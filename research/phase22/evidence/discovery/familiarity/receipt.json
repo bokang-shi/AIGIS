@@ -1,0 +1,42 @@
+{
+  "calendar": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "inputs": {
+    "complete": "085bcb4dfc6777e7fb5f7877f86873e8a72326dda95ace2c84be2f633f3eeb5c",
+    "conditional": "ed346184b06e8b2f999e55a1818947aad6afd383db9f309633909238cf76c649",
+    "control": "98ae136e03f11327d7300a9e5d34e753d97b1c0b16be4527213ad300959b61c1",
+    "coverage": "fc6722a5ac4318b8af5dcd3b3778d3f9e6de3e4b8a68ef23adecc1bff96769e3",
+    "early": "acba3833a04cc4345779c4050d7191ded8bf8395a4b3393b2bf38084ea68cac8",
+    "frequency": "6534ba672c9e1dc51b345fbb93f9811a981998ac47dbadcf678d283a8ab9fd36",
+    "native": "3daef08ec096a4d2ec5ca74faf5601b082cc01e9184a59a121bd015b6aa112e4",
+    "partial": "14ae5c3411dada5b46e15edf408e34a7e605ffd7096c23f75e013e56e1da1034",
+    "regional": "d61191b94a8353434d621b1039e404b376bd9ddeb96e1137404879d9ba903e98",
+    "rewired": "380e59bf8c5431210ba523ebda3dab5be5be31fd51fe45e955eee782ae66bc3a",
+    "sequence": "cf2c6ed828cc35159b81224bafe83c2158fd6f12d8a12143416295390fb28b04",
+    "static": "d71268255554a0f6c2904ad024f1f82432504909b3c8ea359d62593a638e3ee6"
+  },
+  "issued": "4c84319a3b0349f01676660b7d27c7013b59624ae65ceb1446e339e28262a587",
+  "raw_receipt_sha256": "80244268c2397457303cd72377c64d259679bebeb9a80c849870abbe2ff90b03",
+  "source": "f106ddc1d8b1378ce7d2aa73d6ca57370ed6068558905eb8d612b8d137209ca7",
+  "tables": {
+    "effects.tsv": {
+      "export": "f9e0f4bc4e981c4f2a5f76c3dd4c463c1155bfaf27ece2a3eccad2d0c14bef9d",
+      "original": "f9e0f4bc4e981c4f2a5f76c3dd4c463c1155bfaf27ece2a3eccad2d0c14bef9d",
+      "rows": 15552
+    },
+    "groups.tsv": {
+      "export": "eca58693d460b42c90c854868493ae5349c21e2929549a128663c20340a8c157",
+      "original": "eca58693d460b42c90c854868493ae5349c21e2929549a128663c20340a8c157",
+      "rows": 1152
+    },
+    "ranks.tsv": {
+      "export": "f8f2683abfdddf36f4bb8864f7d9d38b229bebd2e8cb0c72435b64cb8c6ff1f6",
+      "original": "f8f2683abfdddf36f4bb8864f7d9d38b229bebd2e8cb0c72435b64cb8c6ff1f6",
+      "rows": 1076
+    },
+    "trade.tsv": {
+      "export": "4fd23e6c313ea6043d18abb268feb2d088e86b771c8b0656dbcbf7fe3b8a3811",
+      "original": "4fd23e6c313ea6043d18abb268feb2d088e86b771c8b0656dbcbf7fe3b8a3811",
+      "rows": 960
+    }
+  }
+}

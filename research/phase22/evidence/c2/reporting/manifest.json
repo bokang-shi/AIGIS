@@ -1,0 +1,44 @@
+{
+  "additional_designs": {
+    "BREADTH.md": "7503b10f0aee37a1d9750669f3f75fe9ea40432455168807644f740229bf2a14",
+    "PROTOCOL.md": "ea33befff913fbab7e75f21db8150292ae19f194bbcae73546350644c1e97b15"
+  },
+  "choices": {
+    "candidate_definitions": 26,
+    "development_selected": "phase17",
+    "eligible": 1,
+    "labels": false,
+    "primary": "breadth_mild_order"
+  },
+  "comparison": "R07629",
+  "conditions": "Previously examined public mixed catalogue. All 1,270 query parents excluded from D core training. Same records and target budget as PPB3 refit. Models and compute differ.",
+  "development": "Four original development blocks, 5,177 groups. d_* columns relative to XVII. Cluster linearised intervals condition on learned models. Reuse of historical supervision.",
+  "edition": "reporting",
+  "estimates": "One hundred drugs, 85 scaffold groups. AP denominator is all known records. Hit1 and Hit10 are rates. Records are totals.",
+  "inference": "Paired 6,000-draw scaffold reweighting, seed 17939. Exact first-hit discordance uses individual drugs as a descriptive secondary check. No simultaneous correction or refit variance.",
+  "labels": {
+    "comparator": "53a58aed60ebd8d989bb73c58771374c625db7663df8b2bb13831ba20b1aa013",
+    "forecast": "c202c204544b833ee32fd36ea7c44acdeac32fd6b8c46d00e6e3e9329599f39c",
+    "judgment": "e4a993fb4a5fd1bab2ef25dad536c073de69455558b6d220d456bc5cf25a2edd",
+    "phase20": "e8e0a0d049f4ae4f97070badf4fb308bca5a7a447b4484984a182fa33a0f1e98",
+    "reader20": "d14a9ba31491ed23888d50492740a5816bc2f2f5a444a7384c27089b553fdf08",
+    "source": {
+      "clusters": 85,
+      "n": 100,
+      "scaffolds": "8a7f0a298d6170cc17f8dcc1d4223b477825229a0d5a607d64d2f120a710885b",
+      "truth": "fdb3be4d34ff72a44a4d95adce591583dd6211146288278c3eec08af553a4d9b"
+    }
+  },
+  "lock": "9e6a7e164ef93fa6deb9031eb263de06a1bc2e604e7c301cd2ab281f35e15147",
+  "outputs": {
+    "breadth.tsv": "b2c2b4480b22ca4d7a83817a313de54906676e5a6d81eb6fc6fb0c24e5f49911",
+    "coverage.tsv": "8edca069264442e243ddac19b1d033b35eee76a213daa6922fd1bc0f6a183ebb",
+    "development.tsv": "a98267546336945010cebfb05ba58dee58be52bd3fca1f9ae9945c21ba8956a3",
+    "metrics.tsv": "ed112a3ce85ce09a0920b03d4debdf6df1fdf46e0773fcc4081b48914d9e38dd",
+    "models.tsv": "e4072fc1e125140f9bdfeac80f31a1ea64574bb154e33f7bea50c6fe5a4a1e3d",
+    "paired.tsv": "a0cb2d864c9273345398df57a6d7c901351685c9c5760eb478afc5fd2943f5eb",
+    "selection.tsv": "d07b2a3af217cc478df1ca695a55e6c96d181a2308f4529518099283f5f52c54"
+  },
+  "protocol": "ea33befff913fbab7e75f21db8150292ae19f194bbcae73546350644c1e97b15",
+  "reader": "2c1bbabc0bdd515883f024439bf83332386445972a7417a9670270a87aa47562"
+}

@@ -1,0 +1,51 @@
+{
+  "evaluation": "common 364 measured kinases, positive query AP at ten, strict inhibition >65 percent",
+  "exploratory": true,
+  "group_bootstrap": 4096,
+  "issued": "9a4958ca342d0e8654e8f84ed2926a6d723ccdab6067cdfa13a1d4d0bd443e5c",
+  "predefined": [
+    "merged_full",
+    "merged_dose",
+    "pool_half",
+    "pool_quarter"
+  ],
+  "raw_receipt_sha256": "11be7d1fe228e61ea0f658d2ff64823e02fcbae762021b4f450277bb8a9e4eed",
+  "selected": [
+    "pool_residual_0.22",
+    "pool_potency_0.22",
+    "pool_single_0.22",
+    "pool_moments_0.22",
+    "pool_residual_0.22",
+    "pool_scrambled_0.22",
+    "pool_redistributed_0.5",
+    "pool_scrambled_0.22",
+    "pool_moments_0.22",
+    "pool_scrambled_0.22"
+  ],
+  "studies": [
+    "pkis1",
+    "pkis2",
+    "hotspot",
+    "gao",
+    "hms",
+    "kirhub"
+  ],
+  "tables": {
+    "paired.tsv": {
+      "export": "face661aa851681fac15b2cecaaa700bf8ebb299282fa7c80ffbca651635947e",
+      "original": "face661aa851681fac15b2cecaaa700bf8ebb299282fa7c80ffbca651635947e",
+      "rows": 780
+    },
+    "scores.tsv": {
+      "export": "2cfb6bc16c582fc5290f462c4d445e2162433eb228eff99c76ce28ac762d1200",
+      "original": "2cfb6bc16c582fc5290f462c4d445e2162433eb228eff99c76ce28ac762d1200",
+      "rows": 1309
+    },
+    "strata.tsv": {
+      "export": "590bc7f4e3ab9640bf5d63ea55171569cfadbbb2f66b131899a66651eebbba6b",
+      "original": "590bc7f4e3ab9640bf5d63ea55171569cfadbbb2f66b131899a66651eebbba6b",
+      "rows": 128
+    }
+  },
+  "uses_reserved_outcomes": false
+}

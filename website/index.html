@@ -1,36 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIGIS</title><meta name="description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta name="theme-color" content="#173d2d"><meta property="og:title" content="AIGIS"><meta property="og:description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta property="og:type" content="website"><meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://bokang-shi.github.io/AIGIS/"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js" defer></script></head><body class="home"><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="index.html"><img src="assets/brand/aigis-mark.svg" alt=""><span>AIGIS</span></a><nav aria-label="Project"><a href="index.html" aria-current="page">Project overview</a><a href="methodology.html">Methodology</a><a href="software.html">Software</a><a href="documentation.html">Documentation</a><a href="research.html">Research</a><a href="demo/index.html">Web demonstration</a></nav><a class="source-link" href="https://github.com/bokang-shi/AIGIS">GitHub repository</a></div></header><main id="content">
-<header class="project-heading"><img class="project-emblem" src="assets/brand/aigis-mark.svg" alt="Approved AIGIS shield with a protein helix, chemical structure and network"><div><h1>AIGIS</h1><p class="project-name">Association-Informed Graph Integration and Scoring</p><p class="project-description">AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses.</p><div class="project-meta"><span>Maintained by Bokang Shi</span><span class="version">Architecture v1.0</span><a href="research.html">Research status</a></div></div></header><div class="overview-grid"><div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIGIS</title><meta name="description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta name="theme-color" content="#173d2d"><meta property="og:title" content="AIGIS"><meta property="og:description" content="AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses."><meta property="og:type" content="website"><meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://bokang-shi.github.io/AIGIS/"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js" defer></script></head><body class="home"><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="index.html"><img src="assets/brand/aigis-mark.svg" alt=""><span>AIGIS</span></a><nav aria-label="Project"><a href="index.html" aria-current="page">Project overview</a><a href="methodology.html">Methodology</a><a href="software.html">Software</a><a href="documentation.html">Documentation</a><a href="research.html">Research</a><a href="examples.html">Example results</a></nav><a class="source-link" href="https://github.com/bokang-shi/AIGIS">GitHub repository</a></div></header><main id="content">
+<header class="project-heading"><img class="project-emblem" src="assets/brand/aigis-mark.svg" alt="Approved AIGIS shield with a protein helix, chemical structure and network"><div><h1>AIGIS</h1><p class="project-name">Association-Informed Graph Integration and Scoring</p><p class="project-description">AIGIS ranks human protein targets for a small molecule using molecular structure, reference ligands, protein relationships and measured responses.</p><div class="project-meta"><span>Maintained by Bokang Shi</span><span class="version">Version 1.0.0</span><a href="research.html">Research status</a></div><div class="release-nav"><a class="launch" href="examples.html">Explore predictions</a><a href="software.html#local">Use your own SMILES</a></div></div></header><div class="overview-grid"><div>
 <section class="project-overview">
 <h2>Project overview</h2>
-<p>Given a molecule as a SMILES string, AIGIS returns ten ranked human proteins with gene symbols, UniProt accessions and ChEMBL identifiers.</p>
+<p>AIGIS returns ten ranked human protein targets for each eligible compound. Choose 2,117 established targets or the wider catalogue of 20,429 reviewed proteins.</p>
 <p><strong>Independent Prediction</strong> scores each molecule independently using stored chemical and biological evidence. <strong>Joint Prediction</strong> also shares evidence between related, unlabelled query molecules.</p>
 </section>
 <section class="method-summary">
 <h2>How AIGIS predicts targets</h2>
-<p>Both modes use the same six-stage AIGIS architecture, including the broad association predictor, the measured-endpoint predictor and multiview molecular attention. Protein relationships and historical ligand evidence help determine which targets to rank.</p>
+<p>Both modes follow Architecture v1.0. The diagram shows the original fitted components. The release also supports Agreement, reviewed coverage and a separately provisioned historical specialist.</p>
 <figure class="method-figure"><a href="assets/aigis-architecture.svg"><img src="assets/aigis-architecture.svg" alt="Six stages from a molecular structure through ligand evidence, protein candidates, ranking and dose comparisons to ten targets"></a>
 <figcaption><a href="methodology.html">Explore the six stages</a> or <a href="assets/aigis-architecture.svg">open the full-size diagram</a>.</figcaption></figure>
 </section></div>
 <section class="quick-start">
-<h2>Web demonstration</h2>
-<p>Explore three molecules and their synthetic target rankings. No installation is required.</p>
-<p><a href="demo/index.html">Open the demonstration</a></p>
-<h2>Research software</h2>
-<p>The source code is public. Predictions for new molecules require separately supplied fitted models and reference data.</p>
-<p><a href="software.html">Software and data access</a></p>
-<p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_Architecture_v1.0.pdf">Architecture v1.0 (PDF)</a></p>
+<h2>Explore fitted results</h2>
+<p>See how adding five peers changes the top ten for a single compound. Compare Agreement, Kernel and Selective ordering.</p>
+<p><a href="examples.html">Inspect example rankings</a></p>
+<h2>Private prediction workspace</h2>
+<p>The local browser accepts single SMILES and libraries. Fitted assets are provided separately.</p>
+<p><a href="software.html#local">Launch instructions</a></p>
+<p><a href="https://github.com/bokang-shi/AIGIS/tree/v1.0.0">Version 1.0.0 source</a></p>
 </section></div>
-<section class="application-section"><h2>Example target ranking</h2>
-<p>The browser demonstration shows how to inspect a molecule, compare ranked targets and read the supporting evidence.</p>
+<section class="application-section"><h2>Synthetic walkthrough</h2>
+<p>The original <a href="demo/index.html">synthetic demonstration</a> explains the interface with three fixed examples. For actual archived model output, open <a href="examples.html">Example results</a>.</p>
 <figure class="application-figure"><a href="assets/public-gui.jpg"><picture><source media="(max-width:650px)" srcset="assets/public-gui-mobile.jpg"><img src="assets/public-gui.jpg" alt="The AIGIS graphical application displaying an aspirin structure and explicitly synthetic target rankings" loading="lazy"></picture></a><figcaption>These application views display synthetic demonstration data. <a href="documentation.html#workflow">How to read the example</a>.</figcaption></figure></section>
 <div class="use-grid">
-<section><h2>Interpreting a prediction</h2><p>One score selects the ten targets. A second sets their initial order. Paired measurements can reorder the list before a final review of the lower ranks. Read the returned rank directly.</p></section>
+<section><h2>Interpreting a prediction</h2><p>Start with the returned rank. In Agreement, compare the molecular score with the ranking score to see the impact of the library. Selective can replace lower-ranked proteins. H and Reviewed return ordinal results.</p></section>
 <section><h2>Documentation</h2><ul class="quick-links">
 <li><a href="documentation.html#reference">Model and reference data</a></li>
 <li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md">Architecture and equations</a></li>
-<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/phase16.md">Joint Prediction</a></li>
+<li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/private-staging.md">Browser workspace and API</a></li>
 <li><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/legacy.md">Legacy documentation</a></li>
 </ul></section></div>
 <section class="research-status"><h2>Research status</h2>
-<p>Architecture v1.0 fixes the six stages and their interfaces. The full molecular refit is complete. Independent evaluation and extension to the human proteome remain open. <a href="research.html">Research and evaluation</a>.</p></section>
+<p>Architecture v1.0 retains its six stages. Reviewed coverage expands the search space. It does not establish equal accuracy across proteins. Reported model comparisons use development data. <a href="research.html">Research and evaluation</a>.</p></section>
 <footer class="site-footer"><p>AIGIS is maintained by Bokang Shi.</p><p><a href="https://github.com/bokang-shi/AIGIS">GitHub</a><a href="research.html#attribution">References</a><a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a><button type="button" id="theme" hidden aria-pressed="false">Terminal theme</button></p></footer></main></body></html>

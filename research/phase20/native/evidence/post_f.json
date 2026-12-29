@@ -1,0 +1,330 @@
+{
+ "counts": {
+  "archive_vs_fixed_prepanel": {
+   "heads": {
+    "active": {
+     "changes": 0,
+     "max": 0.0
+    },
+    "conditional": {
+     "changes": 0,
+     "max": 0.0
+    },
+    "observed": {
+     "changes": 4,
+     "max": 0.12449812889099121
+    },
+    "rank": {
+     "changes": 0,
+     "max": 0.0
+    },
+    "residual": {
+     "changes": 19,
+     "max": 0.1724839210510254
+    },
+    "weak": {
+     "changes": 0,
+     "max": 0.0
+    }
+   },
+   "native": {
+    "additions": 0,
+    "first": 0,
+    "position_only": 0,
+    "rows": 0,
+    "sets": 0,
+    "slots": 0
+   },
+   "orders": {
+    "graph": {
+     "additions": 4,
+     "first": 0,
+     "position_only": 6,
+     "rows": 10,
+     "sets": 4,
+     "slots": 34
+    },
+    "paired_distant": {
+     "additions": 5,
+     "first": 0,
+     "position_only": 7,
+     "rows": 12,
+     "sets": 5,
+     "slots": 37
+    },
+    "registered_dominance": {
+     "additions": 2,
+     "first": 0,
+     "position_only": 15,
+     "rows": 17,
+     "sets": 2,
+     "slots": 44
+    },
+    "registered_dominance_admitted": {
+     "additions": 3,
+     "first": 0,
+     "position_only": 15,
+     "rows": 18,
+     "sets": 3,
+     "slots": 45
+    },
+    "registered_dominance_native": {
+     "additions": 2,
+     "first": 0,
+     "position_only": 15,
+     "rows": 17,
+     "sets": 2,
+     "slots": 44
+    }
+   },
+   "registered_by_size": {
+    "112": {
+     "additions": 0,
+     "first": 0,
+     "position_only": 1,
+     "rows": 1,
+     "sets": 0,
+     "slots": 2
+    },
+    "160": {
+     "additions": 1,
+     "first": 0,
+     "position_only": 9,
+     "rows": 10,
+     "sets": 1,
+     "slots": 27
+    },
+    "54": {
+     "additions": 1,
+     "first": 0,
+     "position_only": 5,
+     "rows": 6,
+     "sets": 1,
+     "slots": 15
+    }
+   }
+  },
+  "archive_vs_fresh": {
+   "heads": {
+    "active": {
+     "changes": 346,
+     "max": 1.7068328857421875
+    },
+    "conditional": {
+     "changes": 77,
+     "max": 0.30832833517342806
+    },
+    "observed": {
+     "changes": 276,
+     "max": 1.0106911659240723
+    },
+    "rank": {
+     "changes": 414,
+     "max": 0.7851078510284424
+    },
+    "residual": {
+     "changes": 22068,
+     "max": 0.8107705116271973
+    },
+    "weak": {
+     "changes": 291,
+     "max": 0.8617255687713623
+    }
+   },
+   "native": {
+    "additions": 16,
+    "first": 0,
+    "position_only": 91,
+    "rows": 105,
+    "sets": 14,
+    "slots": 595
+   },
+   "orders": {
+    "graph": {
+     "additions": 13,
+     "first": 1,
+     "position_only": 26,
+     "rows": 39,
+     "sets": 13,
+     "slots": 128
+    },
+    "paired_distant": {
+     "additions": 16,
+     "first": 1,
+     "position_only": 26,
+     "rows": 41,
+     "sets": 15,
+     "slots": 124
+    },
+    "registered_dominance": {
+     "additions": 16,
+     "first": 1,
+     "position_only": 24,
+     "rows": 40,
+     "sets": 16,
+     "slots": 133
+    },
+    "registered_dominance_admitted": {
+     "additions": 18,
+     "first": 1,
+     "position_only": 25,
+     "rows": 42,
+     "sets": 17,
+     "slots": 136
+    },
+    "registered_dominance_native": {
+     "additions": 21,
+     "first": 1,
+     "position_only": 23,
+     "rows": 42,
+     "sets": 19,
+     "slots": 136
+    }
+   },
+   "registered_by_size": {
+    "112": {
+     "additions": 4,
+     "first": 0,
+     "position_only": 5,
+     "rows": 9,
+     "sets": 4,
+     "slots": 28
+    },
+    "160": {
+     "additions": 8,
+     "first": 1,
+     "position_only": 11,
+     "rows": 19,
+     "sets": 8,
+     "slots": 66
+    },
+    "54": {
+     "additions": 4,
+     "first": 0,
+     "position_only": 8,
+     "rows": 12,
+     "sets": 4,
+     "slots": 39
+    }
+   }
+  },
+  "fixed_prepanel_vs_fresh": {
+   "heads": {
+    "active": {
+     "changes": 346,
+     "max": 1.7068328857421875
+    },
+    "conditional": {
+     "changes": 77,
+     "max": 0.30832833517342806
+    },
+    "observed": {
+     "changes": 274,
+     "max": 1.0106911659240723
+    },
+    "rank": {
+     "changes": 414,
+     "max": 0.7851078510284424
+    },
+    "residual": {
+     "changes": 22067,
+     "max": 0.8107705116271973
+    },
+    "weak": {
+     "changes": 291,
+     "max": 0.8617255687713623
+    }
+   },
+   "native": {
+    "additions": 16,
+    "first": 0,
+    "position_only": 91,
+    "rows": 105,
+    "sets": 14,
+    "slots": 595
+   },
+   "orders": {
+    "graph": {
+     "additions": 9,
+     "first": 1,
+     "position_only": 21,
+     "rows": 30,
+     "sets": 9,
+     "slots": 95
+    },
+    "paired_distant": {
+     "additions": 11,
+     "first": 1,
+     "position_only": 23,
+     "rows": 33,
+     "sets": 10,
+     "slots": 95
+    },
+    "registered_dominance": {
+     "additions": 14,
+     "first": 1,
+     "position_only": 15,
+     "rows": 29,
+     "sets": 14,
+     "slots": 102
+    },
+    "registered_dominance_admitted": {
+     "additions": 15,
+     "first": 1,
+     "position_only": 16,
+     "rows": 30,
+     "sets": 14,
+     "slots": 104
+    },
+    "registered_dominance_native": {
+     "additions": 19,
+     "first": 1,
+     "position_only": 14,
+     "rows": 31,
+     "sets": 17,
+     "slots": 105
+    }
+   },
+   "registered_by_size": {
+    "112": {
+     "additions": 4,
+     "first": 0,
+     "position_only": 6,
+     "rows": 10,
+     "sets": 4,
+     "slots": 30
+    },
+    "160": {
+     "additions": 7,
+     "first": 1,
+     "position_only": 4,
+     "rows": 11,
+     "sets": 7,
+     "slots": 42
+    },
+    "54": {
+     "additions": 3,
+     "first": 0,
+     "position_only": 5,
+     "rows": 8,
+     "sets": 3,
+     "slots": 30
+    }
+   }
+  }
+ },
+ "displayed": 3260,
+ "labels": 0,
+ "model": "F",
+ "nomination_slots": 23472,
+ "population": "omitted role zero with previously selected calibration",
+ "projection": "8d544bc18d5ad46274454233c8b3e0fd5c9937120e7bee38324dd8c70d951a6f",
+ "queries": 326,
+ "reader": "935c94aca8ec9b1c625091c5d561fc7fdbaeb3d9cf1274b60d35ac8d2900e43c",
+ "receipt": [
+  "nPostF/0e4d5c1a245fa42e/344582.pbs-8",
+  "7a3a42fb2766c4cd2c81f3c100be47d3dfcd8ff804f86f7ea176155443d60f9c"
+ ],
+ "scope": "engineering only",
+ "script": "65919cad99e3a8a9d87af31040ccb5a0c235cce648e5a61344a1a3f9b1cb17f9"
+}

@@ -1,3 +1,7 @@
+# Research checkpoints
+
+See the [Phase XX results and recommendations](phase20/CLOSEOUT.md), [private inference guide](phase20/README.md), [Phase XIX studies](phase19/README.md) and [Phase XVIII consolidation](phase18/README.md). These research builds are separate from production.
+
 # Reproducing Phase XV
 
 These instructions cover the Phase XV fits. For grouped molecular refits, see the [Phase XVII runbook](hpc/phase17.md). See the [canonical architecture](../docs/architecture.md) for the current six stages, interfaces and selected configuration.

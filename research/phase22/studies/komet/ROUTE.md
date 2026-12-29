@@ -1,0 +1,12 @@
+# Choose one of two legal models before assessing a molecule
+
+The original A and B calibrators use independent outer receptor allocations. Relative score separation favoured the assignment retaining the closer training receptor when the strongest alignment differed by at least .05. This is an exploratory follow-up motivated by that result. It asks whether a deployment rule can exploit the difference while querying only one set of six receptor banks.
+
+For each protein, compute its strongest affinity among receptors retained in the A outer reference and separately among those in B. The affinity is the symmetrised combination of alignment, domain and sequence values, weighted .55, .30 and .15. No labels, submitted-library frequencies, molecular evidence or score enter the allocation. Confirm these maxima independently against the earlier deletion array. As a sensitivity, compute root mean square affinity over the eight closest eligible training receptors. Exclude the entire receiving outer group every time.
+
+* Primary challenge against B uses B unless A retains at least .05 more affinity. The reverse check starts with A. An ungated choice takes the higher affinity, using a new sequence hash with seed 519211 for ties. Include lower affinity, eight-neighbour and unconditioned hash controls.
+* The direct mechanism check uses the higher and lower choices only where the absolute difference reaches .05. Both use the same hash elsewhere. Evaluate paired changes within affected receptors and across the full roster. The .05 cut motivated the proposal and was visible in prior analysis. It is fixed before these scores are built.
+* Repeat on the earlier H, full-correction and half-correction scores. Each route makes one choice per protein before predicting each compound. The arithmetic average of both forecasts is a higher-cost control with only eleven unique base banks, since one crossed reference is shared. Keep it separate.
+* Apply each score’s maximum-MCC validation cutoff using the highest complete tied score block. Keep the observed assessment workload and two comparison budgets separate. Include historical Komet, the corresponding A and B scores and paired uncertainty. Report the strongest and weakest regimes, including evidence that an intervention harms unrelated measurements.
+
+Only the authorised BioSNAP held-protein F5 development panel is considered. No new outcome or independent reserve enters this study. A sampled non-report need not be an experimentally inactive interaction.

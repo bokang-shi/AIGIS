@@ -1,0 +1,35 @@
+{
+  "development_only": true,
+  "files": {
+    "CAPTION.md": {
+      "bytes": 3715,
+      "sha256": "41c73bfebed62497f9e0531f96e3c1ad5bdc1e0ba4040c4b6be661e0561b9029"
+    },
+    "F5_receptor_distance.pdf": {
+      "bytes": 39094,
+      "sha256": "50e3d71b23cff7a3d763c8045d6bb74a07c2a575fb2636147f50f80b86e8a960"
+    },
+    "F5_receptor_distance.svg": {
+      "bytes": 139143,
+      "sha256": "2eef6de49372c0063155a73343b5c6dbcef2d0def4d1d7f9171a248ed516bbbe"
+    },
+    "draw_distance.py": {
+      "bytes": 9296,
+      "sha256": "4c1d162f6e8159f4167b1f59ed5948b7cbc4c0b232d0c038be6db765ae4289ba"
+    },
+    "extract_distance.py": {
+      "bytes": 3493,
+      "sha256": "6ab8efe002d1d422459fddd190e7aaf827dba14c064885ace9437cfda0aedd12"
+    },
+    "plot.json": {
+      "bytes": 2156,
+      "sha256": "7456848be9b0e42d72748aca68e154f808f824c1b1e537ab0be3cb7a72255903"
+    },
+    "sources.json": {
+      "bytes": 532,
+      "sha256": "bfbe6bf55f47656320fafc7f136dd4b1db4b9a6c00e5ebcdef0f3a18bf60afd7"
+    }
+  },
+  "methods": 4,
+  "similarity_groups": 3
+}

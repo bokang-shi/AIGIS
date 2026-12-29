@@ -1,0 +1,42 @@
+{
+  "development_only": true,
+  "files": {
+    "README.md": {
+      "bytes": 8141,
+      "sha256": "3b3c4b1264a47f4bdff6abfdac87119ccb7aac630553af2130656a5c007fb688"
+    },
+    "accounting.tsv": {
+      "bytes": 5635,
+      "sha256": "49bd2c3c7926454939772c3372820d6818e944dd48c4fdba57cd7e2c9db934bf"
+    },
+    "check_distance22.py": {
+      "bytes": 5424,
+      "sha256": "90db4016cdfced91389a7f454226a923f0c0908e7042ab12735d72e2d80c7bd6"
+    },
+    "effects.tsv": {
+      "bytes": 17818,
+      "sha256": "b959863b50c5b744515822230f6ac109d6b9e460cd58ba67a04c6c4ab51b9a9f"
+    },
+    "omissions.tsv": {
+      "bytes": 2239,
+      "sha256": "d5bb6609ee01218df28678b29f2f278745870fb67d681c0c0075470ff5ca0013"
+    },
+    "omissions22.py": {
+      "bytes": 3409,
+      "sha256": "bb2a5c9c767420daaa0507de35f9dcb8a3ef72a88942d28bd08e7d2bff439d2a"
+    },
+    "receipt.json": {
+      "bytes": 1167,
+      "sha256": "e0ece3dee81d4232ad5a8dad8d9827c976aa9c89d9649c848ee7040f8c87dc6d"
+    },
+    "receptor_distance22.py": {
+      "bytes": 14087,
+      "sha256": "20c1b3f2a8d5af83f68094ca2a090199ef632cf5087e0de63f996662c4ed2681"
+    },
+    "scores.tsv": {
+      "bytes": 3702,
+      "sha256": "a3026b327c58e83eba6ef062bff42d734b8080d7efe6ade1e9218cb44cbb67d8"
+    }
+  },
+  "retrospective": true
+}

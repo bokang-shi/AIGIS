@@ -1,0 +1,19 @@
+{
+  "cluster": "058c8a847298cbf82054d90c16d943e4a0a150c5101d7ea1d2b696f7d8994dc6",
+  "conditional": "9ad4957ef603f0ca58ac588e711cd87d6ab1bebcf4e62ca3cba3de993ba2cade",
+  "locks": {
+    "C": "1fb94d2fb9d5e77ea548bfa8802741aec5cbb5bee5d8b95006e8cfa7934381ee",
+    "D": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7",
+    "E": "54a4e61b3f9455eabcc8e5931e9d6948a956d161438818405cf36debedf91efc",
+    "F": "49f6de64f27a5aa8d62c9e6bb4ba9d3466b6ec9a520548f6b9c40ea4209bef92",
+    "G": "39c4db23a0d5d38e753e4b9f274ec8c79fb14c4f8b973d798aba1925d9a1a9b6",
+    "H": "5f90f511988ed6526fa2c9b81b4fbeb87511baf7ec0b14315229ac6b44c8ecca",
+    "I": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800"
+  },
+  "outputs": {
+    "paired.tsv": "68a092efa50171158914cf7b72ae481d31f5d012fa58d489dd620addd0f2ca81"
+  },
+  "policy": "Validation MCC, paired cluster influence. Macro contrasts use unit means and opposing-axis influence.",
+  "reader": "40b0d43dd2306029f15f5eec74784543031eff6b114fdd8fee89351bea9adad9",
+  "status": "Exploratory matched contrasts. No postselection correction or retraining variance. Pooled metrics and conditional comparisons use different denominators."
+}

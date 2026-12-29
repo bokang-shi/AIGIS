@@ -1,0 +1,2113 @@
+{
+  "assembly_decision_sha256": "17327c510544d49cb2bcc0c31dd8827b0b70b25c42db78e31993a09e7097bf8f",
+  "backend": {
+    "cuda": "12.8",
+    "first": "NVIDIA L40S",
+    "numpy": "2.4.6",
+    "second": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "torch": "2.9.1+cu128"
+  },
+  "definitions": {
+    "different": "changed E candidate membership",
+    "leader": "rank 1 differs",
+    "orders": "any rank differs, including membership differences",
+    "same": "unchanged candidate membership after E",
+    "sets": "membership differs, including leader where applicable",
+    "slots": "positions with unequal target IDs"
+  },
+  "encoder_timing": {
+    "blocks": 29,
+    "estimator": "one pass per selected block and platform",
+    "linux": {
+      "median_160_seconds": 217.94740000000002,
+      "peak_bytes": 4350309888,
+      "processes": 7,
+      "rows_per_second": 0.7270171427943735,
+      "seconds": 6299.7139
+    },
+    "peak_unit": "allocated CUDA tensor bytes",
+    "queries": 4580,
+    "role": 2,
+    "seconds_unit": "paired generation calls only",
+    "windows": {
+      "median_160_seconds": 156.711,
+      "peak_bytes": 4350309888,
+      "processes": 26,
+      "rows_per_second": 1.0143297329057201,
+      "seconds": 4515.297
+    }
+  },
+  "labels": false,
+  "parent_sha256": "142212469b81c66450c6b0179aad5c1a376f7932a7086eb17cb4c2f5f0274686",
+  "perturbation": {
+    "labels": false,
+    "neighbour_audit": {
+      "all": {
+        "adaptive": {
+          "leaders": 1,
+          "orders": 340,
+          "sets": 124,
+          "slots": 970
+        },
+        "n": 4420,
+        "specialist": {
+          "leaders": 1,
+          "orders": 340,
+          "sets": 125,
+          "slots": 970
+        }
+      },
+      "basis": "07bf00761180542382684149b10e741f7e819354b9a7014b9f57af3782ce1a9c",
+      "block": {
+        "anchors": 160,
+        "both": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 227,
+            "sets": 82,
+            "slots": 632
+          },
+          "n": 1333,
+          "specialist": {
+            "leaders": 0,
+            "orders": 227,
+            "sets": 83,
+            "slots": 632
+          }
+        },
+        "neither": {
+          "adaptive": {
+            "leaders": 1,
+            "orders": 50,
+            "sets": 21,
+            "slots": 156
+          },
+          "n": 1881,
+          "specialist": {
+            "leaders": 1,
+            "orders": 50,
+            "sets": 21,
+            "slots": 156
+          }
+        },
+        "only12": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 10,
+            "sets": 4,
+            "slots": 24
+          },
+          "n": 128,
+          "specialist": {
+            "leaders": 0,
+            "orders": 10,
+            "sets": 4,
+            "slots": 24
+          }
+        },
+        "only22": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 53,
+            "sets": 17,
+            "slots": 158
+          },
+          "n": 1078,
+          "specialist": {
+            "leaders": 0,
+            "orders": 53,
+            "sets": 17,
+            "slots": 158
+          }
+        }
+      },
+      "changed_offers": {
+        "anchors": 147,
+        "both": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 227,
+            "sets": 82,
+            "slots": 632
+          },
+          "n": 1252,
+          "specialist": {
+            "leaders": 0,
+            "orders": 227,
+            "sets": 83,
+            "slots": 632
+          }
+        },
+        "neither": {
+          "adaptive": {
+            "leaders": 1,
+            "orders": 53,
+            "sets": 21,
+            "slots": 163
+          },
+          "n": 2010,
+          "specialist": {
+            "leaders": 1,
+            "orders": 53,
+            "sets": 21,
+            "slots": 163
+          }
+        },
+        "only12": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 10,
+            "sets": 4,
+            "slots": 24
+          },
+          "n": 126,
+          "specialist": {
+            "leaders": 0,
+            "orders": 10,
+            "sets": 4,
+            "slots": 24
+          }
+        },
+        "only22": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 50,
+            "sets": 17,
+            "slots": 151
+          },
+          "n": 1032,
+          "specialist": {
+            "leaders": 0,
+            "orders": 50,
+            "sets": 17,
+            "slots": 151
+          }
+        }
+      },
+      "changed_selected": {
+        "anchors": 82,
+        "both": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 181,
+            "sets": 66,
+            "slots": 503
+          },
+          "n": 737,
+          "specialist": {
+            "leaders": 0,
+            "orders": 181,
+            "sets": 67,
+            "slots": 503
+          }
+        },
+        "neither": {
+          "adaptive": {
+            "leaders": 1,
+            "orders": 93,
+            "sets": 34,
+            "slots": 293
+          },
+          "n": 2901,
+          "specialist": {
+            "leaders": 1,
+            "orders": 93,
+            "sets": 34,
+            "slots": 293
+          }
+        },
+        "only12": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 11,
+            "sets": 4,
+            "slots": 24
+          },
+          "n": 102,
+          "specialist": {
+            "leaders": 0,
+            "orders": 11,
+            "sets": 4,
+            "slots": 24
+          }
+        },
+        "only22": {
+          "adaptive": {
+            "leaders": 0,
+            "orders": 55,
+            "sets": 20,
+            "slots": 150
+          },
+          "n": 680,
+          "specialist": {
+            "leaders": 0,
+            "orders": 55,
+            "sets": 20,
+            "slots": 150
+          }
+        }
+      },
+      "classification": "Index proximity on fixed signed challenge graphs, descriptive only. Not an attribution of causal graph edges.",
+      "labels": false,
+      "role": 3,
+      "script": "54f3dd0f4bf98774e7b1133503658a33b238e6442a5236f32db4d3b7e1fb1d44"
+    },
+    "omitted_role": 3,
+    "order_counts": {
+      "adaptive": {
+        "exposed": {
+          "leaders": 0,
+          "members": 35,
+          "n": 160,
+          "orders": 49,
+          "sets": 29,
+          "slots": 128
+        },
+        "surrounding": {
+          "leaders": 1,
+          "members": 130,
+          "n": 4420,
+          "orders": 340,
+          "sets": 124,
+          "slots": 970
+        }
+      },
+      "adaptive_atom__W_complete__companions": {
+        "exposed": {
+          "leaders": 0,
+          "members": 36,
+          "n": 160,
+          "orders": 49,
+          "sets": 30,
+          "slots": 129
+        },
+        "surrounding": {
+          "leaders": 1,
+          "members": 131,
+          "n": 4420,
+          "orders": 340,
+          "sets": 125,
+          "slots": 970
+        }
+      },
+      "admitted": {
+        "exposed": {
+          "leaders": 4,
+          "members": 55,
+          "n": 160,
+          "orders": 89,
+          "sets": 44,
+          "slots": 318
+        },
+        "surrounding": {
+          "leaders": 0,
+          "members": 0,
+          "n": 4420,
+          "orders": 0,
+          "sets": 0,
+          "slots": 0
+        }
+      },
+      "initial": {
+        "exposed": {
+          "leaders": 4,
+          "members": 51,
+          "n": 160,
+          "orders": 89,
+          "sets": 42,
+          "slots": 316
+        },
+        "surrounding": {
+          "leaders": 0,
+          "members": 0,
+          "n": 4420,
+          "orders": 0,
+          "sets": 0,
+          "slots": 0
+        }
+      },
+      "native": {
+        "exposed": {
+          "leaders": 4,
+          "members": 62,
+          "n": 160,
+          "orders": 90,
+          "sets": 49,
+          "slots": 319
+        },
+        "surrounding": {
+          "leaders": 0,
+          "members": 0,
+          "n": 4420,
+          "orders": 0,
+          "sets": 0,
+          "slots": 0
+        }
+      },
+      "related": {
+        "exposed": {
+          "leaders": 4,
+          "members": 77,
+          "n": 160,
+          "orders": 82,
+          "sets": 52,
+          "slots": 286
+        },
+        "surrounding": {
+          "leaders": 0,
+          "members": 0,
+          "n": 4420,
+          "orders": 0,
+          "sets": 0,
+          "slots": 0
+        }
+      },
+      "related__W_complete__companions": {
+        "exposed": {
+          "leaders": 4,
+          "members": 78,
+          "n": 160,
+          "orders": 82,
+          "sets": 52,
+          "slots": 287
+        },
+        "surrounding": {
+          "leaders": 0,
+          "members": 0,
+          "n": 4420,
+          "orders": 0,
+          "sets": 0,
+          "slots": 0
+        }
+      }
+    },
+    "replaced_block": 13,
+    "resident_replay_match": true,
+    "rows": 4580,
+    "sha256": {
+      "alternative": "0dc3974898772279d962711c77796fe552848bbcae469e6569b326f8cbc1302a",
+      "first_block": "8da3fbe7f41f819d962a3679ec28058ee0cc171e8310b8c4b0d1d5791f56da52",
+      "paired": "07bf00761180542382684149b10e741f7e819354b9a7014b9f57af3782ce1a9c",
+      "plan": "3d8d16f68840afb25934b2ca4a0d428c77d63a571e9f378b6a85e1e961bf6e33",
+      "reader": "c3b17be20e6297690eb5a7c2753eb897da5c4ec60b6653a8a217adc2401a2b4b",
+      "reference": "006627fac105560b8723b01990efd91f7eba171d147a83b3743d77d344789047"
+    }
+  },
+  "primary": false,
+  "schema": "technical-h-platform-pairs-v1",
+  "scope": "paired host results on available omitted-role blocks only",
+  "scope_note": "The labels field applies to source order comparisons only. whole_role.assessment uses development labels after issue.",
+  "screen": {
+    "aggregate": {
+      "blocks": 61,
+      "changed_preliminary_sets": 3258,
+      "maximum_absolute_input_difference": {
+        "molecular_graph": 4.172325134277344e-07,
+        "molecular_text": 2.86102294921875e-06
+      },
+      "n": 9640,
+      "order_counts": {
+        "broad": {
+          "different": {
+            "leader": 159,
+            "n": 3258,
+            "orders": 2268,
+            "sets": 722,
+            "slots": 7030
+          },
+          "same": {
+            "leader": 19,
+            "n": 6382,
+            "orders": 2574,
+            "sets": 702,
+            "slots": 6591
+          },
+          "total": {
+            "leader": 178,
+            "n": 9640,
+            "orders": 4842,
+            "sets": 1424,
+            "slots": 13621
+          }
+        },
+        "general": {
+          "different": {
+            "leader": 25,
+            "n": 3258,
+            "orders": 569,
+            "sets": 179,
+            "slots": 1272
+          },
+          "same": {
+            "leader": 5,
+            "n": 6382,
+            "orders": 661,
+            "sets": 173,
+            "slots": 1383
+          },
+          "total": {
+            "leader": 30,
+            "n": 9640,
+            "orders": 1230,
+            "sets": 352,
+            "slots": 2655
+          }
+        }
+      },
+      "proposal_pairs": {
+        "linux_only": 3700,
+        "shared": 852778,
+        "windows_only": 3653
+      }
+    },
+    "by_role": {
+      "1": {
+        "blocks": 3,
+        "changed_preliminary_sets": 171,
+        "maximum_absolute_input_difference": {
+          "molecular_graph": 2.980232238769531e-07,
+          "molecular_text": 1.430511474609375e-06
+        },
+        "n": 480,
+        "order_counts": {
+          "broad": {
+            "different": {
+              "leader": 3,
+              "n": 171,
+              "orders": 110,
+              "sets": 40,
+              "slots": 340
+            },
+            "same": {
+              "leader": 1,
+              "n": 309,
+              "orders": 125,
+              "sets": 27,
+              "slots": 323
+            },
+            "total": {
+              "leader": 4,
+              "n": 480,
+              "orders": 235,
+              "sets": 67,
+              "slots": 663
+            }
+          },
+          "general": {
+            "different": {
+              "leader": 1,
+              "n": 171,
+              "orders": 20,
+              "sets": 8,
+              "slots": 41
+            },
+            "same": {
+              "leader": 1,
+              "n": 309,
+              "orders": 45,
+              "sets": 15,
+              "slots": 101
+            },
+            "total": {
+              "leader": 2,
+              "n": 480,
+              "orders": 65,
+              "sets": 23,
+              "slots": 142
+            }
+          }
+        },
+        "proposal_pairs": {
+          "linux_only": 178,
+          "shared": 42232,
+          "windows_only": 178
+        }
+      },
+      "2": {
+        "blocks": 29,
+        "changed_preliminary_sets": 1523,
+        "maximum_absolute_input_difference": {
+          "molecular_graph": 4.172325134277344e-07,
+          "molecular_text": 2.86102294921875e-06
+        },
+        "n": 4580,
+        "order_counts": {
+          "broad": {
+            "different": {
+              "leader": 68,
+              "n": 1523,
+              "orders": 1058,
+              "sets": 340,
+              "slots": 3189
+            },
+            "same": {
+              "leader": 3,
+              "n": 3057,
+              "orders": 1244,
+              "sets": 333,
+              "slots": 3194
+            },
+            "total": {
+              "leader": 71,
+              "n": 4580,
+              "orders": 2302,
+              "sets": 673,
+              "slots": 6383
+            }
+          },
+          "general": {
+            "different": {
+              "leader": 14,
+              "n": 1523,
+              "orders": 237,
+              "sets": 73,
+              "slots": 531
+            },
+            "same": {
+              "leader": 1,
+              "n": 3057,
+              "orders": 292,
+              "sets": 75,
+              "slots": 601
+            },
+            "total": {
+              "leader": 15,
+              "n": 4580,
+              "orders": 529,
+              "sets": 148,
+              "slots": 1132
+            }
+          }
+        },
+        "proposal_pairs": {
+          "linux_only": 1727,
+          "shared": 406587,
+          "windows_only": 1682
+        }
+      },
+      "3": {
+        "blocks": 29,
+        "changed_preliminary_sets": 1564,
+        "maximum_absolute_input_difference": {
+          "molecular_graph": 4.023313522338867e-07,
+          "molecular_text": 2.384185791015625e-06
+        },
+        "n": 4580,
+        "order_counts": {
+          "broad": {
+            "different": {
+              "leader": 88,
+              "n": 1564,
+              "orders": 1100,
+              "sets": 342,
+              "slots": 3501
+            },
+            "same": {
+              "leader": 15,
+              "n": 3016,
+              "orders": 1205,
+              "sets": 342,
+              "slots": 3074
+            },
+            "total": {
+              "leader": 103,
+              "n": 4580,
+              "orders": 2305,
+              "sets": 684,
+              "slots": 6575
+            }
+          },
+          "general": {
+            "different": {
+              "leader": 10,
+              "n": 1564,
+              "orders": 312,
+              "sets": 98,
+              "slots": 700
+            },
+            "same": {
+              "leader": 3,
+              "n": 3016,
+              "orders": 324,
+              "sets": 83,
+              "slots": 681
+            },
+            "total": {
+              "leader": 13,
+              "n": 4580,
+              "orders": 636,
+              "sets": 181,
+              "slots": 1381
+            }
+          }
+        },
+        "proposal_pairs": {
+          "linux_only": 1795,
+          "shared": 403959,
+          "windows_only": 1793
+        }
+      }
+    },
+    "included": {
+      "1": [
+        0,
+        1,
+        2
+      ],
+      "2": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "3": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    "sha256": {
+      "report": "a292e2639fd6284da38bf915db6354681ba892c7968eaa4535db4be6c5ea6b54",
+      "request": "19c4277a1dc3db48d3e92a46c0f379bd045a588fc9ef2dcf4760c99be26f2c35",
+      "script": "cbb6cbadfae0a7064eccc35bcd4f857e69e6242e21fa68e1cfc0a755a0094fa3"
+    },
+    "uncounted_duplicate_runs": 0
+  },
+  "through_acquisition": {
+    "aggregate": {
+      "blocks": 29,
+      "changed_preliminary_sets": 1523,
+      "maximum_absolute_input_difference": {
+        "molecular_graph": 4.172325134277344e-07,
+        "molecular_text": 2.86102294921875e-06
+      },
+      "n": 4580,
+      "order_counts": {
+        "broad": {
+          "different": {
+            "leader": 68,
+            "n": 1523,
+            "orders": 1058,
+            "sets": 340,
+            "slots": 3189
+          },
+          "same": {
+            "leader": 3,
+            "n": 3057,
+            "orders": 1244,
+            "sets": 333,
+            "slots": 3194
+          },
+          "total": {
+            "leader": 71,
+            "n": 4580,
+            "orders": 2302,
+            "sets": 673,
+            "slots": 6383
+          }
+        },
+        "general": {
+          "different": {
+            "leader": 14,
+            "n": 1523,
+            "orders": 237,
+            "sets": 73,
+            "slots": 531
+          },
+          "same": {
+            "leader": 1,
+            "n": 3057,
+            "orders": 292,
+            "sets": 75,
+            "slots": 601
+          },
+          "total": {
+            "leader": 15,
+            "n": 4580,
+            "orders": 529,
+            "sets": 148,
+            "slots": 1132
+          }
+        },
+        "native72": {
+          "different": {
+            "leader": 37,
+            "n": 1523,
+            "orders": 1519,
+            "sets": 1243,
+            "slots": 35575
+          },
+          "same": {
+            "leader": 14,
+            "n": 3057,
+            "orders": 2511,
+            "sets": 1152,
+            "slots": 35012
+          },
+          "total": {
+            "leader": 51,
+            "n": 4580,
+            "orders": 4030,
+            "sets": 2395,
+            "slots": 70587
+          }
+        },
+        "registered_dominance": {
+          "different": {
+            "leader": 48,
+            "n": 1523,
+            "orders": 1039,
+            "sets": 589,
+            "slots": 4084
+          },
+          "same": {
+            "leader": 46,
+            "n": 3057,
+            "orders": 1279,
+            "sets": 644,
+            "slots": 4503
+          },
+          "total": {
+            "leader": 94,
+            "n": 4580,
+            "orders": 2318,
+            "sets": 1233,
+            "slots": 8587
+          }
+        },
+        "registered_dominance_admitted": {
+          "different": {
+            "leader": 48,
+            "n": 1523,
+            "orders": 1066,
+            "sets": 648,
+            "slots": 4171
+          },
+          "same": {
+            "leader": 46,
+            "n": 3057,
+            "orders": 1316,
+            "sets": 702,
+            "slots": 4600
+          },
+          "total": {
+            "leader": 94,
+            "n": 4580,
+            "orders": 2382,
+            "sets": 1350,
+            "slots": 8771
+          }
+        },
+        "registered_dominance_native": {
+          "different": {
+            "leader": 48,
+            "n": 1523,
+            "orders": 1073,
+            "sets": 689,
+            "slots": 4194
+          },
+          "same": {
+            "leader": 46,
+            "n": 3057,
+            "orders": 1353,
+            "sets": 772,
+            "slots": 4637
+          },
+          "total": {
+            "leader": 94,
+            "n": 4580,
+            "orders": 2426,
+            "sets": 1461,
+            "slots": 8831
+          }
+        }
+      },
+      "proposal_pairs": {
+        "linux_only": 1727,
+        "shared": 406587,
+        "windows_only": 1682
+      }
+    },
+    "by_role": {
+      "2": {
+        "blocks": 29,
+        "changed_preliminary_sets": 1523,
+        "maximum_absolute_input_difference": {
+          "molecular_graph": 4.172325134277344e-07,
+          "molecular_text": 2.86102294921875e-06
+        },
+        "n": 4580,
+        "order_counts": {
+          "broad": {
+            "different": {
+              "leader": 68,
+              "n": 1523,
+              "orders": 1058,
+              "sets": 340,
+              "slots": 3189
+            },
+            "same": {
+              "leader": 3,
+              "n": 3057,
+              "orders": 1244,
+              "sets": 333,
+              "slots": 3194
+            },
+            "total": {
+              "leader": 71,
+              "n": 4580,
+              "orders": 2302,
+              "sets": 673,
+              "slots": 6383
+            }
+          },
+          "general": {
+            "different": {
+              "leader": 14,
+              "n": 1523,
+              "orders": 237,
+              "sets": 73,
+              "slots": 531
+            },
+            "same": {
+              "leader": 1,
+              "n": 3057,
+              "orders": 292,
+              "sets": 75,
+              "slots": 601
+            },
+            "total": {
+              "leader": 15,
+              "n": 4580,
+              "orders": 529,
+              "sets": 148,
+              "slots": 1132
+            }
+          },
+          "native72": {
+            "different": {
+              "leader": 37,
+              "n": 1523,
+              "orders": 1519,
+              "sets": 1243,
+              "slots": 35575
+            },
+            "same": {
+              "leader": 14,
+              "n": 3057,
+              "orders": 2511,
+              "sets": 1152,
+              "slots": 35012
+            },
+            "total": {
+              "leader": 51,
+              "n": 4580,
+              "orders": 4030,
+              "sets": 2395,
+              "slots": 70587
+            }
+          },
+          "registered_dominance": {
+            "different": {
+              "leader": 48,
+              "n": 1523,
+              "orders": 1039,
+              "sets": 589,
+              "slots": 4084
+            },
+            "same": {
+              "leader": 46,
+              "n": 3057,
+              "orders": 1279,
+              "sets": 644,
+              "slots": 4503
+            },
+            "total": {
+              "leader": 94,
+              "n": 4580,
+              "orders": 2318,
+              "sets": 1233,
+              "slots": 8587
+            }
+          },
+          "registered_dominance_admitted": {
+            "different": {
+              "leader": 48,
+              "n": 1523,
+              "orders": 1066,
+              "sets": 648,
+              "slots": 4171
+            },
+            "same": {
+              "leader": 46,
+              "n": 3057,
+              "orders": 1316,
+              "sets": 702,
+              "slots": 4600
+            },
+            "total": {
+              "leader": 94,
+              "n": 4580,
+              "orders": 2382,
+              "sets": 1350,
+              "slots": 8771
+            }
+          },
+          "registered_dominance_native": {
+            "different": {
+              "leader": 48,
+              "n": 1523,
+              "orders": 1073,
+              "sets": 689,
+              "slots": 4194
+            },
+            "same": {
+              "leader": 46,
+              "n": 3057,
+              "orders": 1353,
+              "sets": 772,
+              "slots": 4637
+            },
+            "total": {
+              "leader": 94,
+              "n": 4580,
+              "orders": 2426,
+              "sets": 1461,
+              "slots": 8831
+            }
+          }
+        },
+        "proposal_pairs": {
+          "linux_only": 1727,
+          "shared": 406587,
+          "windows_only": 1682
+        }
+      }
+    },
+    "included": {
+      "2": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    "sha256": {
+      "report": "0b6b3a21ca6cb48c492ecf776aec5609156bb6bcccf3f6c87ac3b3b50110e6d5",
+      "request": "3af3c091d9ed2c74c8fa6c86381cac3560194b475e6af7b98c1bee2d01ded801",
+      "script": "d4c8bd5d7cd9fb7b5f3a5461f44d03db128719cfae9e037b3df66451cf77cb03"
+    },
+    "uncounted_duplicate_runs": 0
+  },
+  "verifier": "b547bed44ac783b0536ac64905fc12c684e464208fff6e87b55ff2473a1dc87c",
+  "whole_role": {
+    "aligned": {
+      "audit": "Linux",
+      "caution": "Same members allow scores to differ. Equal Independent orders do not isolate a causal effect of changing peers.",
+      "labels": false,
+      "matched": {
+        "heads": {
+          "affected_fields": 0,
+          "affected_pairs": 0,
+          "affected_queries": 0,
+          "affected_with_same_order": 0,
+          "max_absolute": 0.0,
+          "total_fields": 2579320
+        },
+        "profiles": {
+          "affected_fields": 0,
+          "affected_pairs": 0,
+          "affected_queries": 0,
+          "affected_with_same_order": 0,
+          "max_absolute": 0.0,
+          "total_fields": 2256905
+        },
+        "utility": {
+          "affected_fields": 322315,
+          "affected_pairs": 322315,
+          "affected_queries": 4580,
+          "affected_with_same_order": 550,
+          "max_absolute": 4.974655628204346,
+          "total_fields": 322415
+        }
+      },
+      "operator": "b4e2979aaac224a293449381e82b6ff2ad0198aa28279585c8b59fcd7e384b19",
+      "orders": {
+        "all": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 43,
+            "n": 4580,
+            "orders": 3200,
+            "replaced": 2153,
+            "same_set_order": 1332,
+            "sets": 1868,
+            "slots": 10931
+          },
+          "admitted": {
+            "leader": 94,
+            "n": 4580,
+            "orders": 2382,
+            "replaced": 1605,
+            "same_set_order": 1032,
+            "sets": 1350,
+            "slots": 8771
+          },
+          "initial": {
+            "leader": 94,
+            "n": 4580,
+            "orders": 2318,
+            "replaced": 1423,
+            "same_set_order": 1085,
+            "sets": 1233,
+            "slots": 8587
+          },
+          "related__W_complete__companions": {
+            "leader": 82,
+            "n": 4580,
+            "orders": 2366,
+            "replaced": 2128,
+            "same_set_order": 824,
+            "sets": 1542,
+            "slots": 8780
+          }
+        },
+        "changed_72_members": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 24,
+            "n": 2395,
+            "orders": 1806,
+            "replaced": 1302,
+            "same_set_order": 695,
+            "sets": 1111,
+            "slots": 6296
+          },
+          "admitted": {
+            "leader": 63,
+            "n": 2395,
+            "orders": 1673,
+            "replaced": 1228,
+            "same_set_order": 665,
+            "sets": 1008,
+            "slots": 6338
+          },
+          "initial": {
+            "leader": 63,
+            "n": 2395,
+            "orders": 1630,
+            "replaced": 1091,
+            "same_set_order": 711,
+            "sets": 919,
+            "slots": 6203
+          },
+          "related__W_complete__companions": {
+            "leader": 58,
+            "n": 2395,
+            "orders": 1658,
+            "replaced": 1587,
+            "same_set_order": 531,
+            "sets": 1127,
+            "slots": 6291
+          }
+        },
+        "changed_independent": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 27,
+            "n": 2366,
+            "orders": 1905,
+            "replaced": 1453,
+            "same_set_order": 686,
+            "sets": 1219,
+            "slots": 6802
+          },
+          "admitted": {
+            "leader": 90,
+            "n": 2366,
+            "orders": 2073,
+            "replaced": 1529,
+            "same_set_order": 796,
+            "sets": 1277,
+            "slots": 8098
+          },
+          "initial": {
+            "leader": 90,
+            "n": 2366,
+            "orders": 2049,
+            "replaced": 1408,
+            "same_set_order": 831,
+            "sets": 1218,
+            "slots": 7970
+          },
+          "related__W_complete__companions": {
+            "leader": 82,
+            "n": 2366,
+            "orders": 2366,
+            "replaced": 2128,
+            "same_set_order": 824,
+            "sets": 1542,
+            "slots": 8780
+          }
+        },
+        "reordered_72_only": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 12,
+            "n": 1635,
+            "orders": 1107,
+            "replaced": 684,
+            "same_set_order": 500,
+            "sets": 607,
+            "slots": 3693
+          },
+          "admitted": {
+            "leader": 28,
+            "n": 1635,
+            "orders": 670,
+            "replaced": 360,
+            "same_set_order": 343,
+            "sets": 327,
+            "slots": 2298
+          },
+          "initial": {
+            "leader": 28,
+            "n": 1635,
+            "orders": 649,
+            "replaced": 317,
+            "same_set_order": 350,
+            "sets": 299,
+            "slots": 2250
+          },
+          "related__W_complete__companions": {
+            "leader": 22,
+            "n": 1635,
+            "orders": 669,
+            "replaced": 513,
+            "same_set_order": 274,
+            "sets": 395,
+            "slots": 2348
+          }
+        },
+        "same_72_order": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 7,
+            "n": 550,
+            "orders": 287,
+            "replaced": 167,
+            "same_set_order": 137,
+            "sets": 150,
+            "slots": 942
+          },
+          "admitted": {
+            "leader": 3,
+            "n": 550,
+            "orders": 39,
+            "replaced": 17,
+            "same_set_order": 24,
+            "sets": 15,
+            "slots": 135
+          },
+          "initial": {
+            "leader": 3,
+            "n": 550,
+            "orders": 39,
+            "replaced": 15,
+            "same_set_order": 24,
+            "sets": 15,
+            "slots": 134
+          },
+          "related__W_complete__companions": {
+            "leader": 2,
+            "n": 550,
+            "orders": 39,
+            "replaced": 28,
+            "same_set_order": 19,
+            "sets": 20,
+            "slots": 141
+          }
+        },
+        "same_admitted": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 15,
+            "n": 2198,
+            "orders": 1274,
+            "replaced": 706,
+            "same_set_order": 626,
+            "sets": 648,
+            "slots": 4030
+          },
+          "admitted": {
+            "leader": 0,
+            "n": 2198,
+            "orders": 0,
+            "replaced": 0,
+            "same_set_order": 0,
+            "sets": 0,
+            "slots": 0
+          },
+          "initial": {
+            "leader": 0,
+            "n": 2198,
+            "orders": 1,
+            "replaced": 0,
+            "same_set_order": 1,
+            "sets": 0,
+            "slots": 2
+          },
+          "related__W_complete__companions": {
+            "leader": 2,
+            "n": 2198,
+            "orders": 293,
+            "replaced": 98,
+            "same_set_order": 207,
+            "sets": 86,
+            "slots": 643
+          }
+        },
+        "same_independent": {
+          "adaptive_atom__W_complete__companions": {
+            "leader": 16,
+            "n": 2214,
+            "orders": 1295,
+            "replaced": 700,
+            "same_set_order": 646,
+            "sets": 649,
+            "slots": 4129
+          },
+          "admitted": {
+            "leader": 4,
+            "n": 2214,
+            "orders": 309,
+            "replaced": 76,
+            "same_set_order": 236,
+            "sets": 73,
+            "slots": 673
+          },
+          "initial": {
+            "leader": 4,
+            "n": 2214,
+            "orders": 269,
+            "replaced": 15,
+            "same_set_order": 254,
+            "sets": 15,
+            "slots": 617
+          },
+          "related__W_complete__companions": {
+            "leader": 0,
+            "n": 2214,
+            "orders": 0,
+            "replaced": 0,
+            "same_set_order": 0,
+            "sets": 0,
+            "slots": 0
+          }
+        }
+      },
+      "primary": "Windows",
+      "receipt": "920a0d719b257c312f89eb92f2a4ca9e83acbc607f2d5c2ada39fbd93720cdb9",
+      "same_peer_fields": [
+        "atom",
+        "enabled",
+        "owners",
+        "peers",
+        "q",
+        "region",
+        "representatives",
+        "similarity"
+      ],
+      "schema": "aligned-role2-candidates-v1",
+      "total_queries": 4580,
+      "unique_pairs": {
+        "both": 322415,
+        "linux": 325956,
+        "windows": 325944
+      }
+    },
+    "aligned_sha256": "ebe10071f853426cc4be566dce0c0d1f8cc8f09bdeae08d9cbc1de75d7f4986c",
+    "assessment": {
+      "comparison": "Linux minus Windows",
+      "counts": {
+        "all_roles": false,
+        "assay_active": 4569,
+        "assay_weak": 3049,
+        "blocked_original_count": 1,
+        "distinct_groups": 330,
+        "eligible_master": 18323,
+        "mixed": 1546,
+        "positive": 3570,
+        "query_count": 4580,
+        "roles": [
+          2
+        ]
+      },
+      "inference": "Chemical groups from the frozen register are the clusters. Intervals are nominal paired sandwich estimates using G/(G-1) and 1.96 times the standard error. Counts scale per-query contrasts by the observed number of eligible queries.",
+      "linux_summary": "bda81ae8b28787c1e0868a573280ad8bde0982d6fda5c56992ee7ddfe6e16135",
+      "order_check": "90401c4185759893276af79d27c9aafeff7be4f3428cb32bbbebd43f52060eb4",
+      "primary": "windows",
+      "result": {
+        "average": {
+          "linux": {
+            "active1": 2957,
+            "active10": 4175,
+            "covered": 3383,
+            "groups": 330,
+            "hit1": 0.8282913165266107,
+            "map10": 0.84950158396692,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8779630998583133,
+            "recall": 0.9324029611844739,
+            "weak1": 504,
+            "weak10": 1934
+          },
+          "paired": {
+            "active1": {
+              "delta": -3.0,
+              "groups": 330,
+              "lower": -13.936157576489023,
+              "n": 4580,
+              "negative": 2,
+              "positive": 2,
+              "upper": 7.936157576489025
+            },
+            "active10": {
+              "delta": 6.0,
+              "groups": 330,
+              "lower": -3.5690238956856484,
+              "n": 4580,
+              "negative": 2,
+              "positive": 5,
+              "upper": 15.56902389568565
+            },
+            "hit1": {
+              "delta": -0.0008403361344537816,
+              "groups": 258,
+              "lower": -0.003908602541568074,
+              "n": 3570,
+              "negative": 2,
+              "positive": 2,
+              "upper": 0.0022279302726605104
+            },
+            "map10": {
+              "delta": -0.000530777125665081,
+              "groups": 258,
+              "lower": -0.002258863600375506,
+              "n": 3570,
+              "negative": 22,
+              "positive": 13,
+              "upper": 0.001197309349045344
+            },
+            "preference": {
+              "delta": -4.620218074293105e-05,
+              "groups": 54,
+              "lower": -0.0009569492557024859,
+              "n": 1546,
+              "negative": 2,
+              "positive": 1,
+              "upper": 0.0008645448942166239
+            },
+            "recall": {
+              "delta": 0.0013698812858476722,
+              "groups": 258,
+              "lower": -0.0003700272968980233,
+              "n": 3570,
+              "negative": 2,
+              "positive": 5,
+              "upper": 0.0031097898685933678
+            },
+            "weak1": {
+              "delta": 1.0,
+              "groups": 330,
+              "lower": -0.9720009041019965,
+              "n": 4580,
+              "negative": 0,
+              "positive": 1,
+              "upper": 2.972000904101997
+            },
+            "weak10": {
+              "delta": 11.0,
+              "groups": 330,
+              "lower": -5.798975204195898,
+              "n": 4580,
+              "negative": 5,
+              "positive": 6,
+              "upper": 27.798975204195898
+            }
+          },
+          "windows": {
+            "active1": 2960,
+            "active10": 4169,
+            "covered": 3379,
+            "groups": 330,
+            "hit1": 0.8291316526610645,
+            "map10": 0.8500323610925853,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8780093020390562,
+            "recall": 0.9310330798986263,
+            "weak1": 503,
+            "weak10": 1923
+          }
+        },
+        "biological": {
+          "linux": {
+            "active1": 2957,
+            "active10": 4173,
+            "covered": 3383,
+            "groups": 330,
+            "hit1": 0.8282913165266107,
+            "map10": 0.8494393368458495,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8779630998583133,
+            "recall": 0.9321228491396559,
+            "weak1": 504,
+            "weak10": 1902
+          },
+          "paired": {
+            "active1": {
+              "delta": -3.0,
+              "groups": 330,
+              "lower": -13.936157576489023,
+              "n": 4580,
+              "negative": 2,
+              "positive": 2,
+              "upper": 7.936157576489025
+            },
+            "active10": {
+              "delta": 7.0,
+              "groups": 330,
+              "lower": -2.3769522906551264,
+              "n": 4580,
+              "negative": 1,
+              "positive": 5,
+              "upper": 16.376952290655126
+            },
+            "hit1": {
+              "delta": -0.0008403361344537816,
+              "groups": 258,
+              "lower": -0.003908602541568074,
+              "n": 3570,
+              "negative": 2,
+              "positive": 2,
+              "upper": 0.0022279302726605104
+            },
+            "map10": {
+              "delta": -0.0005134368562239712,
+              "groups": 258,
+              "lower": -0.0022407926337259434,
+              "n": 3570,
+              "negative": 21,
+              "positive": 14,
+              "upper": 0.0012139189212780007
+            },
+            "preference": {
+              "delta": 0.0,
+              "groups": 54,
+              "lower": -0.0009048790408840919,
+              "n": 1546,
+              "negative": 1,
+              "positive": 1,
+              "upper": 0.0009048790408840919
+            },
+            "recall": {
+              "delta": 0.0014098972922502334,
+              "groups": 258,
+              "lower": -0.0003301486518706529,
+              "n": 3570,
+              "negative": 1,
+              "positive": 5,
+              "upper": 0.0031499432363711194
+            },
+            "weak1": {
+              "delta": 1.0,
+              "groups": 330,
+              "lower": -0.9720009041019965,
+              "n": 4580,
+              "negative": 0,
+              "positive": 1,
+              "upper": 2.972000904101997
+            },
+            "weak10": {
+              "delta": 9.0,
+              "groups": 330,
+              "lower": -7.0105019672241635,
+              "n": 4580,
+              "negative": 5,
+              "positive": 6,
+              "upper": 25.01050196722416
+            }
+          },
+          "windows": {
+            "active1": 2960,
+            "active10": 4166,
+            "covered": 3379,
+            "groups": 330,
+            "hit1": 0.8291316526610645,
+            "map10": 0.8499527737020734,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8779630998583133,
+            "recall": 0.9307129518474057,
+            "weak1": 503,
+            "weak10": 1893
+          }
+        },
+        "community": {
+          "linux": {
+            "active1": 2957,
+            "active10": 4175,
+            "covered": 3383,
+            "groups": 330,
+            "hit1": 0.8282913165266107,
+            "map10": 0.84950158396692,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8779630998583133,
+            "recall": 0.9324029611844739,
+            "weak1": 504,
+            "weak10": 1934
+          },
+          "paired": {
+            "active1": {
+              "delta": -3.0,
+              "groups": 330,
+              "lower": -13.936157576489023,
+              "n": 4580,
+              "negative": 2,
+              "positive": 2,
+              "upper": 7.936157576489025
+            },
+            "active10": {
+              "delta": 6.0,
+              "groups": 330,
+              "lower": -3.5690238956856484,
+              "n": 4580,
+              "negative": 2,
+              "positive": 5,
+              "upper": 15.56902389568565
+            },
+            "hit1": {
+              "delta": -0.0008403361344537816,
+              "groups": 258,
+              "lower": -0.003908602541568074,
+              "n": 3570,
+              "negative": 2,
+              "positive": 2,
+              "upper": 0.0022279302726605104
+            },
+            "map10": {
+              "delta": -0.000530777125665081,
+              "groups": 258,
+              "lower": -0.002258863600375506,
+              "n": 3570,
+              "negative": 22,
+              "positive": 13,
+              "upper": 0.001197309349045344
+            },
+            "preference": {
+              "delta": -4.620218074293105e-05,
+              "groups": 54,
+              "lower": -0.0009569492557024859,
+              "n": 1546,
+              "negative": 2,
+              "positive": 1,
+              "upper": 0.0008645448942166239
+            },
+            "recall": {
+              "delta": 0.0013698812858476722,
+              "groups": 258,
+              "lower": -0.0003700272968980233,
+              "n": 3570,
+              "negative": 2,
+              "positive": 5,
+              "upper": 0.0031097898685933678
+            },
+            "weak1": {
+              "delta": 1.0,
+              "groups": 330,
+              "lower": -0.9720009041019965,
+              "n": 4580,
+              "negative": 0,
+              "positive": 1,
+              "upper": 2.972000904101997
+            },
+            "weak10": {
+              "delta": 11.0,
+              "groups": 330,
+              "lower": -5.2810044825753675,
+              "n": 4580,
+              "negative": 5,
+              "positive": 6,
+              "upper": 27.28100448257537
+            }
+          },
+          "windows": {
+            "active1": 2960,
+            "active10": 4169,
+            "covered": 3379,
+            "groups": 330,
+            "hit1": 0.8291316526610645,
+            "map10": 0.8500323610925853,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8780093020390562,
+            "recall": 0.9310330798986263,
+            "weak1": 503,
+            "weak10": 1923
+          }
+        },
+        "independent": {
+          "linux": {
+            "active1": 2669,
+            "active10": 3943,
+            "covered": 3260,
+            "groups": 330,
+            "hit1": 0.7476190476190476,
+            "map10": 0.7882158048404547,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8397415758023778,
+            "recall": 0.8955875683606777,
+            "weak1": 451,
+            "weak10": 1842
+          },
+          "paired": {
+            "active1": {
+              "delta": -2.0,
+              "groups": 330,
+              "lower": -10.601177030755919,
+              "n": 4580,
+              "negative": 4,
+              "positive": 5,
+              "upper": 6.601177030755917
+            },
+            "active10": {
+              "delta": 0.0,
+              "groups": 330,
+              "lower": -6.799949937237493,
+              "n": 4580,
+              "negative": 6,
+              "positive": 6,
+              "upper": 6.799949937237493
+            },
+            "hit1": {
+              "delta": -0.0005602240896358543,
+              "groups": 258,
+              "lower": -0.00295788875985857,
+              "n": 3570,
+              "negative": 4,
+              "positive": 5,
+              "upper": 0.0018374405805868614
+            },
+            "map10": {
+              "delta": -0.0008081547433788332,
+              "groups": 258,
+              "lower": -0.002296270514207194,
+              "n": 3570,
+              "negative": 26,
+              "positive": 26,
+              "upper": 0.0006799610274495278
+            },
+            "preference": {
+              "delta": -0.0014014661492022422,
+              "groups": 54,
+              "lower": -0.004391563694206921,
+              "n": 1546,
+              "negative": 2,
+              "positive": 3,
+              "upper": 0.001588631395802437
+            },
+            "recall": {
+              "delta": -9.337068160597583e-05,
+              "groups": 258,
+              "lower": -0.0015918224840099063,
+              "n": 3570,
+              "negative": 6,
+              "positive": 6,
+              "upper": 0.0014050811207979546
+            },
+            "weak1": {
+              "delta": 5.0,
+              "groups": 330,
+              "lower": 0.8861863870752424,
+              "n": 4580,
+              "negative": 0,
+              "positive": 5,
+              "upper": 9.113813612924757
+            },
+            "weak10": {
+              "delta": -7.0,
+              "groups": 330,
+              "lower": -17.182018760745954,
+              "n": 4580,
+              "negative": 9,
+              "positive": 6,
+              "upper": 3.1820187607459554
+            }
+          },
+          "windows": {
+            "active1": 2671,
+            "active10": 3943,
+            "covered": 3262,
+            "groups": 330,
+            "hit1": 0.7481792717086835,
+            "map10": 0.7890239595838336,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8411430419515801,
+            "recall": 0.8956809390422835,
+            "weak1": 446,
+            "weak10": 1849
+          }
+        },
+        "joint": {
+          "linux": {
+            "active1": 2957,
+            "active10": 4176,
+            "covered": 3383,
+            "groups": 330,
+            "hit1": 0.8282913165266107,
+            "map10": 0.8495189242363611,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8780093020390562,
+            "recall": 0.9324429771908764,
+            "weak1": 504,
+            "weak10": 1947
+          },
+          "paired": {
+            "active1": {
+              "delta": -3.0,
+              "groups": 330,
+              "lower": -13.936157576489023,
+              "n": 4580,
+              "negative": 2,
+              "positive": 2,
+              "upper": 7.936157576489025
+            },
+            "active10": {
+              "delta": 7.0,
+              "groups": 330,
+              "lower": -2.3769522906551264,
+              "n": 4580,
+              "negative": 1,
+              "positive": 5,
+              "upper": 16.376952290655126
+            },
+            "hit1": {
+              "delta": -0.0008403361344537816,
+              "groups": 258,
+              "lower": -0.003908602541568074,
+              "n": 3570,
+              "negative": 2,
+              "positive": 2,
+              "upper": 0.0022279302726605104
+            },
+            "map10": {
+              "delta": -0.0005134368562239712,
+              "groups": 258,
+              "lower": -0.0022407926337259434,
+              "n": 3570,
+              "negative": 21,
+              "positive": 14,
+              "upper": 0.0012139189212780007
+            },
+            "preference": {
+              "delta": 0.0,
+              "groups": 54,
+              "lower": -0.0009048790408840919,
+              "n": 1546,
+              "negative": 1,
+              "positive": 1,
+              "upper": 0.0009048790408840919
+            },
+            "recall": {
+              "delta": 0.0014098972922502334,
+              "groups": 258,
+              "lower": -0.0003301486518706529,
+              "n": 3570,
+              "negative": 1,
+              "positive": 5,
+              "upper": 0.0031499432363711194
+            },
+            "weak1": {
+              "delta": 1.0,
+              "groups": 330,
+              "lower": -0.9720009041019965,
+              "n": 4580,
+              "negative": 0,
+              "positive": 1,
+              "upper": 2.972000904101997
+            },
+            "weak10": {
+              "delta": 9.0,
+              "groups": 330,
+              "lower": -7.374723647275982,
+              "n": 4580,
+              "negative": 6,
+              "positive": 7,
+              "upper": 25.37472364727598
+            }
+          },
+          "windows": {
+            "active1": 2960,
+            "active10": 4169,
+            "covered": 3379,
+            "groups": 330,
+            "hit1": 0.8291316526610645,
+            "map10": 0.8500323610925853,
+            "mixed_n": 1546,
+            "n": 4580,
+            "positive_n": 3570,
+            "preference": 0.8780093020390562,
+            "recall": 0.9310330798986263,
+            "weak1": 503,
+            "weak10": 1938
+          }
+        }
+      },
+      "role": 2,
+      "schema": "paired-technical-h-development-v1",
+      "scope": "Development sensitivity only. No role is counted twice in the primary assessment.",
+      "sensitivity": "linux",
+      "windows_summary": "b64f372cdaf455ccf6730d4035ea5eb2343d411c62896a86986dca542a19f689"
+    },
+    "assessment_sha256": "df97bf91fd76c31fea855b48d1c55f5eca98964530c4f34e8788194f75338d1e",
+    "issue": {
+      "comparison": "Linux minus Windows",
+      "counts": {
+        "average": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3201,
+          "replaced": 2160,
+          "same_set_order": 1332,
+          "sets": 1869,
+          "slots": 10958
+        },
+        "biological": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3207,
+          "replaced": 2163,
+          "same_set_order": 1330,
+          "sets": 1877,
+          "slots": 10961
+        },
+        "community": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3201,
+          "replaced": 2164,
+          "same_set_order": 1330,
+          "sets": 1871,
+          "slots": 10958
+        },
+        "independent": {
+          "leader": 82,
+          "n": 4580,
+          "orders": 2366,
+          "replaced": 2128,
+          "same_set_order": 824,
+          "sets": 1542,
+          "slots": 8780
+        },
+        "joint": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3200,
+          "replaced": 2153,
+          "same_set_order": 1332,
+          "sets": 1868,
+          "slots": 10931
+        }
+      },
+      "groups": "fde3888d88d551d48e8df9a6109f960479d24f21840172534bee6962310fd75a",
+      "labels": false,
+      "linux_receipt": "6c1f1ff5f69503868ff985b598374c7d6648d32a354a7bde2088a4ef2a201f78",
+      "n": 4580,
+      "order_digests": {
+        "average": {
+          "linux": "8671fe41c01dcb698bf3e9a9e0c15113b2455cf66e17cf7d2fdd632c850df660",
+          "windows": "8d416d9d7b1d5eca3dcf10a6fa20ada636ed431e7efadfd4927903bcf5aacc03"
+        },
+        "biological": {
+          "linux": "1d4a664deb5be389b7e5f0ffb62a0d32f0576098062c74094b2fdff43151026e",
+          "windows": "b120cb83f7512b459ba0598c84fc17200034ef826a70f69626bd7046c6cae803"
+        },
+        "community": {
+          "linux": "c29a872980311d05bc0d865cf9d155ead844dd8f3f251beb46100eedd933d4e1",
+          "windows": "b1fa322c5cbceb3bd5dcc25cfd2617c3450ef8fe0e4dc98b576d9c03ba5a85af"
+        },
+        "independent": {
+          "linux": "0180af6fcfc68c80de6a15b0065c9fd168d1cf6ee2f0d569b8a06ae6767d84e5",
+          "windows": "23fcea755f76da6b1c5b915bb749a935347f2fdbbf8d91f74738a2435839d35f"
+        },
+        "joint": {
+          "linux": "698cd3954ad7088f75bede7a56b732c1a9f7bdd2aedd93cd8bf8cbb268e8ca4d",
+          "windows": "b562da211496d80f25cbb5c0517ab5c6c2c524fad7c447d6a2e5c859de5fa8f3"
+        }
+      },
+      "plan": "17327c510544d49cb2bcc0c31dd8827b0b70b25c42db78e31993a09e7097bf8f",
+      "registration": "0405804a3e880cd8be42e9e4fc7181c0d44e0e45182860e55655bd9a98800f09",
+      "role": 2,
+      "schema": "paired-technical-h-issue-v1",
+      "target_axis": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+      "windows_receipt": "255a3e4e40a0f54cc026ffcc75e73ffdfa518b775b943ab31817811c48a42ea7"
+    },
+    "issue_sha256": "90401c4185759893276af79d27c9aafeff7be4f3428cb32bbbebd43f52060eb4",
+    "scope": "Only assessment uses development outcomes. The Linux replay adds no queries to the primary cohort.",
+    "trace": {
+      "counts": {
+        "adaptive": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3149,
+          "replaced": 1994,
+          "same_set_order": 1404,
+          "sets": 1745,
+          "slots": 10859
+        },
+        "adaptive_atom__W_complete__companions": {
+          "leader": 43,
+          "n": 4580,
+          "orders": 3200,
+          "replaced": 2153,
+          "same_set_order": 1332,
+          "sets": 1868,
+          "slots": 10931
+        },
+        "admitted": {
+          "leader": 94,
+          "n": 4580,
+          "orders": 2382,
+          "replaced": 1605,
+          "same_set_order": 1032,
+          "sets": 1350,
+          "slots": 8771
+        },
+        "initial": {
+          "leader": 94,
+          "n": 4580,
+          "orders": 2318,
+          "replaced": 1423,
+          "same_set_order": 1085,
+          "sets": 1233,
+          "slots": 8587
+        },
+        "native": {
+          "leader": 94,
+          "n": 4580,
+          "orders": 2426,
+          "replaced": 1808,
+          "same_set_order": 965,
+          "sets": 1461,
+          "slots": 8831
+        },
+        "related": {
+          "leader": 82,
+          "n": 4580,
+          "orders": 2325,
+          "replaced": 1964,
+          "same_set_order": 894,
+          "sets": 1431,
+          "slots": 8664
+        },
+        "related__W_complete__companions": {
+          "leader": 82,
+          "n": 4580,
+          "orders": 2366,
+          "replaced": 2128,
+          "same_set_order": 824,
+          "sets": 1542,
+          "slots": 8780
+        }
+      },
+      "earlier": "142212469b81c66450c6b0179aad5c1a376f7932a7086eb17cb4c2f5f0274686",
+      "source_sha256": "920a0d719b257c312f89eb92f2a4ca9e83acbc607f2d5c2ada39fbd93720cdb9"
+    }
+  }
+}

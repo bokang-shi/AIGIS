@@ -1,0 +1,53 @@
+{
+  "active": 2748,
+  "code": "77cc0b991e46029535a4c2c1e0988a188d216da89c6fe0b78067030129b456aa",
+  "counts": [
+    1104,
+    720,
+    864,
+    23310,
+    7110
+  ],
+  "incumbent": {
+    "active": 34503,
+    "map10": 0.5636911476120812,
+    "weak": 9485
+  },
+  "inputs": {
+    "unionA": "89d73c92c3e595291a5790a45a91255f386c845e26a7be01a2edf47876b85177",
+    "unionB": "748268b81a9a6a121a50d484dfd7cd9d1823f38079482792138b8d5bd42caea0"
+  },
+  "known": "3c7a7fd0b3e347b5d2e97f5dc0e9379819de05961f13cac4e9278fa6802d8f88",
+  "n": 60751,
+  "observations": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "positive": 48022,
+  "raw_receipt_sha256": "9895068d3e717dd1b2426f4e7929f24b88a71e1d23c2637cd5d8aa6ff6983c5c",
+  "tables": {
+    "competition.tsv": {
+      "export": "1af5eaf19ce13c88f7f92442453f24ae5ff42ee346dd1795ac6f111461473346",
+      "original": "1af5eaf19ce13c88f7f92442453f24ae5ff42ee346dd1795ac6f111461473346",
+      "rows": 720
+    },
+    "complement.tsv": {
+      "export": "821a02a2ae2988324a26ecf1e5d4f488833ff4f358b8a998a481cad54225001e",
+      "original": "821a02a2ae2988324a26ecf1e5d4f488833ff4f358b8a998a481cad54225001e",
+      "rows": 7110
+    },
+    "contrasts.tsv": {
+      "export": "2bcdabcfed545e6f48cbbf62e6ec3bef45bc8f99f647378e660fa790438fc9bb",
+      "original": "2bcdabcfed545e6f48cbbf62e6ec3bef45bc8f99f647378e660fa790438fc9bb",
+      "rows": 23310
+    },
+    "nomination.tsv": {
+      "export": "6acfc776dc4d8ae61c259fd71f544df3ba0ae6bb9b85e1616615ef0e290f0291",
+      "original": "6acfc776dc4d8ae61c259fd71f544df3ba0ae6bb9b85e1616615ef0e290f0291",
+      "rows": 1104
+    },
+    "subsets.tsv": {
+      "export": "dcca2f03765cad49785218ba74f955adbac2bf69efb02fe8db6c8fcb79866e03",
+      "original": "103ecf654658d9d7630016ac205529e4cf8c792bd991e8032258abfe4278fd61",
+      "rows": 864
+    }
+  },
+  "weak": 1872
+}

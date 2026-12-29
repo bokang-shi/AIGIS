@@ -13,6 +13,14 @@ jobs:
       - run: python -m pip install '.[gui,ml,compact,transfer,expanded,fusion]' build
       - name: Check research launchers and native code
         run: |
+          aigis-research --version
+          aigis-research check
+          aigis-research example library "$RUNNER_TEMP/library.json"
+          aigis-research prepare "$RUNNER_TEMP/library.json" "$RUNNER_TEMP/prepared"
+          aigis-research verify "$RUNNER_TEMP/prepared" --request "$RUNNER_TEMP/library.json"
+          python scripts/release_smoke.py
+          python scripts/release_smoke.py --model agreement
+          python -m unittest research.phase22.studies.ranking.portable.test_raw_h22 -v
           aigis-xv --help
           python -m aigis.phase15.compile "$RUNNER_TEMP/aigis-native"
           python -m aigis.phase16.compile "$RUNNER_TEMP/aigis-series"

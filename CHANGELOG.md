@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0 · Main software release
+
+- Made Agreement the default for new established CPU configurations and kept explicit Kernel and Average profiles. Added Windows inference and warm model reuse.
+- Added the operator-provisioned Historical H and scheduled Reviewed routes, fresh-input ordering sources, rank protection and receipt checks.
+- Included the inherited biology matrix in the installation inventory. Retained verification of original 1.0.0rc1 examples.
+- Updated the private SMILES and library workspace, the public read-only example explorer, [installation](docs/research-release.md) and [rollback guidance](docs/release-1.0.md).
+
+## 1.0.0rc1 · Phase XXII research release
+
+- Added the `aigis-research` CLI, a private browser service, a profile-based asset inventory and verified example outputs for raw SMILES and compound libraries.
+- Consolidated established and reviewed coverage, Independent Prediction and Joint Prediction, protected Selective ordering where supported, and optional measured response evidence.
+- Packaged the native research sources used at prediction time and added a separate `aigis-historical` reconstruction command. Authorised installations supply the evidence banks and fitted models.
+- Added the optional [Agreement installation](docs/agreement.md) for established targets with its measured changes, replay checks and three examples.
+- Published the [technical guide and architecture reference](docs/study/README.md), their sources and an executable check of the worked examples.
+- Kept the [pre-proteome predictor](PRE_PROTEOME.md), earlier experiments and original recovery point available. This branch records a research candidate. Production and the public demonstration retain their existing release process.
+
 ## 0.5.0.dev15 · Phase XV research development
 
 - Added the full SMILES-to-target path for `leader` and `specific_witness`, with joint molecular features, retrieval, biological transfer, learned candidate selection and quantitative response comparisons.

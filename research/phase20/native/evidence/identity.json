@@ -1,0 +1,125 @@
+{
+ "algorithm": "proposal-populations-singleton-v1",
+ "arms": {
+  "isolated": {
+   "analysis": "bf1e1a4f2894291c0435245c57583a1bbf13cf0bbc945615d9c14002e4dd993f",
+   "branch_columns": 0,
+   "branches": {},
+   "comparison": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "differences": {},
+   "exact": true,
+   "first": {
+    "count": 22,
+    "elapsed_s": 510.282,
+    "minimum_free_host": 3237158912,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+    "peak_cuda": 9361120768,
+    "query_s": 483.156,
+    "reads": 422928,
+    "request": "90ce2bf11daa62f4f6497b6ef6e233384d624bf6b8491bd3ba2c726df9d10354",
+    "signature": "756284eb99651d37206e7cde9513331b16b03f7ff43ff2a8a237697c021038c8"
+   },
+   "labels": 0,
+   "payload_columns": 27,
+   "payload_elements": 5520,
+   "second": {
+    "count": 1,
+    "elapsed_s": 761.703,
+    "minimum_free_host": 1819467776,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "b00b92fad1279cd5718f0306b5a63778d92a38512ef05029892964e567f06233",
+    "peak_cuda": 6446275072,
+    "query_s": 84.516,
+    "reads": 205513,
+    "request": "070c9da7bbd9a1d31aa30add3c17f5ab87fb1057cf574a65bab98aaa2714d754",
+    "signature": "aee843392af146f2e4c20ff17b18a6e324d457a7bc7bc26882d18bff8c0cb591"
+   },
+   "string_widths": [
+    "<U21",
+    "<U11"
+   ]
+  },
+  "reverse": {
+   "analysis": "bf1e1a4f2894291c0435245c57583a1bbf13cf0bbc945615d9c14002e4dd993f",
+   "branch_columns": 0,
+   "branches": {},
+   "comparison": "820763ad28d938f772d67d148db419d08ff690846c86f0f002690b3b3a1a48ba",
+   "differences": {},
+   "exact": true,
+   "first": {
+    "count": 22,
+    "elapsed_s": 510.282,
+    "minimum_free_host": 3237158912,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+    "peak_cuda": 9361120768,
+    "query_s": 483.156,
+    "reads": 422928,
+    "request": "90ce2bf11daa62f4f6497b6ef6e233384d624bf6b8491bd3ba2c726df9d10354",
+    "signature": "756284eb99651d37206e7cde9513331b16b03f7ff43ff2a8a237697c021038c8"
+   },
+   "labels": 0,
+   "payload_columns": 27,
+   "payload_elements": 121980,
+   "second": {
+    "count": 22,
+    "elapsed_s": 511.297,
+    "minimum_free_host": 2554814464,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "3c6032585c3fe2b991d1e877ca647f7097007ed861c5e3c7f881229e1a3f0a80",
+    "peak_cuda": 9361120768,
+    "query_s": 482.688,
+    "reads": 422928,
+    "request": "579a46f44ff9a06792d3107fe6379839159f94499200e04771b9122eed3ec997",
+    "signature": "409e4d65a0b49a667897ce774c4ce12f56a1900b56815ae4c27bda03e765f6fb"
+   },
+   "string_widths": [
+    "<U21",
+    "<U21"
+   ]
+  },
+  "subset": {
+   "analysis": "bf1e1a4f2894291c0435245c57583a1bbf13cf0bbc945615d9c14002e4dd993f",
+   "branch_columns": 0,
+   "branches": {},
+   "comparison": "8a1feaa13288c57ba4bb53908b4a1e640f39ee5d39eb6037ea27adbfd706e1ec",
+   "differences": {},
+   "exact": true,
+   "first": {
+    "count": 22,
+    "elapsed_s": 510.282,
+    "minimum_free_host": 3237158912,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "c7d630e687d80ecd6cb47685def8d277818a44abbfafb8279623770def2531ee",
+    "peak_cuda": 9361120768,
+    "query_s": 483.156,
+    "reads": 422928,
+    "request": "90ce2bf11daa62f4f6497b6ef6e233384d624bf6b8491bd3ba2c726df9d10354",
+    "signature": "756284eb99651d37206e7cde9513331b16b03f7ff43ff2a8a237697c021038c8"
+   },
+   "labels": 0,
+   "payload_columns": 27,
+   "payload_elements": 27660,
+   "second": {
+    "count": 5,
+    "elapsed_s": 677.031,
+    "minimum_free_host": 1960140800,
+    "operation": "proposal-populations-singleton-v1",
+    "order": "1498284c7e55545ce5faa010476b8f5025714bf8745e3f7c960ad9a836ba134b",
+    "peak_cuda": 7265335808,
+    "query_s": 165.547,
+    "reads": 274935,
+    "request": "c1c2bd3b349a5d5f084ca9e98c0794ce060efb2882a3c0bf44742078f83fe286",
+    "signature": "cc7879fe078deedf763f2208451d81f05f1f8b2a9436b813cf85ce04f34904ec"
+   },
+   "string_widths": [
+    "<U21",
+    "<U14"
+   ]
+  }
+ },
+ "labels": 0,
+ "script": "74e22f4c4da3cbd95bd352d262837f08582c683b54ac587c5a26c5e82df2160d",
+ "service": "9763b3b729b2a3ea50e706027aab35868193f6da708c828f03f2a6b5f07f3b0f"
+}

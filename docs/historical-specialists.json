@@ -1,0 +1,1040 @@
+{
+  "candidate_row_differences": {
+    "act": 738,
+    "ids": 4581,
+    "member": 214,
+    "q": 0,
+    "sign": 1106,
+    "utility": 4581
+  },
+  "checks": {
+    "absolute_tolerance": 1e-10,
+    "metrics": 791,
+    "scope": "two independent scoring implementations, same historical development records"
+  },
+  "cohort": {
+    "groups": 330,
+    "mixed_n": 1589,
+    "n": 4581,
+    "positive_n": 3699,
+    "reported_active": 4305,
+    "reported_weak": 3438
+  },
+  "companion_edits": {
+    "adaptive": {
+      "changed": 15,
+      "membership": 0
+    },
+    "adaptive__W_complete": {
+      "changed": 15,
+      "membership": 0
+    },
+    "adaptive__admission_complete": {
+      "changed": 15,
+      "membership": 1
+    },
+    "adaptive__complete": {
+      "changed": 15,
+      "membership": 0
+    },
+    "related": {
+      "changed": 96,
+      "membership": 10
+    },
+    "related__W_complete": {
+      "changed": 95,
+      "membership": 10
+    },
+    "related__admission_complete": {
+      "changed": 95,
+      "membership": 11
+    },
+    "related__complete": {
+      "changed": 95,
+      "membership": 10
+    }
+  },
+  "comparisons": {
+    "adaptive__W_add": {
+      "affected_groups": 55,
+      "changed_leader": 0,
+      "changed_lists": 267,
+      "changed_sets": 267,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 3.723032408462437e-05,
+        "hurt": 1,
+        "low": -0.00011447127723798625,
+        "mean": -3.862047657668094e-05
+      },
+      "new": "adaptive__W_complete",
+      "reference": "adaptive__complete"
+    },
+    "adaptive__admission_add": {
+      "affected_groups": 132,
+      "changed_leader": 0,
+      "changed_lists": 1130,
+      "changed_sets": 1130,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 3.4321406936426e-05,
+        "hurt": 2,
+        "low": -0.00016949307495480934,
+        "mean": -6.758583400919166e-05
+      },
+      "new": "adaptive__admission_complete",
+      "reference": "adaptive__complete"
+    },
+    "adaptive_leader": {
+      "affected_groups": 0,
+      "changed_leader": 0,
+      "changed_lists": 0,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0,
+        "hurt": 0,
+        "low": 0.0,
+        "mean": 0.0
+      },
+      "new": "adaptive__complete",
+      "reference": "adaptive"
+    },
+    "companion_adaptive": {
+      "affected_groups": 7,
+      "changed_leader": 0,
+      "changed_lists": 15,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 9.018064612407444e-05,
+        "hurt": 0,
+        "low": -3.0104349227015147e-05,
+        "mean": 3.0038148448529645e-05
+      },
+      "new": "adaptive__companions",
+      "reference": "adaptive"
+    },
+    "companion_adaptive__W_complete": {
+      "affected_groups": 7,
+      "changed_leader": 0,
+      "changed_lists": 15,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 9.018064612407444e-05,
+        "hurt": 0,
+        "low": -3.0104349227015147e-05,
+        "mean": 3.0038148448529645e-05
+      },
+      "new": "adaptive__W_complete__companions",
+      "reference": "adaptive__W_complete"
+    },
+    "companion_adaptive__admission_complete": {
+      "affected_groups": 7,
+      "changed_leader": 0,
+      "changed_lists": 15,
+      "changed_sets": 1,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 9.018064612407444e-05,
+        "hurt": 0,
+        "low": -3.0104349227015147e-05,
+        "mean": 3.0038148448529645e-05
+      },
+      "new": "adaptive__admission_complete__companions",
+      "reference": "adaptive__admission_complete"
+    },
+    "companion_adaptive__complete": {
+      "affected_groups": 7,
+      "changed_leader": 0,
+      "changed_lists": 15,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 9.018064612407444e-05,
+        "hurt": 0,
+        "low": -3.0104349227015147e-05,
+        "mean": 3.0038148448529645e-05
+      },
+      "new": "adaptive__complete__companions",
+      "reference": "adaptive__complete"
+    },
+    "companion_related": {
+      "affected_groups": 34,
+      "changed_leader": 0,
+      "changed_lists": 96,
+      "changed_sets": 10,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0013472465183695225,
+        "hurt": 8,
+        "low": -0.001351752240636802,
+        "mean": -2.2528611336397293e-06
+      },
+      "new": "related__companions",
+      "reference": "related"
+    },
+    "companion_related__W_complete": {
+      "affected_groups": 34,
+      "changed_leader": 0,
+      "changed_lists": 95,
+      "changed_sets": 10,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0013472465183695225,
+        "hurt": 8,
+        "low": -0.001351752240636802,
+        "mean": -2.2528611336397293e-06
+      },
+      "new": "related__W_complete__companions",
+      "reference": "related__W_complete"
+    },
+    "companion_related__admission_complete": {
+      "affected_groups": 34,
+      "changed_leader": 0,
+      "changed_lists": 95,
+      "changed_sets": 11,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0013472465183695225,
+        "hurt": 8,
+        "low": -0.001351752240636802,
+        "mean": -2.2528611336397293e-06
+      },
+      "new": "related__admission_complete__companions",
+      "reference": "related__admission_complete"
+    },
+    "companion_related__complete": {
+      "affected_groups": 34,
+      "changed_leader": 0,
+      "changed_lists": 95,
+      "changed_sets": 10,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0013472465183695225,
+        "hurt": 8,
+        "low": -0.001351752240636802,
+        "mean": -2.2528611336397293e-06
+      },
+      "new": "related__complete__companions",
+      "reference": "related__complete"
+    },
+    "compare_admitted_related__complete": {
+      "affected_groups": 330,
+      "changed_leader": 78,
+      "changed_lists": 4558,
+      "changed_sets": 4371,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 35,
+        "high": 0.0033767053139422474,
+        "hurt": 28,
+        "low": -0.001366119727390183,
+        "mean": 0.0010052927932760322
+      },
+      "new": "related__complete",
+      "reference": "admitted"
+    },
+    "compare_archive_independent_related__complete": {
+      "affected_groups": 191,
+      "changed_leader": 20,
+      "changed_lists": 517,
+      "changed_sets": 263,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 10,
+        "high": 0.0003742540005780658,
+        "hurt": 7,
+        "low": -0.0008149565499586362,
+        "mean": -0.00022035127469028517
+      },
+      "new": "related__complete",
+      "reference": "archive_independent"
+    },
+    "compare_archive_joint_adaptive__complete": {
+      "affected_groups": 198,
+      "changed_leader": 14,
+      "changed_lists": 1099,
+      "changed_sets": 453,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 9,
+        "high": 0.0008673726041047875,
+        "hurt": 5,
+        "low": -0.0005478954395343544,
+        "mean": 0.00015973858228521658
+      },
+      "new": "adaptive__complete",
+      "reference": "archive_joint"
+    },
+    "compare_previous_adaptive": {
+      "affected_groups": 40,
+      "changed_leader": 119,
+      "changed_lists": 119,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 3,
+        "high": 0.0010128960066304886,
+        "hurt": 2,
+        "low": -0.0012381821199944608,
+        "mean": -0.00011264305668198608
+      },
+      "new": "adaptive",
+      "reference": "previous"
+    },
+    "decoded_either": {
+      "affected_groups": 198,
+      "changed_leader": 14,
+      "changed_lists": 1099,
+      "changed_sets": 453,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 9,
+        "high": 0.0008673726041047875,
+        "hurt": 5,
+        "low": -0.0005478954395343544,
+        "mean": 0.00015973858228521658
+      },
+      "new": "adaptive",
+      "reference": "role_zero_either"
+    },
+    "decoded_previous": {
+      "affected_groups": 198,
+      "changed_leader": 21,
+      "changed_lists": 1102,
+      "changed_sets": 453,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 8,
+        "high": 0.0007327542920956373,
+        "hurt": 4,
+        "low": -0.0005484487955435876,
+        "mean": 9.21527482760249e-05
+      },
+      "new": "previous",
+      "reference": "role_zero_previous"
+    },
+    "decoded_registered": {
+      "affected_groups": 210,
+      "changed_leader": 16,
+      "changed_lists": 547,
+      "changed_sets": 204,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 7,
+        "high": 0.00040716948407983224,
+        "hurt": 5,
+        "low": -0.0007892976439857699,
+        "mean": -0.0001910640799529688
+      },
+      "new": "initial",
+      "reference": "role_zero_registered"
+    },
+    "full_adaptive__W_complete": {
+      "affected_groups": 61,
+      "changed_leader": 0,
+      "changed_lists": 282,
+      "changed_sets": 267,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 8.772301070769188e-05,
+        "hurt": 1,
+        "low": -0.00010488766696399448,
+        "mean": -8.582328128151293e-06
+      },
+      "new": "adaptive__W_complete__companions",
+      "reference": "adaptive"
+    },
+    "full_adaptive__admission_complete": {
+      "affected_groups": 135,
+      "changed_leader": 0,
+      "changed_lists": 1143,
+      "changed_sets": 1129,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 7.880721541431718e-05,
+        "hurt": 2,
+        "low": -0.00015390258653564121,
+        "mean": -3.754768556066201e-05
+      },
+      "new": "adaptive__admission_complete__companions",
+      "reference": "adaptive"
+    },
+    "full_adaptive__complete": {
+      "affected_groups": 7,
+      "changed_leader": 0,
+      "changed_lists": 15,
+      "changed_sets": 0,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 1,
+        "high": 9.018064612407444e-05,
+        "hurt": 0,
+        "low": -3.0104349227015147e-05,
+        "mean": 3.0038148448529645e-05
+      },
+      "new": "adaptive__complete__companions",
+      "reference": "adaptive"
+    },
+    "full_related__W_complete": {
+      "affected_groups": 107,
+      "changed_leader": 4,
+      "changed_lists": 411,
+      "changed_sets": 325,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0012317625552577742,
+        "hurt": 10,
+        "low": -0.0016237603925110858,
+        "mean": -0.00019599891862665588
+      },
+      "new": "related__W_complete__companions",
+      "reference": "related"
+    },
+    "full_related__admission_complete": {
+      "affected_groups": 151,
+      "changed_leader": 4,
+      "changed_lists": 1117,
+      "changed_sets": 1036,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.001125082759655959,
+        "hurt": 12,
+        "low": -0.0016447427278155214,
+        "mean": -0.0002598299840797813
+      },
+      "new": "related__admission_complete__companions",
+      "reference": "related"
+    },
+    "full_related__complete": {
+      "affected_groups": 36,
+      "changed_leader": 4,
+      "changed_lists": 99,
+      "changed_sets": 11,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 6,
+        "high": 0.0012237191394977838,
+        "hurt": 10,
+        "low": -0.0015256025314055069,
+        "mean": -0.0001509416959538614
+      },
+      "new": "related__complete__companions",
+      "reference": "related"
+    },
+    "legacy_adaptive__W_complete": {
+      "affected_groups": 198,
+      "changed_leader": 14,
+      "changed_lists": 1102,
+      "changed_sets": 459,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 8,
+        "high": 0.0008341987772416608,
+        "hurt": 5,
+        "low": -0.000574797909568287,
+        "mean": 0.00012970043383668696
+      },
+      "new": "adaptive__W_complete__companions",
+      "reference": "archive_adaptive__W_complete__companions"
+    },
+    "legacy_adaptive__complete": {
+      "affected_groups": 197,
+      "changed_leader": 14,
+      "changed_lists": 1098,
+      "changed_sets": 453,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 8,
+        "high": 0.0008341987772416608,
+        "hurt": 5,
+        "low": -0.000574797909568287,
+        "mean": 0.00012970043383668696
+      },
+      "new": "adaptive__complete__companions",
+      "reference": "archive_adaptive__complete__companions"
+    },
+    "legacy_related__W_complete": {
+      "affected_groups": 190,
+      "changed_leader": 20,
+      "changed_lists": 517,
+      "changed_sets": 271,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 11,
+        "high": 0.0005490522952282017,
+        "hurt": 7,
+        "low": -0.0007073962491925933,
+        "mean": -7.917197698219589e-05
+      },
+      "new": "related__W_complete__companions",
+      "reference": "archive_related__W_complete__companions"
+    },
+    "legacy_related__complete": {
+      "affected_groups": 190,
+      "changed_leader": 20,
+      "changed_lists": 515,
+      "changed_sets": 263,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 11,
+        "high": 0.0005490522952282017,
+        "hurt": 7,
+        "low": -0.0007073962491925933,
+        "mean": -7.917197698219589e-05
+      },
+      "new": "related__complete__companions",
+      "reference": "archive_related__complete__companions"
+    },
+    "related__W_add": {
+      "affected_groups": 78,
+      "changed_leader": 0,
+      "changed_lists": 315,
+      "changed_sets": 315,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 4.343537809872848e-05,
+        "hurt": 1,
+        "low": -0.0001335498234443174,
+        "mean": -4.505722267279447e-05
+      },
+      "new": "related__W_complete",
+      "reference": "related__complete"
+    },
+    "related__admission_add": {
+      "affected_groups": 135,
+      "changed_leader": 0,
+      "changed_lists": 1025,
+      "changed_sets": 1025,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 6.131257532537592e-05,
+        "hurt": 2,
+        "low": -0.00027908915157721573,
+        "mean": -0.00010888828812591991
+      },
+      "new": "related__admission_complete",
+      "reference": "related__complete"
+    },
+    "related_leader": {
+      "affected_groups": 4,
+      "changed_leader": 4,
+      "changed_lists": 4,
+      "changed_sets": 1,
+      "delta_map10": {
+        "groups": 264,
+        "helped": 0,
+        "high": 0.0001235207084197898,
+        "hurt": 2,
+        "low": -0.0004208983780602332,
+        "mean": -0.0001486888348202217
+      },
+      "new": "related__complete",
+      "reference": "related"
+    }
+  },
+  "correction": {
+    "decoded_controls": {
+      "either": {
+        "archive": "90bd80f323162d31d1919c4da0d5afb8100d13612585f9a9bd32eb4d4d47dd98",
+        "changed_slots": 2936,
+        "decode": "direct",
+        "invalid_decoded_rows": 0,
+        "native": "f0210604cce7058cce38b1b64d737018dd1e8030f908b2b8040294687c53cbaa"
+      },
+      "previous": {
+        "archive": "a7cba1a6d66d4bb0dcd7133cb41cf2272d849142d2e2275095f899b2ed7e18ee",
+        "changed_slots": 2951,
+        "decode": "XOR with either",
+        "invalid_decoded_rows": 0,
+        "native": "0dd0057cbccf86c1a2c4493130c32d9d394eecc5afea1a3acc1ad353ad6045f3"
+      },
+      "registered": {
+        "archive": "3bf3fd8a60cec1477a48f500cb68f2b2a09c2be65bfe49511fe6e90e14beab1f",
+        "changed_slots": 1660,
+        "decode": "XOR with either",
+        "invalid_decoded_rows": 0,
+        "native": "d1a1117cfb6e8e050a82897e60304db2546cf56845cfcf828aa7c96840847ac1"
+      }
+    },
+    "decoder": "7e387a869469c3604fa27fe7e3d7a783cddb2f3a4e8dc0207af84d4fd928def2",
+    "note": "Two controls originally read as literal identifiers are XOR deltas relative to either. This supersedes only the earlier interpretation. All previously scored direct orders remain unchanged.",
+    "original_ledger": "38e9c3573fe1ca2c06d440d5eeffd197e62e2bd6098f28bdf17bea730c7159c7",
+    "payloads_checked": 100,
+    "retains_scores": "7671f46fe6c5ae557dda1dfbc3ab7c572edaca552c0a2daedcaaf5901a835db7",
+    "supersedes_interpretation_of": "e2687eceee19c0cf3ac8fe8993c5d728bd7cb6da6c85582972eb22c14fca4c25"
+  },
+  "definitions": {
+    "W_complete": "Tail protection using the two historical offers before the leader decision",
+    "adaptive": "Adaptive pooling on the entire supplied role. Dense enough to use the either order.",
+    "admission_complete": "Tail protection using a gain offer before the leader decision",
+    "archive": "The corresponding stored development orders restricted to these same queries",
+    "companions": "Directed companion rule after the leader decision",
+    "complete": "Leader challenge with the publication guard and secondary specialist where supported",
+    "initial": "Earlier registered dominance before admission",
+    "previous": "Earlier Joint prefix used by the historical launcher",
+    "related": "Historical expert plus related-target admission"
+  },
+  "historical_score_precision": {
+    "batched_cells": 18648,
+    "batched_differences": 24,
+    "batched_max": 0.0078125,
+    "compute_rows": 1,
+    "exact": true,
+    "replay": 37
+  },
+  "interpretation": "MAP at ten uses 3,699 positive queries. Counts include all 4,581. Intervals are approximate paired 95% group intervals with no correction for selection.",
+  "issue_vs_archive": {
+    "adaptive": {
+      "issued_sha": "f0210604cce7058cce38b1b64d737018dd1e8030f908b2b8040294687c53cbaa",
+      "leader": 14,
+      "reference": "either",
+      "reference_sha": "90bd80f323162d31d1919c4da0d5afb8100d13612585f9a9bd32eb4d4d47dd98",
+      "rows": 1099,
+      "sets": 453,
+      "slots": 2936
+    },
+    "adaptive__W_complete__companions": {
+      "issued_sha": "867718cfb2ae0fc8458a7426c46b795e42d468cc9109685b5ba5f5c3000be9aa",
+      "leader": 14,
+      "reference": "adaptive__W_complete__companions",
+      "reference_sha": "5c75b3c25580d2e2b50f27d12e97daaee6127b8e874bba82f2f58ef41fb664f8",
+      "rows": 1102,
+      "sets": 459,
+      "slots": 2943
+    },
+    "adaptive__complete": {
+      "issued_sha": "f0210604cce7058cce38b1b64d737018dd1e8030f908b2b8040294687c53cbaa",
+      "leader": 14,
+      "reference": "signed",
+      "reference_sha": "90bd80f323162d31d1919c4da0d5afb8100d13612585f9a9bd32eb4d4d47dd98",
+      "rows": 1099,
+      "sets": 453,
+      "slots": 2936
+    },
+    "adaptive__complete__companions": {
+      "issued_sha": "a7c66a3d8c12450edf3b0d38f6400b0a6d2650522e6232e888fac299c0cbe3ef",
+      "leader": 14,
+      "reference": "adaptive__complete__companions",
+      "reference_sha": "61bdf5714e024c49f62fb13d19abea23bafe07180f94c10f73e15536b85ccba3",
+      "rows": 1098,
+      "sets": 453,
+      "slots": 2934
+    },
+    "related": {
+      "issued_sha": "5b6757f4593ab651418cd703252c658203e161749255b8919a06430850e4b445",
+      "leader": 20,
+      "reference": "original",
+      "reference_sha": "5c5b66ad83f5dd088fb2d66f3413e44b8774db67e7560b77525b326b0ca152b5",
+      "rows": 517,
+      "sets": 263,
+      "slots": 1594
+    },
+    "related__W_complete__companions": {
+      "issued_sha": "cc43b597ac84f84372ad5697fc3eeaaaf661177e6d134e9e448104e88530569b",
+      "leader": 20,
+      "reference": "related__W_complete__companions",
+      "reference_sha": "989875338085abb420a0296ffcebdba1b72e6c2c3dd17964d9b3f46869b3a913",
+      "rows": 517,
+      "sets": 271,
+      "slots": 1612
+    },
+    "related__complete": {
+      "issued_sha": "ef2c153c75cd18b91ccb299cbff8053d583f64c8ce96e8b5c92e1f99f6f6f8d1",
+      "leader": 20,
+      "reference": "disjoint",
+      "reference_sha": "a2e0d5ebd88f5eb82b2728aeafc1d6937d33d7a090c3f9cc96dd63f580aac7fa",
+      "rows": 517,
+      "sets": 263,
+      "slots": 1594
+    },
+    "related__complete__companions": {
+      "issued_sha": "24ba67830defe272946f4954b65c904e6b65e99fab736c042b93103a51a2f33a",
+      "leader": 20,
+      "reference": "related__complete__companions",
+      "reference_sha": "5e80b9100b53c2eb95823f09dd66ff8931efdc70c36add76365a765949e7d944",
+      "rows": 515,
+      "sets": 263,
+      "slots": 1608
+    }
+  },
+  "leadership": {
+    "adaptive": {
+      "changed": 0,
+      "depth": 12,
+      "eligible": 4581,
+      "owners": 4429,
+      "replayed": 4581
+    },
+    "combined": {
+      "changed": 4,
+      "eligible": 4581,
+      "primary": 0,
+      "replayed": 41,
+      "secondary": 4
+    },
+    "previous": {
+      "changed": 0,
+      "depth": 12,
+      "eligible": 4581,
+      "owners": 4429,
+      "replayed": 4581
+    },
+    "related": {
+      "changed": 4,
+      "eligible": 4581,
+      "primary": 0,
+      "replayed": 41,
+      "secondary": 4
+    }
+  },
+  "pool_coverage": 0.9783246782569429,
+  "provenance": {
+    "input_issue": "626f5d7d4a132e66b381c71f9d25866edd8e32986e806b7a4b268a7da2b39491",
+    "models": {
+      "companion_ledger": "77a006c34af24a56d8a6860cc1c6a0d9448b1259a09b88ca88a4d2109a41c2f6",
+      "companion_policy": "426d543a5777c7d3ba20f21346ec610ca5062aaa11d15850a6faa26d5d55b92a"
+    },
+    "receipts": {
+      "adaptive": "8f262dba778c857927cff144e10d1108741569169b30a927e674e69628380fbd",
+      "agreement": "70ebed268f538478301f2ac00af444fd82ffc7f89bce79e0f3d790a91c90758c",
+      "controls-grade": "f6e25d5c5fe21ecb3a3861549b8e7200fe3bd4a49297faf2b0a48414ec1623ca",
+      "drift": "e2687eceee19c0cf3ac8fe8993c5d728bd7cb6da6c85582972eb22c14fca4c25",
+      "grade": "7671f46fe6c5ae557dda1dfbc3ab7c572edaca552c0a2daedcaaf5901a835db7",
+      "leader": "626f5d7d4a132e66b381c71f9d25866edd8e32986e806b7a4b268a7da2b39491",
+      "profiles": "2e2cdd2708fddbffd57db037c1fef2432218547e5395dc351a14ff4c62cd0e8e",
+      "technical": "dae12a3fc6c1db16ba747cb9fa6831ada3275102bb1003387f884b71d4093546"
+    }
+  },
+  "schema": "aigis.historical.specialists/1",
+  "scope": "Historical role zero only. Development-selected full-population calibration. One supplied library, no held-out generalisation claim.",
+  "scores": {
+    "adaptive": {
+      "active1": 2839,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977647219111128,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719937177358101,
+      "weak1": 293,
+      "weak10": 2032
+    },
+    "adaptive__W_complete": {
+      "active1": 2839,
+      "active10": 3758,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977261014345362,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719036032904646,
+      "weak1": 293,
+      "weak10": 2008
+    },
+    "adaptive__W_complete__companions": {
+      "active1": 2839,
+      "active10": 3758,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977561395829847,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719036032904646,
+      "weak1": 293,
+      "weak10": 2008
+    },
+    "adaptive__admission_complete": {
+      "active1": 2839,
+      "active10": 3757,
+      "covered_queries": 3256,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7976971360771036,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8717233743997734,
+      "weak1": 293,
+      "weak10": 2021
+    },
+    "adaptive__admission_complete__companions": {
+      "active1": 2839,
+      "active10": 3757,
+      "covered_queries": 3256,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977271742255522,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8717233743997734,
+      "weak1": 293,
+      "weak10": 2021
+    },
+    "adaptive__companions": {
+      "active1": 2839,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977947600595614,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719937177358101,
+      "weak1": 293,
+      "weak10": 2032
+    },
+    "adaptive__complete": {
+      "active1": 2839,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977647219111128,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719937177358101,
+      "weak1": 293,
+      "weak10": 2032
+    },
+    "adaptive__complete__companions": {
+      "active1": 2839,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7977947600595614,
+      "pair_preference": 0.8863833198477628,
+      "recall": 0.8719937177358101,
+      "weak1": 293,
+      "weak10": 2032
+    },
+    "admitted": {
+      "active1": 2755,
+      "active10": 3679,
+      "covered_queries": 3195,
+      "hit1": 0.7447958907812923,
+      "map10": 0.7764849519604183,
+      "pair_preference": 0.881420629925979,
+      "recall": 0.8540699545565725,
+      "weak1": 303,
+      "weak10": 1943
+    },
+    "archive_adaptive__W_complete__companions": {
+      "active1": 2839,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.797626439149148,
+      "pair_preference": 0.8857539932272468,
+      "recall": 0.8720387749584829,
+      "weak1": 289,
+      "weak10": 2006
+    },
+    "archive_adaptive__complete__companions": {
+      "active1": 2839,
+      "active10": 3760,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7976650596257246,
+      "pair_preference": 0.8857539932272468,
+      "recall": 0.8721288894038286,
+      "weak1": 289,
+      "weak10": 2030
+    },
+    "archive_independent": {
+      "active1": 2764,
+      "active10": 3690,
+      "covered_queries": 3205,
+      "hit1": 0.7472289808056232,
+      "map10": 0.7777105960283847,
+      "pair_preference": 0.865458958913962,
+      "recall": 0.8570772023326767,
+      "weak1": 304,
+      "weak10": 2041
+    },
+    "archive_joint": {
+      "active1": 2839,
+      "active10": 3760,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7976049833288277,
+      "pair_preference": 0.8857539932272468,
+      "recall": 0.8721288894038286,
+      "weak1": 289,
+      "weak10": 2030
+    },
+    "archive_related__W_complete__companions": {
+      "active1": 2764,
+      "active10": 3689,
+      "covered_queries": 3205,
+      "hit1": 0.7472289808056232,
+      "map10": 0.7775221066468702,
+      "pair_preference": 0.8674518265455962,
+      "recall": 0.8569870878873312,
+      "weak1": 304,
+      "weak10": 2014
+    },
+    "archive_related__complete__companions": {
+      "active1": 2764,
+      "active10": 3690,
+      "covered_queries": 3205,
+      "hit1": 0.7472289808056232,
+      "map10": 0.7775671638695429,
+      "pair_preference": 0.8673469387755101,
+      "recall": 0.8570772023326767,
+      "weak1": 304,
+      "weak10": 2041
+    },
+    "initial": {
+      "active1": 2755,
+      "active10": 3681,
+      "covered_queries": 3198,
+      "hit1": 0.7447958907812923,
+      "map10": 0.7766093742624561,
+      "pair_preference": 0.8812835266265094,
+      "recall": 0.8548784098662444,
+      "weak1": 303,
+      "weak10": 2002
+    },
+    "previous": {
+      "active1": 2844,
+      "active10": 3759,
+      "covered_queries": 3257,
+      "hit1": 0.7688564476885644,
+      "map10": 0.7978773649677948,
+      "pair_preference": 0.8866979831580208,
+      "recall": 0.8719937177358101,
+      "weak1": 306,
+      "weak10": 2032
+    },
+    "related": {
+      "active1": 2764,
+      "active10": 3689,
+      "covered_queries": 3204,
+      "hit1": 0.7472289808056232,
+      "map10": 0.7776389335885147,
+      "pair_preference": 0.8654814348646948,
+      "recall": 0.85680685899664,
+      "weak1": 303,
+      "weak10": 2043
+    },
+    "related__W_complete": {
+      "active1": 2763,
+      "active10": 3688,
+      "covered_queries": 3204,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7774451875310215,
+      "pair_preference": 0.8655863226347806,
+      "recall": 0.8567167445512944,
+      "weak1": 303,
+      "weak10": 2016
+    },
+    "related__W_complete__companions": {
+      "active1": 2763,
+      "active10": 3688,
+      "covered_queries": 3204,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7774429346698879,
+      "pair_preference": 0.8674743024963288,
+      "recall": 0.8567167445512944,
+      "weak1": 303,
+      "weak10": 2016
+    },
+    "related__admission_complete": {
+      "active1": 2763,
+      "active10": 3686,
+      "covered_queries": 3203,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7773813564655684,
+      "pair_preference": 0.8659639186070904,
+      "recall": 0.8562661723245665,
+      "weak1": 303,
+      "weak10": 2027
+    },
+    "related__admission_complete__companions": {
+      "active1": 2763,
+      "active10": 3686,
+      "covered_queries": 3203,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7773791036044347,
+      "pair_preference": 0.8678518984686385,
+      "recall": 0.8562661723245665,
+      "weak1": 303,
+      "weak10": 2027
+    },
+    "related__companions": {
+      "active1": 2764,
+      "active10": 3689,
+      "covered_queries": 3204,
+      "hit1": 0.7472289808056232,
+      "map10": 0.7776366807273809,
+      "pair_preference": 0.867369414726243,
+      "recall": 0.85680685899664,
+      "weak1": 303,
+      "weak10": 2043
+    },
+    "related__complete": {
+      "active1": 2763,
+      "active10": 3689,
+      "covered_queries": 3204,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7774902447536944,
+      "pair_preference": 0.8654814348646948,
+      "recall": 0.85680685899664,
+      "weak1": 303,
+      "weak10": 2043
+    },
+    "related__complete__companions": {
+      "active1": 2763,
+      "active10": 3689,
+      "covered_queries": 3204,
+      "hit1": 0.7469586374695864,
+      "map10": 0.7774879918925608,
+      "pair_preference": 0.867369414726243,
+      "recall": 0.85680685899664,
+      "weak1": 303,
+      "weak10": 2043
+    },
+    "role_zero_either": {
+      "active1": 2839,
+      "active10": 3760,
+      "covered_queries": 3257,
+      "hit1": 0.7675047310083807,
+      "map10": 0.7976049833288277,
+      "pair_preference": 0.8857539932272468,
+      "recall": 0.8721288894038286,
+      "weak1": 289,
+      "weak10": 2030
+    },
+    "role_zero_previous": {
+      "active1": 2844,
+      "active10": 3760,
+      "covered_queries": 3257,
+      "hit1": 0.7688564476885644,
+      "map10": 0.7977852122195188,
+      "pair_preference": 0.8860686565375048,
+      "recall": 0.8721288894038286,
+      "weak1": 302,
+      "weak10": 2030
+    },
+    "role_zero_registered": {
+      "active1": 2755,
+      "active10": 3683,
+      "covered_queries": 3199,
+      "hit1": 0.7447958907812923,
+      "map10": 0.7768004383424092,
+      "pair_preference": 0.8803395366957354,
+      "recall": 0.8552839248702996,
+      "weak1": 304,
+      "weak10": 2004
+    }
+  }
+}

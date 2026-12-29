@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="702" viewBox="0 0 1060 702" role="img" aria-labelledby="title description">
+<title id="title">Protein evidence helps most on distant chemistry</title>
+<desc id="description">Aligned protein posterior versus its direct control. Distance is measured from a known active at the reported receptor. A positive value means more measured interactions of that sign in the first ten. Additional weak returns are a cost.
+Study-group intervals. Excludes targets without an active precedent and off-axis records. These strata use outcome identities.</desc>
+<rect width="1060" height="702" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="33" fill="#007366" font-weight="700" font-size="14" text-anchor="start">AIGIS     /     DEVELOPMENT EVIDENCE</text>
+<text x="30" y="70" fill="#132E42" font-weight="700" font-size="28" text-anchor="start">Protein evidence helps most on distant chemistry</text>
+<text x="30" y="99" fill="#456279" font-weight="400" font-size="17" text-anchor="start">Aligned protein posterior versus its direct control. Distance is measured from a known active at the reported receptor.</text>
+<text x="30" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="start">Nearest Tanimoto</text>
+<text x="305" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Records</text>
+<text x="559.0" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="middle">Return rate change in percentage points</text>
+<text x="1028" y="131" fill="#456279" font-weight="700" font-size="14" text-anchor="end">Change  [95% interval]</text>
+<rect x="20" y="144" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="254" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="364" width="1020" height="55" fill="#F4F8F9"/>
+<rect x="20" y="474" width="1020" height="55" fill="#F4F8F9"/>
+<line x1="352.0" y1="144" x2="352.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="352.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">−2</text>
+<line x1="403.75" y1="144" x2="403.75" y2="584" stroke="#456279" stroke-width="1.8"/>
+<text x="403.75" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<line x1="455.5" y1="144" x2="455.5" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="455.5" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">2</text>
+<line x1="507.25" y1="144" x2="507.25" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="507.25" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">4</text>
+<line x1="559.0" y1="144" x2="559.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="559.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">6</text>
+<line x1="610.75" y1="144" x2="610.75" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="610.75" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">8</text>
+<line x1="662.5" y1="144" x2="662.5" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="662.5" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">10</text>
+<line x1="714.25" y1="144" x2="714.25" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="714.25" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">12</text>
+<line x1="766.0" y1="144" x2="766.0" y2="584" stroke="#DCE5E9" stroke-width="1"/>
+<text x="766.0" y="607" fill="#456279" font-weight="400" font-size="14" text-anchor="middle">14</text>
+<text x="30" y="177" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Below 0.30 · active</text>
+<text x="305" y="177" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5,266</text>
+<line x1="443.55" y1="172" x2="760.97" y2="172" stroke="#007366" stroke-width="3"/>
+<line x1="443.55" y1="167" x2="443.55" y2="177" stroke="#007366" stroke-width="2"/>
+<line x1="760.97" y1="167" x2="760.97" y2="177" stroke="#007366" stroke-width="2"/>
+<circle cx="602.26" cy="172" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="177" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+7.67  [+1.54, +13.81]</text>
+<text x="30" y="232" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">Below 0.30 · weak</text>
+<text x="305" y="232" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5,907</text>
+<line x1="426.58" y1="227" x2="636.74" y2="227" stroke="#AC471A" stroke-width="3"/>
+<line x1="426.58" y1="222" x2="426.58" y2="232" stroke="#AC471A" stroke-width="2"/>
+<line x1="636.74" y1="222" x2="636.74" y2="232" stroke="#AC471A" stroke-width="2"/>
+<circle cx="531.66" cy="227" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="232" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">+4.94  [+0.88, +9.00]</text>
+<text x="30" y="287" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.30 to &lt;0.50 · active</text>
+<text x="305" y="287" fill="#456279" font-weight="400" font-size="16" text-anchor="end">7,424</text>
+<line x1="394.97" y1="282" x2="439.02" y2="282" stroke="#007366" stroke-width="3"/>
+<line x1="394.97" y1="277" x2="394.97" y2="287" stroke="#007366" stroke-width="2"/>
+<line x1="439.02" y1="277" x2="439.02" y2="287" stroke="#007366" stroke-width="2"/>
+<circle cx="416.99" cy="282" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="287" fill="#007366" font-weight="600" font-size="16" text-anchor="end">+0.51  [−0.34, +1.36]</text>
+<text x="30" y="342" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.30 to &lt;0.50 · weak</text>
+<text x="305" y="342" fill="#456279" font-weight="400" font-size="16" text-anchor="end">5,627</text>
+<line x1="415.19" y1="337" x2="518.31" y2="337" stroke="#AC471A" stroke-width="3"/>
+<line x1="415.19" y1="332" x2="415.19" y2="342" stroke="#AC471A" stroke-width="2"/>
+<line x1="518.31" y1="332" x2="518.31" y2="342" stroke="#AC471A" stroke-width="2"/>
+<circle cx="466.75" cy="337" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="342" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">+2.43  [+0.44, +4.43]</text>
+<text x="30" y="397" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.50 to &lt;0.70 · active</text>
+<text x="305" y="397" fill="#456279" font-weight="400" font-size="16" text-anchor="end">6,833</text>
+<line x1="398.93" y1="392" x2="408.57" y2="392" stroke="#007366" stroke-width="3"/>
+<line x1="398.93" y1="387" x2="398.93" y2="397" stroke="#007366" stroke-width="2"/>
+<line x1="408.57" y1="387" x2="408.57" y2="397" stroke="#007366" stroke-width="2"/>
+<circle cx="403.75" cy="392" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="397" fill="#007366" font-weight="600" font-size="16" text-anchor="end">0.00  [−0.19, +0.19]</text>
+<text x="30" y="452" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.50 to &lt;0.70 · weak</text>
+<text x="305" y="452" fill="#456279" font-weight="400" font-size="16" text-anchor="end">2,076</text>
+<line x1="384.27" y1="447" x2="493.03" y2="447" stroke="#AC471A" stroke-width="3"/>
+<line x1="384.27" y1="442" x2="384.27" y2="452" stroke="#AC471A" stroke-width="2"/>
+<line x1="493.03" y1="442" x2="493.03" y2="452" stroke="#AC471A" stroke-width="2"/>
+<circle cx="438.65" cy="447" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="452" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">+1.35  [−0.75, +3.45]</text>
+<text x="30" y="507" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.70 and up · active</text>
+<text x="305" y="507" fill="#456279" font-weight="400" font-size="16" text-anchor="end">3,658</text>
+<line x1="401.79" y1="502" x2="405.71" y2="502" stroke="#007366" stroke-width="3"/>
+<line x1="401.79" y1="497" x2="401.79" y2="507" stroke="#007366" stroke-width="2"/>
+<line x1="405.71" y1="497" x2="405.71" y2="507" stroke="#007366" stroke-width="2"/>
+<circle cx="403.75" cy="502" r="6.8" fill="#007366" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="507" fill="#007366" font-weight="600" font-size="16" text-anchor="end">0.00  [−0.08, +0.08]</text>
+<text x="30" y="562" fill="#132E42" font-weight="600" font-size="16" text-anchor="start">0.70 and up · weak</text>
+<text x="305" y="562" fill="#456279" font-weight="400" font-size="16" text-anchor="end">557</text>
+<line x1="390.43" y1="557" x2="435.65" y2="557" stroke="#AC471A" stroke-width="3"/>
+<line x1="390.43" y1="552" x2="390.43" y2="562" stroke="#AC471A" stroke-width="2"/>
+<line x1="435.65" y1="552" x2="435.65" y2="562" stroke="#AC471A" stroke-width="2"/>
+<circle cx="413.04" cy="557" r="6.8" fill="#AC471A" stroke="white" stroke-width="1.8"/>
+<text x="1028" y="562" fill="#AC471A" font-weight="600" font-size="16" text-anchor="end">+0.36  [−0.51, +1.23]</text>
+<line x1="30" y1="627" x2="1028" y2="627" stroke="#DCE5E9" stroke-width="1"/>
+<text x="30" y="654" fill="#456279" font-weight="400" font-size="15" text-anchor="start">A positive value means more measured interactions of that sign in the first ten. Additional weak returns are a cost.</text>
+<text x="30" y="677" fill="#456279" font-weight="400" font-size="15" text-anchor="start">Study-group intervals. Excludes targets without an active precedent and off-axis records. These strata use outcome identities.</text>
+</g>
+</svg>

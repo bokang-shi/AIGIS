@@ -1,0 +1,119 @@
+{
+  "programs": {
+    "transfer/admissible22.py": "de4077e845de5b143dbb9099c4e8db009ecd4e2843c31c27b7e98e4b7e221901",
+    "transfer/capacity22.py": "642d2ac39cac473f97e2fa6dd3963d228ce5318afdc30b09cd51fa4d8699177d",
+    "transfer/corroborate22.py": "4b87f06f53c54dad14db5d87445c1dc89f71df1d3c3ef1233ba09c4666c6e27c"
+  },
+  "recipes": {
+    "dBudgetB": {
+      "args": [
+        "evidenceB",
+        "matchedB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 28,
+      "program": "79b4abeef7b7722e",
+      "script": "transfer/capacity22.py",
+      "wall": "00:15:00"
+    },
+    "dEvidenceA": {
+      "args": [
+        "mediatedA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "3b6c53b9583b9ec1",
+      "script": "transfer/support22.py",
+      "wall": "00:44:00"
+    },
+    "dJointB": {
+      "after": [
+        "dProof1",
+        "dProof2",
+        "dProof3"
+      ],
+      "args": [
+        "admitB",
+        "evidenceB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 31,
+      "program": "fc9e4142bd2a0adf",
+      "script": "transfer/admissible22.py",
+      "wall": "00:20:00"
+    },
+    "dMeasureA": {
+      "after": "dEvidenceA",
+      "args": [
+        "mediatedA",
+        "admitA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 29,
+      "program": "c9ef6779de4d8e8b",
+      "script": "transfer/support_read22.py",
+      "wall": "00:25:00"
+    },
+    "dProof1": {
+      "args": [
+        "evidenceB1",
+        "actual"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 33,
+      "program": "d668b1a530c8ab98",
+      "script": "transfer/corroborate22.py",
+      "wall": "00:29:00"
+    },
+    "dProof2": {
+      "args": [
+        "evidenceB2",
+        "donor"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 33,
+      "program": "d668b1a530c8ab98",
+      "script": "transfer/corroborate22.py",
+      "wall": "00:29:00"
+    },
+    "dProof3": {
+      "args": [
+        "evidenceB3",
+        "query"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 33,
+      "program": "d668b1a530c8ab98",
+      "script": "transfer/corroborate22.py",
+      "wall": "00:29:00"
+    }
+  }
+}

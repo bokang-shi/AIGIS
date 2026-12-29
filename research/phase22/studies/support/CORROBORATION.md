@@ -1,0 +1,21 @@
+# F5 • Require molecule-specific evidence from independent parts of the reference bank
+
+## Hypothesis
+
+Receptor affinity alone gave limited benefit in the earlier confidence study. A close historical protein may have no reason to support this particular ligand. Instead, condition transfer on a reported pair that simultaneously resembles both endpoints. Test whether independent historical receptor groups corroborate the relationship. This analysis uses the already inspected F5 development panel. It is exploratory.
+
+Every pair retains the earlier H six-bank predictions using the same opportunities at validation and assessment. Apply the procedure separately to the historical second outer omission and to the first outer omission. These are correlated analyses with the same source records. The second direction, `B`, is primary, since the earlier H comparison found higher precision there. All new evidence comes from training records outside the exact outer group of the receiving protein. Recovery diagnostics cross-check all 25 training omissions against the earlier signed fit and prediction roles.
+
+## Evidence scores
+
+For a query ligand and receptor, a training pair has joint strength equal to the product of the fixed five-view chemical and three-view biological similarities. The chemical weights are .54 and four × .115. The affinity weights are .55 for alignment, .30 for domain and .15 for sequence. For each historical inner group retain three maxima. The first uses reports, the second uses reports from a different molecular connectivity, and the third uses the supplied sampled non-reports. Non-reports have no implication of measured inactivity.
+
+Use the best score across groups as the strongest support. The second highest across distinct groups equals the smallest maximum across all leave-one-inner-group omissions. It measures reproducibility of the strongest evidence when one group can disappear. The groups are disjoint sets of proteins. The assignment is unrelated to chemical similarity, and the relevance of this condition is an empirical question.
+
+Define `v = z² / (z² + a²)` with `z` equal to the strongest support, the second strongest, their geometric mean, or the strongest distinct-connectivity support. The fifth variant uses the strongest support and adds squared strongest sampled support to the denominator. Use `a = .075` and `a = .225`, the earlier .15 and .45 affinity boundaries at chemical similarity .5. The continuous transforms multiply the pre-existing score by `v` or `sqrt(v)`, or multiply its odds by `v`. Preserve all 5,340 receiving rows. There is no hard eligibility rule. Additional controls apply the two score-scale penalties to strongest sampled support. They cannot enter selection.
+
+## Validation-only selection
+
+For each of the two original H classifiers, retain the unmodified score and the 30 positive-support transforms. Five additional folds by receptor sequence hash, seed 818779, split the 2,768 validation pairs. In each fold choose the highest Matthews-optimal cutoff on the other four folds, applying it to all scored pairs in the omitted group. Pool the omitted decisions. A candidate qualifies if neither recall nor Matthews correlation falls more than .025 below the corresponding pooled unmodified classifier and if its recall is at least .65. Include the unmodified classifier as a fallback. Select by the largest nominal one-sided 95% lower precision estimate using crossed connectivity and receptor score contributions, breaking ties by recall, MCC and then fixed roster order. This statistic orders policies and makes no claim about simultaneous coverage.
+
+The final decision uses the highest MCC-optimal threshold on all validation pairs, exactly as for the original Komet and AIGIS reference scores. The two validation-selected policies and a simple geometric-mean rule with `a = .075` and score-scale square-root discount are identified before re-opening the pinned assessment outcomes. Record the complete candidate roster and assess any strongest retrospective policy separately from the validation selections. Compare per-threshold results, 1,629 equal calls, the 1,540-report diagnostic, affinity strata and paired uncertainty. Keep the production model, deployed software and independent assessment untouched.

@@ -1,0 +1,37 @@
+{
+ "arms": {
+  "aligned": "DPPUUA",
+  "annotated": "DPPPPD",
+  "assay": "DAAAAA",
+  "direct": "DDDDDD",
+  "permuted": "DMMMMD",
+  "retained": "DPMUVA",
+  "shuffled": "DMMVVA"
+ },
+ "carriers": {
+  "assigned": [
+   "jCarrierPos",
+   "343150.pbs-8",
+   "a017a58baad922bb553337428d4ba1d63e8ca563118d983f31fd6ca67d5c6fe6"
+  ],
+  "permuted": [
+   "jCarrierNull",
+   "343152.pbs-8",
+   "e7529567cd64ff1320bbfbfe1a5e37d8ae1250a53d904b146ceda5ca2eea313c"
+  ],
+  "unsigned": [
+   "jCarrierExpo",
+   "343153.pbs-8",
+   "58c43f94cafc9beb42815a1bf7ad6fc437fc42c7b2bd30bd7128464c458d9f94"
+  ]
+ },
+ "elapsed": 918.0941167077981,
+ "legacy": false,
+ "manifest": "c8d6a1594983cb082f1aea8a5057b6bf5c60a1cdd4e492feed6d4987c541c952",
+ "measurement_fields": false,
+ "omitted_together": 2,
+ "plan": "dd72ade22905b04cb177330afb56a248e0e4b6a5ebc9a9cb16b548cccb2d3082",
+ "posteriors": "jDouble,342879.pbs-8,0c0f1713badcba4b2b55395e5f89e71575aefb831621b9c61152295ece1bf092",
+ "reference": "86e758037cf24e0ee38fda2845f8dc86daf61cb57b1fd3f9e751ac85d18b4f0c",
+ "roles": 4
+}

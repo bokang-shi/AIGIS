@@ -1,0 +1,86 @@
+{
+  "assessment": "reviewed_F5",
+  "code": {
+    "decision_uncertainty22.py": "a4f7be95e00dc63943007a5472a1876a97e6b524723f97965b54a7c77cd5ed6c",
+    "review_family22.py": "70ff4b7a7f2995cd2c974cb4729b7b08e1b9050621904c1b68b6bb6fee29fa60",
+    "review_near22.py": "1954cbab9717c59ec1b759109da54112f54670cb1330aae83153c81975edef29"
+  },
+  "eligible_sha256": "d4db2c968396c1708e92e81bbcf64ddfd3321d5a7b3ab20bb0faba518bb71e9f",
+  "files": {
+    "DESIGN.md": {
+      "bytes": 4257,
+      "sha256": "96a8ae0c0c859d4a9e72fd65bde7d3b25ad60fb9c52786143f97f1ee492e7418"
+    },
+    "README.md": {
+      "bytes": 5538,
+      "sha256": "eae464865d8257f6cc10bb1a12248cd447819ecc1df9c79654c215c652d68fb3"
+    },
+    "blocks.tsv": {
+      "bytes": 924,
+      "rows": 25,
+      "sha256": "2257e9a59a30060efd669016cede3a9d664846b90854e381f0ad788438535d6a",
+      "source_sha256": "2257e9a59a30060efd669016cede3a9d664846b90854e381f0ad788438535d6a"
+    },
+    "calibration.tsv": {
+      "bytes": 10272,
+      "rows": 52,
+      "sha256": "015b0bab9ea700f899f7d6bf77db6343c8dd481a464520a0004509de437190e2",
+      "source_sha256": "015b0bab9ea700f899f7d6bf77db6343c8dd481a464520a0004509de437190e2"
+    },
+    "conformal.tsv": {
+      "bytes": 29425,
+      "rows": 180,
+      "sha256": "4f80f5367956ac7f538f9444b2b200bde3072c404c9306e8beceb0a936f27f86",
+      "source_sha256": "4f80f5367956ac7f538f9444b2b200bde3072c404c9306e8beceb0a936f27f86"
+    },
+    "coverage.tsv": {
+      "bytes": 20121,
+      "rows": 136,
+      "sha256": "e9ecfb489682de4643786738ee46f1618bc71f908d6e6a93d7780a17580816f0",
+      "source_sha256": "e9ecfb489682de4643786738ee46f1618bc71f908d6e6a93d7780a17580816f0"
+    },
+    "fixed_work.tsv": {
+      "bytes": 33928,
+      "rows": 216,
+      "sha256": "75314561ccfa484f041484957ae9659a8e1e7511384cf8f8df3b4bfe2378557c",
+      "source_sha256": "75314561ccfa484f041484957ae9659a8e1e7511384cf8f8df3b4bfe2378557c"
+    },
+    "metrics.tsv": {
+      "bytes": 8657,
+      "rows": 30,
+      "sha256": "5bded10c2ee15bbf0f192ec6941501905abf2b87aa1e527a79790a6deedf4c2f",
+      "source_sha256": "5bded10c2ee15bbf0f192ec6941501905abf2b87aa1e527a79790a6deedf4c2f"
+    },
+    "pairs.tsv": {
+      "bytes": 54820,
+      "rows": 357,
+      "sha256": "549613a728ae57f350dd3676b2f5ea68c56f1e83dcea02abfa380bf58083c719",
+      "source_sha256": "549613a728ae57f350dd3676b2f5ea68c56f1e83dcea02abfa380bf58083c719"
+    },
+    "subgroups.tsv": {
+      "bytes": 19162,
+      "rows": 119,
+      "sha256": "ecbafab8ff252d8f02925409f009e63936e823d2cb9c7db1d497d17e25c9ed22",
+      "source_sha256": "ecbafab8ff252d8f02925409f009e63936e823d2cb9c7db1d497d17e25c9ed22"
+    },
+    "uncertainty.tsv": {
+      "bytes": 90566,
+      "rows": 540,
+      "sha256": "5a414b7e30ba66f4e3404b28b72ba946773c2eb721c24b117bbe7a40f1948440",
+      "source_sha256": "5a414b7e30ba66f4e3404b28b72ba946773c2eb721c24b117bbe7a40f1948440"
+    },
+    "workload.tsv": {
+      "bytes": 43295,
+      "rows": 210,
+      "sha256": "416f6496afbfd67e938f01a278da99270cbbb9183908e3787c913df39b27cc7e",
+      "source_sha256": "416f6496afbfd67e938f01a278da99270cbbb9183908e3787c913df39b27cc7e"
+    }
+  },
+  "models": 900,
+  "prior_score_lock_sha256": "2619787c4962beb4e96f1775e4d0c8d17ea70051b399fdd5dd3e891fd31ba219",
+  "reviewed_target_sha256": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "rules_sha256": "ad9af84fe99710e3053fe39386a0dd50b780094b364ef58031128eb1da3378be",
+  "score_lock_sha256": "484f6152c45b0868bf32a05206577e5df1468a0f910704a9f80e99fdc9d0c97e",
+  "tables": "Terminal missing values are written as NA.",
+  "training_sha256": "a0ff1a17dd2388cbdeb1b2f227a05af9ce9b2ec745c0c673648cdcca1bf578a3"
+}

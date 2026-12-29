@@ -1,0 +1,10 @@
+group	metric	n	drug_pairs	target_pairs	previous	before	batch	leader	score	change	raw	raw_score	vs_raw	processed	atlas	vs_processed
+all	macro_drug_pair	47595	480	12705	moleculeV	0.8211204802	migrateG	exchange_turn_guard_adjust_biology	0.8438438906	0.0227234104	avg_kd	0.9084859595	-0.0646420689	normalized_avg_kd	0.9095114363	-0.0656675457
+all	macro_target_pair	47595	480	12705	separate	0.7658072944	levelG	all_delta_biology_screen_sign	0.8179636558	0.0521563614	avg_kd	0.9535828967	-0.1356192409	normalized_avg_kd	0.9555070555	-0.1375433997
+all	entry	47595	480	12705	separate	0.7765731695	levelG	all_delta_biology_screen_potency	0.8252337430	0.0486605735	avg_kd	0.951633575	-0.1263998320	normalized_avg_kd	0.9519277235	-0.1266939805
+same_endpoint	macro_drug_pair	40664	458	11380	moleculeV	0.8063056992	migrateG	exchange_turn_guard_adjust_biology	0.8307596732	0.0244539740	avg_kd	0.9140986375	-0.0833389643	avg_kd	0.9140986375	-0.0833389643
+same_endpoint	macro_target_pair	40664	458	11380	separate	0.7537951548	levelG	all_delta_biology_screen_sign	0.8120871176	0.0582919628	avg_kd	0.9561149543	-0.1440278367	normalized_avg_kd	0.9566736854	-0.1445865678
+same_endpoint	entry	40664	458	11380	separate	0.7682225064	priorityG	turn_kernelDorderedMeanIC50	0.8186602400	0.0504377336	avg_kd	0.9529805233	-0.1343202833	avg_kd	0.9529805233	-0.1343202833
+cross_scaffold	macro_drug_pair	47595	480	12705	moleculeV	0.8211204802	migrateG	exchange_turn_guard_adjust_biology	0.8438438906	0.0227234104	avg_kd	0.9084859595	-0.0646420689	normalized_avg_kd	0.9095114363	-0.0656675457
+cross_scaffold	macro_target_pair	47595	480	12705	separate	0.7658072944	levelG	all_delta_biology_screen_sign	0.8179636558	0.0521563614	avg_kd	0.9535828967	-0.1356192409	normalized_avg_kd	0.9555070555	-0.1375433997
+cross_scaffold	entry	47595	480	12705	separate	0.7765731695	levelG	all_delta_biology_screen_potency	0.8252337430	0.0486605735	avg_kd	0.951633575	-0.1263998320	normalized_avg_kd	0.9519277235	-0.1266939805

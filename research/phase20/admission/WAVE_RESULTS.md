@@ -1,0 +1,18 @@
+# Conditional protein evidence passed 0.77 on exploratory lists
+
+The strongest original development list here scored **.7702024 MAP@10** against .7692052. Changing rank within the same ten recovered 121 measured actives at rank one and displaced 67 others. Twenty-five measured weak targets became first while 34 ceased to be first. The first-place totals were 13,429 measured actives and 1,457 measured weak, versus 13,375 and 1,466. Membership remained at 19,564 active and 7,879 weak associations.
+
+These comparisons use the same 21,856 queries, 18,164 with positives, 3,679 groups and 2,117 eligible proteins. The assay observations in this original benchmark are historical, of mixed dates and quality. Only the 18,323 eligible later predictions may change. The earlier 3,532 and one overlap alert are frozen. Historical models and orders retain Phase XVI development-optimized Local features. These are group-excluded additions within an already optimized development protocol. No independent evaluation was opened.
+
+## Concentration and mechanism
+
+* The crossing used 0.2 times the biological active logit minus the matched direct-model logit, clipped as in `wave_order20.py`. The strongest gain was sensitive to the initial rank-one policy. The predeclared comparison preserved the first three and reached .7692143, Δ+.000009 with paired grouped interval [−.000125, +.000143].
+* The exploratory change was +.000997 [−.002187, +.004182]. Positive-query AP rose on 379 molecules and fell on 388. Net increases occurred in 112 groups compared with 153 declines. Group 10 accounted for all 54 net first-place gains. Excluding this group, MAP changed from .765889 to .765288, a decline of .000601. The net weak change at rank one was still −9.
+* The method solves a fresh conditional model over 24 other chemically relevant proteins. On eight graph variants, removing a receiver from the 25-by-25 inverse reproduced direct refits within 1.2 × 10⁻¹⁵. Changing the receiver's own chemistry input had a maximum indirect effect below 7 × 10⁻¹⁶ in the real probe. Each of two matched reassignments moved all 2,117 proteins.
+* The 52 models used four existing outer group roles. The standalone later scoring branch uses no Local map or native slates. All pooled scores still retain the original earlier and veto orders. Biological search reached .662230 versus .654226 for direct, Δ+.008004 [.000132, .015875], with 487 more active and 532 more weak returns. The first assignment control scored .651689, Δ+.010541 [.002199, .018883], with +491 active and +539 weak relative to that control. Against role-swapped signs the gain was +.001448 [−.002606, .005502]. Detection of likely reporting is a plausible source of much of the biological gain. No evidence supports replacing the full incoming rankings by standalone retrieval.
+* The previously unreachable 143 queries are evaluation-only. The biological search found an active in one such query. A standalone annotation head found four, and neither warrants changing the delivered lists. The .7702024 order admits none.
+
+## Receipts
+
+CX3 342452 and 342476 verified projections. 342484 fitted and scored 52 models. 342510 packed the union of the leading fourteen per arm and incumbent positions. SHA-256 of the immutable forecast manifest `results/admission/wave_fit_A/slim.json` is `4333afc7212f57512aebbc43e9d84c1e2cafe6fc606e87d082f520592c8d341c`. The order receipt for 70 policies and controls, `workstation/admission/wave_fit_A/rank/orders.json`, is `329f9cce9b3c830137af7b2b5faa2d18b313850da8e9b1efbdac484247d9f7ea`. The key `against_direct_open` in `orders.npz` gives the exploratory ordering in legacy target IDs indexed by the supplied `q`. The archive remains separate from the default predictor.
+

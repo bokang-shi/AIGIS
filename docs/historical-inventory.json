@@ -1,0 +1,3201 @@
+{
+  "acquired_alias": "historical_assets.json locations.AIGIS_NATIVE_REFERENCE",
+  "additional_files": {
+    "ACQUIRED/centres.npz": {
+      "bytes": 11258,
+      "prior_pin": true,
+      "sha256": "057761a3f9c2cca973be03d8a69a583d0333546f7766f26a1479839fcc2b875e",
+      "stage": "receiver"
+    },
+    "ACQUIRED/graph.npy": {
+      "bytes": 5741179008,
+      "prior_pin": true,
+      "sha256": "07560951aa5c2f31ac3178cd942df4be703607db1d87db9e377f0390de50f136",
+      "stage": "receiver"
+    },
+    "ACQUIRED/learn.npy": {
+      "bytes": 1794118528,
+      "prior_pin": true,
+      "sha256": "156f256eaa35fc3f2480f0eec56100ccaa3de9f754b5349d853535e4ed21a9fb",
+      "stage": "receiver"
+    },
+    "ACQUIRED/summary.json": {
+      "bytes": 1517,
+      "prior_pin": true,
+      "sha256": "8d544bc18d5ad46274454233c8b3e0fd5c9937120e7bee38324dd8c70d951a6f",
+      "stage": "receiver"
+    },
+    "LAST/checkpoint/fold0/panels.json": {
+      "bytes": 6691,
+      "prior_pin": false,
+      "sha256": "6173ccf28d3ffa74be5d5390b870a445d4a3a029d4f83054a3889612af603d4c",
+      "stage": "receiver"
+    },
+    "LAST/checkpoint/graph.npz": {
+      "bytes": 222520872,
+      "prior_pin": false,
+      "sha256": "bcd8fb1b5a9a30571156f44abc370f95dc000bf960d583d71852648e88453d48",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/checks.json": {
+      "bytes": 1607,
+      "prior_pin": true,
+      "sha256": "acd303525c272622b09e9324a3df702e65ec7f4f0845f6cea6d604016b217160",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold0/balanced_reported.lgb": {
+      "bytes": 79383,
+      "prior_pin": false,
+      "sha256": "88ee9dce729f7101b1adb53db83f444ffc7f42eb6574cf6c490064673cf59c01",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold0/binary_confirmed.lgb": {
+      "bytes": 128076,
+      "prior_pin": false,
+      "sha256": "88a7d765c5f7408a77ad715c50461f5022fb4eabd37a3ca56f2e71f2c7774548",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold0/binary_probed.lgb": {
+      "bytes": 126893,
+      "prior_pin": false,
+      "sha256": "ac4409c75d452acb1817b00fe8e1e29768939d5c47915b4b34817ce18b29c569",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold0/binary_reported.lgb": {
+      "bytes": 126519,
+      "prior_pin": false,
+      "sha256": "5087c67999a5dad93f997e15bbc1d28bd5441473008efaad70a733fdb29ee3a9",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold1/balanced_reported.lgb": {
+      "bytes": 79561,
+      "prior_pin": false,
+      "sha256": "e01a82c8196e0cce44105828543af83ff4ebd72710832144d0b34ba6998bc98f",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold1/binary_confirmed.lgb": {
+      "bytes": 127830,
+      "prior_pin": false,
+      "sha256": "cc42c6ec8206685d8f68ed25360eae9ea2e275ac631f0c82aa5d25ff0bab868f",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold1/binary_probed.lgb": {
+      "bytes": 126679,
+      "prior_pin": false,
+      "sha256": "ece294b85d1d8b4098c130d59ca9fb174f41ed23b36dbb7af70494454aa2bf44",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold1/binary_reported.lgb": {
+      "bytes": 126617,
+      "prior_pin": false,
+      "sha256": "f4bdeb61db53f02496faade35ca8758290143ba79aab6d6d6a4b607887168194",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold2/balanced_reported.lgb": {
+      "bytes": 79642,
+      "prior_pin": false,
+      "sha256": "ef17f240312a06db4e4266b3b088c1f13dd3899e8e87950212e8d3a128c2e201",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold2/binary_confirmed.lgb": {
+      "bytes": 127974,
+      "prior_pin": false,
+      "sha256": "ae8adf508737d92e55aa6ba029e6eb2548e9ac7e6295aab0511d3e4378ea1d1f",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold2/binary_probed.lgb": {
+      "bytes": 126926,
+      "prior_pin": false,
+      "sha256": "1c549a6125589bc1a232f1391ac9edc73776a48db29e480e126dcc43f70842dc",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold2/binary_reported.lgb": {
+      "bytes": 126771,
+      "prior_pin": false,
+      "sha256": "6a8d26a4cffff3110dd057f07deb11536e4c858b12ef65362e103d0735a3822e",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold3/balanced_reported.lgb": {
+      "bytes": 79346,
+      "prior_pin": false,
+      "sha256": "3722ae53b40a789d1051c0482f800bcb89887f547c34016a8575deaa3532c329",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold3/binary_confirmed.lgb": {
+      "bytes": 127924,
+      "prior_pin": false,
+      "sha256": "d18ff44fb825af31aa733d04ab66168c19b4f958600903c4c67093875d3cb0f7",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold3/binary_probed.lgb": {
+      "bytes": 126755,
+      "prior_pin": false,
+      "sha256": "f9ed84f3efc932f4335bbf4f6e8d9bba73e665dbb8f6a5a3aefea94a18c00b3e",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/challenge/fold3/binary_reported.lgb": {
+      "bytes": 126614,
+      "prior_pin": false,
+      "sha256": "feacc545d7a1fdc2fb5b280a3b4a8a8b83d6f993c4cc963234874f2972a97f42",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/fits/views_6523_f0/final.pt": {
+      "bytes": 183913694,
+      "prior_pin": false,
+      "sha256": "f48b8f902b4d60b8a745dc5190dc753609643a3beb476e7760ced9e5a0b64f54",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/fits/views_6523_f3/final.pt": {
+      "bytes": 183913694,
+      "prior_pin": false,
+      "sha256": "75f5d74e0e91b7144ab5a3e395585dec2ef2febf64be04d9a2a22ee6bc35354e",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/fits/views_6523_f4/final.pt": {
+      "bytes": 183913694,
+      "prior_pin": false,
+      "sha256": "381f428d232a85361015a896c83a436ab2cbfab739598571454c84018f33ff4c",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/active.lgb": {
+      "bytes": 124994,
+      "prior_pin": false,
+      "sha256": "1d7a46376ea6f71bffb416cb6d3f0786811108518700b51fcda7ed7bb7c55448",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/columns.json": {
+      "bytes": 3523,
+      "prior_pin": false,
+      "sha256": "c5cb5750f579c337ecdad58f97a68058d4ec0bf5ef4f4ae94dcfd3705ecca2d4",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/conditional.lgb": {
+      "bytes": 65220,
+      "prior_pin": false,
+      "sha256": "7e026595ff563aa03467dc04c89a216789857a152a28b7204e6f9feee55a8b16",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/observed.lgb": {
+      "bytes": 125301,
+      "prior_pin": false,
+      "sha256": "f8736a913d3ca24cbb57851600307c33f3fb9284ee0ee5e24c3d7dcd9e40822a",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/rank.lgb": {
+      "bytes": 101384,
+      "prior_pin": false,
+      "sha256": "115fdde70e5c307977c62169233360bc4b05dd690cfa79a66759f9b7133bbed0",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/residual.lgb": {
+      "bytes": 76942,
+      "prior_pin": false,
+      "sha256": "91aba9b020f9a9237d735bc7abc5f49a084bf56b015e38cd8e2b12b472f0a3a7",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/settings.json": {
+      "bytes": 3269,
+      "prior_pin": false,
+      "sha256": "8bf575e9242b69774a29d07f73098f6c28c3aec46f3d8a7d03dc030ed1e3f3da",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/layers/fold0/weak.lgb": {
+      "bytes": 124853,
+      "prior_pin": false,
+      "sha256": "3e01f51f10ac84189a7d93e230009ce0095ad941b7491600cf686ea2feea00a2",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/models/fold0/donors.npz": {
+      "bytes": 19552648,
+      "prior_pin": false,
+      "sha256": "50aca4835ad07cb4ca4094dcecbf9bb9353cc592d3616a82d50fd76b4e8057a1",
+      "stage": "receiver"
+    },
+    "LAST/incumbent/models/fold0/independent.json": {
+      "bytes": 2813,
+      "prior_pin": false,
+      "sha256": "a3001ea0991ea56f006398a88d821a1ba6dde7604e5a3be6d9c93239101f1a6a",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/active.lgb": {
+      "bytes": 203685,
+      "prior_pin": false,
+      "sha256": "77bf7b13a683626d8c4cd65c5b908a55e124af1bb0f138cc4aed1083e3505a18",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/lower.lgb": {
+      "bytes": 170787,
+      "prior_pin": false,
+      "sha256": "abd204f042611db88185bd9e5896154dd6d63ff8d78c05e07299b7bcd457d246",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/observed.lgb": {
+      "bytes": 165917,
+      "prior_pin": false,
+      "sha256": "ed9a144b25b3102f56b71a69aaf66757d07eed0e17e1661623d20c3b67ad10b8",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/rank.lgb": {
+      "bytes": 149713,
+      "prior_pin": false,
+      "sha256": "dc57af97c239132589a7593796079e0a5b879e98a84e9b01ffe1d19c72845ea6",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/response.lgb": {
+      "bytes": 173478,
+      "prior_pin": false,
+      "sha256": "3b144bb02cebb782b221c386d47be96d2f8c0f0a76779da6eec806abcbe5790f",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/selective.lgb": {
+      "bytes": 165901,
+      "prior_pin": false,
+      "sha256": "8596ae3838ba8dba93492778d433701633bab6b67948a922ed6e30c58e1f73c1",
+      "stage": "receiver"
+    },
+    "LAST/models/fusion-0/weak.lgb": {
+      "bytes": 185587,
+      "prior_pin": false,
+      "sha256": "a4acf190ffc22fd3b5fb7b8efd8e625c9ce41f6910a372a6e5ed0850bc375d59",
+      "stage": "receiver"
+    },
+    "LAST/models/pair_first_0.lgb": {
+      "bytes": 159568,
+      "prior_pin": false,
+      "sha256": "24331d28a4452c5ee69240581213eef6f8f88604ad8800b5eefc9be02a28765f",
+      "stage": "receiver"
+    },
+    "LAST/models/pair_tail_0.lgb": {
+      "bytes": 161174,
+      "prior_pin": false,
+      "sha256": "a21ffeaf8cff015238737ce42e971ce659d2855523aa62f6f81c6a9de5adc815",
+      "stage": "receiver"
+    },
+    "LAST/receipts/live.json": {
+      "bytes": 717,
+      "prior_pin": true,
+      "sha256": "323c94f2f93092ede874eb113aaddad23c33ecea4f47cb9fce4c6e296a8acbbd",
+      "stage": "receiver"
+    },
+    "WORK/native/contrast.so": {
+      "bytes": 16096,
+      "prior_pin": true,
+      "sha256": "25d0970171951d0923e6b5d733c0be2edcdea77dc8417775b46f7e7de9af1571",
+      "stage": "encoder"
+    },
+    "WORK/native/nearest.so": {
+      "bytes": 25656,
+      "prior_pin": true,
+      "sha256": "af9395010cf721ec95c6e7b50083029b74f9d3f7e5237d307fb275cee96d0c52",
+      "stage": "encoder"
+    },
+    "WORK/native/policy_eval.so": {
+      "bytes": 16328,
+      "prior_pin": true,
+      "sha256": "8b0635568e40aca30ee9b55139a56054acc33d8d65caf31be4e0520493caadb7",
+      "stage": "encoder"
+    },
+    "WORK/native/rapid.so": {
+      "bytes": 21224,
+      "prior_pin": true,
+      "sha256": "d4d6671bd4c89ac18d90364f9443ae609458938de5060cb5372b3c9092dcfc08",
+      "stage": "encoder"
+    },
+    "WORK/native/scan.so": {
+      "bytes": 15904,
+      "prior_pin": true,
+      "sha256": "6b51d2ad9c17a7267829a0e0e03b5944c3f6f1cad2412e95a9222107d0acf2bd",
+      "stage": "encoder"
+    },
+    "WORK/native/series.so": {
+      "bytes": 21456,
+      "prior_pin": true,
+      "sha256": "f2265269e3f12f171c729d38a115520f3828c284606cfafb22d2336e552c9c54",
+      "stage": "encoder"
+    },
+    "WORK/phase17/input/ablate_6523.pt": {
+      "bytes": 183917979,
+      "prior_pin": false,
+      "sha256": "bb85972fe773cb914b842002e55ac36a55073d3b2eddbd723ceaeb0c2ce426ab",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/broad.npy": {
+      "bytes": 951417728,
+      "prior_pin": false,
+      "sha256": "8f5d06ca013af21d19dd449e20e0b6312dc8865469db5af20c92e1a8008a0924",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/control_1351.pt": {
+      "bytes": 160853871,
+      "prior_pin": false,
+      "sha256": "2d34e75b94a7854392689b866b50bf89fb864f591df17b969c593164d5f4ec76",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/development.npz": {
+      "bytes": 149866631,
+      "prior_pin": false,
+      "sha256": "4417ff744e955ff87bdcc1278ba3712f1523ce21fb6edd11b6dbf36d0a8bca59",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/graph_cache/manifest.json": {
+      "bytes": 366,
+      "prior_pin": true,
+      "sha256": "25334fe963053674978c0d2c2dea5778d01bf364c7fb0cd0e509b3637d94e895",
+      "stage": "encoder"
+    },
+    "WORK/phase17/input/graph_cache/w_graph.npy": {
+      "bytes": 6089072768,
+      "prior_pin": true,
+      "sha256": "e211029f4440f8eabef9d79d7bcf1c12d2e2f00e10800c9f25584db011243728",
+      "stage": "encoder"
+    },
+    "WORK/phase17/input/measured.npy": {
+      "bytes": 842700928,
+      "prior_pin": false,
+      "sha256": "43c583fc86b7d68de74a3c023297d17ef860ef0636a8f7ec21dd4bcdec902a2c",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/mode_1351.pt": {
+      "bytes": 194333191,
+      "prior_pin": false,
+      "sha256": "1782e1b37634642524580fdc0352816fa565efb870603499c977d7a2c7ad749c",
+      "stage": "receiver"
+    },
+    "WORK/phase17/input/views_6523.pt": {
+      "bytes": 183917979,
+      "prior_pin": false,
+      "sha256": "8f59306e322973e11c92a8b37b3b3ab9dba7e19351f170eea310a2a6e2fcecef",
+      "stage": "receiver"
+    },
+    "WORK/phase17/molecular/full/views_6523_f0/final.pt": {
+      "bytes": 183914206,
+      "prior_pin": false,
+      "sha256": "0f521905bdac464caa83a49ceb0beb9f20a9a94a8a5d0debaf75a012dd2f35c2",
+      "stage": "receiver"
+    },
+    "WORK/phase17/molecular/full/views_6523_f3/final.pt": {
+      "bytes": 183914206,
+      "prior_pin": false,
+      "sha256": "adf96311a8d347459479ddded3de8a359c697e40f4b6a347a26bfd041d1f505e",
+      "stage": "receiver"
+    },
+    "WORK/phase17/molecular/full/views_6523_f4/final.pt": {
+      "bytes": 183914206,
+      "prior_pin": false,
+      "sha256": "da77e014a99d3e6848ff684c09e49cd3b9b29d8c786ef758e86ebb6d1378f36b",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/active.lgb": {
+      "bytes": 125065,
+      "prior_pin": false,
+      "sha256": "f2ac32df53deb1ed619809f91f04d5041b4e6e3f571ba888dccacf551cc86dd7",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/columns.json": {
+      "bytes": 3523,
+      "prior_pin": false,
+      "sha256": "c5cb5750f579c337ecdad58f97a68058d4ec0bf5ef4f4ae94dcfd3705ecca2d4",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/conditional.lgb": {
+      "bytes": 65273,
+      "prior_pin": false,
+      "sha256": "376541bd41b02d4a9c6ec011db6a33c547c78fd9076cd63813f2708b366ab7c5",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/observed.lgb": {
+      "bytes": 125286,
+      "prior_pin": false,
+      "sha256": "6c45227917085329bbf3ccc71beedeb7b0450a103870841a5a7c7f585dbd6f7b",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/rank.lgb": {
+      "bytes": 101378,
+      "prior_pin": false,
+      "sha256": "0899f887d93103383cb97f80b9058d51158c481343f77298ff6798ace1e947b6",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/residual.lgb": {
+      "bytes": 76812,
+      "prior_pin": false,
+      "sha256": "5f6a64ce893913a1d32459b009ff97415f10632e050e189c0e82a58633f377b0",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/settings.json": {
+      "bytes": 3318,
+      "prior_pin": false,
+      "sha256": "50f0f4ace7d7841534f441f95ce1ce37f5c44efeba8a2ce4286a1baa950a78c6",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/layers/fold0/all_4187/weak.lgb": {
+      "bytes": 124954,
+      "prior_pin": false,
+      "sha256": "f3bd0c35727cbbd8bf084efb64e14b471fc0e9c235e826d919dedf9315e3cf46",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/models/fold0/donors.npz": {
+      "bytes": 19552648,
+      "prior_pin": false,
+      "sha256": "50aca4835ad07cb4ca4094dcecbf9bb9353cc592d3616a82d50fd76b4e8057a1",
+      "stage": "receiver"
+    },
+    "WORK/phase17/output/pilot/views/models/fold0/independent.json": {
+      "bytes": 2829,
+      "prior_pin": false,
+      "sha256": "73249fc476a2d0e9b396a613cedd07d40ff763ced0473478ebc583654334837b",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/active-1.lgb": {
+      "bytes": 485072,
+      "prior_pin": false,
+      "sha256": "3a48cf63529a3eede25007a2703d011d1a4819ca4cc64e847005a1614708e88b",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/cond-1.lgb": {
+      "bytes": 326641,
+      "prior_pin": false,
+      "sha256": "245ba1879ac89696ac22ebcf31e663b3668b49838a9c02b987f56734298a6b4b",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/cost-1.lgb": {
+      "bytes": 484393,
+      "prior_pin": false,
+      "sha256": "3fa3a6a0b7e88f400693dfdc4f46fb04d2985a2ed264154d6fd3611bd9de6fbb",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/record-1.lgb": {
+      "bytes": 485548,
+      "prior_pin": false,
+      "sha256": "a6bab3f294fc8db1b55b3d966a138cf6314b43277869430c7211fe70a98b7384",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/resid-1.lgb": {
+      "bytes": 369480,
+      "prior_pin": false,
+      "sha256": "af44572516d0f03ec63b62452035e56efd5ecbe9bfbe2d254fe75b3311904359",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/weak-1.lgb": {
+      "bytes": 484739,
+      "prior_pin": false,
+      "sha256": "ce49c5bd960b141bf58d68424cffb17bf8f84511394ad14ab40edb163a9a27bf",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/forests/solo01/xe-1.lgb": {
+      "bytes": 489608,
+      "prior_pin": false,
+      "sha256": "b9816fcdbdcbc10b23f3f643a2baa6aec75cebc3d58c13117d2d015328f1b75c",
+      "stage": "receiver"
+    },
+    "WORK/private/r16/core/tuned/solo_r1/map.npz": {
+      "bytes": 200420,
+      "prior_pin": false,
+      "sha256": "1eec29c2ed1ef7f95a00c304d1b577d63327a415b65cc96f450fd887a36b5ca2",
+      "stage": "receiver"
+    },
+    "WORK/resources/phase11/2026-12-12/pursuit/molecules/MoLFormer/extension/layer11.npy": {
+      "bytes": 915379328,
+      "prior_pin": false,
+      "sha256": "affb62e89b5e3f14446dc8e47c7646df61fe9903acc4da72634972c0ad0abb2b",
+      "stage": "receiver"
+    },
+    "WORK/resources/phase15_2026-12-19/molecular/fusion01/23/hidden.npy": {
+      "bytes": 75055232,
+      "prior_pin": false,
+      "sha256": "7872d9c01134843d32c8ea994a3a40e7e02ca066a7b70938835a1a5757c17242",
+      "stage": "receiver"
+    },
+    "XIX/inputs/joint/portable_service/fold0/detection.txt": {
+      "bytes": 176091,
+      "prior_pin": true,
+      "sha256": "0ce0d98a5d22bcd3f657a505365aaca294ecb3a9c3e7988bfdf815ccfa458d15",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/measured.txt": {
+      "bytes": 81919,
+      "prior_pin": true,
+      "sha256": "543f9d45ced6cea5623bccf1e33bf572f6a37003ac0c5ed1826666dbba38d24f",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/models.json": {
+      "bytes": 3232,
+      "prior_pin": true,
+      "sha256": "e9ed9c320cd21f457291e47365e4057b938479549a01bad8e7861147a262c61b",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/outcome.txt": {
+      "bytes": 175959,
+      "prior_pin": true,
+      "sha256": "f30fca38dc0b25942cd5881a2854d010bdf4b1b0c5d7303de93e3a0cb7721f60",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/signed_graph.npz": {
+      "bytes": 558605,
+      "prior_pin": true,
+      "sha256": "d4ec75cd5db2f5472c2de3563364410572c7870c1aaa5ca2f4019b1593f4e5bd",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/teacher.txt": {
+      "bytes": 287698,
+      "prior_pin": true,
+      "sha256": "d839c7e9bf417ff57ad378f47327ea36796d462b7c821998f989661c7172bb0a",
+      "stage": "joint"
+    },
+    "XIX/inputs/joint/portable_service/fold0/trade.txt": {
+      "bytes": 127330,
+      "prior_pin": true,
+      "sha256": "97a2a757a60140169895fc2d8eb01b81d3a1d707405491312bc4be2374eb633a",
+      "stage": "joint"
+    },
+    "XIX/models/chronology/front_a/7_aligned_active.txt": {
+      "bytes": 1101508,
+      "prior_pin": false,
+      "sha256": "157d48de100b2c6a752de89626b887bd237f59889691eda4e69a83246b5c8331",
+      "stage": "receiver"
+    },
+    "XIX/models/chronology/front_a/7_aligned_reported.txt": {
+      "bytes": 1101569,
+      "prior_pin": false,
+      "sha256": "8703a1612cf667e5aa0153601bb36f6f1bdedd8f56f9e9871e479df665822180",
+      "stage": "receiver"
+    },
+    "XIX/models/chronology/front_a/7_aligned_response.txt": {
+      "bytes": 736526,
+      "prior_pin": false,
+      "sha256": "7dd0b9775bc449740f774da47644a2fa81c83014156b76a835f758b7c36f4c2a",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/SHA256SUMS": {
+      "bytes": 2621,
+      "prior_pin": false,
+      "sha256": "2d09b765f7d9dd4209deeacf687c8a7745f2b9b26e8b5ded2d359323e75f366e",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/chronology/clock_service19.py": {
+      "bytes": 5331,
+      "prior_pin": false,
+      "sha256": "49a8fa9880286a26cc0c7e0dd6dd3bcd364401e3f01ec9ac10653fed4f991738",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/chronology/dynamics19.py": {
+      "bytes": 8217,
+      "prior_pin": false,
+      "sha256": "edd9a3fd02e9b871c431f00866b59fe1aa776662d17692c234fbdff88f74de22",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/chronology/front19.cpp": {
+      "bytes": 2758,
+      "prior_pin": false,
+      "sha256": "3fdc68242851499c47fdc73f74ff9e21c0710e485cb6cb534bf692c00fba8b05",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/chronology/mine19.py": {
+      "bytes": 3879,
+      "prior_pin": false,
+      "sha256": "612ccffc7d62882cb7f4868dda64162b3c8ac8d858d62bbd48b0fc1b2a26a71f",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/chronology/year19.py": {
+      "bytes": 4271,
+      "prior_pin": false,
+      "sha256": "21c7cc08cca2155e6656716ffc034204c64be2f47b45bfe8cc0bec4a3c75494f",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/independent/core19.py": {
+      "bytes": 5977,
+      "prior_pin": false,
+      "sha256": "4fc1001cf0055808968160446a6351056c2d8080069cbd04b7d878f04101fea2",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/independent/trade19.py": {
+      "bytes": 6431,
+      "prior_pin": false,
+      "sha256": "52085189345160ac988ebf9201f0a1c248c3eb1232c7b360bc4b0792a5c0a935",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/independent/trade_expected19.py": {
+      "bytes": 714,
+      "prior_pin": false,
+      "sha256": "3d34e490fd38c49d79244e0ad8713c4dd2f36a18897b624d435f8b00cf7fbf5b",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/independent/trade_guard19.py": {
+      "bytes": 1957,
+      "prior_pin": false,
+      "sha256": "8df6f253bd6d6711a234076c6e9083d53688f5c80f4a40696e918f8f43d34cb1",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/independent/trade_guard_expected19.py": {
+      "bytes": 865,
+      "prior_pin": false,
+      "sha256": "60727edcfbade8dcb892fca1ead54ad454f803074058c33da08fed27b4569651",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/component_lead19.py": {
+      "bytes": 5504,
+      "prior_pin": false,
+      "sha256": "e50c1eca057f5d9ebfe7d10cbdcae0f5057bba11cb58920b5285e0ac336eb7a8",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/component_parity19.py": {
+      "bytes": 1917,
+      "prior_pin": false,
+      "sha256": "b3370f1ee0ddd8599e14843dcebd64e67f4e9754083702e98f24efdddc7ae184",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/component_tail19.py": {
+      "bytes": 2386,
+      "prior_pin": false,
+      "sha256": "b9b12e525cc618399d96346b646d8106dbd9796ad87074ff90e93591d757b772",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/component_tail_fixture19.py": {
+      "bytes": 1634,
+      "prior_pin": false,
+      "sha256": "2009cea52db781f1e5d414dd060b6e085aafccbab963987b5831a8809fae46fc",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/confusion_source19.py": {
+      "bytes": 1020,
+      "prior_pin": false,
+      "sha256": "e674c74307e1f6ed28401a503d8d44ba8ad4a0e40f663132bb649dcb2c1d421e",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/enriched_head19.py": {
+      "bytes": 3531,
+      "prior_pin": false,
+      "sha256": "92f305ef48263e3ee98c3aee66f6e8c40c539b82a5b530b627b80c1c56d6486a",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/enrichment_core19.py": {
+      "bytes": 3084,
+      "prior_pin": false,
+      "sha256": "1e2595877cf14310063b4d4775716be82f7c4d4d02096983ae5916a68d6f0046",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/library_graph19.py": {
+      "bytes": 4949,
+      "prior_pin": false,
+      "sha256": "05d4fb1281ac6a1591f293f7376c02e85dcb65b2e8c8e95feb6d2f1ca23185de",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/outside_lead19.py": {
+      "bytes": 8113,
+      "prior_pin": false,
+      "sha256": "e6a0defd2bac94611d4fb3696984c26d9c2d1604a253087f38070e044de2be31",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/prefix_assign19.py": {
+      "bytes": 9770,
+      "prior_pin": false,
+      "sha256": "d8064a231ff07df4b37992da02845c319bfc417d9483ab3c0f9c9f46224ac303",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/season_roles19.py": {
+      "bytes": 7116,
+      "prior_pin": false,
+      "sha256": "3523eccc3958bfe11088da6e3a2e63f675d4ba8330e39b565527c49ab7d76660",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/joint/season_tail19.py": {
+      "bytes": 9168,
+      "prior_pin": false,
+      "sha256": "fbaf088973954dbef5822b9f45739541b641c86c559932a2438ef22b66954294",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": false,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": false,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/series/clock_path19.py": {
+      "bytes": 5223,
+      "prior_pin": false,
+      "sha256": "f01ffbb36494152e1ce4eba4809862094ecd42ce279681bec179fb674efb7f7e",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/series/extended_run19.py": {
+      "bytes": 9904,
+      "prior_pin": false,
+      "sha256": "84066b8c3ec190f3a8c25f177260c24464efa1fc4a10fe964cb151910324b3cb",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/series/time_expected19.py": {
+      "bytes": 1345,
+      "prior_pin": false,
+      "sha256": "a60ee867a565804fa5e051ee788eca6e2d958c8c483d13adc218053c1d412a49",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d09b765f7d9dd42/spec.json": {
+      "bytes": 435,
+      "prior_pin": false,
+      "sha256": "f91e38445726afda19261263238b1beaaa68f5e3a70b5976ffb219c9d09cf8dc",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/SHA256SUMS": {
+      "bytes": 2184,
+      "prior_pin": false,
+      "sha256": "2d3752026daac012daedb68ace60c3d9d8d1a0e71a25e16695434472c634029a",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/active_mode19.py": {
+      "bytes": 4658,
+      "prior_pin": false,
+      "sha256": "57304c760ac3fa0d0db4894d26eb0e17c91ef8b272096429c255bdf23b998d0d",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/chemical_modes19.py": {
+      "bytes": 6075,
+      "prior_pin": false,
+      "sha256": "8ffc2419e4fcddedbfe0628caac465730d0ca7a6c4b5378121c50526be4ccf66",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/compact_service19.py": {
+      "bytes": 6404,
+      "prior_pin": false,
+      "sha256": "9e72b0e9b958b6cdabe1a6346844931fedd7dd3792a9fd3987b7d6f3b9d4e367",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/core19.py": {
+      "bytes": 5977,
+      "prior_pin": false,
+      "sha256": "4fc1001cf0055808968160446a6351056c2d8080069cbd04b7d878f04101fea2",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/profiles_model19.py": {
+      "bytes": 8039,
+      "prior_pin": false,
+      "sha256": "e792fe7153d36e8c9c48232c3a2ea429d61571fa90a8683b122af7ccf71e102d",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/profiles_packet19.py": {
+      "bytes": 4496,
+      "prior_pin": false,
+      "sha256": "065cb05c1993ac987b889ffb68bf74170afd685c64a57f504175ea588ccbba17",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/profiles_register19.py": {
+      "bytes": 7654,
+      "prior_pin": false,
+      "sha256": "3e0ffd9dca54cac1225b2b7fd8d0cf07c453724147b48fd7a3c2f29af88c366d",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/program_history19.py": {
+      "bytes": 6140,
+      "prior_pin": false,
+      "sha256": "81359e45193fc0380c5fb2799d9eb083cca85da377910725829f7689aa232d46",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/solo_ten19.py": {
+      "bytes": 6275,
+      "prior_pin": false,
+      "sha256": "65d80bda3798b5d8a6d2d6bcc8cadb06f530f01489a054a6322f1e6c374a709f",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/tournament19.py": {
+      "bytes": 4702,
+      "prior_pin": false,
+      "sha256": "632048f41b651d0ab1adff808d6ae1b8c2322e87cff36b7409da98c86c13e398",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/independent/tournament_decide19.py": {
+      "bytes": 3266,
+      "prior_pin": false,
+      "sha256": "d5f0b26c708f7be99edccd9562435676adb114314c9454b00e53b23b00f03f27",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/joint/signed_service19.py": {
+      "bytes": 4934,
+      "prior_pin": false,
+      "sha256": "f7e959598db06664ec3a74aa7230aca1bd5e6943a6f4430b09cba41e52ff6358",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": false,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": false,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/ops/team19.py": {
+      "bytes": 2110,
+      "prior_pin": false,
+      "sha256": "3c4c64a079a7af5c0250128c260a362e24be259c14692cc1113bf5d620af0c7e",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/nearest19.py": {
+      "bytes": 9366,
+      "prior_pin": false,
+      "sha256": "d2f3655b7826b12c74eea2efb515798a4c4d68ee4e0d6f81996dda830bbfe5c4",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/register19.py": {
+      "bytes": 4607,
+      "prior_pin": false,
+      "sha256": "583c03affb7efdda59c5eb4bad778a4245d2a84cc6202f2cd57c2288c7d44ce7",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/series_evidence19.py": {
+      "bytes": 7339,
+      "prior_pin": false,
+      "sha256": "4d47b837147c2d512abf7cc31328d9243a2c61fcd7c9b3703b94f7f9df29f57d",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/serve_shards19.py": {
+      "bytes": 4364,
+      "prior_pin": false,
+      "sha256": "1181f7578e292a2562e4ca6c01052f43dd821091dc48ffca770ad30301113fd5",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/serve_stable19.py": {
+      "bytes": 1234,
+      "prior_pin": false,
+      "sha256": "6a2891de4862519c340863f1a1f5de15a972202c78a08c6036d78bb2b65abdda",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/study_service19.py": {
+      "bytes": 8357,
+      "prior_pin": false,
+      "sha256": "0a403a680669aa442962b5df2ce315742300912fd020e81f178c440e76ebc14e",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/series/study_sim19.cpp": {
+      "bytes": 1139,
+      "prior_pin": false,
+      "sha256": "a1e8cbffb586e145eb247f390a6da95eff8abc85da84fba20ab027a9cd565100",
+      "stage": "receiver"
+    },
+    "XIX/releases/2d3752026daac012/spec.json": {
+      "bytes": 234,
+      "prior_pin": false,
+      "sha256": "f9d00c6d91c7c040f836e2b3cbe1023ffdc7ff2cf659346f78c4e4037736bdfd",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/SHA256SUMS": {
+      "bytes": 961,
+      "prior_pin": false,
+      "sha256": "5057377dcf3a0b3d28d1f2d73b7d753b67d966c52773000b9c7b4cba8dab5a98",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/censored_peers19.py": {
+      "bytes": 6573,
+      "prior_pin": false,
+      "sha256": "03c4390c89c9adb83b02de88a4b753850b4584591ed699c7bcacf2c86e07aa7c",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/confusion_source19.py": {
+      "bytes": 1020,
+      "prior_pin": false,
+      "sha256": "e674c74307e1f6ed28401a503d8d44ba8ad4a0e40f663132bb649dcb2c1d421e",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/entrant_launch19.py": {
+      "bytes": 5877,
+      "prior_pin": false,
+      "sha256": "cff9ac84f017eb11a0d6bccca74bb46c2649ef250f0cf37636b2e57f3cc34b2d",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/entrant_order19.py": {
+      "bytes": 3809,
+      "prior_pin": false,
+      "sha256": "535c7ecdc2c54f571229fd8e059beeced5063c0c536213f94234716de399eaf4",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/entrant_service19.py": {
+      "bytes": 3281,
+      "prior_pin": false,
+      "sha256": "9627f5a06230d2ff49e445700c3c48194f3dc4292e7bd24f0715047304cdc407",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/joint_partitions19.py": {
+      "bytes": 7023,
+      "prior_pin": false,
+      "sha256": "9c0d806dc61df7887def9ddf49236fa17bedc4782bb8b37482b653f5fc29e964",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/joint/lead_tail19.py": {
+      "bytes": 6112,
+      "prior_pin": false,
+      "sha256": "f729b3040dbf1ba3c3bcde74b199e6b9685a9f83c1b24b8f1c016abffa8dabc0",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": false,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": false,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/5057377dcf3a0b3d/spec.json": {
+      "bytes": 208,
+      "prior_pin": false,
+      "sha256": "87173aed16f983b7f5efa01961a055532d5430158a5aeccbb95abf55ce80ef5d",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/SHA256SUMS": {
+      "bytes": 3212,
+      "prior_pin": false,
+      "sha256": "8bc3f39a4814f2688e691a7078765fcf371ce0f436f4da55d97bc50ba97830e6",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/active_mode19.py": {
+      "bytes": 4658,
+      "prior_pin": false,
+      "sha256": "57304c760ac3fa0d0db4894d26eb0e17c91ef8b272096429c255bdf23b998d0d",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/chemical_modes19.py": {
+      "bytes": 6075,
+      "prior_pin": false,
+      "sha256": "8ffc2419e4fcddedbfe0628caac465730d0ca7a6c4b5378121c50526be4ccf66",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/compact_service19.py": {
+      "bytes": 6404,
+      "prior_pin": false,
+      "sha256": "9e72b0e9b958b6cdabe1a6346844931fedd7dd3792a9fd3987b7d6f3b9d4e367",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/cx_live19.py": {
+      "bytes": 6181,
+      "prior_pin": false,
+      "sha256": "e6129bfda4409fc6740a15fdc2be421c618e31dd801f078ac808a27871a2429b",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/profiles_model19.py": {
+      "bytes": 8039,
+      "prior_pin": false,
+      "sha256": "e792fe7153d36e8c9c48232c3a2ea429d61571fa90a8683b122af7ccf71e102d",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/solo_ten19.py": {
+      "bytes": 6275,
+      "prior_pin": false,
+      "sha256": "65d80bda3798b5d8a6d2d6bcc8cadb06f530f01489a054a6322f1e6c374a709f",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/tournament19.py": {
+      "bytes": 4702,
+      "prior_pin": false,
+      "sha256": "632048f41b651d0ab1adff808d6ae1b8c2322e87cff36b7409da98c86c13e398",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/independent/tournament_decide19.py": {
+      "bytes": 3266,
+      "prior_pin": false,
+      "sha256": "d5f0b26c708f7be99edccd9562435676adb114314c9454b00e53b23b00f03f27",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/integration/raw_observed19.py": {
+      "bytes": 3110,
+      "prior_pin": false,
+      "sha256": "204993a1daff482056fed064025b4dc68cced5a1ff064e40f1e8549ae6133e88",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/active_launch19.py": {
+      "bytes": 8947,
+      "prior_pin": false,
+      "sha256": "f761fa56658290ef9ad8e38e9fd5172d542d0b449fb51d4b1c684ab1090d2645",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/active_library19.py": {
+      "bytes": 4509,
+      "prior_pin": false,
+      "sha256": "32571b4218cae2622fd30fd58ad5a3b90943241033014485a5a492e4986c2414",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/coherent_predict19.py": {
+      "bytes": 6264,
+      "prior_pin": false,
+      "sha256": "55d01d21cf0c32381890d4a31d6faf2a4e947264b892289d7fc0cf824d1f01df",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/context_ballot19.py": {
+      "bytes": 3759,
+      "prior_pin": false,
+      "sha256": "5d9688e8214bbe1e956a2335547b3087a7fe916d0d5461523bae056c4169f08d",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_direct19.py": {
+      "bytes": 4434,
+      "prior_pin": false,
+      "sha256": "3541eeffded6f650c89c188e1833d3498cc8aaf7c8c4012aacbeda719c78b1dc",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_graph19.py": {
+      "bytes": 4949,
+      "prior_pin": false,
+      "sha256": "05d4fb1281ac6a1591f293f7376c02e85dcb65b2e8c8e95feb6d2f1ca23185de",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_policies19.py": {
+      "bytes": 3356,
+      "prior_pin": false,
+      "sha256": "0dd7a636947ae52c6691ab05d537859bef17cf314319044dc94bd671c0cb1057",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_profile19.py": {
+      "bytes": 5811,
+      "prior_pin": false,
+      "sha256": "174ee98c267e3fa5f9cb3b528e2888d059abd9a59b2242277c2ef6bda5353cb1",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_router19.py": {
+      "bytes": 4161,
+      "prior_pin": false,
+      "sha256": "338d90016ed09b168bac45eef044acf9ba229c06838982f57e5e7876c6b2843f",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/library_upstream19.py": {
+      "bytes": 5508,
+      "prior_pin": false,
+      "sha256": "bf19109d82fdb117fc05099a50eacc6e84f8be61ab03a282190fbae42798a729",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/mode_joint19.py": {
+      "bytes": 4456,
+      "prior_pin": false,
+      "sha256": "fc2072436eb82042ea851b3aadbe7a832237451881a699d6c4799486b8cb1faf",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/pair_consensus19.py": {
+      "bytes": 3506,
+      "prior_pin": false,
+      "sha256": "43e7253e784105af4716b32159bec0e5182e9aa46d1dc5a5cdfe7ba5d0973cc4",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/pair_credible19.py": {
+      "bytes": 2205,
+      "prior_pin": false,
+      "sha256": "aadea49a6241b2ed4cb641bf3ec182b62c2430c99ba96ffad407909e3016928e",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/pair_portable19.py": {
+      "bytes": 3030,
+      "prior_pin": false,
+      "sha256": "2b58998568c23fe2a413c16abccb3fc3406299aefa4ec213b7630fc1c1ce4eb1",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/portable_depth19.py": {
+      "bytes": 4435,
+      "prior_pin": false,
+      "sha256": "39ebaa0acfdac0b176f294c4b30b627c29106386bc94820eef5c84ad08b90118",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/portable_depth_launch19.py": {
+      "bytes": 8539,
+      "prior_pin": false,
+      "sha256": "653dfdba97facf7c2361e765bacdff364f81949eff63f31c6f8293a188e9730a",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/series_depth19.py": {
+      "bytes": 4023,
+      "prior_pin": false,
+      "sha256": "cc22a4e6568a101413790aea9651eb9dd81078585893c14e0009acf6d655ace4",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/series_depth_control19.py": {
+      "bytes": 2653,
+      "prior_pin": false,
+      "sha256": "7d47337f9360f8279d8e3a1d19edbd9efd7909639cf2ecd308243a913c14e1d7",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/series_near19.py": {
+      "bytes": 7051,
+      "prior_pin": false,
+      "sha256": "0357c563a03730400a26223b3862d8123fef88ac21b80c281cc33227b261af6e",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/series_rate19.py": {
+      "bytes": 2111,
+      "prior_pin": false,
+      "sha256": "e409147494beb520a2366cf41eda02c900402babcedf3757c22f542d66d25478",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/series_rate_test19.py": {
+      "bytes": 915,
+      "prior_pin": false,
+      "sha256": "44277948d9305b8ba86a3defeca89e7352baa67c9d8ee02738d5eda780223e1f",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/joint/signed_service19.py": {
+      "bytes": 4934,
+      "prior_pin": false,
+      "sha256": "f7e959598db06664ec3a74aa7230aca1bd5e6943a6f4430b09cba41e52ff6358",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": false,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": false,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/8bc3f39a4814f268/spec.json": {
+      "bytes": 211,
+      "prior_pin": false,
+      "sha256": "4bd07fe83132d76b4f5c1d78c7790a210ea05758b6c740ea9a3de4f348f4199b",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/SHA256SUMS": {
+      "bytes": 2774,
+      "prior_pin": true,
+      "sha256": "bfc06e1d2ff77c9bf3801eb215747f19d8af1f00a5c9d349aac5d9aed96216ed",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_fixture19.py": {
+      "bytes": 3936,
+      "prior_pin": true,
+      "sha256": "38eaf205626e538756de2704739c480cedc12c4205c64b6b530f066c59170c72",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_fresh19.py": {
+      "bytes": 6832,
+      "prior_pin": true,
+      "sha256": "d06158374268d3cdb2ebfb84d9008d632b8bcbcfdfa9735551291b9aed55b069",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_guard19.py": {
+      "bytes": 2311,
+      "prior_pin": true,
+      "sha256": "ac21403d3734c0238751888cfd14684ea6c02e1768b3ff1b8359d54b9e83cb98",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_model19.py": {
+      "bytes": 5385,
+      "prior_pin": true,
+      "sha256": "0622d963c310a61a6a32beb960e8747bc8d01509ca5d21e3a64c876f0d97368c",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_path19.py": {
+      "bytes": 8265,
+      "prior_pin": true,
+      "sha256": "8e840ff153f5c4bfa39f55714a277046c96846bfb101edd5c6bf81ffe7df010c",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_run19.py": {
+      "bytes": 7284,
+      "prior_pin": true,
+      "sha256": "fc3b2547dd2e4baa24ebe48987420ab8ff1ee7db3f257611f71a96d93e0c36e0",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/equivalence_runtime19.py": {
+      "bytes": 6692,
+      "prior_pin": true,
+      "sha256": "e85786a9ac0f74906674bf9649d544f6c97db9a7258a21dfbb20976e42a7b75b",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/profiles_model19.py": {
+      "bytes": 8039,
+      "prior_pin": true,
+      "sha256": "e792fe7153d36e8c9c48232c3a2ea429d61571fa90a8683b122af7ccf71e102d",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_expected19.py": {
+      "bytes": 3094,
+      "prior_pin": true,
+      "sha256": "6a64efd6489ab47057c188f0946875dd261bbfeda615ea5263b48343d86cac50",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_guard19.py": {
+      "bytes": 492,
+      "prior_pin": true,
+      "sha256": "daca218a8d80c1c1b4142f2bae31c1cdb40b5cf1bde825b7b5ea8e7b47fb2ed0",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_kernel19.py": {
+      "bytes": 12501,
+      "prior_pin": true,
+      "sha256": "a0e2ede0c0279478b9bbace3be8fd38cb192daaafcca00016aaea201d3a8bc72",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_path19.py": {
+      "bytes": 6816,
+      "prior_pin": true,
+      "sha256": "8ab4278222b222833d55964c0f15ddcc347f64e2b30421863879eec954e0f234",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_run19.py": {
+      "bytes": 7134,
+      "prior_pin": true,
+      "sha256": "94f9f7f565f73d3f7f868b112e06592609c609c5113618e3de85cfd69e1b8625",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_runtime19.py": {
+      "bytes": 11478,
+      "prior_pin": true,
+      "sha256": "74ae5285fb47cae2a4098620d4a590e955c2852827352921d1feeac79e1f8b6f",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/skeleton_seek19.cpp": {
+      "bytes": 4061,
+      "prior_pin": true,
+      "sha256": "e6d3bbed9c16874a4d98154493a58055fe986b4d9cb0c97196b700ac747b021f",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/trade19.py": {
+      "bytes": 6431,
+      "prior_pin": true,
+      "sha256": "52085189345160ac988ebf9201f0a1c248c3eb1232c7b360bc4b0792a5c0a935",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/trade_guard19.py": {
+      "bytes": 1957,
+      "prior_pin": true,
+      "sha256": "8df6f253bd6d6711a234076c6e9083d53688f5c80f4a40696e918f8f43d34cb1",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/tree_match19.cpp": {
+      "bytes": 6926,
+      "prior_pin": true,
+      "sha256": "3081075bbb2de25faf1e5f0c4fa9baed79407b81d77242bbe15ffbff497d7652",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/tree_retrieve19.cpp": {
+      "bytes": 2131,
+      "prior_pin": true,
+      "sha256": "e1b6e209d1676ddda2cdbfd701829734a3fedef3e669da5c8f0250d0fa5ae424",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_expected19.py": {
+      "bytes": 6407,
+      "prior_pin": true,
+      "sha256": "5735d9d12f280132665b4d5a1d0c340bfa82760aee87d033c73e428f04696609",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_fresh19.py": {
+      "bytes": 7134,
+      "prior_pin": true,
+      "sha256": "3549472492223cf68fe2f1fdc4599756edc7c13d850851485872e4a4151a3fb0",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_guard19.py": {
+      "bytes": 953,
+      "prior_pin": true,
+      "sha256": "fc56ea4f11c9f00744aa2f523d898869eaffc24bdf32873d7d9ebf0eecae4dd9",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_path19.py": {
+      "bytes": 5923,
+      "prior_pin": true,
+      "sha256": "dae58b5d6502d672b2697d30db19dfe180c548a7917d2235c14238e71fe78ea5",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_run19.py": {
+      "bytes": 7259,
+      "prior_pin": true,
+      "sha256": "886f938aaedde39820b779e7776c42c0c4cc79d4b29c18f6de2b4e9b14eb7ebc",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/independent/widereg_runtime19.py": {
+      "bytes": 5479,
+      "prior_pin": true,
+      "sha256": "eb388d3ee36a72d433b12c84bcc6ed5c9c3ff52d83eba46aeda04042068e3152",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": true,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": true,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": true,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/bfc06e1d2ff77c9b/spec.json": {
+      "bytes": 461,
+      "prior_pin": true,
+      "sha256": "32d1a50a1194da2cf6d171ccd53bf872a511ae5d70b8d4870f0cf46e8b9b9fdc",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/SHA256SUMS": {
+      "bytes": 1419,
+      "prior_pin": false,
+      "sha256": "eecd6884b7e466a57b5d18d2b510f40049f1e131da8daa0dd6ece523eea5d80e",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/allocation19.py": {
+      "bytes": 5274,
+      "prior_pin": false,
+      "sha256": "2912acc1efdf4dc8f63cbf4a976bc05b26944d839d0942b6686e4ee05b941f03",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/complementary19.py": {
+      "bytes": 7419,
+      "prior_pin": false,
+      "sha256": "2b92a2ad5e34a65854b9402c522767ea5b338fa7f2becd931c1037a03f9d7193",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/confusion_source19.py": {
+      "bytes": 1020,
+      "prior_pin": false,
+      "sha256": "e674c74307e1f6ed28401a503d8d44ba8ad4a0e40f663132bb649dcb2c1d421e",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/connected_parity19.py": {
+      "bytes": 2437,
+      "prior_pin": false,
+      "sha256": "bc1bdc177b23a073110f9be92f4f1991c00e7db0b7e03180cdc4d68a26974827",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/molecular_depth19.py": {
+      "bytes": 5196,
+      "prior_pin": false,
+      "sha256": "fb68af4871f631ff01bfe5d0af1964eb9e493fe6bbd1a447d262655d8e9b2e8c",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/reconciled19.py": {
+      "bytes": 6869,
+      "prior_pin": false,
+      "sha256": "b3485e1b5031aea2f7571c6f661310c1c63dc60af8cda44b3a5fe1cdcbb7b0b9",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/reconciled_check19.py": {
+      "bytes": 3667,
+      "prior_pin": false,
+      "sha256": "dfd6a924e7da24258b1a36b8609fa0f9be43a342f090b54f55d74d36f4f31586",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/supplied_check19.py": {
+      "bytes": 2279,
+      "prior_pin": false,
+      "sha256": "b97ef04af41069c6e3344955c4cffe8628b7dbbc0d726ab7d516a17962702d20",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/joint/supplied_menu19.py": {
+      "bytes": 2685,
+      "prior_pin": false,
+      "sha256": "72ce052cf707adb909b61dbe7bfaae2bfd54ea067ebbc85677a14e240ae08ac0",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": false,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": false,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/series/ordered_service19.py": {
+      "bytes": 2105,
+      "prior_pin": false,
+      "sha256": "e504e202969b6bdd5b7da58741704a30fab758ba627848b231d5020903e68df1",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/series/serve_campaign19.py": {
+      "bytes": 8615,
+      "prior_pin": false,
+      "sha256": "e7e79018bf6a535642a687f275f480247414aebc7b185723df7b889fb2e41f8c",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/series/serve_path19.py": {
+      "bytes": 6096,
+      "prior_pin": false,
+      "sha256": "02c7fcf182288b85617e904074d82ee66319d309c4bd9b63b0d5807fca23d838",
+      "stage": "receiver"
+    },
+    "XIX/releases/eecd6884b7e466a5/spec.json": {
+      "bytes": 211,
+      "prior_pin": false,
+      "sha256": "acbb7b939828c0f478cce887b5397cd876325d8457e9af749e5a19254f1134e5",
+      "stage": "receiver"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/SHA256SUMS": {
+      "bytes": 1599,
+      "prior_pin": true,
+      "sha256": "f8fa4b5adfd2444c88995abc2d5492c22cc1fcdf349ad0df59f1902a49662431",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/independent/raw_end19.py": {
+      "bytes": 828,
+      "prior_pin": true,
+      "sha256": "0b74b67e521f138fdb412c12c93bd4e95e457ef3f520b35a62c76d4b651ec579",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/independent/raw_finish19.py": {
+      "bytes": 11245,
+      "prior_pin": true,
+      "sha256": "0426a28b3bc76e0301ca3421ff6b781aca77ce0191d5836c21e6f3ca8dfea3df",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/independent/raw_packet19.py": {
+      "bytes": 4647,
+      "prior_pin": true,
+      "sha256": "abceca7d48c1aa3bfdca7f69ce37f060137eabd1ed3eb419a7e2108f604da40f",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/independent/raw_reuse19.py": {
+      "bytes": 4154,
+      "prior_pin": true,
+      "sha256": "ea946a564a8f11c110587909673b2cdaa0c1e361066b3c2ea5d865fa3cbeaf7b",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/dual_check19.py": {
+      "bytes": 4406,
+      "prior_pin": true,
+      "sha256": "a8f0d23c577d7f0751f49768cf986ada62835de3fd6540a5bd1ddbc99360893e",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/dual_library19.py": {
+      "bytes": 4891,
+      "prior_pin": true,
+      "sha256": "619e3d40c5f1773c1c91acbdbab699e832c95af01a846353a80bc423eaf49258",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/enriched_head19.py": {
+      "bytes": 3531,
+      "prior_pin": true,
+      "sha256": "92f305ef48263e3ee98c3aee66f6e8c40c539b82a5b530b627b80c1c56d6486a",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/enrichment_core19.py": {
+      "bytes": 3084,
+      "prior_pin": true,
+      "sha256": "1e2595877cf14310063b4d4775716be82f7c4d4d02096983ae5916a68d6f0046",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/paired_voter19.py": {
+      "bytes": 2205,
+      "prior_pin": true,
+      "sha256": "df473ca07d9d0e9501e0687339cda309f143a67151c01e8ea0867deef1e96182",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/rejoin_service19.py": {
+      "bytes": 3757,
+      "prior_pin": true,
+      "sha256": "cef45f45709653e014820d21e3a3778dc9b9827ec364a2195a1480677ebccb28",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/renewed_fixture19.py": {
+      "bytes": 4954,
+      "prior_pin": true,
+      "sha256": "edc0c0060bcc05e0ddba51069310c7ead69698e2761ae584d0aa92fadd2b7cb0",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/renewed_library19.py": {
+      "bytes": 4681,
+      "prior_pin": true,
+      "sha256": "69c9163945f6129822d5cfcb4e61400793ccc1d6ead02d7c433dfe523a46e4c4",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/renewed_run19.py": {
+      "bytes": 2949,
+      "prior_pin": true,
+      "sha256": "d10f0fbb2392629e248b240a8f726d9b871ee1ea8754eb4f79c63c6b0b044019",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/joint/speaker_tail19.py": {
+      "bytes": 2940,
+      "prior_pin": true,
+      "sha256": "4d39aa36604b2c86336e5c1f898f933c157f25860471c1855146ad1728ef83a8",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/ops/driver.pbs": {
+      "bytes": 1673,
+      "prior_pin": true,
+      "sha256": "042ce4b96f49a8161fc447940b6e781a34acdd946142e37ef3e468a706eed5ec",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": true,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/ops/submit.py": {
+      "bytes": 3596,
+      "prior_pin": true,
+      "sha256": "8068540290797fd7e9b3152eca50af03a5e1d61250baf2ba65b77e1eca2ed984",
+      "stage": "joint"
+    },
+    "XIX/releases/f8fa4b5adfd2444c/spec.json": {
+      "bytes": 1172,
+      "prior_pin": true,
+      "sha256": "12f32f81651c44d5237951d904938e9ea74ec21791569037792756bf6c256b5e",
+      "stage": "joint"
+    },
+    "XIX/results/chronology/front_a/models.json": {
+      "bytes": 3135,
+      "prior_pin": false,
+      "sha256": "0fd42db91045783f27ae7ff2c032bf6faad6dd428ff2f00cf41e2b43a7a96a6f",
+      "stage": "receiver"
+    },
+    "XIX/results/chronology/front_a/models/7_aligned_active.json": {
+      "bytes": 6553,
+      "prior_pin": false,
+      "sha256": "65243e16f36694c4dfebd6a1b365454f347d0dc02d4c550c17f1b569a2442669",
+      "stage": "receiver"
+    },
+    "XIX/results/chronology/front_a/models/7_aligned_reported.json": {
+      "bytes": 6573,
+      "prior_pin": false,
+      "sha256": "1332f12b7ed87b645199a2692cce4d63bf47f8c9ce36a11de64b38132ceb2a63",
+      "stage": "receiver"
+    },
+    "XIX/results/chronology/front_a/models/7_aligned_response.json": {
+      "bytes": 6546,
+      "prior_pin": false,
+      "sha256": "5a6ee06ee2209aa2264e4e08216c4cdea0324b2e4f275d650addbe2b3977d0b2",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/equivalence/fit/weights_0.npz": {
+      "bytes": 42788,
+      "prior_pin": false,
+      "sha256": "4377020ae6934475ca0e7da853d074877ad4398719c86356504e36eae50edf27",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/equivalence/fit/weights_1.npz": {
+      "bytes": 42789,
+      "prior_pin": false,
+      "sha256": "dd38412964db01e790989a722e28fd2dfce2af1d5ab51b819b03c3aa6bd10261",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/equivalence/fit/weights_2.npz": {
+      "bytes": 42777,
+      "prior_pin": false,
+      "sha256": "27cfa87ef022c62b9a2d81fa972dfeeb6444f5e9aa8dd5279f3bd4ef69b2ba55",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/equivalence/fit/weights_3.npz": {
+      "bytes": 42798,
+      "prior_pin": false,
+      "sha256": "8ac79af6d471329552187ff8a1eb08a783298c3098efa1de02fa075f70692f1d",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/calibration.npz": {
+      "bytes": 25996,
+      "prior_pin": false,
+      "sha256": "2cf6da56828529d53e880faecd9032ea68c0dd65118d6893063e3d7b232c9c79",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/fingerprints.npy": {
+      "bytes": 568553088,
+      "prior_pin": false,
+      "sha256": "bbd3389faca9f7578c07bde0bf1987e90b55d7c8a6407ff5c7f59e820978327c",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/forests.npz": {
+      "bytes": 32593848,
+      "prior_pin": false,
+      "sha256": "17cc90623e2c2135f5fa6ef80af7bab9cb1dfd7199877a03f2511777f4f30f22",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/registry.json.gz": {
+      "bytes": 2534936,
+      "prior_pin": false,
+      "sha256": "4c389272a9f1cdd1c67ad797cc9bb9bc8d0ef98b304e476db764cb5559477443",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/roles.npz": {
+      "bytes": 2536202,
+      "prior_pin": false,
+      "sha256": "72a986ce0abe3b7f6c1a0c7dfba2dfe70eacc4e3727d7e8d55241514c90d6108",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/support.npz": {
+      "bytes": 4272389,
+      "prior_pin": false,
+      "sha256": "98887c02acd479c99f2db0830e8fcfece14f6ae8123042d35f91c849a19930bc",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/skeleton/service/topology.npy": {
+      "bytes": 682263680,
+      "prior_pin": false,
+      "sha256": "e4e3850adef41324a40763f0663fa1dc9079f7418eada170ee87c8c0a6624e8e",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/equivalence/fit/fold0.json": {
+      "bytes": 40689,
+      "prior_pin": false,
+      "sha256": "5bf4a8e47f160cbe9a9edb8bcdf4bc975bdae548389e16434825ae12b97a41b5",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/equivalence/fit/fold1.json": {
+      "bytes": 40725,
+      "prior_pin": false,
+      "sha256": "1516d3f4bdad7d4111a6f21e7a6f15b09828e563796c41aa5a95f13c80791bd0",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/equivalence/fit/fold2.json": {
+      "bytes": 40687,
+      "prior_pin": false,
+      "sha256": "394f441f33a667e4c7fe29b55734f28aa0ec146ab318d28f317c8d9c13259051",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/equivalence/fit/fold3.json": {
+      "bytes": 40687,
+      "prior_pin": false,
+      "sha256": "1edcf31d94bdf2766c7b34f28a574e51cf3176de83c14e853605c7ffff7b6b46",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/equivalence/fit/signed.json": {
+      "bytes": 18220,
+      "prior_pin": false,
+      "sha256": "2f0de506cc31b1b3f77aaa809f1480f6a1a74113f4070f4ee9d0d077278b981e",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/skeleton/service.json": {
+      "bytes": 1916,
+      "prior_pin": false,
+      "sha256": "309aa943c8bc352d04d1e590d94b54c17714c5c320583bcacd3d7444084791c5",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/summary/widereg/service.json": {
+      "bytes": 1781,
+      "prior_pin": false,
+      "sha256": "96c959e24e5def9258a48e16b8d23b4fa9cbe04636c004ab12b7317461a3f8c5",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/calibration.npz": {
+      "bytes": 31739,
+      "prior_pin": false,
+      "sha256": "7f0d39b7ffa59b3a7bd1335c7d94a052464bce2f8fbe889c625498b1e7ba99cd",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/forests.npz": {
+      "bytes": 26419585,
+      "prior_pin": false,
+      "sha256": "f115d8ad9660bb6345f698dcb9eed06204e51b79356d17b553c68fb79bd8b46d",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/registry.json.gz": {
+      "bytes": 1879832,
+      "prior_pin": false,
+      "sha256": "c0b71e69aacaf7de793fe451614bc77b87913716280f83d11ebf630a535bb78e",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/roles.npz": {
+      "bytes": 6252770,
+      "prior_pin": false,
+      "sha256": "5b6a591c0c9aab8f0000c1ecb100d6487afccf52791ee4b7936f367fcdc1c2da",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/support.npz": {
+      "bytes": 3315601,
+      "prior_pin": false,
+      "sha256": "a03821edd35a6de41661656cc2a10c7f0dbc9d1f9203e01a04e00f5930e153cc",
+      "stage": "receiver"
+    },
+    "XIX/results/independent/widereg/service/topology.npy": {
+      "bytes": 501828224,
+      "prior_pin": false,
+      "sha256": "2b03fca36ea82a9f139c093af225b59d8b391578c800737ed65e1ac6102d56a9",
+      "stage": "receiver"
+    },
+    "XIX/workstation/chronology/groups.npy": {
+      "bytes": 1910072,
+      "prior_pin": false,
+      "sha256": "6b17cfac11f2714a624720aa8cdfec19f4d4f94537df66605ed4308988dda788",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/active_mode/service.json": {
+      "bytes": 1534,
+      "prior_pin": false,
+      "sha256": "9f89a341a5e7b9f67cfd38c02d42f56d9a54f992603e71f4ba4dded3a22b5116",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/compact/models_0.npz": {
+      "bytes": 8817,
+      "prior_pin": false,
+      "sha256": "2778b1d4ecbc808540269ee2b3c06584e77266a373eaab87412138e0fc345769",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/compact/models_1.npz": {
+      "bytes": 8805,
+      "prior_pin": false,
+      "sha256": "6a68bc1bc07bb034edfed620a2836ee5173a7e2a62722c61ef6c85cb601109fa",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/compact/models_2.npz": {
+      "bytes": 8814,
+      "prior_pin": false,
+      "sha256": "19fb185c451de1305a2f2c38265bcdf87a8d4afa1794a2324a4e7c18cdd9802e",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/compact/models_3.npz": {
+      "bytes": 8813,
+      "prior_pin": false,
+      "sha256": "9e6a1675f8cb1fa14a48628fcd7b7af8a7e156f5b0b5c5e6cc98fc5ff73a45ec",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/compact/service.json": {
+      "bytes": 6135,
+      "prior_pin": false,
+      "sha256": "daa77ca28c18289e1383b3efe914254afdcb325307a173458d34f24b8bc82a3e",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/equivalence/conditional_v1/paired.pt": {
+      "bytes": 25781651,
+      "prior_pin": false,
+      "sha256": "5061f222230559e95d8d6377c57b68a0e00df57facaaf505965e4a98292bff33",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/equivalence/conditional_v1/permuted.pt": {
+      "bytes": 25781651,
+      "prior_pin": false,
+      "sha256": "a355306b52c9966bc2279dc7197004ec948052ad417c62760d871d2ac6f5eb08",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/mode_fit/modes/weights_0.npz": {
+      "bytes": 29794,
+      "prior_pin": false,
+      "sha256": "c00c992abc474f4849832b467d315e6892a3b5e305529a4bb9cbc8f91bc573b4",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/mode_fit/modes/weights_1.npz": {
+      "bytes": 29817,
+      "prior_pin": false,
+      "sha256": "c23779ff2f57d532fe71ad6d6790b6a0db49d5adf3cbecd3cbab4a28e4c18bb9",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/mode_fit/modes/weights_2.npz": {
+      "bytes": 29785,
+      "prior_pin": false,
+      "sha256": "c282fcd3635603b258a19d2c7eb9046dbdbc992cf61ca18de0238c4f26ca1ebb",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/mode_fit/modes/weights_3.npz": {
+      "bytes": 29802,
+      "prior_pin": false,
+      "sha256": "f223d8c3861d8944acf83fc6cf5a286f33869f384a6f23826da0b3e7a2439f54",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/modes/late_additive_721759.pt": {
+      "bytes": 40859340,
+      "prior_pin": false,
+      "sha256": "30e79bf30784864a34d3d76d5f16071b6d6e2920d47e5bbc0442a14c94acc7e0",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/profiles/late_molecule_351711.pt": {
+      "bytes": 47539279,
+      "prior_pin": false,
+      "sha256": "04ce3a465bf44e069019b7ab5be5886522443bb4f6b5e40dc7e40c31ab64be29",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/solo/manifest.json": {
+      "bytes": 20750,
+      "prior_pin": false,
+      "sha256": "85cc4dc806abc6e9ce9ea893b26f727df29516dc81b2ec5a835e4f2c64ec5a59",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/0.npz": {
+      "bytes": 926,
+      "prior_pin": false,
+      "sha256": "90b50ac9a71de0dac278b48ed716bc208dd2b9483eb77925632c25fb4b77b7f7",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/0.txt": {
+      "bytes": 102620,
+      "prior_pin": false,
+      "sha256": "7d540ee85b9a63106c4e952f38177783264d81613152f47e123a3d955a6f2975",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/1.npz": {
+      "bytes": 926,
+      "prior_pin": false,
+      "sha256": "52c8f84f2bacb63e5b0d27d1024b125a26a7ddee487412688ec02d7c9c409a0d",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/1.txt": {
+      "bytes": 102662,
+      "prior_pin": false,
+      "sha256": "4a0709fda02ebb59c8110dec4211a19ed349077f592758c6194c5f1ec47f1be0",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/2.npz": {
+      "bytes": 925,
+      "prior_pin": false,
+      "sha256": "8f52f9c3ac0e291f7ddc519b48837cb948a29f91f39a959a77eb4edbd7c30511",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/2.txt": {
+      "bytes": 102638,
+      "prior_pin": false,
+      "sha256": "662735cae5a618e001609edda0d670265a12088df375356dac946c7b6f5ff4e6",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/3.npz": {
+      "bytes": 928,
+      "prior_pin": false,
+      "sha256": "34ababf6db848ae2f55dc4648622b6c94767fee4bd73e9d363746f5a8f9c794a",
+      "stage": "receiver"
+    },
+    "XIX/workstation/independent/switch/late_molecule_351711/3.txt": {
+      "bytes": 102664,
+      "prior_pin": false,
+      "sha256": "10df2f5651bdb6fe3dfd369dc48139386eec74710c348e7e25e47d56ad4ce44e",
+      "stage": "receiver"
+    },
+    "XIX/workstation/joint/signed_graph.npz": {
+      "bytes": 558605,
+      "prior_pin": false,
+      "sha256": "d4ec75cd5db2f5472c2de3563364410572c7870c1aaa5ca2f4019b1593f4e5bd",
+      "stage": "receiver"
+    },
+    "XIX/workstation/study_series/serviceA/assets.json": {
+      "bytes": 4286,
+      "prior_pin": false,
+      "sha256": "2e1e62593383ca82193e6064902c354b623696543c5ed7098f51e3cac4a59be8",
+      "stage": "receiver"
+    },
+    "XIX/workstation/study_series/serviceA/fit.npz": {
+      "bytes": 68959,
+      "prior_pin": false,
+      "sha256": "fe880acb5c7c615f09d1b643f251925ae161b3f823b8c447570aa098817c19ca",
+      "stage": "receiver"
+    },
+    "XIX/workstation/study_series/serviceA/reference.npz": {
+      "bytes": 13841235,
+      "prior_pin": false,
+      "sha256": "98e13029fc455818f960426e3bb0a32933cfb8ad48a714f5457d3fcddfbc1028",
+      "stage": "receiver"
+    },
+    "XIX/workstation/study_series/timeA/calibration.json": {
+      "bytes": 825,
+      "prior_pin": false,
+      "sha256": "accdf8397d6ea1e59eadf3ec69c850bcbfee2e48da0ce4fba1c6cfde701e2dca",
+      "stage": "receiver"
+    },
+    "XIX/workstation/study_series/timeA/weights.npz": {
+      "bytes": 9039,
+      "prior_pin": false,
+      "sha256": "025008fad2aaaf198c5dfb3090b7260b448f0180b1cdbfdc248acec4077c1b62",
+      "stage": "receiver"
+    },
+    "XVIII/inputs/fixed/live18_reference.npz": {
+      "bytes": 158122820,
+      "prior_pin": false,
+      "sha256": "06584b1b534086a3d9f43369b20e862983fa418e1c57bb4973f5f15d5136575d",
+      "stage": "receiver"
+    },
+    "XVIII/inputs/fixed/position18.npz": {
+      "bytes": 7117908,
+      "prior_pin": false,
+      "sha256": "249a21d443aa9136847392fb82105bfff3ba51038b73ed796f4a948785a09ea7",
+      "stage": "receiver"
+    },
+    "XVIII/inputs/fixed/rare/features_postings.npz": {
+      "bytes": 88111002,
+      "prior_pin": false,
+      "sha256": "e02ed4177b7b5a57fa3474c6444016a9609eb146f1957673717980c3260c9a00",
+      "stage": "receiver"
+    },
+    "XVIII/inputs/fixed/rare/stereo_postings.npz": {
+      "bytes": 103693544,
+      "prior_pin": false,
+      "sha256": "a87a67989263c97de91ce7479f38398e7e665c63701e27cd65c34e62a2f18793",
+      "stage": "receiver"
+    },
+    "XVIII/inputs/fixed/recognition18.npz": {
+      "bytes": 57391267,
+      "prior_pin": false,
+      "sha256": "633f6341a7e5ee5cb33bd80c613a2a9cb80a84a8f336c5d3137af6b205ab6a41",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/observed/service/historical.npz": {
+      "bytes": 48689192,
+      "prior_pin": false,
+      "sha256": "6a4cca7ce5d5d5b909828d8002b685caa10dee8cb413bf7f8f9d4ed363010b3b",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/observed/service/moments.so": {
+      "bytes": 25224,
+      "prior_pin": false,
+      "sha256": "987f1ad4ba4d3af0537190381b0027af1516c931a5643d6909d96586e5d6d604",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/observed/service/pair_0.npz": {
+      "bytes": 557919,
+      "prior_pin": false,
+      "sha256": "26763e4991ce3e834e69b6d6a2b9261b9aee418e93146f5ac9e489225dfcab19",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/observed/service/service.json": {
+      "bytes": 1728,
+      "prior_pin": false,
+      "sha256": "715f6518348efc0b69c9c60a8c05be941b230473642aed7a439c91f8603ae38e",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/position/fold0/donors.npz": {
+      "bytes": 433654977,
+      "prior_pin": false,
+      "sha256": "783048f69520f578029c6af93410756688eb30af76db6633b5d02089f1593e48",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/position/fold0/memory.json": {
+      "bytes": 1500,
+      "prior_pin": false,
+      "sha256": "0832b9d790cc8f68d74d8f40b09ecc8eacb61e6928a62f5f90f6d73a9d5457e7",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/core.npz": {
+      "bytes": 56212589,
+      "prior_pin": false,
+      "sha256": "8d53180472bc6972d1a1a2bb0da61d286313c973a43687e6bb8ab6c86e9ee35c",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/features.npz": {
+      "bytes": 171148191,
+      "prior_pin": false,
+      "sha256": "ed1ca22134eb5b897c7658f3743165a2d63b456b4f8f5fa048174d8def8e4694",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/historical.npz": {
+      "bytes": 240828667,
+      "prior_pin": false,
+      "sha256": "b4db33d19f5316423ecd0f77c5e9b280a3585f002c51446172b3c346d56bd953",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/series.so": {
+      "bytes": 99288,
+      "prior_pin": false,
+      "sha256": "8730fbe0b14ba255d8bc6d6d845a72b773cf61a1176629f4f39f056eb2be6770",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/service.json": {
+      "bytes": 14844,
+      "prior_pin": false,
+      "sha256": "9af0a88f7f5147def0729f7f37cc22bac85df1b156ac22b1f566f5795160c77c",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/stereo.npz": {
+      "bytes": 261721400,
+      "prior_pin": false,
+      "sha256": "e4826166182aa57b05e1d5bba6ffbc8b845bbc5e4283fb0d351d8ae0fd14189d",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/series/original/service/trees.npz": {
+      "bytes": 13048370,
+      "prior_pin": false,
+      "sha256": "95190b9a94896e68a11a9ca50774da30bcfe2d4d456338a659f95067abe967dc",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/ensemble.npy": {
+      "bytes": 447955072,
+      "prior_pin": false,
+      "sha256": "ca91662d13f0a362144f6cb50831325c6b0b72e1a73b817289f9449fcd030a89",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/graph.npy": {
+      "bytes": 447955072,
+      "prior_pin": false,
+      "sha256": "cee15d9cdd6e1e78efeca42a9ca3cf2e00f88c9fe4db97b23cfddbd66252e5f6",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/manifest.json": {
+      "bytes": 4132,
+      "prior_pin": false,
+      "sha256": "bd4a0a3cb731c3d0714c0bb77f4bf568ecdcefa12fe48addf517db04e796a5d5",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/receivers.npz": {
+      "bytes": 1805042,
+      "prior_pin": false,
+      "sha256": "b3cdaff1e4037fccb43663e03295dfe75f9970da99daa042672c4abf1e1b4e01",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/transforms.npz": {
+      "bytes": 2492941,
+      "prior_pin": false,
+      "sha256": "c56140d804f79066f72927c2d4090a6dca0f9939f01f6629749b4701aadb0417",
+      "stage": "receiver"
+    },
+    "XVIII/models/fixed/spatial/service_v2/trees.npz": {
+      "bytes": 6994148,
+      "prior_pin": false,
+      "sha256": "bb294b0d325ba5f0969a37ef7b32f252f3446effd03b84cedc8472e4e652634c",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/SHA256SUMS": {
+      "bytes": 11834,
+      "prior_pin": false,
+      "sha256": "d288c614fc213c51fc535c1e83f771fcacc7e4127704e9a31b269bd9dee265cf",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/engine/frozen18.py": {
+      "bytes": 4397,
+      "prior_pin": false,
+      "sha256": "92047a7bc93332127c7459353a9eccf41e6b5b6a345db2743fb6429a86e6a44a",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/admit.py": {
+      "bytes": 8157,
+      "prior_pin": false,
+      "sha256": "fa24a92111282e1fdc33648fb5deb060f648e3c8e1ca842b9508af5728f190c6",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/alias_nested18.py": {
+      "bytes": 9680,
+      "prior_pin": false,
+      "sha256": "0ce55b464541282f597e45a0438af750168fefae382ac1964f0d093a24eff0ce",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/alias_projection18.py": {
+      "bytes": 8915,
+      "prior_pin": false,
+      "sha256": "57ee179bb9360fe22fb84aec8a6ec235aa27ae58b4d362e61822fea86b9453ac",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/alias_votes18.py": {
+      "bytes": 9272,
+      "prior_pin": false,
+      "sha256": "a4e43f99690c7621ac0d9ef69f703f02caf3b2f618fe18b8dbb9e29032d28237",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/basis18.py": {
+      "bytes": 9801,
+      "prior_pin": false,
+      "sha256": "248f752b177d31ac3080ffc054d34ad6ab8dde51f52f7c05b0314e523898ad54",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/bench.py": {
+      "bytes": 6701,
+      "prior_pin": false,
+      "sha256": "084ac80a3008ba0eb52bc2713a9df103781d8bf9fa5330e1dded414aac395931",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_live18.py": {
+      "bytes": 3098,
+      "prior_pin": false,
+      "sha256": "327dd4cb8bf5e5581b7a04d791b3da1e280cc42c9e958d2d717ad3e7379a41c0",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_numeric18.py": {
+      "bytes": 4857,
+      "prior_pin": false,
+      "sha256": "4bcbdb924dbde89de2a6bed9b68684d7c10989673b5adc8dcae8921b8aa06130",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_numeric_v2.py": {
+      "bytes": 4861,
+      "prior_pin": false,
+      "sha256": "5a76e9f9fdf9e65bef7aab4c4220059b9a7df0a5f176b8c2acb3342484c3d013",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_repair18.py": {
+      "bytes": 1907,
+      "prior_pin": false,
+      "sha256": "4200919b14d1b85f42eee8c4459c0dca1ecbdeb485d925bc6e354ce4ff17e871",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_service18.py": {
+      "bytes": 6000,
+      "prior_pin": false,
+      "sha256": "f06a98b7be43516042e8a3ae362f8808a2405f7dec0cc358d3c448a467664314",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/calendar_service_v2.py": {
+      "bytes": 5632,
+      "prior_pin": false,
+      "sha256": "e0d966eb7fb0b89529b01be7f43e492a1c67170e35bbf3fcd292a7c1a1d09e24",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/chemical18.py": {
+      "bytes": 8538,
+      "prior_pin": false,
+      "sha256": "33ee6e0b629304d05c418814dd00d90afb6b923b6bae20c2bf77f8aa76afc571",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/dose18.py": {
+      "bytes": 6714,
+      "prior_pin": false,
+      "sha256": "9d33487316efe00b062ebb84c874e72ab258d2a8e0945ab93ff0266993cb99aa",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/duels18.py": {
+      "bytes": 13239,
+      "prior_pin": false,
+      "sha256": "06d9097558a85d3ec1b6807e94d8e0685d67ec208836157d4bfdd76b67b9c4f9",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/edit_index.py": {
+      "bytes": 8658,
+      "prior_pin": false,
+      "sha256": "e63059ef2b6b0d8dcd21c46aca6a67014ec1941d65c1be89b381c888f2b7d115",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/features.py": {
+      "bytes": 16823,
+      "prior_pin": false,
+      "sha256": "fd6de69a6ac2c14814f1b20ab60e7b89b39977b215f0a909628db0214c338751",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/live18.py": {
+      "bytes": 9879,
+      "prior_pin": false,
+      "sha256": "829c90ffd7fdadeeb2009be392194eebfba9eb10ea6477560d7af9e73e1f9939",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/live_inputs18.py": {
+      "bytes": 12733,
+      "prior_pin": false,
+      "sha256": "448e93b7642fc252a9cd9f72da468d4833d67ebda1ca131019257b5e097ff99c",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/motif_features18.py": {
+      "bytes": 8228,
+      "prior_pin": false,
+      "sha256": "36f616844e01f7b9b590860a302bb155bf506bbd10096278477a8985670388f4",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/observation_live18.py": {
+      "bytes": 3126,
+      "prior_pin": false,
+      "sha256": "99181137a410db793226a5a75e768f47ecfa642062da765b1d6222a8cfe0c084",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/observation_predict18.py": {
+      "bytes": 6236,
+      "prior_pin": false,
+      "sha256": "6503f6377f56f00f1957a5760bd720fb22fb099645cf88d55fecd295159826e8",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/observation_service18.py": {
+      "bytes": 7469,
+      "prior_pin": false,
+      "sha256": "25e3a792505d409756a2c71030b8e46227cd5c93c5b9a5e4b0b844259a8abd9e",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/observed_ap18.cpp": {
+      "bytes": 6061,
+      "prior_pin": false,
+      "sha256": "8e9d23ec65f1dc7ccb9fc6d297b5e8ff352f7ecc0a89e146771879ca6131c3df",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/observed_topology18.py": {
+      "bytes": 7622,
+      "prior_pin": false,
+      "sha256": "594b65874cbe5949359e0552dd5517fb5fa40b91e652f1f5b72e4337357df7c8",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/policy18.py": {
+      "bytes": 5795,
+      "prior_pin": false,
+      "sha256": "ff8441175d7040547057b7e759e2a1b2da653af31bf9ffc66ff570646b63e92a",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/position_assemble18.py": {
+      "bytes": 4018,
+      "prior_pin": false,
+      "sha256": "2d59d748a245e2674e33cf5269df97b12237f76215836a1a5e61a21edf73196e",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/position_check18.py": {
+      "bytes": 10512,
+      "prior_pin": false,
+      "sha256": "56167e31f1837bb7b9c41aae13840902a4a576cd8fed4ef1b2ee31fac11073ac",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/position_columns18.py": {
+      "bytes": 13488,
+      "prior_pin": false,
+      "sha256": "1e742ae9635c8b7899810a89c8668acda12bc8ea7e97043947b754f5265c532d",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/position_live18.py": {
+      "bytes": 5344,
+      "prior_pin": false,
+      "sha256": "94e7926f5b524a9f99f5b0032cb59a85af9304b60e4f90c8dee672267cdc3e66",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/position_memory18.py": {
+      "bytes": 13202,
+      "prior_pin": false,
+      "sha256": "ec98634dafd987ec54cdb4e02e7f07001ccc7bb99322e5f8c5e7c32946ee766a",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/project_panel18.py": {
+      "bytes": 9572,
+      "prior_pin": false,
+      "sha256": "2e41cf4e630ee0c395bdc75b5d9be90d7e69aa61045ddec1688dc3a2cb3f5655",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/rank_functions18.py": {
+      "bytes": 17304,
+      "prior_pin": false,
+      "sha256": "f80fbcc0861105ee521e313c80c961a035cb1f077279efc1e72144a4cc28f4e2",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/recognition18.py": {
+      "bytes": 10285,
+      "prior_pin": false,
+      "sha256": "2c62fbbc1f457f44077115785141ced0d871fe00f7cd6761cfabc3a2e01e428d",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/recognition_live18.py": {
+      "bytes": 6578,
+      "prior_pin": false,
+      "sha256": "4da0d6e409750454269f8d31ca24da10742e21de8d65894761839503871a4266",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/recognition_search18.py": {
+      "bytes": 6005,
+      "prior_pin": false,
+      "sha256": "1ddabd71581a0494decd49641846897bb95ddd65b49b0f427bbce71e14cc3b01",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/replay.py": {
+      "bytes": 11551,
+      "prior_pin": false,
+      "sha256": "73627cc04e773e8a1e95f0b101ec174b902bda59ed02005407aec73633f2d997",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/role18.py": {
+      "bytes": 13068,
+      "prior_pin": false,
+      "sha256": "5e25aae170624c58f1374a46cbb64840743c9de790592ed61920542e80b04e52",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_bridge18.py": {
+      "bytes": 14705,
+      "prior_pin": false,
+      "sha256": "9f28f9186dde5a5b7d8dc7c750ef730e332e63f8743f748cdfb7bf16e49b4554",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_extension18.py": {
+      "bytes": 7769,
+      "prior_pin": false,
+      "sha256": "fff49cf21da785cb3457582a56bebc336e821f1535b05f4715f79858eea77db1",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_full18.py": {
+      "bytes": 5389,
+      "prior_pin": false,
+      "sha256": "3e2c416764560e33fb41b0b5ca143eaf3f0935a66d9dbef6e7604d06fc63bb98",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_functions18.py": {
+      "bytes": 21049,
+      "prior_pin": false,
+      "sha256": "edfb1e5e54c3005a13f53eb177b1f0002e7443a1e009093e35a0dde67ebeee0c",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_locations18.py": {
+      "bytes": 3827,
+      "prior_pin": false,
+      "sha256": "50617d7fed44795dbed1aa2492182778b1fa1a2fd97f43b2362c4ab4dd58c399",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_neighbors.cpp": {
+      "bytes": 5193,
+      "prior_pin": false,
+      "sha256": "fab586d8577f0ec35b0afe1acb664dc21981e2c3174ad0c909c09b0008d6a451",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_paths18.py": {
+      "bytes": 1806,
+      "prior_pin": false,
+      "sha256": "e982ab383e3790dc483ebcbf65d43cd6e355a967aacb30be312b4e4f3884ce8b",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_reception18.py": {
+      "bytes": 3751,
+      "prior_pin": false,
+      "sha256": "01e4f7c25d222f1fc8092044f23da44e05315168a2ad34d3d52fdffc9bfb229d",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_service18.py": {
+      "bytes": 11674,
+      "prior_pin": false,
+      "sha256": "268f67b352cc9750da729cf65d4dc6af7d546e09e40204c1354fe1943016d597",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_targets18.py": {
+      "bytes": 3712,
+      "prior_pin": false,
+      "sha256": "51a2853c7c335cfdfd1fb71dd53ecf80d9f0c636d74c4b547d022a4a24a2574f",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_trees18.py": {
+      "bytes": 10985,
+      "prior_pin": false,
+      "sha256": "52a8eb805657eaf6dded0228c10225ae3c91e0f0b2d2e5e3f8500cd113a3b8a5",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/series_windows18.py": {
+      "bytes": 3285,
+      "prior_pin": false,
+      "sha256": "7f2dbd3550f449df57c472b986a28d698a09c7f1c03fec7efa5c463f88e74c1d",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_attach18.py": {
+      "bytes": 6915,
+      "prior_pin": false,
+      "sha256": "776d535dc312deec6609f8be3f5e98e16223cee155604517a7a9f0e261f1caa6",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_basis18.py": {
+      "bytes": 7953,
+      "prior_pin": false,
+      "sha256": "0ce31c659fed139e241fb6f73023d42fb7cad6a19d8ff3eb3778e63e4ab3f32b",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_build18.py": {
+      "bytes": 7779,
+      "prior_pin": false,
+      "sha256": "b05e86aeeb506ec6fd389b58ae8b5afce8677a2b2953a3dd52a29d7ee964780d",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_nested18.py": {
+      "bytes": 9369,
+      "prior_pin": false,
+      "sha256": "0c210a8e0bda5f2973cce22a1f482473c859ebde926d95c3df8cd1bb8ed85760",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_pilot18.py": {
+      "bytes": 3664,
+      "prior_pin": false,
+      "sha256": "d1ea8a99ed4d5914cd3bd58a049f106f049222e92e182753033d0dc6349746c0",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_role18.py": {
+      "bytes": 7054,
+      "prior_pin": false,
+      "sha256": "53a13cce1883a3be9e6df4a7fc92f1f634dabfd1fb0fcba45fd75dc8c209ab90",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_search18.cpp": {
+      "bytes": 3585,
+      "prior_pin": false,
+      "sha256": "876f3287f4410b7e53345799b8827adae8e747197b966ee773666289a71c26b0",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_search18.py": {
+      "bytes": 12031,
+      "prior_pin": false,
+      "sha256": "59dc90052cddafb3da0d96775842f5a05e4dea72c4a5f2c2b47ef01222f315fd",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_views18.cpp": {
+      "bytes": 5607,
+      "prior_pin": false,
+      "sha256": "12aa27811c8fcb76564fc0a94e3e14b474f077cd7de853d96104463218d65c80",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/spatial_views18.py": {
+      "bytes": 7382,
+      "prior_pin": false,
+      "sha256": "067e8545158765591dc2c9a147c482b7266564b9432fcd158fb4ea255001db75",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/winner_axis18.py": {
+      "bytes": 4940,
+      "prior_pin": false,
+      "sha256": "d7f9e09115508959c7efe88a4ef809d0caa6cf49f7e363e4ad92c0acbd307058",
+      "stage": "receiver"
+    },
+    "XVIII/releases/d288c614fc213c51/fixed/winner_program18.py": {
+      "bytes": 12294,
+      "prior_pin": false,
+      "sha256": "4fbd7f0340bb3ed6d28339e74012b0cabea5e648726d71b063c1231921b3d964",
+      "stage": "receiver"
+    },
+    "XVIII/reports/fixed/calendar_service.json": {
+      "bytes": 3788,
+      "prior_pin": false,
+      "sha256": "8e43574d369939aff0322758f459262b0872450116eaa9227f5d072b7f75b640",
+      "stage": "receiver"
+    },
+    "XVIII/reports/fixed/observation_service.json": {
+      "bytes": 2046,
+      "prior_pin": false,
+      "sha256": "e87c7e4bba0a2df8827971395dd10cde60aded45cc1d50f4e8644d7856dd8f75",
+      "stage": "receiver"
+    },
+    "XVIII/reports/fixed/position_assemble_0.json": {
+      "bytes": 1900,
+      "prior_pin": false,
+      "sha256": "1177fe4912f15c86aaca6ab5388e34ca5f1989e8a4c430dfefa0d49338794822",
+      "stage": "receiver"
+    },
+    "XVIII/reports/fixed/spatial_repaired.json": {
+      "bytes": 1997,
+      "prior_pin": false,
+      "sha256": "21bee89aedf7e4a57c6a8a91358c3d492a8255bafcc8a5f2df6db1ad50e98517",
+      "stage": "receiver"
+    },
+    "XVIII/reports/fixed/spatial_service_check.json": {
+      "bytes": 1719,
+      "prior_pin": false,
+      "sha256": "6cf9950423fd633d7502e3ef881e59d5ab61861a4f12e9919a8c1bf097e97afe",
+      "stage": "receiver"
+    },
+    "XX/inputs/native/acquireA/ordinal.npz": {
+      "bytes": 15844,
+      "prior_pin": true,
+      "sha256": "8fdc60b3e17c54ea331b6b62fe67af80b23dbd1cdad109243c21e9cffa8dbb5b",
+      "stage": "receiver"
+    },
+    "XX/inputs/native/acquireA/scales.json": {
+      "bytes": 9118,
+      "prior_pin": true,
+      "sha256": "b667403ee684faeb22c24287a4500219ef7d484b9a990b462f772315e9a79ea8",
+      "stage": "receiver"
+    },
+    "XX/models/admission/wave_fit_A/role0/annotation.txt": {
+      "bytes": 243925,
+      "prior_pin": false,
+      "sha256": "d95d7dd181d0a616e2b527701f5a4513c24099992670a88281472bbc1483693b",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/biology.txt": {
+      "bytes": 244106,
+      "prior_pin": false,
+      "sha256": "25c8494ee2ee9074f2536eeddbe4ca098e3894ee59359c9b33692e2e4262f1eb",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/coverage.txt": {
+      "bytes": 243878,
+      "prior_pin": false,
+      "sha256": "cbee358762c9b222def0e03795e6a53f4d934346f9413426e72ce735cab73fea",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/direct.txt": {
+      "bytes": 243546,
+      "prior_pin": false,
+      "sha256": "dcb5f76e5d605b30cbe87ba54c83389ea730d12217961c3878ab4f1f955d69b3",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/matched.txt": {
+      "bytes": 244147,
+      "prior_pin": false,
+      "sha256": "1b27db0903b2b1bd0d6af2ee8f17f9e791bbea92b181706bfb9db4e5f07d437d",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/null_union.txt": {
+      "bytes": 244315,
+      "prior_pin": false,
+      "sha256": "d0959f4f519e10cc8054af0e78b6712d0cb72b86e92b1649c7f2c677ae146f09",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/panel.txt": {
+      "bytes": 244334,
+      "prior_pin": false,
+      "sha256": "c9a8b80f60bd2bfcfe19fd62637b8818a70bb3d8b93a79c691e9b753d47bd439",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/reassigned.txt": {
+      "bytes": 244056,
+      "prior_pin": false,
+      "sha256": "c525e5605408f02b5d701580e2ab339cdee636bf6b7703a7b824c30e12ba7081",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/report.txt": {
+      "bytes": 243857,
+      "prior_pin": false,
+      "sha256": "e5d62692520c54bd904d2fda1d870d843236e0435bdaf76df20f80e4e24374c7",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/rotation.txt": {
+      "bytes": 243959,
+      "prior_pin": false,
+      "sha256": "b875df2391870ca2bdf29fa7260da5e9c20ab44dd548e32cbd1163aa703d8fd7",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/sequence.txt": {
+      "bytes": 243919,
+      "prior_pin": false,
+      "sha256": "2ec12653b20f9e1e9b746afda6297b8016b9c6b1cedddebf8b289d30e802fb56",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/sign.txt": {
+      "bytes": 148559,
+      "prior_pin": false,
+      "sha256": "8a4b475f22d4e1518eef8ea97fd3a1725fdc171f288547c6ca698dfe5295d4f0",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role0/union.txt": {
+      "bytes": 244270,
+      "prior_pin": false,
+      "sha256": "ac43d3b15a5c506753af90a5809a09ebedead61c4473e5959273e1909a7469ec",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/annotation.txt": {
+      "bytes": 244455,
+      "prior_pin": false,
+      "sha256": "818083392181387b2fd7e824a26cd462ce27f87ffedbcd0f321ef8d73b1ce49e",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/biology.txt": {
+      "bytes": 244352,
+      "prior_pin": false,
+      "sha256": "345d10a7c28003cd4825211ac5416073da20f77186f428f77d6776063a3cb685",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/coverage.txt": {
+      "bytes": 244433,
+      "prior_pin": false,
+      "sha256": "bc61605b766d06b52431bae8a33aad221f28b12ccb060604e7718719f55883a0",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/direct.txt": {
+      "bytes": 243625,
+      "prior_pin": false,
+      "sha256": "e41fd73ac7a429006662406bbc041a4fddc4047b8c38cd1e2891bebacb0e8634",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/matched.txt": {
+      "bytes": 244504,
+      "prior_pin": false,
+      "sha256": "8eb7ac405ab1b48626c4ca51eb3a4c0ab705696778a76ac004fd7c36091333c4",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/null_union.txt": {
+      "bytes": 244152,
+      "prior_pin": false,
+      "sha256": "b5b32a4210b9d913f499e8a5e2456889c36a9c6bba39d69d26c27fb8c79fa6ec",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/panel.txt": {
+      "bytes": 244392,
+      "prior_pin": false,
+      "sha256": "c5b11a8ddc0a36d6c2c0043c61a205587d7491c2a100dee063cfc20f3d71fd55",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/reassigned.txt": {
+      "bytes": 244179,
+      "prior_pin": false,
+      "sha256": "2a4c4e89435697d88612b19506520170c514d8aa16631578bbd4da2354155429",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/report.txt": {
+      "bytes": 243710,
+      "prior_pin": false,
+      "sha256": "adca55b3c158cce0d7b257ef99b737f74f78be68898f1835679d11301e92f1fa",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/rotation.txt": {
+      "bytes": 244261,
+      "prior_pin": false,
+      "sha256": "cd2a6b6fc3be6859af88b1b42be594051be15badf7b444f621c41a62ca2cf0d8",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/sequence.txt": {
+      "bytes": 244372,
+      "prior_pin": false,
+      "sha256": "af5e57173d860cf3cd7d557a4f2614a80530c4ba97dc50af88bef9111bc33302",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/sign.txt": {
+      "bytes": 148132,
+      "prior_pin": false,
+      "sha256": "f767ae61e1bd5de859e38bb3818251501721507ac3fc0fa1ed5ddea8be759ba7",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role1/union.txt": {
+      "bytes": 244376,
+      "prior_pin": false,
+      "sha256": "f0e9e939970ce20a4a5e11197bd529446ff1fc289b432f63aa585f944b5ff007",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/annotation.txt": {
+      "bytes": 244634,
+      "prior_pin": false,
+      "sha256": "16c1e032f0a85c6c871ce37cfa008baa551d1e68e1f7e529ec23f7c3b9fab429",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/biology.txt": {
+      "bytes": 244141,
+      "prior_pin": false,
+      "sha256": "9efd8b84802db15c3af48d5fde2f9f7e959bb0c2719c3ddf7ee90675a9ab5657",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/coverage.txt": {
+      "bytes": 243800,
+      "prior_pin": false,
+      "sha256": "4a23e064d70c706e491ad18d8350e4a8de6805503983848291818971e1c1149f",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/direct.txt": {
+      "bytes": 243684,
+      "prior_pin": false,
+      "sha256": "43e7caa83e6344c8a5d7ab668b860a10d52842531e134d85b55b0c22a8571019",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/matched.txt": {
+      "bytes": 244853,
+      "prior_pin": false,
+      "sha256": "23f0272fcb5bb0aec4338ff285e9544544c464c9cd269279942f6d7652a279d4",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/null_union.txt": {
+      "bytes": 244662,
+      "prior_pin": false,
+      "sha256": "e0ffcbe4ea5ef7137e7bb7501b1e1417f199d6eedf519e283f880ee476914b2d",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/panel.txt": {
+      "bytes": 244582,
+      "prior_pin": false,
+      "sha256": "f9d4b62c6a876a19916efeeffc7317796fd3a2e4e7c38c24dedd3db27ad96156",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/reassigned.txt": {
+      "bytes": 244558,
+      "prior_pin": false,
+      "sha256": "4a601bee2952d0b5397e1e4a1211b51c46acee89e83bce9665e88b57a1652fd6",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/report.txt": {
+      "bytes": 244223,
+      "prior_pin": false,
+      "sha256": "40be8022e9bd13c8bc4e3d0f37282bb190735ac87794d7e71b15ac6a26715244",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/rotation.txt": {
+      "bytes": 244175,
+      "prior_pin": false,
+      "sha256": "861af6204094f60c8d840af8ec77ff50190a2df1606c66c831b10cc06e23ff29",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/sequence.txt": {
+      "bytes": 244082,
+      "prior_pin": false,
+      "sha256": "a0407e58389fd896ed80910ad8174f2572f70624301363b0120eed952f91b8cc",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/sign.txt": {
+      "bytes": 148613,
+      "prior_pin": false,
+      "sha256": "523f5a447f7a5a425f3b1ee0bc89d767fb7aec8ea8ebca771d67feb91feda484",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role2/union.txt": {
+      "bytes": 244548,
+      "prior_pin": false,
+      "sha256": "0da2067646aba61df8c2233aa9ea8d375a121df433417b546880601871304bde",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/annotation.txt": {
+      "bytes": 243888,
+      "prior_pin": false,
+      "sha256": "ba3207528a750dbe00867a867ed819fc1d0723f4413ae42b653ddd7b9d2c69a7",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/biology.txt": {
+      "bytes": 243821,
+      "prior_pin": false,
+      "sha256": "186331f3b618e291a417694165b39ffa7a63dda07dac855a445945847fc60c5b",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/coverage.txt": {
+      "bytes": 243462,
+      "prior_pin": false,
+      "sha256": "b389ae44fb6a9ea7c7184a23bcb402f69c2c2161f9c161566e8f342907b1110c",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/direct.txt": {
+      "bytes": 243580,
+      "prior_pin": false,
+      "sha256": "de784b1ffba69ec7ae7bc88b52f0e48de626f828ae0a35b62f9ddde83c950bb4",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/matched.txt": {
+      "bytes": 244482,
+      "prior_pin": false,
+      "sha256": "1cc6e44f65ec1742a3f05d2dd7c2d8639b7b7f633c978f820a68c7767cc64a19",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/null_union.txt": {
+      "bytes": 244560,
+      "prior_pin": false,
+      "sha256": "12b920bae9e203ce1ee425b966b455bacf8eccc6cbfd7f575261d7c3366d75a9",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/panel.txt": {
+      "bytes": 244017,
+      "prior_pin": false,
+      "sha256": "c0766208bdf09cc2da20bac92d3f257ad49b54fa37bca10cbd6f85ec19e090aa",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/reassigned.txt": {
+      "bytes": 244474,
+      "prior_pin": false,
+      "sha256": "01a7a0be7c54ea98f9743a529093d20141d429f361943d5b2882e825e88e8f74",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/report.txt": {
+      "bytes": 243706,
+      "prior_pin": false,
+      "sha256": "e909aef22c20da0096b803d12455675020b941a86d95cb224e5a9e61b163cb01",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/rotation.txt": {
+      "bytes": 243415,
+      "prior_pin": false,
+      "sha256": "6809ba0ca3aa36929f262ee62e6e5a5b75eb6ed91a40fd3aeb3f0be22b39fbf2",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/sequence.txt": {
+      "bytes": 243699,
+      "prior_pin": false,
+      "sha256": "91f53632c91122ac4bd0756546bb2da3772c607139ceab6d8308206ecc1ea122",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/sign.txt": {
+      "bytes": 148590,
+      "prior_pin": false,
+      "sha256": "59f3081299088eb0038a59a6291eefbb667feab108cf336678e646b774ba3671",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_fit_A/role3/union.txt": {
+      "bytes": 243916,
+      "prior_pin": false,
+      "sha256": "a2308aa5d2c194a68886bc915a37be329e21c725eb2ce38c6d7e36f5eec778b9",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_live_A/library.npz": {
+      "bytes": 53848174,
+      "prior_pin": false,
+      "sha256": "ca4eada2758ed7269333b67f7ddadc396acf2f13e7fff9cdea31b193c2ed69e8",
+      "stage": "extended"
+    },
+    "XX/models/admission/wave_live_A/manifest.json": {
+      "bytes": 8384,
+      "prior_pin": false,
+      "sha256": "ee24bdd56652e2d8ea2f79a7f4859572fc878153acc282be56a490945304d311",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/SHA256SUMS": {
+      "bytes": 3878,
+      "prior_pin": false,
+      "sha256": "335d5bdce121eba074d66a6f51408efbdb5a769bd286e19a3e668da8b6e3f8ab",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/ARC.md": {
+      "bytes": 2024,
+      "prior_pin": false,
+      "sha256": "61f961b53fa278090f77c76e9a746cddba720da4b67ed58a9c1cf645d8284cc6",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/CURVE.md": {
+      "bytes": 2843,
+      "prior_pin": false,
+      "sha256": "7e5364bccf0d8ac2a32bbe747209b5c5094c8e34400c6648b9531b1d45b6f503",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/WAVE.md": {
+      "bytes": 2922,
+      "prior_pin": false,
+      "sha256": "b85189deeeb6779b2b9e93197a388f3a4befdedeaa221801e3fd8bc68da56049",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/WAVEFIT.md": {
+      "bytes": 2296,
+      "prior_pin": false,
+      "sha256": "fc52f9ae013d353420a9dc12a76d4c229418bed447a518f68ff121163add5e3b",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/admit20.py": {
+      "bytes": 6165,
+      "prior_pin": false,
+      "sha256": "ef7ae96155ae40bb40cfd10b9eda7aaccf4ec0555d847808586ad36d3e2c92fe",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/arc20.py": {
+      "bytes": 7395,
+      "prior_pin": false,
+      "sha256": "f0d7063ddb200bf4a9c7d68f82f3a3bd542ffd16c6b3f2c2ff9c8f7fc6a84082",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/arc_pack20.py": {
+      "bytes": 4610,
+      "prior_pin": false,
+      "sha256": "48f715920fe0b7df4e718f60c5fd9ac8cfa25856fa1cf822ac58680bc2487773",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/arc_policy20.py": {
+      "bytes": 5682,
+      "prior_pin": false,
+      "sha256": "5a6ed9091c5b9336e94939b21ab4c89da91855ba128f59e2397255222a1ebe3c",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/broad_packet20.py": {
+      "bytes": 3629,
+      "prior_pin": false,
+      "sha256": "b4641ad16a80bd16f8c6c98f80eab6461d136b51833ba191da9779825126bfd7",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/combine_live20.py": {
+      "bytes": 1840,
+      "prior_pin": false,
+      "sha256": "519f4c8f8cc8e43a7bb5f152a3cafa6c37e046f6a53180205268a3eb673c938c",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/consensus_check20.py": {
+      "bytes": 3700,
+      "prior_pin": false,
+      "sha256": "e816c7eaa978ef1f8d5ce6e42cf99090741cee89e5b19ef39c4820cb83375e40",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/corroboration20.py": {
+      "bytes": 4110,
+      "prior_pin": false,
+      "sha256": "f2baf84c64028a7cf7ea697cb8e1d60f7b1333294661d4b5fa6b2e0002a2abfb",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/curve20.py": {
+      "bytes": 6045,
+      "prior_pin": false,
+      "sha256": "604e9a0c99d7155df06d48bb3e3508772073f154240a43193685935410668f16",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/duel_live20.py": {
+      "bytes": 5638,
+      "prior_pin": false,
+      "sha256": "c4ea255409dd24727e2c5b36234f5020f826297ee04d3936d99b9a3005b1d423",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/duel_model20.py": {
+      "bytes": 8585,
+      "prior_pin": false,
+      "sha256": "42eac43cc86da543f332864797a765e253fcb4b645e8e1306ca9132db4b855af",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/duel_policy20.py": {
+      "bytes": 5626,
+      "prior_pin": false,
+      "sha256": "6fd9f63a508388ddfe26895b7d1f6a22f3f72616eef9ced42144caf17c79043e",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/duel_token20.py": {
+      "bytes": 3539,
+      "prior_pin": false,
+      "sha256": "1a7ef865cdc5a6e7ac5dd7bfec0c252ec5177f40dec4ac9d5977d77a5b8f5af6",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/excess20.cpp": {
+      "bytes": 4036,
+      "prior_pin": false,
+      "sha256": "9d5ca9f4fe75435d0b19d0915fb15f65c175cf1652ea9635dc1da239fec54aa8",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/expert_data20.py": {
+      "bytes": 3917,
+      "prior_pin": false,
+      "sha256": "bcf83bdf05f2a801b3a4d31dfadaa80f11c08b5be080a13381ea2fe8a859e2e5",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/expert_live20.py": {
+      "bytes": 5798,
+      "prior_pin": false,
+      "sha256": "21d2d13925e57604b2f90b9fd2921c83a092c3f06b4528aa773b4646793f6efd",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/expert_model20.py": {
+      "bytes": 8086,
+      "prior_pin": false,
+      "sha256": "c4aac616ec6bb93a25cf3350c1b30471420df5a45b80eda05abe2dc854db78f4",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/expert_orders20.py": {
+      "bytes": 6038,
+      "prior_pin": false,
+      "sha256": "9838a83915987e62c7ece73a9b1ff9c3cdf39018370f67f5696780fd63a2d435",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/field20.py": {
+      "bytes": 5219,
+      "prior_pin": false,
+      "sha256": "dc190297bfbd9c70b1f972df7ba4e7e75b27eaa32f1507eb0fa80623c0aea963",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/molecule20.py": {
+      "bytes": 5523,
+      "prior_pin": false,
+      "sha256": "5c70fe2b1880dcdf62ee9cbb0be1ad00fb297756d9bbdfc06f01e895a571dbe9",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/neural_sanity20.py": {
+      "bytes": 4313,
+      "prior_pin": false,
+      "sha256": "d668c1c7e1991b24db96b5eebfcae0652ed1537f0051f00a758a6fa70af9afc7",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/neural_signed20.py": {
+      "bytes": 4505,
+      "prior_pin": false,
+      "sha256": "409ccc5532cc993098f394638524cee440fbd54e70d7f7320e5649f2e39e143d",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/sweep20.py": {
+      "bytes": 5839,
+      "prior_pin": false,
+      "sha256": "fd3cff981ec053653a717d34f79458562a5a8af57b6b02baacfbb6d13a7995c3",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/sweep_full20.py": {
+      "bytes": 6001,
+      "prior_pin": false,
+      "sha256": "9ec19fee31b202de50d7fac54f405002c2125df9c14193166022f381f3156514",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave20.py": {
+      "bytes": 6556,
+      "prior_pin": false,
+      "sha256": "ad3bdd8307335763e0ebec8c9a31fb71c5442270f9a6369e1e2a120f959efc40",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_build20.py": {
+      "bytes": 3181,
+      "prior_pin": false,
+      "sha256": "857a75a1465d03d2ff39f1a9308bbf675e2fcd290d92443664ea53e703714d24",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_consensus20.py": {
+      "bytes": 2677,
+      "prior_pin": false,
+      "sha256": "59e0ffbef69633d9df0a8ddc6f585af39aaf248ff44a598690aa3ed3f5dd6771",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_fit20.py": {
+      "bytes": 7031,
+      "prior_pin": false,
+      "sha256": "07362b65de3089a1deeed5d345be9028249844c98e555710d75261b3663ec015",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_inputs20.py": {
+      "bytes": 1851,
+      "prior_pin": false,
+      "sha256": "5bf7ae00e6b8c555d07c2d6554cf1283c66d6364415e1dccf84696f7640cbd75",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_live20.py": {
+      "bytes": 7113,
+      "prior_pin": false,
+      "sha256": "0f7b79b0c48cc26c51055511d86928e84bf0e864d9bebe38d97d6e30301ee173",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_order20.py": {
+      "bytes": 5226,
+      "prior_pin": false,
+      "sha256": "6efb86845f2e2cfa14983db771c3ccef845a935a0a6bd841493d95135f49caa1",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_pack20.py": {
+      "bytes": 3758,
+      "prior_pin": false,
+      "sha256": "20515507f2df8b29eeffb31579c7a81786e6081020c758d759511e8b9bc8dc3f",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/admission/wave_release20.py": {
+      "bytes": 6242,
+      "prior_pin": false,
+      "sha256": "0425d56e049f554294abf3c21c9ff7bfaee89cc20da81bdb924d450ae8afe396",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/independent/geometry_memory19.py": {
+      "bytes": 4826,
+      "prior_pin": false,
+      "sha256": "b0d0b3debed096e76f9cde160871b6cf25e0a6baefd0b256459640fbcb858b87",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/independent/profiles_model19.py": {
+      "bytes": 8039,
+      "prior_pin": false,
+      "sha256": "e792fe7153d36e8c9c48232c3a2ea429d61571fa90a8683b122af7ccf71e102d",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/ops/driver.pbs": {
+      "bytes": 1781,
+      "prior_pin": false,
+      "sha256": "1281c1d6e4818d81087110dfa16f097835deffc48aebc4f125e3dbbdc8bbe165",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/ops/execute.py": {
+      "bytes": 971,
+      "prior_pin": false,
+      "sha256": "9e99b314219e84bb4ca0c99e5aa2f92e001aef09f963f41d5d99099f6cdd7b44",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/ops/submit.py": {
+      "bytes": 3655,
+      "prior_pin": false,
+      "sha256": "55dc26dfa9aa095a0a2ad179686cdc5c45c86c445921d9c6a44a53bd29f1b44e",
+      "stage": "extended"
+    },
+    "XX/releases/335d5bdce121eba0/spec.json": {
+      "bytes": 440,
+      "prior_pin": false,
+      "sha256": "579e591277820b66cfd196dc0fa9308cbd71162bbe5bfdd77d7411e12ac39c3d",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/live.json": {
+      "bytes": 12160,
+      "prior_pin": false,
+      "sha256": "285d118fa44606be65c07ee1d0af4d215e0f3e247267d64b4250bdbeec8f72ed",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer0/fused-593179.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "2d24ac842ec446328316c6d8283880f22fb8b6cdbb8fbbafbfc4f7881dc607a0",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer0/fused-593197.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "94b505857b85e8d256480647a25a366a6fe07620e0d73fdab85eaf6975785611",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer0/fused-593203.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "a436b104e74c6e7f4ab8fc57624f8fe57a9b06953c56703c1f46e297e6f269f5",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer1/fused-593179.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "5611d637d545b9261ef3af67706e806a5719282ba91855ae30d7fb0ba7156a1d",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer1/fused-593197.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "070eee4a02a05740aa35af156412a7fef78e88dbdca410b60cbdc2d3a8550bcc",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer1/fused-593203.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "3813655dd54e35c6e7241eaa7411109b8d5ede1c70728362436c13c3d3d97464",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer2/fused-593179.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "9dd68b74d1043e5066ea430c7e0f23a80f238c92625e2e1ff602d696743bfb81",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer2/fused-593197.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "89bae33ca8d87e01ebdda1433561ce6481341a5ada3c79fd629df08f7d95a6f4",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer2/fused-593203.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "372102bf857030de13313b7737606c6526a38341a8fda232b330dbb190542fd4",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer3/fused-593179.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "c52c7d116ef1be3837463a60a24434ae86e04197ad6c3139d6e7541087f736bb",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer3/fused-593197.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "9355d05f1356cd196c03c1b4894405d8b22efa0da14c22f5ac0375d9e133a2b4",
+      "stage": "extended"
+    },
+    "XX/workstation/admission/expert_A/trained/outer3/fused-593203.pt": {
+      "bytes": 275291,
+      "prior_pin": false,
+      "sha256": "ee64e3f399b3502b22d3f3aa3722a6d1a95a5dc00b8dac04786d63fefdc8d086",
+      "stage": "extended"
+    }
+  },
+  "card_sha256": "7b2a6d1543e1032cbc37dc4b96be4ab9be6216922833f1c4598c998f3adc062a",
+  "description": "Linux recovery checklist. Stages partition observed and declared files, not minimum deployment requirements.",
+  "encoder_manifest": "src/aigis/phase15/configs/inference.json",
+  "encoder_prefix": "WORK/resources/",
+  "receiver_trace_sha256": "eb3445428a0f32a438352ad077d7e9a0ed69048b1d3dd53fed6e2de9593a256f",
+  "schema": "aigis.historical.recovery/1",
+  "source_inventory_sha256": "53dffcd3613a5de20daff938da9ecba757c5f3d8ce52d6d735d6022c694558c6",
+  "stages": {
+    "encoder": {
+      "bytes": 16276760278,
+      "files": 878,
+      "prior_pins": 878
+    },
+    "extended": {
+      "bytes": 69687338,
+      "files": 111,
+      "prior_pins": 0
+    },
+    "joint": {
+      "bytes": 1478117,
+      "files": 26,
+      "prior_pins": 26
+    },
+    "receiver": {
+      "bytes": 17107469514,
+      "files": 382,
+      "prior_pins": 38
+    }
+  },
+  "total": {
+    "bytes": 33455395247,
+    "files": 1397,
+    "prior_pins": 942
+  }
+}

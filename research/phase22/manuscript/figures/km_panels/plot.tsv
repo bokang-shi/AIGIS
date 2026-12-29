@@ -1,0 +1,29 @@
+panel	order	label	axis	metric	study	first	second	point	lo	hi
+A	0	Phase XX reference	bindingdb	auroc	rewire	anchor	none	0.712379725290	na	na
+A	1	Reference + ¼ graph	bindingdb	auroc	rewire	add_relative__all__balanced__0.25	none	0.711340815545	na	na
+A	2	Relative graph	bindingdb	auroc	rewire	relative__all__balanced	none	0.531718081985	na	na
+A	3	Merged sign layers	bindingdb	auroc	fixed	support__balanced	none	0.531806366533	na	na
+A	4	Rewired graph	bindingdb	auroc	rewire	relative__swapped__balanced	none	0.505601829749	na	na
+A	5	Exact interaction	bindingdb	auroc	exact/product	main	none	0.521722534630	na	na
+A	0	Phase XX reference	biosnap	auroc	rewire	anchor	none	0.846975963448	na	na
+A	1	Reference + ¼ graph	biosnap	auroc	rewire	add_relative__all__balanced__0.25	none	0.846971683210	na	na
+A	2	Relative graph	biosnap	auroc	rewire	relative__all__balanced	none	0.806797662412	na	na
+A	3	Merged sign layers	biosnap	auroc	fixed	support__balanced	none	0.786748258685	na	na
+A	4	Rewired graph	biosnap	auroc	rewire	relative__swapped__balanced	none	0.724127262836	na	na
+A	5	Exact interaction	biosnap	auroc	exact/product	main	none	0.610691682330	na	na
+B	0	Static graph	protein	within_protein	rewire	static__all__balanced	static__swapped__balanced	0.125337298068	0.051326324707	0.199348271429
+B	1	Relative graph	protein	within_protein	rewire	relative__all__balanced	relative__swapped__balanced	0.161877534560	0.090557068616	0.233198000504
+B	2	Pair weighting	protein	pairs_protein	rewire	relative__all__balanced	relative__swapped__balanced	0.184699025206	0.065920462696	0.303477587716
+B	3	Retain signs	protein	within_protein	fixed	aligned__balanced	support__balanced	0.033073562324	-0.021308643487	0.087455768136
+B	4	Sign stress test	protein	within_protein	fixed	aligned__balanced	maximal__balanced	0.000064954246	-0.031664016498	0.031793924990
+B	5	Product identity	protein	within_protein	exact/product	main	reassigned	0.077799023420	-0.003697386695	0.159295433534
+B	6	Catalogue	protein	within_protein	exact/views	catalogue	catalogue_strict	0.040187010768	0.000924860935	0.079449160601
+B	7	With sequence	protein	within_protein	exact/views	full	full_strict	-0.000808292045	-0.030193831114	0.028577247024
+C	0	Static graph	drug	within_drug	rewire	static__all__balanced	static__swapped__balanced	0.014494511731	-0.052503493299	0.081492516762
+C	1	Relative graph	drug	within_drug	rewire	relative__all__balanced	relative__swapped__balanced	0.070716880107	0.006600696563	0.134833063650
+C	2	Pair weighting	drug	pairs_drug	rewire	relative__all__balanced	relative__swapped__balanced	0.035452135001	-0.075464646183	0.146368916186
+C	3	Retain signs	drug	within_drug	fixed	aligned__balanced	support__balanced	0.031142198147	-0.021340590781	0.083624987074
+C	4	Sign stress test	drug	within_drug	fixed	aligned__balanced	maximal__balanced	0.021264293477	-0.012414001440	0.054942588394
+C	5	Product identity	drug	within_drug	exact/product	main	reassigned	0.077320531120	-0.029206927890	0.183847990131
+C	6	Catalogue	drug	within_drug	exact/views	catalogue	catalogue_strict	0.035468859293	-0.009331116473	0.080268835059
+C	7	With sequence	drug	within_drug	exact/views	full	full_strict	0.002163641552	-0.028861960056	0.033189243160

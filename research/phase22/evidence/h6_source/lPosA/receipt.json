@@ -1,0 +1,72 @@
+{
+  "archive": "8482d6df6b9fe83d4c0ec0ba73ee7af0b70164eccf40b9f5440c5840c1336209",
+  "inputs": {
+    "p3_1": "adf902644e65e73483dedfacdb80345eaaebae6c6bef3748e42dd14d96691f62",
+    "p3_2": "834c31fc040bf6d1ad79c5a276020ab1aaac4d81b1721800cb98bf970a7c7f32"
+  },
+  "issued": "ae0506ff630a72f11fe3711b73222c5f8bbb3c5c16baec28dff6fb31672b37a6",
+  "issuer": "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be",
+  "kept": [
+    "pre__correction__join0.12",
+    "pre__placebo__join0.12",
+    "pre__early_local__join0.12",
+    "pre__late_local__join0.12",
+    "pre__early_permuted__join0.12",
+    "pre__late_permuted__join0.12",
+    "pre__innovation__join0.12",
+    "pre__logit__join0.12",
+    "component__late_angular_coverage__join0.13",
+    "component__late_angular_contrast__join0.13",
+    "component__late_angular_positive__join0.13",
+    "component__late_angular_joint__join0.13",
+    "component__logit_raw",
+    "pre__logit__exposure",
+    "pre__logit__BCP",
+    "pre__placebo__exposure",
+    "pre__late_global__exposure",
+    "component__late_steep_positive_all",
+    "pre__innovation__exposure",
+    "component__logit_z__join0.36"
+  ],
+  "primary": "pre__correction__join0.12",
+  "prior": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+  "raw_receipt_sha256": "a528199d5f50c974d3a7780df14d5af6d4f5367494c85598e504d2aa64e13640",
+  "reader": "ecacedea56c8f6c257b950d3246b914f101f712a9067436a4df50ecd76f9741f",
+  "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+  "sealed": {
+    "axes": "e65e86b085fcc709dc24f173d8996ebacffd987bed9db28c02ca5f5d9c13694f",
+    "fields": 530,
+    "forecasts": "da835912406dd8128df9446c837b3ed05840739b5dbb70de247765e202b7138b",
+    "inputs": {
+      "p3_1": "adf902644e65e73483dedfacdb80345eaaebae6c6bef3748e42dd14d96691f62",
+      "p3_2": "834c31fc040bf6d1ad79c5a276020ab1aaac4d81b1721800cb98bf970a7c7f32"
+    },
+    "labels": false,
+    "network": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+    "prior": "lSpaceA",
+    "queries": 1329,
+    "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "shape": [
+      530,
+      84842
+    ]
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "4b402215ea3d2a7a955cc7c5c446712cd0e82e29f4d12acd702bc18313029c55",
+      "original": "4b402215ea3d2a7a955cc7c5c446712cd0e82e29f4d12acd702bc18313029c55",
+      "rows": 3216
+    },
+    "paired.tsv": {
+      "export": "133ff903065a1264cae93d549b0af44fc3723755e91155e5d2f34d832f5db72c",
+      "original": "133ff903065a1264cae93d549b0af44fc3723755e91155e5d2f34d832f5db72c",
+      "rows": 312
+    },
+    "summary.tsv": {
+      "export": "e0d24180ec55250045573816a3930bb1beca56b7d0a269b116794709d35b3665",
+      "original": "e0d24180ec55250045573816a3930bb1beca56b7d0a269b116794709d35b3665",
+      "rows": 536
+    }
+  },
+  "tests": 529
+}

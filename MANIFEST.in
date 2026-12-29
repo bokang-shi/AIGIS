@@ -2,6 +2,8 @@ include LICENSING.md CHANGELOG.md
 include DESIGN_SYSTEM.md VISUAL_REDESIGN_SUMMARY.md REGRESSION_TEST_REPORT.md PUBLIC_ASSET_AUDIT.md GITHUB_CHANGE_SUMMARY.md
 recursive-include docs *.md
 recursive-include docs/images *.jpg
+recursive-include docs/figures *.svg
+include docs/protein-candidate-v1.schema.json
 recursive-include examples *.py
 recursive-include tests *.py
 recursive-include src/aigis/configs *.json
@@ -23,3 +25,24 @@ recursive-include website *.png
 
 recursive-include src/aigis/phase15 *.cpp *.json
 recursive-include research *.py *.cpp *.md *.sh *.pbs *.json
+include release_build.py
+recursive-include examples/research *.json *.md
+recursive-include src/aigis/release *.cpp *.json *.js *.html *.css
+recursive-include examples/research/outputs status.tsv targets.tsv
+include docs/release-verification.json docs/release-walkthrough.json docs/release-acceleration.json
+
+include PRE_PROTEOME.md
+recursive-include examples/research/agreement status.tsv targets.tsv
+
+recursive-include docs/study *.pdf *.py LICENSE_DEJAVU
+recursive-include research/phase22/evidence *.tsv
+include docs/historical-comparisons.json docs/historical-portability.json docs/historical-specialists.json docs/historical-stage-accounting.json docs/historical-inventory.json docs/check_historical_inventory.py
+include docs/specialist-operator.json docs/specialist-transfer.json
+include docs/reviewed-batch.json docs/reviewed-acceleration.json
+include scripts/_reviewed_acceleration.cpp
+include docs/historical-atom-order.json
+include docs/historical-throughput.json
+include docs/historical-library.json
+include docs/repeat-acceleration.json docs/target-index.json
+include docs/historical-backend-block.json
+include docs/historical-roles.json docs/historical-community.json docs/historical-backends.json docs/check_historical_roles.py

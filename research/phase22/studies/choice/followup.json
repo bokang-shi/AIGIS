@@ -1,0 +1,159 @@
+{
+  "portable": {
+    "choice/six19.py": "fae063ca9bb2a8262efa136b24f33a7db1974ebecc8e4be0c39f226ba2f6b9b3"
+  },
+  "programs": {
+    "choice/classifier22.py": "2a7665dd6c987bc8cf581892f651161023ed7a3f5a0cd2d21fd5675f565c4fe0",
+    "choice/latent22.py": "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+    "choice/latent_issue22.py": "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be",
+    "choice/latent_read22.py": "ecacedea56c8f6c257b950d3246b914f101f712a9067436a4df50ecd76f9741f",
+    "choice/latent_suite22.py": "cd231afc5a2b842d2b02c0d59ef01dfd8f8630e0cbbae9e340960c4a50e92704",
+    "choice/opposed22.py": "2a1a972fd1c96b444c5afb1953a8c0ad15b5752b9a9ff356beb95726d5dd616d",
+    "choice/opposed_read22.py": "b3df8d301f2742a03445f52efc1455ed7ba6f5a15a10a8659dd51f940414be81",
+    "choice/review19.py": "beed00b6c302839d97100d12fef633c2f183dbb51c328cf5b1873baec674272b",
+    "choice/six19.py": "5f851fd175c4bfca34764f9b13f1bdcb2747746a5590ac5a99bf77952741735b",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "hCoMeasure": {
+      "args": [
+        "oPairA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 26,
+      "program": "69410e311afe882c",
+      "script": "choice/opposed22.py",
+      "wall": "00:28:00"
+    },
+    "hCoRead": {
+      "after": "hCoMeasure",
+      "args": [
+        "oPairA",
+        "2a1a972fd1c96b444c5afb1953a8c0ad15b5752b9a9ff356beb95726d5dd616d"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 21,
+      "program": "69410e311afe882c",
+      "script": "choice/opposed_read22.py",
+      "wall": "00:27:00"
+    },
+    "hLatA": {
+      "args": [
+        "lSpaceA",
+        "select_1"
+      ],
+      "cpu": 5,
+      "env": "gpu",
+      "gb": 37,
+      "gpu": 1,
+      "program": "b008d2b61a24c800",
+      "script": "choice/latent22.py",
+      "wall": "00:24:00"
+    },
+    "hLatAll": {
+      "after": [
+        "hLatA",
+        "hLatC",
+        "hLatD"
+      ],
+      "args": [
+        "read",
+        "lSpaceA",
+        "p3_1,p3_2,all_1,select_1,select_2,relative_1",
+        "lVoteA",
+        "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+        "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "6be29034ff736aa5",
+      "script": "choice/latent_suite22.py",
+      "wall": "00:21:00"
+    },
+    "hLatB": {
+      "args": [
+        "lSpaceA",
+        "p3_1"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 44,
+      "program": "b008d2b61a24c800",
+      "script": "choice/latent22.py",
+      "wall": "00:34:00"
+    },
+    "hLatC": {
+      "args": [
+        "compute",
+        "lSpaceA",
+        "p3_2,all_1",
+        "-",
+        "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+        "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "6be29034ff736aa5",
+      "script": "choice/latent_suite22.py",
+      "wall": "00:34:00"
+    },
+    "hLatD": {
+      "args": [
+        "compute",
+        "lSpaceA",
+        "select_2,relative_1",
+        "-",
+        "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+        "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "6be29034ff736aa5",
+      "script": "choice/latent_suite22.py",
+      "wall": "00:34:00"
+    },
+    "hLatPair": {
+      "after": "hLatC",
+      "args": [
+        "read",
+        "lSpaceA",
+        "p3_1,p3_2",
+        "lPosA",
+        "b0509f2b804c43352b2ebbda0b9c727e9af6dee2bc50d7f8efacd36a207347e9",
+        "55fce071c50d543eac2ebccce8423bb4a8343e8258da4ab76386e661479f84be"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "6be29034ff736aa5",
+      "script": "choice/latent_suite22.py",
+      "wall": "00:21:00"
+    }
+  }
+}

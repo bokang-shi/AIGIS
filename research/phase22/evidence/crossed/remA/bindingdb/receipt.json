@@ -1,0 +1,35 @@
+{
+  "issued": "40e7df03833fcb0ec9bbbc0319180e2309c31ebb6fcc5254d5dff69cac4658cd",
+  "methods": 46,
+  "predictions": "1d191cdd43b8ee3bd418627ce1b461c5bc96dfa95280d3776b3175e475c88a2b",
+  "primary": "aligned",
+  "prior": "d4cca375d117fa494bbcd6bc0f06aedcdf6fa0ff2ccb55e2622b87be5e7c444a",
+  "prior_method": "in_classifier",
+  "raw_receipt_sha256": "971cc7584f1267180ac9c9f0ba986caabdfad7ca9f8ea4d1d7cbd4bb017b9c9c",
+  "source": "remA",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "ff2d09bc78912c40c41e9ffb4147381018fab592a4376942caae14963c7bc281",
+      "original": "ff2d09bc78912c40c41e9ffb4147381018fab592a4376942caae14963c7bc281",
+      "rows": 135
+    },
+    "seeds.tsv": {
+      "export": "751fd5db95531fbeab66c30b521cbcb243a106983346e401d3011d7b6abe5fbf",
+      "original": "751fd5db95531fbeab66c30b521cbcb243a106983346e401d3011d7b6abe5fbf",
+      "rows": 276
+    },
+    "summary.tsv": {
+      "export": "8d259b0179dd02b93758b7880d8caaf645e8ff1f7f0440a7ec6a7f4f5a8f7dc8",
+      "original": "8d259b0179dd02b93758b7880d8caaf645e8ff1f7f0440a7ec6a7f4f5a8f7dc8",
+      "rows": 46
+    },
+    "support.tsv": {
+      "export": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "original": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "rows": 192
+    }
+  },
+  "tag": "bindingdb",
+  "technical_records": 96,
+  "test_count": 14928
+}

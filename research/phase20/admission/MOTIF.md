@@ -1,0 +1,15 @@
+# Learning long-range chemical context from the historical sign bank
+
+## Scope and motivation
+
+This independent statistical experiment uses the screened C/P23 roster of the earlier topology study. It learns the distribution of measured protein identities and recorded signs directly from recurring three-point patterns of atom environments. No native nominations, retrospective placements or development outcomes are used to learn that vocabulary or the molecular heads. The earlier forest and geodesic analyses compared pairs of compounds already selected as neighbours. Here the model scores every eligible protein from the query alone, including proteins absent from its nearest neighbours.
+
+Use precisely the previously committed 444,182 molecular structures and 690,817 uncontested compound–receptor pairs. These were selected by the historical address guard, primary fingerprint, alias agreement and explicit measurement. Retain the same 453,763 active and 237,054 weak records on 1,920 receptors, exposing the other 197 of the 2,117 eligible receptors separately. No absence is coded as a measured weak observation. The 18,323 eligible later development queries are held for forecast, the one alias is protected, and the 3,532 earlier results remain fixed in pooled comparisons. No reserved benchmark participates. C/P23 describes the source array. The study inherits historical filters and cannot certify independent study chronology or a prospective date.
+
+## Features and controls
+
+Canonicalize each supplied molecular string privately, after checking the primary fingerprint against its assigned address. The local baseline uses a counted circular fingerprint. The new representation counts triples with distinct heavy-atom centers at graph distance two through eighteen. Each center is described by functional-feature flags, atom class and topological location. The three center labels are each paired with the distance between the other two centers, then sorted. This makes the encoding invariant to numbering of the triple. Distances represent graph adjacency, without an inferred pose or binding geometry. Distances and token counts are binned identically for every experiment.
+
+Compare atom labels in their actual locations, the same labels rotated among equal-degree positions with the same ring flag, and topology alone. Rotation leaves every molecular graph, per-molecule environment inventory, and unconditional triangle geometry unchanged. It is a feature control only. It generates no molecule. Include a local-only molecular comparison and exposure-matched receptor reassignment when using protein representations. Treat the historical report softmax as an estimate of relative observation frequency and the conditional sign head as applicable to recorded responses only. Any admission or ordering intervention is compared on the same retained historical references and the same native incumbent.
+
+The late comparisons remain development evidence. Report early placement, changes at ten, sign preference on measured pairs, sensitivity to large chemistry groups and the 143 retrospective cases only in a separately opened readout.

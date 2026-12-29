@@ -1,0 +1,26 @@
+{
+ "checked": 3168,
+ "comparison": "bd8ddc20d5f6f22b00fd297e1cbd759a7bae2fae93039426e489cec40c91014e",
+ "elapsed": 41.584614849998616,
+ "mean": {
+  "repeated": {
+   "offers": 4096,
+   "ranks": 2240
+  },
+  "reversed": {
+   "offers": 2048,
+   "ranks": 1120
+  },
+  "single": {
+   "offers": 128,
+   "ranks": 70
+  }
+ },
+ "measured": false,
+ "rows": 16,
+ "rss_mib": 2487,
+ "script": "89640de944f3dcf16d662a5631dd60cd821c6142886f6e2ecf1cabec3888e29e",
+ "service": "bd1534194e3c9601bc5bb1f5f956db47e24871247426c07c43f1cc1c460fe972",
+ "signature": "b33fa0ca2b3364e09dff5d499e5405892bfa6aea2033fdb39524a270ec55df58",
+ "vetoed": 2
+}

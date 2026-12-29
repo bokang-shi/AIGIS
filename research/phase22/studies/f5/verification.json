@@ -1,0 +1,94 @@
+{
+  "scope": "F5 public development. Full training reference only. The replay used all three verified feature matrices.",
+  "source": {
+    "README.md": {
+      "bytes": 13065,
+      "sha256": "818775b33de879bc4a880fba431495c3e0d1613ac70cafcae601d8f2bcc7e95e"
+    },
+    "f5.py": {
+      "bytes": 7508,
+      "sha256": "96b37d2f4120eae552c7947a82cd1a982a404411cbcbd735d63da217c1793b16"
+    },
+    "f5_channel.py": {
+      "bytes": 8460,
+      "sha256": "ce5b71340a6387e6bec3f177b1725451d224a526bf776c1342fa309e49cb7cf2"
+    },
+    "f5_data.py": {
+      "bytes": 5292,
+      "sha256": "97024573be624f9d4fb86075417d0cf33730ccf929b874038c0d54ee69989dbd"
+    },
+    "f5_models.py": {
+      "bytes": 9742,
+      "sha256": "c0017510b7b68ab9811e8f6f229546dff224876c5e73760a25c7ca219ca336a1"
+    },
+    "f5_project.py": {
+      "bytes": 5619,
+      "sha256": "4d80409c41969d94edc8a693a36b7551cb2539699e39e1c0339d54515cd18072"
+    },
+    "f5_review.py": {
+      "bytes": 18414,
+      "sha256": "9bfd341dfe543d41f1901d9f7903e8aa9a589ebfab4787f2ba86d6b418d38d88"
+    },
+    "f5_witness.py": {
+      "bytes": 10942,
+      "sha256": "0fe3ce75ab54c175d32b47589b4bf03adaa85c802a4fa0b7b15f7083e1adf05c"
+    },
+    "materials.json": {
+      "bytes": 14693,
+      "sha256": "0b965a4fb096c53900e37d9022226c477a73cf6b9351318a434b638d6ca4345f"
+    },
+    "requirements.txt": {
+      "bytes": 99,
+      "sha256": "71555c283d349bc6b68741c72bf9dca39c80356d8ca2be8802a32a9a19f9770e"
+    },
+    "test_f5.py": {
+      "bytes": 7880,
+      "sha256": "c59f23657194f7be2a705e8cb275db3370c1f538e43bb0dc54fbe6c9b24ac8ff"
+    },
+    "verify_packet.py": {
+      "bytes": 1142,
+      "sha256": "4b0552c45d651360b4a9d5b751c09bff1d70ee0e1ebe1a970671e0541590a8ce"
+    }
+  },
+  "verification": {
+    "aggregate_rows_checked": {
+      "budget_witness/changes.tsv": 9,
+      "budget_witness/points.tsv": 5,
+      "contrasts/paired.tsv": 49,
+      "ledger/rules.tsv": 8,
+      "work/classification.tsv": 5,
+      "work/equal.tsv": 5,
+      "work/paired.tsv": 12
+    },
+    "checked_readme_performance_rows": 10,
+    "fit_input_files": 29,
+    "fit_seal_sha256": "b92e767992ed3bd313b6000f621456d8924ce465273b73b6e374f9121ad1f3ab",
+    "full_uncached_build": false,
+    "matched_margin_vectors": 24,
+    "matched_matrices": 3,
+    "matched_models": 24,
+    "matched_score_vectors": 10,
+    "platform": "Windows x86-64 CPU",
+    "product_bootstrap_draws": {
+      "A": 8192,
+      "I": 4096
+    },
+    "python": "3.11.9",
+    "reader_receipt_sha256": "35a9dca2103b398a843dff7cd525131e2ab7041d15c84e4fc7d1ecb71ea53e95",
+    "review_outputs_sha256": {
+      "classification.tsv": "796b647bd4eb62171eefe20ea70c8e6ac6e7cef1caff5b844fc64bc8d55c0eb1",
+      "contrasts.tsv": "d0191b54f387712ae4eef917880bbe11c0ddd22fc740f95edea03e3e7b9c5107",
+      "equal.tsv": "1b2d19c0dad6d447939b9c97a7c435a3046606996cb0f39ec9b4d7e7632885e6",
+      "paired.tsv": "af1a9c9b6abf21d61e3fffe772d4f136be79c240fffe806462db5c0038b5c78f"
+    },
+    "synthetic_tests": 8,
+    "versions": {
+      "lightgbm": "4.6.0",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "scikit-learn": "1.2.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.7.0"
+    }
+  }
+}

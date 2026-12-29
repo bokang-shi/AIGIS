@@ -1,0 +1,17 @@
+{
+  "development_only": true,
+  "files": {
+    "cold/intervals/simultaneous.tsv": "5f60f41f4d7f90ecbd2cc058aa05526791c7806840169d1c49be84a990d312f0",
+    "cold/public/summary.tsv": "8aec1f5242fcb077724c3d15f57a1591536ef8a02c46a9272f62e6add54f12c1",
+    "paths/intervals/crossed.tsv": "c4d3ec45b87514024379d234aaa4b1f1baadffe2b5a379929a4f4186a35f578d",
+    "paths/public/summary.tsv": "8e8fbb2e3ae260ef47254b006835e49a3ecd82d4fc2994555c8f2f3304836714",
+    "paths/selection/simultaneous.tsv": "f3bc26378cd2b151df5e9a121db6eec69c0470f4af09f5f0710ab411010348f7",
+    "swap/intervals/simultaneous.tsv": "82bfd7d27d749e58f008c9011cb49d990868db5bd93c45187c56737d4d076dd8",
+    "swap/public/summary.tsv": "16f1b9ce8ca68528dd9ceaf4308cd5ff5a5d98be75c71776c01f9dcea247bd94"
+  },
+  "held": 5340,
+  "reports": 2578,
+  "rows": 20,
+  "sha256": "f52a6062ef2c45b4030303cf153754298c5f30320fec29dcabeed1401f09273b",
+  "source_manifest": "c4d4c22a8b20e3a02626725d8ce7dea843945b96461f0f2ea2f15f8f58cb3671"
+}

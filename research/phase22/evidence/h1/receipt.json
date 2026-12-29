@@ -1,0 +1,35 @@
+{
+  "archive": "results/h1",
+  "archive_pair_audit": "8683ef2f645f663aa5d9182ce6b40cea5383c7be30994cbf7428fda9f38099f2",
+  "axis": {
+    "public.npz": "aff425ceaa2fc08a9d658244340f3f692f8b817e6182c12b0318b888b166a0f4",
+    "relations.npz": "0e8afde0b9fc667dd5729188df0c896fb0ba1435d2003e30fa2993015f509375",
+    "training.npz": "10d765ea5307adce50d56ffbba27cc46c83cbe554bf09036fe32261ec2d8f189"
+  },
+  "compact": "d3edcabd5c06dda5df281af6c13d53c7edeadcee5e55ea73118c517634f75660",
+  "export": "The unavailable trailing ConPLex macro_both field is marked NA.",
+  "graded": "896bff36a2122d0e866976b9c2240b92544a7f20cf5281556c3e6181f6ba99cd",
+  "issued": "ee1c60646073a90049a4728492d909821c45584cf1d7664622e420498a7d50ec",
+  "orders": "9a92a7696c8832ae8dfdb0c8ae94249bfb82147e42e97c33594c0a07f535c64a",
+  "original_reader": "c56b8212ab9fefd157526d37cf2a20b82610d33c1a71240e356f4faa6ea8ccb0",
+  "previous": "bcf3fc5cdc991c8de87436a3307fd1308f391d314dbcc3d26ac1f3e3bbe1d075",
+  "private_reconstruction": "0ffc70c3d07dd18a4cc7e12f4de95d3de5ece7bf76b8bf76073c4eaafeef9777",
+  "replay": "f2b292e514747b9a8212824b92bf7c2f9c84ad8ba3afad4f93dc6578f25164b7",
+  "source": {
+    "assays22.py": "d5435d19bf0595670e07db5fee49df1a1a44e4c4e3942942e7691666fa3b145b",
+    "compact22.py": "50ede6ee46d48865d6bec41b80cf207615b9c7714fab4856cabe60f8b9a04344",
+    "grade22.py": "347bdb41106ad4ed1750d34acccbfa0f13d059b0d35b44479ba6e40256e3a24f",
+    "lists22.py": "e73a7027c29bd3a42cdf4da93694aab67cd3440703d8747796a2d5c93a173021",
+    "rare22.py": "7278f713a72b475be0e4542af4635e265e7a0481bb546902e720dfc07638d028",
+    "rebuild22.py": "f2b292e514747b9a8212824b92bf7c2f9c84ad8ba3afad4f93dc6578f25164b7",
+    "sibling22.py": "d3018571dacb9beb4fe32291d54f175fe15b7b651ffa2a7e3bb27dbc3847f25f"
+  },
+  "tables": {
+    "contrasts.tsv": "0499f78049a8f0ad2b72a80e09c8eeb6cfaec5773ccfe476298184292e2677b8",
+    "drop_two.tsv": "15726dff27464dae5c45b158e9482a45ee75fdd64dd36f461ddf934eae9aa810",
+    "issued_menu.tsv": "dddffd18c87d513be60210d6fff1c5c800517c275cbfd20b4de788a7f007b785",
+    "metrics.tsv": "df9545c023df58538f3ef8b069fada042e775ae6724626e1974eb72cb25a6ce2",
+    "pair_audit.tsv": "6ea007416284f9a1010ac83b0949d7479423da142088818e73d4432fa19814d4",
+    "retrieval.tsv": "d62ec0d953a4dad49c8cedd2965d84882adba32b215956b1f1adaf85dcd29c03"
+  }
+}

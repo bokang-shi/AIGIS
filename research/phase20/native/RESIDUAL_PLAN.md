@@ -1,0 +1,16 @@
+# Can a fixed chemical model recover systematic errors of an omitted-role posterior?
+
+The historical carrier models and posterior kernels estimate relevance using 953,394 molecular profiles. A recurring error of a fitted model can persist in new compounds that share fragments. This test asks whether an additional supervised fit on out-of-group errors can recognize this structure after retaining the original model outputs. No benchmark molecule or study identifier is available as a feature or as a lookup address during prediction.
+
+## Design
+
+Use the later Original bank, all 2,117 eligible receptors and the previously approved 18,323 structures. Preserve the earlier 3,518 forecasts in pooled readouts and withhold the 15 failed alias checks. Study groups, primary fingerprints and raw or neutral aliases are indivisible. The sources include mixed vintages and W. No reserved outcomes, historical Local policy, development-wide calibrated order, Joint predictions or other submitted molecules enter the method.
+
+For each omitted role k, predict every training role g with upstream models omitting k and g. Split g into two balanced parts with no shared identities or groups. Fit ridge regression on one part and form residual predictions for the other. Reverse that split. Use the same organization for the matched control. Inference uses only the mean fitted coefficients and training moments over six parts of the three allowed roles, then the four frozen models are available for ordinary averaging on a new structure. No background is computed from the incoming request. Coefficients do not require a molecular identity or search over training records.
+
+Project each of five fixed fingerprint bit sets into 256 signed sums and fit a multivariate ridge model for active credit, report credit, residuals from the molecular protein and report distributions, and measured sign error. Unmeasured coordinates have zero sign weight. Reassign whole per-compound response vectors among compounds with similar measurement multiplicity to control target and measurement frequency without retaining chemical alignment. Preserve the vector dependence within a compound and the empirical target counts exactly.
+
+Retain the initial 96 nominations independently of any fitted residual. Nominate 16 additional candidates from the other targets by predicted credit and residual evidence. Compare aligned and reassigned forecasts on the fixed 96 and on the extended 112, a model with only target-level training means and variability, and the previous 96-candidate calibration and isolated protein ordering. Retain both alignment and reassignment controls. Report actual active, weak and unreported outcomes, the possible recovery from added nominations and the changes after scoring. All data in the role-zero retrospective audit remain a technical comparison only. Here we use all four role omissions with a separate architecture trained without those globally chosen predecessors.
+
+A software test must recompute the full molecular output and calibrated orders for held and mean roles from raw expressions. Keep grouping, multiplicity and singleton checks separate from measurements. Review role differences, affected studies and uncertainty before interpreting any difference. This is inspected development evidence.
+
