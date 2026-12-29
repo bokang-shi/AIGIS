@@ -1,0 +1,36 @@
+{
+ "diagnostic": true,
+ "early": "9c5e420b54a966f8253665fe33d13546d8f28c93d3cf6ca0deb2730f105cf1ef",
+ "history": "69200b4fc83499fc3dea0a5e3d34fc36b659a83e2f0e3b0e688d1d3be6dc0841",
+ "labels": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "manifest": "3f75c4fc73a79360dea98cc8745ba05267766f78db245553c47a51cd5c84963b",
+ "method": "883e35e162cdf48ad97e14d134c26bb33916f2b46c7cd2771c2e7021be3c00e8",
+ "orders": {
+  "ind": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba",
+  "joint": "96519d897c8246d71f75f2e322541de6a149b776e13548c79510cd4938cded56"
+ },
+ "predictor": false,
+ "roster": "ae5455fcc7d941e8c1b17dbac7d26dd9afadc35bff00f4e3da03f81e8094c89b",
+ "tables": {
+  "decomposition": {
+   "rows": 210,
+   "sha256": "df5ed9524dc7dad014bd83cdeded146aa3768f1b82089de00d00a12263e81be9"
+  },
+  "ladder": {
+   "rows": 44,
+   "sha256": "416b4322de813a3426fef625e3f67bb67c98e6a9d1d22256e1adee430696291f"
+  },
+  "pairs": {
+   "rows": 10,
+   "sha256": "67902526811ae3feb7d24e7e49b7de5a2315e203db254ba4552636121088266a"
+  },
+  "sources": {
+   "rows": 20,
+   "sha256": "bdfbd16ed1fa3c519c9be6c7f8479619d20bb6358431e2fb7c8aaa1e0c0d4e4e"
+  },
+  "strata": {
+   "rows": 192,
+   "sha256": "11f8458e77ff0fb5acb9e0f678f1d23a29d26f9d95b4c8090dccaf89a18842ca"
+  }
+ }
+}
