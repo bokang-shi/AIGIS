@@ -1,0 +1,32 @@
+{
+  "development": true,
+  "driver": "c65788325fadda73166c8abcf39ca0dd847bd9be89b26a9d818ca6716ed5bf4c",
+  "parent": "bd680eb2beca47d265ade1ea6e86ef552d601d16e4deec161931b68d9d3ee224",
+  "raw_receipt_sha256": "f11c807957e83fe2be0961eda8975a351970d46c6c5279da85341939b34ad4e8",
+  "sources": {
+    "frRidgeA": "70caacfc5ed50b15e9cf37c2c6281456fb4141eb18e9821be47576c109b503f6",
+    "frRidgeB": "66b75c1c71097071263188047e72975d1d190b893603b255cdf8e891c3abe317"
+  },
+  "tables": {
+    "absolute.tsv": {
+      "export": "c52cec90df960f31bdbf209769585fb99f7f1e8a7df4c5fe8a522438948215ce",
+      "original": "c52cec90df960f31bdbf209769585fb99f7f1e8a7df4c5fe8a522438948215ce",
+      "rows": 3961
+    },
+    "atlas.tsv": {
+      "export": "e0973a386c286ab6d6db09e71f22c02da2e7d3d301e8ec64c62933b7190d6be9",
+      "original": "e0973a386c286ab6d6db09e71f22c02da2e7d3d301e8ec64c62933b7190d6be9",
+      "rows": 2330
+    },
+    "opposite.tsv": {
+      "export": "d6eb451949d7c40f3c1ff8eb4563d9c1b15d7d15b11464ff851fdbb77971c582",
+      "original": "d6eb451949d7c40f3c1ff8eb4563d9c1b15d7d15b11464ff851fdbb77971c582",
+      "rows": 4194
+    },
+    "rectangles.tsv": {
+      "export": "0ed6077832df26db297baacc796636c42259dfeb7bbc745eae0eb64be338305e",
+      "original": "0ed6077832df26db297baacc796636c42259dfeb7bbc745eae0eb64be338305e",
+      "rows": 699
+    }
+  }
+}

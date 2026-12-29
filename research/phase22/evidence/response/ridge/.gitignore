@@ -1,0 +1,5 @@
+# Only explicitly documented aggregates.
+!/absolute.tsv
+!/atlas.tsv
+!/opposite.tsv
+!/rectangles.tsv

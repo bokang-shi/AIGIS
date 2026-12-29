@@ -1,0 +1,110 @@
+{
+  "units": {
+    "frRidgeA": {
+      "address": "f6c2c7b0568c0ce7d512a564997266bc988759d13bf66edda1f56edb253afe60",
+      "complete": "e684c76f4427a9f75ca9d94861aa1bcbb7d4464ba0235b713e73917659dfecd5",
+      "inputs": {
+        "capped": 161,
+        "config": {
+          "code": {
+            "RIDGE.md": "c50efd98e87531b934d887c2b988884d742b08ae61b84555f425ebab5513d500",
+            "analogue22.py": "b71fa43e85c189ea4429b31bff61a0fe0c7a8b7dc461966fce0ebf7fe938f1c6",
+            "analogue_issue22.py": "e3efa8020bd3ad95b0b67f8e6f02b30fe7375399f72d132cc6e9f9fbb3cf8775",
+            "ridge22.cpp": "66f096f063ab393366be56de896bc81477279c7952175a92ed77f7ed132a0563",
+            "ridge22.py": "17ef39177e226f7098b23fb614ee4c7157354e2d0e9bcee5fb837bd7f7465d13",
+            "slice22.py": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+          },
+          "labels": false,
+          "power": 1,
+          "source": "3db0d98f7bec3f6c5c8aa93d4b389002a0698ab84352a497c3bc74813fc4b32f",
+          "width": 768
+        },
+        "files": {
+          "IC50": "5d8db214d567789592c6d360d87d6f9bb237b834a836c7bfb998bf91d0f3ee96",
+          "Kd": "73414779aa5c21c416fc8befd75d7bbd3b8117eea5c5e1b2b05010cb39110dd2",
+          "Ki": "fba21fb360fde6eff255b2b557b41aa98abb25cebd695ea459d903bf53ffba6a",
+          "Mix": "d8169a49de096580c94a3681252a98946dce02cc8e8509d93fdda2c4e6065d42"
+        },
+        "ligand_pairs": 508234,
+        "records": 611422,
+        "targets": 2318
+      },
+      "issued": "70caacfc5ed50b15e9cf37c2c6281456fb4141eb18e9821be47576c109b503f6",
+      "recipe": {
+        "args": [
+          "frRidgeA",
+          1
+        ],
+        "cpu": 20,
+        "env": "gpu",
+        "extra": {
+          "CUDA_VISIBLE_DEVICES": "-1"
+        },
+        "gb": 36,
+        "script": "response/ridge22.py",
+        "wall": "00:39:00"
+      },
+      "scores": "91850f4b8528ed709d49071cbd96b82ddad59e600687cb640b6bb791db012bbb"
+    },
+    "frRidgeB": {
+      "address": "f6c2c7b0568c0ce7d512a564997266bc988759d13bf66edda1f56edb253afe60",
+      "complete": "5ea137de65037127e58baa8fdfdf052921be5c62c26a701c2c70da99b0d42bbb",
+      "inputs": {
+        "capped": 161,
+        "config": {
+          "code": {
+            "RIDGE.md": "c50efd98e87531b934d887c2b988884d742b08ae61b84555f425ebab5513d500",
+            "analogue22.py": "b71fa43e85c189ea4429b31bff61a0fe0c7a8b7dc461966fce0ebf7fe938f1c6",
+            "analogue_issue22.py": "e3efa8020bd3ad95b0b67f8e6f02b30fe7375399f72d132cc6e9f9fbb3cf8775",
+            "ridge22.cpp": "66f096f063ab393366be56de896bc81477279c7952175a92ed77f7ed132a0563",
+            "ridge22.py": "17ef39177e226f7098b23fb614ee4c7157354e2d0e9bcee5fb837bd7f7465d13",
+            "slice22.py": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+          },
+          "labels": false,
+          "power": 2,
+          "source": "3db0d98f7bec3f6c5c8aa93d4b389002a0698ab84352a497c3bc74813fc4b32f",
+          "width": 768
+        },
+        "files": {
+          "IC50": "46fa05d3e08a4c8d58cd6e5e668cd054d7cdefe27f9e277b5b2f09cc9544c86b",
+          "Kd": "447837e7df642c584e1bcb10e34fea09a3a26a0560070e647b1b70e8566ab7f5",
+          "Ki": "324a0f9e6d13b6bf611b3a7254ffcc5c2a563872ce83ab360a7224e80e5e020a",
+          "Mix": "baf6b9834fb6aaf5eeeb15fb1589139afb88f296dfbee760eb14f98a3a178855"
+        },
+        "ligand_pairs": 508234,
+        "records": 611422,
+        "targets": 2318
+      },
+      "issued": "66b75c1c71097071263188047e72975d1d190b893603b255cdf8e891c3abe317",
+      "recipe": {
+        "args": [
+          "frRidgeB",
+          2
+        ],
+        "cpu": 20,
+        "env": "gpu",
+        "extra": {
+          "CUDA_VISIBLE_DEVICES": "-1"
+        },
+        "gb": 36,
+        "script": "response/ridge22.py",
+        "wall": "00:39:00"
+      },
+      "scores": "ca3a6cfe078538aea920cc8d65fb236efbd1feb36543dfea6f0bb74b20c85c5a"
+    }
+  },
+  "versions": {
+    "ANALOGUE.md": "2c77254f2a9a0dd75b9ae563d7a8da4352f8bf6f2306b46a48f875d888d300db",
+    "RIDGE.md": "c50efd98e87531b934d887c2b988884d742b08ae61b84555f425ebab5513d500",
+    "analogue22.cpp": "e76c828079f7d1e454dd942cca736fc35df5729ad3311a6774cabdb83fc9e137",
+    "analogue22.py": "b71fa43e85c189ea4429b31bff61a0fe0c7a8b7dc461966fce0ebf7fe938f1c6",
+    "analogue_issue22.py": "e3efa8020bd3ad95b0b67f8e6f02b30fe7375399f72d132cc6e9f9fbb3cf8775",
+    "bounded22.py": "c65788325fadda73166c8abcf39ca0dd847bd9be89b26a9d818ca6716ed5bf4c",
+    "grade22.py": "bd680eb2beca47d265ade1ea6e86ef552d601d16e4deec161931b68d9d3ee224",
+    "reference22.py": "1e3252895a9e1e08aaa68af5129d5314136601a616767d04068aba788ba2c409",
+    "ridge22.cpp": "66f096f063ab393366be56de896bc81477279c7952175a92ed77f7ed132a0563",
+    "ridge22.py": "17ef39177e226f7098b23fb614ee4c7157354e2d0e9bcee5fb837bd7f7465d13",
+    "ridge_pair22.py": "775528256175fa5138fa3ea8c465c2b6747541ea0859572d8258032b7c581942",
+    "slice22.py": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+  }
+}
