@@ -1,0 +1,7 @@
+# Original development benchmark across list depths
+
+**A–B.** Mean average precision through depth K on the identical 18,164 queries with measured actives. Divide the accumulated precision at active positions by the number of measured actives among the 2,117 eligible targets, including those omitted from the ranking. The three method pairs are the pre-proteome reference, the Phase XX checkpoint and the Phase XXII-2 selected orders from the direct [full-roster replay](../../../evidence/biology/replay/README.md). The latter pair uses the same input ranking as the [protected early exchange](../../../evidence/biology/early/README.md) before any such exchanges.
+
+**C–D.** Cumulative counts of measured active and weak entries gained or lost relative to Phase XX on all 21,856 queries. Higher active and lower weak totals are desirable. The early increase in measured weak entries changes sign between positions six and seven for both methods. The first recommendation remains a separate decision. The compared policies were developed with repeated access to this benchmark. They share 3,532 earlier outputs and one later protected alias within each mode since Phase XX.
+
+Recreate both [PDF](Original_at_depth.pdf) and [SVG](Original_at_depth.svg) with `python draw_original.py --out CHECK` in this directory. The [manifest](manifest.json) identifies exact input digests and rendering versions. The [paired effects](../../../evidence/biology/replay/effects.tsv) are grouped by chemical series. No molecule-level data or fitted weights are needed.

@@ -1,0 +1,13 @@
+{
+  "figures": {
+    "Original_at_depth.pdf": "93687af65b0c35baf44dc31b633c192502c9b82d074d0951950a1c3d8e0c63ea",
+    "Original_at_depth.svg": "28b9a4841566d852811d5d5ff1a7984ed9f797b1d718d00dc2a2fa9797926a91"
+  },
+  "matplotlib": "3.10.8",
+  "numpy": "2.4.1",
+  "script": "365d94e7f9f709a4f69ee8ebf9bde186b9fd41be23365c2443d06473b584fbfc",
+  "sources": {
+    "curves.tsv": "4205bad121a5044127d3d458e80b8e51f861540a9acb81b41fb72c1c288713f0",
+    "scores.tsv": "2596a2864cd5bd81c349101557c06045db5ba88a610f30e4a0d4a07592aad83d"
+  }
+}

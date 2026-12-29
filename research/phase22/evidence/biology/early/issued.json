@@ -1,0 +1,50 @@
+{
+ "coverage": {
+  "ind_balanced": {
+   "complete": 5711,
+   "first_three": 16680,
+   "total": 161425
+  },
+  "ind_target": {
+   "complete": 5712,
+   "first_three": 16727,
+   "total": 161480
+  },
+  "joint_balanced": {
+   "complete": 6795,
+   "first_three": 17108,
+   "total": 161284
+  },
+  "joint_target": {
+   "complete": 6794,
+   "first_three": 17131,
+   "total": 161286
+  }
+ },
+ "fit": "e2d9cca92e7688a07f858ff84a150b48fd662de185de27bff2f773cccd27b9d3",
+ "inputs": {
+  "ind_full": "424d247067afef78badbe69d576d4f6822ef7ed332638f301f8c5f93cda7f23a",
+  "ind_rare": "c3ff2fe2e9ebe4cfcf6ab303693d7c926e86d39dd7b27052825065358171bd0c",
+  "ind_sharp": "54aa6b8ea8b20ecbecbaacd55d10b94a46fba86cc47ddefde9c14bce24d95c9f",
+  "ind_stable": "e31657f4c5f6e682c8025d4815ea3b3b1a29447776b4ee59ed44342f7229e067",
+  "ind_swap": "7f6ac6876c4a4d730a3c9606499334f702e128c45cfbf9a01efe2afa78deee7a",
+  "ind_without": "b28ed72fa38ceb402f990af44a5aa348fb4e7bedbacce4355bb55f5df30d8bdd",
+  "joint_full": "434acd9204e666770d89b2bfa9b1da04b76faa630d67b5a73580c81e048b5e77",
+  "joint_rare": "eddbf12b6dbeeed9e81dd34a82c26cd22184753132d1f59d9e045aa5d38c0643",
+  "joint_sharp": "65e62a128b85aa5dea46cc4c5955b120f48f18c18cd705aeed38f1bb360560f0",
+  "joint_stable": "a0ff6d397d01d601bf604d4fb780a41521bd06efd3880a7254c1c2ec3583988f",
+  "joint_swap": "1899ece0083430766da073b4656c1ab0c18fc8a48ca83c9077535ce0b38f0be3",
+  "joint_without": "93d7d6e6619e6fa8103a7624706f569a9d09c9919de68dfb5047242b447f09c5"
+ },
+ "labels": false,
+ "plan": "ed6b05898c814db950e1dfbe63a5766ddb13c6e78b819e675788f5311bf25b89",
+ "policies": {
+  "ind_balanced": "4b74fb84bf70f96f2a8f26d7566c4a443e8f5408c7437d403f9cdf7c8e2200f7",
+  "ind_target": "f3f4b5eedc4043c2ad40c657b6dda7be75dd61ea45aba130a2a52a6d50d7964c",
+  "joint_balanced": "33c23c2e14b1e03d232d67b60e164a7d16c4e7873979c8af7260a4b149e1bc35",
+  "joint_target": "0f93fdd4389fdfaf64690d870e3c0b9815328e672c10d8a3289e55c53e646522"
+ },
+ "prior": "ae5455fcc7d941e8c1b17dbac7d26dd9afadc35bff00f4e3da03f81e8094c89b",
+ "program": "78bc2eb1e066ead674ff391bea1cb2da413c274e53f46d2d22480aee8433d6e3",
+ "starts": "bb8ff6d4a6b056d6e270c650670cc5bc81e5a99f7f0781bf865d801256630ceb"
+}

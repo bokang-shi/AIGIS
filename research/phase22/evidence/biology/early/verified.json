@@ -1,0 +1,22 @@
+{
+ "development": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "grader": "1e00ff185470bf6797f116ddb4fdeb2b6b86b513428de80c896ecd72a8550431",
+ "issued": "9c5e420b54a966f8253665fe33d13546d8f28c93d3cf6ca0deb2730f105cf1ef",
+ "primary": "council_120_025",
+ "production": false,
+ "reserved": false,
+ "scores": {
+  "effects": {
+   "rows": 898,
+   "sha256": "8cefee3e04c59c8ace142b128dbd96154d72432952f171c575ecce61d6e18d01"
+  },
+  "flow": {
+   "rows": 2592,
+   "sha256": "4a8ee5b70c906053139124de4f9ca7e8f99c8c04cf009380056e7492eb4241fc"
+  },
+  "policies": {
+   "rows": 288,
+   "sha256": "888c9f4f6bed01b8b23c402be8eb82662ca080018296e6e031bcb64e9069b068"
+  }
+ }
+}
