@@ -1,0 +1,103 @@
+{
+  "ancestor": "3b4230f1fe7e9341af6c0f85ded7c01e145809e44c7f69b55a6089d3adfd932a",
+  "code": {
+    "README.md": "6b1cc5a6b0dfebccb0dd1b373ffca221c9c5fc52ee5203b5a3de8b1c57b2d3ce",
+    "ROTATE.md": "a1802b1977ba8109cd5391136af609883ea84c832da1eeea4e8cf08d785196d1",
+    "check_rotations22.py": "46853ac65e4efdf680a18e116baaa122bb5115ff83dec5610e304ba3e2c8e4ff",
+    "rotate_read22.py": "1ffa5f399bff68a32a7d7695b36367d55f2464280e720b977b8d1b59645de1bb",
+    "rotation22.py": "bee3fc67e9fff82b4fe354f01dae4178d6f60ba6cbd5de27319ebd1164491ad1"
+  },
+  "development_only": true,
+  "review": {
+    "bindingdb": {
+      "cells": 96,
+      "cycles": 4761,
+      "earlier": {
+        "context": "0cb474f79545d39f1f53f860b54ae595ee087f9a2ddfad648df2bbd3ba4fb489",
+        "original": "2c4a35e451413d0eaab42b1839ce09df55b9660ecf4e90103c973ad606682ea3",
+        "source": "cf5238783e91cfa079006ee85b267bcf50a0bfcfee34334d5190764da0a1ac0f"
+      },
+      "fit": "60ae84352bd0e3f2aa64a30ef0b46330821f6499cd7749de710d7b7c529b9b3a",
+      "maps": 8,
+      "methods": 129,
+      "model_release": "67272fc14f9f467d",
+      "pooled_support": {
+        "drug": [
+          2591,
+          8966
+        ],
+        "t": [
+          407,
+          140126
+        ]
+      },
+      "read_release": "2216e432926fc7d6",
+      "score_digests": {
+        "18331": "3d1b5be9730e19c1b972ea875a25a03e13bb8ad2aaa7b1191a22f9e0cc801869",
+        "20261220": "ba363de15a8eb00bb4142b54f2e8f56c858b253f84489916862facd7500b5b9b",
+        "20261221": "a8b76ff836562925de4ee9660f6d2011ab23bdf4b76090d58c51f7ee72eb9ecc",
+        "33739": "421925cec30b99e9cbb0618f01046e890cbd24a7668442ff58e4502c7f373d87",
+        "79137": "2eb67c6e078a05911058093ba50e9ec867724d05b4f9a1241cf9f3f6806eabfe",
+        "9111": "71e4533723b514f7d854280da8e3a378bf7e023667eb82600f827073c052326d"
+      },
+      "scores": "e4e91a02f8b79d7b0c32f952155132432664477c21f7eef580082edfa0f4f586",
+      "verification": "12d0a9d6bebdf28dd44a13833b3e9ba1c0beaf61043aab1708d09b473bd99abf"
+    },
+    "biosnap": {
+      "cells": 96,
+      "cycles": 12,
+      "earlier": {
+        "context": "2733f9903aeecd01eb452e8e1c69825cea4548ad868f3d9d73974e8e5e58dc7a",
+        "original": "7c4b2c09a1141beb026071cd3ab77410bf9b44686f0424d1c0fdcdf45953e460",
+        "source": "405d8297f03356b3887afd21ee377e5c6cef16126fde227a9dea68ba9a41854b"
+      },
+      "fit": "51dc76c28bbc8d94700ef6f2f04e2fdecf806e1f533b443efeef1fcb46d96841",
+      "maps": 8,
+      "methods": 129,
+      "model_release": "474ea649bff3a694",
+      "pooled_support": {
+        "drug": [
+          1644,
+          9175
+        ],
+        "t": [
+          887,
+          18500
+        ]
+      },
+      "read_release": "66079a609a5b444e",
+      "score_digests": {
+        "18331": "57236fff49c2ac4366b4b68bb7b1ef6152ccec7eeacb2c16c3f3971971631f4e",
+        "20261220": "34836fe07613f6fabecd364cc16cae92c38dd369ed45ee2fedc6015052ba834e",
+        "20261221": "438dc452b49d1f7e8b03725b051b39c690c4f3d6925f02b39e32c03fb6d826d4",
+        "33739": "55f7669f48660ff2abbd89f6feb7ea087250e22255b64f3639b352e736572eab",
+        "79137": "ed69030c1e0ea8e1ae012e7848b35a504fd54b4be99763cc6b14b84c522ec1be",
+        "9111": "622718b36161c4d03efdd0462382fdde6887720a59a78aa3ca4900dede37411f"
+      },
+      "scores": "2c746eb66845d3e681b49089bb02c99d6e28826c99bc7358e0e59cf35fd1a5fe",
+      "verification": "c4b547904ab8b48dfa71194e2bad63396ce4d8f5b5038c17951c12a1e1aa2255"
+    }
+  },
+  "tables": {
+    "bindingdb/alternatives.tsv": "2f1f0b60aed79f94c664e1aa9331d6d500d100326e3b64d8d67852478f1d584f",
+    "bindingdb/comparisons.tsv": "e5f7d96ed3cc48b2744266547e79199d9ad842695cc0117758d1bc1a000228c8",
+    "bindingdb/eligibility.tsv": "6f3e99a77d7f1e76dbe44c8fbf4f3ad396d7d47f3c31de7b4f3065e4e94606ea",
+    "bindingdb/placement.tsv": "49806b0e580dc48df72ae47ab7b0fb5d6d570ba05f0c90ef26a3761c13a8d28c",
+    "bindingdb/seeds.tsv": "fa76e73d620b0e5c5b4e490ac85a0d01d4cc79958dc576df6ec7f1a6127a5d89",
+    "bindingdb/summary.tsv": "7314fd283038008980bb6c2e0f3c606e9e13970e77744de9825a47aa5a9af28a",
+    "bindingdb/support.tsv": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+    "bindingdb/turnover.tsv": "676775b4416850250d50f4cfa3ff2ceb6b6ed172bd0a19361dc30f2fb1cb748d",
+    "bindingdb/whole.tsv": "ea18d66db91ad1790122c6d5a49622a9511b12c56cfeac5de4eb98f0e0398d0b",
+    "bindingdb/whole_contrasts.tsv": "f18885357debfce269eaa3f0d8f4adfc09a342211f6a71220acfe3f1eec2ab35",
+    "biosnap/alternatives.tsv": "c98bd64a0df13ad8c6fbb6e6064b929b61b31b2fe41dee18a5a61922fdf14f53",
+    "biosnap/comparisons.tsv": "0f6652d5b7534dbba3be2107f0598ea66e60d994f031a6e85fcd78bf8afee630",
+    "biosnap/eligibility.tsv": "1f88aa48a30e81f05a58a5fa0c4c10cecf5693bdc08b3385409f3de0fe8e6a36",
+    "biosnap/placement.tsv": "84ccc4c0c76d26913af24946f04e7ee7bacc8b243310008b857f26d266e039fe",
+    "biosnap/seeds.tsv": "b3c9f63038bb9b57b459c47f546363cd622afe39c848a394c558ebab63d07257",
+    "biosnap/summary.tsv": "4b9f4ade69c6d4197b41bf67ea1a72738be13f6139dd0c648dfbe820489a48b1",
+    "biosnap/support.tsv": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+    "biosnap/turnover.tsv": "b922e5bf31ed7cfed101884db4d4dd53d9e2005d26d5e79c147e15b486f201c3",
+    "biosnap/whole.tsv": "74790db3fe5d7a920796b01babb3af33d836cb066fa3c039cba647b0b119e915",
+    "biosnap/whole_contrasts.tsv": "620d0ad8642e28015ef8e855a2d12ffa362062a58266364750763ea4641833d9"
+  }
+}
