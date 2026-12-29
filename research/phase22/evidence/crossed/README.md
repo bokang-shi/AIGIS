@@ -39,3 +39,11 @@ The contrast is much larger on BioSNAP across all three learners. The two datase
 - The folders `densityA`, `remA` and `attnA` contain a `bindingdb` and a `biosnap` directory. Each includes all configurations in `summary.tsv`, the six allocations in `seeds.tsv`, paired contrasts in `comparisons.tsv`, eligible counts in `support.tsv` and digests in `receipt.json`. The prediction matrices and private fit records remain with the private study archive.
 
 The external benchmarking protocol and the clinical interpretation of response measurements are separate. No cross-protocol win is inferred here.
+
+## Motif interactions and a molecule-wide shift
+
+This test pairs five chemical dictionaries with short and long protein words, screens their recurrent combinations in the retained training rectangle, and fits both within-axis preference and ordinary classification objectives. It compares the correct alignment with reassignment. The [first run](dxReadB/bindingdb/summary.tsv) fits 384 component packets per dataset. A [four-repeat reconstruction](dxReadC/bindingdb/summary.tsv) averages 1,536 packets per dataset over the same 96 evaluation cells. These are repeated fits of the same observations.
+
+On BindingDB the smaller aligned compound offset raised AUROC from .712380 to .712573. The difference was +.000193 [−.000760, +.001146] with four of six allocations improving. The larger offset reached AP .586035 and within-protein AUROC .567785. Its [within-protein change](dxReadC/bindingdb/comparisons.tsv) of +.003265 [−.005251, +.011781] was smaller than the first run's +.004554. A molecule-wide offset cannot change the order of targets for that molecule. The full interaction correction reached .661612 within drug but dropped overall AUROC to .710213.
+
+The [BioSNAP interaction correction](dxReadC/biosnap/summary.tsv) at the smaller weight reached .846997 AUROC and .858361 AP. These changes supply no clear pool-level advantage. Retain the motifs as a conditional ranking hypothesis. The `pooled` tables are a separate analysis of one averaged score per pair. The historic convention averages the metrics of each assessment rectangle separately.

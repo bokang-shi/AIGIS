@@ -1,0 +1,52 @@
+{
+  "cohort": 14928,
+  "forecasts": "89d2df170a873bec6297769d655e42a83824eab97c9907aa4a3a4c4c357bcc6b",
+  "issued": "6faa4b45c110416e219ad3f63d413f6adc79382671e1e43575994e1644e15465",
+  "main": "in_classifier",
+  "methods": 75,
+  "raw_receipt_sha256": "cc6934199f5492dcb81156d48cd6d4f77ea37775e840e0d40bde0dfb7368d90f",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "fb47af208c0bd4ea1a899bda4b41319b25e47671dc9bc1ef111b3d4e3bf3e766",
+      "original": "fb47af208c0bd4ea1a899bda4b41319b25e47671dc9bc1ef111b3d4e3bf3e766",
+      "rows": 370
+    },
+    "pooled.tsv": {
+      "export": "c89243e5c822a7a6e9a3aebfa1757c39f9104ba8398fe5865c2ce3bbbfe122dc",
+      "original": "c89243e5c822a7a6e9a3aebfa1757c39f9104ba8398fe5865c2ce3bbbfe122dc",
+      "rows": 150
+    },
+    "pooled_contrasts.tsv": {
+      "export": "fd6966824f49775c4090367134182b64e29775d53bb3b7baa1b630563def77de",
+      "original": "fd6966824f49775c4090367134182b64e29775d53bb3b7baa1b630563def77de",
+      "rows": 740
+    },
+    "seeds.tsv": {
+      "export": "9d41075ad78a74384a28452419c11b96b99c8a700bc2bb720c9c6f42da55313a",
+      "original": "9d41075ad78a74384a28452419c11b96b99c8a700bc2bb720c9c6f42da55313a",
+      "rows": 450
+    },
+    "summary.tsv": {
+      "export": "b67648d604537a0a0d461d5a714883ef5b4dfb118e53533aef0f50f0f40eee35",
+      "original": "b67648d604537a0a0d461d5a714883ef5b4dfb118e53533aef0f50f0f40eee35",
+      "rows": 75
+    },
+    "support.tsv": {
+      "export": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "original": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "rows": 192
+    }
+  },
+  "tag": "bindingdb",
+  "training_parts": 1536,
+  "whole_support": {
+    "drug": [
+      2591,
+      8966
+    ],
+    "t": [
+      407,
+      140126
+    ]
+  }
+}
