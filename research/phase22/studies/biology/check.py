@@ -81,6 +81,28 @@ def verify():
         assert sum(int(x["before"]) for x in chunk) == int(bank[r][key])
         close(sum(float(x["map_share"]) for x in chunk),
               float(bank[m]["ap"]) - float(bank[r]["ap"]) if active else 0)
+    # Reconstruct both matched-assignment references from their individual scores.
+    base = rows("blocks", "scores")
+    assert len(base) == 130 * 2 * 5
+    paired = rows("blocks", "effects")
+    assert len(paired) == 60
+    for item in paired:
+        key = item["metric"]
+        subset = [r for r in base if r["role"] == "all" and r["graph"] == item["graph"]
+                  and r["strategy"] == item["strategy"]]
+        control = [r for r in subset if r["block"] == item["block"]]
+        assert sorted(int(r["draw"]) for r in control) == list(range(32))
+        aligned, = [float(r[key]) for r in subset if r["block"] == "original"]
+        scores = [float(r[key]) for r in control]
+        sign = -1 if key in {"w1", "w10"} else 1
+        close(item["aligned"], aligned)
+        close(item["control"], sum(scores) / 32)
+        close(item["net"], sign * (aligned - sum(scores) / 32))
+        assert sum(sign * (x - aligned) >= -1e-11 for x in scores) == int(item["as_good"])
+        close(item["tail"], (int(item["as_good"]) + 1) / 33)
+        if key == "ap":
+            assert int(item["n"]) == 14631 and int(item["as_good"]) == 0
+            assert float(item["minimum_omission"]) > 0
     print(f"Verified {tables} tables, {count:,} rows, {len(parts)} component sums and {len(sums)} pair partitions.")
 
 

@@ -690,3 +690,5 @@
 !/f5_receptor/komet/reciprocal/public/summary.tsv
 !/f5_receptor/komet/opportunity/allocations.tsv
 !/f5_receptor/komet/opportunity/paired.tsv
+!/biology/blocks/effects.tsv
+!/biology/blocks/scores.tsv
