@@ -653,3 +653,11 @@
 !/biology/slices/components.tsv
 !/biology/slices/slices.tsv
 !/biology/slices/thresholds.tsv
+!/ranking_polar/frontier.tsv
+!/ranking_polar/groups.tsv
+!/ranking_polar/historical.tsv
+!/ranking_polar/null_runs.tsv
+!/ranking_polar/null_summary.tsv
+!/ranking_polar/replay.tsv
+!/ranking_polar/screen.tsv
+!/ranking_polar/sensitivity.tsv
