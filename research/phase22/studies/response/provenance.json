@@ -1,0 +1,778 @@
+{
+  "notes": [
+    "Public source digest after portable path substitution.",
+    "Runtime training receipts keep the original source digest."
+  ],
+  "private_bank": {
+    "blocks.json": "8abf5a723dc7cf2c36edda921b18f847b321affd4fbaeb31b5678eafa446ba8d",
+    "blocks.npz": "4c88d138e1c717c4fa82d653791a3398a5023afe8a4c795d99a0952f73d1ee23",
+    "manifest.json": "2ae95ffb635c3e1cff6b6a280cc84886333fd121de74d4c212204672fdf8baff",
+    "percent.npz": "fcab4cb4e76de6e5b724f7194cf411ebf1c1f673e33e89412ecfa7e6527b5ef6"
+  },
+  "programs": {
+    "modern/APPROVED_RESPONSE.md": {
+      "archived": "121ccde186309633584b4598418d8f4d43fc0e5dc9135b185376049c03f4f0fa",
+      "public": "121ccde186309633584b4598418d8f4d43fc0e5dc9135b185376049c03f4f0fa"
+    },
+    "modern/ATLAS_DIAGNOSIS.md": {
+      "archived": "ee8d2b30fbe1726816153d1836e24ea47afe7ff0065349939b9bca4e15bb531b",
+      "public": "ee8d2b30fbe1726816153d1836e24ea47afe7ff0065349939b9bca4e15bb531b"
+    },
+    "modern/ATLAS_DISCRIMINATION.md": {
+      "archived": "bfe3952bba2e1e394b1651b463f88a350c39b3d9954b72a7cb2418acfa464116",
+      "public": "bfe3952bba2e1e394b1651b463f88a350c39b3d9954b72a7cb2418acfa464116"
+    },
+    "modern/ATLAS_PROTOCOL.md": {
+      "archived": "245923db9179d31a36856c7b6dfc140008efce0aa0d8d403c0d57f70f052a620",
+      "public": "245923db9179d31a36856c7b6dfc140008efce0aa0d8d403c0d57f70f052a620"
+    },
+    "modern/EPISODIC_RESPONSE.md": {
+      "archived": "5476ca7457ec3e424c847a7b3881af1e4eda2cd83f7d38420d2687147d03ad6b",
+      "public": "5476ca7457ec3e424c847a7b3881af1e4eda2cd83f7d38420d2687147d03ad6b"
+    },
+    "modern/RESPONSE_MODEL.md": {
+      "archived": "5909fb53c9031add8ee3f983a2b5c42e2597a63a2aadf1d1049ad6520244e30a",
+      "public": "5909fb53c9031add8ee3f983a2b5c42e2597a63a2aadf1d1049ad6520244e30a"
+    },
+    "modern/VIEW_ATTENTION.md": {
+      "archived": "5b5752b6c469e1127cac15c8ddb4ca2f6bc6f6ae328c66de717ff85b82979d44",
+      "public": "5b5752b6c469e1127cac15c8ddb4ca2f6bc6f6ae328c66de717ff85b82979d44"
+    },
+    "modern/atlas_diagnostic19.py": {
+      "archived": "c95ade57581fb059219eb72c90cfb7a4195e5cdbbc41395c1e08407de7e75928",
+      "public": "c95ade57581fb059219eb72c90cfb7a4195e5cdbbc41395c1e08407de7e75928"
+    },
+    "modern/atlas_grade19.py": {
+      "archived": "835041e0610617fb86c0e7da6cbf169130b2164c389ebc89eded3a88557ae6a0",
+      "public": "835041e0610617fb86c0e7da6cbf169130b2164c389ebc89eded3a88557ae6a0"
+    },
+    "modern/episode_d19.py": {
+      "archived": "f88d94063481e3c8823c90ab6a9bddb64028dec0445a3a6760a0902df008bd25",
+      "public": "f88d94063481e3c8823c90ab6a9bddb64028dec0445a3a6760a0902df008bd25"
+    },
+    "modern/response_basis19.py": {
+      "archived": "610052c774ec492378c25a46541ed5ad6750cdb3a2d94aa931d838b8c5a55052",
+      "public": "610052c774ec492378c25a46541ed5ad6750cdb3a2d94aa931d838b8c5a55052"
+    },
+    "modern/response_design19.py": {
+      "archived": "d8fa5c6cd9c3cafd5d6af9c8ff4c540c65730348e3e9c7f56e1f35f9329e823c",
+      "public": "3d44f215cbdda2281d71a95a7586093a6596a7f08d926d26703967952182498f"
+    },
+    "modern/response_head19.py": {
+      "archived": "d6e369d0270b4555b3d86ad7eb13b6de1038d934d532f4ab97dbeacacb17d490",
+      "public": "d6e369d0270b4555b3d86ad7eb13b6de1038d934d532f4ab97dbeacacb17d490"
+    },
+    "modern/response_read19.py": {
+      "archived": "c18bf1db04853c94e4651bf409c73bd10865ab1d3eacf47e86ba66666be6181a",
+      "public": "6ca00f20f35d65052339ab78c72228a5e979027ad88093d6ac59dad65513e2e4"
+    },
+    "modern/response_source19.py": {
+      "archived": "7f9d0012210d6dfd965ff6609a0a846e4590183ef8f149e9440dd6845d929a2b",
+      "public": "f48a5952f822f4f495380f4c44473612c2322b5725a817841b7853a6d42c6bf4"
+    },
+    "modern/response_train19.py": {
+      "archived": "c28c28cc2f8171342319b542ddc99715ebef567b840e009321a17f2ab02a65f7",
+      "public": "c28c28cc2f8171342319b542ddc99715ebef567b840e009321a17f2ab02a65f7"
+    },
+    "modern/view_attention19.py": {
+      "archived": "541e135f4ffb7484d875a833c8b3427ef2088d3081fb404e2af73d39d16c74e0",
+      "public": "541e135f4ffb7484d875a833c8b3427ef2088d3081fb404e2af73d39d16c74e0"
+    },
+    "response/anchor22.py": {
+      "archived": "49b18ce7ead9483742647c79d4d8a9b02353b66c4ab972a78e1d62977c3fef3b",
+      "public": "49b18ce7ead9483742647c79d4d8a9b02353b66c4ab972a78e1d62977c3fef3b"
+    },
+    "response/assess20.py": {
+      "archived": "de182b83775eeaadcd487652e955ae1d16f0929a99a63a5d468d66c534400e0e",
+      "public": "de182b83775eeaadcd487652e955ae1d16f0929a99a63a5d468d66c534400e0e"
+    },
+    "response/blend_dose22.py": {
+      "archived": "f1c26f5e0db3c3c27c69a44dd6e39064e4d93ec1218c4a3fa83af692ad8da8d2",
+      "public": "f1c26f5e0db3c3c27c69a44dd6e39064e4d93ec1218c4a3fa83af692ad8da8d2"
+    },
+    "response/curve22.py": {
+      "archived": "40f3f196447e7955fe5eb3c454258f24638b7ffad7853041b775c4625481ba71",
+      "public": "40f3f196447e7955fe5eb3c454258f24638b7ffad7853041b775c4625481ba71"
+    },
+    "response/curve_read22.py": {
+      "archived": "3053be7fc3aa63e795427187f84938dfdb9ec41a61486a0a3d5b586f11f47335",
+      "public": "3053be7fc3aa63e795427187f84938dfdb9ec41a61486a0a3d5b586f11f47335"
+    },
+    "response/dose22.py": {
+      "archived": "74efc3de42cf89bd49ebb0f9c21664dad552f951a993ad70cd18872271239c26",
+      "difference": "One trailing space removed. Use a fresh result root for training.",
+      "public": "a2ffb6ce41c8c14b51ac926f34a0cc65bbc784c6f11de8fef1b092f84f51fec1"
+    },
+    "response/grade22.py": {
+      "archived": "bd680eb2beca47d265ade1ea6e86ef552d601d16e4deec161931b68d9d3ee224",
+      "public": "bd680eb2beca47d265ade1ea6e86ef552d601d16e4deec161931b68d9d3ee224"
+    },
+    "response/multiscale22.py": {
+      "archived": "12615d63c675a1f54c4f250e11ed93345d2f693b9a90b39b1e7f31918ddef3bc",
+      "public": "12615d63c675a1f54c4f250e11ed93345d2f693b9a90b39b1e7f31918ddef3bc"
+    },
+    "response/multiscale_read22.py": {
+      "archived": "9565176bd820000fea10f8570b8a5877716b2d478618f661517b7a48b51e2cbb",
+      "public": "9565176bd820000fea10f8570b8a5877716b2d478618f661517b7a48b51e2cbb"
+    },
+    "response/paired_dose22.py": {
+      "archived": "8037c28f06115108b35dfd8faf8de9f1900971673129c1c66d93c03c020f78f8",
+      "public": "8037c28f06115108b35dfd8faf8de9f1900971673129c1c66d93c03c020f78f8"
+    },
+    "response/percent22.py": {
+      "archived": "446f4fd90d79ec18eb648f20277d92c9eddef2649f35bcc9b9bb471f47ab7831",
+      "public": "446f4fd90d79ec18eb648f20277d92c9eddef2649f35bcc9b9bb471f47ab7831"
+    },
+    "response/profile_grade22.py": {
+      "archived": "88c0f5ffdbd236435b180262ca4faae556a72fc38e7dc04994b9ab55777ef47e",
+      "public": "88c0f5ffdbd236435b180262ca4faae556a72fc38e7dc04994b9ab55777ef47e"
+    },
+    "response/reference22.py": {
+      "archived": "1e3252895a9e1e08aaa68af5129d5314136601a616767d04068aba788ba2c409",
+      "public": "1e3252895a9e1e08aaa68af5129d5314136601a616767d04068aba788ba2c409"
+    },
+    "response/replay22.py": {
+      "archived": "dd7bdf81835f0e49b2cd5eb9174a767fb673ed6068eaefc82c9a0cc48a7af151",
+      "public": "dd7bdf81835f0e49b2cd5eb9174a767fb673ed6068eaefc82c9a0cc48a7af151"
+    },
+    "response/scale22.py": {
+      "archived": "fb45107c337138d4814744e0c9c43b7f838dc1730a5a695e7715b71019bc0bd1",
+      "public": "fb45107c337138d4814744e0c9c43b7f838dc1730a5a695e7715b71019bc0bd1"
+    },
+    "response/scale_grade22.py": {
+      "archived": "b3ce17f8d7eb477e3d8ceb41901f8dfc0297e2dacf2a9ac357b949b228016831",
+      "public": "b3ce17f8d7eb477e3d8ceb41901f8dfc0297e2dacf2a9ac357b949b228016831"
+    },
+    "response/slice22.py": {
+      "archived": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf",
+      "public": "59262b9e03db466168393b8e51af01ba1ad8f8eb62be34e3ec50777ab36a0adf"
+    },
+    "response/space22.py": {
+      "archived": "87e5625cebab3866be3c9052316189ff63f007bb55e2a4f4f70eea96c2bcd264",
+      "public": "87e5625cebab3866be3c9052316189ff63f007bb55e2a4f4f70eea96c2bcd264"
+    },
+    "response/strong22.py": {
+      "archived": "89b74ab1d8d2c2e9cd646d86d14ab75a2acf82abfecdf53c83978c57dc335db9",
+      "public": "89b74ab1d8d2c2e9cd646d86d14ab75a2acf82abfecdf53c83978c57dc335db9"
+    },
+    "response/strong_read22.py": {
+      "archived": "289c7f09a63a4ade8781f1f22ffd8d85ad5683a3b0c6f21db6b76dcfdaaf67cd",
+      "public": "289c7f09a63a4ade8781f1f22ffd8d85ad5683a3b0c6f21db6b76dcfdaaf67cd"
+    }
+  },
+  "recipes": {
+    "cOpp1": {
+      "args": [
+        "strongA",
+        "inverse,turnover,turnoverR,turnoverN",
+        "83117,21109",
+        32
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cOpp2": {
+      "args": [
+        "strongA",
+        "inverse,turnover,turnoverR,turnoverN",
+        "19993,75521",
+        32
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cOppTest": {
+      "after": [
+        "cOpp1",
+        "cOpp2"
+      ],
+      "args": [
+        "strongA",
+        "inverse,turnover,turnoverR,turnoverN",
+        "83117,21109,19993,75521",
+        32
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 24,
+      "program": "3aee59192a86d030",
+      "script": "response/strong_read22.py",
+      "wall": "00:20:00"
+    },
+    "cOrd1": {
+      "args": [
+        "strongA",
+        "ordinal,ordinalR,ordinalN,ordinalD",
+        "83117,21109",
+        32
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cOrd2": {
+      "args": [
+        "strongA",
+        "ordinal,ordinalR,ordinalN,ordinalD",
+        "19993,75521",
+        32
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cOrdTest": {
+      "after": [
+        "cOrd1",
+        "cOrd2"
+      ],
+      "args": [
+        "strongA",
+        "ordinal,ordinalR,ordinalN,ordinalD",
+        "83117,21109,19993,75521",
+        32
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 24,
+      "program": "3aee59192a86d030",
+      "script": "response/strong_read22.py",
+      "wall": "00:20:00"
+    },
+    "cSel1": {
+      "args": [
+        "strongA",
+        "clone,rotate,omit,decoy",
+        "83117,21109",
+        20
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cSel2": {
+      "args": [
+        "strongA",
+        "clone,rotate,omit,decoy",
+        "19993,75521",
+        20
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 26,
+      "gpu": 1,
+      "program": "3aee59192a86d030",
+      "script": "response/strong22.py",
+      "wall": "00:45:00"
+    },
+    "cSelTest": {
+      "after": [
+        "cSel1",
+        "cSel2"
+      ],
+      "args": [
+        "strongA",
+        "clone,rotate,omit,decoy",
+        "83117,21109,19993,75521",
+        20
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 24,
+      "program": "3aee59192a86d030",
+      "script": "response/strong_read22.py",
+      "wall": "00:20:00"
+    },
+    "cvBioA": {
+      "args": [
+        "curveA",
+        "language,sham,position",
+        "58001",
+        20
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 25,
+      "gpu": 1,
+      "program": "5eef1d86ce41bf87",
+      "script": "response/curve22.py",
+      "wall": "00:24:00"
+    },
+    "cvLinkA": {
+      "args": [
+        "curveA",
+        "curves,observed,relabel,local",
+        "58001",
+        20
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 25,
+      "gpu": 1,
+      "program": "5eef1d86ce41bf87",
+      "script": "response/curve22.py",
+      "wall": "00:24:00"
+    },
+    "cvModeA": {
+      "args": [
+        "curveA",
+        "selective,recognition,reversal,binary",
+        "58001",
+        20
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 25,
+      "gpu": 1,
+      "program": "5eef1d86ce41bf87",
+      "script": "response/curve22.py",
+      "wall": "00:24:00"
+    },
+    "cvReadA": {
+      "after": [
+        "cvLinkA",
+        "cvModeA",
+        "cvBioA"
+      ],
+      "args": [
+        "curveA",
+        "curves,observed,local,relabel,language,sham,position,binary,selective,recognition,reversal",
+        "58001",
+        20
+      ],
+      "cpu": 18,
+      "env": "gpu",
+      "gb": 18,
+      "program": "c1c5d6c2fed73eca",
+      "script": "response/curve_read22.py",
+      "wall": "00:12:00"
+    },
+    "drAxis1": {
+      "args": [
+        "spaceA",
+        0,
+        2
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 36,
+      "program": "de8e1604776ffa23",
+      "script": "response/space22.py",
+      "wall": "01:15:00"
+    },
+    "drAxis2": {
+      "args": [
+        "spaceA",
+        1,
+        2
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 36,
+      "program": "de8e1604776ffa23",
+      "script": "response/space22.py",
+      "wall": "01:15:00"
+    },
+    "drBank": {
+      "after": [
+        "drAxis1",
+        "drAxis2"
+      ],
+      "args": [
+        "spaceA",
+        "collect",
+        2
+      ],
+      "cpu": 20,
+      "env": "fit",
+      "gb": 36,
+      "program": "de8e1604776ffa23",
+      "script": "response/space22.py",
+      "wall": "00:20:00"
+    },
+    "drFit1": {
+      "after": "drBank",
+      "args": [
+        "spaceA",
+        "multiA",
+        "spatial,flat,place",
+        "43961,51287",
+        24
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 31,
+      "gpu": 1,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale22.py",
+      "wall": "01:15:00"
+    },
+    "drFit2": {
+      "after": "drBank",
+      "args": [
+        "spaceA",
+        "multiA",
+        "profile,reshuffle,atoms",
+        "43961,51287",
+        24
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 31,
+      "gpu": 1,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale22.py",
+      "wall": "01:15:00"
+    },
+    "drFit3": {
+      "after": "drBank",
+      "args": [
+        "spaceA",
+        "multiA",
+        "direct,censor,rank",
+        "43961,51287",
+        24
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 31,
+      "gpu": 1,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale22.py",
+      "wall": "01:15:00"
+    },
+    "drFit4": {
+      "after": "drBank",
+      "args": [
+        "spaceA",
+        "multiA",
+        "target,assay,switch",
+        "43961,51287",
+        24
+      ],
+      "cpu": 4,
+      "env": "gpu",
+      "gb": 31,
+      "gpu": 1,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale22.py",
+      "wall": "01:15:00"
+    },
+    "drGive1": {
+      "after": "drFit1",
+      "args": [
+        "multiA",
+        "spatial,flat,place",
+        "43961,51287",
+        24
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 25,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale_read22.py",
+      "wall": "00:15:00"
+    },
+    "drGive2": {
+      "after": "drFit2",
+      "args": [
+        "multiA",
+        "profile,reshuffle,atoms",
+        "43961,51287",
+        24
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 25,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale_read22.py",
+      "wall": "00:15:00"
+    },
+    "drGive3": {
+      "after": "drFit3",
+      "args": [
+        "multiA",
+        "direct,censor,rank",
+        "43961,51287",
+        24
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 25,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale_read22.py",
+      "wall": "00:15:00"
+    },
+    "drGive4": {
+      "after": "drFit4",
+      "args": [
+        "multiA",
+        "target,assay,switch",
+        "43961,51287",
+        24
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 25,
+      "program": "8112d8b06ea3437e",
+      "script": "response/multiscale_read22.py",
+      "wall": "00:15:00"
+    },
+    "drSeedA": {
+      "args": [],
+      "cpu": 20,
+      "depends_on_signed_models": [
+        "cOrdTest",
+        "cOppTest"
+      ],
+      "env": "gpu",
+      "gb": 27,
+      "program": "0ffe96b38f31c724",
+      "script": "response/replay22.py",
+      "wall": "00:14:00"
+    },
+    "pAlignA": {
+      "args": [
+        5,
+        5,
+        4,
+        "response/dose22.py",
+        "focusA",
+        "coupled,aligned,scrambled,sequence,noncavity",
+        0,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 54,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:35:00"
+    },
+    "pAlignB": {
+      "args": [
+        5,
+        5,
+        4,
+        "response/dose22.py",
+        "focusA",
+        "coupled,aligned,scrambled,sequence,noncavity",
+        1,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 54,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:35:00"
+    },
+    "pAlignC": {
+      "args": [
+        5,
+        5,
+        4,
+        "response/dose22.py",
+        "focusA",
+        "coupled,aligned,scrambled,sequence,noncavity",
+        2,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 54,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:35:00"
+    },
+    "pCoupleA": {
+      "args": [
+        5,
+        5,
+        4,
+        "response/dose22.py",
+        "doseA",
+        "opposed,aligned,permuted,sequence,noncavity",
+        0,
+        315,
+        63
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 54,
+      "program": "6b46981c77539b10",
+      "script": "ops/team22.py",
+      "wall": "00:40:00"
+    },
+    "pEndA": {
+      "args": [
+        4,
+        4,
+        5,
+        "response/dose22.py",
+        "focusA",
+        "protein,doseKi,doseKd,doseIC50",
+        0,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 42,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:20:00"
+    },
+    "pEndB": {
+      "args": [
+        4,
+        4,
+        5,
+        "response/dose22.py",
+        "focusA",
+        "protein,doseKi,doseKd,doseIC50",
+        1,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 42,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:20:00"
+    },
+    "pEndC": {
+      "args": [
+        4,
+        4,
+        5,
+        "response/dose22.py",
+        "focusA",
+        "protein,doseKi,doseKd,doseIC50",
+        2,
+        380,
+        47
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 42,
+      "program": "28e7cf836ea8ead9",
+      "script": "ops/team22.py",
+      "wall": "00:20:00"
+    },
+    "pMarginsA": {
+      "args": [
+        5,
+        5,
+        4,
+        "response/dose22.py",
+        "doseA",
+        "binary,quantity,ligand,protein,coupled",
+        0,
+        315,
+        63
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 54,
+      "program": "6b46981c77539b10",
+      "script": "ops/team22.py",
+      "wall": "00:40:00"
+    },
+    "pSliceA": {
+      "after": [
+        "pMarginsA",
+        "pCoupleA"
+      ],
+      "args": [
+        "doseA",
+        "binary,quantity,ligand,protein,coupled,opposed,aligned,permuted,sequence,noncavity",
+        "153811"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 24,
+      "program": "a7a34a825830747e",
+      "script": "response/slice22.py",
+      "wall": "00:06:00"
+    },
+    "pSliceB": {
+      "after": [
+        "pEndA",
+        "pAlignA",
+        "pEndB",
+        "pAlignB",
+        "pEndC",
+        "pAlignC"
+      ],
+      "args": [
+        "focusA",
+        "protein,doseKi,doseKd,doseIC50,coupled,aligned,scrambled,sequence,noncavity",
+        "153811,386321,345379"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 24,
+      "program": "76adf91c3ef508d2",
+      "script": "response/slice22.py",
+      "wall": "00:06:00"
+    },
+    "prScaleA": {
+      "args": [],
+      "cpu": 20,
+      "depends_on_signed_models": [
+        "cSelTest",
+        "cOrdTest",
+        "cOppTest"
+      ],
+      "env": "gpu",
+      "gb": 39,
+      "program": "4ac8623eda93856f",
+      "script": "response/scale22.py",
+      "wall": "00:20:00"
+    },
+    "prTwinA": {
+      "args": [
+        "twinsA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "gb": 22,
+      "program": "be5f2d2da266b4a8",
+      "script": "response/paired_dose22.py",
+      "wall": "00:29:00"
+    }
+  },
+  "requires": {
+    "atlas_categories.json": "c31ed7e6cef6bccd309eaabf6590012a087ab5129b2703658a3829baba506c2b",
+    "atlas_panel.json": "8e79e97004b0323f30645e0b4fad2871ae2e93af9de7ca5b24cab149276cf647",
+    "grade_cells.npz": "f6c2c7b0568c0ce7d512a564997266bc988759d13bf66edda1f56edb253afe60",
+    "reference.npz": "d0c1c27cc7a6f5bcbf11aef98e0ced2c7ed4c5852ee2aaf4d7957689c86922a6"
+  }
+}
