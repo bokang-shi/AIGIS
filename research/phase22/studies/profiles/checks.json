@@ -1,0 +1,26 @@
+{
+  "integration": "Private prefit archive replay, no new model training",
+  "locks": {
+    "decision": "262bc5088bac9717c9bd1fad8d39df6acf4839d4db0fc1132a23fd1c5335baac",
+    "guard": "94cc0758abe3f5ff9d1f703c9bc69361ca79b41266c0b8eb918fbc74eb7efc0e"
+  },
+  "neural_program": "31ddcc0dc3298e9780518b79555af3934b527c70f9391ed51947f6aa3e857046",
+  "neural_synthetic": "PASS 10 synthetic fits, all legs, both seeds, resumed model and score identity, idempotence + changed file rejection",
+  "public_checks": {
+    "guard_review": "58759da7ad9fda85301c9e9e51af9e06d937be964848b3f6f57cec4b02524578",
+    "public": "acb485e3cce0ceb3acda713906ff1ecc6de6005f4ebfe23d1f038a0002270785"
+  },
+  "public_dependency_versions": {
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "rdkit": "2024.03.4",
+    "scipy": "1.17.1"
+  },
+  "reproduction": {
+    "decision": 9,
+    "guard": 5,
+    "guard_review": 4,
+    "public": 6
+  }
+}

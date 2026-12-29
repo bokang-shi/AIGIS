@@ -1,0 +1,67 @@
+{
+  "axis": "e65e86b085fcc709dc24f173d8996ebacffd987bed9db28c02ca5f5d9c13694f",
+  "choices": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+  "code": "de268bb019e1c991a336a793695b1bc7af3642519cf2733cdd868a4f9058d6f8",
+  "forecast": "2b5c438302a305f87639fea7cbf64a0e63801f428ca5394a4226aa62e0668568",
+  "inputs": {
+    "all_1": "82a891caf2a0c3c70caad8ea15a52fcd4e8292bb00acf7cddfe12524dcd17c61",
+    "p3_1": "5e41891e4391465ada7cbf4472a4ddca5c4e577c231d49444a5143398033e0fe",
+    "p3_2": "c0dcf08c83f217d245c8b1211da2173f65c550dfb2a8c56a12486884afee781e",
+    "relative_1": "db47e5e063c0d220c7c7f76d81f249dc4e6c88cf3624ab0122c92575bae4c87e",
+    "select_1": "7313fc5e4486a2f572bdfdebca9b3a13026e6c4674a593ba2a9922d9772b6e37",
+    "select_2": "15c57b8ae20b71cf9f65a7ca82acb0472f50dced9e0f5934c5f334f5fb78b6f5"
+  },
+  "issued": "d1719ed14e63094cd3baf23f11e682d3596751573bde2868d10b0483cd0434f1",
+  "primary": "p3_1_binary_200",
+  "raw_receipt_sha256": "7b14e99f69145070355241509d68526d592b4447bee267b2586a7a467f210d8c",
+  "recipes": {
+    "all_1": [
+      "all",
+      65132,
+      200
+    ],
+    "p3_1": [
+      "positive",
+      65132,
+      200
+    ],
+    "p3_2": [
+      "positive",
+      198772,
+      200
+    ],
+    "relative_1": [
+      "relative",
+      65132,
+      130
+    ],
+    "select_1": [
+      "select",
+      65132,
+      130
+    ],
+    "select_2": [
+      "select",
+      198772,
+      130
+    ]
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "94e77f243570c2b87fb4e69e480655737f155021e7da2b1dc8f8e286d1c875e9",
+      "original": "94e77f243570c2b87fb4e69e480655737f155021e7da2b1dc8f8e286d1c875e9",
+      "rows": 786
+    },
+    "paired.tsv": {
+      "export": "5aa5a723a6ef783faa468c857890be7b435cc90d2211789a37940ced90c76be1",
+      "original": "5aa5a723a6ef783faa468c857890be7b435cc90d2211789a37940ced90c76be1",
+      "rows": 465
+    },
+    "summary.tsv": {
+      "export": "2fc1a3cabf443eac261d0168a076e607224730046c2268550f765b8a05628f41",
+      "original": "2fc1a3cabf443eac261d0168a076e607224730046c2268550f765b8a05628f41",
+      "rows": 131
+    }
+  },
+  "tested": 126
+}

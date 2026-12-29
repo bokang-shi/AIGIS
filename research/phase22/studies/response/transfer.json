@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "prRemix/projected.json": "2b0fc048a58ddfc1467753e2e61878b22b2fe4883292df98126b2de97ba97631",
+    "prRemix/projected.npz": "47ef17b97194bbaacb015a8f59d7c12b4f509dc564d76534cd636c8b54283a38",
+    "reference.npz": "d0c1c27cc7a6f5bcbf11aef98e0ced2c7ed4c5852ee2aaf4d7957689c86922a6",
+    "twinsA/ready.json": "37bda277d563c8d44139ad58c80c144ed676f968d86662e49ccb5e4dc7cd354e",
+    "twinsA/transfer.npz": "5c202b3dd0ecd3a2a5a654068c07639d32de2cbf47eb56e126797911142ad45f"
+  },
+  "outputs": {
+    "effectG/verified.json": "d2b8551e0c2e4bec4f4ebebcdaf5213ab78ab81f3fe71f2c300dafbeae9a2c8e",
+    "migrateA/issued.json": "145f71254a3faa7ec91fdc320bbd65880a25587b5b26c7954f937873cb1fccf0",
+    "offsetA/issued.json": "c68bb9256de5833a4694422ad81487a7d5149d2f0eb0d115e5e96ec4cb0cf00a",
+    "remixA/issued.json": "95b0a90a830a357510a15c3d0e1474e5c461b2bc48f1318ecdc90aa1b7cb7649"
+  },
+  "programs": {
+    "response/migrate22.py": "4af79f36f540414381cf7511cd282aa6638e0f5e36ea7ec620822649b67c4651",
+    "response/offset22.py": "784a3309746a0fba335e73bb66fd3d5e7be7c0f18b5e7e2d1eabfed8a57ffb8d",
+    "response/projection22.py": "e4e5a3b8fb63df8d974e0e184dae064a99be432c3aeddb1b18b6706ffa1734d7",
+    "response/remix22.py": "89d7132ea8c8180d1069aa307cf4369ef6cc07111dbcc86566a2ade7d108e196",
+    "response/uncertainty22.py": "d7f479599fc9692d10f0042d9c55331cde96782dd2980463b66b06c5d35bbf9d"
+  },
+  "recipes": {
+    "prRemix": {
+      "args": [],
+      "cpu": 18,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 16,
+      "program": "0b8a0c5134385996",
+      "script": "response/projection22.py",
+      "wall": "00:09:00"
+    }
+  }
+}

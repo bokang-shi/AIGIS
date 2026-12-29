@@ -573,5 +573,1162 @@
   },
   "qualification": "Both the accelerator and host environment changed. Order changes do not establish a hardware cause.",
   "rows": 14,
-  "schema": "historical-h-portability-v1"
+  "schema": "historical-h-portability-v1",
+  "sensitivity_experiment": {
+    "changed_cells": {
+      "bio": {
+        "above_005": 0,
+        "changed": 456,
+        "large": 0,
+        "small": 456
+      },
+      "chem": {
+        "above_005": 0,
+        "changed": 1257,
+        "large": 5,
+        "small": 1252
+      },
+      "drug": {
+        "above_005": 0,
+        "changed": 1259,
+        "large": 0,
+        "small": 1259
+      },
+      "first": {
+        "above_005": 39,
+        "changed": 1256,
+        "large": 899,
+        "small": 357
+      },
+      "front": {
+        "above_005": 30,
+        "changed": 1254,
+        "large": 856,
+        "small": 398
+      },
+      "guard": {
+        "above_005": 0,
+        "changed": 371,
+        "large": 0,
+        "small": 371
+      },
+      "initial": {
+        "above_005": 31,
+        "changed": 1256,
+        "large": 896,
+        "small": 360
+      },
+      "leader": {
+        "above_005": 35,
+        "changed": 1253,
+        "large": 864,
+        "small": 389
+      },
+      "measured": {
+        "above_005": 17,
+        "changed": 357,
+        "large": 346,
+        "small": 11
+      },
+      "prior": {
+        "above_005": 37,
+        "changed": 1257,
+        "large": 924,
+        "small": 333
+      },
+      "record": {
+        "above_005": 102,
+        "changed": 618,
+        "large": 594,
+        "small": 24
+      },
+      "sort": {
+        "above_005": 31,
+        "changed": 1255,
+        "large": 807,
+        "small": 448
+      },
+      "source": {
+        "above_005": 1,
+        "changed": 1,
+        "large": 1,
+        "small": 0
+      }
+    },
+    "columns": "Changes relative to Windows among 13 distinct structures. order counts different ordered lists. set counts different memberships. leader counts different first IDs.",
+    "conditions": {
+      "cutoff_above": "absolute change > 0.001",
+      "cutoff_below": "0 < absolute change <= 0.001",
+      "cutoff_material": "absolute change > 0.05",
+      "embedding_only": "graph and text inputs only",
+      "joint_scores": "All 13 attached fields on the 1259 shared addresses, not a Joint Prediction vote",
+      "origin_only": "article and probability",
+      "ragged_only": "all candidate addresses and attached fields",
+      "ragged_structure_only": "Linux addresses, retaining Windows values on common addresses",
+      "replace": "One field at a time on shared addresses",
+      "shared_ragged_only": "attached fields at common query and target addresses only",
+      "ten_menus_only": "general and broad menus only"
+    },
+    "controls": "Independent repetitions reproduced the complete signed Windows and Linux endpoints. No labels. No merged prefix is offered in software.",
+    "detail": {
+      "controls": {
+        "cpu_threads": 20,
+        "device": {
+          "machine": "x86_64",
+          "numpy": "2.4.6",
+          "os": "Linux",
+          "python": "3.11.5",
+          "rdkit": "2024.03.4"
+        },
+        "sha256": "f105c8e6f2ae87ed220782a2e256116a6764ad0ed5b6e210b925c988751ad88e"
+      },
+      "probes": {
+        "Linux": {
+          "changed_fields": [
+            "article",
+            "bio",
+            "broad",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "general",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "molecular_graph",
+            "molecular_text",
+            "prior",
+            "probability",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 10,
+              "set": 7
+            },
+            "base": {
+              "leader": 3,
+              "order": 9,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            }
+          },
+          "sha256": "691b9baa0458cbcdba30c9549e27c34ffa6555c7db7aa0071b29b680bb41fef9"
+        },
+        "Windows": {
+          "changed_fields": [],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "03f2064f6b128f7e718306056abbb3ebecb86c2a3773976746325e4e6cae1222"
+        },
+        "cutoff_above": {
+          "changed_fields": [
+            "chem",
+            "first",
+            "front",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 12,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "d7613b42e440beca8e46445f0e7cb4d05d0790084f1ffc318b7387415b085536"
+        },
+        "cutoff_below": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "5b6f60466581759091f99d652362d29cf53b16077f39ab00720fe157fa079947"
+        },
+        "cutoff_material": {
+          "changed_fields": [
+            "first",
+            "front",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            },
+            "base": {
+              "leader": 3,
+              "order": 6,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 5,
+              "set": 1
+            },
+            "initial": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 6,
+              "set": 4
+            }
+          },
+          "sha256": "d048174bff58c111202da179072c7018379270c52f36733240e278fae27c440a"
+        },
+        "joint_scores": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "56493117433aa4b2de50c166a342ab5ab54b2b1c729f0aa84d968afffa2756d7"
+        },
+        "replace_bio": {
+          "changed_fields": [
+            "bio"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "f5ef82fe284442c593cc822bb408907f6a3dbb1fa8d04e2b12ad12e366e4a25e"
+        },
+        "replace_chem": {
+          "changed_fields": [
+            "chem"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "b81c000115c19702e40ce2b19b285d11536aa85999faef828a976bbcfab04538"
+        },
+        "replace_drug": {
+          "changed_fields": [
+            "drug"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "f0f14f799aa97473affc4c5141440bd9229fb90e8f0d6d4a31d5acd1c2b304ca"
+        },
+        "replace_first": {
+          "changed_fields": [
+            "first"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "base": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "e54aa8ce640e9725defd98580d6bbee65de532e3479219fdd9098bc32677ce66"
+        },
+        "replace_front": {
+          "changed_fields": [
+            "front"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            },
+            "native": {
+              "leader": 1,
+              "order": 2,
+              "set": 1
+            }
+          },
+          "sha256": "67f62fb186e26cc7be8bd6132f7a04400b679a1f9bb13881eeeaefd60168a0ca"
+        },
+        "replace_guard": {
+          "changed_fields": [
+            "guard"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "3429ee57e5bc4d792049187dde4a9bc6b9c86e1ac0e232fb6b957aca6393cf0c"
+        },
+        "replace_initial": {
+          "changed_fields": [
+            "initial"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 2,
+              "set": 0
+            }
+          },
+          "sha256": "ffa4403eba444c55fda9b985427914afc4bcb9ab1846c0c9f73fa49acca0fdfb"
+        },
+        "replace_leader": {
+          "changed_fields": [
+            "leader"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 2
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 9,
+              "set": 2
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "283b62c66cdcda86f4102c0f25d09b435573f9f0d31b60143d993926f8789ef1"
+        },
+        "replace_measured": {
+          "changed_fields": [
+            "measured"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "base": {
+              "leader": 0,
+              "order": 1,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 2,
+              "set": 1
+            }
+          },
+          "sha256": "ff3bcb0dbb57be28114cc9cf391a89c0457da5e4d939ba22238930a9136ffeec"
+        },
+        "replace_prior": {
+          "changed_fields": [
+            "prior"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 8,
+              "set": 4
+            },
+            "base": {
+              "leader": 2,
+              "order": 5,
+              "set": 2
+            },
+            "ids": {
+              "leader": 0,
+              "order": 12,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 8,
+              "set": 2
+            },
+            "native": {
+              "leader": 2,
+              "order": 7,
+              "set": 2
+            }
+          },
+          "sha256": "02cad9f7134032aff641e6614d43f046fca83789504fcf1df57cde01d4a8bee5"
+        },
+        "replace_record": {
+          "changed_fields": [
+            "record"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "base": {
+              "leader": 1,
+              "order": 3,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 4,
+              "set": 0
+            }
+          },
+          "sha256": "dddfbdb4b0a5485b150a1fbe3e4d41011426c94690d63fcc204034c611469cb5"
+        },
+        "replace_sort": {
+          "changed_fields": [
+            "sort"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c3a6624a737b1f8fc003d80359dffce9c5d428bcd9c41d9215665ed148402dda"
+        },
+        "replace_source": {
+          "changed_fields": [
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c4a6ebd2e8d0ce83cb028e445eb6d434ab286fc34aefc2f879656c36fccc629b"
+        }
+      }
+    },
+    "matched": 1259,
+    "overview": {
+      "controls": {
+        "cpu_threads": 20,
+        "device": {
+          "machine": "x86_64",
+          "numpy": "2.4.6",
+          "os": "Linux",
+          "python": "3.11.5",
+          "rdkit": "2024.03.4"
+        },
+        "sha256": "51a205b55b3db6eaaafa9fb04cb988ad4d832f6c9db8b06374ba4c188a0f0e7d"
+      },
+      "probes": {
+        "Linux": {
+          "changed_fields": [
+            "article",
+            "bio",
+            "broad",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "general",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "molecular_graph",
+            "molecular_text",
+            "prior",
+            "probability",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 10,
+              "set": 7
+            },
+            "base": {
+              "leader": 3,
+              "order": 9,
+              "set": 4
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            },
+            "native": {
+              "leader": 2,
+              "order": 10,
+              "set": 4
+            }
+          },
+          "sha256": "d13f8b416ae42bcd708255b399929cbf3f32f57f28a4078b1174e0ae50833ab4"
+        },
+        "Windows": {
+          "changed_fields": [],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c5aaac2a07b47614c3cbf4a6b1d68f4fa225d510cda9723748f5ee9ad255073f"
+        },
+        "embedding_only": {
+          "changed_fields": [
+            "molecular_graph",
+            "molecular_text"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "27366d0754054285a0437ff9ce81ca7d3b59c85e363ca49cc64c595ee6bcc1c3"
+        },
+        "origin_only": {
+          "changed_fields": [
+            "article",
+            "probability"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "d3e20dfc5c77bd8aac53506a0850e0dcdc327ae98810f51e69eec2333a40a782"
+        },
+        "ragged_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 5
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "5622a2d1cb060f22d338b859300f2ba6b82d025b967c32663741aec896f27840"
+        },
+        "ragged_structure_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source",
+            "t"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "base": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "ids": {
+              "leader": 0,
+              "order": 1,
+              "set": 1
+            },
+            "initial": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "native": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            }
+          },
+          "sha256": "c47f1064a32c4e2bfa3e6dc81bab2d29a0a312979edd4cd22e3a6ec19f9d5573"
+        },
+        "shared_ragged_only": {
+          "changed_fields": [
+            "bio",
+            "chem",
+            "drug",
+            "first",
+            "front",
+            "guard",
+            "initial",
+            "leader",
+            "measured",
+            "prior",
+            "record",
+            "sort",
+            "source"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 2,
+              "order": 9,
+              "set": 5
+            },
+            "base": {
+              "leader": 3,
+              "order": 7,
+              "set": 3
+            },
+            "ids": {
+              "leader": 0,
+              "order": 13,
+              "set": 4
+            },
+            "initial": {
+              "leader": 2,
+              "order": 10,
+              "set": 3
+            },
+            "native": {
+              "leader": 2,
+              "order": 9,
+              "set": 3
+            }
+          },
+          "sha256": "dbf0c9bf330c805a2631bfd565ff4091da424cccce4349e6bb4d33efc1fede36"
+        },
+        "ten_menus_only": {
+          "changed_fields": [
+            "broad",
+            "general"
+          ],
+          "replacements": {
+            "admitted": {
+              "leader": 0,
+              "order": 4,
+              "set": 2
+            },
+            "base": {
+              "leader": 0,
+              "order": 4,
+              "set": 1
+            },
+            "ids": {
+              "leader": 0,
+              "order": 0,
+              "set": 0
+            },
+            "initial": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            },
+            "native": {
+              "leader": 0,
+              "order": 3,
+              "set": 1
+            }
+          },
+          "sha256": "007c3a0a7c1eef054aad7aea401d29b7d8ab64f88b15bed4510ba77f351c4a84"
+        }
+      }
+    },
+    "rank_equality": {
+      "all_attached_matches_cutoff_above": true,
+      "all_attached_matches_transplanted_candidate_array": true,
+      "original_matches_cutoff_below": true,
+      "scope": "Four ordered tens including the duplicated row. Equality does not extend to every raw nomination or score.",
+      "top_ten_arrays": [
+        "initial",
+        "native",
+        "admitted",
+        "base"
+      ]
+    },
+    "reference": "Each probe starts from the Windows prefix. The frozen CPU process uses the same trusted resources and evaluates one altered set of input fields.",
+    "source_type": "source is a categorical address. Its single changed value also passes the numerical cutoffs.",
+    "stages": {
+      "admitted": "Admitted ten",
+      "base": "Earlier historical expert ten, before related admission",
+      "ids": "Raw 72 positions",
+      "initial": "Registered starting ten",
+      "native": "Native witness ten"
+    },
+    "total_left": 1263,
+    "total_right": 1263
+  }
 }

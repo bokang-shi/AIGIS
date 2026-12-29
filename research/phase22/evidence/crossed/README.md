@@ -47,3 +47,16 @@ This test pairs five chemical dictionaries with short and long protein words, sc
 On BindingDB the smaller aligned compound offset raised AUROC from .712380 to .712573. The difference was +.000193 [−.000760, +.001146] with four of six allocations improving. The larger offset reached AP .586035 and within-protein AUROC .567785. Its [within-protein change](dxReadC/bindingdb/comparisons.tsv) of +.003265 [−.005251, +.011781] was smaller than the first run's +.004554. A molecule-wide offset cannot change the order of targets for that molecule. The full interaction correction reached .661612 within drug but dropped overall AUROC to .710213.
 
 The [BioSNAP interaction correction](dxReadC/biosnap/summary.tsv) at the smaller weight reached .846997 AUROC and .858361 AP. These changes supply no clear pool-level advantage. Retain the motifs as a conditional ranking hypothesis. The `pooled` tables are a separate analysis of one averaged score per pair. The historic convention averages the metrics of each assessment rectangle separately.
+
+## Landmark forests and paired logistic objectives
+
+A second comparison fits two randomised-forest configurations in each of the 96 assessment cells per dataset. Each uses seven matched feature banks. The paired logistic experiment fits seven objective variants in six representation settings per cell. Both read the same training-only intersections. A separate processor validates the six allocations before summarising them.
+
+| Data | New study | Highest AUROC with earlier model available | Best within-drug result | Best within-protein result |
+|---|---|---:|---:|---:|
+| BindingDB | [Forests](forestReadA/bindingdb/summary.tsv) | .712380 | .661549 | .568006 |
+| BindingDB | [Logistic](logitReadA/bindingdb/summary.tsv) | .712380 | .660878 | .568351 |
+| BioSNAP | [Forests](forestReadA/biosnap/summary.tsv) | .846981 | .822756 | .755545 |
+| BioSNAP | [Logistic](logitReadA/biosnap/summary.tsv) | .846976 | .822283 | .756707 |
+
+Each column selects its own method. Neither study improves the leading AUROC across the programme. On BioSNAP, the strongest within-protein logistic correction uses the chemistry-only component. On BindingDB, an alignment contrast helps within-drug ranking and a conditional objective helps within-protein ranking. The two corrections transfer differently across the two benchmark populations.

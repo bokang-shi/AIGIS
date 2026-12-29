@@ -1,0 +1,30 @@
+{
+  "issued": "0985584d6a67a8393c5a26a53def94077727b5c7e746ca27d46482b1c24e399d",
+  "observations": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "original": {
+    "active": 34503,
+    "map10": 0.5636911476120812,
+    "weak": 9485
+  },
+  "prices": "3c7a7fd0b3e347b5d2e97f5dc0e9379819de05961f13cac4e9278fa6802d8f88",
+  "raw_receipt_sha256": "417d18d22b72ec35024db583a8261b25f541a7b079901791963b7645bd6b687c",
+  "source": "78e5c27e2b5c8e4ae0af4afbbdc23e23f697dfa84aeeb4179b3df73588e6bfa3",
+  "submission": "274f17ae355b55910c3572fb2e0658979f8eb03929f23f7b835076c23e654871",
+  "tables": {
+    "effects.tsv": {
+      "export": "ba1c86f54969b9dbedc8b57378dd15624665fc16b6499c154046f270f9cef463",
+      "original": "ba1c86f54969b9dbedc8b57378dd15624665fc16b6499c154046f270f9cef463",
+      "rows": 2560
+    },
+    "exchange.tsv": {
+      "export": "515db928af86e74b34157dce9352f74e33f2c046deeaf9e97d05d5d90544a360",
+      "original": "515db928af86e74b34157dce9352f74e33f2c046deeaf9e97d05d5d90544a360",
+      "rows": 1716
+    },
+    "ranks.tsv": {
+      "export": "3a436483d52a116dd3d3b0e2a7c18e4c56457a88c735d70c57ee510a48333c4b",
+      "original": "3a436483d52a116dd3d3b0e2a7c18e4c56457a88c735d70c57ee510a48333c4b",
+      "rows": 132
+    }
+  }
+}

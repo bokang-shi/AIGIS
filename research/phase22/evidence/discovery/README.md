@@ -32,3 +32,7 @@ On the familiarity-adjustment sweep, forcing a replacement of the last position 
 - The [all-risk forecasts](competition/nomination.tsv), [shared-budget comparison](competition/competition.tsv) and [paired contrasts](competition/contrasts.tsv) cover initial policies and earlier channels.
 - The [familiarity-adjusted ranks](familiarity/ranks.tsv), [subgroups](familiarity/groups.tsv), [paired effects](familiarity/effects.tsv) and [displacement costs](familiarity/trade.tsv) retain all settings above. The selected row is `half / duet / normalised`. The uncertainty calculation clusters the signed changes by family, receptor or chemical group and conditions on the fixed fits and lists.
 - The original input and output digests accompany both sets of aggregate tables. No per-compound memberships or label files are distributed.
+
+## Admission under competition
+
+See the [annual neighbourhood and exchange study](ADMISSION.md) for the direct test of when an unfamiliar protein can enter a ten-target list.
