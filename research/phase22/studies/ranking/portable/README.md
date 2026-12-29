@@ -32,3 +32,7 @@ The historical development results for leader plus companions were MAP@10 .77679
 [`atom_pair22.select`](atom_pair22.py) uses RDKit and accepts eligible SMILES, their owner IDs and one ordered representative index per owner. It returns the 22 nearest other owners as row addresses and sparse-set similarity values. Use these addresses only within the supplied library. It requires at least 23 eligible owners at that depth. It cannot construct identity screens from raw SMILES by itself.
 
 This [alternative analysis](../../../evidence/ranking_followup/README.md) improved the development average while losing slightly outside three influential groups. The default peer definition is unchanged.
+
+## Optional community admission
+
+After building the full ten, call `community_admission22.issue` with the scored nominee panel and the fixed support arrays. The two decisions keep the first three ranks. The optional second pass protects the first five. It cannot create a nominee, score, or community posterior from a SMILES string. All row masks and parent-identity checks described above still apply. The [decision comparison](../../../evidence/ranking_admission/RELEASE.md) includes the original and the 22-neighbour references.

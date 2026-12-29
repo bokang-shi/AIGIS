@@ -75,3 +75,18 @@ done
 ```
 
 The scripts preserve the dual coefficients, the kernel-construction seed and the training and evaluation indices per cell. Inspect the residual summaries before interpreting small differences.
+
+## Randomised forests of ligand and receptor landmarks
+
+The [study](forest22.py) draws its dictionary within each doubly retained rectangle. Its two families use 180 trees trained on the full retained set or 256 trees with an 80% bootstrap. The seven treatments separate compound-only, aligned, reassigned, sequence, conditional, main-effect and unweighted models. The sequence variant includes language embeddings. Conditional outcomes use the training baseline of each compound or receptor. The full-forest control makes its split decisions using the binary assay outcome. It also reports conditional leaf means using the complete retained subset. No held observation sets a threshold or defines a landmark.
+
+```sh
+for dataset in bindingdb biosnap
+do
+  python forest22.py "$dataset" forestA 0 0 96
+  python forest22.py "$dataset" forestA 1 0 96
+  python forest_read22.py "$dataset" forestA forestReadA 0,1
+done
+```
+
+This uses a Linux CPU allocation with a fork-based process pool. Include the Phase XX helper folder. The stamp on each fit covers the inputs, split, training outcomes and retained packet. Forests are regenerated from the seeding recipe. The study preserves all held forecasts and split receipts.
