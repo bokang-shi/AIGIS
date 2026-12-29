@@ -66,12 +66,12 @@ class _Job:
 
 class Jobs:
     """One native process at a time. Keep a bounded set of verified downloads in memory."""
-    def __init__(self, installation: Installation, *, warm=False):
+    def __init__(self, installation: Installation, *, warm=False, accelerated=False):
         self.installation = installation
         self.session = None
         if warm:
             from .session import Session
-            self.session = Session(installation, quiet=True, timeout=HARD_TIMEOUT)
+            self.session = Session(installation, quiet=True, timeout=HARD_TIMEOUT, accelerated=accelerated)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="prediction")
         self.jobs = {}
         self.lock = Lock()
@@ -172,15 +172,18 @@ def _reply(start, code, body, media="application/json", download=None):
 
 
 class Staging:
-    def __init__(self, token: str, deployment: Installation | None, *, warm=False):
+    def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False):
         if not re.fullmatch("[A-Za-z0-9_-]{32,160}", token):
             raise ValueError("Use a random URL-safe token of at least 32 characters.")
         self._auth = "Bearer " + token
         self.deployment = deployment
         if warm and deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
+        if accelerated and not warm:
+            raise ValueError("Acceleration requires an explicit warm CPU session.")
+        self.accelerated = accelerated
         self.warm = warm
-        self.jobs = Jobs(deployment, warm=warm) if deployment else None
+        self.jobs = Jobs(deployment, warm=warm, accelerated=accelerated) if deployment else None
 
     def status(self):
         d = self.deployment
@@ -190,7 +193,7 @@ class Staging:
         if d and d.reviewed and os.getenv("PBS_JOBID"):
             axes.append("reviewed")
         return dict(release=__version__, architecture="1.0", research=True,
-                    prepared_only=d is None, available=axes, warm=self.warm,
+                    prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
                     established_model=d.established if d else None,
                     response=bool(d and d.response), max_queries=MAX_QUERIES,
                     retention_seconds=LIFETIME, scores=EVIDENCE,
@@ -266,8 +269,8 @@ class _PrivateServer(WSGIServer):
 
 
 @contextmanager
-def local_server(port, token, installation, *, warm=False):
-    app = Staging(token, installation, warm=warm)
+def local_server(port, token, installation, *, warm=False, accelerated=False):
+    app = Staging(token, installation, warm=warm, accelerated=accelerated)
     try:
         with make_server("127.0.0.1", port, app, server_class=_PrivateServer,
                          handler_class=_LocalRequest) as server:
@@ -276,16 +279,21 @@ def local_server(port, token, installation, *, warm=False):
         app.close()
 
 
-def serve(path: Path | None, port: int, *, warm=False):
+def serve(path: Path | None, port: int, *, warm=False, accelerated=False):
     if not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged loopback port.")
     check_sources()
+    if accelerated and not warm:
+        raise ValueError("Use --warm with --accelerated.")
     deployment = Installation.read(path) if path else None
     if warm:
         if deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
         from .session import supported
         supported(deployment)
+        if accelerated:
+            from .installation import accelerated_backend
+            accelerated_backend().preflight()
     if deployment:
         if deployment.reviewed and not os.getenv("PBS_JOBID"):
             raise RuntimeError("The reviewed release requires its scheduled PBS worker.")
@@ -296,7 +304,7 @@ def serve(path: Path | None, port: int, *, warm=False):
             raise RuntimeError("Supply AIGIS_STAGING_TOKEN privately for noninteractive staging.")
         token = secrets.token_urlsafe(32)
         print(f"Private session token {token}", file=sys.stderr)
-    with local_server(port, token, deployment, warm=warm) as http:
+    with local_server(port, token, deployment, warm=warm, accelerated=accelerated) as http:
         print(f"Private AIGIS staging on http://127.0.0.1:{port}/", file=sys.stderr, flush=True)
         try:
             http.serve_forever()

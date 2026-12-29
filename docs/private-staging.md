@@ -20,6 +20,8 @@ aigis-research serve --installation cpu.json --port 8765
 
 For repeated predictions with an established CPU-only installation, add `--warm`. This reuses the model process until the server stops or the worker fails. Every submission has its own inputs, eligibility decisions and peer graph. See the [measured timings](research-release.md#reuse-the-cpu-model-across-requests).
 
+For repeated use on a supported host, `--warm --accelerated` selects the [verified Linux vector backend](cpu-acceleration.md). It retains 2.24 GiB of model arrays. Accelerator settings belong to the operator. Users cannot request this change in a molecular submission.
+
 Startup rechecks the selected model assets. This can involve several GiB of disk reads. Use a compatible authorised machine with resources for the requested inference. On CX3 use a scheduled allocation. The reviewed service requires its complete private PBS installation. The launcher only listens on IPv4 loopback. An allocation on another host does not make its address available in a laptop browser. Use the CLI for ordinary remote work and follow the institution's access rules.
 
 For noninteractive operation, provision `AIGIS_STAGING_TOKEN` as a private random value using a local secrets facility. Use 32 to 160 characters from the letters, digits, underscore and hyphen alphabet. The launcher removes this variable from the worker environment. Keep tokens out of arguments, URLs, source control, saved scripts and batch logs.

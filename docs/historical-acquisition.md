@@ -39,6 +39,19 @@ The [historical asset map](../src/aigis/release/historical_assets.json) names th
 
 `WORK`, `XIX` and `XX` are the private campaign roots in the [installation map](research-release.md#asset-map-and-recovery). `LAST` is the private `consolidation-20261222` installation. Use the campaign PBS driver with `REL`, `PBS_JOBID`, `TMPDIR` and the thread allocation intact. The H CPU process uses the Torch environment with CUDA hidden. The ordinary chemistry interpreter launches it and validates its output.
 
+Keep the approved Phase XVII runtime bindings when launching the H receiver. The molecular JSON is only used for the E pass. In particular the resident H predictor reads `AIGIS_NATIVE` during startup, including when its input prefix has already been encoded. In an allocated Linux job, the campaign driver sources `"$WORK/ops/setup.sh"` and sets `AIGIS_REVIEW_PYTHON="$FIT_PY"`. A clean wrapper must pass the same bindings to the child. Check them inside the scheduled allocation.
+
+```bash
+test "$AIGIS_ROOT" = "$WORK/resources" && test -d "$AIGIS_ROOT" || exit 1
+test "$AIGIS_NATIVE" = "$WORK/native" && test -d "$AIGIS_NATIVE" || exit 1
+test "$AIGIS_LOOKUP" = "$AIGIS_NATIVE/nearest.so" && test -f "$AIGIS_LOOKUP" || exit 1
+test -x "$AIGIS_NOMINATION_PYTHON" && test -x "$AIGIS_REVIEW_PYTHON" || exit 1
+test -x "$FIT_PY" && test -x "$GPU_PY" || exit 1
+test -n "$AIGIS_FREE_GIB" || exit 1
+```
+
+Use the verified installation's existing values. The checks above only confirm that the paths are available. Retain all source and data digest checks.
+
 A Linux operator can produce the molecular configuration inside an authorised allocation with the following command. Use the verified, platform-specific kernel installation. The launcher stages the exact installed package source under a temporary `src` folder so the isolated nomination subprocess sees it. The temporary directory contains only software and job-specific inputs.
 
 ```bash

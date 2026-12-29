@@ -25,9 +25,9 @@ recursive-include src/aigis/phase15 *.cpp *.json
 recursive-include research *.py *.cpp *.md *.sh *.pbs *.json
 include release_build.py
 recursive-include examples/research *.json *.md
-recursive-include src/aigis/release *.json *.js *.html *.css
+recursive-include src/aigis/release *.cpp *.json *.js *.html *.css
 recursive-include examples/research/outputs status.tsv targets.tsv
-include docs/release-verification.json docs/release-walkthrough.json
+include docs/release-verification.json docs/release-walkthrough.json docs/release-acceleration.json
 
 include PRE_PROTEOME.md
 recursive-include examples/research/agreement status.tsv targets.tsv

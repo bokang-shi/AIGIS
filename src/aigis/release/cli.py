@@ -54,6 +54,9 @@ def parser():
     modes.add_argument("--installation", type=Path)
     modes.add_argument("--prepare-only", action="store_true", help="enable chemistry previews only")
     serve.add_argument("--warm", action="store_true", help="reuse models in one established CPU-only session")
+    for command in (check, batch, serve):
+        command.add_argument("--accelerated", action="store_true",
+                             help="check or use the exact Linux AVX2 warm backend (+2.24 GiB of arrays)")
     serve.add_argument("--port", type=int, default=8765)
     return cli
 
@@ -78,8 +81,14 @@ def execute(args):
         return dict(configured=inst.groups, threads=inst.threads, verified=False)
     if args.command == "check":
         info = check_sources()
+        if args.accelerated:
+            from .installation import accelerated_backend
+            info["acceleration"] = accelerated_backend().preflight()
         if args.installation:
             installation = Installation.read(args.installation)
+            if args.accelerated:
+                from .session import supported
+                supported(installation)
             detail = installation.audit()
             if args.files_from:
                 write_new(args.files_from, installation.files_from(detail))
@@ -94,10 +103,10 @@ def execute(args):
         return predict(args.request, args.output, args.installation)
     if args.command == "batch":
         from .session import batch
-        return batch(args.requests, args.output, args.installation)
+        return batch(args.requests, args.output, args.installation, accelerated=args.accelerated)
     if args.command == "serve":
         from .staging import serve
-        serve(args.installation, args.port, warm=args.warm)
+        serve(args.installation, args.port, warm=args.warm, accelerated=args.accelerated)
         return None
     raise ValueError("Unknown command.")
 
@@ -106,7 +115,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         receipt = execute(args)
-    except (ValueError, OSError, KeyError, ImportError, TypeError, RuntimeError) as error:
+    except (ValueError, OSError, KeyError, ImportError, TypeError, RuntimeError, ArithmeticError) as error:
         print(f"aigis-research: {error}", file=sys.stderr)
         return 2
     if receipt is not None:
