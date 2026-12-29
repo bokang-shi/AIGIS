@@ -1,0 +1,28 @@
+{
+ "action": "86e944f9e3b1c3d690677f1ca64124aac5ebbf04f3a7f1766c02e655e5cf37e7",
+ "calibrator": "cc507d246a2bd13b377e71f44ccbb9061197992eb5b735d1848de1adc5f6b36a",
+ "cases": {
+  "ind": {
+   "eligible": 18273,
+   "names": {
+    "fixed": "council_120_025",
+    "guard": "council_120_050",
+    "open": "mean_080_050"
+   },
+   "original": "573ad5e73dcf0198a553c587693bc30cb2cec7d251516d3dcc229a1f591140ba"
+  },
+  "joint": {
+   "eligible": 18188,
+   "names": {
+    "fixed": "council_120_025",
+    "guard": "mean_080_015",
+    "open": "mean_080_050"
+   },
+   "original": "e12c0795e252dc231c55a45a1dabd9a66d26804d008f5f1c1c90244568aec36c"
+  }
+ },
+ "code": "76057e36b3fc94a30af193141129d4dc5270cbeea7bc90f0cf1459c7bb86552d",
+ "design": "821c18aa3ce34b2262c13c94e8537d7eab114fd2431d8227458b28fb7f921a88",
+ "labels": false,
+ "source": "91d140305b4dc32bbbf515221e0e6d2af34505decfdf1e9e77aa3a3f13eaabe1"
+}

@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/effects.tsv
+!/scores.tsv
+!/subgroups.tsv

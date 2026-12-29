@@ -1,0 +1,22 @@
+{
+ "development": true,
+ "grader": "76057e36b3fc94a30af193141129d4dc5270cbeea7bc90f0cf1459c7bb86552d",
+ "locked": "852e329c0275d70e08b2ef3bd7b7d7915bd05986fe155dee925f5949660154a3",
+ "production": false,
+ "reserved": false,
+ "roster": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "tables": {
+  "changes": {
+   "rows": 128,
+   "sha256": "3a0156f250c2484af09feec989c71b5d8d68371930bd93d98384c5c3ee97578d"
+  },
+  "paired": {
+   "rows": 1280,
+   "sha256": "e491f0be9e4601f7abd91c847364be7b6bcd4a4eab6543b6b0d4645d7a69367e"
+  },
+  "scores": {
+   "rows": 128,
+   "sha256": "600e86fb7171b28e6b2d3f6223eb24b818d8584b5ce5395b2111bf2f1f5a1d45"
+  }
+ }
+}

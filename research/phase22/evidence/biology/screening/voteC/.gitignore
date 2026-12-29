@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/changes.tsv
+!/paired.tsv
+!/scores.tsv

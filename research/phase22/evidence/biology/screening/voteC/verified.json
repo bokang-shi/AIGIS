@@ -1,0 +1,22 @@
+{
+ "development": true,
+ "grader": "fb80724890a1c4acc6eeb8c30db8cf44115dd5a63a57ce77254430f5eb93aa11",
+ "locked": "c8e308cc4466b8ac542d1b3459c1c1d556b796b965b61dfa0b4dc831fe215bfe",
+ "production": false,
+ "reserved": false,
+ "roster": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "tables": {
+  "changes": {
+   "rows": 192,
+   "sha256": "ba839afb068d6ff589668f83c40ce12859b3b55c7e9f811bfc49ffa69f639bdf"
+  },
+  "paired": {
+   "rows": 960,
+   "sha256": "99e577764a6896bdff10255494a881aaadd2edcbdf7fe3f1cad2ae60bebe3488"
+  },
+  "scores": {
+   "rows": 192,
+   "sha256": "119cbef083eae542438981087ccecbe64c220a7fcdfe30db940350f0383b5c23"
+  }
+ }
+}
