@@ -51,3 +51,7 @@
 !/crossed/remA/biosnap/seeds.tsv
 !/crossed/remA/biosnap/summary.tsv
 !/crossed/remA/biosnap/support.tsv
+!/h1_libraries/partitions/contrasts.tsv
+!/h1_libraries/partitions/estimates.tsv
+!/h1_libraries/partitions/partitions.tsv
+!/h1_libraries/partitions/replicates.tsv

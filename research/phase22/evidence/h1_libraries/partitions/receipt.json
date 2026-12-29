@@ -1,0 +1,134 @@
+{
+  "bases": {
+    "XIX_recovery": {
+      "active1": 53531,
+      "active10": 90037,
+      "active_kd": 664,
+      "hit1": 0.664766659215657,
+      "hit10": 0.8356183096142861,
+      "map10": 0.7062747973347059,
+      "panel_kd": 0.31055008210180624,
+      "preference": 0.8912158322300577,
+      "recall": 0.8227798302576124,
+      "signed_active": 41507,
+      "weak": 3682,
+      "weak_kd": 85
+    },
+    "balanced": {
+      "active1": 53548,
+      "active10": 86989,
+      "active_kd": 651,
+      "hit1": 0.6649777711546582,
+      "hit10": 0.8224051859026899,
+      "map10": 0.6973658020769926,
+      "panel_kd": 0.3450328407224959,
+      "preference": 0.8898294313402323,
+      "recall": 0.8004688009591219,
+      "signed_active": 41027,
+      "weak": 2767,
+      "weak_kd": 71
+    },
+    "hybrid_certain_selective": {
+      "active1": 52129,
+      "active10": 82894,
+      "active_kd": 622,
+      "hit1": 0.6473561334227455,
+      "hit10": 0.7965998559471476,
+      "map10": 0.6677339640902835,
+      "panel_kd": 0.8105500821018062,
+      "preference": 0.9003754739581926,
+      "recall": 0.7649390526820367,
+      "signed_active": 40198,
+      "weak": 2203,
+      "weak_kd": 30
+    },
+    "ppb3_max": {
+      "active1": 39513,
+      "active10": 69179,
+      "active_kd": 422,
+      "hit1": 0.490686237985247,
+      "hit10": 0.6543476641084867,
+      "map10": 0.5155543109054366,
+      "panel_kd": 0.3417935941717154,
+      "preference": 0.7773067072011173,
+      "recall": 0.6227109072633087,
+      "signed_active": 31532,
+      "weak": 2133,
+      "weak_kd": 35
+    },
+    "ppb3_mean": {
+      "active1": 40852,
+      "active10": 70055,
+      "active_kd": 438,
+      "hit1": 0.5073144077689193,
+      "hit10": 0.6597248093783374,
+      "map10": 0.5285249820892077,
+      "panel_kd": 0.3417959534190212,
+      "preference": 0.7854801072485181,
+      "recall": 0.6293485891379142,
+      "signed_active": 31869,
+      "weak": 2216,
+      "weak_kd": 38
+    },
+    "ppb4_max": {
+      "active1": 38300,
+      "active10": 68375,
+      "active_kd": 495,
+      "hit1": 0.47562278022005317,
+      "hit10": 0.655204530213844,
+      "map10": 0.50502180560827,
+      "panel_kd": 0.33317526376384876,
+      "preference": 0.7398150465818112,
+      "recall": 0.6214760769053342,
+      "signed_active": 32025,
+      "weak": 1929,
+      "weak_kd": 52
+    }
+  },
+  "cohorts": 107869,
+  "counts": 2304,
+  "evaluation": "eba047dba98e7e9264ab3095931971a15261fff64ba08aeeb204ed83f0358e2c",
+  "forecasts": {
+    "1232321": "0e57b2c718cc5bc4c6d30970c6b9b9aaba4b8851c8e01f998ad0cf67cbb3cca7",
+    "127076": "37993a59e8506195e6ba0a4495cf6c5e0d505b0cc31bf8e6a161055165f76555",
+    "174719": "6e6d2c27332daf5b004b683257dac4d9250d8facd5c81c42416e8e8f6baad47f",
+    "291071": "98e5fd5bb8687450290b6506b58f35c63351cf36ab5514269f8b3558c2f4666b",
+    "29171": "ca385d68864ec767f8364021ad0dde1de856676bc426608aba3e27314c728f14",
+    "4198": "1349fb3e872b816b18bed1c6b1f250fd96850151876e46da528fd8dd606fdee7",
+    "4527599": "9deec55ddb386285e7b8042ffc6a742c019c6fc4c263855e64816afce2473c24",
+    "5105477": "084073d4c324eb48657e2c2828e99e5ee657a108722e1bd421caf1f439219ae9",
+    "6801311": "8a16f1f6d93f967d5c6aab138cd695ff252560a03a5a91da194691094f1b39be",
+    "720337": "67f6259938a293da72b6f8bfacdc61eadba0febc6136215f07c359222ad71666",
+    "8416319": "b28a1561c8d9e7b7124fb38c1088f3cc1199295e5d53fd40cecc7d88f0b1018d",
+    "891829": "e2b6326cfa51f1431d14280a0e76090e8a5d450e7519b8094571433a8313f042"
+  },
+  "operator": "b269a7bb04c69e45e13a222dfa18d747eb8be34c1617f23b4546e407b7e60a3a",
+  "positive": 80526,
+  "raw_receipt_sha256": "d0b494f7bc3a92e05043076740444de34b957fd6775ab8d57e2431c0dafdf27d",
+  "reader": "9aa9ad42c7e7ebb281ae4b5f584cf39765373f768345c0d9dea40dd6aef6d899",
+  "repetitions": 12,
+  "source": "128b34a5a55bf3783803a3751ca59870f8f0c64b3f4d116f1c8d3c28695885c1",
+  "subset": "a99e5e16fc4baf56a9641114316bff2973798e34aab34d5fd6c1bb0f5a230425",
+  "tables": {
+    "contrasts.tsv": {
+      "export": "f49aea14b5cf8204736070f3ce84ad63d7f2d41a678b9e9dd50728a0affb00f6",
+      "original": "f49aea14b5cf8204736070f3ce84ad63d7f2d41a678b9e9dd50728a0affb00f6",
+      "rows": 624
+    },
+    "estimates.tsv": {
+      "export": "98ddb93676d47ffd0cf0085b1ea5e6b05cb5b86dde21f2f2d30779919f9e0a8a",
+      "original": "98ddb93676d47ffd0cf0085b1ea5e6b05cb5b86dde21f2f2d30779919f9e0a8a",
+      "rows": 192
+    },
+    "partitions.tsv": {
+      "export": "94096b92be6bf36a472a946c51ef9641aa92e132f73d012959741ce47cbd1cae",
+      "original": "94096b92be6bf36a472a946c51ef9641aa92e132f73d012959741ce47cbd1cae",
+      "rows": 96
+    },
+    "replicates.tsv": {
+      "export": "fe6c6d66bdc3d9aa9cbc88ff1d5ae68693eff6722b857c20907381fc8e084c17",
+      "original": "fe6c6d66bdc3d9aa9cbc88ff1d5ae68693eff6722b857c20907381fc8e084c17",
+      "rows": 2304
+    }
+  }
+}
