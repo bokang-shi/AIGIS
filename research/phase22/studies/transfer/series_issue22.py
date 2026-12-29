@@ -96,7 +96,15 @@ def serve(block,table,annual,base,fun,control,prop,rare):
     ids=np.concatenate([x[0]for x in kinds]);scores=np.concatenate([x[1]for x in kinds])
     a,b,c,d=scores.transpose(2,0,1)
     i=np.arange(n)[:,None]
-    h=np.asarray(fun[i,ids]);g=np.asarray(control[i,ids])
+    def addressed(x):
+        # SciPy may return a sparse matrix for two-dimensional index arrays.
+        j=np.broadcast_to(i,ids.shape).ravel()
+        picked=x[j,ids.ravel()]
+        if hasattr(picked,'toarray'):picked=picked.toarray()
+        out=np.asarray(picked,dtype='f').reshape(ids.shape)
+        assert type(out) is np.ndarray and np.isfinite(out).all()
+        return out
+    h=addressed(fun);g=addressed(control)
     valid=(a+b+c)>0
     assert (valid.sum(1)>=32).all()
     both=np.sqrt(c*b)
