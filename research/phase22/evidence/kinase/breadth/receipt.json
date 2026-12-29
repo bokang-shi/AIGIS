@@ -1,0 +1,109 @@
+{
+  "evaluation": "common 364 measured kinases, positive query AP at ten, strict inhibition >65 percent",
+  "exploratory": true,
+  "group_bootstrap": 4096,
+  "issued": "1a1467e842c6031111355b601900ea1654fdbc0479343c905a5579bc7c3577e1",
+  "predefined": [],
+  "raw_receipt_sha256": "999579ac510df1b21f00c705995bd056ac3aa6af6ee7a4e618823571a563e24f",
+  "sealed": {
+    "code": {
+      "approved22.py": "35efe53d58baeacd9850d6ad0f048b04ddf6df5e3402f492cd4ebdf0910d0c14",
+      "assess22.py": "5f3d45344565f2375e9ec6f5ff500c240e42eb53aa58463f0167b7bda0344553",
+      "breadth22.py": "32a27e99b7b18a13f5190ccd853ac95ab39f4dd8ef08374f9ea66f5323c98ba5",
+      "breadth_read22.py": "eb1a4ac0f9a15db095e19966d50ff4c2aba62f8b0d8f05682c87ea1525ff9d6a",
+      "duel22.py": "4fb007b03e388928dd4baadeb571251b9730d4a729394a5b207e2527e79b6a00",
+      "duel_read22.py": "a922c04488fe655112f9563cbed4d01e42c507024743bd93e87711d89b31ea48",
+      "elite22.py": "f01aef918b2cab89b1921976b4f2d786c881d74cc43fe0a4b9cbe32f851644a4",
+      "elite_read22.py": "95219baed808c2b17d16b96a747aa7b87f9ca2d994a53e79ba2c95dab37558a2",
+      "measure20.py": "3ce6529cb4d1fe16873a5003e6299487c5ff3c5ec2474c4d8207da30385d35b5",
+      "panelstats.cpp": "717b5206f82ec858ffde550fa0ed93e37d507eace5ad8c24b8a1c4b4320d758d",
+      "reversal_eval19.cpp": "7c9c27d46f106d9271119a4ecb361a20ff8c686adab9cce48e30caa6057310f4",
+      "screen19.py": "82cf5acc7d49215e3ffb1c8b44848626663d439eb9367d7b9739f5d400e1432b"
+    },
+    "combined": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "controls": [
+      "learned_dynamic",
+      "ppb3_mean",
+      "ppb4_max",
+      "receptor",
+      "six_seed_repeat",
+      "first"
+    ],
+    "controls_digest": [
+      "1562cd4e555e9cf4b10ff3afa5d6bd41ba7ab0f90b134f36f1bc70ec2d6d3374",
+      "b2ed4e5bf7f2836c1add7421b61bfd17d4f3915a4ea894dccc49f7dead4a8cd7",
+      "568888476ab87c1e0679641cb6a1bb3e6f2b18707fd8634ba57eaf4759f0a8e3"
+    ],
+    "labels": false,
+    "per_case": {
+      "fit": "32a27e99b7b18a13f5190ccd853ac95ab39f4dd8ef08374f9ea66f5323c98ba5",
+      "fits": 120,
+      "forecasts": 90,
+      "held_labels": false,
+      "inputs": {
+        "catalytic": "d612215ae7ea69860135a1194e4fe320b172cfd77197be7de2ceb0d3fc7a31d5",
+        "clinical": "937d98d4bb5fe4bb750a1cae76fd009cb16fb598b5e3d82c6b0602151e649ad5",
+        "hms": "f67afc2204f7d8b9135943170932e9c48d2295cce815789db9acbc4cd891bf33",
+        "pkis": "d3d247e7eea38d8606274e13ac98af120a35540454832f156fed97b968566d6c"
+      },
+      "output": "bc3f606bcfd7ad09461b3386301e5a81f45f834aa88fac446ccf87940216d448",
+      "plan": "c9a178c9f9c0868824558a7d02af7821bcad64897c7fe9eb13cf992b58259ead",
+      "primary": "aligned_gate_28",
+      "prior": {
+        "catalytic": "4699aba18bfe3cc856a22a95e28b652a18296507ae1e08e6bd79cdfdabfd6eef",
+        "clinical": "3dedd2772a36f0b27ec249a2bd3fc65b08f00597d3b4fdc8edf43c3349711bb3",
+        "hms": "bc17be4b9a72c68048403e8d81e429e15b012679c3cfb9e86e97fa8991dfe34b",
+        "pkis": "be799ee8bb0a08eaeb90cdf77350258b78f45c57d3e80bcbc9d87b8c41b45ed7"
+      },
+      "program": "eb1a4ac0f9a15db095e19966d50ff4c2aba62f8b0d8f05682c87ea1525ff9d6a"
+    }
+  },
+  "selected": [
+    "tournament",
+    "mean_margin",
+    "smooth_entry_36",
+    "narrow_reverse_28",
+    "tournament",
+    "aligned_reverse_50",
+    "mean_margin",
+    "mean_margin",
+    "narrow_fixed_50",
+    "mean_margin"
+  ],
+  "studies": [
+    "pkis1",
+    "pkis2",
+    "hotspot",
+    "gao",
+    "hms",
+    "kirhub"
+  ],
+  "tables": {
+    "bands.tsv": {
+      "export": "c62053e3f2b4fbf68e815286fa4a8fe395f2c4ad4845e551f810673acfb15d98",
+      "original": "c62053e3f2b4fbf68e815286fa4a8fe395f2c4ad4845e551f810673acfb15d98",
+      "rows": 160
+    },
+    "breadth.tsv": {
+      "export": "fc6eee3b180e86e280bbaf53e1e071e9fc2dfab6b0033b38008c04787d614dcb",
+      "original": "fc6eee3b180e86e280bbaf53e1e071e9fc2dfab6b0033b38008c04787d614dcb",
+      "rows": 7
+    },
+    "paired.tsv": {
+      "export": "5a9d67340233e088452364d63a20a649c225177294540d3306552b41f52a7e35",
+      "original": "5a9d67340233e088452364d63a20a649c225177294540d3306552b41f52a7e35",
+      "rows": 410
+    },
+    "scores.tsv": {
+      "export": "29439e40b684a97de258dacc94003b7c5cf2fdd319ad9dd7e11123327a63582a",
+      "original": "29439e40b684a97de258dacc94003b7c5cf2fdd319ad9dd7e11123327a63582a",
+      "rows": 672
+    },
+    "strata.tsv": {
+      "export": "dfe425fb0cd8b2783469515a2a86485bfb35183a6e931cc27fdb1a30a8ad7b9e",
+      "original": "dfe425fb0cd8b2783469515a2a86485bfb35183a6e931cc27fdb1a30a8ad7b9e",
+      "rows": 96
+    }
+  },
+  "uses_reserved_outcomes": false
+}
