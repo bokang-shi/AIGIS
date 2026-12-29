@@ -38,3 +38,22 @@ python price_read22.py axisA unionA,unionB reviewA
 ```
 
 The reader checks all twelve signed packets before joining the 2021–2023 development outcomes. Report novelty forecasts with their own denominators at each depth, and separately account for displaced known active and weak calls at ten. Chemical groups, protein identities and families answer different questions about sensitivity to dependence. Each interval is conditional on the learned forecasts. The comparisons reuse this development panel, so the signed forecasts should not be described as prospective external results.
+
+### Versioned receipts
+
+The original run at commit `3b97ff0c` used `complete.json` for both a model-level header and the full batch manifest. The batch manifest preserved the SHA-256 of every header. The run kept all forecasts. For that run only, `receipt22.py` with the original `combination22.py` reconstructed the missing header in a separate directory. Both the forecast bytes and the regenerated header matched their original digests. The verified result is `reviewB`. The new generator writes `manifest.json` and retains every model header. The reader pins a distinct generator digest for each format. Use new output directories. Run `python check_packets22.py` to exercise both layouts and verify rejection of modified forecasts.
+
+### Discounting frequent nominations
+
+The next study counts how often each receptor appears at a given depth across 23,662 calibration molecules from 2020. Calibration features for a molecule exclude its own counts. Several fixed and two fitted rankings use this frequency, agreement between forecasts and their projected yield. The two fitted rules learn exclusively from the 2020 reports. The second program signs blends of the independent lists before scoring the later development years.
+
+```sh
+policies=complete,rewired,static,early,regional,control,sequence,conditional,frequency,native,coverage,partial
+for i in $(seq 1 12)
+do
+  SLOT=$i python background22.py axisA priorA "$policies"
+done
+python bg_read22.py priorA effectsA
+```
+
+Use a scheduled CPU allocation. The study used twelve parallel two-thread workers, followed by one twenty-core evaluation allocation. The analysis uses one output directory per policy and saves the membership of every combined list. The selected 50/50 fusion of the conditional and coverage combination with the previous calendar's nominations retrieved 109 of 2,748 unfamiliar actives at ten versus 82 previously. These are **separate unfamiliar suggestions**. They do not qualify as successful admission into the ordinary top ten.

@@ -12,6 +12,7 @@ from risk22 import ROOT,THREADS,sha,receipt,read,log,HISTORY
 from combination22 import NAMES,SET,KNOWN,fetch
 from compare22 import historical,outcomes,details,diff,sparse_stats,write,pin,EVENT
 PROGRAM='d1fa7c004515ca5351054fd998faedb6d7c5d5f43504acb6a060ab740b3dda78'
+CURRENT='efc6a98c9a37c959eef12cde84c515c8bb9c709fffffcea202433912713617c3'
 MODES=['complete','rewired','static','early','regional','control','sequence','conditional',
        'frequency','native','coverage','partial']
 
@@ -20,13 +21,17 @@ def sources(tag,files):
     releases={}
     for name in files.split(','):
         d=ROOT/name
-        p=d/'complete.json'
+        p=d/'manifest.json'
+        legacy=not p.is_file()
+        if legacy:p=d/'complete.json'
+        source=PROGRAM if legacy else CURRENT
         data=json.loads(p.read_bytes())
-        assert data['calendar']==HISTORY and data['program']==PROGRAM and data['previous']==SET
+        assert data['calendar']==HISTORY and data['program']==source and data['previous']==SET
         releases[name]=sha(p)
         for k,s in data['modes'].items():
-            header=pin(d/(k+'.json'),s)
-            assert header['name']==k and header['source']==PROGRAM and header['base']==SET
+            header_dir=ROOT/(name+'_receipt') if legacy and k=='complete' else d
+            header=pin(header_dir/(k+'.json'),s)
+            assert header['name']==k and header['source']==source and header['base']==SET
             assert header['masked_history']==HISTORY and not header['used_later_labels']
             assert header['known']==KNOWN and k not in units
             assert header['input']==sha(ROOT/tag/k/'issued.json')

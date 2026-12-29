@@ -181,6 +181,6 @@ def run(tag,output,modes):
     with threadpool_limits(limits=1):
         with ThreadPoolExecutor(max_workers=min(THREADS,4))as pool:
             tickets=list(pool.map(lambda name:apply(tag,dest,labels,data,SET,name),modes.split(',')))
-    log('ISSUED',receipt(dest/'complete.json',dict(program=sha(__file__),modes=dict(tickets),
+    log('ISSUED',receipt(dest/'manifest.json',dict(program=sha(__file__),modes=dict(tickets),
          calendar=HISTORY,previous=SET,units=modes.split(','),seconds=round(time.monotonic()-started,2))))
 if __name__=='__main__':run(*sys.argv[1:])
