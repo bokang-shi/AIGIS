@@ -1,0 +1,72 @@
+{
+  "files": {
+    "OPPORTUNITY.md": "d988f9c7309de65a23f4a95bb938b5f4d55d5a012043f021dc1cd455b9487a0f",
+    "OPPORTUNITY_REPLAY.md": "789f58d4410d23b1ad3409ead6aee44833ff2d3af1614844c5955130854a216b",
+    "opportunity22.py": "0a421660f404d5c46c8e5a1fde4a3c857e33937a578c97d72592e0edb462180c",
+    "opportunity_audit22.py": "e4b654aa29a3eea086957f7d384ae7866bebaca2b77bafcf70f78e836faf3f72",
+    "review_opportunity22.py": "4f51cd47301da647d5b810dcdf1285617d13aa848175fd87ccfd767fa42c9f08",
+    "test_opportunity22.py": "8ac658609b5a0f9fea177a1bf396cf1fae06009664a0625bf06cdb749c3f8b57"
+  },
+  "original": "5156f658c99415d112caa75b19de1220192e85d2c9918655f39f304c6cc57839",
+  "replay": {
+    "budgets": [
+      1629,
+      1842,
+      2338
+    ],
+    "groups": [
+      "novel_connectivity_training",
+      "connectivity_in_neither",
+      "novel_SMILES_training",
+      "below_050",
+      "below_040"
+    ],
+    "halves": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "names": [
+      "Komet",
+      "B_both_full",
+      "scores",
+      "support",
+      "rank",
+      "tail"
+    ],
+    "plan": "d988f9c7309de65a23f4a95bb938b5f4d55d5a012043f021dc1cd455b9487a0f",
+    "primary": [
+      "support",
+      "novel_connectivity_training",
+      1629,
+      2
+    ],
+    "program": "0a421660f404d5c46c8e5a1fde4a3c857e33937a578c97d72592e0edb462180c",
+    "proof": {
+      "identity": "same sequence omitted from train and validation",
+      "max_error": 2.942507781877879e-08,
+      "molecular": "Tanimoto from 2048 archived Morgan radius 2 bits versus training SMILES only",
+      "pairs": 455832,
+      "queries": 104,
+      "source": 4383
+    },
+    "vectors": {
+      "floors": "82b0b159c1ba2fbebe64daca489a51b658cdfa0832b47a5eafc7188d7f68f09b",
+      "groups": "f929520f27b7d5fad0a62e363932123bfac5f03dbb85bb134b6b631a724ec599",
+      "scores": "7c83b7ba4978de8b6aca37bc745968dd3e36d31805b526122b959e7ed1b95960",
+      "similarity": "3fafc35f523120384a3db3748e3844dbf3ed258d10c57aabd5ea48522ffb2ca7",
+      "weights": "8b783d66158419d80009a74330908e30e8ca963735d39f34f69d8c768fa8e8a7"
+    }
+  },
+  "tables": {
+    "allocations.tsv": {
+      "rows": 360,
+      "sha256": "65272eaa3a08d9d82d5d7159ccc04aa231220b9ce67d6f6efb3c088116be21eb"
+    },
+    "paired.tsv": {
+      "rows": 385,
+      "sha256": "a8bf36a604a6d94caa1d9a264a4bac50a63a9bacb16dfbaffba535ee99490484"
+    }
+  }
+}

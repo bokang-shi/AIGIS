@@ -1,0 +1,73 @@
+{
+  "development_only": true,
+  "files": {
+    "exposure/curves.tsv": {
+      "bytes": 19132,
+      "rows": 253,
+      "sha256": "11aa8bc6abe1bccdbb6c4a43da77c08ae65adfab96fd4a92f0cfa6f9a6df8843"
+    },
+    "exposure/overlap.tsv": {
+      "bytes": 1831,
+      "rows": 24,
+      "sha256": "06e9f9932d6efd11c908c81a64a2632f5a1a976cc7b116b9f91554233f0e31d9"
+    },
+    "exposure/paired.tsv": {
+      "bytes": 193345,
+      "rows": 1380,
+      "sha256": "8a1a019dcaacc2182a72bc668bbce2a09542c4118501b9ed3bf03a23ebdc722b"
+    },
+    "exposure/references.tsv": {
+      "bytes": 27826,
+      "rows": 400,
+      "sha256": "cef5064e3b79951c6cecde452c88026f5cea6ab353e1b80d22462a4350585a83"
+    },
+    "exposure/subsets.tsv": {
+      "bytes": 25851,
+      "rows": 121,
+      "sha256": "23c863a07f4e5b6a6c0f51867bbda0078a04f66ae103d3cb798a957b8d31fe3a"
+    },
+    "intervals/crossed.tsv": {
+      "bytes": 107054,
+      "rows": 660,
+      "sha256": "ab0424ee1da2506248d6c193c2dcc7cbc708fb7c07e71f99a508f933bad7b6a9"
+    },
+    "public/eligibility.tsv": {
+      "bytes": 149299,
+      "rows": 400,
+      "sha256": "da3b5b3f0837823162cee996b9e5701f68cf4048784beea5ec15fade6c61a8fb"
+    },
+    "public/paired.tsv": {
+      "bytes": 41998,
+      "rows": 308,
+      "sha256": "acdc88f09ae41a5625d1d62f531fc634e1c81f61f1958f41a67114dd9d7d9cd9"
+    },
+    "public/positive_coverage.tsv": {
+      "bytes": 19054,
+      "rows": 135,
+      "sha256": "e55ed4cf3365321dddab758c6965c078688e42abfe5951e6a776e9944d6c8b91"
+    },
+    "public/selective_coverage.tsv": {
+      "bytes": 22098,
+      "rows": 135,
+      "sha256": "40b7f07053bf790c50877862db9f062fa785d850600a2bfe5e71da9bdef3ee55"
+    },
+    "public/subgroups.tsv": {
+      "bytes": 73834,
+      "rows": 480,
+      "sha256": "5dc58cee7762078dc3c50657ae9ce8530b18018c7e56c8432b6c14e0214c275c"
+    },
+    "public/summary.tsv": {
+      "bytes": 5185,
+      "rows": 15,
+      "sha256": "53873331b6f921da367956c221ab4a3d9c2befd664b48782fb0c17d315a31db1"
+    }
+  },
+  "molecular_connectivities": 2882,
+  "proteins": 436,
+  "readme": "1e99be02d175d6de298164b29bbc0e700d6d62b44a8ea65e8fd0c053321d3b62",
+  "receipt_sha256": "a26f346a6c7a1ced69b61703c85187d2f8eca85b9def1f5223567a02e64cbd0a",
+  "reported": 2578,
+  "reviewer_records": 5340,
+  "score_seal": "188552683c649dbad9df37fffa3304e07c967f99b93705ffbde871a62f7ab8cb",
+  "study": "reciprocal"
+}

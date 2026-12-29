@@ -1,0 +1,266 @@
+{
+  "fitted": {
+    "design.json": "ee7ffe9b3db63d081eaa2aaa7f94dfa6ab8144db1be22bba6d0fd81b438a81ea",
+    "predictions.npz": "b43ff6d9afc565046e9f8b649db018e83c3200e38e00dc8699916fa0f50c25fe",
+    "receipt.json": "f5ccfd21f1932f9f905a94c8ff161916f1dee5f83f9c624fd831230114c1d233"
+  },
+  "identity": {
+    "A_both_full": "prior_AIGIS",
+    "A_both_half": "prior_AIGIS",
+    "B_both_full": "prior_AIGIS",
+    "B_both_half": "prior_AIGIS",
+    "H_B_cautious": "prior_AIGIS",
+    "Komet": "historical_Komet",
+    "cautious": "AIGIS_only",
+    "ensemble": "AIGIS_only",
+    "lower": "AIGIS_only",
+    "mean": "AIGIS_only",
+    "rank": "AIGIS_only",
+    "scores": "AIGIS_only",
+    "shuffled": "AIGIS_only",
+    "support": "AIGIS_only",
+    "tail": "AIGIS_only"
+  },
+  "names": [
+    "Komet",
+    "H_B_cautious",
+    "B_both_full",
+    "B_both_half",
+    "A_both_full",
+    "A_both_half",
+    "mean",
+    "cautious",
+    "scores",
+    "support",
+    "shuffled",
+    "rank",
+    "tail",
+    "ensemble",
+    "lower"
+  ],
+  "original_seal": "188552683c649dbad9df37fffa3304e07c967f99b93705ffbde871a62f7ab8cb",
+  "out": "1b21e2ab1cf433e3403f8e1dc298a208abab0365efdc11ae919982843f2ba0b8",
+  "pairs": [
+    [
+      "support",
+      "scores"
+    ],
+    [
+      "support",
+      "shuffled"
+    ],
+    [
+      "rank",
+      "support"
+    ],
+    [
+      "tail",
+      "support"
+    ],
+    [
+      "scores",
+      "cautious"
+    ],
+    [
+      "support",
+      "cautious"
+    ],
+    [
+      "ensemble",
+      "support"
+    ],
+    [
+      "lower",
+      "support"
+    ],
+    [
+      "mean",
+      "Komet"
+    ],
+    [
+      "cautious",
+      "Komet"
+    ],
+    [
+      "scores",
+      "Komet"
+    ],
+    [
+      "support",
+      "Komet"
+    ],
+    [
+      "shuffled",
+      "Komet"
+    ],
+    [
+      "rank",
+      "Komet"
+    ],
+    [
+      "tail",
+      "Komet"
+    ],
+    [
+      "ensemble",
+      "Komet"
+    ],
+    [
+      "lower",
+      "Komet"
+    ],
+    [
+      "mean",
+      "B_both_full"
+    ],
+    [
+      "cautious",
+      "B_both_full"
+    ],
+    [
+      "scores",
+      "B_both_full"
+    ],
+    [
+      "support",
+      "B_both_full"
+    ],
+    [
+      "shuffled",
+      "B_both_full"
+    ],
+    [
+      "rank",
+      "B_both_full"
+    ],
+    [
+      "tail",
+      "B_both_full"
+    ],
+    [
+      "ensemble",
+      "B_both_full"
+    ],
+    [
+      "lower",
+      "B_both_full"
+    ],
+    [
+      "mean",
+      "A_both_full"
+    ],
+    [
+      "cautious",
+      "A_both_full"
+    ],
+    [
+      "scores",
+      "A_both_full"
+    ],
+    [
+      "support",
+      "A_both_full"
+    ],
+    [
+      "shuffled",
+      "A_both_full"
+    ],
+    [
+      "rank",
+      "A_both_full"
+    ],
+    [
+      "tail",
+      "A_both_full"
+    ],
+    [
+      "ensemble",
+      "A_both_full"
+    ],
+    [
+      "lower",
+      "A_both_full"
+    ],
+    [
+      "mean",
+      "H_B_cautious"
+    ],
+    [
+      "cautious",
+      "H_B_cautious"
+    ],
+    [
+      "scores",
+      "H_B_cautious"
+    ],
+    [
+      "support",
+      "H_B_cautious"
+    ],
+    [
+      "shuffled",
+      "H_B_cautious"
+    ],
+    [
+      "rank",
+      "H_B_cautious"
+    ],
+    [
+      "tail",
+      "H_B_cautious"
+    ],
+    [
+      "ensemble",
+      "H_B_cautious"
+    ],
+    [
+      "lower",
+      "H_B_cautious"
+    ]
+  ],
+  "primary": [
+    "support",
+    "scores"
+  ],
+  "scores": {
+    "A_both_full": "393f5d8ed5e88a41647f1ab87edf94832a7049e31ab803cafb0afcd021073829",
+    "A_both_half": "97e568b7261fed9ff6ee8054673b90b59850b323ac3d021daa79deeddccef72d",
+    "B_both_full": "1659ab31e2d11abb1332301b5c5cdfcfc84756ebb264c9a76d5ab7e7110f2a6c",
+    "B_both_half": "1a6654b591740c5292e830b680fc00eda785ce4af47486ced133d422f7841550",
+    "H_B_cautious": "296e4fb837cd3ecc9ddc7bcdeb71835f9ec2835abd544fde55aa41702892dce8",
+    "Komet": "3004e20b90a117515002af64843f7a1c2bb907aacc45eef06b249646a18f7fd9",
+    "cautious": "c65c17248b09e5831111df69aa0492ecdd49f2b1aaa2ad58e71ebc6c40f8d51e",
+    "ensemble": "f32ed5d30c874fef2b5e3c276ab7352ff84bb0a58d2fb141faa08ec45eb5235d",
+    "lower": "cf63fec724f92a46f1fee4cc0a907ab4c5248908813f8bcf554836ef77f2eefa",
+    "mean": "e85451bd475f25d6cbcd4cb3de82723ea5aaae1a39c4231903770198c763926d",
+    "rank": "05ccaa15df6941b70de8cbaf92f17d524854991069fe4475b76cd6f77a364b26",
+    "scores": "55f024f870600f71328e806208a0de68ac39655276cc4adefcce1ee781ee39ee",
+    "shuffled": "95d6d7da91ad3de7287068bb7c3634a7adb28e21a6cbfc3e7810fcac21d3331b",
+    "support": "e932332e13f1346f574888f137f797096e1753b386e5885dd2d6ee7ec04db05d",
+    "tail": "c386cb5c6adc56f75b10d04c811913dd01a5b012b4265b191bf7a9d8d7b381a8"
+  },
+  "tables": {
+    "exposure/curves.tsv": "11aa8bc6abe1bccdbb6c4a43da77c08ae65adfab96fd4a92f0cfa6f9a6df8843",
+    "exposure/overlap.tsv": "06e9f9932d6efd11c908c81a64a2632f5a1a976cc7b116b9f91554233f0e31d9",
+    "exposure/paired.tsv": "8a1a019dcaacc2182a72bc668bbce2a09542c4118501b9ed3bf03a23ebdc722b",
+    "exposure/references.tsv": "cef5064e3b79951c6cecde452c88026f5cea6ab353e1b80d22462a4350585a83",
+    "exposure/subsets.tsv": "23c863a07f4e5b6a6c0f51867bbda0078a04f66ae103d3cb798a957b8d31fe3a",
+    "intervals/crossed.tsv": "ab0424ee1da2506248d6c193c2dcc7cbc708fb7c07e71f99a508f933bad7b6a9",
+    "public/eligibility.tsv": "da3b5b3f0837823162cee996b9e5701f68cf4048784beea5ec15fade6c61a8fb",
+    "public/paired.tsv": "acdc88f09ae41a5625d1d62f531fc634e1c81f61f1958f41a67114dd9d7d9cd9",
+    "public/positive_coverage.tsv": "e55ed4cf3365321dddab758c6965c078688e42abfe5951e6a776e9944d6c8b91",
+    "public/selective_coverage.tsv": "40b7f07053bf790c50877862db9f062fa785d850600a2bfe5e71da9bdef3ee55",
+    "public/subgroups.tsv": "5dc58cee7762078dc3c50657ae9ce8530b18018c7e56c8432b6c14e0214c275c",
+    "public/summary.tsv": "53873331b6f921da367956c221ab4a3d9c2befd664b48782fb0c17d315a31db1"
+  },
+  "vectors": {
+    "calls": "f884ccd9f13e20ec819d472d9df22b7d2b442a70fa28571cd0a7b2509dbf1f93",
+    "cut": "1a3458336ff39ab84fff5b836494114493b4b29fccf088cf05022612f3291065",
+    "flags": "e28d988fc304e02f061971cbdcba70c2eb487d5273f008707a55af5e5730c832",
+    "level": "b5aa32647fb2bd6eaf3cd6d9e5ba1a4189bcc2d78a08db5d0b3ca1a78de9093c",
+    "retained": "d9819a35b37313ddf1174c611e5f8345475af04c66a3d21aef68d9e218defa81",
+    "scores": "59eba5f3db7a254dba07e65d314c84f5306d2aa71e29842efa26e25f747c9784",
+    "threshold": "238496c3229a74ffad2eff1bb6f54292926d3938e86523dfe501ea51ff133169",
+    "weights": "a755eb937d0edee3072ca69b81aba5afcf95403f7179c993a445d2556c1d12fc"
+  }
+}

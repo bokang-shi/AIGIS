@@ -1,0 +1,31 @@
+{
+  "calibration": {
+    "ranking": {
+      "corrections.npz": "e9be4e616e05fcdf155ebf33bf99cf1a14f56cbeeebfc7f56580c5582214da31",
+      "design.json": "9deeb8ccc8950a36bc1a83e4f6fce9a8db2be3481e10062ca3a2a62163f7290f",
+      "receipt.json": "676ed85dcf0d6383d6e5ca9cbe610b88e82d9113932f9a6b25520924056c9a97"
+    },
+    "specific": {
+      "corrections.npz": "571e69d73d2e5d0502490cf8bc79fd6b508e845379dcb313b70f04087aaacaa2",
+      "design.json": "c412990450f7bb37252a9a0712fbe11c006728dabf1ef64ed1b4d42b21dfcf9b",
+      "receipt.json": "21c96dc493af59647a3532ee6dd2031a99bbd9f007d0c494f70b5d94ff998083"
+    }
+  },
+  "forecasts": {
+    "cpu": {
+      "cpu.json": "0b9e9d6276ee393370c072aee3b6aef96c14857b680c035fa29d6eb81505a8af",
+      "cpu.npz": "f30e03688b3ec213d22c522b64229ffad39548c1ff6b4abacd3cc482f055f2c1"
+    },
+    "pilot": {
+      "A0B0_7931.json": "1ad4a6b6581c62db17a62f8a190d5083b0e194f414206cb9f8a8b413227aa0f9",
+      "B0_7931.json": "9b02f70d7bc9e85f8380296f8c99f443f2679c719de20b3b91aac7ed6f7cbe15",
+      "F_7931.json": "cf9d2aeaafcc1681de1c73d2828d881a376a3ecb8b93ef62f68a5e99cc354fb4",
+      "cpu-profile.json": "9c403ce4b1b471cbec41d9cb169e08d5a47c3745fb75e042dc4a60313f2dc2f1",
+      "design.json": "5be34f5ab7903c9ed685e2a8c1fc3a26f340fb274e0c520af0821a78e33a9be9",
+      "pilot.json": "b9708896739cc5cdc06afca482f7326c44b35d24f5bd4f90b0b9a7ccc5633a76",
+      "pilot.npz": "9ae2d61161d1c876d977b8be4d76cbd7a6fe9619ece41527b23ca9d04c100244",
+      "protein.json": "7766259c93f91220deed8bb9425f05d5ea362c4a4df37fbddd720adc7788c2bf"
+    }
+  },
+  "tables": {}
+}

@@ -1,0 +1,89 @@
+{
+  "files": {
+    "COVERAGE.md": {
+      "sha256": "8e452ea8f56884ebbed90f66e226108e8df0a671e1b51f3ac34d15dc3ad63d5f",
+      "source": {
+        "COVERAGE.md": "8e452ea8f56884ebbed90f66e226108e8df0a671e1b51f3ac34d15dc3ad63d5f"
+      }
+    },
+    "FUSION.md": {
+      "sha256": "a718cae853db2be5a8b358b37357c3c9aea9d6547ba9f4399a75a0dfa88c12ac",
+      "source": {
+        "FUSION.md": "a718cae853db2be5a8b358b37357c3c9aea9d6547ba9f4399a75a0dfa88c12ac"
+      }
+    },
+    "RECIPROCAL.md": {
+      "sha256": "609822ab96e5ea4c694b837677a8d782aa4da76dfc298016cc04c53681f056ac",
+      "source": {
+        "RECIPROCAL.md": "609822ab96e5ea4c694b837677a8d782aa4da76dfc298016cc04c53681f056ac"
+      }
+    },
+    "RECOVERY.md": {
+      "sha256": "d9bfa18a495bc4b9e65dbc3a1fbac0bb1afd3af6ad46d25b33665d4f71b8e293"
+    },
+    "reciprocal_archive.json": {
+      "sha256": "a26f346a6c7a1ced69b61703c85187d2f8eca85b9def1f5223567a02e64cbd0a"
+    },
+    "reciprocal_audit22.py": {
+      "sha256": "846b222e07d4055c43abda3be6739014b25811eaab359f13e388531746dc0ec8",
+      "source": {
+        "reciprocal_audit22.py": "846b222e07d4055c43abda3be6739014b25811eaab359f13e388531746dc0ec8"
+      }
+    },
+    "reciprocal_audit_data22.py": {
+      "sha256": "d2df89ddf18a3691d8003adb8c8ebbdd3f8f7354e3ae7bffb79728d944dc6151",
+      "source": {
+        "reciprocal_audit_data22.py": "d2df89ddf18a3691d8003adb8c8ebbdd3f8f7354e3ae7bffb79728d944dc6151"
+      }
+    },
+    "reciprocal_common22.py": {
+      "sha256": "6093635d6cec1b4902c590544bb0782dce903f20510f65df658b3ccbd52bd7a6",
+      "source": {
+        "fuse_fields22.py": "55d017e95818a3d650842cde97f5fccaeb92b8cd1bbbbde4ff908a8c108a0d7a",
+        "fuse_issue22.py": "dfb03e11a5ed509ad5c997bee9a91b101d10cc60b5d60088e41af29ae717e5fa"
+      }
+    },
+    "reciprocal_fields22.py": {
+      "sha256": "71600d58d3e023166d6ff3d0c0e2a36d0be677568917979a40037b9f5cdac1ba",
+      "source": {
+        "reciprocal_fields22.py": "71600d58d3e023166d6ff3d0c0e2a36d0be677568917979a40037b9f5cdac1ba"
+      }
+    },
+    "reciprocal_issue22.py": {
+      "sha256": "a855a7ad5d67aee8ef4720c990777a4dea45047c55aeaba06d067af9e37d4f89",
+      "source": {
+        "reciprocal_issue22.py": "a1374b2021d8d5d4f8615079ea0a31f14a640fd1577df023e929efcdfb6d776b"
+      }
+    },
+    "reciprocal_loss22.py": {
+      "sha256": "13362d5d72ce84d547e024e795d16f472516c81dcfe0f287ca4365cde5591ea2",
+      "source": {
+        "reciprocal_loss22.py": "13362d5d72ce84d547e024e795d16f472516c81dcfe0f287ca4365cde5591ea2"
+      }
+    },
+    "reciprocal_rates22.py": {
+      "sha256": "924179795d1ba4c53576a6f8365fe37ca04e2bb8d06eb3867d8b68d4c716aae6",
+      "source": {
+        "fuse_read22.py": "28027ee31b899ab3ff41434b498442aabadfa2e290ab0d934dd3a6f37ad99793"
+      }
+    },
+    "reciprocal_review22.py": {
+      "sha256": "f3ff5c26058e982ad61337b4a0539c4f7c185b2595ef2d8a8a790fa0a09034a7",
+      "source": {
+        "reciprocal_review22.py": "9e97b38f96f58edb20a58b85cdb00da3e10c403898e810f2d213ffdc7bb2f17d"
+      }
+    },
+    "reciprocal_train22.py": {
+      "sha256": "2abc9c9f4f30792be10018b4a3c4e7724d4d0b9c6f8619cf6a15131990d36e85",
+      "source": {
+        "reciprocal_train22.py": "2abc9c9f4f30792be10018b4a3c4e7724d4d0b9c6f8619cf6a15131990d36e85"
+      }
+    },
+    "test_reciprocal22.py": {
+      "sha256": "c5e7aa0dab8c6b76b53f56c9d9a837a613acdbfb784956e4e8f7042a095fb62e",
+      "source": {
+        "test_reciprocal22.py": "c5e7aa0dab8c6b76b53f56c9d9a837a613acdbfb784956e4e8f7042a095fb62e"
+      }
+    }
+  }
+}
