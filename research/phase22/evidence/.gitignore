@@ -361,3 +361,13 @@
 !/h1_dissent/retrieval.tsv
 !/discovery/matchedB/conditional.tsv
 !/discovery/matchedB/prices.tsv
+!/ranking_selectivity/calendar.tsv
+!/ranking_selectivity/controls.tsv
+!/ranking_selectivity/discrimination.tsv
+!/ranking_selectivity/geometry.tsv
+!/ranking_selectivity/groups.tsv
+!/ranking_selectivity/identity.tsv
+!/ranking_selectivity/models.tsv
+!/ranking_selectivity/probe.tsv
+!/ranking_selectivity/reversal.tsv
+!/ranking_selectivity/selectivity.tsv
