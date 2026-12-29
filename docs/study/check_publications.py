@@ -73,9 +73,25 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         'unexpected local, private or malformed text',
     )
     if complete:
+        starts = [
+            pdf.get_destination_page_number(item) + 1
+            for item in pdf.outline
+            if not isinstance(item, list) and re.match(r'^\d\d ', item.title)
+        ]
+        match(len(starts) == 13 and starts[0] == 4 and starts == sorted(starts), 'chapter navigation')
+        spans = [(a, b - 1) for a, b in zip(starts, starts[1:] + [count + 1])]
+        index = Path(__file__).with_name('README.md').read_text(encoding='utf-8')
+        indexed = [(int(a), int(b)) for a, b in re.findall(r'\| (\d+)–(\d+) \|', index)]
+        match(indexed == spans, 'README guide page ranges must match the chapter outline')
         for heading in (
             'Calculate similarity from real bits',
             'How Agreement can reverse a decision',
+            'Find the decisive speaker from the downloads',
+            'Follow two proteins into the offer set',
+            'Follow votes through six molecules',
+            'Which neighbour supplied Q15858?',
+            'Separate new scores from new routes',
+            'Can a missing offer still reach rank two?',
             'Many requests, one model in memory',
             'How to read a competitive scoreboard',
             'Where the numbers come from',

@@ -49,3 +49,25 @@ REVIEWED = [
     ('Q16531', None, 9, False, True),
     ('Q13563', 3, 10, False, False),
 ]
+
+
+# example-05 before any Selective policy. Incoming = ranking / trust
+# for a target with zero molecular mass. Values rounded after division.
+ADMISSIONS = {
+    'Kernel': (
+        0.617223,
+        [
+            (2, 'Q9Y5N1', 0.000266, 0.104621, 0.064575),
+            (3, 'Q9UKP6', 0.000249, 0.079910, 0.049322),
+            (6, 'O60760', 0.000864, 0.053681, 0.033133),
+            (10, 'Q07343', 0.000296, 0.030549, 0.018856),
+        ],
+    ),
+    'Agreement': (
+        0.437503,
+        [
+            (4, 'Q9Y5N1', 0.000266, 0.094176, 0.041202),
+            (8, 'Q9UKP6', 0.000249, 0.069727, 0.030506),
+        ],
+    ),
+}

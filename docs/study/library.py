@@ -126,7 +126,7 @@ def contact():
             caption='The worker rounds square roots multiplied by 32,767 before taking dot products. This fixes ties across block layouts. The illustration uses unrounded arithmetic.',
         ),
         note(
-            'Count eligible identities, not submitted rows',
+            'Count distinct eligible identities',
             'With m eligible representatives, a recipient obtains min(m - 1, 48) candidate contacts. A 14-row library with 12 eligible owners supplies at most 11 neighbours per received prediction. A second spelling cannot add a second sender.',
         ),
         label='Stage 4   /   Graph construction',
@@ -407,7 +407,7 @@ def experiment():
             [(tag, f'{a:.6f}', f'{b:.6f}', f'{c:.6f}') for tag, a, b, c in SUPPLY],
             nums=(1, 2, 3),
             strong=(2,),
-            caption='18,323 later queries, 14,631 with a measured active. The last column uses the two-model molecular average. These are repeated layouts of one cohort, rather than five independent datasets.',
+            caption='18,323 later queries, 14,631 with a measured active. The last column uses the two-model molecular average. All five layouts reuse the same cohort.',
         ),
         sub(
             'Relatedness helps, but more propagation can hurt',

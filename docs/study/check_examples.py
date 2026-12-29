@@ -12,7 +12,8 @@ import json
 import math
 from pathlib import Path
 
-from observed import FIRSTS, LIBRARY, REVIEWED, SELECTIVE, SINGLE
+from example_trace import audit as audit_trace
+from observed import ADMISSIONS, FIRSTS, LIBRARY, REVIEWED, SELECTIVE, SINGLE
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -151,10 +152,53 @@ def agreement_checks():
     print('Agreement examples, development changes and replay checked')
 
 
+def bound_check():
+    rows = rows_from_receipt(ROOT / 'examples/research/outputs', 'library')
+    selected = [next((x for x in row['targets'] if x['accession'] == 'Q15858'), None) for row in rows]
+    match(selected[5] is None, 'sixth speaker cutoff')
+    p = [x['molecular_score'] for x in selected[:5]]
+    for x, value in zip(p[1:], [0.017064, 0.814617, 0.008834, 0.008293]):
+        matches(x, value, 'speaker molecular mass')
+    t = rows[5]['evidence']['peer_weight']
+    cap = rows[5]['targets'][9]['ranking_score'] / (1 - t)
+    match(cap < 0.005899 and cap < p[1] and max(p[1], p[3], p[4]) == p[1], 'other speakers')
+    w = rows[0]['evidence']['peer_weight']
+    message = (selected[0]['ranking_score'] - (1 - w) * p[0]) / w
+    bound = (message - p[1]) / (p[2] - p[1])
+    matches(bound, 0.288851, 'speaker weight bound')
+    matches(bound * p[2] / message, 0.950957, 'message fraction')
+    print('Dominant donor lower bound checked')
+
+
+def admission_checks():
+    for name, folder in [('Kernel', 'outputs'), ('Agreement', 'agreement')]:
+        rows = rows_from_receipt(ROOT / 'examples/research' / folder, 'library')
+        trust, expected = ADMISSIONS[name]
+        actual = [t for t in rows[4]['targets'] if not t['evidence']['kernel_offer']]
+        weight = rows[4]['evidence']['peer_weight']
+        matches(weight, trust, name + ' borrowed mass')
+        match(len(actual) == len(expected), name + ' peer admissions')
+        for x, (rank, code, retrieval, incoming, ranking) in zip(actual, expected):
+            match(x['rank'] == rank and x['accession'] == code and x['molecular_score'] == 0.0, code + ' position')
+            matches(x['retrieval_score'], retrieval, code + ' upstream')
+            matches(x['ranking_score'], ranking, code + ' ranking')
+            matches(x['ranking_score'] / weight, incoming, code + ' incoming')
+    print('Six admissions outside the molecular offers checked')
+
+
 def release_checks():
     """Check staging, timing and inventory facts against the published summaries."""
     report = json.loads((ROOT / 'docs/release-verification.json').read_bytes())
     agreement = report['agreement']
+    match(report['version'] == '1.0.0rc1', 'research release')
+    for name, digest in [
+        ('engine.json', report['engine_sha256']),
+        ('assets.json', report['assets_sha256']),
+        ('experimental.py', agreement['audit']['source']),
+        ('experimental.json', agreement['audit']['weights']),
+    ]:
+        artifact = ROOT / 'src/aigis/release' / name
+        match(hashlib.sha256(artifact.read_bytes()).hexdigest() == digest, f'{name} digest')
     match(
         agreement['requests'] == 30
         and agreement['passed'] == 4
@@ -209,4 +253,7 @@ if __name__ == '__main__':
         check(opts.folder, variant)
     placement_check(opts.folder)
     agreement_checks()
+    admission_checks()
+    bound_check()
+    audit_trace()
     release_checks()

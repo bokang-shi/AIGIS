@@ -128,7 +128,7 @@ def views():
         figure(
             112,
             fpstrip,
-            'Schematic strips. Each dark square represents a set bit. These are illustrative patterns, not the bits of a particular molecule.',
+            'Schematic strips. Each dark square represents a set bit. The patterns are illustrative. The next page uses real molecular fingerprints.',
         ),
         table(
             [22, 34, 44],

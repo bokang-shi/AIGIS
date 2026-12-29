@@ -78,7 +78,7 @@ def anatomy(c, w, h):
 
     row(0, 'Full axis', '2,117 eligible targets', 'Nine score channels')
     arrow(c, 106, 25, 106, 42)
-    row(43, 'Agreement', 'Top 12 in any of six views', 'At most 72 unique')
+    row(43, 'Protect', 'Top 12 in any of six views', 'At most 72 unique')
     arrow(c, 106, 68, 106, 85)
     row(86, 'Complete', 'Fill to 96 by reciprocal ranks', 'Shared core', CELADON)
     arrow(c, 106, 111, 106, 128)

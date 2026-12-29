@@ -10,7 +10,7 @@
 
 Start with the [eight-page architecture reference](docs/study/AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf). The [complete technical guide](docs/study/AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) follows a single molecule and a library from raw input to the ranked outputs. [Source and checks](docs/study/README.md) cover the diagrams, numerical examples and receipts.
 
-The default uses the guarded full molecular kernel. An authorised installation can also use [Agreement](docs/agreement.md), which changes the molecular scores and the contribution of library neighbours. Its development comparison is specific to the established protein set and the stated evidence history.
+The default uses the guarded full molecular kernel. An authorised installation can also use [Agreement](docs/agreement.md), which changes the molecular scores and the contribution of library neighbours. Its [matched development comparison](research/phase22/evidence/operating_modes/README.md) is specific to the established protein set and the stated evidence history.
 
 ## Choose the question
 

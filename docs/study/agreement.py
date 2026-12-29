@@ -195,7 +195,7 @@ def evidence():
             'Joint gain = 0.716624 − 0.710858 = 0.005766',
             'Interaction = 0.005766 − 0.001516 − 0.004088 = 0.000162',
             title='Separate two changes   /   rounded MAP values',
-            caption='The combined change is close to the sum of the two individual changes. This descriptive interaction alone cannot establish synergy.',
+            caption='Subtract before rounding the scores. The combined gain is close to the sum of individual gains. This interaction alone cannot establish synergy.',
         ),
         sub(
             'What happened at first place?',

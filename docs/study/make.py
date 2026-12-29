@@ -41,14 +41,18 @@ if __name__ == '__main__':
     os.environ.setdefault('SOURCE_DATE_EPOCH', '1798502400')
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--out', type=Path, required=True)
-    cli.add_argument('--chapters', type=int, nargs='+')
-    cli.add_argument('--quick', action='store_true', help='Build the short reference only')
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument(
+        '--chapters', type=int, nargs='+', choices=range(1, len(CHAPTER_FILES) + 1), help='Build a chapter proof'
+    )
+    mode.add_argument('--quick', action='store_true', help='Build the short reference only')
     cli.add_argument('--verbose', action='store_true')
     args = cli.parse_args()
     failed = False
     todo = []
     if not args.quick:
-        todo.append((GUIDE, chapters(args.chapters), False))
+        filename = 'AIGIS_study_chapter_proof.pdf' if args.chapters else GUIDE
+        todo.append((filename, chapters(args.chapters), False))
     if not args.chapters:
         import quick
 

@@ -231,6 +231,12 @@ Selective on the established axis retains the first three targets, searches a 48
 
 The reviewed route emits ranked accessions, historical support flags, anchor positions and available peer evidence. Its numeric retrieval, molecular, ranking and Selective fields are null. Missing values stay blank in TSV. A zero numeric value is a real model output. No score is an affinity, a probability of binding or a clinical decision. The separate response model never changes the delivered order.
 
+### Reconstruct the first library decision
+
+The [worked trace](release-walkthrough.json) uses the six public examples. The kernel proposes Q9Y5N1 and Q15858 at positions 1 and 8 in its original 96. Q9Y5N1 ranks first under Independent Prediction. Its molecular mass is 0.181104. Q15858 has molecular mass 0.014093 and lies outside that top ten. The effective message from the other five molecules assigns Q15858 a mass of 0.247438. With the receiver's peer weight of 0.85, its final mass is 0.212436 and it ranks first under Joint Prediction. This is a worked example of propagation. It has no experimental truth labels.
+
+For both kernel and Agreement, multiply the first row of `transport` by a target's `peer_masses` vector to recover the message. The final mass is `(1 − trust[0]) × molecular_score + trust[0] × message`, rounded to float32. The trace also includes the original directed edge scores, the one-step matrix, the return correction, the nine channel ranks, the placement margins and the sum of the 112 sigmoid values. Each displayed contact ID is a one-based position in `query_ids`.
+
 ## Implementation and verification
 
 The [validation ledger](release-verification.json) records per-build hashes, timings, regression outcomes, scope and corrected failures. Each trial identifies its actual validation wheel. These are engineering checks with separate inputs and conditions, so their counts do not constitute evidence of predictive accuracy.

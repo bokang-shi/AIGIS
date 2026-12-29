@@ -4,6 +4,7 @@ import json
 import math
 
 from agreement import operational
+from crossing import contrast, detour, incoming, nominates
 from layout import (
     CELADON,
     FOG,
@@ -30,7 +31,7 @@ from layout import (
     table,
     text,
 )
-from observed import FIRSTS, LIBRARY, REVIEWED, SELECTIVE, SINGLE
+from observed import ADMISSIONS, FIRSTS, LIBRARY, REVIEWED, SELECTIVE, SINGLE
 
 EXAMPLE = ROOT / 'examples/research'
 SINGLE_SMILES = json.loads((EXAMPLE / 'single.json').read_bytes())['queries'][0]['smiles']
@@ -313,7 +314,7 @@ def supplied():
         ),
         note(
             'Count the evidence precisely',
-            'The result contains six issued rows and six distinct library voters. The first row has five contributing peers and peer weight 0.85. This trust is the total mass borrowed from the graph, not a claim that any protein has 85% probability of activity.',
+            'The result contains six issued rows and six distinct library voters. The first row has five contributing peers and peer weight 0.85. The graph supplies 85% of the mass. This says nothing about the probability that any protein is active.',
         ),
         label='Practical 4   /   Observed library',
     )
@@ -538,7 +539,7 @@ def web():
         ),
         sub(
             '1. Start a private session',
-            'The operator uses the serve subcommand with the same installation file as the command-line predictor. The staging service listens on IPv4 loopback, using port 8765 by default. Connect through the authorised interface on that host. Keep session credentials out of examples and reports.',
+            'The operator starts `serve` with the CLI installation file. Connect on the same host via the authorised interface. The service listens on IPv4 loopback and defaults to port 8765. Keep session credentials out of reports.',
         ),
         sub(
             '2. Choose a route available in that installation',
@@ -546,7 +547,7 @@ def web():
         ),
         sub(
             '3. Preserve the evidence',
-            'The worker handles one native job at a time and checks its output before offering downloads. Save results before the private session expires. Keep the original request for later verification. For repeatable batch work the command line also records a complete result directory.',
+            'Save the request and all four downloads promptly. The server accepts up to three jobs, runs one at a time and retains at most eight job records. Downloads disappear from memory at shutdown or after 30 minutes. A private reviewed result may also persist outside the browser.',
         ),
         table(
             [32, 68],
@@ -635,14 +636,20 @@ def sheets():
         starts(),
         predict(),
         trace(),
+        nominates(),
         single(),
         supplied(),
         first_neighbour(),
         voted(),
+        donor_bound(),
+        detour(),
+        incoming(),
         trace_change(),
         observed_selective(),
         placement_numbers(),
         operational(),
+        contrast(),
+        peer_admission(),
         broader(),
         schema(),
         web(),
@@ -829,7 +836,88 @@ def placement_numbers():
         ),
         note(
             'A useful consistency check',
-            'For a penalised slot, first add 1.6 times its risk back to its selection score. All seven unprotected slots in this example give D within 0.00000002 of one another. The equal-average installation uses a combined mass, so this inversion does not apply there.',
+            'For a penalised slot, first add 1.6 times its risk back to its selection score. All seven slots agree within 0.00000002. A separate trace measured D = 0.2339869834 and confirmed all three margins. This inversion does not apply to an average of two masses.',
         ),
         label='Practical 5   /   Derived from public outputs',
+    )
+
+
+def peer_admission():
+    return page(
+        9,
+        'Can a missing offer still reach rank two?',
+        'Example-01 had Q15858 in its 112 offers. Example-05 shows the stronger effect of Joint Prediction. Other molecules introduce targets that the recipient did not nominate at all.',
+        'examples/research · outputs/library/ and agreement/library/   /   study/observed.py, check_examples.py',
+        table(
+            [20, 10, 17, 18, 18, 17],
+            ['Model', 'Rank', 'Protein', 'Retrieval', 'Incoming', 'Ranking'],
+            [
+                (model, rank, code, f'{retrieval:.6f}', f'{incoming:.6f}', f'{ranking:.6f}')
+                for model, (_, rows) in ADMISSIONS.items()
+                for rank, code, retrieval, incoming, ranking in rows
+            ],
+            nums=(1, 3, 4, 5),
+            strong=(0, 4),
+            font=11.35,
+            pad=4.9,
+            caption='All six displayed rows have `kernel_offer` false and molecular score zero. The incoming column divides the unrounded ranking score by the recipient’s trust. The output is the Joint Balanced result.',
+        ),
+        mathbox(
+            'If p = 0, then ranking = (1 − trust) × 0 + trust × incoming',
+            'Kernel          0.617223 × 0.104621 ≈ 0.064575     rank 2',
+            'Agreement   0.437503 × 0.094176 ≈ 0.041202     rank 4',
+            title='Why Q9Y5N1 can compete on example-05',
+            caption='The retrieval score of approximately 0.000266 comes from upstream scoring of all 2,117 proteins. A zero placement mass here means the offer was absent, regardless of that nonzero retrieval field.',
+        ),
+        sub(
+            'What changed in the second installation?',
+            'The candidate set is the same. Both the level of trust and the message have changed. Q9Y5N1 and Q9UKP6 still enter the ten. O60760 and Q07343 no longer make the cut.',
+        ),
+        note(
+            'Which ceiling applies?',
+            'For a fixed Independent model, scoring alone cannot recover a protein outside the offers. A Joint library can admit it through another speaker. An analysis of Joint coverage must therefore consider the reachable speakers as well as the receiver.',
+        ),
+        label='Operator comparison   /   Peer admission',
+    )
+
+
+def donor_bound():
+    return page(
+        9,
+        'Find the decisive speaker from the downloads',
+        'Can we identify the main source of the Q15858 vote before seeing any internal weights? Yes. One peer must supply over 95% of the incoming mass on this protein.',
+        'examples/research/outputs/library/predictions.json   /   P20 · joint/two_step20.py   /   study/check_examples.py',
+        table(
+            [14, 22, 64],
+            ['Speaker', 'Mass p', 'How to find it'],
+            [
+                ('02', '0.017064', 'Closest chemical neighbour. Read molecular_score for Q15858.'),
+                ('03', '0.814617', 'The largest molecular mass on Q15858 among the five peers.'),
+                ('04', '0.008834', 'Read the same field in example-04.'),
+                ('05', '0.008293', 'Read the same field in example-05.'),
+                ('06', '< 0.005899', 'Q15858 is missing from its ten. Use the cutoff below.'),
+            ],
+            nums=(1,),
+            font=11.4,
+            pad=4.3,
+            strong=(1,),
+        ),
+        mathbox(
+            'Joint score on 06 ≥ (1 − 0.021369) × p₀₆',
+            'p₀₆ ≤ 0.00577224 / (1 − 0.021369) ≈ 0.0058983',
+            title='Bound the missing mass from the tenth score',
+            caption='A nonnegative peer message can only add to the retained molecular term. A missing target cannot rank above the tenth score on this Balanced list.',
+        ),
+        mathbox(
+            '0.247438 ≤ w × 0.814617 + (1 − w) × 0.017064',
+            'w ≥ (0.247438 − 0.017064) / (0.814617 − 0.017064) ≈ 0.288851',
+            'Fraction from 03 ≥ 0.288851 × 0.814617 / 0.247438 ≈ 0.95096',
+            title='Let w be the effective weight on 03 among all speakers',
+            caption='Every other peer contributes at most 0.017064 per unit weight. Giving all remaining weight to this upper limit yields the smallest possible w. Rounded here after computing on the full output.',
+        ),
+        note(
+            'Why the distinction matters',
+            'A lower bound near 29% on the speaker’s voting weight implies over 95% of this target’s incoming mass. A different target can depend on a different speaker in the very same graph.',
+        ),
+        label='Practical 4   /   A bound from public scores',
     )

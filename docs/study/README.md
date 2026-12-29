@@ -19,11 +19,11 @@ The six responsibilities follow [Architecture v1.0](../architecture.md). The [re
 | What can an extra molecule change? | 42–49 | [Library voting](library.py) |
 | Which scores can affect the order? | 50–59 | [Selective ranking and response](selective.py) |
 | How does the 20,429-protein catalogue work? | 60–72 | [Reviewed coverage](proteome.py) |
-| Can I trace an actual structure through the release? | 73–89 | [Worked examples and operation](delivery.py) |
-| What is fitted, stored and recomputed? | 90–98 | [Training](training.py) |
-| How should I calculate a comparison or uncertainty interval? | 99–114 | [Metrics and validation](measure.py) |
-| How did the current methods emerge? | 115–133 | [Research decisions](research.py) and [Agreement evidence](agreement.py) |
-| Where should I start reading the code? | 134–142 | [Repository map, glossary and discussion questions](appendix.py) |
+| Can I trace an actual structure through the release? | 73–95 | [Worked examples and operation](delivery.py) and [measured traces](crossing.py) |
+| What is fitted, stored and recomputed? | 96–104 | [Training](training.py) |
+| How should I calculate a comparison or uncertainty interval? | 105–120 | [Metrics and validation](measure.py) |
+| How did the current methods emerge? | 121–139 | [Research decisions](research.py) and [Agreement evidence](agreement.py) |
+| Where should I start reading the code? | 140–148 | [Repository map, glossary and discussion questions](appendix.py) |
 
 Both PDFs use vector diagrams and embedded fonts. On a phone, open the file in a PDF reader and zoom a figure without losing detail. The [short reference](quick.py) shares the six-stage diagram and mode table with the full guide.
 
@@ -40,11 +40,12 @@ python -B docs/study/check_publications.py study-build
 
 The checks and builder are independent commands. The tested rendering stack used Python 3.13, ReportLab 5.1.3, Matplotlib 3.10.8, fontTools 4.61.1 and Brotli 1.2.1. The PDF extraction check used pypdf 6.21.4. See [the research release instructions](../research-release.md) for the separate Python 3.11 prediction environment.
 
-- [make.py](make.py) supplies the chapter order. The `--quick` option renders only the short reference. For a temporary proof of selected chapters use `--chapters 3 4 5` and a different output directory. The default document timestamp is the edition date. Dependency and font changes can alter page layout or binary digests.
+- [make.py](make.py) supplies the chapter order. The `--quick` option renders only the short reference. For a temporary proof of selected chapters (`AIGIS_study_chapter_proof.pdf`) use `--chapters 3 4 5` and a different output directory. The default document timestamp is the edition date. Dependency and font changes can alter page layout or binary digests.
 - [layout.py](layout.py) and [render.py](render.py) draw the pages and check available space, glyphs and line widths. For a revised edition, render all pages in a PDF viewer or with Poppler and inspect the figures and page breaks.
-- [check_examples.py](check_examples.py) uses the Python standard library. It compares [the recorded values](observed.py) and the printed operator comparisons with the four [standard results](../../examples/research/outputs/) and three [Agreement results](../../examples/research/agreement/). It checks canonical request digests, result-file hashes, receipt digests and the values rounded for print. It reconstructs three raw placement margins and checks all seven usable Selective spacings for example-01. It also checks selected facts in the [verification ledger](../release-verification.json), [Agreement development table](../../research/phase22/evidence/response_voting/agreement.tsv) and [replay table](../../research/phase22/evidence/response_voting/replay.tsv).
+- [check_examples.py](check_examples.py) uses the Python standard library. It compares [the recorded values](observed.py) and the printed operator comparisons with the four [standard results](../../examples/research/outputs/) and three [Agreement results](../../examples/research/agreement/). It checks canonical request digests, result-file hashes, receipt digests and the values rounded for print. It reconstructs three raw placement margins, checks all seven usable Selective spacings, derives a lower bound on one peer contribution and identifies six instances of admission from outside the molecular offers. It checks the release version, the engine and asset inventories, the Agreement source and weight inventory, and selected facts in the [verification ledger](../release-verification.json), [Agreement development table](../../research/phase22/evidence/response_voting/agreement.tsv) and [replay table](../../research/phase22/evidence/response_voting/replay.tsv).
+- [example_trace.py](example_trace.py) reads the [recorded example trace](../release-walkthrough.json). It reconstructs both six-by-six transition matrices from the directed reports, checks the self-return correction and verifies calibrated, transmitted and final scores against the public requests. This is part of the example check above.
 - [check_structures.py](check_structures.py) recomputes the explanatory five-view similarities, fingerprint positions and first neighbour search on the example library. Run `python -B docs/study/check_structures.py` in the separate release chemistry environment. This optional check calls the repository fingerprint generator and NumPy reference search with six example structures only.
-- [check_publications.py](check_publications.py) reads both finished PDFs. It verifies metadata, page sequence, embedded fonts, working internal navigation and selected sections and accessions. Run it without a folder argument to check the copies in this directory.
+- [check_publications.py](check_publications.py) reads both finished PDFs. It verifies metadata, page sequence, embedded fonts, working internal navigation, the page ranges above and selected sections and accessions. Run it without a folder argument to check the copies in this directory.
 
 For the controller's own independent receipt verification, install the research package and run `python scripts/release_smoke.py` and `python scripts/release_smoke.py --model agreement` as described in [the example documentation](../../examples/research/README.md).
 

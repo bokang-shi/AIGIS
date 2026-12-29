@@ -14,3 +14,7 @@
 !/response_voting/paired.tsv
 !/response_voting/replay.tsv
 !/response_voting/subsets.tsv
+!/operating_modes/folds.tsv
+!/operating_modes/metrics.tsv
+!/operating_modes/paired.tsv
+!/operating_modes/subsets.tsv

@@ -458,7 +458,7 @@ def mixing():
         mathbox('0.50 × 0.90875 + 0.25 × 0.60 + 0.25 × 0.40 = 0.704375'),
         note(
             'Read the sign in context',
-            'A larger margin favours the model’s active interpretation relative to other proteins for that molecule. Zero is the centred reference, not a concentration threshold. A missing value and a numerical zero have different meanings.',
+            'A larger margin favours the model’s active interpretation relative to other proteins for that molecule. Zero marks the centre of the scale. No concentration cutoff applies. A missing value and a numerical zero have different meanings.',
         ),
         label='Stage 5   /   Worked score',
     )

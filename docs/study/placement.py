@@ -43,7 +43,7 @@ def features():
                 ),
                 ('Competition', 18, 'Separate gaps to the strongest rival and to rank ten for each channel.'),
                 (
-                    'Agreement',
+                    'Cross-view',
                     11,
                     'Nine contrasts between models plus two counts of how many of the first six channels place this protein in the first four or first twelve.',
                 ),

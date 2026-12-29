@@ -46,8 +46,8 @@ def paths():
                 ),
                 (
                     '6',
-                    '`established.py`',
-                    'Follow predict, _rank and _select. Identify the ranking before Selective and the final order.',
+                    '`established.py` and `experimental.py`',
+                    'Follow predict, _rank and _select. Where does Agreement change the order before Selective?',
                 ),
                 (
                     '7',
@@ -56,8 +56,8 @@ def paths():
                 ),
                 (
                     '8',
-                    '`staging.py`',
-                    'Jobs and Staging wrap the same prediction boundary for the local browser. Both interfaces use the same predictor.',
+                    '`staging.py` and `session.py`',
+                    'Jobs and Staging adapt the worker to a local browser. In Session, find which parts persist across warm requests.',
                 ),
             ],
             font=11.4,
@@ -507,7 +507,7 @@ def questions():
                 ),
                 (
                     '3   Can a learner recover a missed nomination?',
-                    'Only if a later stage can introduce that identity. An order change within a closed set cannot do it. See 4 and 5.',
+                    'Only if a later stage can add the target. Example-05 receives Q9Y5N1 from peers at rank two, outside its own 112. See 4, 6 and 9.',
                 ),
                 (
                     '4   Does higher MAP guarantee more measured actives?',
