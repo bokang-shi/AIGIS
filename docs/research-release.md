@@ -113,6 +113,8 @@ Four parallel test processes completed 28 requests. All 21 cases with prior cold
 
 Boundary checks included 161 accepted alias rows representing six voters, preserving every Selective rank across internal tiles. A 512-row input with 506 withheld rows retained the six approved rankings. These tests do not measure 512 distinct eligible molecules. Keep the ordinary cold `predict` route for full-featured installations, including reviewed or response-enabled configurations. For recurring reviewed requests on a provisioned PBS worker, the separate [reviewed batch launcher](reviewed-batch.md) keeps that model loaded and supports optional response annotation. It does not change the installed commands.
 
+Use the [CPU option table](cpu-acceleration.md#choose-the-cpu-options) to compare established workers. Add [`--target-index`](target-index.md) to an accelerated batch or warm server for parallel evidence readout within one molecule.
+
 For exact repeats within an accelerated batch or warm server request, the operator may add `--reuse-repeats`. See [chemistry, limits and paired timings](repeat-acceleration.md).
 
 ## Install against existing private storage

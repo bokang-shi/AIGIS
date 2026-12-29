@@ -1,0 +1,260 @@
+{
+ "bank": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "checks": {
+  "groups": 41,
+  "null_coverage": 103,
+  "schedule": 784385,
+  "trials": 99
+ },
+ "development": true,
+ "expected": {
+  "count": "9ae659571d8c2f1b66ba278110a8bbd7ddf5a88e70a603e38da642efb1e47cf2",
+  "ind": "e8eb97626410d0f260f4093804f5c7032a34737f5a2cb4b859f617be0db2ff01",
+  "joint": "9835f78293894ad964e491ae4048f5781ec7a40e43151bde3d6091842f14c7a4",
+  "observed": "32b7831966c56e5a7dad4019a65dbbf5eb644466adb7cc2c6ae6f97ca00e8839"
+ },
+ "historical": {
+  "counts": {
+   "complete": 62871,
+   "direct": 131272,
+   "endpoint": 139420,
+   "exact": 148940,
+   "numeric": 67687,
+   "paper": 134587,
+   "representative": 145228,
+   "source": 150809
+  },
+  "documents": 6235,
+  "dual": "cab585ee49067bb234f1c82e3d1673f3d128de82159b1afb6bca2670b37d7ff1",
+  "fields": {
+   "complete": "fa73cf8b18ad55bcdf114b3331e9f3196ae7a8371f2d9ec7f007fcbf8d50de70",
+   "day": "80809ace0150fe5865b032222a1d1405f81d916478f4da8531ef0eaa7d225958",
+   "direct": "9d39c63d5c439c6439ad2ed32602a3f33adf94468f2256682eb365bde02e9157",
+   "doc": "d20c4905f490f044d3f120dc3367a03189cf7fc552359216272100f40fc7a423",
+   "e": "862b2d07648ad21a20b43b53e4efd1165abaa754bd62d6b4f5683c54c058fdc8",
+   "endpoint": "d62f0b8b18e64197d319f56e5cb1055952352f65632eb041c9d5a44296045655",
+   "entry": "1baa3640fdc693ab96ca325eeb137588c92e6151a8826d331a5ab807dd67b9c6",
+   "exact": "0594e60e9af25177887f674606383d6f20d96d10980f0f4704bd9db840c41c99",
+   "ligand": "a235647ac1be099ada251eeae45a747c3eb5c8a43fcfafdebc8ac960d6f1e69e",
+   "numeric": "0f1419155bf31b300dd414568fcad1974d6ffbbe21653f1c30f86f8a50cf4ad1",
+   "paper": "354e218fef45b4adca765e37a8a3706ac4ef9774ee8ac7cde7b903deeb4d64f3",
+   "px": "fab9aaf42955c62048d7e7064d5e5631e8a0ffacad2dc5605ab0675077fd7e81",
+   "representative": "b27d5da7cfbe3ef4c51d3a11d82de24e9be99a05fa8ea0a649a0394228d350ed",
+   "source": "33e1673af1c3d912e68cd56249a6e640273b2feb845d76b066feb709b18050fe",
+   "year": "52c7922375f2bc1553a9ddd8811121d614b1e95320bb6fd5df10ada89ee8ec77"
+  },
+  "historical": "6e3d935f66afdf20d34230c353de1d8fa3e4f43da9872d975c8db5ba51a74c02",
+  "ligands": 44047,
+  "output": "61cea82d97d17e8a5a219b3680a9f459878d8da25df590bf72bb8712032ef837",
+  "pairs": 4213,
+  "panel": "71e619c24952e42849a40b481492e0f5514e64ab3035f4233ebcb55fe2377bf0",
+  "provenance": "e0c9fb4c34e8f5d9282d40b9e178ef9943b5eb263604c1cdc2ec03474b929910",
+  "range": [
+   1993,
+   2023
+  ],
+  "rows": 150809,
+  "signed": "e87faab2d88c1b4eca7fc1d6cb616ce165332d02e8b36cec5b29cc7003b3dbd3",
+  "source": "e9f7a165a2bfe8c879219640850784add4b0fcc8e33d911f523f8c2efc9a9f39"
+ },
+ "inputs": {
+  "portable/polar.json": "f7d2fced7ccf1c7e63611eed020d56dd2c360b4b46f66d129f0b2ac60560ea3e",
+  "portable/polar_replay.json": "3e5483d78bac5b4187b26998e8b90e76d2ee9de592ef558f98b09f9ef79ea41b",
+  "retrospective/epitopes/local/complete.json": "41aba1158d04fc054e9590749cac6ee2f4e64046af1046e830ec53f3e4ff4c41",
+  "retrospective/epitopes/local/dates/arms/anatomy.json": "805c9db51c7bb84ac254e3bf022738db5ad90990e221969a03ad7ae0f9ff3297",
+  "retrospective/epitopes/local/dates/arms/atom.json": "13b6e899df8bb5cca390f29e31717f4f63a11e9d939edeb90cef877809b041bd",
+  "retrospective/epitopes/local/dates/arms/edges.json": "f45327b0978fb26aaf47fa8c261695b7be129de2add18eadf30706213a61064d",
+  "retrospective/epitopes/local/dates/arms/family.json": "fbcc0865d1898486407e6b813ad6b7f533102ecf05bb6133f7ce17b257ee8f84",
+  "retrospective/epitopes/local/dates/arms/hetero.json": "a7b0b070677b1ae700f7566056ee807d307918f70dcf41d03e908634235288b3",
+  "retrospective/epitopes/local/dates/arms/manifest.json": "a5c27662ea6666013e55f78feff1aa4ef41e0830edcbe35841c5b808e34aa3d9",
+  "retrospective/epitopes/local/dates/arms/paths.json": "ea4e48b47bf938e6b39d8fc1a6ab99177a850ffae579599d68eac42dd1b02cd6",
+  "retrospective/epitopes/local/dates/arms/permutations.json": "14150899e1d90ae0e9204850766224ddcd13593edf3ab106f7116b34787f7a6b",
+  "retrospective/epitopes/local/dates/arms/ring.json": "3515de05aa67bebfe522a1dd79bf990fc5ed9d7b64c9c044e63949f6e8e495ff",
+  "retrospective/epitopes/local/dates/arms/scenario.json": "86f36fbebd4436cea9f7ceb84af8feba398080ceb68362786211812c39d20b89",
+  "retrospective/epitopes/local/dates/arms/scenario_assess.json": "a7e124fafd933fe9fe55c4c32727802743012b69361c496555626aea184f7b0d",
+  "retrospective/epitopes/local/dates/arms/shuffled.json": "64848310dd71777e75826403883c99ce1ea32c17e126d0816ffe78194842934a",
+  "retrospective/epitopes/local/dates/arms/stereo.json": "5d974d204cfe68033da611235148068be5780ba06059d2289fe01c87319d0649",
+  "retrospective/epitopes/local/dates/arms/surface.json": "6eeefe91a8a9af7b3151e4d24ce4df35d8039c6a8e26b9600082f8f889b5e14b",
+  "retrospective/epitopes/local/dates/arms/torsions.json": "52f9edd6f7a51b166111539e56a9506ba2aeb22fc03bc87db5a5603741efc3ff",
+  "retrospective/epitopes/local/dates/trust.json": "28a48f3e4d46d6f2c54b4e671f90f456459c0ccba11a51a8b6dd23871fbf7edf",
+  "retrospective/epitopes/local/disjoint/anatomy.json": "b17d01f9a115a97136e285f9070b44ee56e5b193dcf750144d218951c0efa21b",
+  "retrospective/epitopes/local/disjoint/atom.json": "525a393d97098b4f878aae085937e27a2a23f4cfb7a61a64dda9366d9b4753d4",
+  "retrospective/epitopes/local/disjoint/complete.json": "35d186f6a561b38ef108ebd58e1986970c1d93193184ab181edbf0536e4862fd",
+  "retrospective/epitopes/local/disjoint/edges.json": "1f294882b92a2b5912a6240e069097f7b35f3fc77767fb6b425f475b3335a4fd",
+  "retrospective/epitopes/local/disjoint/hetero.json": "1a4115614772d4e06344a404e36900e53b592c67785a414c799ee31f896c2ad4",
+  "retrospective/epitopes/local/disjoint/offers/analysis.json": "b72a17591e42ee34e729c7ee623d4cd83ddfcc8fec9603160ab6f7e7ab08be33",
+  "retrospective/epitopes/local/disjoint/offers/seal.json": "705f022c537f6b997adfef5d0c5af7576bf943162afe06a849c248c1b5194ccd",
+  "retrospective/epitopes/local/disjoint/ring.json": "86e8b5b03082c6161c5c5edac0a51a50ad2b8c2b7bd587f2d4f24a634bb7db2f",
+  "retrospective/epitopes/local/disjoint/surface.json": "dfd25aee2a14a9b2b4bcf2cc647d05297218d8ec2843ccf7685afbaa0e31fcae",
+  "retrospective/epitopes/local/families/index.json": "2d4a0c43bd485f60c88990fa7818c91e33995b8fd9747b532f008a44268ede8b",
+  "retrospective/epitopes/local/strict/anatomy.json": "2ca8167fa235f3b77910c591b0913a8d34582b08c050b28e73bdcf8fdbe2ce22",
+  "retrospective/epitopes/local/strict/atom.json": "bf28db479b2b315d804b4a991894c49c557577aa183e379cb5d7ab3a609556f9",
+  "retrospective/epitopes/local/strict/complete.json": "bf862ff1578f2c3fd8e6fa517a22e744cf06e68d0c42696cc5327ebc60594e33",
+  "retrospective/epitopes/local/strict/edges.json": "bd87d3164b9abac0db089ca5bcce42f9dededeb96136b1886261318ebc3a6665",
+  "retrospective/epitopes/local/strict/hetero.json": "4d5bbe9545e01f305d5af1ff7794a84a88a0c0f3dd6edfa911df656b0d1156a3",
+  "retrospective/epitopes/local/strict/offers/analysis.json": "e4d1d94308112562ca6133fd46274afb0a9d4cc1fe1c3968a030868d31044925",
+  "retrospective/epitopes/local/strict/offers/seal.json": "8d4651ea55b89c9aa6e7333763e2c5bed9040621e76c61a8627adf857bf1d92c",
+  "retrospective/epitopes/local/strict/ring.json": "9e0e7bb6428f7006a42aa9ec3aa0288f1e0e504118265e52f4390b32cd9ea09e",
+  "retrospective/epitopes/local/strict/surface.json": "8aef8ff952247b6104a4aff28254b9c69a15b1d14f03eb64032ca214f8634b7c",
+  "retrospective/epitopes/panel.json": "71e619c24952e42849a40b481492e0f5514e64ab3035f4233ebcb55fe2377bf0",
+  "retrospective/inspection/expanded_audit.json": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+  "retrospective/menus/frontier.json": "40f1803054279323394bb02258007e6f53f4d5d80810b93f1152527f33486284"
+ },
+ "inventory": {
+  "assay": {
+   "cut": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+   "events": "e903d4ba28a6cd746cbeac7405fe7f9374f34a9a629b3f11712b4303631b9b4a",
+   "guard": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+   "index": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+   "membership": "0ec743973afacc3895e1d63e586d4a81b0665e0a926f4dab40aa4ac7877ba3bd",
+   "previous": "6e3d935f66afdf20d34230c353de1d8fa3e4f43da9872d975c8db5ba51a74c02"
+  },
+  "design": {
+   "address": 60505,
+   "molecule": 150809,
+   "pair": 4213,
+   "polarity": 150809,
+   "probe": 141532,
+   "ptr": 4214,
+   "query": 141532,
+   "requests": 4214,
+   "scaffold": 150809,
+   "stats": 4213,
+   "strict": 150809,
+   "training": 150809
+  },
+  "rdkit": "2024.03.4"
+ },
+ "molecular": {
+  "archive": "71e619c24952e42849a40b481492e0f5514e64ab3035f4233ebcb55fe2377bf0",
+  "held": 21856,
+  "ligands": 66654,
+  "output": "5ccf7317587bb2d36b9752ad1f89ed83905bda4da9fd4ea51ed2659be97a2bc6",
+  "rdkit": "2024.03.4",
+  "reference": "07d4e12ebf5a0bf1e4c807eb4bff859f60771d673e8d56bae59245ed4ed48571",
+  "shared": [
+   1679,
+   10327,
+   17750
+  ],
+  "source": "11ff7423f1bcbec2208fb512b800c20c5e14bdee591ca20e7b870eb3f398729b",
+  "supplement": "04d7cc8561ac1ed71c72d4242a31e09b3aa38a4c94f2c9e09d00fecdf4305740",
+  "valid": 66592
+ },
+ "older_changes": false,
+ "order": {
+  "calendar": "7e7481560508b765141c5a0aaa21c101fdcba4e4390b0875e8fe8a88fd590478",
+  "changed_leaders": 27,
+  "joint": "ebffd7bac623c9f0a38937540618280e958e9ac565b0d226601902b1fa8ef007",
+  "lists": "34845527206269b4b2d7c821b20b15ca1a8f7e900c07fe64e9bba2cdc4b007d4",
+  "methods": [
+   "2023_shuffled_v_past__reorder_020",
+   "legacy__observed",
+   "2023_owner_counts_v_past__reorder_020"
+  ],
+  "primary": "d140d67d46f4042eec5c113c751155cecd85c74993ec89d6e4975736846972de",
+  "proof": {
+   "axis": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+   "fold": "b3466d8e0c1df64ea82800e0027ba74e436c5daf0b4211313c77d07eebf0915b",
+   "ind_count": "4657e3af8fe559af8863975e132a1b54831bc86d3452f5fa32fc5cf49c684991",
+   "q": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273",
+   "target": "a026d6602c35b518baeafb2013f6d9a56962ad2875b1ed1b119816f47db41540"
+  },
+  "source": "1f4501dc3242715640cb8e8de65a21130b38de32b85217415d6bc0afb5dd6319"
+ },
+ "outputs": {
+  "frontier.tsv": {
+   "rows": 4,
+   "sha256": "baf10a28cb939c5889f88cb9fed2589a9c16bf2c62d11bcbd60a5127f96fb53b"
+  },
+  "groups.tsv": {
+   "rows": 35,
+   "sha256": "5fabc664da5ca36b3b6bda01aba8e4f31b0b7938b8c1de133cfa6d52e36e8735"
+  },
+  "historical.tsv": {
+   "rows": 40,
+   "sha256": "bf08acdc710fb42fee15c6fa02899dad1004782c8bc06fc05eb5752ed89d09d8"
+  },
+  "null_runs.tsv": {
+   "rows": 1584,
+   "sha256": "2628cb0718202b528b9816102cb8548981afcfe81f339536c1fef7c8179ce8cf"
+  },
+  "null_summary.tsv": {
+   "rows": 112,
+   "sha256": "3fb5311ecb72faecc82976b040c68e524898c8d41109aa199cc3d96d905c750c"
+  },
+  "replay.tsv": {
+   "rows": 4,
+   "sha256": "fa641e3606dd648c31415d3d43ad14e620bf589b2ac18269a85c3a4b570d76a9"
+  },
+  "screen.tsv": {
+   "rows": 356,
+   "sha256": "ccb93b7ae29e72ab73cb880380e03c4feb5057045b8d28af00dc1d6ec3938305"
+  },
+  "sensitivity.tsv": {
+   "rows": 440,
+   "sha256": "ba3be00a1fe0991a63db6fb1a137e82daeec3eed6e23e8478bbfe0389388cb8c"
+  }
+ },
+ "private_model": {
+  "contrasts": 55307,
+  "generator": "b988aac114b0b15c3ee01c8198f3a3482cce6d0b6d067950540ed88f7114d2d1",
+  "historical": {
+   "cut": "682b26fcf01b1187afea0ade5b05516b8a7e8ce348afae4a406e98e0e0569b28",
+   "events": "e903d4ba28a6cd746cbeac7405fe7f9374f34a9a629b3f11712b4303631b9b4a",
+   "guard": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+   "index": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+   "membership": "0ec743973afacc3895e1d63e586d4a81b0665e0a926f4dab40aa4ac7877ba3bd",
+   "previous": "6e3d935f66afdf20d34230c353de1d8fa3e4f43da9872d975c8db5ba51a74c02"
+  },
+  "labels": "4c6c75a88435a83cf25a494068d05b9f4fccc88965eabd30e9089b24029ceaf7",
+  "library": "cab585ee49067bb234f1c82e3d1673f3d128de82159b1afb6bca2670b37d7ff1",
+  "ligands": 30390,
+  "model": "a8ba1059a60082ad38ddea0c1d455c3fc4d6059727568ba2a243ceb6aefd2a74",
+  "operator": "326a4004fa5614b8331c3982c1cd5f57e20775db815112e93ab9338468c0d9a3",
+  "pairs": 334,
+  "rdkit": "2024.03.4",
+  "roster": "82a3ad181b726bc38423c8f36e6cb283bd9eece6c2de18967b60d0decc51fc4a",
+  "rows": {
+   "axis": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+   "group": "31a8fedc9f4ef974d52c8c3ffd378bb1643d21403eb7a00029b4087e8e22c675",
+   "hetero_count": "54ca6b60062c70edbd2d36e80eb025174ee8ccd15ca472d36a72facbc7898717",
+   "hetero_ptr": "207f14c9e248b7d5e19d98d305798bcdc27b93e1800ca9ece157b9d115d4bb94",
+   "hetero_token": "5b74a74d0708686688719ba780146fcf11b4a72a7a5ecbd981120ea090c87616",
+   "pair": "5492c7c0af8f85ff4d7652e880b4445f9a047d0820370abaf426b4fc1cbee694",
+   "ptr": "612cbcfbf32064c512093d0d9d2007258cefb8288d526efdde1ba741b1d54f09",
+   "ring_count": "8c8a7870605653a88630236fbea1f16ebda92c63615aa2366c7a0c184ee30a47",
+   "ring_ptr": "a80626820eddb528b03e10fb920cb000f297ba8e8183b1b3544cbcf410e34643",
+   "ring_token": "70461626fd809febef569313ce9bf086e3798ab93f374d98a150c5fb4f9dccf2",
+   "rows": "ccebb41a9326cc989343eff3d27e39642ce3ffae7cdc55f6ab1b667d69f4e84f",
+   "sign": "c49de15306d0b3afa6076de9107067ce53654956e880ab0fac11c26ad0bebbc1"
+  },
+  "targets": 2117
+ },
+ "production_changes": false,
+ "protected": 15874,
+ "reserved_open": false,
+ "source": {
+  "extended_offer22.py": "2d0855cce84a66fa5af55290569ca398b03985a9108960d9dda8cc2a646ab233",
+  "extended_pairs22.py": "d6fd2df7b699f3e04c15a07dca448260e677f79e8149ed02f65eafbd64451876",
+  "frontier_lists22.py": "1f4501dc3242715640cb8e8de65a21130b38de32b85217415d6bc0afb5dd6319",
+  "isomer_panels22.py": "f01bef024bce7a08fd5f4cb3a3a230545964cc4b98c065d44435089cc77edfea",
+  "local_environments22.py": "8b77c2137c5ad9dc57b0ccf9b7ccbd9e30ce9c2c39c676808d9bf54a41bd5a50",
+  "portable/polar22.py": "326a4004fa5614b8331c3982c1cd5f57e20775db815112e93ab9338468c0d9a3",
+  "proof22.py": "e0c9fb4c34e8f5d9282d40b9e178ef9943b5eb263604c1cdc2ec03474b929910",
+  "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6",
+  "site_assess22.py": "8affba8a4fa4c32bbcfb6e1ca55697ab2322fa74e3f9297084d29fee048ffa02",
+  "site_confirm22.py": "a84e4d15af6aed889652cd3a4daa9f9d6fdf8fabb235753ab0af2d95c6690c5b",
+  "site_export22.py": "b988aac114b0b15c3ee01c8198f3a3482cce6d0b6d067950540ed88f7114d2d1",
+  "site_family22.py": "11ff7423f1bcbec2208fb512b800c20c5e14bdee591ca20e7b870eb3f398729b",
+  "site_history22.py": "e9f7a165a2bfe8c879219640850784add4b0fcc8e33d911f523f8c2efc9a9f39",
+  "site_null22.py": "824a032df61f4553072f10ca4c2c493cada2599e6fb20251e4bc454162e1526a",
+  "site_null_read22.py": "199fcdf07965a1b91132535b9a1efdf1c8c197f0ff72c69eddba5a19c0fe1f61",
+  "site_operator22.py": "75cbf44b0dfde34c0dd4b2414b9d2c09ddc48fa9ec455c21a8d3cfa003e06e5b",
+  "site_post22.py": "f6958a140dc730401533d20a0b39fd3f3001eb7e16634020df0f7ddbf1fe6f0c",
+  "site_prob22.py": "80156a7cddfbfc6e7811deb37f4ebaa040c9ef0f6e6d8febca77ac97d7e55454",
+  "site_sensitivity22.py": "21aa62949d6306162f8217745aa9b652d4bdd8e563de898816b99db2a8b75f2d"
+ },
+ "study": "9080b7672aa9d062be4ff7cdd143294ef86d33ab1960a576e7cd594442058d13",
+ "version": 10
+}

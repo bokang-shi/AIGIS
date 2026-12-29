@@ -21,7 +21,7 @@ from research.phase20.interface import encode, write_new
 
 from . import __version__
 from .contracts import read_request, verify
-from .installation import Installation, accelerated_backend, check_sources, file_sha, repetition_backend
+from .installation import Installation, accelerated_backend, check_sources, file_sha, index_backend, repetition_backend
 
 
 def supported(installation: Installation):
@@ -41,12 +41,14 @@ def _stop(proc):
 
 
 @contextmanager
-def _child(installation, work, quiet, accelerated=False, reuse_repeats=False):
+def _child(installation, work, quiet, accelerated=False, reuse_repeats=False, target_index=False):
     check_sources()
     installation.save(work / "operator.json")
     cmd = [sys.executable, "-B", "-m", "aigis.release.session"]
     if accelerated:
         cmd.append("--accelerated")
+    if target_index:
+        cmd.append("--target-index")
     if reuse_repeats:
         cmd.append("--reuse-repeats")
     with subprocess.Popen(cmd, env=installation.worker_env(work), cwd=work,
@@ -68,14 +70,20 @@ def _child(installation, work, quiet, accelerated=False, reuse_repeats=False):
 
 class Session:
     """Lazy, serial, bounded-lifetime model process. A failure discards the entire worker."""
-    def __init__(self, installation: Installation, *, quiet=False, timeout=None, accelerated=False, reuse_repeats=False):
+    def __init__(self, installation: Installation, *, quiet=False, timeout=None, accelerated=False,
+                 reuse_repeats=False, target_index=False):
         supported(installation)
         if type(accelerated) is not bool:
             raise ValueError("Choose a Boolean acceleration setting.")
+        if type(target_index) is not bool or (target_index and not accelerated):
+            raise ValueError("A target index requires --accelerated.")
         if type(reuse_repeats) is not bool or (reuse_repeats and not accelerated):
             raise ValueError("Repeated-row reuse requires --accelerated.")
         if accelerated:
             accelerated_backend().supported()
+        if target_index:
+            index_backend()
+        self.target_index = target_index
         if reuse_repeats:
             repetition_backend()
         self.reuse_repeats = reuse_repeats
@@ -91,7 +99,8 @@ class Session:
     def _process(self):
         with tempfile.TemporaryDirectory(prefix="aigis-warm-") as directory:
             work = Path(directory).resolve()
-            with _child(self.installation, work, self.quiet, self.accelerated, self.reuse_repeats) as proc:
+            with _child(self.installation, work, self.quiet, self.accelerated,
+                        self.reuse_repeats, self.target_index) as proc:
                 yield proc, work
 
     def predict(self, source: Path, output: Path):
@@ -140,13 +149,15 @@ class Session:
         self.close()
 
 
-def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=False, reuse_repeats=False):
+def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=False,
+          reuse_repeats=False, target_index=False):
     """Reuse one CPU installation. Each request retains its own graph and overlap checks."""
     if not requests:
         raise ValueError("A batch requires at least one request.")
     installation = Installation.read(settings)
     checks = []
-    with Session(installation, accelerated=accelerated, reuse_repeats=reuse_repeats) as session:
+    with Session(installation, accelerated=accelerated, reuse_repeats=reuse_repeats,
+                 target_index=target_index) as session:
         output.mkdir(exist_ok=False, mode=0o700)
         for i, source in enumerate(requests, 1):
             dest = output / f"{i:04d}"
@@ -160,6 +171,8 @@ def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=Fal
     record = dict(release=__version__, schema="aigis-batch-v1", requests=checks)
     if accelerated:
         record["backend"] = "accelerated"
+    if target_index:
+        record["target_index"] = True
     if reuse_repeats:
         record["reuse_repeats"] = True
     write_new(output / "batch.json", encode(record))
@@ -176,12 +189,15 @@ def _worker():
     operator = Installation.read(Path("operator.json"))
     supported(operator)
     models = Models(operator)
-    reuse = sys.argv[1:] == ["--accelerated", "--reuse-repeats"]
-    grouping = repetition_backend() if reuse else None
-    if reuse or sys.argv[1:] == ["--accelerated"]:
-        accelerated_backend().enable(models)
-    elif sys.argv[1:]:
+    options = set(sys.argv[1:])
+    if (not options <= {"--accelerated", "--target-index", "--reuse-repeats"}
+            or len(options) != len(sys.argv) - 1 or (options and "--accelerated" not in options)):
         raise ValueError("Unsupported warm worker option.")
+    if "--accelerated" in options:
+        accelerated_backend().enable(models)
+    if "--target-index" in options:
+        index_backend().enable(models)
+    grouping = repetition_backend() if "--reuse-repeats" in options else None
     for row in sys.stdin.buffer:
         if not re.fullmatch(rb"request-[a-zA-Z0-9_-]+\n", row):
             raise RuntimeError("Invalid private worker message.")

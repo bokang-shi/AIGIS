@@ -1,0 +1,71 @@
+{
+  "cohort": 18323,
+  "issued": "f79faad1b85de8b3832e3f8db8360860ce125de276aa09e47b3bad5f6730876c",
+  "layouts": 5,
+  "molecular": 11,
+  "plan": "687a71da169d266cafcbcbf8752c34523c28ec30dce9888a09a17f9d89cfa5f7",
+  "positive": 14631,
+  "raw_receipt_sha256": "52ed14741f88f31e9054f99da0efbbbdfef8d470a08795a4949130166ae00f5e",
+  "sealed": {
+    "control": "direct__chem__direct",
+    "labels": false,
+    "plan": "687a71da169d266cafcbcbf8752c34523c28ec30dce9888a09a17f9d89cfa5f7",
+    "primary": "full__protein__full",
+    "receipts": {
+      "hash512_0": "b79bba03dc15e0d0b5febfda78a8fbcd9259da258c8dffa962722e205bc1a882",
+      "hash512_1": "4177bf0eacaf0320d4782113e4a10972cca8d227aff154fc5a925fab6c9a9d5a",
+      "hash512_2": "6f091812bbe461cf0dc6ff8f2dedb2a5b16254955b13a3e53a8e4818334429ba",
+      "hash512_3": "4ff3955ba3c6aa9060de2a6ee28d556fdb4ecbef5f0136465b6ab0b774906e40",
+      "hash96_0": "c9e67ffd531616efeefc0d992c937c3b2684f960dcabd9ac469263490b64a34f",
+      "hash96_1": "24f073affa396521a4026261bc456e6baf1d4a507fa468098c63b8c5477e7015",
+      "hash96_2": "73ddffd14eb8ca68260920374d9ec2d7306d0c20e40b20dd73242ca610b26d36",
+      "hash96_3": "a1863a991f702354d0fba96698355cdc01484e914f42bd209142e3f603e7d4ca",
+      "near96_0": "92b51fc9f88cce724bf0fa63d77dd6e62bd9b316f22b7ec940cfa75c8495a9d3",
+      "near96_1": "bbaff15026fe6ab0929e45bb1ff39a467e755f91b3a3850d69ec1e3d3af7252a",
+      "near96_2": "6c0f38b97b887bf1a749c195fc5cec68a39c0da7372c6061f0e867203f9046ef",
+      "near96_3": "94e9afec7551ddf48bafa036ebb624de97cc7defa63b1c058a66cd0b1ee6441e",
+      "official_0": "13b3c0f3815cc9ab6323324b2742212f0190e65bf8d0da5ebab77894fdc26faf",
+      "official_1": "897b202e65d3280f36f2c446650c1350f936b2faad9bea8fc72d172c3489d90c",
+      "official_2": "2425166670d51b08e1ca03163fe8a6895789fc2840a01262d41f8e065877ceca",
+      "official_3": "b2e4e05f833371da93b224212decd55382a193978135c343575d3731a8896b6d",
+      "spread96_0": "ebc9e2d21db21ed080d3862a5cf2975b37605967394886548aa2c8e02baa2956",
+      "spread96_1": "af2c2021fecbf98dcf92cf266a4efcc6b0fbef99746db25614f821f489bab048",
+      "spread96_2": "2ee215aeec2bab0b76fe534df15c3c7967deaed7a8297a96a28bc9cb415b0552",
+      "spread96_3": "56f2020d3e505ae3c66e37896103370eed19fd6bce2d81a15dae8e5cda4bf1ec"
+    },
+    "worker": "f83a3603385290cb4dca0fa2059383a153f4a00cb5fbf7bcd7d74c93120a471d"
+  },
+  "tables": {
+    "allocation.tsv": {
+      "export": "0a29b7ede7ac7ac95eae5404413fce7778d5bc97417fbfe31dd316ffe6166aa2",
+      "original": "0a29b7ede7ac7ac95eae5404413fce7778d5bc97417fbfe31dd316ffe6166aa2",
+      "rows": 20
+    },
+    "components.tsv": {
+      "export": "b8491285d0201624e8017cf43f032830a3407739a8c159069cc7e26ab41b7e57",
+      "original": "b8491285d0201624e8017cf43f032830a3407739a8c159069cc7e26ab41b7e57",
+      "rows": 480
+    },
+    "paired.tsv": {
+      "export": "2e7b78ef39eec6e9543f9f7e177d40b7d8246e5c9f0161dc2918c20273a60a37",
+      "original": "2e7b78ef39eec6e9543f9f7e177d40b7d8246e5c9f0161dc2918c20273a60a37",
+      "rows": 4200
+    },
+    "roles.tsv": {
+      "export": "4f72009a8f3c03ee0f160dca871d3589e0c92a0caca2c1b0e931269fc74d3216",
+      "original": "4f72009a8f3c03ee0f160dca871d3589e0c92a0caca2c1b0e931269fc74d3216",
+      "rows": 9600
+    },
+    "subgroups.tsv": {
+      "export": "cf45b3d15648640a8b217d52dfca2464a6fc0f75a3c31ed752caded231985897",
+      "original": "cf45b3d15648640a8b217d52dfca2464a6fc0f75a3c31ed752caded231985897",
+      "rows": 2100
+    },
+    "summary.tsv": {
+      "export": "a6983ad4f72828357257ab4df6dce814f47a6645f2a587add8e55ad26db489cc",
+      "original": "a6983ad4f72828357257ab4df6dce814f47a6645f2a587add8e55ad26db489cc",
+      "rows": 1095
+    }
+  },
+  "worker": "f83a3603385290cb4dca0fa2059383a153f4a00cb5fbf7bcd7d74c93120a471d"
+}

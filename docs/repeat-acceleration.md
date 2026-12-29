@@ -2,6 +2,8 @@
 
 A library can legitimately contain several rows for the same chemical structure. Each row still needs a result under its own identifier. On an installed [accelerated CPU worker](cpu-acceleration.md), the operator may add `--reuse-repeats` to compute identical molecular evidence once inside that request. The default remains off. This option does not retain an input or prediction for the next request.
 
+The [optional target index](target-index.md) can be combined with this choice. The measurements on this page use the original accelerated reader.
+
 ## Try it on a private installation
 
 Use Linux and an authorised established CPU-only installation with the kernel, Agreement or average. The [accelerator requirements](cpu-acceleration.md#decide-whether-to-enable-it) apply. The reviewed worker, response installation, ordinary cold command and historical H keep their respective interfaces.

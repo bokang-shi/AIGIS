@@ -2,7 +2,19 @@
 
 For repeated established predictions on an authorised Linux machine, use `--accelerated` with `batch` or `serve --warm`. Existing commands keep the original backend. Predictions continue to use the selected model, the same measured-history guard and the same strategy. Each request builds its own Joint graph. No submitted molecule, identity decision, score or graph is cached between requests.
 
-For libraries with exact repeats, [within-request reuse](repeat-acceleration.md) is an additional opt-in. The earlier measurements below use the accelerator alone.
+## Choose the CPU options
+
+The extra switches below apply only to an established, response-disabled kernel, Agreement or average installation. The `batch` command is already warm. The private browser needs `serve --warm` for the same choices. All of the speed options are off by default.
+
+| Workload | Flags to add to `batch` or `serve --warm` | Operational tradeoff |
+|---|---|---|
+| Establish a reference | None | Keep the ordinary warm implementation. For a single isolated job use `predict`. |
+| Repeated calls with sufficient RAM | `--accelerated` | Retain the 2.24 GiB fitted arrays. Share the chemistry scan and use exact integer products. |
+| A stream of single molecules or distinct libraries | `--accelerated --target-index` | Add a [31.65 MiB historical index](target-index.md) to assign work across targets within one query. |
+| Many repeated structures in a request | `--accelerated --reuse-repeats` | Reuse [identical molecular calculations](repeat-acceleration.md) within that request. This can add overhead on unique inputs. |
+| Repeated structures and sufficient index space | `--accelerated --target-index --reuse-repeats` | Index the reference evidence and apply the exact within-request rule. Each input row retains its identity and status. |
+
+Use `check --accelerated` for the common compiler and arithmetic preflight. Each additional option is selected on a batch or warm server. The indexed worker checks the real support bank on first use. The earlier measurements below use the accelerator alone.
 
 ## Decide whether to enable it
 

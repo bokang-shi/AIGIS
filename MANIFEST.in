@@ -41,4 +41,4 @@ include scripts/_reviewed_acceleration.cpp
 include docs/historical-atom-order.json
 include docs/historical-throughput.json
 include docs/historical-library.json
-include docs/repeat-acceleration.json
+include docs/repeat-acceleration.json docs/target-index.json
