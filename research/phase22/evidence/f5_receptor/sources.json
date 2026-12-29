@@ -1,0 +1,26 @@
+{
+  "benchmark": "R08446",
+  "connectivity": 2882,
+  "hash_rule": "UTF-8 bytes after LF newline normalization, SHA-256.",
+  "panel": "BioSNAP ConPLex held-protein development",
+  "policy": "Matched total of 1629 calls from the observed Komet validation-MCC workload.",
+  "proteins": 436,
+  "reports": 2578,
+  "rounds": 180,
+  "sampled": 2762,
+  "sources": {
+    "budget_witness/points.tsv": "f4644d6d422eabafdd59ee13993998990e284fa746e4440dd78897143df180a5",
+    "conditional_witness/rates.tsv": "8fa269f0eead46b93d176d7f69cfef2bcb04b863c5c2f1eed80fa41915981431",
+    "contrasts/paired.tsv": "68a092efa50171158914cf7b72ae481d31f5d012fa58d489dd620addd0f2ca81",
+    "ledger/primary.tsv": "0d5c4c9d3ac75af9f01d4a3ddd2ae547de9210eece61da80d40a106bf86089b6"
+  },
+  "split": [
+    19375,
+    2768,
+    5340
+  ],
+  "starts": 3,
+  "table_sha256": "ba54f7f9d9680aefdaed239235f9ca8e7a621c33788adf91eb8a191ef4130b6e",
+  "threshold_free": true,
+  "uncertainty": "Paired influence, summed ligand connectivity and protein variance terms."
+}

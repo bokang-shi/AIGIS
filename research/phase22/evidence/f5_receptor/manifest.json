@@ -1,0 +1,17 @@
+{
+  "archival_note": "The public extractor puts the complete code column last to preserve all empty cells without trailing whitespace. The vector file uses LF and strips trailing spaces. Field values and the PDF agree with the original.",
+  "edition": "F5 receptor intervention",
+  "files": {
+    "F5_protein_evidence.pdf": "69a442979e5e0f8c33ce60ba9ee252f384d4dbd16b402a7703b860003c0162da",
+    "F5_protein_evidence.svg": "920f3bb09dcb39f19dafb07c992696d92053de6b13a52837fb685ae08a6a99e3",
+    "README.md": "e4d6838ed6c41e188ebdd68dc9644602df372023be189d06f3da8ff30856f0d1",
+    "draw_protein_evidence.py": "7a6b991dbce6156e54ece433bc86e54620ffb784bb719308eb8e3a2191fad829",
+    "extract.py": "5f0474e34ed30945bbc09cafaee317751eb5ffd2c7cd33e554cf98801f725d8f",
+    "plot_data.tsv": "ba54f7f9d9680aefdaed239235f9ca8e7a621c33788adf91eb8a191ef4130b6e",
+    "sources.json": "93efb8d8d31b4bfa252773cb54a7f97b9d1f429fd4b8c3d1e30f3bc253f92ba1"
+  },
+  "format": "183 x 122 mm vector PDF and SVG",
+  "original_svg": "4e45f39d5ec2aaaf9fe94b5d89c5352a36693d4f26e9aee7a8588ea3e4b52e95",
+  "private_source_manifest": "ac7fcc7084b430f6cbcec41f4350c7057d1bbb635fa01b79342116440c0013ad",
+  "tables": "The previous four-panel F5 figure and its own manifest remain unchanged."
+}
