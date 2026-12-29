@@ -244,6 +244,26 @@ Counts again use the 13 first occurrences. The expert column uses the earlier Ph
 
 The result locates a sensitive point in the handoff. The historical `prior` field carries enough variation to change two leading choices by itself. Swapping the stored embeddings at this boundary leaves their earlier effects baked into the candidate fields, so their zero count cannot rule out upstream embedding effects. Neither device can be declared more accurate from this check.
 
+### A 160-query cross-platform reconstruction
+
+The [paired record](historical-backend-block.json) compares the same raw structures from role 3, block 13. The two encoders ran separately on Linux with an NVIDIA L40S and eight CPU threads, and on Windows with an RTX 5080 Laptop GPU and three CPU threads. Both used the same assets, encoder code, NumPy 2.4.6, PyTorch 2.9.1+cu128 and CUDA 12.8. Two 12-thread CPU processes then used the same H scoring engine and role-specific histories. Their input readers differed to authenticate each backend. The operating system, hardware, thread count and stage execution can all matter, so this comparison cannot attribute drift to a single cause.
+
+The fingerprint bytes, text embeddings and nearest distances to all four donor banks matched. The largest absolute difference in a molecular graph value was 2.3842 × 10⁻⁷. E nominated 14,177 shared query–target pairs, 61 more on Linux and 54 more on Windows. Its unordered proposal set differed on 46 queries. Subsequent scores could differ even where those sets agreed.
+
+| Stage | Rows compared | Changed orders | Changed sets | Different first entries |
+|---|---:|---:|---:|---:|
+| E general order at ten | 160 | 15 | 4 | 0 |
+| E broad order at ten | 160 | 90 | 32 | 3 |
+| H candidate array, up to 72 entries | 160 | 147 | 96 | 0 |
+| H initial order at ten | 160 | 89 | 42 | 4 |
+| H after admission at ten | 160 | 89 | 44 | 4 |
+| H initial where E sets agreed | 114 | 53 | 24 | 2 |
+| H initial where E sets differed | 46 | 36 | 18 | 2 |
+| H after admission where E sets agreed | 114 | 53 | 26 | 2 |
+| H after admission where E sets differed | 46 | 36 | 18 | 2 |
+
+The first entry in a candidate array is a storage position. Interpret the first ranked target only after scoring. An order change counts a query once when any slot changes, including a change in membership. All values above measure reproducibility without outcomes. Keep one encoder environment for a full role or library, record the prefix checksums, and reuse those exact prefixes when testing a downstream change.
+
 ### Does another run on Linux agree?
 
 The [repeat check](historical-portability.json) used the same 14 unlabelled inputs on an NVIDIA L40S with a three-thread encoding configuration and seed 181. All 27 prefix arrays matched the earlier six-thread Linux run byte for byte, covering 76,695 stored elements. A second call used the sixth, third and first inputs in that order with seed 5531. After local query indices were restored, all 16,515 elements and the 14 source arrays agreed exactly with the corresponding values in the earlier call.
