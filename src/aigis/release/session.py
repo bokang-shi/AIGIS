@@ -21,7 +21,7 @@ from research.phase20.interface import encode, write_new
 
 from . import __version__
 from .contracts import read_request, verify
-from .installation import Installation, accelerated_backend, check_sources, file_sha
+from .installation import Installation, accelerated_backend, check_sources, file_sha, repetition_backend
 
 
 def supported(installation: Installation):
@@ -41,12 +41,14 @@ def _stop(proc):
 
 
 @contextmanager
-def _child(installation, work, quiet, accelerated=False):
+def _child(installation, work, quiet, accelerated=False, reuse_repeats=False):
     check_sources()
     installation.save(work / "operator.json")
     cmd = [sys.executable, "-B", "-m", "aigis.release.session"]
     if accelerated:
         cmd.append("--accelerated")
+    if reuse_repeats:
+        cmd.append("--reuse-repeats")
     with subprocess.Popen(cmd, env=installation.worker_env(work), cwd=work,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL if quiet else None, start_new_session=True) as proc:
@@ -66,12 +68,17 @@ def _child(installation, work, quiet, accelerated=False):
 
 class Session:
     """Lazy, serial, bounded-lifetime model process. A failure discards the entire worker."""
-    def __init__(self, installation: Installation, *, quiet=False, timeout=None, accelerated=False):
+    def __init__(self, installation: Installation, *, quiet=False, timeout=None, accelerated=False, reuse_repeats=False):
         supported(installation)
         if type(accelerated) is not bool:
             raise ValueError("Choose a Boolean acceleration setting.")
+        if type(reuse_repeats) is not bool or (reuse_repeats and not accelerated):
+            raise ValueError("Repeated-row reuse requires --accelerated.")
         if accelerated:
             accelerated_backend().supported()
+        if reuse_repeats:
+            repetition_backend()
+        self.reuse_repeats = reuse_repeats
         self.accelerated = accelerated
         self.installation = installation
         self.quiet = quiet
@@ -84,7 +91,7 @@ class Session:
     def _process(self):
         with tempfile.TemporaryDirectory(prefix="aigis-warm-") as directory:
             work = Path(directory).resolve()
-            with _child(self.installation, work, self.quiet, self.accelerated) as proc:
+            with _child(self.installation, work, self.quiet, self.accelerated, self.reuse_repeats) as proc:
                 yield proc, work
 
     def predict(self, source: Path, output: Path):
@@ -133,13 +140,13 @@ class Session:
         self.close()
 
 
-def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=False):
+def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=False, reuse_repeats=False):
     """Reuse one CPU installation. Each request retains its own graph and overlap checks."""
     if not requests:
         raise ValueError("A batch requires at least one request.")
     installation = Installation.read(settings)
     checks = []
-    with Session(installation, accelerated=accelerated) as session:
+    with Session(installation, accelerated=accelerated, reuse_repeats=reuse_repeats) as session:
         output.mkdir(exist_ok=False, mode=0o700)
         for i, source in enumerate(requests, 1):
             dest = output / f"{i:04d}"
@@ -153,6 +160,8 @@ def batch(requests: list[Path], output: Path, settings: Path, *, accelerated=Fal
     record = dict(release=__version__, schema="aigis-batch-v1", requests=checks)
     if accelerated:
         record["backend"] = "accelerated"
+    if reuse_repeats:
+        record["reuse_repeats"] = True
     write_new(output / "batch.json", encode(record))
     return record
 
@@ -167,7 +176,9 @@ def _worker():
     operator = Installation.read(Path("operator.json"))
     supported(operator)
     models = Models(operator)
-    if sys.argv[1:] == ["--accelerated"]:
+    reuse = sys.argv[1:] == ["--accelerated", "--reuse-repeats"]
+    grouping = repetition_backend() if reuse else None
+    if reuse or sys.argv[1:] == ["--accelerated"]:
         accelerated_backend().enable(models)
     elif sys.argv[1:]:
         raise ValueError("Unsupported warm worker option.")
@@ -180,8 +191,9 @@ def _worker():
         path = Path(os.fsdecode((tmp / "output").read_bytes()))
         if not path.is_absolute():
             raise ValueError("Use an absolute private output path.")
-        deliver(predict(req, operator, models=models), req, path)
-        del req, tmp, path
+        view = grouping.prepare(models, req) if grouping is not None else models
+        deliver(predict(req, operator, models=view), req, path)
+        del req, tmp, path, view
         os.write(channel, b"+")
 
 

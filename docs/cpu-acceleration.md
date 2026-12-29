@@ -2,6 +2,8 @@
 
 For repeated established predictions on an authorised Linux machine, use `--accelerated` with `batch` or `serve --warm`. Existing commands keep the original backend. Predictions continue to use the selected model, the same measured-history guard and the same strategy. Each request builds its own Joint graph. No submitted molecule, identity decision, score or graph is cached between requests.
 
+For libraries with exact repeats, [within-request reuse](repeat-acceleration.md) is an additional opt-in. The earlier measurements below use the accelerator alone.
+
 ## Decide whether to enable it
 
 The CPU worker needs Linux x86-64 with AVX2 and POPCNT on every visible processor, readable `/proc/cpuinfo`, g++ with C++17 and OpenMP, an executable temporary filesystem and the [research environment](research-release.md#dependency-profiles). The faster path keeps **2,399,780,100 bytes** (2.24 GiB) of verified model arrays in memory, plus small derived counts and offsets. Additional working memory depends on request size. The two paired timing processes peaked at 4.99 and 5.02 GiB each. These observations include checks and both implementations in the same process.
