@@ -3,6 +3,8 @@
 **AIGIS research release 1.0.0rc1 · Development evidence**
 Use the study names below to find the matched comparisons. The main unit of inference is rarely an isolated interaction. Results on repeated allocations, reference subsets or libraries often share the same underlying molecules. The independent evaluation reserve is closed.
 
+Start with the [complete original-roster comparison](../evidence/trajectory/README.md), including the main ablation and sensitivity variants.
+
 ## Primary questions
 
 | Claim supported by the experiment | Matched evidence | Scope and counterevidence |
@@ -10,7 +12,7 @@ Use the study names below to find the matched comparisons. The main unit of infe
 | Molecular neighbours can improve retrieval for a new annual library. | [Debut in 2023](../evidence/ranking_year/README.md). With fitting through 2022, MAP@10 increased from .589119 to .603265 on 25,379 positives. The paper-clustered interval for the difference was [.004993, .023299]. | Among 23,227 positives with new frameworks the change was +.014580 [.004676, .024484]. Library composition matters. The [24 additional layouts](../evidence/joint/repeated/README.md) document sensitivity on the separate later development bank. |
 | A protein's functional identity conveys information beyond molecular history, assay support and family membership. | [Refitted omission](../evidence/biology/README.md) and [520 matched fits](../evidence/biology/blocks/README.md). Within-family and support reassignments lost .010944 and .017566 MAP@10 in Independent and Joint Prediction, respectively, for the functional mixture. | The matched molecular control preserves historical receptor-specific assay information. This is a test of added protein evidence. Functional assignment also returned more measured weak interactions at ten. |
 | Receptor support changes the value of a held-protein classifier. | [Same training records as Komet](../evidence/f5_receptor/komet/matched/README.md). The 18-forecast specificity mean gained .05412 AUROC and .04114 AP. It recovered 1,830 of 2,578 reports in 1,942 calls. The matched Komet mean recovered 1,746 in 1,974. | Sampled non-reports do not establish inactivity. Compare [one-assignment costs](../evidence/f5_receptor/komet/matched/transfer/) and [threshold sensitivity](../evidence/f5_receptor/komet/matched/intervals/uncertainty.tsv). Re-estimating operating points widens uncertainty. The historical Komet and matched Komet rows answer distinct questions. |
-| Ranking candidates already under consideration can improve a fixed benchmark. | [Admission study](../evidence/ranking_admission/RELEASE.md) and [polar-chemistry contrast](../evidence/ranking_polar/RELEASE.md). Historical count and survey variants reached .778496 Independent and .823596 Joint MAP@10 on the original roster. | This retrospective study uses the [historical assay extension](../evidence/ranking_history/RELEASE.md). The local polarity effect is concentrated in a galectin group. Reassignment within assay strata can recover it. Report the result before that contrast as well. |
+| Ranking candidates already under consideration can improve a fixed benchmark. | [Admission study](../evidence/ranking_admission/RELEASE.md) and [polar-chemistry contrast](../evidence/ranking_polar/RELEASE.md). Historical count and survey variants reached .778496 Independent and .823596 Joint MAP@10. [Ordering ranks 2–10](../studies/ranking/study_v12/README.md) brought them to .779525 and .824526, with increased weak exposure at three. | This retrospective study uses the [historical assay extension](../evidence/ranking_history/RELEASE.md). The local polarity effect is concentrated in a galectin group. Reassignment within assay strata can recover it. Report the result before that contrast as well. |
 | A historical response signal can reduce weak returns at fixed list depth. | [Installed mode comparison](../evidence/operating_modes/README.md). In the established Joint comparison, Agreement Selective reduced 7,014 weak returns to 6,734 and retained 14,735 of the Balanced count of 14,748 active returns. The leaders stayed fixed. | Counts describe measured returns across 18,323 inputs. This endpoint depends on ascertainment. The same trade-off needs a separate study on reviewed coverage. |
 
 ## Secondary questions
@@ -36,6 +38,7 @@ Use the study names below to find the matched comparisons. The main unit of infe
 Run these checks from the repository root with Python 3.11 or later and the packages used by the corresponding scripts.
 
 ```sh
+python research/phase22/manuscript/trajectory22.py
 python research/phase22/manuscript/register22.py
 python research/phase22/manuscript/response22.py
 python research/phase22/studies/biology/check.py

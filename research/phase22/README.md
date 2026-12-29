@@ -1,6 +1,6 @@
 # AIGIS Phase XXII · research evidence
 
-[Use the release](../../docs/research-release.md) · [Study the architecture](../../docs/study/README.md) · [Scientific claims and evidence](manuscript/README.md) · [Historical competitor follow-up](evidence/register/README.md)
+[Use the release](../../docs/research-release.md) · [Study the architecture](../../docs/study/README.md) · [Original score history](evidence/trajectory/README.md) · [Scientific claims and evidence](manuscript/README.md) · [Historical competitor follow-up](evidence/register/README.md)
 
 The 1.0.0rc1 software and this development programme share the six-stage Architecture v1.0. The installed command accepts raw molecules. The studies here also include retrospective comparisons, specialists with different training resources and experiments that require an existing development archive. Experimental tables do not determine the installed defaults.
 
@@ -10,7 +10,7 @@ The 1.0.0rc1 software and this development programme share the six-stage Archite
 |---|---|---|
 | What can I run from a new molecular structure? | [Configuration and commands](../../docs/research-release.md) · [What was verified](../../docs/native-readiness.md) | Guarded kernel and Agreement on established coverage, separate reviewed build and optional response service |
 | How does Selective change the output? | [Matched operating modes](evidence/operating_modes/README.md) | Compare the same 18,323 later inputs. Count both retrieved actives and measured weak interactions. |
-| How high did original-benchmark retrieval go? | [Membership](evidence/ranking_admission/RELEASE.md) · [Historical assay information](evidence/ranking_history/RELEASE.md) · [Polar chemistry](evidence/ranking_polar/RELEASE.md) | Original 21,856, of which 18,164 enter MAP. Distinguish historical training extensions and the fixed earlier outputs. |
+| How high did original-benchmark retrieval go? | [Ordering](studies/ranking/study_v12/README.md) · [Membership](evidence/ranking_admission/RELEASE.md) · [Historical assay information](evidence/ranking_history/RELEASE.md) · [Polar chemistry](evidence/ranking_polar/RELEASE.md) | Original 21,856, of which 18,164 enter MAP. Distinguish historical training extensions and the fixed earlier outputs. |
 | Does Joint Prediction help a new library? | [Library composition](evidence/joint/README.md) · [2023 debut molecules](evidence/ranking_year/README.md) | Hold the source and model pair fixed. Identify the library available at prediction time. |
 | Does biology improve retrieval beyond chemistry? | [Matched omission](evidence/biology/README.md) · [Blocked controls](evidence/biology/blocks/README.md) · [Three neighbourhoods](evidence/ranking_graphs/RELEASE.md) | Compare full candidate competition with the same molecular history, refits and controls. |
 | Can a new receptor win a place? | [Discovery and admission](evidence/discovery/ADMISSION.md) · [Receptor support](evidence/f5_receptor/README.md) | Separate restricted discovery, competition with established targets and held-protein classification. |

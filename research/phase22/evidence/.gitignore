@@ -721,3 +721,10 @@
 !/f5_receptor/komet/assisted/public/positive_coverage.tsv
 !/f5_receptor/komet/assisted/public/selective_coverage.tsv
 !/f5_receptor/komet/assisted/public/summary.tsv
+!/ranking_context/forecasts.tsv
+!/ranking_context/learners.tsv
+!/ranking_context/orders.tsv
+!/ranking_context/priors.tsv
+!/ranking_context/proposals.tsv
+!/ranking_context/slices.tsv
+!/trajectory/original.tsv
