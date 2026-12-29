@@ -1,0 +1,8 @@
+{
+  "notes": "Witness scores with matched workloads. Historical prediction references from the three-start controls unless otherwise specified.",
+  "outputs": {
+    "budget.json": "874d8f55076353efdb1f429649307e32f98e650bfa835f7ad249e7307ca096fe",
+    "changes.tsv": "0ba05cc11bfa8b11832b50f9b38e0886a3b5f328e0e1638df8ec59054c046382",
+    "points.tsv": "f4644d6d422eabafdd59ee13993998990e284fa746e4440dd78897143df180a5"
+  }
+}

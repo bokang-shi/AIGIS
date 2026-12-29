@@ -1,0 +1,23 @@
+{
+  "lock": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800",
+  "methods": [
+    "Komet",
+    "ConPLex",
+    "AIGIS",
+    "relation",
+    "with_relation",
+    "with_drug_edges",
+    "ordinary__ligand_aligned_k180",
+    "ordinary__ligand_chemical_k180",
+    "ordinary__ligand_rotated_k180",
+    "ordinary__ligand_ranking_k180",
+    "ordinary__ligand_joint_mean_k180"
+  ],
+  "profiles": {
+    "changes.tsv": "0ba05cc11bfa8b11832b50f9b38e0886a3b5f328e0e1638df8ec59054c046382",
+    "points.tsv": "f4644d6d422eabafdd59ee13993998990e284fa746e4440dd78897143df180a5"
+  },
+  "reader": "e587fa0a4b987d4d6911d37070c555b435dc4c71a07aafbacb8a111a09f13674",
+  "replicates": 4096,
+  "seed": 172021
+}

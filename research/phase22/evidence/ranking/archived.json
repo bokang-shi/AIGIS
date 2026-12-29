@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "certification/challenge.json": "2214b471c5e1ed00131a7b4ebccfe4f73af1e29ca742e11f152e639f480c0bf6",
+    "certification/companions.json": "eb69da01c1ac9de29a009a718e824f68e378ed606e63d05ecb90806a8664e5e2",
+    "certification/wave.json": "5ab4f2e4861f9b7b7d6502775ce931c9963f9ea4ed9fd5b2792ca1028e34065e",
+    "cold_polarity/family1/seeded.json": "c9a94ffddc38b1b912ecfd8a2896a85d7d8671ad32092dfdbbee385a4eaecb1d",
+    "cold_polarity/prot0/seeded.json": "bed293c595210f496619e4b23fe7fcdea9f7c9c1116d3ec2fd1573f6a2202485",
+    "companions/conditional_disjoint.json": "00b09b1ca840a666b1a31521774136cefaea713be3b501927656cf21d9c07d6f",
+    "companions/conditional_series.json": "702211f5a0a1c1667c677782172ce9ba7d96e27b78e080d980a5f91c92b597a9",
+    "surface/transport/family1/scale.json": "fb24d72c5583b493c003bf8d331093d0a9d2bad48dac30082cad728320cf152e",
+    "surface/transport/prot0/scale.json": "6b9d74785904a9297c2fad80e6a5d704d29fffdf51f1b6f567e9b19f28d11b38"
+  },
+  "public": {
+    "companion_controls.tsv": "82248527724876dc56d8407ca413754fe919bd9b33db9a689dafccd3341a2477",
+    "companion_exposure.tsv": "93409dc10ab57516c53c6e758db0a54a1687295fe3d72cbb1bf44eb18a2323c1",
+    "companion_reassignment.tsv": "ab26096375ee5827882eaf5281d58b32c378e0b05255143d521ca13eeaa3c43c",
+    "historical_seeds.tsv": "753caf5b8d2b503c7d79c54a824b9b2e26f04b65922855cba3560e97bec91080",
+    "original.tsv": "49c048acac0d8c09fd7c7df1dba5c8b1b300193d124b2efbbe58feaa409b2ddf",
+    "transport.tsv": "e47fba300878a02721cf41a7b5bc31c9d0b8124a9d932d6e962539020c09a2da",
+    "transport_controls.tsv": "6c98b0cfba77d92b9eae23d4dbbcc662ab56be1e0949937b180e3c5cde45f179",
+    "wave.tsv": "ddaa5a1755dac5c73d22c90b1b62d29f0c0383de4671e4b8d5ebaa96d7c14726",
+    "wave_contrasts.tsv": "c61a79951e670fadf5fe579e09a98c5d4472ccab5e85f3693bccee9512129bf7",
+    "wave_strata.tsv": "7a7184ab71a5e040580e64cabeb2d6498fad2a821b2ac9bfb3d3cfb88a4142e2"
+  },
+  "script": "4a294393ab0bb22e23539033ab8a820a8f5904351850b6d2d1230ac5a7b970af"
+}

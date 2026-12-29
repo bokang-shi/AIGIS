@@ -1,0 +1,11 @@
+{
+  "notes": "Four-panel F5 aggregate figure. Values and upstream hashes in sources.json. Uses only the paired A\u2013H study files.",
+  "outputs": {
+    "F5_held_protein.pdf": "8e0800e74157d60605ea5aa066b44f6ebb6056fddb6c3203449a101100d6f1c7",
+    "F5_held_protein.svg": "12654a9d96a1f8d2288d845510770a6596299fe727d750c2d8712b67516d21d1",
+    "README.md": "ef5ebfa5d8ec2507adca9ab9fefa767cfe9121f67478bbb97e5372ba631f112b",
+    "draw_f5.py": "035720c98cb7328530fef2a54f0d34a08683ee899fc5d9dabeabbc8f1e26f20c",
+    "plot_data.tsv": "2d081b087c422ce88b0087c278d853151f36c62f6d283ff5c5035dfafaa930b3",
+    "sources.json": "d19b727b189a9cdc58eec32145080662d06602a10c6de427206d48ad59ce29bc"
+  }
+}

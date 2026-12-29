@@ -1,0 +1,14 @@
+{
+  "endpoint": "Each within-group recorded vs sampled comparison gets 1 for correct order, 0.5 for a tie. Macro averages equally over groups with both classes.",
+  "labels": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3",
+  "locks": {
+    "D": "215b4a882997e2ff86fd986ae75eabdeca5a86fb9febadacaaf34bcee1b14cc7",
+    "I": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800"
+  },
+  "outputs": {
+    "paired.tsv": "fcb3625c3460228cf7b2f1e60be5ad31d6002cab5c3772dbbc789cf3f23cf20c",
+    "rates.tsv": "8fa269f0eead46b93d176d7f69cfef2bcb04b863c5c2f1eed80fa41915981431"
+  },
+  "source": "9ad4957ef603f0ca58ac588e711cd87d6ab1bebcf4e62ca3cba3de993ba2cade",
+  "uncertainty": "Paired normal approximation, adding primary-group variance and the partner-group score influence variance. Illustrative, with no refitting or development-selection adjustment."
+}
