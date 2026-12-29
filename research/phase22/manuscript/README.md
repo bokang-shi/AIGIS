@@ -42,6 +42,7 @@ Start with the [complete original-roster comparison](../evidence/trajectory/READ
 
 - [Protein evidence and peer transfer](figures/biology/CAPTION.md) connects the molecular omission and sender–recipient experiments.
 - [Held-protein precision](figures/f5/CAPTION.md) and [equal workload](figures/f5_reciprocal/CAPTION.md) use the historical comparator. The equal-training follow-up has a separate [summary](../evidence/f5_receptor/komet/matched/public/summary.tsv).
+- [Receptor similarity and call allocation](figures/f5_distance/CAPTION.md) compares equal local and total call budgets. The least similar band gains 25 reports at 175 calls. Its nominal paired interval is positive. The wider 126-comparison sensitivity includes zero.
 - Each figure directory contains a drawing program, vector output and input checks. Use its caption to identify the estimand. A numeric row with a different comparator version cannot replace the indicated source.
 - [register22.py](register22.py) reconstructs the 23-row historical comparison from earlier released tables. [response22.py](response22.py) checks the aggregate response comparisons. Both run without arguments for verification. They require no model weights.
 

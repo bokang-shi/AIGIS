@@ -1,0 +1,10 @@
+{
+  "files": {
+    "accounting.tsv": "49bd2c3c7926454939772c3372820d6818e944dd48c4fdba57cd7e2c9db934bf",
+    "effects.tsv": "b959863b50c5b744515822230f6ac109d6b9e460cd58ba67a04c6c4ab51b9a9f",
+    "omissions.tsv": "d5bb6609ee01218df28678b29f2f278745870fb67d681c0c0075470ff5ca0013",
+    "scores.tsv": "a3026b327c58e83eba6ef062bff42d734b8080d7efe6ade1e9218cb44cbb67d8"
+  },
+  "manifest": "0ae7aa7b1eecaadcbfec98c78d303ea8e0ded53ef5ad85aad1f4fb3abf055834",
+  "plot": "7456848be9b0e42d72748aca68e154f808f824c1b1e537ab0be3cb7a72255903"
+}
