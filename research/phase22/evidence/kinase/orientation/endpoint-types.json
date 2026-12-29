@@ -1,0 +1,13 @@
+{
+  "categories": 1749,
+  "code": "7fb7bf4ad1768d8d6c0db93da2162066d0ce21b9d85c150c9b133b5ef69d1a21",
+  "dump": "372f798c58e5126c04dfca79106249335a85ba6b7b6230dafb1b13085639ce49",
+  "gao": 62171,
+  "ledger": {
+    "atoms": "1a210abcd06d7f57a93afb06d0338018ef5ac2aa2cf9c6b41a7fc6c1ad956a9e",
+    "events": "8e1ee065f2f994804ac954970417f194a49c5ebfd5a201132dc803d6610e6d2b",
+    "reports": "747daf37c580315c6788dc733d359b70d2bc8c3cbc05446cce363e650f49f019"
+  },
+  "n": 3566701,
+  "packet": "5855c1ef7aeda66f80119b559f3b08d0ae1ee09dc03b6d473d095f320cc6f290"
+}
