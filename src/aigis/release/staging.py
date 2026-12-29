@@ -66,13 +66,15 @@ class _Job:
 
 class Jobs:
     """One native process at a time. Keep a bounded set of verified downloads in memory."""
-    def __init__(self, installation: Installation, *, warm=False, accelerated=False, reuse_repeats=False):
+    def __init__(self, installation: Installation, *, warm=False, accelerated=False,
+                 reuse_repeats=False, target_index=False):
         self.installation = installation
         self.session = None
         if warm:
             from .session import Session
             self.session = Session(installation, quiet=True, timeout=HARD_TIMEOUT,
-                                   accelerated=accelerated, reuse_repeats=reuse_repeats)
+                                   accelerated=accelerated, reuse_repeats=reuse_repeats,
+                                   target_index=target_index)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="prediction")
         self.jobs = {}
         self.lock = Lock()
@@ -173,7 +175,8 @@ def _reply(start, code, body, media="application/json", download=None):
 
 
 class Staging:
-    def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False, reuse_repeats=False):
+    def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False,
+                 reuse_repeats=False, target_index=False):
         if not re.fullmatch("[A-Za-z0-9_-]{32,160}", token):
             raise ValueError("Use a random URL-safe token of at least 32 characters.")
         self._auth = "Bearer " + token
@@ -184,11 +187,14 @@ class Staging:
             raise ValueError("Acceleration requires an explicit warm CPU session.")
         if type(reuse_repeats) is not bool or (reuse_repeats and not accelerated):
             raise ValueError("Repeated-row reuse requires --accelerated.")
+        if type(target_index) is not bool or (target_index and not accelerated):
+            raise ValueError("A target index requires --accelerated.")
+        self.target_index = target_index
         self.reuse_repeats = reuse_repeats
         self.accelerated = accelerated
         self.warm = warm
         self.jobs = Jobs(deployment, warm=warm, accelerated=accelerated,
-                         reuse_repeats=reuse_repeats) if deployment else None
+                         reuse_repeats=reuse_repeats, target_index=target_index) if deployment else None
 
     def status(self):
         d = self.deployment
@@ -199,6 +205,7 @@ class Staging:
             axes.append("reviewed")
         return dict(release=__version__, architecture="1.0", research=True,
                     prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
+                    **({"target_index": True} if self.target_index else {}),
                     **({"reuse_repeats": True} if self.reuse_repeats else {}),
                     established_model=d.established if d else None,
                     response=bool(d and d.response), max_queries=MAX_QUERIES,
@@ -275,8 +282,9 @@ class _PrivateServer(WSGIServer):
 
 
 @contextmanager
-def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False):
-    app = Staging(token, installation, warm=warm, accelerated=accelerated, reuse_repeats=reuse_repeats)
+def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False, target_index=False):
+    app = Staging(token, installation, warm=warm, accelerated=accelerated,
+                  reuse_repeats=reuse_repeats, target_index=target_index)
     try:
         with make_server("127.0.0.1", port, app, server_class=_PrivateServer,
                          handler_class=_LocalRequest) as server:
@@ -285,7 +293,7 @@ def local_server(port, token, installation, *, warm=False, accelerated=False, re
         app.close()
 
 
-def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False):
+def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False, target_index=False):
     if not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged loopback port.")
     check_sources()
@@ -293,6 +301,8 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         raise ValueError("Use --warm with --accelerated.")
     if type(reuse_repeats) is not bool or (reuse_repeats and not accelerated):
         raise ValueError("Repeated-row reuse requires --accelerated.")
+    if type(target_index) is not bool or (target_index and not accelerated):
+        raise ValueError("A target index requires --accelerated.")
     deployment = Installation.read(path) if path else None
     if warm:
         if deployment is None:
@@ -313,7 +323,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         token = secrets.token_urlsafe(32)
         print(f"Private session token {token}", file=sys.stderr)
     with local_server(port, token, deployment, warm=warm, accelerated=accelerated,
-                      reuse_repeats=reuse_repeats) as http:
+                      reuse_repeats=reuse_repeats, target_index=target_index) as http:
         print(f"Private AIGIS staging on http://127.0.0.1:{port}/", file=sys.stderr, flush=True)
         try:
             http.serve_forever()

@@ -22,6 +22,8 @@ For repeated predictions with an established CPU-only installation, add `--warm`
 
 For repeated use on a supported host, `--warm --accelerated` selects the [verified Linux vector backend](cpu-acceleration.md). It retains 2.24 GiB of model arrays. Accelerator settings belong to the operator. Users cannot request this change in a molecular submission.
 
+For small libraries or single inputs, add [`--target-index`](target-index.md) to `--warm --accelerated` for single-query parallelism. The status response then includes `target_index`. This option also works with exact repeat reuse.
+
 Libraries with repeated structures can use the [within-request reuse option](repeat-acceleration.md). Add `--reuse-repeats` to `--warm --accelerated`. The authenticated status response then includes `reuse_repeats`. The same library still receives one vote per authorised owner.
 
 Startup rechecks the selected model assets. This can involve several GiB of disk reads. Use a compatible authorised machine with resources for the requested inference. On CX3 use a scheduled allocation. The reviewed service requires its complete private PBS installation. The launcher only listens on IPv4 loopback. An allocation on another host does not make its address available in a laptop browser. Use the CLI for ordinary remote work and follow the institution's access rules.

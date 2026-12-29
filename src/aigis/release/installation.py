@@ -20,6 +20,8 @@ ENGINE = "6beaa1f89fdf3a3ea755d45694bda483c83fcdd4712f7b0d85b79ee67ac3cd24"
 ASSETS = "f785d14397e20d67d96d5cf5aad9c8b55264fad2fb666c27d3b97a91d52eae33"
 AGREEMENT_SOURCE = "ca943e0d1f726529b1026265810acf8375c85750fac9c10567eeb43e468dce24"
 AGREEMENT_ASSETS = "186def8c1be32d72913d58ac23146363507bd000a3d5ec1e6eb7c21b0ae4bb03"
+INDEX_SOURCE = "31d6dfa0f07bf311f5e3a7a471a9494d43825e1bb6ddce3d21bfda45c4f6aa83"
+INDEX_KERNEL = "20096e98a00e2b298e26cc422ba460f6e7c5158f54e5a209ff791a8af41cdfcb"
 REPETITION_SOURCE = "29611ec4b0dd8bf23ad6ba17c67ef545bcc3d89efe923c26abf20a82a4998538"
 ACCELERATION_SOURCE = "12a0599d14a007523bc03fa901fcab0d364167ba07f657e62132fede525cad66"
 AGREEMENT_ROOT = "phase22-20261229"
@@ -69,6 +71,16 @@ def check_sources() -> dict:
     index("experimental.json", AGREEMENT_ASSETS)
     return dict(files=len(files), engine_sha256=ENGINE, assets_sha256=ASSETS,
                 agreement_source_sha256=AGREEMENT_SOURCE, agreement_assets_sha256=AGREEMENT_ASSETS)
+
+
+def index_backend():
+    """Check both source files before loading an optional secondary index."""
+    if (file_sha(HERE / "target_index.py") != INDEX_SOURCE
+            or file_sha(HERE / "target_index.cpp") != INDEX_KERNEL):
+        raise ValueError("Unexpected target index implementation. Reinstall the research wheel.")
+    accelerated_backend()
+    from . import target_index
+    return target_index
 
 
 def repetition_backend():
