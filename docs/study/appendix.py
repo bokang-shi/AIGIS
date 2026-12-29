@@ -1,5 +1,6 @@
 """Reading map and compact study exercises."""
 
+from dispatch import tests
 from layout import (
     code,
     note,
@@ -548,6 +549,7 @@ def sheets():
         specialists(),
         inventory(),
         restore(),
+        tests(),
         terminology(),
         symbols(),
         evidence(),

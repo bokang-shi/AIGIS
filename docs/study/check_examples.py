@@ -14,6 +14,7 @@ from pathlib import Path
 
 from example_trace import audit as audit_trace
 from observed import ADMISSIONS, FIRSTS, LIBRARY, REVIEWED, SELECTIVE, SINGLE
+from study_checks import audit as audit_public_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -257,3 +258,4 @@ if __name__ == '__main__':
     bound_check()
     audit_trace()
     release_checks()
+    audit_public_tables()

@@ -21,6 +21,15 @@ from layout import (
     table,
     text,
 )
+from specialists import (
+    challenge,
+    companions,
+    pooled,
+    pooled_selective,
+    replay,
+    specialist_replay,
+    specialists_fixed,
+)
 
 
 def early():
@@ -363,18 +372,18 @@ def native():
         12,
         'Rebuilding a prediction from raw inputs',
         'Faithfully replaying a saved score is easier than recovering the measurement history, donor assignments and numerical rules that originally produced it.',
-        'P20 · native/TECHNICAL_F.md, native/HELD_H.md, native/H_RESIDENT.md   /   docs/historical-acquisition.md',
+        'P20 · native/TECHNICAL_F.md, native/HELD_H.md   /   docs/historical-comparisons.json',
         flow(
             [
                 ('E', 'Encode structure'),
                 ('F', 'Restore receiver'),
                 ('H', 'Isolate arithmetic'),
-                ('Research CLI', 'Fresh E plus H'),
+                ('Offline CLI', 'Fresh E plus H'),
             ]
         ),
         sub(
             'A diagnostic on 4,581 historical inputs',
-            'The later role-zero comparison excludes one alert and contains 3,699 positives. The table concerns the registered dominance order. The independent historical launcher uses a further guarded admission decision.',
+            'The later role-zero comparison excludes one alert and contains 3,699 positives. The table concerns the registered dominance order. Historical Independent Prediction uses an additional guarded admission decision.',
         ),
         table(
             [34, 17, 17, 16, 16],
@@ -383,17 +392,18 @@ def native():
                 ('Archived dominance', '.776800', '-', '-', '-'),
                 ('E with earlier receiver', '.773867', '3,874', '1,805', '188'),
                 ('F with rebuilt receiver', '.776609', '547', '204', '16'),
+                ('H with isolated arithmetic', '.776609', '547', '204', '16'),
             ],
             nums=(1, 2, 3, 4),
-            caption='A changed list includes order-only changes. A changed set requires a membership difference. Counts compare with the archive. Identical MAP to a few decimal places would not prove equality of their forecasts.',
+            caption='Counts compare each initial order with the archive. A list can change order without changing membership. Across F and H, two initial lists differ in five slots. Their leaders and target sets agree.',
         ),
         sub(
             'A second comparison with the admission policy',
-            'For the registered dominance **admitted** order, F measured 0.776485 against the corresponding archive at 0.776718. Keep these pairs together. Neither F result measures performance for the fresh E plus H launcher.',
+            'For the **admitted** order, F and H measured 0.776485 against the corresponding archive at 0.776718. These role-zero diagnostics differ from an ordinary fresh request, where E uses all available molecular fits.',
         ),
         sub(
             'What H changed',
-            'H isolates calculations sensitive to numerical batch layout. Historical checks on groups of 54, 112 and 326 inputs found the same operational outputs as grouped F. The resident variant holds the historical view table in memory. This makes repeated donor projection less costly.',
+            'H isolates operations sensitive to batch layout. Earlier checks used groups of 54, 112 and 326. Across the full role the 72 nominations match F on 4,580 of 4,581 rows. The resident implementation keeps the historical donor table in memory.',
         ),
         note(
             'A historical engineering result',
@@ -496,7 +506,7 @@ def hcli():
             '  --molecular-config molecular.json --torch-python "$GPU_PY" \\',
             '  --threads 3',
             title='First allocation   /   fresh CUDA molecular prefix',
-            caption='The operator supplies the molecular configuration and Torch interpreter. Record the receipt_sha256 printed by the encoder. Keep the prefix and original request together in protected storage.',
+            caption='The molecular configuration governs E. Record the receipt_sha256 printed by the encoder. Keep the private prefix and original request together.',
         ),
         code(
             'aigis-historical finish library.json h-joint \\',
@@ -504,7 +514,7 @@ def hcli():
             '  --torch-python "$GPU_PY" --threads 16',
             'aigis-historical verify library.json h-joint',
             title='Second allocation   /   resident Linux CPU receiver',
-            caption='Use a new output path and the encoder receipt digest. The combined predict subcommand is an alternative where the entire installation is present. The observed run used the split workflow.',
+            caption='Retain the Phase XVII runtime bindings, including AIGIS_NATIVE, even with a finished prefix. See docs/historical-acquisition.md for the required variables and Linux installation checks. Use a fresh output path.',
         ),
         table(
             [28, 43, 29],
@@ -515,11 +525,11 @@ def hcli():
                 ('Joint H', 'O60760, Q15858, Q07343', '262.865 seconds'),
             ],
             nums=(2,),
-            caption='Each decision produced 60 ranks with zero identity alerts. These timings include worker setup. Peak allocated CUDA memory was 8.14 GiB for E. The largest observed CPU process reached 39.80 GiB resident.',
+            caption='Each decision produced 60 ranks with zero identity alerts. Times include worker setup. E used 8.14 GiB peak CUDA memory. The 16-thread receiver test reached 39.80 GiB resident in its largest CPU process.',
         ),
         note(
             'Read the output in context',
-            'These benign inputs have no supplied outcome labels. Their different leading predictions demonstrate route dependence. The modern measured-response attachment is unavailable in H. Historical acquisition is outside the browser interface.',
+            'These benign inputs have no supplied labels. Different leaders demonstrate route dependence. H has no modern response attachment or browser selector. The optional legacy agreement expert differs from the 165-round Agreement installation.',
         ),
         label='Historical H   /   Operator example',
     )
@@ -707,11 +717,18 @@ def sheets():
         hchain(),
         htail(),
         hcli(),
+        replay(),
+        challenge(),
+        companions(),
+        specialists_fixed(),
+        specialist_replay(),
         latest(),
         conflict(),
         evidence(),
         library_effects(),
         tradeoff(),
+        pooled(),
+        pooled_selective(),
         decisions(),
         limits(),
     ]

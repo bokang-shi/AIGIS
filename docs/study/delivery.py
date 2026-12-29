@@ -5,6 +5,7 @@ import math
 
 from agreement import operational
 from crossing import contrast, detour, incoming, nominates
+from dispatch import accelerated, timing
 from layout import (
     CELADON,
     FOG,
@@ -655,6 +656,8 @@ def sheets():
         web(),
         staging_checks(),
         session(),
+        accelerated(),
+        timing(),
         troubleshooting(),
     ]
 

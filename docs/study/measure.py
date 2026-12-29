@@ -1,5 +1,7 @@
 """Scoring worked examples, matched data and limits on interpretation."""
 
+from interpretation import change_prior, paired_transfer, panels, weighting, workload
+from interpretation import preference as reversal
 from layout import (
     CELADON,
     FOG,
@@ -555,7 +557,7 @@ def crossed():
         11,
         'What double-cold evaluation excludes',
         'For a scored pair, withhold both its compound partition and its protein partition from fitting. Excluding the pair alone would leave examples for both partners.',
-        'P20 · crossed/README.md, crossed/DUAL_GRAPH.md',
+        'P20 · crossed/README.md, crossed/DUAL_GRAPH.md   /   P22 · evidence/crossed/README.md',
         figure(
             193,
             split_map,
@@ -579,8 +581,8 @@ def crossed():
             'The binary increment gains 0.018422 AUROC over the midpoint. Within a fixed protein, the conditional alternative ranks compounds better. Within-drug discrimination gives equal weight to each mixed molecule in a cell and asks how often its preferred protein is correct.',
         ),
         note(
-            'A separate panel',
-            'BioSNAP has 9,766 development records including sampled non-reports. A paired graph combination reached 0.846976 AUROC. Its relation increment over direct was favourable on BioSNAP and adverse on BindingDB. These studies do not score a catalogue top ten.',
+            'Phase XXII at the same split',
+            'On BindingDB a reassigned control blend reached 0.712639 but lowered within-drug ordering to 0.656044. On 9,766 BioSNAP pairs the conditional blend moved AUROC from 0.846976 to 0.847356. Its difference interval crosses zero. These small gains leave generalisation open.',
         ),
         label='Generalisation   /   Unseen compounds and proteins',
     )
@@ -820,6 +822,12 @@ def sheets():
         transfer(),
         response(),
         competitors(),
+        change_prior(),
+        reversal(),
+        weighting(),
+        panels(),
+        workload(),
+        paired_transfer(),
     ]
 
 
