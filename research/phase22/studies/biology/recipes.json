@@ -1,0 +1,631 @@
+{
+  "programs": {
+    "biology/PEER.md": "687a71da169d266cafcbcbf8752c34523c28ec30dce9888a09a17f9d89cfa5f7",
+    "biology/PROTOCOL.md": "b5c41a48ea19d0331a694c3adc079d6cc90a63f2e01c456e2ee32206bd4cb39d",
+    "biology/REJECTION.md": "0bb7fffacc78dbaff142206d5e6ef86df7be7aeb706c906e12d75f78c9663576",
+    "biology/SIGN.md": "4021522967c7fa5ba0bb205370a2c82cfe941369e43ac1964da1dce353b9ae18",
+    "biology/basis22.py": "47297f474e34aa3428884e42cc16049a67fbe2bc8a1b4a94c3ee698d48177de1",
+    "biology/cohort22.py": "fa3c7736c86b7766c63282629ae80e0a4b161161d4fcd356d5583613d4c63812",
+    "biology/current22.py": "c58f460552816a9a50f96758849505fcb0fba6e29e6cd32187d93de9b8980060",
+    "biology/dominance22.py": "14d511a0fb3c451db1b4bed8412d902238e8d373405b94601c82d7268ee262ec",
+    "biology/dominance_read22.py": "b581c1fde4f66dfea7d1cf2c664407eb820ec527c05aade1377beb2bfff07617",
+    "biology/fit22.py": "002fd6f58bb6b2da634aa50dd7ad1f7a941a5b1dd614d3d42d20aeab2be61f05",
+    "biology/fit_grid22.py": "aca6dd658a1a850fc93a26f5d3067afeeb6ec4c7e777e13868daf719dce68a8a",
+    "biology/grid22.py": "356b9ec625d6b09b9d4c8390d16671dd35c5751baf5693d8106bf2f599740869",
+    "biology/join22.py": "ca6b21be4de3b8d659745dd79dfcb2a523bb79422d21e7c5d5f84e202ddb0e0c",
+    "biology/join_read22.py": "f83a3603385290cb4dca0fa2059383a153f4a00cb5fbf7bcd7d74c93120a471d",
+    "biology/join_reuse22.py": "16982aa5ed7d145a14804f7a3fc12f383078278c656d6f6e68b6cff172bfbe8e",
+    "biology/kernel22.py": "0de616316bdbece987aebe2d2f7db16b87f5cb70c261e675724e7bad1856be7f",
+    "biology/receipt22.py": "26be3c5abe08451a62ae99dc5dab7d6cf87b9869efea08dcef0024ac4ca1bee4",
+    "biology/refit_contact22.py": "f13f41e485eb02735796d01f64968489239e45e48e857b8ca21df9ee1dc9264a",
+    "biology/signal22.py": "59ed0a556810d8b9cab9ba3543fa725dffade35e69847d9c50290e5d6ac72c70",
+    "biology/signal_issue22.py": "e8ba347ef5d6d861336dc9e4103a51c55ce46c256cf6babb64ee45a3af9e9f6a",
+    "biology/signal_read22.py": "00a1b099bb897fb5c3fdadfe23b5a73ab5eea19cafaedecfa5cc25674aeeb0ee",
+    "biology/survey22.py": "61c23bc12c813eedfe1ff168aebe6054c8d6ed526704d660e2c7c9a7d79d0dab",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "bAdReadA": {
+      "args": [
+        "bAdmitA",
+        "bAdReadA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 25,
+      "program": "d8e9fc013169b0c7",
+      "script": "biology/dominance_read22.py",
+      "wall": "00:24:00"
+    },
+    "bAdmitA": {
+      "args": [
+        "bAdmitA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 54,
+      "program": "f28e33d3c0d26c2b",
+      "script": "biology/dominance22.py",
+      "wall": "00:37:00"
+    },
+    "bCurrentA": {
+      "args": [
+        4,
+        4,
+        5,
+        "biology/current22.py",
+        "bCurrentA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 54,
+      "program": "290221320db4fa3b",
+      "script": "ops/team22.py",
+      "wall": "00:43:00"
+    },
+    "bEdgesA": {
+      "args": [
+        4,
+        4,
+        5,
+        "biology/refit_contact22.py",
+        "bEdgesA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 54,
+      "program": "f2390a7fe3dc8e25",
+      "script": "ops/team22.py",
+      "wall": "00:42:00"
+    },
+    "bFrameB": {
+      "args": [
+        "bFrameA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "40e839c7ae56c6e9",
+      "script": "biology/receipt22.py",
+      "wall": "00:20:00"
+    },
+    "bGramB": {
+      "args": [
+        "bGramA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 27,
+      "program": "e63d4fbeb7493abb",
+      "script": "biology/kernel22.py",
+      "wall": "00:20:00"
+    },
+    "bGridA": {
+      "args": [
+        "@SLOT@",
+        "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+        "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+      ],
+      "array": "1-10%4",
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 42,
+      "program": "ebf96b4095f13600",
+      "script": "biology/grid22.py",
+      "wall": "00:36:00"
+    },
+    "bIssueA": {
+      "args": [
+        "bForecastA",
+        "0,1,7,8"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "99029d7dc3be1c6a",
+      "script": "biology/signal_issue22.py",
+      "wall": "00:30:00"
+    },
+    "bIssueB": {
+      "after": [
+        "bS06"
+      ],
+      "args": [
+        "bForecastA",
+        "2,3,4,5,6"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "99029d7dc3be1c6a",
+      "script": "biology/signal_issue22.py",
+      "wall": "00:30:00"
+    },
+    "bIssueC": {
+      "after": [
+        "bS36",
+        "bS37",
+        "bS39",
+        "bS49"
+      ],
+      "args": [
+        "bForecastA",
+        "36,37,39,49"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "1be8bc90163d0e4f",
+      "script": "biology/signal_issue22.py",
+      "wall": "00:30:00"
+    },
+    "bIssueD": {
+      "after": [
+        "bS27",
+        "bS28"
+      ],
+      "args": [
+        "bForecastA",
+        "27,28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "1be8bc90163d0e4f",
+      "script": "biology/signal_issue22.py",
+      "wall": "00:30:00"
+    },
+    "bJReadB": {
+      "after": "bJoinB",
+      "args": [
+        "bJReadB",
+        "bJoinB",
+        "bCurrentA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 30,
+      "program": "38c3982d46335d77",
+      "script": "biology/join_read22.py",
+      "wall": "00:39:00"
+    },
+    "bJoinA": {
+      "after": "bEdgesA",
+      "args": [
+        4,
+        4,
+        5,
+        "biology/join22.py",
+        "bEdgesA",
+        "bJoinA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 58,
+      "program": "2f122a2f49ce46da",
+      "script": "ops/team22.py",
+      "wall": "00:46:00"
+    },
+    "bJoinB": {
+      "after": "bCurrentA",
+      "args": [
+        4,
+        4,
+        5,
+        "biology/join_reuse22.py",
+        "bCurrentA",
+        "bJoinB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 64,
+      "program": "38c3982d46335d77",
+      "script": "ops/team22.py",
+      "wall": "00:35:00"
+    },
+    "bM00": {
+      "args": [
+        "bM00",
+        "direct",
+        "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+        "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 52,
+      "program": "9542f430e51db7a7",
+      "script": "biology/fit22.py",
+      "wall": "00:49:00"
+    },
+    "bM01": {
+      "args": [
+        "bM01",
+        "biology",
+        "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+        "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 52,
+      "program": "9542f430e51db7a7",
+      "script": "biology/fit22.py",
+      "wall": "00:49:00"
+    },
+    "bM02": {
+      "args": [
+        "bM02",
+        "matched",
+        "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+        "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 52,
+      "program": "9542f430e51db7a7",
+      "script": "biology/fit22.py",
+      "wall": "00:49:00"
+    },
+    "bM05": {
+      "args": [
+        "bM05",
+        "augmented",
+        "9cd7954e256758b41bbefacc3be36f112ffea704d1900f5211997bb86d2895f2",
+        "84114ca685104b4c93e8e7c6815e7388927960bb39bd08d01730e0bdd9014b28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 52,
+      "program": "9542f430e51db7a7",
+      "script": "biology/fit22.py",
+      "wall": "00:49:00"
+    },
+    "bS00": {
+      "args": [
+        "bS00",
+        "0"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "750732440920b7c1",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS01": {
+      "args": [
+        "bS01",
+        "1"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "750732440920b7c1",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS02": {
+      "args": [
+        "bS02",
+        "2"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "2984595958d50032",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS03": {
+      "args": [
+        "bS03",
+        "3"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "2984595958d50032",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS04": {
+      "args": [
+        "bS04",
+        "4"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "2984595958d50032",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS05": {
+      "args": [
+        "bS05",
+        "5"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "2984595958d50032",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS06": {
+      "args": [
+        "bS06",
+        "6"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "2984595958d50032",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS07": {
+      "args": [
+        "bS07",
+        "7"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "750732440920b7c1",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS08": {
+      "args": [
+        "bS08",
+        "8"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "750732440920b7c1",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS27": {
+      "args": [
+        "bS27",
+        "27"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS28": {
+      "args": [
+        "bS28",
+        "28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS36": {
+      "args": [
+        "bS36",
+        "36"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS37": {
+      "args": [
+        "bS37",
+        "37"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS39": {
+      "args": [
+        "bS39",
+        "39"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bS49": {
+      "args": [
+        "bS49",
+        "49"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 48,
+      "program": "cba9fbbec10d5a53",
+      "script": "biology/signal22.py",
+      "wall": "00:35:00"
+    },
+    "bSelA": {
+      "after": "bIssueB",
+      "args": [
+        "bSelA",
+        "bForecastA",
+        "0,1,2,3,4,5,6,7,8"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 38,
+      "program": "d28ba90a0e7306c8",
+      "script": "biology/signal_read22.py",
+      "wall": "00:32:00"
+    },
+    "bSelB": {
+      "after": [
+        "bIssueC",
+        "bIssueD"
+      ],
+      "args": [
+        "bSelB",
+        "bForecastA",
+        "36,37,39,49,27,28"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 38,
+      "program": "1be8bc90163d0e4f",
+      "script": "biology/signal_read22.py",
+      "wall": "00:32:00"
+    },
+    "bSurveyA": {
+      "after": "bGridA",
+      "args": [
+        "bSurveyA",
+        "all"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "gb": 34,
+      "program": "cd30000fc1e1cf62",
+      "script": "biology/survey22.py",
+      "wall": "00:29:00"
+    }
+  },
+  "regeneration": {
+    "bFrameA": {
+      "args": [
+        "bFrameA"
+      ],
+      "script": "biology/basis22.py"
+    },
+    "bGramA": {
+      "args": [
+        "bGramA"
+      ],
+      "script": "biology/kernel22.py"
+    },
+    "note": "Original staging stopped before sealing. Use updated code in a fresh root. Historical bFrameB verified the existing base, bGramB rebuilt the graph collection. Use one path per base. Validate hashes or document new intermediate receipts before downstream replay."
+  },
+  "reuse": {}
+}
