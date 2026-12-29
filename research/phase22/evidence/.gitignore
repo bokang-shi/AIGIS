@@ -673,3 +673,6 @@
 !/kinase/competition/paired.tsv
 !/kinase/competition/scores.tsv
 !/kinase/competition/strata.tsv
+!/ranking_year/calendar.tsv
+!/ranking_year/learners.tsv
+!/ranking_year/subsequent.tsv
