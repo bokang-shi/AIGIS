@@ -18,3 +18,9 @@
 !/operating_modes/metrics.tsv
 !/operating_modes/paired.tsv
 !/operating_modes/subsets.tsv
+!/h1/metrics.tsv
+!/h1/contrasts.tsv
+!/h1/drop_two.tsv
+!/h1/pair_audit.tsv
+!/h1/retrieval.tsv
+!/h1/issued_menu.tsv
