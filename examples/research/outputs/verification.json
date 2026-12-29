@@ -1,0 +1,37 @@
+{
+  "examples": {
+    "library": {
+      "issued": 6,
+      "method": "CLI",
+      "ranking_sha256": "d2c324dace6296f91dfc56ac559a516cbf3e6fb325bc8a6e0139aeb9e1354470",
+      "receipt_sha256": "74282d4c1d3e0d8d03ab4dd26139e8705f856e64c8d0e4902135495b073efeac",
+      "source_wheel_sha256": "c699549eeed302fe7aa8b4d3aca2602ac78966dbef1fad1b74aabac79c290779",
+      "submitted": 6
+    },
+    "reviewed": {
+      "issued": 1,
+      "method": "authenticated HTTP",
+      "ranking_sha256": "95e0274c3618667c5a8cacb1dfdaba1f349c843ea5eb5fcd02589f1dc3a11bf5",
+      "receipt_sha256": "b7f20d386393fc3cb615c8d2cdba07749cab19839ce910f32e4375d4abc63136",
+      "source_wheel_sha256": "f96647e6cfd1cc8b7070a7d96930d8c218e200cbcc1677b5e288a0de91a724bf",
+      "submitted": 1
+    },
+    "selective-response": {
+      "issued": 6,
+      "method": "CLI",
+      "ranking_sha256": "489ba43f076ead6ebd94adf6ae0d3bbc45c5f303912a36768480f8d99d8e49c9",
+      "receipt_sha256": "3473acecd0e43a567669a2c2f3a10fb7e6e56bc8aaef45d53ef782252324a4fd",
+      "source_wheel_sha256": "c699549eeed302fe7aa8b4d3aca2602ac78966dbef1fad1b74aabac79c290779",
+      "submitted": 6
+    },
+    "single": {
+      "issued": 1,
+      "method": "CLI",
+      "ranking_sha256": "ed9dfa67cb6fee3bb8212b0953d5b532ff3fd499ce4e1d75ff6cc72364785144",
+      "receipt_sha256": "57e4c9d9f1715237598582bab3c7a6830251409288a5e3bf5c05700ac002cf37",
+      "source_wheel_sha256": "c699549eeed302fe7aa8b4d3aca2602ac78966dbef1fad1b74aabac79c290779",
+      "submitted": 1
+    }
+  },
+  "schema": "aigis-example-proof-v1"
+}

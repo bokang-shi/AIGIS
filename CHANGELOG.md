@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0rc1 · Phase XXII research release
+
+- Added the `aigis-research` CLI, a private browser service, a profile-based asset inventory and verified example outputs for raw SMILES and compound libraries.
+- Consolidated established and reviewed coverage, Independent Prediction and Joint Prediction, protected Selective ordering where supported, and optional measured response evidence.
+- Packaged the native research sources used at prediction time and added a separate `aigis-historical` reconstruction command. Authorised installations supply the evidence banks and fitted models.
+- Kept the [pre-proteome predictor](PRE_PROTEOME.md), earlier experiments and original recovery point available. This branch records a research candidate. Production and the public demonstration retain their existing release process.
+
 ## 0.5.0.dev15 · Phase XV research development
 
 - Added the full SMILES-to-target path for `leader` and `specific_witness`, with joint molecular features, retrieval, biological transfer, learned candidate selection and quantitative response comparisons.

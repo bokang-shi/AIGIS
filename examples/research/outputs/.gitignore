@@ -1,0 +1,9 @@
+# Only the four verified, illustrative downloads from this release.
+!/single/targets.tsv
+!/single/status.tsv
+!/library/targets.tsv
+!/library/status.tsv
+!/reviewed/targets.tsv
+!/reviewed/status.tsv
+!/selective-response/targets.tsv
+!/selective-response/status.tsv

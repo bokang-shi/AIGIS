@@ -1,0 +1,44 @@
+{
+  "encoder": {
+    "assets": "WORK/resources",
+    "bytes": 10187570480,
+    "entries": 870,
+    "graph_bytes": 6089072768,
+    "graph_cache": "WORK/phase17/input/graph_cache",
+    "native": "WORK/native",
+    "nomination_python": "WORK/nomination/bin/python",
+    "stamp": "9b7afb204f8fbe698474ac3dc2f0ba8616674ebec8d789547d43656e37181d8d"
+  },
+  "files": {
+    "LAST/incumbent/challenge/checks.json": "acd303525c272622b09e9324a3df702e65ec7f4f0845f6cea6d604016b217160",
+    "LAST/receipts/live.json": "323c94f2f93092ede874eb113aaddad23c33ecea4f47cb9fce4c6e296a8acbbd",
+    "WORK/phase17/input/graph_cache/manifest.json": "25334fe963053674978c0d2c2dea5778d01bf364c7fb0cd0e509b3637d94e895",
+    "XX/inputs/native/acquireA/ordinal.npz": "8fdc60b3e17c54ea331b6b62fe67af80b23dbd1cdad109243c21e9cffa8dbb5b",
+    "XX/inputs/native/acquireA/scales.json": "b667403ee684faeb22c24287a4500219ef7d484b9a990b462f772315e9a79ea8",
+    "XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8/centres.npz": "057761a3f9c2cca973be03d8a69a583d0333546f7766f26a1479839fcc2b875e",
+    "XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8/graph.npy": "07560951aa5c2f31ac3178cd942df4be703607db1d87db9e377f0390de50f136",
+    "XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8/learn.npy": "156f256eaa35fc3f2480f0eec56100ccaa3de9f754b5349d853535e4ed21a9fb",
+    "XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8/summary.json": "8d544bc18d5ad46274454233c8b3e0fd5c9937120e7bee38324dd8c70d951a6f",
+    "wheel/aigis/phase15/configs/inference.json": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+    "wheel/aigis/phase17/stacked.py": "a2f237ef4159abd2904beaefac966c257dd161c9528797c083c22ebd2f765995"
+  },
+  "locations": {
+    "AIGIS_NATIVE_PRIOR": "XX/inputs/native/acquireA",
+    "AIGIS_NATIVE_REFERENCE": "XX/results/native/nAcquireGP/66d65f2e7fa53b25/344084.pbs-8"
+  },
+  "mode": "frozen",
+  "population": "expert448",
+  "private_releases": [
+    "XIX/releases/bfc06e1d2ff77c9b",
+    "XIX/releases/f8fa4b5adfd2444c"
+  ],
+  "runtime_manifests": {
+    "acquisition": "f461fdbea35ffc6ac3a22b043a4bc277e893af716e2698033edbc8be9987878f",
+    "distribution": "6cf16730dec793f05401d06bcdec41be3fab4b3e6696a2e1e18d2df4ab13e44d",
+    "isolated": "d424cf57ec592cf299496f7cd221524ae87097713e557a994e7dea90f4a9f360",
+    "population": "c043b967ff2ccbc2a7a1efd7d7f9add4710ce4e315551118e0fb74e1b31de1d3",
+    "resident": "eab4b7bc479d7f4e73483931972a4fa19b31f26b3a75f343c933f7ede2dbcc2a",
+    "tiled": "13fa6454a807baafdce5a812ba3b35e176a53077d84529ef8f90a3cccbfbf165"
+  },
+  "schema": "aigis-historical-h-v1"
+}

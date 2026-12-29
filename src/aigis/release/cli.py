@@ -1,0 +1,114 @@
+"""Research-release command line. Keep trusted deployment choices out of molecule requests."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from research.phase20.interface import encode, write_new
+
+from . import __version__
+from .contracts import prepare, read_request, verify
+from .installation import Installation, check_sources
+from .runner import predict
+
+
+def parser():
+    cli = argparse.ArgumentParser(prog="aigis-research", description=__doc__)
+    cli.add_argument("--version", action="version", version=__version__)
+    commands = cli.add_subparsers(dest="command", required=True)
+    for name, help_text in [
+        ("prepare", "validate and canonicalise inputs without a model"),
+        ("predict", "predict a complete request on an installed research model"),
+    ]:
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("request", type=Path, help="UTF-8 JSON request")
+        command.add_argument("output", type=Path, help="new private directory")
+        if name == "predict":
+            command.add_argument("--installation", type=Path, required=True)
+    batch = commands.add_parser("batch", help="run separate requests through one warm established CPU session")
+    batch.add_argument("output", type=Path, help="new private directory")
+    batch.add_argument("requests", type=Path, nargs="+", help="one or more UTF-8 JSON requests in order")
+    batch.add_argument("--installation", type=Path, required=True)
+    sample = commands.add_parser("example", help="copy one included request to a new JSON file")
+    sample.add_argument("name", choices=["single", "library", "reviewed", "selective-response"])
+    sample.add_argument("output", type=Path)
+    verify_command = commands.add_parser("verify", help="check all outputs against their receipt")
+    verify_command.add_argument("output", type=Path)
+    verify_command.add_argument("--request", type=Path, help="also bind to the supplied request")
+    config = commands.add_parser("configure", help="record trusted private paths, without copying assets")
+    config.add_argument("installation", type=Path, help="new private JSON file")
+    config.add_argument("--home", type=Path, required=True, help="parent directory of the four campaign roots")
+    config.add_argument("--threads", type=int, default=2)
+    config.add_argument("--established", choices=["kernel", "average", "off"], default="kernel")
+    config.add_argument("--reviewed", action="store_true")
+    config.add_argument("--response", action="store_true")
+    config.add_argument("--auxiliary-python", type=Path, help="Torch environment for reviewed or response")
+    check = commands.add_parser("check", help="verify source pins and optionally all installed model assets")
+    check.add_argument("--installation", type=Path)
+    check.add_argument("--inventory", type=Path, help="write a new private inventory of verified files")
+    check.add_argument("--files-from", type=Path, help="write a new private NUL-separated rsync list")
+    serve = commands.add_parser("serve", help="start authenticated private staging on IPv4 loopback")
+    modes = serve.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--installation", type=Path)
+    modes.add_argument("--prepare-only", action="store_true", help="enable chemistry previews only")
+    serve.add_argument("--warm", action="store_true", help="reuse models in one established CPU-only session")
+    serve.add_argument("--port", type=int, default=8765)
+    return cli
+
+
+def execute(args):
+    if args.command == "example":
+        path = Path(__file__).with_name("examples.json")
+        sample = json.loads(path.read_bytes())[args.name]
+        write_new(args.output, (json.dumps(sample, indent=2, sort_keys=True) + "\n").encode())
+        return dict(example=args.name, rows=len(sample["queries"]))
+    if args.command == "prepare":
+        return prepare(read_request(args.request)[1], args.output)
+    if args.command == "verify":
+        return verify(args.output, read_request(args.request)[1] if args.request else None)
+    if args.command == "configure":
+        # Keep a venv executable's symlink intact.
+        python = str(args.auxiliary_python.expanduser().absolute()) if args.auxiliary_python else None
+        inst = Installation.at_home(
+            args.home, established=None if args.established == "off" else args.established,
+            reviewed=args.reviewed, response=args.response, auxiliary_python=python, threads=args.threads)
+        inst.save(args.installation)
+        return dict(configured=inst.groups, threads=inst.threads, verified=False)
+    if args.command == "check":
+        info = check_sources()
+        if args.installation:
+            installation = Installation.read(args.installation)
+            detail = installation.audit()
+            if args.files_from:
+                write_new(args.files_from, installation.files_from(detail))
+            if args.inventory:
+                write_new(args.inventory, encode(detail))
+            info.update(groups=detail["groups"], private_files=len(detail["files"]),
+                        private_bytes=detail["bytes"])
+        elif args.inventory or args.files_from:
+            raise ValueError("An inventory or transfer list requires --installation.")
+        return info
+    if args.command == "predict":
+        return predict(args.request, args.output, args.installation)
+    if args.command == "batch":
+        from .session import batch
+        return batch(args.requests, args.output, args.installation)
+    if args.command == "serve":
+        from .staging import serve
+        serve(args.installation, args.port, warm=args.warm)
+        return None
+    raise ValueError("Unknown command.")
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        receipt = execute(args)
+    except (ValueError, OSError, KeyError, ImportError, TypeError, RuntimeError) as error:
+        print(f"aigis-research: {error}", file=sys.stderr)
+        return 2
+    if receipt is not None:
+        print(json.dumps(receipt, sort_keys=True))
+    return 0

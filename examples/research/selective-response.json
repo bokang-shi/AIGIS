@@ -1,0 +1,32 @@
+{
+  "coverage": "established",
+  "mode": "Joint Prediction",
+  "objective": "selective",
+  "queries": [
+    {
+      "query_id": "example-01",
+      "smiles": "O=C(NC1CCOC1)c1cc(F)c(OC2CC2)c(F)c1"
+    },
+    {
+      "query_id": "example-02",
+      "smiles": "O=C(NC1CCOC1)c1cc(F)c(OC2CCC2)c(F)c1"
+    },
+    {
+      "query_id": "example-03",
+      "smiles": "O=C(NC1CCOC1)c1cc(F)c(OCC2CC2)c(Cl)c1"
+    },
+    {
+      "query_id": "example-04",
+      "smiles": "O=C(NC1CCNC1)c1cc(F)c(OC2CC2)c(F)c1"
+    },
+    {
+      "query_id": "example-05",
+      "smiles": "COc1ccc(S(=O)(=O)NC2CCOC2)c(F)c1C"
+    },
+    {
+      "query_id": "example-06",
+      "smiles": "COCC1CCN(C(=O)c2cncnc2C)CC1"
+    }
+  ],
+  "response": true
+}
