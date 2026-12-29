@@ -1,0 +1,43 @@
+{
+  "development_only": true,
+  "files": {
+    "README.md": {
+      "sha256": "a7a2a0b63f42f6fe68de380a6ef980c4214a4bad694c83334ac47d8cb2dd1e7c"
+    },
+    "contrasts.tsv": {
+      "rows": 30,
+      "sha256": "d2b0932a16a5aeea09db6495ec85253b09a99a7037f7043c055f1b48c85cdf08"
+    },
+    "cross_panel22.py": {
+      "sha256": "8c219f08784fa5f10878fa24e8cbc74250d35b28282a817ffe97851462ddd11e"
+    },
+    "decomposition.tsv": {
+      "rows": 6,
+      "sha256": "792bc8dd62957942b930969242ea71e998d1fe837a9dc21ce37c922792471d08"
+    },
+    "occupancy_gap.tsv": {
+      "rows": 3,
+      "sha256": "401f62e5b97620faf111dc92e57f656c5e186aaadee6fbd409066a26829828fe"
+    },
+    "pair_weighted.tsv": {
+      "rows": 20,
+      "sha256": "79f1a20cf4ceb8e9848e0850de60bc74c82b097f2ed31e8f01f434e8692e3ffe"
+    },
+    "practical.tsv": {
+      "rows": 48,
+      "sha256": "fa4d38d4c624f805c98b6548e3306e6df9802567227542498d2dcdafa6b2bb11"
+    },
+    "scores.tsv": {
+      "rows": 56,
+      "sha256": "90d2a70f326c3cdb145ff62ecd09548f957230d47928fc86d329446908e01b16"
+    },
+    "sources.json": {
+      "sha256": "259a7e41b242c933c4110077394c55cd192a283f071171540a0964a8a43b4b18"
+    },
+    "support.tsv": {
+      "rows": 4,
+      "sha256": "f5f3a2aaabf7386c6ff7ff5a77b54c27bf0adc5ec0693b706c746cdfd13fbd6e"
+    }
+  },
+  "retrospective": true
+}

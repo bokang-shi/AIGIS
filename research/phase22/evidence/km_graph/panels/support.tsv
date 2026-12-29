@@ -1,0 +1,5 @@
+panel	n	positive	axis	rectangles	mixed_appearances	pair_appearances	min_mixed	max_mixed
+bindingdb	14928	5640	drug	96	7006	15236	23	164
+bindingdb	14928	5640	protein	96	3246	250081	19	55
+biosnap	9766	5001	drug	96	6642	13708	37	129
+biosnap	9766	5001	protein	96	5873	28677	28	108
