@@ -27,3 +27,16 @@ The first two scripts write `results/choice/transport_a` and `results/choice/nes
 - `weighting22.py` evaluates the same margins with equal rows and with raw arm means.
 
 These scripts are development analyses. The production interface and response thresholds remain unchanged.
+
+## Matched-source 4,096-bit classifier
+
+Use the approved historical B, C and through-2023 P evidence. Construct the 4,096-bit nonchiral Morgan fingerprint at radius two with `axis4096.py`. A positive-only PPB3-style classifier provides a reference against conditional sign and multi-task alternatives. It is a local control distinct from the released competitor. Use the GPU training environment for the middle command and CPU workers for the others.
+
+```sh
+python axis4096.py axis4A
+for model in p3_1 select_1 p3_2 relative_1 all_1 select_2
+do
+  python classifier22.py class4A "$model"
+done
+python class_read22.py class4A check4B p3_1,select_1,p3_2,relative_1,all_1,select_2
+```

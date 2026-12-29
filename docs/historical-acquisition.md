@@ -60,6 +60,24 @@ The H minus archive differences without weak-tail protection were −0.000079 fo
 
 An initial control read treated the archived `previous` and `registered` arrays as literal target identifiers. Both store XOR differences from `either`. Reconstructing the controls with the original decoder matched all 100 archived payload hashes across four roles. The corrected control receipt supersedes the excluded-field interpretation. The grades for directly stored orders are unchanged. No result in this section estimates the four-role, 18,323-query score of a fresh-input model.
 
+### What the 72 molecular nominations leave to recover
+
+The [stage accounting](historical-stage-accounting.json) uses the same development role, with 4,581 queries and 4,305 measured active pairs. Each query can receive up to 72 distinct nominations before the later proposals. Together they contain 3,976 active pairs. Of 3,699 queries with a measured active, 272 have none in this initial pool. A perfect choice and ordering restricted to those nominations would give MAP@10 of 0.921611. The later operators can introduce other targets.
+
+For each returned list, take the union of the initial pool and any extra targets in the ten. Give the procedure credit for those extras before measuring the gap. Let `n` be the number of measured actives for a positive query, `u` the number of active targets in that union capped at ten and `a` the active count actually retained at ten. No query on this role has more than ten measured actives. The three contributions to `1 − AP@10` are therefore `(n − u)/n` for missing nominations, `(u − a)/n` for available actives outside the answer and `a/n − AP@10` for ordering. For a role with more than ten actives on a query, first separate the unavoidable cutoff loss `(n − 10)/n` and use `(10 − u)/n` for the remaining missing nominations.
+
+| Historical procedure | MAP@10 | Missing nominations | Outside the ten | Ordering | Active pairs returned from outside the initial pool |
+|---|---:|---:|---:|---:|---:|
+| Initial molecular order | 0.77661 | 0.07839 | 0.06673 | 0.07827 | 0 |
+| Independent specialist with weak-tail protection | 0.77744 | 0.07812 | 0.06516 | 0.07927 | 1 |
+| Joint specialist with weak-tail protection and the 22-owner challenge | 0.79776 | 0.07149 | 0.05660 | 0.07415 | 32 |
+
+The last comparison gained 95 active entries, lost 25 and returned eight fewer measured weak interactions. Of the 95 gains, 31 were outside the original 72 slots. The MAP@10 difference was +0.020313, with an approximate paired 95% interval of +0.008890 to +0.031737 across 264 positive-query groups. The lowest similarity stratum (`sim < 0.50` in the registered development bank) accounted for 72 gains and 12 losses. Its 1,264 positive queries gained 0.042690 MAP@10, with an interval of +0.019365 to +0.066015 across 161 groups. These subgroup intervals are exploratory and unadjusted for multiple comparisons. Changing only the endorsement neighbourhood from 12 to 22 owners left this role's final orders unchanged.
+
+### Sensitivity to development calibration
+
+A separate check kept the omitted-role histories, witness model and downstream logic fixed. It replaced the historical 2 × 32 linear correction with a map that retained just its two input scores for admission and order. The admitted ten changed on 134 of 160 role-zero inputs, including 55 different sets and ten different first choices. In a second block of 160 role-one inputs, 138 lists, 68 sets and 18 first choices changed. The check used no outcomes. It establishes sensitivity to calibration and gives no estimate of which version predicts better. The full pre-Local control also removes the Local forests. H retains its development-selected settings throughout the scored reconstruction.
+
 ## Operating boundary
 
 The [launcher](../src/aigis/release/historical.py) accepts 1–160 standardised parents on the established axis, Balanced only, with `response` set to `false`. The normal admissibility checks for a Joint library still apply. H has its own historical identity policy. Read the per-query `identity_alert` values. Do not infer equivalence to the modern guarded kernel.
@@ -203,3 +221,23 @@ Both prefixes then ran through the same 20-thread Linux [specialist operator](sp
 | Joint Prediction, `starting_order` | 13 | 11 | 0 |
 
 This probe measures repeatability across configurations. It has no labels, cannot identify the more accurate output and does not isolate the contribution of the GPU from other environment differences. Its scope excludes the guarded CPU predictor and the reviewed predictor.
+
+### Which differences can change the answer?
+
+Two [paired CPU checks](historical-portability.json) repeated the Windows and Linux endpoints from the same verified prefixes. A separate 20-thread process for each check reproduced every recorded endpoint array exactly. The checks then started from the Windows prefix and substituted specific Linux fields in memory. They used no outcomes and exported no hybrid predictor.
+
+| Substitution into the Windows prefix | Admitted lists changed | Admitted first choices changed | Expert lists changed | Expert first choices changed |
+|---|---:|---:|---:|---:|
+| Entire Linux prefix | 10 | 2 | 9 | 3 |
+| Graph and text vectors only | 0 | 0 | 0 | 0 |
+| Two ten-entry menus only | 4 | 0 | 4 | 0 |
+| Candidate addresses, preserving common values | 0 | 0 | 0 | 0 |
+| All attached fields on common candidate pairs | 9 | 2 | 7 | 3 |
+| The `prior` field alone on those pairs | 8 | 2 | 5 | 2 |
+| Only field differences of at most 0.001 | 0 | 0 | 0 | 0 |
+| Only field differences above 0.001 | 9 | 2 | 7 | 3 |
+| Only field differences above 0.05 | 6 | 2 | 6 | 3 |
+
+Counts again use the 13 first occurrences. The expert column uses the earlier Phase XX molecular combination before related admission. The two prefixes shared 1,259 query–target addresses out of 1,263 per run. On these shared addresses, 5,658 nonzero field differences were at most 0.001 and 6,192 exceeded 0.001. The latter set included one changed categorical source code. Using just those larger differences reproduced the same four ordered tens as replacing all 13 fields at the shared addresses. The complete 72-slot nomination arrays still differed. The cutoff is a retrospective diagnostic, with no rounding or filtering in the actual predictor.
+
+The result locates a sensitive point in the handoff. The historical `prior` field carries enough variation to change two leading choices by itself. Swapping the stored embeddings at this boundary leaves their earlier effects baked into the candidate fields, so their zero count cannot rule out upstream embedding effects. Neither device can be declared more accurate from this check.

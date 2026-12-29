@@ -1,0 +1,35 @@
+{
+  "archives": {
+    "actual": "3389bb32aa5f47a6bbbe3398164a8056efd719f60a40927261ce4ef4d1c0ba86",
+    "donor": "3935f15c17a2cdd29e2dadbfe739b1e9d9dc02fed4a61a8eacea9a02366a0088",
+    "query": "421692002d511f1587b6f63015342603fedc16fffa5dac06af0972f73d600ced"
+  },
+  "choices": "ab1c32484444301dba65267e3ee283e055d6b47780ce6f7d1c16399f4b72fccc",
+  "observations": "c25fe0ea8ec29af029d0337aa13f4297a4dd4e6a21b14cfb4b182161a28d3500",
+  "original": {
+    "active": 34503,
+    "map10": 0.5636911476120812,
+    "weak": 9485
+  },
+  "prices": "3c7a7fd0b3e347b5d2e97f5dc0e9379819de05961f13cac4e9278fa6802d8f88",
+  "proposal": "4b87f06f53c54dad14db5d87445c1dc89f71df1d3c3ef1233ba09c4666c6e27c",
+  "raw_receipt_sha256": "44ed4d22d401c08fcfbeabea4f477107967ea8f4bb862b8355f551ca7debe220",
+  "source": "de4077e845de5b143dbb9099c4e8db009ecd4e2843c31c27b7e98e4b7e221901",
+  "tables": {
+    "admit.tsv": {
+      "export": "2b0783d0c0352da8070f0ed07482edb57b797851bec1247e7e9e9f58928dbae8",
+      "original": "2b0783d0c0352da8070f0ed07482edb57b797851bec1247e7e9e9f58928dbae8",
+      "rows": 4224
+    },
+    "paired.tsv": {
+      "export": "110cd4880338765d2c2d6240888de491b89797749a62024e92e5327e546fa482",
+      "original": "110cd4880338765d2c2d6240888de491b89797749a62024e92e5327e546fa482",
+      "rows": 1044
+    },
+    "unfamiliar.tsv": {
+      "export": "298439cde93813360845841af83b9130e138a2e09e654352fa47d9c640765eae",
+      "original": "298439cde93813360845841af83b9130e138a2e09e654352fa47d9c640765eae",
+      "rows": 528
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "kAnalogsA": {
+    "args": [
+      "kAnalogsA"
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 24,
+    "original_bundle": "6161e058aa078ec5",
+    "script": "kinase/examples22.py"
+  },
+  "kPanelA": {
+    "args": [
+      20,
+      10,
+      2,
+      "kinase/panel22.py",
+      "kPanelA",
+      "merged",
+      "rewired",
+      "plain",
+      "control",
+      "domain"
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 42,
+    "original_bundle": "8afdca435535ed54",
+    "script": "ops/team22.py"
+  },
+  "kReadA": {
+    "after": "kPanelA",
+    "args": [
+      "kPanelA",
+      "kReadA",
+      "merged",
+      "rewired",
+      "plain",
+      "control",
+      "domain"
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 15,
+    "original_bundle": "996318b5bd892a28",
+    "script": "kinase/assess22.py"
+  },
+  "kRecoveryB": {
+    "after": [
+      "kRefitB",
+      "kRefitC",
+      "kRefitD",
+      "kRefitE"
+    ],
+    "args": [
+      "recoveryA",
+      "recoveryReadA"
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 25,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "kinase/recover_read22.py"
+  },
+  "kRefitB": {
+    "after": "kShapeB",
+    "args": [
+      16,
+      4,
+      5,
+      "kinase/recover22.py",
+      "distancesB",
+      "recoveryA",
+      "topology,single,scrambled,spatial",
+      3,
+      24
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 38,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "ops/team22.py"
+  },
+  "kRefitC": {
+    "after": "kShapeB",
+    "args": [
+      16,
+      4,
+      5,
+      "kinase/recover22.py",
+      "distancesB",
+      "recoveryA",
+      "residual,redistributed,neighbour,contrast",
+      3,
+      24
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 38,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "ops/team22.py"
+  },
+  "kRefitD": {
+    "after": "kShapeB",
+    "args": [
+      12,
+      4,
+      5,
+      "kinase/recover22.py",
+      "distancesB",
+      "recoveryA",
+      "composite,only_identity,no_imputation",
+      3,
+      24
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 38,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "ops/team22.py"
+  },
+  "kRefitE": {
+    "after": "kShapeB",
+    "args": [
+      12,
+      4,
+      5,
+      "kinase/recover22.py",
+      "distancesB",
+      "recoveryA",
+      "potency,admission,moments",
+      3,
+      24
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 38,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "ops/team22.py"
+  },
+  "kShapeB": {
+    "args": [
+      "geoA",
+      "distancesB"
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 26,
+    "original_bundle": "09c3cd184dac8179",
+    "script": "kinase/formation22.py"
+  },
+  "kmFocusA": {
+    "args": [
+      "kAnalogsA",
+      "92e68774f2e9ac22fc293fbe414d3b556260289c685f43f5d3e0c8657fbfeb2e",
+      "kStudyA",
+      "hit,quantitative,sparse,achiral",
+      "69771",
+      26
+    ],
+    "cpu": 4,
+    "env": "gpu",
+    "gb": 20,
+    "gpu": 1,
+    "original_bundle": "7f98a14b2f6b19cb",
+    "script": "kinase/memory22.py"
+  },
+  "kmFreshA": {
+    "args": [
+      "kAnalogsA",
+      "92e68774f2e9ac22fc293fbe414d3b556260289c685f43f5d3e0c8657fbfeb2e",
+      "kStudyA",
+      "scratch,scrambled,ligands,limits",
+      "69771",
+      26
+    ],
+    "cpu": 4,
+    "env": "gpu",
+    "gb": 20,
+    "gpu": 1,
+    "original_bundle": "7f98a14b2f6b19cb",
+    "script": "kinase/memory22.py"
+  },
+  "kmGraphA": {
+    "args": [
+      "kAnalogsA",
+      "92e68774f2e9ac22fc293fbe414d3b556260289c685f43f5d3e0c8657fbfeb2e",
+      "kStudyA",
+      "instance,rewire,ordinary,unrelated",
+      "69771",
+      26
+    ],
+    "cpu": 4,
+    "env": "gpu",
+    "gb": 20,
+    "gpu": 1,
+    "original_bundle": "7f98a14b2f6b19cb",
+    "script": "kinase/memory22.py"
+  },
+  "kmJudgeA": {
+    "after": [
+      "kmGraphA",
+      "kmProxyA",
+      "kmFocusA",
+      "kmFreshA"
+    ],
+    "args": [
+      "kStudyA",
+      "kmJudgeA",
+      "instance,rewire,ordinary,unrelated,sequence,region,absent,crossed,hit,quantitative,sparse,achiral,scratch,scrambled,ligands,limits",
+      "69771",
+      26
+    ],
+    "cpu": 20,
+    "env": "gpu",
+    "gb": 17,
+    "original_bundle": "50839476ac4ccba2",
+    "script": "kinase/memory_read22.py"
+  },
+  "kmProxyA": {
+    "args": [
+      "kAnalogsA",
+      "92e68774f2e9ac22fc293fbe414d3b556260289c685f43f5d3e0c8657fbfeb2e",
+      "kStudyA",
+      "sequence,region,absent,crossed",
+      "69771",
+      26
+    ],
+    "cpu": 4,
+    "env": "gpu",
+    "gb": 20,
+    "gpu": 1,
+    "original_bundle": "7f98a14b2f6b19cb",
+    "script": "kinase/memory22.py"
+  }
+}

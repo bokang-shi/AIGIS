@@ -1,0 +1,78 @@
+{
+  "archive_comparison": "All private numeric lock payloads match bindings.json",
+  "cpu_driver_interfaces": 3,
+  "exact_primary_tables": {
+    "matchedA": {
+      "calibration.tsv": "21d94b3d3d4ef74746bb2664ebf6005e5d59f5ebc6c632e71e6c42b4baeb33e7",
+      "conformal.tsv": "49d547df16df22c2f2104fe051bb784664a46c91564a1618e9232ee8dc02df9d",
+      "coverage.tsv": "4e83d9b26d33f4ebf1dd0912f4de6a426630d5a50df3291b759e64069303d294",
+      "design.tsv": "df9c1417feeef400c7ad8f5d1467b07853c019945e5ac09a1051c257cdd6f61a",
+      "metrics.tsv": "5bd907cb973ec770d64f98fc70a702b8f18f0f8a817054458729b8cbbe7c708d",
+      "paired.tsv": "7e2bd46d136f5760c4c2d552acf4cdefdb113d45963afa8063dbe3130fb60e87",
+      "subgroup_pairs.tsv": "34e6ecab2744d08a69775e30db547e95a03e7443a966e47a6dceee3ab454baaa",
+      "subgroups.tsv": "294faeb21c8a1f8981b21c2ab42df46475dc28cffef2db433c076e7e40c2710b",
+      "workload.tsv": "3cd59d38ad7329266cef74fa3aaed27d1f6cb47523c552040691d0b3ea95809e"
+    },
+    "nearA": {
+      "calibration.tsv": "015b0bab9ea700f899f7d6bf77db6343c8dd481a464520a0004509de437190e2",
+      "conformal.tsv": "4f80f5367956ac7f538f9444b2b200bde3072c404c9306e8beceb0a936f27f86",
+      "coverage.tsv": "e9ecfb489682de4643786738ee46f1618bc71f908d6e6a93d7780a17580816f0",
+      "metrics.tsv": "5bded10c2ee15bbf0f192ec6941501905abf2b87aa1e527a79790a6deedf4c2f",
+      "pairs.tsv": "549613a728ae57f350dd3676b2f5ea68c56f1e83dcea02abfa380bf58083c719",
+      "subgroups.tsv": "ecbafab8ff252d8f02925409f009e63936e823d2cb9c7db1d497d17e25c9ed22",
+      "workload.tsv": "416f6496afbfd67e938f01a278da99270cbbb9183908e3787c913df39b27cc7e"
+    },
+    "routeA": {
+      "affinity.tsv": "e9dbad8578a2ef3be8d16b701ea4cf021522b3563b8496929a89a09e78061a72",
+      "metrics.tsv": "bf7de5e0d52b16765a9927638e5a3a3126af4e017ceb5ec12962052ed24ae56c",
+      "paired.tsv": "5b0f9488e91160ed901f7015dfdc6a185cadc5364f4019ce4d186bc4580c0379",
+      "shuffle.tsv": "48e54be4c7654ab3fb4ac4913a3739894cc93db2a4931cbcd0db3992156e98dc"
+    }
+  },
+  "libraries": {
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.2.0"
+  },
+  "locks": {
+    "matchedA": {
+      "seal": "b2d1b9fed7273c5cc469a3e455862325a51f73d2f598f1b89e02672e10db5408"
+    },
+    "nearA": {
+      "seal": "b51be2fe30609d5c679ed753c71b9809ad213ce4fa08f8da4feb04970d3684af"
+    },
+    "routeA": {
+      "seal": "5fb01ee11332bab7384885b8135a63d1e3b725e7985175936466d90dec2e2091"
+    }
+  },
+  "proofs": {
+    "proof_family22.py": [
+      "PASS matched assignments, complete exclusions, 685 fields, six 180-tree snapshots, exact reload, tamper rejection"
+    ],
+    "proof_near22.py": [
+      "PASS 150 cell cover, equal folds, nested retention, fit, reload and audit assignment"
+    ],
+    "proof_near_rules22.py": [
+      "PASS three hundred direct calibration checks across all twenty-five folds, 30 scores, 210 policies."
+    ],
+    "proof_review22.py": [
+      "PASS 33 methods on invented outcomes, crossed cluster intervals, subgroups and shared product draws"
+    ],
+    "proof_route22.py": [
+      "PASS 45 matched coverage checks and 1484082 prior margin positions, synthetic fit and exact reissue"
+    ],
+    "proof_route_grade22.py": [
+      "PASS 30 policies, 204 contrasts, 18 subgroup rows, direct protein macro vs 125-path assignment lookup"
+    ],
+    "proof_rules22.py": [
+      "PASS 33 scoring procedures, decomposed variance, 231 decision paths, 100 direct p-value checks and ties"
+    ],
+    "proof_uncertainty22.py": [
+      "PASS 27 exact repeater checks + paired products and grouped interaction calibrations on synthetic outcomes"
+    ]
+  },
+  "python": "3.11.9",
+  "scope": "Archive replay and small proof tests. No complete retraining or repeat of full bootstrap tables."
+}

@@ -1,0 +1,665 @@
+{
+  "accounting": "Each positive query contributes 1 minus AP at ten. Its components are the cutoff loss, measured actives unavailable in the union of the 72 and returned ten, available active slots unfilled, and ordering loss among the returned ten. Normalize counts by all active observations before averaging over positive queries.",
+  "calibration": {
+    "controls": [
+      {
+        "admitted": {
+          "cells": 589,
+          "changed_rows": 134,
+          "leaders": 10,
+          "sets": 55
+        },
+        "endpoint_sha256": "99ab8eac8b9ba181ce3d368375e5eec26dc30045809e361625bae506db3e8879",
+        "identity_map": "964fbe43bcab2030bbbf78cf2616d4a0d6507fa0f169f60712d785a43ca90ae9",
+        "initial": {
+          "cells": 586,
+          "changed_rows": 133,
+          "leaders": 10,
+          "sets": 56
+        },
+        "intervention_sha256": "2ef8dd43ef287abea9749d69def61836e22e7dd5f34bc310c3b530ea480f8088",
+        "original_map": "0df92e119463c139264925b8591a608f3857b6a67fc2906b44a2c986675fb2cf",
+        "role": 0,
+        "rows": 160,
+        "rules_changed": 59
+      },
+      {
+        "admitted": {
+          "cells": 634,
+          "changed_rows": 138,
+          "leaders": 18,
+          "sets": 68
+        },
+        "endpoint_sha256": "f40ec30f63f9320cc2841f70a18a5004446d0f2edb00e4e2506737e3bdae6ea1",
+        "identity_map": "964fbe43bcab2030bbbf78cf2616d4a0d6507fa0f169f60712d785a43ca90ae9",
+        "initial": {
+          "cells": 629,
+          "changed_rows": 137,
+          "leaders": 18,
+          "sets": 59
+        },
+        "intervention_sha256": "6771d95b1e07c2d6fe19d3ced525ad694e49b74e42c0a649a9697d70efdda70e",
+        "original_map": "0df92e119463c139264925b8591a608f3857b6a67fc2906b44a2c986675fb2cf",
+        "role": 1,
+        "rows": 160,
+        "rules_changed": 59
+      }
+    ],
+    "labels": false,
+    "scope": "Change the 2 by 32 historical linear map to retain two witness inputs. Later Local logic remains. The pre-Local PriorOnly route is a different intervention.",
+    "sha256": "8c5ce728e81c3ee79098a9ec63ef43109d77f07f11d9b797936a5eda9eb93885"
+  },
+  "contrast": "Signed historical W plus companions. Compare Joint Prediction from adaptive pooling with 22 owner support against Independent Prediction after related admission. The owner count refers to the optional leader vote only.",
+  "counts": "Entry changes include active and weak observations. External means absent from that query\u2019s initial 72 slots. Lost supply and lost admissions are raw active counts after the ten-slot limit. Unknown interactions have no sign.",
+  "description": "Historical H. Eligible later-clock technical reconstruction. Original calibration selected using development data. No new prospective evaluation.",
+  "first": {
+    "evaluation_sha256": "27a304a9b08d6380b79cfdc4e2dac4e9b9106cfbaab0ebe488182d766727c923",
+    "groups": 330,
+    "ledger": {
+      "0": "2e2cdd2708fddbffd57db037c1fef2432218547e5395dc351a14ff4c62cd0e8e"
+    },
+    "nominated_digest": "3065756eb3045f2fe7dd6686edfb818f75e94032fd89ecf75ac1108a1242b482",
+    "nominations": {
+      "all": {
+        "active_in_pool_limit": 3976,
+        "active_in_top10_limit": 4305,
+        "active_nominated": 3976,
+        "assay_active": 4305,
+        "assay_weak": 3438,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 315484,
+        "groups": 264,
+        "n": 4581,
+        "none_present": 272,
+        "pool_cap": 0.9216113750177012,
+        "pool_recall": 0.9216113750177012,
+        "positive": 3699,
+        "weak_nominated": 2608
+      },
+      "close": {
+        "active_in_pool_limit": 729,
+        "active_in_top10_limit": 736,
+        "active_nominated": 729,
+        "assay_active": 736,
+        "assay_weak": 494,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 53179,
+        "groups": 110,
+        "n": 761,
+        "none_present": 4,
+        "pool_cap": 0.9920504385964913,
+        "pool_recall": 0.9920504385964913,
+        "positive": 608,
+        "weak_nominated": 412
+      },
+      "intermediate": {
+        "active_in_pool_limit": 2005,
+        "active_in_top10_limit": 2105,
+        "active_nominated": 2005,
+        "assay_active": 2105,
+        "assay_weak": 1741,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 150300,
+        "groups": 191,
+        "n": 2213,
+        "none_present": 81,
+        "pool_cap": 0.9527223916386478,
+        "pool_recall": 0.9527223916386478,
+        "positive": 1827,
+        "weak_nominated": 1504
+      },
+      "mixed": {
+        "active_in_pool_limit": 1694,
+        "active_in_top10_limit": 1792,
+        "active_nominated": 1694,
+        "assay_active": 1792,
+        "assay_weak": 2160,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 101793,
+        "groups": 68,
+        "n": 1589,
+        "none_present": 77,
+        "pool_cap": 0.9464802661152566,
+        "pool_recall": 0.9464802661152566,
+        "positive": 1589,
+        "weak_nominated": 1768
+      },
+      "multiple": {
+        "active_in_pool_limit": 1016,
+        "active_in_top10_limit": 1089,
+        "active_nominated": 1016,
+        "assay_active": 1089,
+        "assay_weak": 260,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 33919,
+        "groups": 69,
+        "n": 483,
+        "none_present": 16,
+        "pool_cap": 0.9296904268953958,
+        "pool_recall": 0.9296904268953958,
+        "positive": 483,
+        "weak_nominated": 218
+      },
+      "remote": {
+        "active_in_pool_limit": 1242,
+        "active_in_top10_limit": 1464,
+        "active_nominated": 1242,
+        "assay_active": 1464,
+        "assay_weak": 1203,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 112005,
+        "groups": 161,
+        "n": 1607,
+        "none_present": 187,
+        "pool_cap": 0.8427610759493671,
+        "pool_recall": 0.8427610759493671,
+        "positive": 1264,
+        "weak_nominated": 692
+      },
+      "single": {
+        "active_in_pool_limit": 2960,
+        "active_in_top10_limit": 3216,
+        "active_nominated": 2960,
+        "assay_active": 3216,
+        "assay_weak": 1900,
+        "cap_at_ten": 1.0,
+        "distinct_nominations": 218408,
+        "groups": 239,
+        "n": 3216,
+        "none_present": 256,
+        "pool_cap": 0.9203980099502488,
+        "pool_recall": 0.9203980099502488,
+        "positive": 3216,
+        "weak_nominated": 1550
+      }
+    },
+    "outcomes_sha256": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+    "paired": {
+      "all": {
+        "active": {
+          "external_gain": 31,
+          "external_loss": 0,
+          "gained": 95,
+          "lost": 25
+        },
+        "hit1": 0.020546093538794268,
+        "leaders": 748,
+        "map10": {
+          "delta": 0.020313204913096777,
+          "equal_group": 0.021066024740493378,
+          "groups": 264,
+          "hi": 0.03173682168482339,
+          "lo": 0.008889588141370159,
+          "minus_best": 0.01861733177400118,
+          "minus_three": 0.01529881373173213,
+          "n": 3699,
+          "negative": 38,
+          "positive": 76
+        },
+        "orders": 4580,
+        "replacements": 12248,
+        "weak": {
+          "external_gain": 27,
+          "external_loss": 4,
+          "gained": 105,
+          "lost": 113
+        }
+      },
+      "close": {
+        "active": {
+          "external_gain": 0,
+          "external_loss": 0,
+          "gained": 4,
+          "lost": 5
+        },
+        "hit1": -0.003289473684210526,
+        "leaders": 72,
+        "map10": {
+          "delta": 0.004061586257309944,
+          "equal_group": 0.006972397931377977,
+          "groups": 110,
+          "hi": 0.015108596386521421,
+          "lo": -0.006985423871901534,
+          "minus_best": 0.0012516285129350478,
+          "minus_three": -0.0020093547155402808,
+          "n": 608,
+          "negative": 10,
+          "positive": 19
+        },
+        "orders": 761,
+        "replacements": 1779,
+        "weak": {
+          "external_gain": 3,
+          "external_loss": 0,
+          "gained": 11,
+          "lost": 14
+        }
+      },
+      "intermediate": {
+        "active": {
+          "external_gain": 7,
+          "external_loss": 0,
+          "gained": 19,
+          "lost": 8
+        },
+        "hit1": 0.009852216748768473,
+        "leaders": 275,
+        "map10": {
+          "delta": 0.01024034688375137,
+          "equal_group": 0.02515938555481576,
+          "groups": 191,
+          "hi": 0.020769555581139805,
+          "lo": -0.0002888618136370636,
+          "minus_best": 0.007396608098096521,
+          "minus_three": 0.005336366234194742,
+          "n": 1827,
+          "negative": 23,
+          "positive": 39
+        },
+        "orders": 2212,
+        "replacements": 5517,
+        "weak": {
+          "external_gain": 17,
+          "external_loss": 3,
+          "gained": 56,
+          "lost": 43
+        }
+      },
+      "mixed": {
+        "active": {
+          "external_gain": 0,
+          "external_loss": 0,
+          "gained": 10,
+          "lost": 9
+        },
+        "hit1": 0.012586532410320957,
+        "leaders": 106,
+        "map10": {
+          "delta": 0.01041434831397072,
+          "equal_group": 0.020611813721021915,
+          "groups": 68,
+          "hi": 0.023364701755449052,
+          "lo": -0.002536005127507613,
+          "minus_best": 0.006190923579245214,
+          "minus_three": 0.0030819505349336746,
+          "n": 1589,
+          "negative": 11,
+          "positive": 21
+        },
+        "orders": 1589,
+        "replacements": 3879,
+        "weak": {
+          "external_gain": 13,
+          "external_loss": 4,
+          "gained": 39,
+          "lost": 86
+        }
+      },
+      "multiple": {
+        "active": {
+          "external_gain": 13,
+          "external_loss": 0,
+          "gained": 32,
+          "lost": 6
+        },
+        "hit1": 0.004140786749482402,
+        "leaders": 106,
+        "map10": {
+          "delta": 0.028624119535092623,
+          "equal_group": 0.006336169880940336,
+          "groups": 69,
+          "hi": 0.053300605297512585,
+          "lo": 0.003947633772672661,
+          "minus_best": 0.01740632515632516,
+          "minus_three": 0.010600155128950944,
+          "n": 483,
+          "negative": 10,
+          "positive": 26
+        },
+        "orders": 483,
+        "replacements": 1052,
+        "weak": {
+          "external_gain": 2,
+          "external_loss": 0,
+          "gained": 12,
+          "lost": 4
+        }
+      },
+      "remote": {
+        "active": {
+          "external_gain": 24,
+          "external_loss": 0,
+          "gained": 72,
+          "lost": 12
+        },
+        "hit1": 0.04746835443037975,
+        "leaders": 401,
+        "map10": {
+          "delta": 0.042689862952916754,
+          "equal_group": 0.04530183171430517,
+          "groups": 161,
+          "hi": 0.06601513977348492,
+          "lo": 0.01936458613234859,
+          "minus_best": 0.038167471538189335,
+          "minus_three": 0.030171000272913764,
+          "n": 1264,
+          "negative": 23,
+          "positive": 49
+        },
+        "orders": 1607,
+        "replacements": 4952,
+        "weak": {
+          "external_gain": 7,
+          "external_loss": 1,
+          "gained": 38,
+          "lost": 56
+        }
+      },
+      "single": {
+        "active": {
+          "external_gain": 18,
+          "external_loss": 0,
+          "gained": 63,
+          "lost": 19
+        },
+        "hit1": 0.023009950248756218,
+        "leaders": 369,
+        "map10": {
+          "delta": 0.01906501717602464,
+          "equal_group": 0.025998677831428427,
+          "groups": 239,
+          "hi": 0.031201752270216813,
+          "lo": 0.0069282820818324636,
+          "minus_best": 0.017052558865332818,
+          "minus_three": 0.0136476641129638,
+          "n": 3216,
+          "negative": 30,
+          "positive": 61
+        },
+        "orders": 3215,
+        "replacements": 8457,
+        "weak": {
+          "external_gain": 11,
+          "external_loss": 4,
+          "gained": 27,
+          "lost": 82
+        }
+      }
+    },
+    "queries": 4581,
+    "query_digest": "c126baed7b56095b99ea7ffd20146d46ffd1f54a6956759ebab3b07d56a3b346",
+    "reader": [
+      "e3b0cb60c481beece19e17442543cf7e44bd913ccd997d97a7e0207e2deb26c0",
+      "36e3498c880abcd949228a860dfb5be84873f01a3f29f2fb8a4cfa3648b8c69e"
+    ],
+    "roles": [
+      0
+    ],
+    "stages": {
+      "adaptive": {
+        "active1": 2839,
+        "active10": 3759,
+        "active_leaders_outside_pool": 4,
+        "attainable_union": 0.9285051300866387,
+        "covered": 3257,
+        "external_ap_ceiling_lift": 0.006893755068937551,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.056511412350828405,
+          "ordering": 0.07422899582469737,
+          "unoffered": 0.07149486991336139
+        },
+        "groups": 330,
+        "hit1": 0.7675047310083807,
+        "lost_admissions": 249,
+        "lost_supply": 297,
+        "map10": 0.7977647219111128,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 32,
+        "new_weaks": 29,
+        "positions_outside_pool": 2700,
+        "positive_n": 3699,
+        "preference": 0.8863833198477628,
+        "recall": 0.8719937177358101,
+        "weak1": 293,
+        "weak10": 2032
+      },
+      "adaptive__W_complete__companions": {
+        "active1": 2839,
+        "active10": 3758,
+        "active_leaders_outside_pool": 4,
+        "attainable_union": 0.9285051300866387,
+        "covered": 3257,
+        "external_ap_ceiling_lift": 0.006893755068937551,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.056601526796174,
+          "ordering": 0.07414746370747992,
+          "unoffered": 0.07149486991336139
+        },
+        "groups": 330,
+        "hit1": 0.7675047310083807,
+        "lost_admissions": 250,
+        "lost_supply": 297,
+        "map10": 0.7977561395829847,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 32,
+        "new_weaks": 29,
+        "positions_outside_pool": 2700,
+        "positive_n": 3699,
+        "preference": 0.8863833198477628,
+        "recall": 0.8719036032904646,
+        "weak1": 293,
+        "weak10": 2008
+      },
+      "adaptive_atom__W_complete__companions": {
+        "active1": 2839,
+        "active10": 3758,
+        "active_leaders_outside_pool": 4,
+        "attainable_union": 0.9285051300866387,
+        "covered": 3257,
+        "external_ap_ceiling_lift": 0.006893755068937551,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.056601526796174,
+          "ordering": 0.07414746370747992,
+          "unoffered": 0.07149486991336139
+        },
+        "groups": 330,
+        "hit1": 0.7675047310083807,
+        "lost_admissions": 250,
+        "lost_supply": 297,
+        "map10": 0.7977561395829847,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 32,
+        "new_weaks": 29,
+        "positions_outside_pool": 2700,
+        "positive_n": 3699,
+        "preference": 0.8863833198477628,
+        "recall": 0.8719036032904646,
+        "weak1": 293,
+        "weak10": 2008
+      },
+      "admitted": {
+        "active1": 2755,
+        "active10": 3679,
+        "active_leaders_outside_pool": 0,
+        "attainable_union": 0.9216113750177012,
+        "covered": 3195,
+        "external_ap_ceiling_lift": 0.0,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.06754142046112849,
+          "ordering": 0.07758500259615425,
+          "unoffered": 0.07838862498229894
+        },
+        "groups": 330,
+        "hit1": 0.7447958907812923,
+        "lost_admissions": 297,
+        "lost_supply": 329,
+        "map10": 0.7764849519604183,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 0,
+        "new_weaks": 4,
+        "positions_outside_pool": 1383,
+        "positive_n": 3699,
+        "preference": 0.881420629925979,
+        "recall": 0.8540699545565725,
+        "weak1": 303,
+        "weak10": 1943
+      },
+      "combined": {
+        "active1": 2764,
+        "active10": 3684,
+        "active_leaders_outside_pool": 0,
+        "attainable_union": 0.9216113750177012,
+        "covered": 3200,
+        "external_ap_ceiling_lift": 0.0,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.0661472212567103,
+          "ordering": 0.07802377233372097,
+          "unoffered": 0.07838862498229894
+        },
+        "groups": 330,
+        "hit1": 0.7472289808056232,
+        "lost_admissions": 292,
+        "lost_supply": 329,
+        "map10": 0.7774403814272698,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 0,
+        "new_weaks": 4,
+        "positions_outside_pool": 1383,
+        "positive_n": 3699,
+        "preference": 0.8803710030267613,
+        "recall": 0.8554641537609908,
+        "weak1": 303,
+        "weak10": 2005
+      },
+      "initial": {
+        "active1": 2755,
+        "active10": 3681,
+        "active_leaders_outside_pool": 0,
+        "attainable_union": 0.9216113750177012,
+        "covered": 3198,
+        "external_ap_ceiling_lift": 0.0,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.06673296515145663,
+          "ordering": 0.07826903560378823,
+          "unoffered": 0.07838862498229894
+        },
+        "groups": 330,
+        "hit1": 0.7447958907812923,
+        "lost_admissions": 295,
+        "lost_supply": 329,
+        "map10": 0.7766093742624561,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 0,
+        "new_weaks": 4,
+        "positions_outside_pool": 1383,
+        "positive_n": 3699,
+        "preference": 0.8812835266265094,
+        "recall": 0.8548784098662444,
+        "weak1": 303,
+        "weak10": 2002
+      },
+      "previous": {
+        "active1": 2844,
+        "active10": 3759,
+        "active_leaders_outside_pool": 4,
+        "attainable_union": 0.9285051300866387,
+        "covered": 3257,
+        "external_ap_ceiling_lift": 0.006893755068937551,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.056511412350828405,
+          "ordering": 0.07411635276801538,
+          "unoffered": 0.07149486991336139
+        },
+        "groups": 330,
+        "hit1": 0.7688564476885644,
+        "lost_admissions": 249,
+        "lost_supply": 297,
+        "map10": 0.7978773649677948,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 32,
+        "new_weaks": 29,
+        "positions_outside_pool": 2700,
+        "positive_n": 3699,
+        "preference": 0.8866979831580208,
+        "recall": 0.8719937177358101,
+        "weak1": 306,
+        "weak10": 2032
+      },
+      "related": {
+        "active1": 2764,
+        "active10": 3689,
+        "active_leaders_outside_pool": 0,
+        "attainable_union": 0.9218817183537379,
+        "covered": 3204,
+        "external_ap_ceiling_lift": 0.0002703433360367667,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.0650748593570978,
+          "ordering": 0.07916792540812546,
+          "unoffered": 0.07811828164626217
+        },
+        "groups": 330,
+        "hit1": 0.7472289808056232,
+        "lost_admissions": 288,
+        "lost_supply": 328,
+        "map10": 0.7776389335885147,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 1,
+        "new_weaks": 6,
+        "positions_outside_pool": 2801,
+        "positive_n": 3699,
+        "preference": 0.8654814348646948,
+        "recall": 0.85680685899664,
+        "weak1": 303,
+        "weak10": 2043
+      },
+      "related__W_complete__companions": {
+        "active1": 2763,
+        "active10": 3688,
+        "active_leaders_outside_pool": 0,
+        "attainable_union": 0.9218817183537379,
+        "covered": 3204,
+        "external_ap_ceiling_lift": 0.0002703433360367667,
+        "gaps": {
+          "k_limit": 0.0,
+          "not_retained": 0.06516497380244339,
+          "ordering": 0.07927380988140653,
+          "unoffered": 0.07811828164626217
+        },
+        "groups": 330,
+        "hit1": 0.7469586374695864,
+        "lost_admissions": 289,
+        "lost_supply": 328,
+        "map10": 0.7774429346698879,
+        "mixed_n": 1589,
+        "n": 4581,
+        "new_actives": 1,
+        "new_weaks": 6,
+        "positions_outside_pool": 2803,
+        "positive_n": 3699,
+        "preference": 0.8674743024963288,
+        "recall": 0.8567167445512944,
+        "weak1": 303,
+        "weak10": 2016
+      }
+    },
+    "summary_sha256": "0c2e3f0d4c1f4c5f998ed1b0c83a89cbd8a33a14f17a7d13b8c3c3e042ad177c"
+  },
+  "uncertainty": "Approximate group-sandwich 95% intervals, no multiplicity correction. Similarity bands are from the signed later development field sim. Remote below 0.5, intermediate from 0.5 to below 0.7, close at least 0.7.",
+  "version": 1
+}

@@ -1,0 +1,15 @@
+# Quantitative evidence at fixed approval exposure
+
+This extends [the approved-response contract](APPROVED_RESPONSE.md). The master source has 639,648 observations from 323,810 D ligands over 2,325 of the 2,607 comparison targets. No approved query or document of a scored observation enters. The source has 534,903 exact and 104,745 bounded values. Mixed activity sensitivity will use all directly measured endpoints, with the same conflicts discarded as before. Only outcomes attached to the retrospective common development panel can be used for comparison.
+
+## Models fixed before scoring
+
+Combine a five-fingerprint ligand encoder and a two-level drug–target score. Each compound predicts a common response plus four correlated endpoint adjustments. Separately learn research coverage and active-only retrieval. A common scale and four endpoint parameters describe response dispersion. Use a robust logistic threshold likelihood, retaining both censoring directions. Exact values are log10 molar potencies measured relative to 5.5. Thresholds distinguish at most 1,000 nM from at least 10,000 nM. Neither unreported results nor intermediate concentrations count as negative labels.
+
+Fit one sign-based model with the same enrollment and retrieval terms. A second additionally learns calibrated responses from exact and bounded measurements. The third includes contrast supervision on chemicals and proteins together. Sample comparisons observed within the same document, compound and endpoint, and rectangles spanning distinct molecular scaffolds with a reversed ordering under the same endpoint. Compound-only and target-only effects cancel in a rectangle. There are 67,526 distinct within-document training instances and a capped bank of 32,922 cross-scaffold reversals. Keep panels with conflicting labels out of the contrast for that cell.
+
+Compare the contrast learner using separately connected target outputs, a normalized biological basis and a reassignment control. The anchored biological representation is estimated without approved labels or assay outcomes from sequence, ESM receptor regions, predicted cavity, Pfam and pre-2024 molecular functions. A separate cavity reassignment within each protein and sequence-only version are sensitivity analyses. Apply the same biological configuration to training with all shared nonempty scaffolds excluded. The older D refit may receive more information than those on the stricter split and must retain its own label.
+
+## Readout
+
+Use scores after 6, 12, 18 and 24 full epochs with weights .10, .30, .35, .25. No selection by approved results. Primary response is the average of four untransformed endpoint locations for mixed panels or the matching endpoint for single panels. The arithmetic common location, threshold and conditional retrieval scores are secondary. Report ranking on historical D as a separate comparator, along with the earlier approved-drug protocols for Atlas and CASTER. Use the original tie, support and macro rules. Do not credit a change in membership as pure discrimination. Pair all effects at the chemical group level where possible.
