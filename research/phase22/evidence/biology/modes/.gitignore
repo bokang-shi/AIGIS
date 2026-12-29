@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/components.tsv
+!/cost.tsv
+!/paired.tsv

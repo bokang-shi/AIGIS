@@ -1,0 +1,144 @@
+{
+  "derived": {
+    "agreement.tsv": {
+      "bytes": 5429,
+      "rows": 36,
+      "sha256": "843d997c0d3fb46e5fd1302468154111e5d3f4502de9646c3a50e0391fa45452"
+    },
+    "corrections.tsv": {
+      "bytes": 115391,
+      "rows": 504,
+      "sha256": "f02273501c411ba5936cc41b78164895586ee620a01ef47c3ddb9eef4823b326"
+    },
+    "mechanism.tsv": {
+      "bytes": 14149,
+      "rows": 72,
+      "sha256": "67a1a6b05039f3efb1a599e2286c92141c29849f81c2b5cdad84d32e61457383"
+    }
+  },
+  "development_only": true,
+  "files": {
+    "bindingdb/comparisons.tsv": {
+      "bytes": 277392,
+      "rows": 648,
+      "sha256": "b561f507bba1f89c77f809bcac4107beab7b14e2458d9553915fbad15b4ff328"
+    },
+    "bindingdb/concordance.tsv": {
+      "bytes": 4054,
+      "rows": 81,
+      "sha256": "a4ff1b31a38bdb97dbc08c73459f95e8566ef96224b6dd9b0bc67063b30eb41d"
+    },
+    "bindingdb/eligibility.tsv": {
+      "bytes": 6030,
+      "rows": 96,
+      "sha256": "9742a4df00bb7e35a45381f189586c63564d98c11b5d79f1a54a0d93ff599114"
+    },
+    "bindingdb/partitions.tsv": {
+      "bytes": 429237,
+      "rows": 2304,
+      "sha256": "b0fb3ea704f1e060286e59c854882eba7874feace013e9ca9123d607e3aee115"
+    },
+    "bindingdb/placement.tsv": {
+      "bytes": 69699,
+      "rows": 656,
+      "sha256": "b8a779c7fb9bf34f194b023f21f70880d9c2905e1280f6c2f5d9e1ec5b813aa1"
+    },
+    "bindingdb/reversals.tsv": {
+      "bytes": 13807,
+      "rows": 126,
+      "sha256": "b7513d9297b7047db34b6da1cb2854ce78ffccb44e617c82d5234bd872ab3af8"
+    },
+    "bindingdb/seeds.tsv": {
+      "bytes": 67760,
+      "rows": 492,
+      "sha256": "181e2c2d9173835c0812b7c0f436504792f97df9b5860e556010196a211d8ac0"
+    },
+    "bindingdb/stability.tsv": {
+      "bytes": 91289,
+      "rows": 576,
+      "sha256": "e837643a2bf4cf4ed7080ad7c427f7d144938a66293d8ac424f7b35111e0cc34"
+    },
+    "bindingdb/summary.tsv": {
+      "bytes": 13926,
+      "rows": 82,
+      "sha256": "f6752ee340f020905510c6cb93ff7d7e8128a334619b4fde64ab34762c91a3a3"
+    },
+    "bindingdb/support.tsv": {
+      "bytes": 4719,
+      "rows": 192,
+      "sha256": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920"
+    },
+    "bindingdb/whole.tsv": {
+      "bytes": 10771,
+      "rows": 82,
+      "sha256": "06dc03aa6710294848109d671c720a0be6092474ad8f078a7d322a6b958172b2"
+    },
+    "bindingdb/whole_contrasts.tsv": {
+      "bytes": 267588,
+      "rows": 648,
+      "sha256": "8532cc93eac39eda847a4be00e2661e775c31265938dc826519649e4f74c54da"
+    },
+    "biosnap/comparisons.tsv": {
+      "bytes": 277919,
+      "rows": 648,
+      "sha256": "781bdc1b1e2ddd181e747c2edffe7b7b17a18c34cc66a8ec9af63c4b71eb3540"
+    },
+    "biosnap/concordance.tsv": {
+      "bytes": 3979,
+      "rows": 81,
+      "sha256": "b0998e63efb6289933d9807565a6213f48ddbb60747a27d5c96aeb08ae7c98c8"
+    },
+    "biosnap/eligibility.tsv": {
+      "bytes": 5902,
+      "rows": 96,
+      "sha256": "4f4820098f29359c8aad7e8c89d59223aa7c0632ccdc6d35860eb63737eec67a"
+    },
+    "biosnap/partitions.tsv": {
+      "bytes": 378750,
+      "rows": 2304,
+      "sha256": "ff821a70d374a1d633d03afde9a5477124ce46a02f2acacfa75b8b46fa7aae9e"
+    },
+    "biosnap/placement.tsv": {
+      "bytes": 55907,
+      "rows": 656,
+      "sha256": "576eeca57643a48012ac31fadc73110f6e7ac9ef2a395a2f2b494a94c7f9037a"
+    },
+    "biosnap/reversals.tsv": {
+      "bytes": 13351,
+      "rows": 126,
+      "sha256": "a94a930c0076ddbc643381f7ac4fba3219f31cdfcd6125412cc8a19a80e3b42a"
+    },
+    "biosnap/seeds.tsv": {
+      "bytes": 67552,
+      "rows": 492,
+      "sha256": "5f263b886327b85794bfaa25fbb6bf2072ad3107a598d508721cb9b87a195f80"
+    },
+    "biosnap/stability.tsv": {
+      "bytes": 87667,
+      "rows": 576,
+      "sha256": "985a2a0c32460c9eedf5bd1531e12224306821b0d4126111ccc278672c4631e1"
+    },
+    "biosnap/summary.tsv": {
+      "bytes": 13618,
+      "rows": 82,
+      "sha256": "d596af0a29d7c8c1d217dea5e5f423f03d3023ac6b61dcef3526f43497fa4568"
+    },
+    "biosnap/support.tsv": {
+      "bytes": 4581,
+      "rows": 192,
+      "sha256": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942"
+    },
+    "biosnap/whole.tsv": {
+      "bytes": 10731,
+      "rows": 82,
+      "sha256": "53a124431382f26139e6958b8936d04211c2d9d6930a5d961897f16b70348b17"
+    },
+    "biosnap/whole_contrasts.tsv": {
+      "bytes": 269452,
+      "rows": 648,
+      "sha256": "bf4ef92e4f8ed578bdcfada5f93e14ccb202a35f28cd4e9b544eb293bf37a843"
+    }
+  },
+  "proof": "4703c4a410afc342881a8cbec65b76a5aeec228390aecd4d47b710b89448ec21",
+  "readme": "6989eec21677996e9c222e5b1bbc937c3c9ccad84faa63c21e139456d9ba3481"
+}

@@ -1,0 +1,44 @@
+{
+ "bank": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "choices": {
+  "budget": [
+   "ind_budget_maximum",
+   "joint_budget_rescue_maximum"
+  ],
+  "conservative": [
+   "ind_budget_cautious",
+   "joint_budget_rescue_cautious"
+  ],
+  "maximum": [
+   "ind_primary_maximum",
+   "joint_high_rescue_maximum"
+  ],
+  "replay": [
+   "ind_replay",
+   "joint_replay"
+  ],
+  "xx": [
+   "ind_xx",
+   "joint_xx"
+  ]
+ },
+ "code": "63af8815ee7a323133750fbf8f27f41eabc82d3a3d17c95cb2050974269a04d4",
+ "production": false,
+ "reserved": false,
+ "selection": true,
+ "source": "6d0fe9d6e72e1db9cdc9c19ce12eb85f4ecebeee2d60f2129d74d10ef9b450e3",
+ "tables": {
+  "components": {
+   "rows": 700,
+   "sha256": "af70fcb1499f1176b074af8855a16ad008b09ab19f64d20ab0d1a8a759226e65"
+  },
+  "cost": {
+   "rows": 1050,
+   "sha256": "e3d60b0c7d3f1764456d475654105676c7d4b8b9ce01b201b8b393f0d308ef51"
+  },
+  "paired": {
+   "rows": 1974,
+   "sha256": "807029d8dd8de698e5bc14ea6626df69b8f3b7fd41e6e2f5f7efb5d4577ddcae"
+  }
+ }
+}
