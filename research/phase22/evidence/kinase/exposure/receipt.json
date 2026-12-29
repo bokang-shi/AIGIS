@@ -1,0 +1,40 @@
+{
+  "code": "e7ef79b5b5d54f36fd2facca4d1f72ffe16ba53355ba7faec49ede19694d6150",
+  "development": 947,
+  "draws": 4096,
+  "inputs": {
+    "controls": "1562cd4e555e9cf4b10ff3afa5d6bd41ba7ab0f90b134f36f1bc70ec2d6d3374",
+    "current": "1af37999ed5a5ac1c08724791550347ca92ab6c1c926242589c60565c72af70e",
+    "ligands": "1a2c0be8702012f2aaf8f20b4e8b051a8bb1fb1a29025896c8eef526dba8fc18",
+    "prior": "568888476ab87c1e0679641cb6a1bb3e6f2b18707fd8634ba57eaf4759f0a8e3",
+    "proteins": "dce5b61530b73d5071169e81774378772c1644582e75cb541a3760a8f444f772",
+    "reports": "747daf37c580315c6788dc733d359b70d2bc8c3cbc05446cce363e650f49f019",
+    "surface": "eeb06811d5d38e03587c0b859ec6ba181ab2a8fbf0fb62e1d0744e527dc9a958"
+  },
+  "raw_receipt_sha256": "59be1eafba978128397d803b89c1359d4850c52927b8f27788ece631a38ae142",
+  "rdkit": "2024.03.4",
+  "scorer": "82cf5acc7d49215e3ffb1c8b44848626663d439eb9367d7b9739f5d400e1432b",
+  "seed": 82235,
+  "tables": {
+    "contrasts.tsv": {
+      "export": "116b7f720df7e879e17085472322d4206d75e3130d40ffcd7a4da0dbd38fe334",
+      "original": "116b7f720df7e879e17085472322d4206d75e3130d40ffcd7a4da0dbd38fe334",
+      "rows": 2650
+    },
+    "exposure.tsv": {
+      "export": "2038627173632741cb990dc341e91a586712c6da87255f608846e96c71e86e53",
+      "original": "2038627173632741cb990dc341e91a586712c6da87255f608846e96c71e86e53",
+      "rows": 6
+    },
+    "fixed.tsv": {
+      "export": "18e4bb885de2409535aa7ad852fd2a2807b0754e05e55c1090a7e9d7150d35a5",
+      "original": "18e4bb885de2409535aa7ad852fd2a2807b0754e05e55c1090a7e9d7150d35a5",
+      "rows": 42
+    },
+    "scores.tsv": {
+      "export": "4786910d79a1a77558c1422fd1dc4427037018fc842f900302364193785fee61",
+      "original": "4786910d79a1a77558c1422fd1dc4427037018fc842f900302364193785fee61",
+      "rows": 406
+    }
+  }
+}

@@ -47,6 +47,56 @@ class ReviewedBatchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 batch.inspection(case, out)
 
+    def test_optional_worker_and_reviewed_library_are_pinned(self):
+        self.assertEqual(batch.entrypoint(False), batch.WORKER)
+        self.assertEqual(batch.entrypoint(True), batch.ACCELERATED)
+        with patch.object(batch, "KERNEL_SHA", "0" * 64):
+            self.assertEqual(batch.entrypoint(False), batch.WORKER)
+            with self.assertRaisesRegex(ValueError, "acceleration source"):
+                batch.entrypoint(True)
+
+    def test_optional_receipts_identify_numerical_checks(self):
+        proof = json.loads((ROOT / "docs/reviewed-acceleration.json").read_bytes())["source_launcher"]
+        self.assertEqual(proof["launcher_sha256"], batch.script_sha(Path(batch.__file__)))
+        active = None
+        for group in proof["groups"]:
+            record = dict(backend=group["backend"])
+            if group["checks"]:
+                active = group["checks"]
+                record.update(acceleration=active)
+            batch.backend(record)
+        self.assertTrue(active)
+        for changes in (dict(kernel_sha256="0" * 64), dict(checked={}), dict(calls={}),
+                        dict(calls={}, checked={}), dict(checked=dict(active["checked"], field=False)),
+                        dict(checked={"field": 1}, calls={"field": 1})):
+            with self.subTest(change=changes), self.assertRaises(ValueError):
+                batch.backend(dict(backend=batch.FAST_BACKEND, acceleration=dict(active, **changes)))
+        for record in (dict(backend=batch.FAST_BACKEND), dict(backend="unsupported"),
+                       dict(backend="shared-cpu", acceleration=active)):
+            with self.assertRaises(ValueError):
+                batch.backend(record)
+
+    def test_large_requests_rejected_before_accelerated_worker_starts(self):
+        sample = json.loads((EXAMPLE / "reviewed.json").read_bytes())
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root)
+            path = folder / "large.json"
+            sample["queries"] = [dict(sample["queries"][0], query_id=f"row-{i}") for i in range(40)]
+            path.write_text(json.dumps(sample), encoding="utf8")
+            self.assertEqual(next(batch.load_cases([path]))[1].size, 40)
+            with patch.dict(os.environ, {"TMPDIR": root, "PBS_JOBID": "offline-test"}), \
+                    patch.object(batch.Installation, "read"), patch.object(batch, "process") as call:
+                with self.assertRaisesRegex(ValueError, "39 rows"):
+                    batch.execute([path], folder / "out", None, accelerated=True)
+                call.assert_not_called()
+                self.assertFalse((folder / "out").exists())
+
+    def test_verification_detects_backend_from_completed_receipt(self):
+        import contextlib
+        import io
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            batch.main(["--verify", "--accelerated", "--output", "unused", "unused.json"])
+
     def test_requires_a_scheduled_allocation(self):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(RuntimeError):

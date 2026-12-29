@@ -14,6 +14,14 @@
     "reuse": "18495fca328db78372d817e3c303643997dcb566c12c60a0679fee4de7140e9c",
     "standalone": "24cdcbf664a2c8a15bdbdbc045e876f0098439c37a9a0ef22d7f82bdef24965d"
   },
+  "current_helper": "ad323d82ba8d828494d8fd1f4fe9e0981332d7557bb79e4e7a57908860df8f3b",
+  "frozen_leader": {
+    "axis": "782efe60d96160704d869deda67c24eb7f98a28302df1d97bd7083ece1e263cb",
+    "eligible_leaders": 81,
+    "positions": 2,
+    "rule": "Keep the admission order leader. Insert up to two supported partners before surviving lower ranks.",
+    "strategy": "admission_companions"
+  },
   "helper": "9170f3a6a8d785d1fceccfd0151e3b58b8d333044b2586e51c4cfcbc69b96a79",
   "helpers": "8b6fc5cfdad68bf7a3f708e0de6fa4f65a225700af79c1d55082aaba89262c0b",
   "identity": {

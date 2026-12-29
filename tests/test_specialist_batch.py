@@ -55,6 +55,59 @@ class PrivatePlan(unittest.TestCase):
             with self.subTest(extension=extension), self.assertRaises(ValueError):
                 tool.request(dict(tool.read(case()), **extension), "historical")
 
+    def test_leader_protected_export_and_existing_companion_crosscheck(self):
+        current = [f"A{i:05d}" for i in range(10)]
+        partners = {f"A{i:05d}": [] for i in range(12)}
+        partners[current[0]] = ["A00010", current[4]]
+        admitted = current[:9] + ["A00011"]
+        challenged = [current[1], current[0], *admitted[2:]]
+        known = dict(starting_order=current, admission=admitted,
+                     admission_complete=challenged, admission_complete__companions=challenged)
+        issued = tool.frozen_leader(known, partners)
+        self.assertEqual(issued, [current[0], "A00010", current[4], *current[1:4], *current[5:9]])
+        self.assertEqual(len(set(issued)), 10)
+        self.assertEqual(issued[0], current[0])
+        with self.assertRaises(ValueError):
+            tool.frozen_leader(dict(known, admission_complete__companions=current), partners)
+        with self.assertRaises(ValueError):
+            tool.frozen_leader(dict(known, admission=challenged), partners)
+        for invalid in [current[:-1], current[:9] + [current[1]], current[:9] + ["X00001"]]:
+            with self.assertRaises(ValueError):
+                tool.add_partners(invalid, partners)
+
+    def test_partner_identity_mask_required(self):
+        index = tool.read(tool.INDEX)
+        target = index["identity"]
+        screen = dict(index=target["sha256"], source=target["source_ligands"],
+                      related=target["expanded_rows"], passed=2)
+        proof = dict(companion_screen=screen,
+                     companions=dict(ledger=index["admission"]["companion_ledger"]))
+        tool.check_screen(dict(eligible=2, details=proof), index)
+        for changed in (dict(passed=1), dict(index="0" * 64), dict(source=0), dict(related=0)):
+            bad = dict(proof, companion_screen=dict(screen, **changed))
+            with self.assertRaises(ValueError):
+                tool.check_screen(dict(eligible=2, details=bad), index)
+
+    def test_partner_seal_and_stored_statistics(self):
+        manifest = tool.read(tool.INDEX)
+        helper = tool.digest(Path(tool.__file__).read_bytes().replace(b"\r\n", b"\n"))
+        self.assertEqual(manifest["current_helper"], helper)
+        aggregate = tool.read(ROOT / "docs/specialist-transfer.json")
+        self.assertEqual(aggregate["operator_export_sha256"], helper)
+        self.assertEqual(sum(len(a) for m in aggregate["statistics"].values() for a in m.values()), 40)
+        for choices in aggregate["statistics"].values():
+            for variants in choices.values():
+                x = variants["initial"]["overall"]
+                y = variants["admission_companions"]
+                self.assertEqual(y["overall"]["active1"], x["active1"])
+                self.assertEqual(y["overall"]["weak1"], x["weak1"])
+                self.assertAlmostEqual(y["overall"]["map10"] - x["map10"], y["paired_map"]["delta"])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "wrong.npz"
+            path.write_bytes(b"not an approved file")
+            with self.assertRaisesRegex(ValueError, "Wrong partner asset"):
+                tool.load_partners(path, path, manifest)
+
     def test_historical_requires_matching_frozen_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
