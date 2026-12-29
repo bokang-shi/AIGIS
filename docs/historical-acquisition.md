@@ -2,6 +2,10 @@
 
 Use this separate offline launcher to study the historical decision procedure with fresh inputs. For ordinary inference see the [research release](research-release.md). The private browser cannot select H. Authorised operators can also [run and audit private ordinal specialists](specialist-operator.md) from raw structures.
 
+The [four-role reconstruction](historical-roles.md) measures the two historical specialists over 18,323 eligible development inputs. The [Community comparison](historical-community.md) adds new molecular graph proposals. The [two-environment audit](historical-backends.md) traces membership and ranking changes separately, including the effect of changing one molecular block on the rest of a Joint library. The archive controls differ between the two reconstruction tables. Both tables identify the version they use.
+
+From a source checkout, run `python docs/check_historical_roles.py`. This dependency-free check pools the role summaries, checks shared order digests and reconciles paired differences and backend counts without accessing private predictions. It cannot verify individual assay labels or establish predictive accuracy.
+
 ## What the historical comparisons measure
 
 The engineering question is how closely the raw molecular pipeline reproduces earlier research decisions. The [aggregate evidence](historical-comparisons.json) covers a previously inspected development role. Earlier calibration used the full development population, even though the reconstruction used role-zero models wherever a role was required. The intervals describe paired differences on these records. They do not establish generalisation.

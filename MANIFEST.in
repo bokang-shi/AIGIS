@@ -43,3 +43,4 @@ include docs/historical-throughput.json
 include docs/historical-library.json
 include docs/repeat-acceleration.json docs/target-index.json
 include docs/historical-backend-block.json
+include docs/historical-roles.json docs/historical-community.json docs/historical-backends.json docs/check_historical_roles.py
