@@ -19,3 +19,7 @@ The fixed inputs are individually hashed. No reranked output is read by a predic
 - `stratify22.py` takes the seven kinase files together with `--events`, `--types` (the endpoint packet just produced), `--assays`, `--metadata` and `--policies` from the six-screen study, plus `--out`. Specify the `choice` directory containing `review19.py` on the Python path. The sensitivity study used RDKit 2024.03.4. The historical Windows scorer had SHA-256 `f7af34fcc1fd446d29b00061f4aa2eb075186fb466f16d4810707cd765e21cd1`. A Linux run compiles the supplied source.
 
 The reconstructed source proxy includes broader evidence than a single pharmacological endpoint. In particular, a large value for residual activity has the opposite interpretation to a large value for inhibition. The sensitivity study retains the original broad reconstruction alongside other definitions. A new definition never changes a model's predictions.
+
+## Library extension
+
+Run `library22.py` with the same `--surface`, `--ligands`, `--controls` and `--current` files as the listed-pair test. Use a new `--out` directory. Optionally split `--step issue` and `--step grade` into independent calls. Grading regenerates each prediction and verifies it against its digest before use. Under Linux, use the bundled C++ source and a writable temporary directory for the shared metric routine. The original run used RDKit 2024.03.4 and NumPy 1.26.4 under Python 3.11.
