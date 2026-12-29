@@ -163,3 +163,7 @@ For rectangle averages, the paired influence contributions accumulate over repea
 ## Which differences survive a change of dataset?
 
 The [matched comparison](panels/README.md) gives 50 retrospective contrasts with a conservative interval across both panels. Relative to degree-preserving rewiring, the BioSNAP graph contributes more to compound ranking within a protein than the BindingDB graph. A gap of +.16188 [.09056, .23320] remains positive under pair weighting. Both graph models remain weaker than the full historical anchors. Combining at the fixed quarter weight lost .000004 and .001039 AUROC on BioSNAP and BindingDB respectively. Use these controls for interpretation and keep deployment choices separate.
+
+## Can graph scores correct the strongest predictor?
+
+The [residual and product comparisons](exact/shrink/README.md) separate the interaction in a graph model from corrections applied to a stronger neural model. Within BindingDB protein panels, the quarter correction gains 0.004400 in the equal-panel readout across six allocations. The comparison weighted by available pairs remains inconclusive. Overall AUROC and ranking targets per compound decline. None of the 468 correction intervals exclude zero after simultaneous adjustment.
