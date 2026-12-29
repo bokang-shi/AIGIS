@@ -1,0 +1,577 @@
+study	first	last	move	annotation	key	contacts	active	weak	ap
+Guard	message	prior	incoming	support	1-5	1	0	0	0.0
+Guard	message	prior	incoming	support	101-500	4774	35	55	0.0007816898887229007
+Guard	message	prior	incoming	support	26-100	858	16	10	0.00042375777458820307
+Guard	message	prior	incoming	support	501+	13488	170	127	0.0031862996377554505
+Guard	message	prior	incoming	support	6-25	261	33	15	0.002255484929259791
+Guard	message	prior	incoming	support	none	6	6	0	4.480592957115409e-05
+Guard	message	prior	incoming	family	GPCR	1881	23	7	0.00042156087368308
+Guard	message	prior	incoming	family	Ion channel	367	9	3	0.00016479469011763457
+Guard	message	prior	incoming	family	Kinase	8574	69	89	0.0011454939663879586
+Guard	message	prior	incoming	family	Nuclear receptor	296	0	0	0.0
+Guard	message	prior	incoming	family	Other	2141	15	19	0.00014976897281592793
+Guard	message	prior	incoming	family	Other enzyme	4513	120	64	0.004594031698296615
+Guard	message	prior	incoming	family	Other receptor	293	0	0	0.0
+Guard	message	prior	incoming	family	Protease	1050	24	25	0.0002163879585962834
+Guard	message	prior	incoming	family	Transcription factor	65	0	0	0.0
+Guard	message	prior	incoming	family	Transporter	208	0	0	0.0
+Guard	message	prior	outgoing	support	1-5	13	0	0	0.0
+Guard	message	prior	outgoing	support	101-500	3127	21	44	0.00020037906033395066
+Guard	message	prior	outgoing	support	26-100	1281	12	171	0.00022399800525014113
+Guard	message	prior	outgoing	support	501+	14831	134	160	0.0011321670049713247
+Guard	message	prior	outgoing	support	6-25	136	1	11	9.764004022769656e-06
+Guard	message	prior	outgoing	support	none	0	0	0	0.0
+Guard	message	prior	outgoing	family	GPCR	1304	17	10	0.00014306978116697207
+Guard	message	prior	outgoing	family	Ion channel	703	31	6	0.00024176758849713537
+Guard	message	prior	outgoing	family	Kinase	6580	66	51	0.0004936662352423407
+Guard	message	prior	outgoing	family	Nuclear receptor	228	0	0	0.0
+Guard	message	prior	outgoing	family	Other	3656	26	237	0.00045763344410053455
+Guard	message	prior	outgoing	family	Other enzyme	4807	12	64	0.00011376692020530446
+Guard	message	prior	outgoing	family	Other receptor	398	4	0	2.9807334502844038e-05
+Guard	message	prior	outgoing	family	Protease	1275	11	17	7.900254551201172e-05
+Guard	message	prior	outgoing	family	Transcription factor	237	1	0	7.594225351043067e-06
+Guard	message	prior	outgoing	family	Transporter	200	0	1	0.0
+Guard	message	product	incoming	support	1-5	1	0	0	0.0
+Guard	message	product	incoming	support	101-500	8743	44	128	0.000952993914855715
+Guard	message	product	incoming	support	26-100	1749	17	18	0.0005234319823206433
+Guard	message	product	incoming	support	501+	30147	326	281	0.005221845856030122
+Guard	message	product	incoming	support	6-25	417	33	22	0.002255484929259791
+Guard	message	product	incoming	support	none	9	8	1	6.455091548386607e-05
+Guard	message	product	incoming	family	GPCR	3931	33	27	0.0005478826757276625
+Guard	message	product	incoming	family	Ion channel	810	24	6	0.000329399524601493
+Guard	message	product	incoming	family	Kinase	17953	160	194	0.0021112534124289985
+Guard	message	product	incoming	family	Nuclear receptor	650	0	3	0.0
+Guard	message	product	incoming	family	Other	4813	22	48	0.00032807053516506045
+Guard	message	product	incoming	family	Other enzyme	9374	135	97	0.005070989733692214
+Guard	message	product	incoming	family	Other receptor	650	0	0	0.0
+Guard	message	product	incoming	family	Protease	2293	54	75	0.0006307117163347087
+Guard	message	product	incoming	family	Transcription factor	126	0	0	0.0
+Guard	message	product	incoming	family	Transporter	466	0	0	0.0
+Guard	message	product	outgoing	support	1-5	30	0	0	0.0
+Guard	message	product	outgoing	support	101-500	6366	43	52	0.00045379112770268533
+Guard	message	product	outgoing	support	26-100	2416	9	5	4.648298766950944e-05
+Guard	message	product	outgoing	support	501+	31987	272	241	0.002836249696683023
+Guard	message	product	outgoing	support	6-25	267	1	0	2.27826760531292e-05
+Guard	message	product	outgoing	support	none	0	0	0	0.0
+Guard	message	product	outgoing	family	GPCR	3081	54	21	0.0005246253605900931
+Guard	message	product	outgoing	family	Ion channel	1482	81	30	0.0011246234077892884
+Guard	message	product	outgoing	family	Kinase	14099	117	110	0.0009313069770318078
+Guard	message	product	outgoing	family	Nuclear receptor	537	0	0	0.0
+Guard	message	product	outgoing	family	Other	7347	18	37	0.00015725470923338462
+Guard	message	product	outgoing	family	Other enzyme	10306	30	83	0.00039828457298213293
+Guard	message	product	outgoing	family	Other receptor	836	5	0	3.740155985388711e-05
+Guard	message	product	outgoing	family	Protease	2530	16	16	0.00013170104500157128
+Guard	message	product	outgoing	family	Transcription factor	395	4	0	5.410885562618185e-05
+Guard	message	product	outgoing	family	Transporter	453	0	1	0.0
+Guard	message	safeguard	incoming	support	1-5	2	0	0	0.0
+Guard	message	safeguard	incoming	support	101-500	8802	44	85	0.0009563028273300981
+Guard	message	safeguard	incoming	support	26-100	1861	17	16	0.0005048261302105879
+Guard	message	safeguard	incoming	support	501+	31435	339	247	0.005391334952711482
+Guard	message	safeguard	incoming	support	6-25	411	33	17	0.002255484929259791
+Guard	message	safeguard	incoming	support	none	9	8	1	6.482213781783189e-05
+Guard	message	safeguard	incoming	family	GPCR	4124	36	25	0.0005705297406138086
+Guard	message	safeguard	incoming	family	Ion channel	829	22	3	0.00031827940890889425
+Guard	message	safeguard	incoming	family	Kinase	18417	177	163	0.002279569472515956
+Guard	message	safeguard	incoming	family	Nuclear receptor	676	0	0	0.0
+Guard	message	safeguard	incoming	family	Other	4960	23	40	0.0003662315175540519
+Guard	message	safeguard	incoming	family	Other enzyme	9866	134	80	0.005031689617500567
+Guard	message	safeguard	incoming	family	Other receptor	686	0	0	0.0
+Guard	message	safeguard	incoming	family	Protease	2362	49	55	0.0006064712202365131
+Guard	message	safeguard	incoming	family	Transcription factor	139	0	0	0.0
+Guard	message	safeguard	incoming	family	Transporter	461	0	0	0.0
+Guard	message	safeguard	outgoing	support	1-5	27	0	0	0.0
+Guard	message	safeguard	outgoing	support	101-500	6481	50	120	0.0006099157438778789
+Guard	message	safeguard	outgoing	support	26-100	3044	38	598	0.000914502945293732
+Guard	message	safeguard	outgoing	support	501+	32625	342	502	0.004238193420580134
+Guard	message	safeguard	outgoing	support	6-25	343	5	39	6.520184908538404e-05
+Guard	message	safeguard	outgoing	support	none	0	0	0	0.0
+Guard	message	safeguard	outgoing	family	GPCR	3083	62	44	0.0006606433610739535
+Guard	message	safeguard	outgoing	family	Ion channel	1739	81	37	0.0012157541120018055
+Guard	message	safeguard	outgoing	family	Kinase	14064	119	169	0.0010730025650400197
+Guard	message	safeguard	outgoing	family	Nuclear receptor	517	0	0	0.0
+Guard	message	safeguard	outgoing	family	Other	8350	93	801	0.001779855883300624
+Guard	message	safeguard	outgoing	family	Other enzyme	10308	42	150	0.0006628167560434664
+Guard	message	safeguard	outgoing	family	Other receptor	810	6	0	5.1071165485764624e-05
+Guard	message	safeguard	outgoing	family	Protease	2748	28	58	0.0003305612602653133
+Guard	message	safeguard	outgoing	family	Transcription factor	382	4	0	5.410885562618185e-05
+Guard	message	safeguard	outgoing	family	Transporter	519	0	0	0.0
+Guard	message	far	incoming	support	1-5	2	0	0	0.0
+Guard	message	far	incoming	support	101-500	11202	56	80	0.0014746087075387874
+Guard	message	far	incoming	support	26-100	3168	17	24	0.0006061819164136163
+Guard	message	far	incoming	support	501+	46694	391	337	0.007157550612799741
+Guard	message	far	incoming	support	6-25	649	21	20	0.00023070171727132972
+Guard	message	far	incoming	support	none	9	9	0	7.591513127703409e-05
+Guard	message	far	incoming	family	GPCR	5020	36	15	0.0007538624772580073
+Guard	message	far	incoming	family	Ion channel	1806	75	18	0.0008986680813623607
+Guard	message	far	incoming	family	Kinase	24550	170	174	0.0025302647961728
+Guard	message	far	incoming	family	Nuclear receptor	945	0	0	0.0
+Guard	message	far	incoming	family	Other	9497	27	73	0.0003731205648367838
+Guard	message	far	incoming	family	Other enzyme	14159	129	115	0.004145416396800444
+Guard	message	far	incoming	family	Other receptor	630	0	0	0.0
+Guard	message	far	incoming	family	Protease	4186	57	66	0.000843625768870113
+Guard	message	far	incoming	family	Transcription factor	358	0	0	0.0
+Guard	message	far	incoming	family	Transporter	573	0	0	0.0
+Guard	message	far	outgoing	support	1-5	49	0	0	0.0
+Guard	message	far	outgoing	support	101-500	11696	88	196	0.0012751698846292516
+Guard	message	far	outgoing	support	26-100	3846	30	10	0.0002913877144961828
+Guard	message	far	outgoing	support	501+	45649	316	448	0.0036754902524501324
+Guard	message	far	outgoing	support	6-25	482	10	5	0.0001306749205047339
+Guard	message	far	outgoing	support	none	2	2	0	3.41740140796938e-05
+Guard	message	far	outgoing	family	GPCR	6340	30	55	0.0005237303268880058
+Guard	message	far	outgoing	family	Ion channel	2164	30	10	0.00048635588926751526
+Guard	message	far	outgoing	family	Kinase	22002	208	310	0.002027573185730523
+Guard	message	far	outgoing	family	Nuclear receptor	1063	0	0	0.0
+Guard	message	far	outgoing	family	Other	8538	45	85	0.0005641695768823101
+Guard	message	far	outgoing	family	Other enzyme	15210	89	142	0.0011009384654384997
+Guard	message	far	outgoing	family	Other receptor	1236	9	0	8.144806688993689e-05
+Guard	message	far	outgoing	family	Protease	3913	29	57	0.000568572419437022
+Guard	message	far	outgoing	family	Transcription factor	367	6	0	5.4108855626181856e-05
+Guard	message	far	outgoing	family	Transporter	891	0	0	0.0
+Guard	near_limited	both_limited	incoming	support	1-5	1	0	0	0.0
+Guard	near_limited	both_limited	incoming	support	101-500	1609	11	11	9.429044440321863e-05
+Guard	near_limited	both_limited	incoming	support	26-100	470	2	6	1.0631915491460293e-05
+Guard	near_limited	both_limited	incoming	support	501+	9754	74	102	0.0009624170828121343
+Guard	near_limited	both_limited	incoming	support	6-25	80	3	0	0.0001253047182922106
+Guard	near_limited	both_limited	incoming	support	none	1	1	0	1.13913380265646e-05
+Guard	near_limited	both_limited	incoming	family	GPCR	866	5	9	5.7716112667927316e-05
+Guard	near_limited	both_limited	incoming	family	Ion channel	274	11	2	0.00010070485260151038
+Guard	near_limited	both_limited	incoming	family	Kinase	4479	26	49	0.00020857901556418405
+Guard	near_limited	both_limited	incoming	family	Nuclear receptor	164	0	0	0.0
+Guard	near_limited	both_limited	incoming	family	Other	1955	12	23	0.000114984708484811
+Guard	near_limited	both_limited	incoming	family	Other enzyme	3016	25	28	0.0006034045997138062
+Guard	near_limited	both_limited	incoming	family	Other receptor	224	2	0	2.9617478869067963e-05
+Guard	near_limited	both_limited	incoming	family	Protease	718	7	8	6.407627639942588e-05
+Guard	near_limited	both_limited	incoming	family	Transcription factor	89	3	0	2.495245472485579e-05
+Guard	near_limited	both_limited	incoming	family	Transporter	130	0	0	0.0
+Guard	near_limited	both_limited	outgoing	support	1-5	12	0	0	0.0
+Guard	near_limited	both_limited	outgoing	support	101-500	1826	10	7	8.458068484724216e-05
+Guard	near_limited	both_limited	outgoing	support	26-100	595	1	1	8.54350351992345e-06
+Guard	near_limited	both_limited	outgoing	support	501+	9408	72	73	0.0005019963771928778
+Guard	near_limited	both_limited	outgoing	support	6-25	74	0	0	0.0
+Guard	near_limited	both_limited	outgoing	support	none	0	0	0	0.0
+Guard	near_limited	both_limited	outgoing	family	GPCR	1045	6	8	4.547042428937036e-05
+Guard	near_limited	both_limited	outgoing	family	Ion channel	410	21	11	0.00015641391999809062
+Guard	near_limited	both_limited	outgoing	family	Kinase	4525	35	27	0.00022181014508948347
+Guard	near_limited	both_limited	outgoing	family	Nuclear receptor	169	0	0	0.0
+Guard	near_limited	both_limited	outgoing	family	Other	1851	10	8	8.894736442409192e-05
+Guard	near_limited	both_limited	outgoing	family	Other enzyme	2806	8	23	5.969603570587782e-05
+Guard	near_limited	both_limited	outgoing	family	Other receptor	223	0	0	0.0
+Guard	near_limited	both_limited	outgoing	family	Protease	631	3	3	2.2782676053129202e-05
+Guard	near_limited	both_limited	outgoing	family	Transcription factor	90	0	0	0.0
+Guard	near_limited	both_limited	outgoing	family	Transporter	165	0	1	0.0
+Guard	both_limited	product	incoming	support	1-5	0	0	0	0.0
+Guard	both_limited	product	incoming	support	101-500	5228	35	84	0.0006596669606716767
+Guard	both_limited	product	incoming	support	26-100	1014	12	14	0.00040154466543640215
+Guard	both_limited	product	incoming	support	501+	18076	223	183	0.0035310209640398963
+Guard	both_limited	product	incoming	support	6-25	286	29	15	0.0019820928166222403
+Guard	both_limited	product	incoming	support	none	7	7	0	5.6007411963942615e-05
+Guard	both_limited	product	incoming	family	GPCR	2162	23	14	0.0003177776475910575
+Guard	both_limited	product	incoming	family	Ion channel	443	21	3	0.00023712968658631977
+Guard	both_limited	product	incoming	family	Kinase	11161	109	130	0.0015235100943528253
+Guard	both_limited	product	incoming	family	Nuclear receptor	368	0	0	0.0
+Guard	both_limited	product	incoming	family	Other	2913	15	34	0.00023048473940415708
+Guard	both_limited	product	incoming	family	Other enzyme	5477	97	58	0.003800258854595537
+Guard	both_limited	product	incoming	family	Other receptor	344	0	0	0.0
+Guard	both_limited	product	incoming	family	Protease	1430	41	57	0.0005211717962042616
+Guard	both_limited	product	incoming	family	Transcription factor	80	0	0	0.0
+Guard	both_limited	product	incoming	family	Transporter	233	0	0	0.0
+Guard	both_limited	product	outgoing	support	1-5	6	0	0	0.0
+Guard	both_limited	product	outgoing	support	101-500	3831	26	33	0.00015523410284533923
+Guard	both_limited	product	outgoing	support	26-100	1220	7	4	5.3620655425043366e-05
+Guard	both_limited	product	outgoing	support	501+	19409	200	155	0.001364937244576367
+Guard	both_limited	product	outgoing	support	6-25	145	0	0	0.0
+Guard	both_limited	product	outgoing	support	none	0	0	0	0.0
+Guard	both_limited	product	outgoing	family	GPCR	2142	47	21	0.0003481816712286263
+Guard	both_limited	product	outgoing	family	Ion channel	726	51	10	0.00038169119059010384
+Guard	both_limited	product	outgoing	family	Kinase	9140	84	78	0.0005223597500270318
+Guard	both_limited	product	outgoing	family	Nuclear receptor	352	0	0	0.0
+Guard	both_limited	product	outgoing	family	Other	3966	11	30	6.977194541270818e-05
+Guard	both_limited	product	outgoing	family	Other enzyme	5771	20	44	0.00011940834475179359
+Guard	both_limited	product	outgoing	family	Other receptor	510	6	0	4.982354274952183e-05
+Guard	both_limited	product	outgoing	family	Protease	1471	11	9	6.0532304568939116e-05
+Guard	both_limited	product	outgoing	family	Transcription factor	208	3	0	2.202325351802489e-05
+Guard	both_limited	product	outgoing	family	Transporter	325	0	0	0.0
+Guard	near_weak	both_weak	incoming	support	1-5	6	0	0	0.0
+Guard	near_weak	both_weak	incoming	support	101-500	1863	19	27	0.00015504424721156317
+Guard	near_weak	both_weak	incoming	support	26-100	583	10	47	0.00026185838288565375
+Guard	near_weak	both_weak	incoming	support	501+	10711	92	176	0.0012785366578682144
+Guard	near_weak	both_weak	incoming	support	6-25	133	7	6	0.0002620007746109858
+Guard	near_weak	both_weak	incoming	support	none	1	1	0	9.764004022769656e-06
+Guard	near_weak	both_weak	incoming	family	GPCR	1008	12	20	0.00026105149644210546
+Guard	near_weak	both_weak	incoming	family	Ion channel	364	10	8	9.397853871915795e-05
+Guard	near_weak	both_weak	incoming	family	Kinase	4851	37	69	0.0004044955644299503
+Guard	near_weak	both_weak	incoming	family	Nuclear receptor	174	0	0	0.0
+Guard	near_weak	both_weak	incoming	family	Other	2357	19	93	0.0002529012653064324
+Guard	near_weak	both_weak	incoming	family	Other enzyme	3269	32	49	0.0007892841140739439
+Guard	near_weak	both_weak	incoming	family	Other receptor	207	2	0	2.392180985578566e-05
+Guard	near_weak	both_weak	incoming	family	Protease	839	14	17	0.0001166188230469551
+Guard	near_weak	both_weak	incoming	family	Transcription factor	91	3	0	2.495245472485579e-05
+Guard	near_weak	both_weak	incoming	family	Transporter	137	0	0	0.0
+Guard	near_weak	both_weak	outgoing	support	1-5	11	0	0	0.0
+Guard	near_weak	both_weak	outgoing	support	101-500	2114	13	40	0.00017248384328556567
+Guard	near_weak	both_weak	outgoing	support	26-100	735	11	66	0.00020854285258632195
+Guard	near_weak	both_weak	outgoing	support	501+	10317	120	177	0.0013692297900485995
+Guard	near_weak	both_weak	outgoing	support	6-25	120	3	23	3.892040492409572e-05
+Guard	near_weak	both_weak	outgoing	support	none	0	0	0	0.0
+Guard	near_weak	both_weak	outgoing	family	GPCR	1169	13	20	0.00012017861618025654
+Guard	near_weak	both_weak	outgoing	family	Ion channel	440	20	13	0.00015611557543072818
+Guard	near_weak	both_weak	outgoing	family	Kinase	4844	42	61	0.00040309515311224013
+Guard	near_weak	both_weak	outgoing	family	Nuclear receptor	197	0	0	0.0
+Guard	near_weak	both_weak	outgoing	family	Other	2214	52	133	0.0007586631125692024
+Guard	near_weak	both_weak	outgoing	family	Other enzyme	3118	15	54	0.0001990500708975181
+Guard	near_weak	both_weak	outgoing	family	Other receptor	245	0	0	0.0
+Guard	near_weak	both_weak	outgoing	family	Protease	772	4	25	0.00014523955983869864
+Guard	near_weak	both_weak	outgoing	family	Transcription factor	99	1	0	6.834802815938761e-06
+Guard	near_weak	both_weak	outgoing	family	Transporter	199	0	0	0.0
+Guard	both_weak	safeguard	incoming	support	1-5	0	0	0	0.0
+Guard	both_weak	safeguard	incoming	support	101-500	5228	35	51	0.0006601280386394185
+Guard	both_weak	safeguard	incoming	support	26-100	1076	12	13	0.0003681300738918127
+Guard	both_weak	safeguard	incoming	support	501+	18722	236	164	0.003671405644100607
+Guard	both_weak	safeguard	incoming	support	6-25	286	29	12	0.0019820928166222403
+Guard	both_weak	safeguard	incoming	support	none	7	7	0	5.627863429790844e-05
+Guard	both_weak	safeguard	incoming	family	GPCR	2284	25	11	0.0003309861752551931
+Guard	both_weak	safeguard	incoming	family	Ion channel	445	19	1	0.00022942697230169038
+Guard	both_weak	safeguard	incoming	family	Kinase	11369	124	109	0.001678378047047311
+Guard	both_weak	safeguard	incoming	family	Nuclear receptor	392	0	0	0.0
+Guard	both_weak	safeguard	incoming	family	Other	2996	15	31	0.00023276300700947
+Guard	both_weak	safeguard	incoming	family	Other enzyme	5689	97	46	0.0037533373908194495
+Guard	both_weak	safeguard	incoming	family	Other receptor	355	0	0	0.0
+Guard	both_weak	safeguard	incoming	family	Protease	1481	39	42	0.0005131436151188731
+Guard	both_weak	safeguard	incoming	family	Transcription factor	86	0	0	0.0
+Guard	both_weak	safeguard	incoming	family	Transporter	222	0	0	0.0
+Guard	both_weak	safeguard	outgoing	support	1-5	8	0	0	0.0
+Guard	both_weak	safeguard	outgoing	support	101-500	3930	26	55	0.00016243505581213188
+Guard	both_weak	safeguard	outgoing	support	26-100	1489	14	187	9.980303834107402e-05
+Guard	both_weak	safeguard	outgoing	support	501+	19720	201	185	0.001386305044120641
+Guard	both_weak	safeguard	outgoing	support	6-25	172	1	11	7.594225351043067e-06
+Guard	both_weak	safeguard	outgoing	support	none	0	0	0	0.0
+Guard	both_weak	safeguard	outgoing	family	GPCR	2064	47	16	0.0003524669841052863
+Guard	both_weak	safeguard	outgoing	family	Ion channel	823	55	5	0.00041101032489180943
+Guard	both_weak	safeguard	outgoing	family	Kinase	9265	74	104	0.0004605120171383585
+Guard	both_weak	safeguard	outgoing	family	Nuclear receptor	335	0	0	0.0
+Guard	both_weak	safeguard	outgoing	family	Other	4490	24	243	0.00016650339082161924
+Guard	both_weak	safeguard	outgoing	family	Other enzyme	5694	18	54	0.00010487082765122543
+Guard	both_weak	safeguard	outgoing	family	Other receptor	520	7	0	5.665834556546059e-05
+Guard	both_weak	safeguard	outgoing	family	Protease	1592	14	16	7.916301872627483e-05
+Guard	both_weak	safeguard	outgoing	family	Transcription factor	209	3	0	2.495245472485579e-05
+Guard	both_weak	safeguard	outgoing	family	Transporter	327	0	0	0.0
+Guard	direct	message	incoming	support	1-5	18	0	0	0.0
+Guard	direct	message	incoming	support	101-500	5137	68	72	0.0011866248333338757
+Guard	direct	message	incoming	support	26-100	1523	16	9	0.00037019136362995294
+Guard	direct	message	incoming	support	501+	19638	277	218	0.003973015728363962
+Guard	direct	message	incoming	support	6-25	275	18	24	0.0002886890522732229
+Guard	direct	message	incoming	support	none	5	4	1	3.189574647438088e-05
+Guard	direct	message	incoming	family	GPCR	2604	32	34	0.0006470008776754728
+Guard	direct	message	incoming	family	Ion channel	872	30	7	0.00048312834349332193
+Guard	direct	message	incoming	family	Kinase	9283	150	102	0.001783704528219599
+Guard	direct	message	incoming	family	Nuclear receptor	441	0	0	0.0
+Guard	direct	message	incoming	family	Other	3574	32	43	0.0003602375039734072
+Guard	direct	message	incoming	family	Other enzyme	7019	111	98	0.002154689669213625
+Guard	direct	message	incoming	family	Other receptor	560	3	0	2.5820366193546427e-05
+Guard	direct	message	incoming	family	Protease	1716	23	39	0.00034799181559485025
+Guard	direct	message	incoming	family	Transcription factor	135	0	0	0.0
+Guard	direct	message	incoming	family	Transporter	392	2	1	4.784361971157132e-05
+Guard	direct	message	outgoing	support	1-5	12	0	0	0.0
+Guard	direct	message	outgoing	support	101-500	4706	9	16	9.340897181782972e-05
+Guard	direct	message	outgoing	support	26-100	1375	5	7	4.3938018102463456e-05
+Guard	direct	message	outgoing	support	501+	20287	96	119	0.0006814935779975764
+Guard	direct	message	outgoing	support	6-25	215	2	2	1.822614084250336e-05
+Guard	direct	message	outgoing	support	none	1	1	0	6.834802815938761e-06
+Guard	direct	message	outgoing	family	GPCR	2496	10	11	8.489259053130285e-05
+Guard	direct	message	outgoing	family	Ion channel	817	3	3	2.6579788728650735e-05
+Guard	direct	message	outgoing	family	Kinase	9630	49	61	0.0003241039085308103
+Guard	direct	message	outgoing	family	Nuclear receptor	456	0	4	0.0
+Guard	direct	message	outgoing	family	Other	4044	11	11	8.624870220113198e-05
+Guard	direct	message	outgoing	family	Other enzyme	6500	21	36	0.00018371244791175073
+Guard	direct	message	outgoing	family	Other receptor	555	0	0	0.0
+Guard	direct	message	outgoing	family	Protease	1578	19	18	0.00013836407367266503
+Guard	direct	message	outgoing	family	Transcription factor	186	0	0	0.0
+Guard	direct	message	outgoing	family	Transporter	334	0	0	0.0
+Dated	message	prior	incoming	support	1-5	7	0	0	0.0
+Dated	message	prior	incoming	support	101-500	3916	38	60	0.0007450965714242319
+Dated	message	prior	incoming	support	26-100	972	19	13	0.0004572356513440513
+Dated	message	prior	incoming	support	501+	12508	199	137	0.0034577683320079606
+Dated	message	prior	incoming	support	6-25	254	10	11	0.0005240015492219717
+Dated	message	prior	incoming	support	none	2	2	0	1.70870070398469e-05
+Dated	message	prior	incoming	family	GPCR	1873	16	6	0.00028646502913470313
+Dated	message	prior	incoming	family	Ion channel	426	5	2	7.309441900378951e-05
+Dated	message	prior	incoming	family	Kinase	7024	115	80	0.0021692127211230487
+Dated	message	prior	incoming	family	Nuclear receptor	310	0	0	0.0
+Dated	message	prior	incoming	family	Other	2401	17	22	0.0003589085145369746
+Dated	message	prior	incoming	family	Other enzyme	4087	85	66	0.0019447455012351466
+Dated	message	prior	incoming	family	Other receptor	97	0	0	0.0
+Dated	message	prior	incoming	family	Protease	1126	30	45	0.0003687629260043996
+Dated	message	prior	incoming	family	Transcription factor	120	0	0	0.0
+Dated	message	prior	incoming	family	Transporter	195	0	0	0.0
+Dated	message	prior	outgoing	support	1-5	24	0	0	0.0
+Dated	message	prior	outgoing	support	101-500	3150	14	96	0.0001860585211005551
+Dated	message	prior	outgoing	support	26-100	959	19	107	0.0003988595643301405
+Dated	message	prior	outgoing	support	501+	13304	112	203	0.0011745830137430166
+Dated	message	prior	outgoing	support	6-25	218	0	1	0.0
+Dated	message	prior	outgoing	support	none	4	4	0	2.9047911967739733e-05
+Dated	message	prior	outgoing	family	GPCR	1086	4	26	2.9807334502844038e-05
+Dated	message	prior	outgoing	family	Ion channel	612	23	9	0.0001976397147608958
+Dated	message	prior	outgoing	family	Kinase	5915	57	119	0.0005480431489419255
+Dated	message	prior	outgoing	family	Nuclear receptor	117	0	1	0.0
+Dated	message	prior	outgoing	family	Other	2830	20	152	0.0004570367549658097
+Dated	message	prior	outgoing	family	Other enzyme	5023	30	77	0.0003975197260003493
+Dated	message	prior	outgoing	family	Other receptor	398	10	0	9.129343761289629e-05
+Dated	message	prior	outgoing	family	Protease	1302	4	23	6.037409154079238e-05
+Dated	message	prior	outgoing	family	Transcription factor	204	1	0	6.834802815938761e-06
+Dated	message	prior	outgoing	family	Transporter	172	0	0	0.0
+Dated	message	product	incoming	support	1-5	73	0	2	0.0
+Dated	message	product	incoming	support	101-500	8699	50	111	0.0010673032797289513
+Dated	message	product	incoming	support	26-100	2179	21	18	0.0005373276065641591
+Dated	message	product	incoming	support	501+	30669	328	262	0.005738678094890931
+Dated	message	product	incoming	support	6-25	522	10	18	0.0005262798168272846
+Dated	message	product	incoming	support	none	3	2	1	1.70870070398469e-05
+Dated	message	product	incoming	family	GPCR	4074	21	12	0.00033193545342407346
+Dated	message	product	incoming	family	Ion channel	982	11	5	0.0001386759793567257
+Dated	message	product	incoming	family	Kinase	17215	192	184	0.0033770959609931658
+Dated	message	product	incoming	family	Nuclear receptor	728	0	1	0.0
+Dated	message	product	incoming	family	Other	6095	33	39	0.0007762925642769809
+Dated	message	product	incoming	family	Other enzyme	9332	103	105	0.002581439930219918
+Dated	message	product	incoming	family	Other receptor	390	0	0	0.0
+Dated	message	product	incoming	family	Protease	2591	50	66	0.0006698445787537443
+Dated	message	product	incoming	family	Transcription factor	240	1	0	1.13913380265646e-05
+Dated	message	product	incoming	family	Transporter	498	0	0	0.0
+Dated	message	product	outgoing	support	1-5	46	0	3	0.0
+Dated	message	product	outgoing	support	101-500	6556	19	138	0.00022012404624666262
+Dated	message	product	outgoing	support	26-100	1952	15	6	0.00011065871225805612
+Dated	message	product	outgoing	support	501+	33166	273	404	0.002979773775259388
+Dated	message	product	outgoing	support	6-25	420	0	1	0.0
+Dated	message	product	outgoing	support	none	5	5	0	4.0439249994304334e-05
+Dated	message	product	outgoing	family	GPCR	2978	7	49	6.170308097722491e-05
+Dated	message	product	outgoing	family	Ion channel	2181	89	37	0.001309814017421153
+Dated	message	product	outgoing	family	Kinase	14648	137	294	0.0012701454908925348
+Dated	message	product	outgoing	family	Nuclear receptor	375	0	0	0.0
+Dated	message	product	outgoing	family	Other	5842	12	41	0.0001229722062201045
+Dated	message	product	outgoing	family	Other enzyme	11854	49	113	0.0004560838604991431
+Dated	message	product	outgoing	family	Other receptor	870	12	0	0.00010951957845539966
+Dated	message	product	outgoing	family	Protease	2662	6	18	2.075754929285105e-05
+Dated	message	product	outgoing	family	Transcription factor	346	0	0	0.0
+Dated	message	product	outgoing	family	Transporter	389	0	0	0.0
+Dated	message	safeguard	incoming	support	1-5	63	0	1	0.0
+Dated	message	safeguard	incoming	support	101-500	8950	48	88	0.0010381523032743046
+Dated	message	safeguard	incoming	support	26-100	2308	20	15	0.0005353476835262085
+Dated	message	safeguard	incoming	support	501+	33109	318	264	0.005680933503877937
+Dated	message	safeguard	incoming	support	6-25	516	10	12	0.00047843619711571324
+Dated	message	safeguard	incoming	support	none	4	3	1	2.5142310358631868e-05
+Dated	message	safeguard	incoming	family	GPCR	4447	22	12	0.0003244225947732201
+Dated	message	safeguard	incoming	family	Ion channel	1007	13	2	0.00014114410259581469
+Dated	message	safeguard	incoming	family	Kinase	18124	186	172	0.0033891897648647014
+Dated	message	safeguard	incoming	family	Nuclear receptor	793	0	1	0.0
+Dated	message	safeguard	incoming	family	Other	6432	34	29	0.0007919149707134123
+Dated	message	safeguard	incoming	family	Other enzyme	10153	97	105	0.0024626987924096797
+Dated	message	safeguard	incoming	family	Other receptor	436	0	0	0.0
+Dated	message	safeguard	incoming	family	Protease	2814	46	60	0.0006388777687731963
+Dated	message	safeguard	incoming	family	Transcription factor	251	1	0	9.764004022769656e-06
+Dated	message	safeguard	incoming	family	Transporter	493	0	0	0.0
+Dated	message	safeguard	outgoing	support	1-5	183	0	17	0.0
+Dated	message	safeguard	outgoing	support	101-500	7166	46	299	0.0010043363026754455
+Dated	message	safeguard	outgoing	support	26-100	2829	59	630	0.001484738861712411
+Dated	message	safeguard	outgoing	support	501+	34305	390	715	0.006882182193422027
+Dated	message	safeguard	outgoing	support	6-25	462	2	1	0.0001025220422390814
+Dated	message	safeguard	outgoing	support	none	5	5	0	4.0439249994304334e-05
+Dated	message	safeguard	outgoing	family	GPCR	3116	6	98	4.803347534534739e-05
+Dated	message	safeguard	outgoing	family	Ion channel	2378	90	48	0.001264628376582447
+Dated	message	safeguard	outgoing	family	Kinase	15100	150	464	0.001599698708149942
+Dated	message	safeguard	outgoing	family	Nuclear receptor	354	0	2	0.0
+Dated	message	safeguard	outgoing	family	Other	7184	136	788	0.004556779310726409
+Dated	message	safeguard	outgoing	family	Other enzyme	12268	87	195	0.0015737395665288494
+Dated	message	safeguard	outgoing	family	Other receptor	834	14	0	0.00014369359253509347
+Dated	message	safeguard	outgoing	family	Protease	2912	19	67	0.00032764562017518074
+Dated	message	safeguard	outgoing	family	Transcription factor	364	0	0	0.0
+Dated	message	safeguard	outgoing	family	Transporter	440	0	0	0.0
+Dated	message	far	incoming	support	1-5	51	0	2	0.0
+Dated	message	far	incoming	support	101-500	11360	57	138	0.0016377896247693256
+Dated	message	far	incoming	support	26-100	3321	17	29	0.0006197701553453041
+Dated	message	far	incoming	support	501+	46135	354	324	0.008164169703452732
+Dated	message	far	incoming	support	6-25	848	10	19	0.00044141434852937826
+Dated	message	far	incoming	support	none	8	8	0	6.66393274554029e-05
+Dated	message	far	incoming	family	GPCR	4997	25	10	0.000560019875172633
+Dated	message	far	incoming	family	Ion channel	1873	69	12	0.0008586627871024016
+Dated	message	far	incoming	family	Kinase	24039	143	234	0.0037443508908207154
+Dated	message	far	incoming	family	Nuclear receptor	951	0	0	0.0
+Dated	message	far	incoming	family	Other	9599	31	77	0.0004443164275028126
+Dated	message	far	incoming	family	Other enzyme	14541	116	119	0.004458773120347859
+Dated	message	far	incoming	family	Other receptor	582	0	0	0.0
+Dated	message	far	incoming	family	Protease	4309	62	60	0.000863660058605722
+Dated	message	far	incoming	family	Transcription factor	400	0	0	0.0
+Dated	message	far	incoming	family	Transporter	432	0	0	0.0
+Dated	message	far	outgoing	support	1-5	145	0	0	0.0
+Dated	message	far	outgoing	support	101-500	11678	87	111	0.0013951948081535944
+Dated	message	far	outgoing	support	26-100	3475	30	7	0.00037385286513849154
+Dated	message	far	outgoing	support	501+	45741	307	425	0.0036390549221609982
+Dated	message	far	outgoing	support	6-25	681	9	4	0.00014930789484818603
+Dated	message	far	outgoing	support	none	3	3	0	4.100881689563256e-05
+Dated	message	far	outgoing	family	GPCR	6125	27	49	0.00048003640888611153
+Dated	message	far	outgoing	family	Ion channel	2460	23	12	0.0004386750029563234
+Dated	message	far	outgoing	family	Kinase	21705	192	241	0.001930807837529866
+Dated	message	far	outgoing	family	Nuclear receptor	1085	0	0	0.0
+Dated	message	far	outgoing	family	Other	8549	43	68	0.000515729268036014
+Dated	message	far	outgoing	family	Other enzyme	15257	102	117	0.0014380497450690874
+Dated	message	far	outgoing	family	Other receptor	1046	11	0	9.812824042883505e-05
+Dated	message	far	outgoing	family	Protease	4268	31	60	0.0005853576916303319
+Dated	message	far	outgoing	family	Transcription factor	367	7	0	0.00011163511266033309
+Dated	message	far	outgoing	family	Transporter	861	0	0	0.0
+Dated	near_limited	both_limited	incoming	support	1-5	3	0	0	0.0
+Dated	near_limited	both_limited	incoming	support	101-500	1754	12	22	9.677212875900594e-05
+Dated	near_limited	both_limited	incoming	support	26-100	517	0	3	0.0
+Dated	near_limited	both_limited	incoming	support	501+	8937	62	105	0.0006978315593584542
+Dated	near_limited	both_limited	incoming	support	6-25	85	0	0	0.0
+Dated	near_limited	both_limited	incoming	support	none	0	0	0	0.0
+Dated	near_limited	both_limited	incoming	family	GPCR	723	3	10	2.5142310358631868e-05
+Dated	near_limited	both_limited	incoming	family	Ion channel	422	7	5	6.58799049202986e-05
+Dated	near_limited	both_limited	incoming	family	Kinase	3860	15	38	0.00010727385753016264
+Dated	near_limited	both_limited	incoming	family	Nuclear receptor	135	0	0	0.0
+Dated	near_limited	both_limited	incoming	family	Other	2017	13	30	0.00010813634455217397
+Dated	near_limited	both_limited	incoming	family	Other enzyme	3095	32	39	0.00045030863293456415
+Dated	near_limited	both_limited	incoming	family	Other receptor	178	4	0	3.7862637821629006e-05
+Dated	near_limited	both_limited	incoming	family	Protease	664	0	8	0.0
+Dated	near_limited	both_limited	incoming	family	Transcription factor	67	0	0	0.0
+Dated	near_limited	both_limited	incoming	family	Transporter	135	0	0	0.0
+Dated	near_limited	both_limited	outgoing	support	1-5	18	0	2	0.0
+Dated	near_limited	both_limited	outgoing	support	101-500	2027	10	21	9.387004978557163e-05
+Dated	near_limited	both_limited	outgoing	support	26-100	509	3	0	2.0504408447816285e-05
+Dated	near_limited	both_limited	outgoing	support	501+	8612	75	85	0.0005467643356372766
+Dated	near_limited	both_limited	outgoing	support	6-25	128	0	0	0.0
+Dated	near_limited	both_limited	outgoing	support	none	2	2	0	1.822614084250336e-05
+Dated	near_limited	both_limited	outgoing	family	GPCR	974	5	10	3.721170422011103e-05
+Dated	near_limited	both_limited	outgoing	family	Ion channel	464	30	1	0.000245103623204915
+Dated	near_limited	both_limited	outgoing	family	Kinase	4236	41	68	0.0002993119270202176
+Dated	near_limited	both_limited	outgoing	family	Nuclear receptor	133	0	0	0.0
+Dated	near_limited	both_limited	outgoing	family	Other	1439	0	6	0.0
+Dated	near_limited	both_limited	outgoing	family	Other enzyme	2877	9	19	7.001875773661707e-05
+Dated	near_limited	both_limited	outgoing	family	Other receptor	257	3	0	2.0504408447816285e-05
+Dated	near_limited	both_limited	outgoing	family	Protease	716	2	4	7.214514083490914e-06
+Dated	near_limited	both_limited	outgoing	family	Transcription factor	90	0	0	0.0
+Dated	near_limited	both_limited	outgoing	family	Transporter	110	0	0	0.0
+Dated	both_limited	product	incoming	support	1-5	41	0	2	0.0
+Dated	both_limited	product	incoming	support	101-500	4855	31	91	0.0005470174764823115
+Dated	both_limited	product	incoming	support	26-100	1271	14	9	0.0003827851206704326
+Dated	both_limited	product	incoming	support	501+	16491	228	168	0.003929051040065325
+Dated	both_limited	product	incoming	support	6-25	321	10	15	0.0005262798168272846
+Dated	both_limited	product	incoming	support	none	1	0	1	0.0
+Dated	both_limited	product	incoming	family	GPCR	1957	11	4	0.00013306167704363314
+Dated	both_limited	product	incoming	family	Ion channel	577	7	3	6.842939485957735e-05
+Dated	both_limited	product	incoming	family	Kinase	9702	132	147	0.002472931106995764
+Dated	both_limited	product	incoming	family	Nuclear receptor	332	0	0	0.0
+Dated	both_limited	product	incoming	family	Other	3277	20	25	0.0004299145215692273
+Dated	both_limited	product	incoming	family	Other enzyme	5173	72	63	0.0017325411471402858
+Dated	both_limited	product	incoming	family	Other receptor	170	0	0	0.0
+Dated	both_limited	product	incoming	family	Protease	1440	40	44	0.0005368642684103008
+Dated	both_limited	product	incoming	family	Transcription factor	150	1	0	1.13913380265646e-05
+Dated	both_limited	product	incoming	family	Transporter	202	0	0	0.0
+Dated	both_limited	product	outgoing	support	1-5	30	0	2	0.0
+Dated	both_limited	product	outgoing	support	101-500	3801	13	107	8.657416900189096e-05
+Dated	both_limited	product	outgoing	support	26-100	1028	3	3	2.0504408447816285e-05
+Dated	both_limited	product	outgoing	support	501+	17933	151	230	0.000986003481048249
+Dated	both_limited	product	outgoing	support	6-25	186	0	1	0.0
+Dated	both_limited	product	outgoing	support	none	2	2	0	1.3669605631877521e-05
+Dated	both_limited	product	outgoing	family	GPCR	1805	5	32	3.493343661479811e-05
+Dated	both_limited	product	outgoing	family	Ion channel	837	40	8	0.00029009940840984516
+Dated	both_limited	product	outgoing	family	Kinase	8697	76	207	0.0004696088142195722
+Dated	both_limited	product	outgoing	family	Nuclear receptor	260	0	1	0.0
+Dated	both_limited	product	outgoing	family	Other	3345	13	29	9.416839435293403e-05
+Dated	both_limited	product	outgoing	family	Other enzyme	5597	29	58	0.000182628462650334
+Dated	both_limited	product	outgoing	family	Other receptor	448	4	0	2.7339211263755042e-05
+Dated	both_limited	product	outgoing	family	Protease	1583	2	8	7.97393661859522e-06
+Dated	both_limited	product	outgoing	family	Transcription factor	156	0	0	0.0
+Dated	both_limited	product	outgoing	family	Transporter	252	0	0	0.0
+Dated	near_weak	both_weak	incoming	support	1-5	3	1	0	6.83480281593876e-05
+Dated	near_weak	both_weak	incoming	support	101-500	2061	25	40	0.000504554907876622
+Dated	near_weak	both_weak	incoming	support	26-100	694	7	43	0.0001594787323719044
+Dated	near_weak	both_weak	incoming	support	501+	9619	77	230	0.0008812574156706478
+Dated	near_weak	both_weak	incoming	support	6-25	152	3	4	0.0001025220422390814
+Dated	near_weak	both_weak	incoming	support	none	1	1	0	6.834802815938761e-06
+Dated	near_weak	both_weak	incoming	family	GPCR	860	3	22	2.297253168690528e-05
+Dated	near_weak	both_weak	incoming	family	Ion channel	453	6	5	4.716556387665676e-05
+Dated	near_weak	both_weak	incoming	family	Kinase	4199	22	65	0.0001868993103358492
+Dated	near_weak	both_weak	incoming	family	Nuclear receptor	154	0	1	0.0
+Dated	near_weak	both_weak	incoming	family	Other	2390	23	120	0.00032286306635291665
+Dated	near_weak	both_weak	incoming	family	Other enzyme	3294	48	84	0.0009723338754163714
+Dated	near_weak	both_weak	incoming	family	Other receptor	156	2	0	1.7358229373812725e-05
+Dated	near_weak	both_weak	incoming	family	Protease	785	10	20	0.00015340335209106996
+Dated	near_weak	both_weak	incoming	family	Transcription factor	73	0	0	0.0
+Dated	near_weak	both_weak	incoming	family	Transporter	166	0	0	0.0
+Dated	near_weak	both_weak	outgoing	support	1-5	100	0	5	0.0
+Dated	near_weak	both_weak	outgoing	support	101-500	2228	18	93	0.00023615328618404279
+Dated	near_weak	both_weak	outgoing	support	26-100	728	18	128	0.00040486713902748353
+Dated	near_weak	both_weak	outgoing	support	501+	9316	140	163	0.0014514553609625718
+Dated	near_weak	both_weak	outgoing	support	6-25	157	2	1	8.54350351992345e-05
+Dated	near_weak	both_weak	outgoing	support	none	1	1	0	7.594225351043067e-06
+Dated	near_weak	both_weak	outgoing	family	GPCR	1077	6	25	4.328708450094548e-05
+Dated	near_weak	both_weak	outgoing	family	Ion channel	468	31	7	0.00025155871475330155
+Dated	near_weak	both_weak	outgoing	family	Kinase	4591	46	147	0.000386663600046144
+Dated	near_weak	both_weak	outgoing	family	Nuclear receptor	134	0	2	0.0
+Dated	near_weak	both_weak	outgoing	family	Other	1779	60	145	0.0010744743982390075
+Dated	near_weak	both_weak	outgoing	family	Other enzyme	3146	27	45	0.000358040603068284
+Dated	near_weak	both_weak	outgoing	family	Other receptor	271	4	0	2.8098633798859347e-05
+Dated	near_weak	both_weak	outgoing	family	Protease	835	5	19	4.338201231783352e-05
+Dated	near_weak	both_weak	outgoing	family	Transcription factor	116	0	0	0.0
+Dated	near_weak	both_weak	outgoing	family	Transporter	113	0	0	0.0
+Dated	both_weak	safeguard	incoming	support	1-5	34	0	1	0.0
+Dated	both_weak	safeguard	incoming	support	101-500	4991	30	72	0.0005195752007316493
+Dated	both_weak	safeguard	incoming	support	26-100	1371	14	9	0.00038536173284310795
+Dated	both_weak	safeguard	incoming	support	501+	17851	222	166	0.003888152972289395
+Dated	both_weak	safeguard	incoming	support	6-25	307	10	10	0.00047843619711571324
+Dated	both_weak	safeguard	incoming	support	none	2	1	1	6.834802815938761e-06
+Dated	both_weak	safeguard	incoming	family	GPCR	2152	11	3	0.00011700531487285637
+Dated	both_weak	safeguard	incoming	family	Ion channel	569	9	1	7.37453526053075e-05
+Dated	both_weak	safeguard	incoming	family	Kinase	10237	126	132	0.002462869662480079
+Dated	both_weak	safeguard	incoming	family	Nuclear receptor	368	0	0	0.0
+Dated	both_weak	safeguard	incoming	family	Other	3504	22	21	0.00045123259701894104
+Dated	both_weak	safeguard	incoming	family	Other enzyme	5573	68	62	0.0016348739846791928
+Dated	both_weak	safeguard	incoming	family	Other receptor	191	0	0	0.0
+Dated	both_weak	safeguard	incoming	family	Protease	1601	40	40	0.0005288699901166581
+Dated	both_weak	safeguard	incoming	family	Transcription factor	163	1	0	9.764004022769656e-06
+Dated	both_weak	safeguard	incoming	family	Transporter	198	0	0	0.0
+Dated	both_weak	safeguard	outgoing	support	1-5	85	0	13	0.0
+Dated	both_weak	safeguard	outgoing	support	101-500	4058	23	131	0.0001606992328747506
+Dated	both_weak	safeguard	outgoing	support	26-100	1338	7	166	4.607163379632795e-05
+Dated	both_weak	safeguard	outgoing	support	501+	18844	165	276	0.0010674669172037773
+Dated	both_weak	safeguard	outgoing	support	6-25	227	0	1	0.0
+Dated	both_weak	safeguard	outgoing	support	none	4	4	0	2.7339211263755042e-05
+Dated	both_weak	safeguard	outgoing	family	GPCR	1798	3	38	2.0504408447816285e-05
+Dated	both_weak	safeguard	outgoing	family	Ion channel	992	43	5	0.00031559430780263254
+Dated	both_weak	safeguard	outgoing	family	Kinase	9071	87	247	0.0005399051228112809
+Dated	both_weak	safeguard	outgoing	family	Nuclear receptor	243	0	0	0.0
+Dated	both_weak	safeguard	outgoing	family	Other	3775	25	199	0.00016707295772294749
+Dated	both_weak	safeguard	outgoing	family	Other enzyme	6047	31	81	0.0002026509994181377
+Dated	both_weak	safeguard	outgoing	family	Other receptor	450	4	0	2.8098633798859347e-05
+Dated	both_weak	safeguard	outgoing	family	Protease	1758	6	17	2.7750565136936543e-05
+Dated	both_weak	safeguard	outgoing	family	Transcription factor	164	0	0	0.0
+Dated	both_weak	safeguard	outgoing	family	Transporter	258	0	0	0.0
+Dated	direct	message	incoming	support	1-5	66	1	2	6.83480281593876e-05
+Dated	direct	message	incoming	support	101-500	5078	76	69	0.0014162959057361353
+Dated	direct	message	incoming	support	26-100	1378	16	10	0.0003278264350644912
+Dated	direct	message	incoming	support	501+	19129	261	179	0.004057630768040173
+Dated	direct	message	incoming	support	6-25	345	10	5	0.0002110109758254109
+Dated	direct	message	incoming	support	none	4	3	1	2.5820366193546427e-05
+Dated	direct	message	incoming	family	GPCR	2462	30	22	0.0007192545074439683
+Dated	direct	message	incoming	family	Ion channel	932	34	9	0.0005219402594838314
+Dated	direct	message	incoming	family	Kinase	9066	133	95	0.0020090432758739776
+Dated	direct	message	incoming	family	Nuclear receptor	437	0	0	0.0
+Dated	direct	message	incoming	family	Other	3502	30	21	0.00036004764833963106
+Dated	direct	message	incoming	family	Other enzyme	6877	108	79	0.002104061500206671
+Dated	direct	message	incoming	family	Other receptor	456	3	0	2.202325351802489e-05
+Dated	direct	message	incoming	family	Protease	1758	25	40	0.00030904880880959067
+Dated	direct	message	incoming	family	Transcription factor	152	2	0	1.3669605631877521e-05
+Dated	direct	message	incoming	family	Transporter	358	2	0	4.784361971157132e-05
+Dated	direct	message	outgoing	support	1-5	24	0	0	0.0
+Dated	direct	message	outgoing	support	101-500	4781	13	14	0.00010448840416033362
+Dated	direct	message	outgoing	support	26-100	1265	6	7	4.4697440637567764e-05
+Dated	direct	message	outgoing	support	501+	19654	77	143	0.0005741822013778818
+Dated	direct	message	outgoing	support	6-25	275	0	3	0.0
+Dated	direct	message	outgoing	support	none	1	1	0	6.834802815938761e-06
+Dated	direct	message	outgoing	family	GPCR	2510	8	7	6.0509702707775296e-05
+Dated	direct	message	outgoing	family	Ion channel	842	7	5	5.912646880454959e-05
+Dated	direct	message	outgoing	family	Kinase	9379	45	78	0.00028893767274602486
+Dated	direct	message	outgoing	family	Nuclear receptor	453	0	3	0.0
+Dated	direct	message	outgoing	family	Other	3949	7	16	6.745299445730037e-05
+Dated	direct	message	outgoing	family	Other enzyme	6237	16	42	0.00013580102261668796
+Dated	direct	message	outgoing	family	Other receptor	525	1	0	2.27826760531292e-05
+Dated	direct	message	outgoing	family	Protease	1615	13	16	9.559231160625461e-05
+Dated	direct	message	outgoing	family	Transcription factor	169	0	0	0.0
+Dated	direct	message	outgoing	family	Transporter	321	0	0	0.0

@@ -1,0 +1,181 @@
+{
+ "active": 14631,
+ "advisory": "Retrospective development study. The later panel is indexed by 2024. This is a cohort code.",
+ "calibrated": 30900,
+ "calibration": 2023,
+ "confidence": "4096 paired chemical-group resamples at fixed libraries. Effects use second minus first, normalized by eligible count for contact metrics.",
+ "definition": "All active denominators include missed actives. Exact identity per query. Original attribution uses D receiver, N fixed Joint, F under .5 peer. Leader matches overlap.",
+ "development": true,
+ "filter": {
+  "admissible": 30900,
+  "axis": "e6c37e9d4c7f170a8a3fed7fbb15290e3703990c23ef0f3f8bf4f40418d8b2ad",
+  "blocked": "a4be95252bebe6bbbc9808998537c9b45ca15fa9ce5f3e36f1a21390bb3ebbed",
+  "clock": 2023,
+  "consistent": 32660,
+  "dated": 32656,
+  "metadata": "c5e7947075c27ec5b8cfcff4b952ed879d2445f4af6f535ae871bd944ab4b193",
+  "q": "fcb857f4895ffb2eec5d7309fc261d9c676c0e358fe1b97f4a27249def807ded",
+  "rows": 32666,
+  "selected": "cd49d8be64ae957e70b9ae497cd11f70ea91d24c03357a21ea64f2d414d90fca",
+  "targets": "b3c025754305ccf6571207cdbce80da0acf2eeebd5cb2b7142f5e146606e47bd",
+  "unique": 30917
+ },
+ "guard": {
+  "fields": "ad894c2c8cec1ac903bbf0ea0b24ff92800f92de1f83425e1f99d8b4bd9dc067",
+  "inputs": "a3b2ca1918dd82ed2d20dee5ce1248448aece6c31c6f4a59f21e606e97889e8a",
+  "kept": 426164,
+  "mask": "a4be95252bebe6bbbc9808998537c9b45ca15fa9ce5f3e36f1a21390bb3ebbed",
+  "members": 440759,
+  "protected": "dc9ce0204f8494b4bdb07a024f4f9bb36665c9768ab446ad74e68432d78977bd",
+  "rows": "6922a805db689e50d96a2ce314fce89640c29cfae3698f177005fa6a67ab3c95",
+  "source": "40363a491f9feb7390a944154b910ff9106a4da92d835c297292c40efedff90a"
+ },
+ "history": 2022,
+ "inputs": {
+  "cohort_notebook/resized/index.json": "87af9eeb5021a5956115028feec170a36754a0610fa5f3e2aaf29ec23773a0d9",
+  "cohort_notebook/transfer/index.json": "27f829d753711ef8b3dc1f3804c8464503b2d418c52c7607227837c821c34a27",
+  "dt/multiyear_rkConfirmBC/Dated.json.gz": "e148ac8f16efcf1c6dcad77ae6dee8d3f0c1e42ce58d14176057b368506106a7",
+  "dt/multiyear_rkConfirmBC/Dated_registered.json": "ca3ab07b63d3465c5368467a041715880e00cb07bc95293bd94329a66e020c38",
+  "dt/multiyear_rkConfirmBC/Guard.json.gz": "3ca9dc136858f7c27931c0aa674a68bec7c8435387f58d711175c35f3e0230f8",
+  "dt/multiyear_rkConfirmBC/Guard_registered.json": "e975319208358627dfa153dd4347cd0085e1033fd5a2affad93136457dab7b7c",
+  "dt/multiyear_rkConfirmBC/readout.json.gz": "719dbb08bd48024b045a9f18b069d5bf0f6238c4dea6ea1b07a60e88fda20ce7",
+  "dt/multiyear_rkConfirmBC/receipt.json": "966288d0fbef8e9b230426ff84b7f78c40562bfc8c5d5630584a09a1f8b5d682",
+  "dt/multiyear_rkConfirmBC/registered.json": "6f3c8ba3309e686cad07efbadbbaef9ec14ebb2d9ad03546a32cb577167f7089",
+  "dt/multiyear_rkConfirmBC/registration.json.gz": "2ac38bb64d28b41868469ff6c22379193bc22865d3033e9789fb1c07922cf3fe",
+  "dt/multiyear_rkControls/controls.json.gz": "859b41dbc355b484f4f93cd506f7501b4d3f5880026a32cfa24b294d1b41b7df",
+  "dt/multiyear_rkControls/summary.json.gz": "bbac41c8bca8600e9995d0087e3754352f567c2d2c8458ba3a3d6092a58f2555",
+  "dt/multiyear_rkGap/interactions.json.gz": "69ed402cdcbe2493490a53dc6608ca876d563a72f421f1c3d6720332c1cb3903",
+  "dt/multiyear_rkScalesB/registered.json.gz": "ebf24f7c9cb0d5fa7fc164818a581a9ea469b3d7c03e8a204a991d8d5f362c8a",
+  "dt/multiyear_rkScalesB/summary.json.gz": "1083e8b65c8f2d5d7441971519ed892cd4c32e5da669540c4a8cab633fc1835c",
+  "retrospective/clock_guard/forecasts.json": "f334ab35fc13ef46259936cf835e5c1c151cffea986f226a25b1339495168eff",
+  "retrospective/clock_guard/index.json": "33f36e8b044cd76e42b6a6d0e9b4a4da28bffb3f85b1c6a93651cbbc25bec537",
+  "retrospective/clock_guard/mechanism/index.json": "de39db652ff0fdaf32f7cfe4309b2d843cbc1f3dadb059d66f0a2d793f02c580",
+  "retrospective/multiyear/framework.json": "23ff487da4bbf549d33948f6db01bcf40157dd968e2aa79f975fb5fe1d88b56e"
+ },
+ "labels": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "later": 18323,
+ "mixed": 6119,
+ "older_changes": false,
+ "outputs": {
+  "decomposition_attribution.tsv": {
+   "rows": 288,
+   "sha256": "5393e949a8832b6576eb4295ded4de32fcc35ed5f1afa73483d017f2feb79c26"
+  },
+  "decomposition_leaders.tsv": {
+   "rows": 144,
+   "sha256": "37a48df2e1bf271bbe475ac3a342c7ebf685e3f9965dba38fa16aaa076869770"
+  },
+  "decomposition_parts.tsv": {
+   "rows": 576,
+   "sha256": "e63d23e9b64bbfb673e03f429ed9a7130e22a8b7319712096ca164d02ef72ed0"
+  },
+  "decomposition_subgroup.tsv": {
+   "rows": 180,
+   "sha256": "c657cbd8c31dbf457536fb8db4a911051f79bbeda66dbc1bdfa2e40b0196f41f"
+  },
+  "design.tsv": {
+   "rows": 2,
+   "sha256": "7a3f539d7688ee774b0b775c2ce68f46ef815b3b2ac6ad5434d4f5896356608a"
+  },
+  "fits.tsv": {
+   "rows": 12,
+   "sha256": "f3ac8a6e605f841d460a98749a002c331a306c85ff69291df715896d15d708ac"
+  },
+  "interactions.tsv": {
+   "rows": 108,
+   "sha256": "5e84e366dc569a7ceb38eee154572cfb9ee2d32721c4a31a66150f0f52eb9aed"
+  },
+  "peer_controls.tsv": {
+   "rows": 18,
+   "sha256": "c6ecdf90dfa45b0c3d836f828b306ba5f12449aa24d89e94f051ee16d47cc84c"
+  },
+  "peer_effects.tsv": {
+   "rows": 252,
+   "sha256": "8046d304d79c41cb0fbd33e94e922c4b74bdf8d0541a537e4e366d78249f7989"
+  },
+  "peer_scores.tsv": {
+   "rows": 48,
+   "sha256": "0da2ba1a178b9808eafc01d10997b0e3497cc7e48fb2611d67485b468c518a77"
+  },
+  "policies_effects.tsv": {
+   "rows": 600,
+   "sha256": "f95b6be96fbf35b71dc92a3d07fde52a95eecc398538b2c6652045676f4d865a"
+  },
+  "policies_strata.tsv": {
+   "rows": 900,
+   "sha256": "4365d89e0b4c6e5cf48a19b04232e264bd658aba2bceb2f0eed5728e5457aef4"
+  },
+  "policies_summary.tsv": {
+   "rows": 52,
+   "sha256": "4a972563238114e0d9119efe48d7d0f54b48000033929ce91785bcc6a6060b33"
+  },
+  "resized_bootstrap.tsv": {
+   "rows": 648,
+   "sha256": "ae7a69721a7236b83db89b7f65e8eb6e17a0705e6812215ca191a7ad87cd6dda"
+  },
+  "resized_operating_points.tsv": {
+   "rows": 220,
+   "sha256": "be73fd930506d60951f01495632786845ebac7b7a6012e22cb511ad3d1b0cdc8"
+  },
+  "resized_partitions.tsv": {
+   "rows": 14,
+   "sha256": "69e40aa3ad542352c0f51155bc82ebded378b399656a38906e1a39415609ce52"
+  },
+  "resized_strata.tsv": {
+   "rows": 28,
+   "sha256": "3b0b94862e91114dda25d18800b05907c4f5afc3998fa468e8d174d3d0930f6d"
+  },
+  "transfer_bootstrap.tsv": {
+   "rows": 1004,
+   "sha256": "8f82ec9fbc73c3a38b4d01bc31426b66f27630a4f29298441ded983372d0f3ad"
+  },
+  "transfer_measured.tsv": {
+   "rows": 34,
+   "sha256": "54524d9ceacd3dfcd0f4d4b9e31ef1c0c57622498cb1c9a54ae0e90597064520"
+  },
+  "transfer_nomination.tsv": {
+   "rows": 4,
+   "sha256": "5fd26908af09cb0e35179339ea85b55e5ba3294474f8a93a070aa39ff71eba74"
+  },
+  "transfer_operating_points.tsv": {
+   "rows": 90,
+   "sha256": "696dbeb9f02250c502b66980447971bd00ca595e6a198f4e88075bbe86d0c081"
+  },
+  "transfer_platform.tsv": {
+   "rows": 2,
+   "sha256": "105723b06a7a1bae51c74ecc027e2949d5fcdb2f79a677f988d2cee034e82c9e"
+  },
+  "transfer_subgroups.tsv": {
+   "rows": 1860,
+   "sha256": "7e18b27a8f73ede18e9e33dcfb784bfe74b94fad22d84fd610f5bce4f5cc4b15"
+  }
+ },
+ "policy": "The primary saturation rule is distinct from the exploratory prior adjustment.",
+ "production_changes": false,
+ "protected": 15874,
+ "reserved_open": false,
+ "roster": 32666,
+ "source": {
+  "clock_choice22.py": "a7751a29cd18fa686539747ecd8fe92cfcef7f317d2ff69af6a1c41473c4c7bb",
+  "clock_context22.cpp": "dc33df2304fbc156d8d2a280026bee1bd0133b900fdcca39b9848d813a3341d7",
+  "clock_context22.py": "2de7a444c4f7f7ed960d25d13888b0bcedd7c632c5f17dec882d470d44ae8c0c",
+  "clock_controls22.cpp": "0494112ec69da819432fa8a1007dcea0fad6cb652396dbae49e4a55cebcf0563",
+  "clock_controls22.py": "41fae7a404a38700c659f6850e228a53f08d13a700a9df363fc0c04cad7f8cae",
+  "clock_decomposition22.py": "c400b90c3bbd53afca9b95774ffb478dda3691990abf80964002d70ae96f1466",
+  "clock_domain22.py": "57ee39d5ea2f145c8f0dd0af163f546cf25349a5347e750e66dbc1e05c965121",
+  "clock_gap22.py": "0fff7f82744ce313652f978541603fd905c33ca242095fd360b5c071f281abe1",
+  "clock_guard22.py": "1758c3197d7c6f9f58b87229f7973bd8fc0ef4c6986af2af49af6f94ee121d9e",
+  "clock_guard_read22.py": "fcd6bc171a0e056ecdc5b4e614231fb5b24fffe9dbe21bdafda482624afcd064",
+  "clock_modality22.py": "9246f88f5eca7389deb268a37474ceb5fddd803209cc76939a5e9c709a436cc5",
+  "clock_precision22.py": "e7e6959997d4cb53ab95184efe0889555b22432a01e06f35194b08d318943b0d",
+  "clock_scales22.cpp": "66235f59add88bb7ea6c2eb3c6663ed8f85bd9a026f2b651bdca3157fcfe236d",
+  "clock_scales22.py": "43ee53758f24b7f39955e63a027492e7b41481b517ab71e3d7e0eb6ff3c5215d",
+  "clock_supplement22.py": "6faf991658ac6c6e50f2765b9163b3ea5ca15bbdacb2b36c1041f28fbf3ce095",
+  "clock_union22.py": "8f4cee289d273c33fc04fd4e80c3dd5341bd7dd366504404b9848dd52b995682",
+  "prospect_exclusions22.py": "40363a491f9feb7390a944154b910ff9106a4da92d835c297292c40efedff90a"
+ },
+ "study": "3afa925f57b6d9e16245240f7a0a8e51d0d1ccf7c7f656d2396b6d5c868233df",
+ "targets": 2117,
+ "trees": 215,
+ "version": 21
+}

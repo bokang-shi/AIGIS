@@ -1,0 +1,24 @@
+# Only explicitly documented aggregates.
+!/decomposition_attribution.tsv
+!/decomposition_leaders.tsv
+!/decomposition_parts.tsv
+!/decomposition_subgroup.tsv
+!/design.tsv
+!/fits.tsv
+!/interactions.tsv
+!/peer_controls.tsv
+!/peer_effects.tsv
+!/peer_scores.tsv
+!/policies_effects.tsv
+!/policies_strata.tsv
+!/policies_summary.tsv
+!/resized_bootstrap.tsv
+!/resized_operating_points.tsv
+!/resized_partitions.tsv
+!/resized_strata.tsv
+!/transfer_bootstrap.tsv
+!/transfer_measured.tsv
+!/transfer_nomination.tsv
+!/transfer_operating_points.tsv
+!/transfer_platform.tsv
+!/transfer_subgroups.tsv
