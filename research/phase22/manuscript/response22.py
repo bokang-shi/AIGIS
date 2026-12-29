@@ -16,8 +16,8 @@ HERE = Path(__file__).resolve().parents[1] / 'evidence' / 'response'
 PANELS = '91c285b992f3202fe142a8ab0d13b23190dbd0d2a2da00e4550481565b0aae68'
 REFERENCE = '230db764108943804f9830ede320a8bac43ad30edfe459991fba1b3c65341dd5'
 BATCHES = ('baseline', 'doseA', 'focusA', 'curveG', 'strongG', 'replayG', 'twinsGradeProto', 'twinsGradeA', 'scaleG',
-           'remixG', 'offsetG', 'migrateG')
-CONTROL = r'scrambl|permut|reassign|rotat|relabel|decoy|control|sham|ordinal[RD](Mean|Margin)|turnoverR(Mean|Margin)|shape(place|reshuffle)|^average(Margin|Mean)|Mix_average|^counter_|^shuffled_'
+           'remixG', 'offsetG', 'migrateG', 'levelG', 'multiG', 'repeatG', 'kernelG', 'priorityG', 'analogueG', 'lensG', 'fractionG')
+CONTROL = r'scrambl|permut|reassign|rotat|relabel|decoy|control|sham|ordinal[RD](Mean|Margin)|turnoverR(Mean|Margin)|shape(place|reshuffle)|^average(Margin|Mean)|Mix_average|^counter_|^shuffled_|^random_|kernelDmoved|shuffle|relabel|reassigned'
 EARLY = ('aigis_D','dense_D','choice','paired','separate','binary','moleculeV')
 OTHERS = ('ppb3_refit','caster')
 
@@ -73,9 +73,9 @@ def arm(b,k):
         return 'other'
     if k in EARLY:
         return 'prior'
-    if re.search(CONTROL,k):
+    if re.search(CONTROL,k,re.I):
         return 'control'
-    if b=='replayG' and re.search('run[0-9]+s[0-9]',k):
+    if k.startswith('single_') or (b=='replayG' and re.search('run[0-9]+s[0-9]',k)):
         return 'single'
     if 'cohort' in k.lower():
         return 'cohort'
