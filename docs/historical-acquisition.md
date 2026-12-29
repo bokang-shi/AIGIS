@@ -242,6 +242,12 @@ Counts again use the 13 first occurrences. The expert column uses the earlier Ph
 
 The result locates a sensitive point in the handoff. The historical `prior` field carries enough variation to change two leading choices by itself. Swapping the stored embeddings at this boundary leaves their earlier effects baked into the candidate fields, so their zero count cannot rule out upstream embedding effects. Neither device can be declared more accurate from this check.
 
+### Does another run on Linux agree?
+
+The [repeat check](historical-portability.json) used the same 14 unlabelled inputs on an NVIDIA L40S with a three-thread encoding configuration and seed 181. All 27 prefix arrays matched the earlier six-thread Linux run byte for byte, covering 76,695 stored elements. A second call used the sixth, third and first inputs in that order with seed 5531. After local query indices were restored, all 16,515 elements and the 14 source arrays agreed exactly with the corresponding values in the earlier call.
+
+Each of the 14 rows in the full request still differed from its Windows counterpart on at least one field. The thread-count change alone therefore failed to reproduce the Windows results. This check establishes repeatability on these inputs and this Linux software stack. It cannot attribute the remaining difference to a particular component or guarantee identical results elsewhere.
+
 ### A faster historical CPU pass
 
 A private [timing experiment](historical-portability.json) compared two implementations of the donor search. Both read the same frozen tensors from an omitted-role molecular prefix. The experimental implementation processes smaller groups of donors to reuse the CPU cache. It keeps each query separate during multiplication. This experiment changes neither the installed default nor the website.
@@ -254,3 +260,34 @@ A private [timing experiment](historical-portability.json) compared two implemen
 One Linux node ran two simultaneous 12-thread workers on AMD EPYC 7742 processors with PyTorch 2.9.1, NumPy 2.4.6 and one BLAS thread. Each worker loaded a model once in about 191 seconds and ran both methods. Role zero ran the reference first and role one ran it second. Both kernels had a short warm-up before timing their dot products. The complete CPU pass includes this warm-up in the first method and excludes startup, GPU encoding and any Joint Prediction. Each timing has one observation. Peak memory across both passes was about 41 GiB per worker.
 
 Each pair agreed bit for bit on all 448,529,600 donor scores, all registered output fields and 59 ordered tens per row. An earlier run on another host agreed exactly on role zero. For role one both methods reproduced the same small discrepancy against that earlier run. Three alternative ordering policies each swapped two positions in one row. Neither the target set nor the leader changed. These measurements support a speedup on the tested host. They provide no new estimate of predictive accuracy or guarantee on other machines.
+
+## Check for historical overlap before encoding
+
+The full-availability H receiver refuses an entire molecular batch if any radius-two Morgan fingerprint is byte-identical to a donor fingerprint in its 21,856-record witness history. This test concerns one representation. Distinct molecules can share a fingerprint. It runs before ordering, so an affected batch may have no per-query alerts or final predictions.
+
+With an authorised local copy of the private H history, [run the optional preflight](../scripts/historical_alias_guard.py) on the complete request before allocating a GPU.
+
+```bash
+history="$WORK/resources/phase15_promotion_2026-12-20/witness/full/history.npz"
+python scripts/historical_alias_guard.py request.json --history "$history" || exit $?
+```
+
+The helper authenticates the history, reads only its fingerprint array and checks the ordered canonical inputs under RDKit 2024.03.4. It prints a JSON record with request digests and any one-based overlap positions. Keep this record private. Exit code 3 means refuse the request. Exit code 2 signals an invalid input or installation. Exit code 0 clears this exact check only. The request still has to pass H and any additional specialist checks.
+
+The preflight accepts up to 5,120 rows within 1 MiB for a separate multi-block operator. A direct H call remains limited to 160 rows. Preserve the original request on refusal. Changing a Joint library changes the experiment. Do not bypass the receiver or reuse the generated prefix for changed inputs.
+
+The preflight reproduced all 13 donor matches in a 28-row private control, for which the scheduled H receiver stopped before ranking. In a separate 28-row transport test with replacement inputs, no historical fingerprint matched. These checks do not assess prediction accuracy.
+
+## Keep atom traversal reproducible
+
+Pass the same standardised single parent through the [canonical input function](../research/phase20/molecules.py) before creating a private prefix. Preserve stereochemistry, charge and isotopes. Reparse that canonical isomeric SMILES before computing the five fingerprints, and record the RDKit version with the resulting bytes. When resuming a historical calculation, keep the old spelling, order and bytes in a distinct archive. A change of atom traversal can change the fifth view even if the InChIKey and canonical SMILES stay identical.
+
+A [public regression test](../tests/test_historical_atom_order.py) uses two spellings of methylcyclopropane, `CC1CC1` and `C1CC1C`. Computing the five raw views directly under RDKit 2024.03.4 changes two bytes in the chiral topological torsion view at zero-based offsets 67 and 85. Canonicalising and reparsing both gives the same input and identical bytes in all five views. To reproduce this without private assets, run the following from a source checkout with the package installed.
+
+```sh
+python -m unittest discover -s tests -p 'test_historical_atom_order.py' -v
+```
+
+A [four-role input audit](historical-atom-order.json) checked 18,323 eligible later development structures. Earlier preparation computed the fingerprint on the source graph and stored the canonical string. Fresh prediction reparses that string. Four views agreed everywhere. The fifth differed in 15 of 4,690,688 packed bytes across eight structures. For all eight, the original traversal reproduced the archive. Renumbering the same graph into canonical traversal alone reproduced the fresh fingerprint. Roles 0–3 had 0, 3, 1 and 4 affected structures respectively. The 4,581-row role-zero benchmark above is unaffected. This audit measures representation equality. Ranking and performance require separate checks.
+
+The extended technical procedure regenerates the complete omitted role from its signed SMILES source, checks the full fingerprint digest, and records the archived and fresh bytes at every differing offset. No saved target outcome or candidate order enters this operation. The table of digests allows keepers of either representation to identify it without disclosing structures.

@@ -1,0 +1,892 @@
+{
+  "archive": "Signed role and group exclusions",
+  "calls": {
+    "jContactA": {
+      "args": [
+        4,
+        4,
+        5,
+        "joint/contact22.py",
+        "jContactA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/contact22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 44,
+      "package": "48221e1877007ccb",
+      "script": "ops/team22.py",
+      "wall": "00:59:00"
+    },
+    "jCredA": {
+      "args": [
+        20,
+        10,
+        2,
+        "joint/credible22.py",
+        "jCredA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 76,
+      "package": "e89b00c87622e186",
+      "script": "ops/team22.py",
+      "wall": "00:33:00"
+    },
+    "jCredGrade": {
+      "after": "jCredA",
+      "args": [
+        "jCredA",
+        "jCredReadA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 36,
+      "package": "e89b00c87622e186",
+      "script": "joint/comparison22.py",
+      "wall": "00:28:00"
+    },
+    "jCredPairA": {
+      "after": "jCredA",
+      "args": [
+        "jCredA",
+        "jCredPairs"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/credible_read22.py",
+        "joint/crossed22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 38,
+      "package": "a5d844cc19d502b8",
+      "script": "joint/credible_read22.py",
+      "wall": "00:20:00"
+    },
+    "jCrossB": {
+      "args": [
+        20,
+        20,
+        1,
+        "joint/live22.py",
+        "jContactA",
+        "jCrossB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/CONTACT_STUDY.md",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/study22.py",
+        "joint/whole20.json",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 82,
+      "package": "32459cd93cc5f4b9",
+      "script": "ops/team22.py",
+      "wall": "00:28:00"
+    },
+    "jMixA": {
+      "args": [
+        20,
+        20,
+        1,
+        "joint/combined22.py",
+        "jMixA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/combined22.py",
+        "joint/crossed22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 73,
+      "package": "27200d1bcb530779",
+      "script": "ops/team22.py",
+      "wall": "00:22:00"
+    },
+    "jMixReadA": {
+      "after": "jMixA",
+      "args": [
+        "jMixA",
+        "jMixReadA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/crossed22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 19,
+      "package": "c909561b5d59341f",
+      "script": "joint/comparison22.py",
+      "wall": "00:24:00"
+    },
+    "jReadB": {
+      "after": "jCrossB",
+      "args": [
+        "jCrossB",
+        "jReadB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/CONTACT_STUDY.md",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/study22.py",
+        "joint/whole20.json",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 28,
+      "package": "32459cd93cc5f4b9",
+      "script": "joint/study22.py",
+      "wall": "00:18:00"
+    },
+    "jRep0": {
+      "args": [
+        20,
+        10,
+        2,
+        "joint/repeat22.py",
+        "rep96A",
+        "0"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "9536a6a3b9a6638a",
+      "script": "ops/team22.py",
+      "wall": "00:41:00"
+    },
+    "jRep1": {
+      "args": [
+        32,
+        10,
+        2,
+        "joint/repeat22.py",
+        "rep96A",
+        "20"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "9536a6a3b9a6638a",
+      "script": "ops/team22.py",
+      "wall": "01:02:00"
+    },
+    "jRep2": {
+      "args": [
+        16,
+        8,
+        2.5,
+        "joint/repeat22.py",
+        "rep96A",
+        "52"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "9536a6a3b9a6638a",
+      "script": "ops/team22.py",
+      "wall": "00:39:00"
+    },
+    "jRep3": {
+      "args": [
+        32,
+        10,
+        2,
+        "joint/repeat22.py",
+        "rep96A",
+        "68"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "9536a6a3b9a6638a",
+      "script": "ops/team22.py",
+      "wall": "00:59:00"
+    },
+    "jRepCheck": {
+      "args": [
+        4,
+        4,
+        5,
+        "joint/replay22.py",
+        "rep96ReplayA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/replay22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 36,
+      "package": "99d1c390ed99b103",
+      "script": "ops/team22.py",
+      "wall": "00:22:00"
+    },
+    "jRepFix": {
+      "args": [
+        16,
+        8,
+        2,
+        "joint/repeat22.py",
+        "rep96A",
+        "52"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 61,
+      "package": "a8206a7ad9433417",
+      "script": "ops/team22.py",
+      "wall": "00:39:00"
+    },
+    "jRepReadA": {
+      "after": [
+        "jRep0",
+        "jRep1",
+        "jRep2",
+        "jRep3"
+      ],
+      "args": [
+        "rep96A",
+        "rep96Read"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/repeat_read22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 35,
+      "package": "50904aeaf7b69f59",
+      "script": "joint/repeat_read22.py",
+      "wall": "00:26:00"
+    },
+    "jRepScoreB": {
+      "after": [
+        "jRep3",
+        "jRepCheck",
+        "jRepFix"
+      ],
+      "args": [
+        "rep96A",
+        "rep96ReadB"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "joint/REPRESENTATIVE.md",
+        "joint/combined22.py",
+        "joint/comparison22.py",
+        "joint/credible22.py",
+        "joint/crossed22.py",
+        "joint/live22.py",
+        "joint/repeat22.py",
+        "joint/repeat_verified22.py",
+        "joint/replay22.py",
+        "joint/response22.py",
+        "native/assessment22.py",
+        "native/io22.py",
+        "ops/team22.py"
+      ],
+      "gb": 35,
+      "package": "33c6897ec4664d18",
+      "script": "joint/repeat_verified22.py",
+      "wall": "00:25:00"
+    },
+    "nAuditH": {
+      "after": "nBuildH",
+      "args": [
+        "nBuildH",
+        "nAuditH"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/assemble22.py",
+        "native/assessment22.py",
+        "native/audit22.py",
+        "native/historical22.py",
+        "native/io22.py"
+      ],
+      "gb": 15,
+      "package": "a545caeff8cab96c",
+      "script": "native/audit22.py",
+      "wall": "00:20:00"
+    },
+    "nBuildH": {
+      "after": [
+        "nHistA",
+        "nHistB"
+      ],
+      "args": [
+        "nBuildH"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/assemble22.py",
+        "native/assessment22.py",
+        "native/audit22.py",
+        "native/historical22.py",
+        "native/io22.py"
+      ],
+      "gb": 86,
+      "package": "a545caeff8cab96c",
+      "script": "native/assemble22.py",
+      "wall": "00:50:00"
+    },
+    "nFactorA": {
+      "args": [
+        4,
+        4,
+        5,
+        "native/learn22.py",
+        "nFramesA",
+        "519f4b84fdf8c6a71abb5ead49cd4666dcdc3f136ef8b68e2237621a90280149",
+        "nFactorA",
+        "factor"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/io22.py",
+        "native/learn22.py",
+        "native/utility22.cpp",
+        "ops/team22.py"
+      ],
+      "gb": 40,
+      "package": "2a2bb792baf5fd72",
+      "script": "ops/team22.py",
+      "wall": "00:52:00"
+    },
+    "nFramesA": {
+      "args": [],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/frames22.py"
+      ],
+      "gb": 48,
+      "package": "0d0a46b4916815c6",
+      "script": "native/frames22.py",
+      "wall": "00:36:00"
+    },
+    "nHistA": {
+      "args": [
+        1,
+        2
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/historical22.py",
+        "native/io22.py"
+      ],
+      "gb": 68,
+      "package": "33a66c506398776e",
+      "script": "native/historical22.py",
+      "wall": "03:36:00"
+    },
+    "nHistB": {
+      "args": [
+        2,
+        2
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/historical22.py",
+        "native/io22.py"
+      ],
+      "gb": 68,
+      "package": "33a66c506398776e",
+      "script": "native/historical22.py",
+      "wall": "03:36:00"
+    },
+    "nReadNet": {
+      "after": [
+        "nSetA",
+        "nSetR",
+        "nSetI"
+      ],
+      "args": [
+        "nReadNet",
+        "nSetA",
+        "nSetR",
+        "nSetI"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/assessment22.py",
+        "native/io22.py"
+      ],
+      "gb": 25,
+      "package": "1504cd92d68a7f7a",
+      "script": "native/assessment22.py",
+      "wall": "00:15:00"
+    },
+    "nReadTree": {
+      "after": [
+        "nUtilityA",
+        "nFactorA"
+      ],
+      "args": [
+        "nReadTree",
+        "nUtilityA",
+        "nFactorA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/assessment22.py",
+        "native/io22.py"
+      ],
+      "gb": 25,
+      "package": "1504cd92d68a7f7a",
+      "script": "native/assessment22.py",
+      "wall": "00:15:00"
+    },
+    "nSetA": {
+      "args": [
+        "nFramesA",
+        "519f4b84fdf8c6a71abb5ead49cd4666dcdc3f136ef8b68e2237621a90280149",
+        "nSetA",
+        "aligned",
+        "utility",
+        128,
+        2,
+        18,
+        737859,
+        "0123"
+      ],
+      "cpu": 4,
+      "files": [
+        "native/io22.py",
+        "native/surface22.py"
+      ],
+      "gb": 24,
+      "gpu": 1,
+      "package": "8aed7b30089bd9fc",
+      "script": "native/surface22.py",
+      "wall": "00:50:00"
+    },
+    "nSetI": {
+      "args": [
+        "nFramesA",
+        "519f4b84fdf8c6a71abb5ead49cd4666dcdc3f136ef8b68e2237621a90280149",
+        "nSetI",
+        "identity",
+        "utility",
+        128,
+        2,
+        18,
+        737859,
+        "0123"
+      ],
+      "cpu": 4,
+      "files": [
+        "native/io22.py",
+        "native/surface22.py"
+      ],
+      "gb": 24,
+      "gpu": 1,
+      "package": "8aed7b30089bd9fc",
+      "script": "native/surface22.py",
+      "wall": "00:50:00"
+    },
+    "nSetR": {
+      "args": [
+        "nFramesA",
+        "519f4b84fdf8c6a71abb5ead49cd4666dcdc3f136ef8b68e2237621a90280149",
+        "nSetR",
+        "reassigned",
+        "utility",
+        128,
+        2,
+        18,
+        737859,
+        "0123"
+      ],
+      "cpu": 4,
+      "files": [
+        "native/io22.py",
+        "native/surface22.py"
+      ],
+      "gb": 24,
+      "gpu": 1,
+      "package": "8aed7b30089bd9fc",
+      "script": "native/surface22.py",
+      "wall": "00:50:00"
+    },
+    "nUtilityA": {
+      "args": [
+        4,
+        4,
+        5,
+        "native/learn22.py",
+        "nFramesA",
+        "519f4b84fdf8c6a71abb5ead49cd4666dcdc3f136ef8b68e2237621a90280149",
+        "nUtilityA",
+        "utility"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1"
+      },
+      "files": [
+        "native/io22.py",
+        "native/learn22.py",
+        "native/utility22.cpp",
+        "ops/team22.py"
+      ],
+      "gb": 40,
+      "package": "2a2bb792baf5fd72",
+      "script": "ops/team22.py",
+      "wall": "00:42:00"
+    }
+  },
+  "prior_utility": "d769368fe068d959d66dc32ed8f9bd75ac9091d2d86de4b90959644cccee70fd",
+  "recovery": {
+    "jRep0": "Use slots 5 to 20 only. Replay replaced by jRepCheck.",
+    "jRep2": "Invalid worker count, no forecasts. Replaced by jRepFix.",
+    "jRepReadA": "Retired before grading. Use jRepScoreB only."
+  },
+  "sources": {
+    "joint/CONTACT_STUDY.md": {
+      "change": "Identical",
+      "original": "33ef3e898c2c53fa82ab03b72193cc4dbd774296bc5cc075f436fc80f1163465",
+      "public": "33ef3e898c2c53fa82ab03b72193cc4dbd774296bc5cc075f436fc80f1163465"
+    },
+    "joint/REPRESENTATIVE.md": {
+      "change": "Identical",
+      "original": "b94ca72037f9859457762bbcb19f6e3ef428967738d8cb4d231a12fcf484405b",
+      "public": "b94ca72037f9859457762bbcb19f6e3ef428967738d8cb4d231a12fcf484405b"
+    },
+    "joint/combined22.py": {
+      "change": "Identical",
+      "original": "94c329969dfc6a59b33361f40976104e2a0d9d198d8fd306fb5b6dd8f6392266",
+      "public": "94c329969dfc6a59b33361f40976104e2a0d9d198d8fd306fb5b6dd8f6392266"
+    },
+    "joint/comparison22.py": {
+      "change": "Identical",
+      "original": "ed62846c872303c5a1a8de7bf392ca02b0ffdf08fcd5b73b4e17db4f71c2a662",
+      "public": "ed62846c872303c5a1a8de7bf392ca02b0ffdf08fcd5b73b4e17db4f71c2a662"
+    },
+    "joint/contact22.py": {
+      "change": "Replace scheduler-labelled input directory with the relative name frozen.",
+      "original": "22bbebe5c61fa77f41cbc7f08e429b7fb99f6719e222701371c9d4e146b1f5ac",
+      "public": "0446e4264c807f8e9a4a6aed13e0799320808ecb66a1b734a1be25c7dffe9910"
+    },
+    "joint/credible22.py": {
+      "change": "Identical",
+      "original": "e059d5fb9a3092dae40c97f2473d6427e1f65e3f0fbec51cccf4faee1bc8ba7f",
+      "public": "e059d5fb9a3092dae40c97f2473d6427e1f65e3f0fbec51cccf4faee1bc8ba7f"
+    },
+    "joint/credible_read22.py": {
+      "change": "Identical",
+      "original": "3fa34a71e985d3f9fec4b82ce88580484d57ae4d9074ab4d5a64cf6116d61f14",
+      "public": "3fa34a71e985d3f9fec4b82ce88580484d57ae4d9074ab4d5a64cf6116d61f14"
+    },
+    "joint/crossed22.py": {
+      "change": "Replace scheduler-labelled input directory with the relative name frozen.",
+      "original": "a8f77d80b25c6224bb2cb11336bc4dae2b5e4bdfd2af5cd6fb166c0c2b16f686",
+      "public": "9e026eb659eb692506af7fa0ae0fec0502dc3579e961f18798364e0e160ad5cc"
+    },
+    "joint/live22.py": {
+      "change": "Identical",
+      "original": "0b6d643cf8ff920b4b3ada428fc8f1c67a3a4b03eae25b752cefe7ad5325fc27",
+      "public": "0b6d643cf8ff920b4b3ada428fc8f1c67a3a4b03eae25b752cefe7ad5325fc27"
+    },
+    "joint/repeat22.py": {
+      "change": "Identical",
+      "original": "021641ad132b4a6c3eaf9e85f24e15c1e40afcbb39d6a613e7d52dc5e8803de4",
+      "public": "021641ad132b4a6c3eaf9e85f24e15c1e40afcbb39d6a613e7d52dc5e8803de4"
+    },
+    "joint/repeat_read22.py": {
+      "change": "Identical",
+      "original": "c025d5fcf0789dcc028b41dbbe821749fb1cc42267a47ed40b88c49685a2c449",
+      "public": "c025d5fcf0789dcc028b41dbbe821749fb1cc42267a47ed40b88c49685a2c449"
+    },
+    "joint/repeat_verified22.py": {
+      "change": "Identical",
+      "original": "cd59ab3b446f8fc53652654c94a274de5f86d5c3ad543a9e01a001456443aab7",
+      "public": "cd59ab3b446f8fc53652654c94a274de5f86d5c3ad543a9e01a001456443aab7"
+    },
+    "joint/replay22.py": {
+      "change": "Identical",
+      "original": "e76050c160f691565ef859d3051b02834c441016bafdba30a6e98dc19635187a",
+      "public": "e76050c160f691565ef859d3051b02834c441016bafdba30a6e98dc19635187a"
+    },
+    "joint/response22.py": {
+      "change": "Identical",
+      "original": "f7b808d8483b73a1ac71110b706586e5b831071eb26246c5c50c50d686905567",
+      "public": "f7b808d8483b73a1ac71110b706586e5b831071eb26246c5c50c50d686905567"
+    },
+    "joint/study22.py": {
+      "change": "Identical",
+      "original": "16e4df9d2820721fc0d864d1fc5cc0ac491b0e00c7b415ef45a6f18125ea886a",
+      "public": "16e4df9d2820721fc0d864d1fc5cc0ac491b0e00c7b415ef45a6f18125ea886a"
+    },
+    "joint/whole20.json": {
+      "change": "Identical",
+      "original": "30a671f3bcb9962c40e6def753527048c5324633a504c7fe27f7bd48ba25bf06",
+      "public": "30a671f3bcb9962c40e6def753527048c5324633a504c7fe27f7bd48ba25bf06"
+    },
+    "native/assemble22.py": {
+      "change": "Identical",
+      "original": "850fe180bdd6da58a72a412f97b64698db74c15640a60e9d5e2e2c76f43d4d9c",
+      "public": "850fe180bdd6da58a72a412f97b64698db74c15640a60e9d5e2e2c76f43d4d9c"
+    },
+    "native/assessment22.py": {
+      "change": "Replace scheduler-labelled input directory with the relative name frozen.",
+      "original": "c6b39ed1ecbe5040ca03901bcf6d424c59b76bd19f06bd2a65249ec6759a9b95",
+      "public": "cdde8d83f44e714a79f354b7780c8db9b519792c923b43c1f855295e514846b9"
+    },
+    "native/audit22.py": {
+      "change": "Identical",
+      "original": "c3fb3898a90b5277a84488ab649f628dd069ba9159e67318517d435c638b6963",
+      "public": "c3fb3898a90b5277a84488ab649f628dd069ba9159e67318517d435c638b6963"
+    },
+    "native/frames22.py": {
+      "change": "Replace scheduler-labelled input directory with the relative name frozen.",
+      "original": "ecc7464a7c4ab09b39a3ecca2dff1ba1c3441e570a4123d4f960cfcd69f93236",
+      "public": "d8cb1158fa24830d5d1bcc000764c8d93de6ab8cedd024ea565c52e94c00a956"
+    },
+    "native/historical22.py": {
+      "change": "Identical",
+      "original": "9ace449ee649ec599bce4df0e639ddfa36fafe4606c001379a1d3d756802e794",
+      "public": "9ace449ee649ec599bce4df0e639ddfa36fafe4606c001379a1d3d756802e794"
+    },
+    "native/io22.py": {
+      "change": "Identical",
+      "original": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae",
+      "public": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+    },
+    "native/learn22.py": {
+      "change": "Identical",
+      "original": "4d9544a2469dfa274703a47eb539019a99c8b0e0d54c4868d7b52a2c29918d08",
+      "public": "4d9544a2469dfa274703a47eb539019a99c8b0e0d54c4868d7b52a2c29918d08"
+    },
+    "native/surface22.py": {
+      "change": "Identical",
+      "original": "64306dc26e5f235d48f7d002b4b09126ce94ff5be5c43aff1fa73eceaff138d4",
+      "public": "64306dc26e5f235d48f7d002b4b09126ce94ff5be5c43aff1fa73eceaff138d4"
+    },
+    "native/utility22.cpp": {
+      "change": "Guard bounded input, 512 slots in public source. Original experiment uses 112, maximum supported at that time 256.",
+      "original": "d769368fe068d959d66dc32ed8f9bd75ac9091d2d86de4b90959644cccee70fd",
+      "public": "e0f2a64d09f5ce7904ba74ed4c137b76ff647b8c547b8e787152487100197cea"
+    },
+    "ops/team22.py": {
+      "change": "Identical",
+      "original": "305e0d8dbda55125eab55c80a40ba963293d06976c71c97b52f4b292748a53fe",
+      "public": "305e0d8dbda55125eab55c80a40ba963293d06976c71c97b52f4b292748a53fe"
+    }
+  }
+}
