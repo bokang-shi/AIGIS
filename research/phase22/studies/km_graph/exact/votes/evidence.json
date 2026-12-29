@@ -1,0 +1,113 @@
+{
+  "agreement": "c613dbe68542faa8165d28b4e276c0a760d8964915096db15f4b41549230e6e1",
+  "ancestor": "3b77224831b551dc0ed9476e9b60716919625750d70d80e7f26d4fe0f0b7f1b6",
+  "code": {
+    "README.md": "2bf4993483118bde0c1c8995399e1e8f1be4090015d8382f7949293d394bb4bc",
+    "VOTES.md": "d80e45fa01132ae54131aecf282d1c07406b2a4ec7c8fb82aa1ee7e6f0851c90",
+    "check_votes22.py": "39d259bdbe93561e9ab57b6eac4e2b047e6e2177af8a9dee70dd17feae59979a",
+    "test_votes22.py": "ee7fe6b44d4f4a878650373e0b25dd5f53afb06be3425fe380a4a9f0a1a8a04e",
+    "votes22.py": "9f3971a5bf2e677a9cb5cd3af9eddbb02547bc2e0cb6e14bfc35902594414923",
+    "votes_concordance22.py": "761a13f0ffa5e542804f468e1402e6a4474e3d0eb7f40c1c4761cf5b8b996427",
+    "votes_jobs22.py": "4e3f7bd4c146944e1b1ce8f5231bb2d59fb80500b8387f8ef1215aab8f3cbdfb",
+    "votes_read22.py": "b7799ed35eca0e8d4ec3a5692602dd925d9d2b5a83bd09dad4d095780647d576",
+    "votes_scope22.py": "788633298b8c90b97610d4a46611e1d68c49ecd1140a8c6df29d6d3816963c35"
+  },
+  "correction_scope": "b16c50193fc5c9f88ca2651185d94129a7d512b2cfa4922eb2b37e3ffbf87a21",
+  "development_only": true,
+  "review": {
+    "bindingdb": {
+      "cells": 96,
+      "cycles": 4761,
+      "draws": 8,
+      "earlier": {
+        "report": "42cd19cf8a231f311474b33b66539527d3a268242ba34672a13272e69dc8b4cd",
+        "source": "0b02fbb37193946d9c815c6ddcc1987a72463967ee5b67b89ce54322a1acdf1c"
+      },
+      "fit": "9ac975faf1110d1a2331a9ed2857801206a7f43b1dc8f26da18ee4605e8f6d1e",
+      "methods": 75,
+      "model_release": "7158fec21b478333",
+      "pooled_support": {
+        "drug": [
+          2591,
+          8966
+        ],
+        "t": [
+          407,
+          140126
+        ]
+      },
+      "read_release": "59db23b7f0557d93",
+      "score_digests": {
+        "18331": "6a7d38e59238202c81917bb97fda272388a6d9cfc07ce5d84050e7a8096727f3",
+        "20261220": "0ddb66266ffbc2c6165aeda7785d3d9431975dda6a3601d24cfca3d95dfc2216",
+        "20261221": "bb857266a6f0abee1c467b11c1a2a4dbf6687431159abea731e9097a7018b804",
+        "33739": "de0ecbe407e7dfeee91afefbf89cff9aab3d13b2013d91f26bfd434002fb3ea2",
+        "79137": "604385d31319ee687c39fc4937f02b661762b709484b16ab7fe7ae1bcc2e003c",
+        "9111": "b6eb591c315f1ef34d3a4d0f618bd9f0a03f98f16595a8523b472022e9ca8d58"
+      },
+      "scores": "afe9e535dfe900222b94eee564549f795897686b1339dafd9b19cf3a9618208c",
+      "verification": "b29ce5116e16b89a2128bfda08e944bfc130477fea15e5d9dc288fb66a1922a8",
+      "weight_bytes": 6043560
+    },
+    "biosnap": {
+      "cells": 96,
+      "cycles": 12,
+      "draws": 8,
+      "earlier": {
+        "report": "f7a64bd4f94df9101854ccc645ddbdea51add20211d19ce75920f79f13e69eb5",
+        "source": "49198a65a89cb81a329502f3563ff3848fedc8bc53a7a93200083398bc2f1b40"
+      },
+      "fit": "8dec207d5b3c5fcb9ebfdb6f6788f48af047397d1bd2dc242138ca4625bad3db",
+      "methods": 75,
+      "model_release": "7158fec21b478333",
+      "pooled_support": {
+        "drug": [
+          1644,
+          9175
+        ],
+        "t": [
+          887,
+          18500
+        ]
+      },
+      "read_release": "59db23b7f0557d93",
+      "score_digests": {
+        "18331": "1b9b91c09ce0bdf2f1ba3a43459788bbc195c5a0b1a412643f1e3c604b54029d",
+        "20261220": "e48db9c1ca1f5501f26b130df1dd4965b1d5e55f2bf15f45e73de1fee352d506",
+        "20261221": "aa622f933c176df3096e5a2276aecf4e267b995b372d1e59397c920a3e271e99",
+        "33739": "8dbfd6b34d354dd0c07a7e77c804ee03b7afd299813ff5b56767eb8f3dd71153",
+        "79137": "8e1f1f9e4cbdbd642e52b77fc5ccb8b87d1f47865be52dbf7b33b63dddb92737",
+        "9111": "85c89c1547198c745685d88e2e2adc2f174470ac605651b64d35f01dba5e90b3"
+      },
+      "scores": "3e4e3e69e0cc569e80a97614ebdd34a1fea2d2e118bd771346afbfd10da2c49b",
+      "verification": "de4292bc158aaf24d9289d2bc24ad3c0082f41f0a6b643c5c20c22e68de2dd98",
+      "weight_bytes": 4109278
+    }
+  },
+  "tables": {
+    "bindingdb/comparisons.tsv": "1ffedacacc6df7634bf91e9722fb9f9fb5e9d48d7a2408a0e36ee9e94c28d28e",
+    "bindingdb/concordance.tsv": "351c2badfa5b2d6553982481c0dc92a14a9caa5e63339f309d822bb6c092b7ef",
+    "bindingdb/eligibility.tsv": "2d741a120167b23d09cbf90b705879867dfcd6165e8940ffbb6392a825e64dde",
+    "bindingdb/partitions.tsv": "32330757f5f593c01998ac58b3d150c6312ab6bbdf4bec7d4a411e83f8cb23da",
+    "bindingdb/placement.tsv": "75469580e81158682ecf77c4925d4b17d716fe3e988c8670ac7845508be76b55",
+    "bindingdb/reversals.tsv": "4dc251de76409953e8cd0a50949ad1dbaeb8f460f55cdb191291bcf4cc2e9a64",
+    "bindingdb/seeds.tsv": "3342fbf80d3d83567a88f5cdca7985b1b1177e55989f87b03640ce6c9c6db8c9",
+    "bindingdb/stability.tsv": "54f81564b6f446681e1cca9bc85ca397e4a9ec1daceb235e8caad7ae3fc58879",
+    "bindingdb/summary.tsv": "ad46cccd7b52dbd5d04fd4a05c92b57b4aff36a92fb51f1fdfa270df77e58b7f",
+    "bindingdb/support.tsv": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+    "bindingdb/whole.tsv": "2bae0c9659c76b8d42b875938dfa3703a2fba9d57edf5d4b167e948ec5ae2d9f",
+    "bindingdb/whole_contrasts.tsv": "20cfc5ac5b664335f73bf5090b003e09bd111ace77e099059fe2b0dc9ccce32f",
+    "biosnap/comparisons.tsv": "d7f1ca7e0f34f6b6befbe9c4f9f01c19fd5010a1f1fc0858ccf5844630a02791",
+    "biosnap/concordance.tsv": "82274fbe0893705b291ffc33ae51ce1337a9f9aa06db23d4915ebb5c10a1bb2c",
+    "biosnap/eligibility.tsv": "2117e63f9d4496229b991f4c5daf79eb63e92f607037a849f2e5a75376ce371f",
+    "biosnap/partitions.tsv": "bfcab4c483a35a623875274c93206ea673caa60b2d7e38f3bae8d89d6cf1b5fc",
+    "biosnap/placement.tsv": "cb24e9ec1a1f4ef4bff1eb1e54cf987eafa3cd21b9692e0d2980eb0e06e3f7e3",
+    "biosnap/reversals.tsv": "09601e88c62355db18d3c70a539f5b49d9b2b2b474cd1b784166c146e2ea8742",
+    "biosnap/seeds.tsv": "62536fc2c0747cdebf82c110e1a25e001c76ac80473eaf7ba5e4092b36f12e02",
+    "biosnap/stability.tsv": "58bf73f2469a79c641836237158c4fbb355aed14e525c7ae41140f1822ce1a99",
+    "biosnap/summary.tsv": "5a33fb122c0bff3eaed13ffc421d5276322020e4b70a06abfb54b57122cce6d3",
+    "biosnap/support.tsv": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+    "biosnap/whole.tsv": "4e765b7df513f006da90dc253163cf29e7c4a243aca8aa04754db8d9d64c077c",
+    "biosnap/whole_contrasts.tsv": "84b3cb955ec43aa439f1ac0b836943a722d1adc0ae5bcd14f4482058ccba4ecb"
+  }
+}

@@ -27,7 +27,7 @@ The issued recipe is in [screening22.py](../../../studies/biology/screening22.py
 
 The score keys are `ind_primary_maximum`, `ind_budget_maximum`, `joint_high_rescue_maximum` and `joint_budget_rescue_maximum`. A stricter admission choice with suffix `cautious` also remains available for comparisons. On the three-target policies these reach .780037 and .825110 with +64/−154 and +218/−317 active/weak at ten over XX.
 
-Start from the [private forecast and replay requirements](../leadership/README.md). The conditional receipt is pinned in [veto22.py](../../../studies/biology/veto22.py). It must match the historical fitted operator and original v14 array addresses. The locally packaged calibration operator contains no fitted weights. Use fresh output folders for each issuer. The final script checks the original veto receipt, which means rerunning with regenerated archives requires comparing decoded arrays and recording new provenance separately.
+Start from the [private forecast and replay requirements](../leadership/README.md). The [40 calibrations and their held groups](../../../studies/ranking/study_v19/README.md) are documented separately. The conditional receipt is pinned in [veto22.py](../../../studies/biology/veto22.py). It must match the historical fitted operator and original v14 array addresses. The locally packaged calibration operator contains no fitted weights. Use fresh output folders for each issuer. The final script checks the original veto receipt, which means rerunning with regenerated archives requires comparing decoded arrays and recording new provenance separately.
 
 ```sh
 python veto22.py vetoA prior

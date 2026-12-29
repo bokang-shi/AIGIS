@@ -1,0 +1,27 @@
+# Only explicitly documented aggregates.
+!/agreement.tsv
+!/corrections.tsv
+!/bindingdb/comparisons.tsv
+!/bindingdb/concordance.tsv
+!/bindingdb/eligibility.tsv
+!/bindingdb/partitions.tsv
+!/bindingdb/placement.tsv
+!/bindingdb/reversals.tsv
+!/bindingdb/seeds.tsv
+!/bindingdb/stability.tsv
+!/bindingdb/summary.tsv
+!/bindingdb/support.tsv
+!/bindingdb/whole.tsv
+!/bindingdb/whole_contrasts.tsv
+!/biosnap/comparisons.tsv
+!/biosnap/concordance.tsv
+!/biosnap/eligibility.tsv
+!/biosnap/partitions.tsv
+!/biosnap/placement.tsv
+!/biosnap/reversals.tsv
+!/biosnap/seeds.tsv
+!/biosnap/stability.tsv
+!/biosnap/summary.tsv
+!/biosnap/support.tsv
+!/biosnap/whole.tsv
+!/biosnap/whole_contrasts.tsv

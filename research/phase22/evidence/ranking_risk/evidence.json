@@ -1,0 +1,222 @@
+{
+ "calibration": {
+  "activity": "measured active incidence among historical prior positions",
+  "apparatus": "c7c1999f9c838006a5e258c99d51d92f1174c785c243481927a8b1e21f5c5810",
+  "conditions": "prior",
+  "estimator": "ridge logistic, inverse group size ^ .23, five partitions within each role",
+  "experts": [
+   "common",
+   "conditional",
+   "paired"
+  ],
+  "fields": {
+   "active": "3f011515898090d4faeedc75cd7083a39053189b75d5912c61e87f302d208d40",
+   "axis": "e51e62077ef84ae55d608109d5ea96e68e243bb0a8d670f0270a7885cbbad9bc",
+   "fold": "b3466d8e0c1df64ea82800e0027ba74e436c5daf0b4211313c77d07eebf0915b",
+   "preference": "21e47f0cdbdbbc5da3e1eaa547f7123050832af778e3b018d64ae41ca9831483",
+   "q": "4b95e464d290a2747a13763dccba73f75e2a6e6341514b33a638a02cc6a73273",
+   "target": "e604a028266b50525be1c050fcf96b77e8ed64bf30b43d3b29dcc3d97648b453",
+   "weak": "e1281fcbe4e76c15d8c551389e63f6a7dcce5220989a62939fa15d9e0c50bb35"
+  },
+  "groups": 1322,
+  "inputs": {
+   "common": "a1980a342414cb03ed38ba24c093b9fbc2d5041d97857bf76217874265d115de",
+   "conditional": "9524f162f334c4684ee2c32340a1c46f4f22d269ac25ddf35e8b9087420e42d0",
+   "paired": "85549eeffd241a4f0cddc9d6bd9b691412f4b6d7dc98a03984660ca6cacf5561"
+  },
+  "labels": false,
+  "mode": [
+   "ind",
+   "joint"
+  ],
+  "operator": "cc507d246a2bd13b377e71f44ccbb9061197992eb5b735d1848de1adc5f6b36a",
+  "ownership": [
+   "41d1a58de21eb808d8840566d83e77573deeefd0a7224ca2df4d2ea7d4fe4e8a",
+   "4360addb0fe56f9196f6dc44e4e4eec7ffa84a51efda3d449646139517942940",
+   "8bd8ad0abcc4a8026d7849672e8ed50b20c1a2b804b1ca21940ef780d882ad08",
+   "a0e7b3fa0a6de4bd311ad3e0762416e547237a702e6d07337035141219745f74"
+  ],
+  "packet": "1f5f819360b23e76fedc0bd4a6488ae578e97233c4d361683be7948deb3bd668",
+  "preference": "expected indicator of activity divided by total active count",
+  "source": "d303099cf8bd10b7f17cad2c4336629574b62ab5723b293dfb5a9ec32fd2bda9",
+  "training": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+  "unit": "archived later development with calibration inside omitted roles",
+  "weak": "measured weak incidence among historical prior positions",
+  "weights": "be884f1f2d83a2fbb438630aef5b15b9b5c7d83874d089ab9d64c13b1e845a7e"
+ },
+ "chemicals": "Disjoint omitted chemical groups and owners within role. The role identifiers select fits and are never input features.",
+ "cohort": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+ "counts": "Rates for measured active or weak use their respective eligible molecule counts. Contact differences use net.",
+ "development": true,
+ "earlier_roles": 0,
+ "inputs": {
+  "retrospective/common/e19.json": "a55eea96c47e6256c2181bd6a6a3fa380c73a874c136978ca6ceb29152b23656",
+  "retrospective/conditional/e23.json": "588111df1f37b0a0743465a1b3409a141bdaa4313133380da63fd805486a3b39",
+  "retrospective/conditioned/adapt/prior/actions.json": "91d140305b4dc32bbbf515221e0e6d2af34505decfdf1e9e77aa3a3f13eaabe1",
+  "retrospective/conditioned/adapt/prior/issue.json": "80415072b6a725601c4ab8ed2aee92082590c1bf6d931347627e5f54dacd2e26",
+  "retrospective/conditioned/adapt/prior/outcomes.json": "f15ebadb692578bb2466301bdc71c2b9e0cc914f44fe1272bffab0ec5d8108ff",
+  "retrospective/conditioned/adapt/prior/precision.json": "14eb7f7c2b6588424f2c077ffc24cf0424397ac8ab9c41e166e0cec5638ad2a8",
+  "retrospective/conditioned/adapt/prior/precision_results.json": "53a0e1c044650323c55a77c55b8df22506b6c2f0e0c727bc4858a2902b1fb2ea",
+  "retrospective/conditioned/common.json": "a1980a342414cb03ed38ba24c093b9fbc2d5041d97857bf76217874265d115de",
+  "retrospective/conditioned/conditional.json": "9524f162f334c4684ee2c32340a1c46f4f22d269ac25ddf35e8b9087420e42d0",
+  "retrospective/conditioned/paired.json": "85549eeffd241a4f0cddc9d6bd9b691412f4b6d7dc98a03984660ca6cacf5561",
+  "retrospective/menus/orders_v14.json": "d303099cf8bd10b7f17cad2c4336629574b62ab5723b293dfb5a9ec32fd2bda9",
+  "retrospective/paired/e19.json": "fcf2672189c6a0e4f75a4f900f9697e3344266a3c36c9b114735a679ed905aef"
+ },
+ "note": "Development calibration within a single omitted role. Earlier action lists and prior models were selected on development data.",
+ "older_changes": false,
+ "outputs": {
+  "effects.tsv": {
+   "rows": 240,
+   "sha256": "1e770d7b6511712ab0049083dd6e8e683ae25481b351d15f6916947464f193f1"
+  },
+  "fits.tsv": {
+   "rows": 3,
+   "sha256": "a5100798a4df9f1a09471bce2b2dfd35d978fa5ca72daaf331f7ca8c28081df0"
+  },
+  "orders.tsv": {
+   "rows": 60,
+   "sha256": "d41da9151539178592f8345b8270dd9599d8e91966a5a3a8a4b13dd024379d2c"
+  },
+  "partitions.tsv": {
+   "rows": 40,
+   "sha256": "413a5b282bb75a0b5ba9a4f9df26eab38c6d5cbf542494aa349a1b9bdc0c08db"
+  }
+ },
+ "policy": {
+  "active": {
+   "cap": 0.12,
+   "coherence": 1.0,
+   "exposure": 0.08,
+   "relative": 1.25
+  },
+  "balanced": {
+   "cap": 0.03,
+   "cost": 0.0,
+   "exposure": 0.09,
+   "relative": 1.0
+  },
+  "confidence": {
+   "cap": 0.015,
+   "exposure": 0.24,
+   "relative": 0.75
+  },
+  "minimal": {
+   "cost": 0.0,
+   "exposure": 0.15,
+   "relative": 1.0,
+   "tail": 4
+  },
+  "minimal3": {
+   "cap": 0.02,
+   "cost": 0.001,
+   "exposure": 0.09,
+   "rank": 3,
+   "relative": 0.5,
+   "tail": 4
+  },
+  "narrow3": {
+   "cap": 0.013,
+   "cost": 0.002,
+   "exposure": 0.1,
+   "rank": 3,
+   "relative": 0.0,
+   "tail": 4
+  },
+  "novel": {
+   "cap": 0.04,
+   "coherence": 1.3,
+   "cost": 0.0,
+   "exposure": 0.05,
+   "relative": 1.4
+  },
+  "primary3": {
+   "cap": 0.025,
+   "exposure": 0.13,
+   "rank": 3,
+   "relative": 0.7,
+   "tail": 5
+  },
+  "protection": {
+   "cap": 0.03,
+   "cost": 0.004,
+   "exposure": 0.1,
+   "relative": 0.2,
+   "tail": 9
+  },
+  "reciprocal": {
+   "cap": 0.04,
+   "coherence": 1.35,
+   "cost": 0.0,
+   "exposure": 0.05,
+   "relative": 1.7
+  },
+  "reserve": {
+   "cap": 0.01,
+   "cost": 0.002,
+   "exposure": 0.15,
+   "relative": 0.5,
+   "tail": 6
+  },
+  "risk": {
+   "cap": 0.022,
+   "cost": 0.0015,
+   "exposure": 0.1,
+   "relative": 0.4
+  },
+  "scarce": {
+   "cap": 0.006,
+   "cost": 0.002,
+   "exposure": 0.16,
+   "relative": 0.0
+  },
+  "severe": {
+   "cap": 0.02,
+   "cost": 0.004,
+   "exposure": 0.25,
+   "relative": 0.0
+  },
+  "soft": {
+   "cap": 0.025,
+   "cost": 0.001,
+   "exposure": 0.07,
+   "relative": 0.5
+  },
+  "standard3": {
+   "rank": 3
+  },
+  "strict3": {
+   "cap": 0.04,
+   "cost": 0.0,
+   "rank": 3,
+   "relative": 1.25
+  },
+  "tight": {
+   "cap": 0.018,
+   "cost": 0.0,
+   "exposure": 0.15,
+   "relative": 1.0
+  },
+  "trade": {},
+  "weak": {
+   "cap": 0.012,
+   "cost": 0.002,
+   "exposure": 0.12,
+   "relative": 0.4
+  }
+ },
+ "prior_issue": "91d140305b4dc32bbbf515221e0e6d2af34505decfdf1e9e77aa3a3f13eaabe1",
+ "production_changes": false,
+ "protected": 15874,
+ "reserved_open": false,
+ "source": {
+  "conditional_precision22.py": "033381e94db0b33cbee0d4ee1f4ecb4f9f220bae44924ceac44ad3af181cc129",
+  "conditional_risk_fit22.py": "c7c1999f9c838006a5e258c99d51d92f1174c785c243481927a8b1e21f5c5810",
+  "conditional_risk_read22.py": "182671884ecd3669c57a2762a271b8d7c8410d82dbc5d5d18f8028abc13a5363",
+  "conditioned_orders22.py": "a993b4a1a2b6fceee406379d17588ad5fc7474f386d40af49350140ee182a418",
+  "portable/conditional_exchange22.py": "c533397352a95bc637b6facc763e848884992de2a0d10a0a2effbccca2537e30",
+  "portable/conditional_risk22.py": "cc507d246a2bd13b377e71f44ccbb9061197992eb5b735d1848de1adc5f6b36a"
+ },
+ "study": "3f5aa8263b124c4cb860cbfa35432233700bd3ad4f3724c664ba4f5de8d2e9bf",
+ "version": 19
+}

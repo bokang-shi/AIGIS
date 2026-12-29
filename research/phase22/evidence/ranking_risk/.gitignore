@@ -1,0 +1,5 @@
+# Only explicitly documented aggregates.
+!/effects.tsv
+!/fits.tsv
+!/orders.tsv
+!/partitions.tsv
