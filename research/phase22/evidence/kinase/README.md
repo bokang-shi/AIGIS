@@ -60,3 +60,7 @@ The [comparison graph](../../studies/kinase/COMPETITION.md) removes a common mol
 Across all six screens the primary result of .285803 exceeded PPB3 and PPB4 by .050159 [.026750, .074910] and .099455 [.078011, .121733]. The earlier receptor specialist already led at .290186. The new strategy lost .004383 [−.008733, −.000690] against it. The broader advantage therefore predates the comparison graph. Receptor smoothing helped against one rewiring on PKIS1 but its .000663 gain over no smoothing was uncertain. Preserve the previous specialist.
 
 [Scores](competition/scores.tsv) · [Paired effects](competition/paired.tsv) · [Strata](competition/strata.tsv) · [Run specifications](../../studies/kinase/competition.json)
+
+## Historical response estimates
+
+The [discriminant study](discriminants/README.md) tests whether chemical fingerprints benefit from a second, three-dimensional representation. It preserves the matched geometry control and reports the individual outcomes.

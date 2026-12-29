@@ -1,0 +1,48 @@
+{
+  "code": "0f1dc1e30f7f7ddd904f1b869fda5fc505ef7142fd98ba4d0f44f8b619f86502",
+  "issued": "1742e317f0f5eb304e7988c45953db5789b6a2d7bdc40f3ec822b1259234a2b2",
+  "plan": "723bed0f993663cc43006c4177f0b6837552b8b3b4acb6000a6d653098e77655",
+  "primary": "both__all__light",
+  "raw_receipt_sha256": "474bff47087f06e67c9ac80831e8c8f40077d7c2091e1e98f0f6fbada998262b",
+  "sealed": {
+    "code": "0f1dc1e30f7f7ddd904f1b869fda5fc505ef7142fd98ba4d0f44f8b619f86502",
+    "count": 144,
+    "forecasts": "4fde4bb05ac001efe48e81783b0105ed05051601019bb85dddacfaf97d719108",
+    "inputs": {
+      "achiral_h6_135101": "c4299b84e0f232e607c845642cd40fec23b7faa529408c0dcdfe12128634a4b8",
+      "achiral_h6_510517": "d18f981e9a95996430ec0b213890ddafacadc581f80250d1694eca8987a4640e",
+      "both_h6_135101": "e97bae41129ba7d916dd507fce266eddcc0eefd243c0a4f17d4743e0d1b173fe",
+      "both_h6_510517": "b0708ead7dac699341c1a58ccfa8dbb6b571507599bc66dbeb5a6a3590d98256",
+      "chiral_h6_135101": "4864ffe30e548cd00dc312843ea98e5f8c22cdfe7bdd54eef4c670d60ad57d32",
+      "chiral_h6_510517": "f3af30147a56be16d1088b459e4117db6c9bb00d7d3cb354af28d7892dda970f",
+      "moved_h6_135101": "1372ba96c4d118e33db7d079269bb7af15a9d1178d8be4222bd7368a2530ad36",
+      "moved_h6_510517": "50fabc3f270d0550c75d11c72dca479188e6c0fbcf06f01ef333b97d4cddcefc",
+      "reassigned_h6_135101": "2406e7f8c7f48d65fda171ba23f6c8f4c7554e4e9d80ef5ad5a3698e8ff227a6",
+      "reassigned_h6_510517": "d554273dd7d9e23f310fc23209d6be85d1aa83bb9fff670bdfe074bb91525aa0",
+      "shape_h6_135101": "197d6f20c22ce061a4696d8c36b8bc2ea93cb35265afe92c8bd290d492bc3a0c",
+      "shape_h6_510517": "e7b8c3512e821bca83b7fda88e817338d08493268b5c6045ba1bf75edc358cd7"
+    },
+    "labels": false,
+    "parent": "a049f7a9dbe79318ae281b7fb8f39f1040bb814a23d741ce920aac0542fc422a",
+    "plan": "723bed0f993663cc43006c4177f0b6837552b8b3b4acb6000a6d653098e77655",
+    "primary": "both__all__light",
+    "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf"
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "dc6845beb1f2193caf1695807d0aed9b26b4206f3cfe9787b2ad9868d3c0482d",
+      "original": "dc6845beb1f2193caf1695807d0aed9b26b4206f3cfe9787b2ad9868d3c0482d",
+      "rows": 906
+    },
+    "paired.tsv": {
+      "export": "0bdb0021cba1e25ad1e86644118d0102ec612ed762b14a1a9836f2575fb58ffe",
+      "original": "0bdb0021cba1e25ad1e86644118d0102ec612ed762b14a1a9836f2575fb58ffe",
+      "rows": 303
+    },
+    "summary.tsv": {
+      "export": "9ac59158c05cd69bb79e49266c520d26b39c327b5c53b79c5a21588439706979",
+      "original": "9ac59158c05cd69bb79e49266c520d26b39c327b5c53b79c5a21588439706979",
+      "rows": 151
+    }
+  }
+}

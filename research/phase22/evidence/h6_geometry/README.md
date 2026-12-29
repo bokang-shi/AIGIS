@@ -25,3 +25,7 @@ For the matched control, preserve all pairwise distances from the first conforma
 Each of 12 feature sets has 6 held screens × 3 objectives × 3 seeds, for 648 fits. Each fit contributes a half-length and final checkpoint with weights .35 and .65. Mix direct choice, preference change and switch margins with weights .28, .42 and .30. For the comparison in the table, average this mixture with the existing ordinary margin using equal weights. The two corresponding names are `positions_mix_hedge` and `shuffled_mix_hedge`. The evidence concerns ranking measured preferences. It does not establish a direct mechanism of binding.
 
 See [overall results](summary.tsv), [paired comparisons](paired.tsv), [screen results](arms.tsv), [subgroups](groups.tsv), [model sizes](sizes.tsv), [seeds](seeds.tsv) and [input and output digests](receipt.json). The public tables retain missing standard errors where a kind of grouping does not apply. The model predictions remain in controlled storage.
+
+## Historical response estimates
+
+The [discriminant study](discriminants/README.md) tests whether chemical fingerprints benefit from a second, three-dimensional representation. It preserves the matched geometry control and reports the individual outcomes.
