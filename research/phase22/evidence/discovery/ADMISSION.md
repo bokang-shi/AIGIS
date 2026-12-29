@@ -30,3 +30,22 @@ Every row protects at least the first five slots. The stricter gate requires a r
 These are selected development rules. The first scan combines 33 rankings with 52 admission policies. The second compares 44 nominations and 32 exchange rules under three assignments. It reproduces the previous consensus result before recording its own summary. The new mechanism demonstrates limited successful displacement. It does not establish useful performance on completely unsupported proteins across the proteome.
 
 [First nominations](admitA/ranks.tsv) · [Unfamiliar recovery effects](admitA/effects.tsv) · [First competition](admitA/exchange.tsv) · [Second nominations](admitB/unfamiliar.tsv) · [Second contrasts](admitB/paired.tsv) · [Second competition](admitB/admit.tsv) · [Implementation](../../studies/transfer/) · [Run arguments](../../studies/transfer/transfer.json)
+
+## Equal budgets and sources of the improvement
+
+A follow-up fixes the number of replacements by year at the values implied by the original support rule. The comparison uses the same pool of 39,776 affordable positions and records reassigned scores **before** reading outcomes. In the smaller-budget rows we take the 2,000 best supported positions pooled across years. The reported budget is a selected development result.
+
+| Allocation | Switches | New active | Active displaced | Active balance | Weak balance |
+|---|---:|---:|---:|---:|---:|
+| Actual, threshold by year | 7,016 | 23 | 2 | +21 | −3 |
+| Donors reassigned | 7,016 | 0 | 21 | −21 | −2 |
+| Queries reassigned | 7,016 | 8 | 8 | 0 | −4 |
+| Actual, support first | 2,000 | 23 | 0 | **+23** | 0 |
+| Donors reassigned | 2,000 | 0 | 3 | −3 | −2 |
+| Queries reassigned | 2,000 | 4 | 0 | +4 | 0 |
+
+The 2,000-switch rule adds one measured weak return and removes one. Its MAP@10 reaches .563721, a change of +.0000297 with interval [−.0000261, +.0000855]. The rule recovers 22 associations from one family in 2021 and one association from another family in 2023. It offers a useful example of selective admission under full competition.
+
+We then reallocated the original 7,016 decisions at random within increasingly fine strata. Conditioning only on year gives an expected **−13.79** net actives and a central 95% simulation range [−22, −6]. None of 16,384 draws reaches +21. Holding the proposed target fixed within year raises the expectation to **+19.65** and 915 draws reach +21. Also fixing a price band gives **+20.07**, with 2,992 draws reaching +21. These last two controls freeze 2,720 and 3,985 decisions respectively. The main advantage appears to be selecting specific successful receptors. Evidence of additional molecule-level precision within each receptor is limited. The simulation measures conditional allocation, with no correction for policy selection.
+
+[Matched exchanges](matchedB/prices.tsv) · [Conditional allocation](matchedB/conditional.tsv) · [Receipt](matchedB/receipt.json) · [Policy code](../../studies/transfer/capacity22.py)

@@ -1,0 +1,6 @@
+endpoint	reports	queries	documents	common_documents	document_reports	document_queries	activity_reports	activity_queries	activity_reporters	joint_identity	active_shared	weak_shared	mixed_panels_shared
+Binding	52674	36532	1725	5	37	13	36	12	12	36	32	4	1
+IC50	43203	30852	1446	2	21	5	20	4	4	20	17	3	0
+Kd	1321	871	150	1	1	1	1	1	1	1	1	0	0
+Ki	8150	5208	282	2	15	7	15	7	7	15	14	1	1
+EC50	18468	15459	393	0	0	0	0	0	0	0	0	0	0
