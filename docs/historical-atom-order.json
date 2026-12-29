@@ -1,0 +1,65 @@
+{
+  "archived": "computed on precursor source graph before canonical reparse",
+  "canonical": "reparsed canonical isomeric SMILES of the same single parent",
+  "canonical_traversal_recovered": 8,
+  "changed_bytes_by_view": [
+    0,
+    0,
+    0,
+    0,
+    15
+  ],
+  "earlier_register_sha256": "6baf4dae9afa989e64fa28bd81fec1c252abf14fb0f1048ef25bcd005563bcab",
+  "format": "uint8 packed little-endian [rows,5,256] in C order",
+  "original_traversal_recovered": 8,
+  "private_reconstructor_sha256": "da7921417f6e2b98c92e3209f755c79fcc894b00c7b2f50ecb30761c444b0f91",
+  "private_source_audit_sha256": "e7e1a248449750e39a0434f5847950240b6d26c20535152b6b63a1737d76f7c6",
+  "rdkit": "2024.03.4",
+  "roles": [
+    {
+      "archived_sha256": "9439e475cecbd4d54294c1fc8950559e843f5d9afa47d4f5f36f8ecc6210f844",
+      "canonical_sha256": "9439e475cecbd4d54294c1fc8950559e843f5d9afa47d4f5f36f8ecc6210f844",
+      "changed_bytes": 0,
+      "different_rows": 0,
+      "private_audit_sha256": "67cca726291b6a12d5bfe993976e889477d6e6b833276fab97cb85baceab5f03",
+      "role": 0,
+      "rows": 4581
+    },
+    {
+      "archived_sha256": "1621501a06d0b2466680f1abfb3654043ec33b953f5dc0c7e54924db193f4645",
+      "canonical_sha256": "3c2d6ee84f7df0c5a06f350e89a4e61fad04ac512ba92745abcd85df7eea0308",
+      "changed_bytes": 6,
+      "different_rows": 3,
+      "private_audit_sha256": "2e3c789c644391519ebaf42a9f5f48ff46afbd22d775c5c0b093df8af93f00fc",
+      "role": 1,
+      "rows": 4582
+    },
+    {
+      "archived_sha256": "8f2b734460abfed28305383caa1049955776d99c1a7fe9c6ee477e95f4b930c5",
+      "canonical_sha256": "a480eee2c4635c3bb4a563610926b1b26a80182edb0b7abc5dd1066602c2c4d0",
+      "changed_bytes": 2,
+      "different_rows": 1,
+      "private_audit_sha256": "58649b8863290998f460ee21b200481211a6348be462d269b65872ad2a6af569",
+      "role": 2,
+      "rows": 4580
+    },
+    {
+      "archived_sha256": "5a0e6ef0c2bdff5870ca8007ed139752860769b240fcbaa18274f203fd9f9785",
+      "canonical_sha256": "9db5a20781ee77d6e0df6b25f074c30749af2c0aa069b45c915805ae023de520",
+      "changed_bytes": 7,
+      "different_rows": 4,
+      "private_audit_sha256": "78ddadfbb852203fbf1b97e105378dbe6a4b534ec2c050a9761c83f8ad5bc2f9",
+      "role": 3,
+      "rows": 4580
+    }
+  ],
+  "same_identity_confirmed": 8,
+  "scope": "later development, sorted by historical query number within each role, eligible only",
+  "views": [
+    "Morgan R2",
+    "feature Morgan R2",
+    "RDKit paths through 6",
+    "chiral atom pairs",
+    "chiral topological torsion"
+  ]
+}

@@ -558,6 +558,81 @@
     "q"
   ],
   "identical_within_device_repetition": true,
+  "linux_repeat": {
+    "checks": [
+      {
+        "changed_fields_from_earlier_linux": [],
+        "exact_rows_linux": 14,
+        "exact_rows_windows": 0,
+        "menu_sha256": "85d0e9efef772897d93c41975ca8014a776cb7bbea560a2ce57809d8f04b77f6",
+        "ordered_input_positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "payload_fields": 27,
+        "payload_values": 76695,
+        "prefix_sha256": "bbea7bb525f7502f7de2809cee8f0f8196fc32bcbb65ecae8ec70d59b081723f",
+        "proof_sha256": "95b32db968e5ac36e23effab7df8ab717a851f6e96b13ac9d5ae574ab24840b6",
+        "seconds": 450.0448,
+        "seed": 181,
+        "source_menus": 14
+      },
+      {
+        "changed_fields_from_earlier_linux": [],
+        "exact_rows_linux": 3,
+        "exact_rows_windows": 0,
+        "menu_sha256": "1b5086aa810a1f16d2c21c5450bd7df2f19cecbcde4aa45f6914da7e4ce2bbd8",
+        "ordered_input_positions": [
+          5,
+          2,
+          0
+        ],
+        "payload_fields": 27,
+        "payload_values": 16515,
+        "prefix_sha256": "f0ac4998349b052643fd7f33c67964bc82ff0d2b3853b5416ca1e87ad77aaf97",
+        "proof_sha256": "aea80853aadc7187c55605d622771872311d9fd251259604d601f712bcc158e9",
+        "seconds": 167.8573,
+        "seed": 5531,
+        "source_menus": 14
+      }
+    ],
+    "comparison": "Exact dtype, shape and memory bytes after restoring local row indices. Source menus from the two new invocations also agree at all three common reordered positions. No grade arrays.",
+    "interpretation": "The tested L40S setup repeats across these invocations. This does not establish cross-device or unrestricted batch equivalence.",
+    "report_sha256": "782d519c04a4779f14360770155541d654de0ceec7bdadbe5b865d4ef03d07f0",
+    "source": {
+      "probe43.py": "691e368798b11a1501434779582632d3a65463474fb46f8208ec7f1b095bbee9",
+      "submit43.py": "3ee750771bcd51e0fee6239c86afff9395a66f2a47de839a9bfc9cb68c001d8d",
+      "tracelib43.py": "70957f68dfec5e7cd90e7918e71ad81eea80ebe9375e44044e75289b5effa9f8"
+    },
+    "versions": {
+      "capability": [
+        8,
+        9
+      ],
+      "cublas": ":4096:8",
+      "cuda": "12.8",
+      "deterministic": true,
+      "device": "NVIDIA L40S",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "rdkit": "2024.03.4",
+      "system": "Linux",
+      "threads": 3,
+      "torch": "2.9.1+cu128"
+    }
+  },
   "note": "Private fresh-input sensitivity probe. No outcome labels or claims of accuracy. The specialist routes have separate semantics from the public launcher.",
   "paired_historical_cpu": {
     "hardware": "One Linux node, two concurrent 12-thread processes with one BLAS thread. Each process loaded its own model once.",
