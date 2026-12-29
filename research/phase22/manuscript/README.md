@@ -1,5 +1,7 @@
 # Manuscript evidence index
 
+**Later studies** · The [active supplement](ACTIVE.md) adds the kinase family controls, temporal peer tests, matched mode comparisons and the latest competitive figures. This page records the evidence available at the freeze.
+
 **AIGIS research release 1.0.0rc1 · Development evidence**
 Use the study names below to find the matched comparisons. The main unit of inference is rarely an isolated interaction. Results on repeated allocations, reference subsets or libraries often share the same underlying molecules. The independent evaluation reserve is closed.
 

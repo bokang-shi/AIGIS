@@ -1,0 +1,149 @@
+{
+  "comparisons": [
+    {
+      "gain": 0.0032434494160905047,
+      "lead_count": 5,
+      "method": "family_12",
+      "no_gao": 0.003743772339143131,
+      "omission_max": 0.004070620148079518,
+      "omission_min": 0.0020767061841669267,
+      "positive_weighted": 0.0036334710483228896,
+      "reference": "tournament"
+    },
+    {
+      "gain": 0.062077379239981884,
+      "lead_count": 5,
+      "method": "family_12",
+      "no_gao": 0.028720997191152748,
+      "omission_max": 0.11024905088382583,
+      "omission_min": 0.028720997191152748,
+      "positive_weighted": 0.062329706879905425,
+      "reference": "ppb3_mean"
+    },
+    {
+      "gain": 0.1113738802222157,
+      "lead_count": 6,
+      "method": "family_12",
+      "no_gao": 0.08669288625602041,
+      "omission_max": 0.13215593781592053,
+      "omission_min": 0.0807372982675668,
+      "positive_weighted": 0.10788351670609053,
+      "reference": "ppb4_max"
+    },
+    {
+      "gain": -0.0040713341070149345,
+      "lead_count": 1,
+      "method": "family_12",
+      "no_gao": -0.004193379366593003,
+      "omission_max": -0.0013816792029610115,
+      "omission_min": -0.007124366327708714,
+      "positive_weighted": -0.0037962255878315203,
+      "reference": "tight"
+    },
+    {
+      "gain": 0.004831271375924429,
+      "lead_count": 6,
+      "method": "split_support",
+      "no_gao": 0.00557888651854348,
+      "omission_max": 0.005610374899320014,
+      "omission_min": 0.00385538417381861,
+      "positive_weighted": 0.005399062873522317,
+      "reference": "tournament"
+    },
+    {
+      "gain": 0.06366520119981581,
+      "lead_count": 5,
+      "method": "split_support",
+      "no_gao": 0.030556111370553092,
+      "omission_max": 0.11202772887347752,
+      "omission_min": 0.030556111370553092,
+      "positive_weighted": 0.06409529870510486,
+      "reference": "ppb3_mean"
+    },
+    {
+      "gain": 0.11296170218204962,
+      "lead_count": 6,
+      "method": "split_support",
+      "no_gao": 0.08852800043542075,
+      "omission_max": 0.1339346158055722,
+      "omission_min": 0.08274496440251868,
+      "positive_weighted": 0.10964910853128998,
+      "reference": "ppb4_max"
+    },
+    {
+      "gain": -0.0024835121471810107,
+      "lead_count": 1,
+      "method": "split_support",
+      "no_gao": -0.002358265187192654,
+      "omission_max": 0.0006259869319908629,
+      "omission_min": -0.005345688338057031,
+      "positive_weighted": -0.002030633762632093,
+      "reference": "tight"
+    },
+    {
+      "gain": 0.008579461463259386,
+      "lead_count": 6,
+      "method": "coupled_full",
+      "no_gao": 0.010054531460944056,
+      "omission_max": 0.010110539145606435,
+      "omission_min": 0.004654261015816469,
+      "positive_weighted": 0.009122327524047959,
+      "reference": "tournament"
+    },
+    {
+      "gain": 0.06741339128715076,
+      "lead_count": 5,
+      "method": "coupled_full",
+      "no_gao": 0.03503175631295366,
+      "omission_max": 0.11751433424343745,
+      "omission_min": 0.03318044511612663,
+      "positive_weighted": 0.06781856335563051,
+      "reference": "ppb3_mean"
+    },
+    {
+      "gain": 0.11670989226938458,
+      "lead_count": 6,
+      "method": "coupled_full",
+      "no_gao": 0.09300364537782131,
+      "omission_max": 0.13942122117553213,
+      "omission_min": 0.08259185497812263,
+      "positive_weighted": 0.1133723731818156,
+      "reference": "ppb4_max"
+    },
+    {
+      "gain": 0.0012646779401539465,
+      "lead_count": 3,
+      "method": "coupled_full",
+      "no_gao": 0.002117379755207921,
+      "omission_max": 0.002117379755207921,
+      "omission_min": 0.00014091703190289296,
+      "positive_weighted": 0.0016926308878935487,
+      "reference": "tight"
+    }
+  ],
+  "family_equal_control_exceedances": [
+    4,
+    12,
+    76,
+    20,
+    7,
+    185,
+    2
+  ],
+  "positive": [
+    123,
+    232,
+    103,
+    76,
+    118,
+    92
+  ],
+  "studies": [
+    "pkis1",
+    "pkis2",
+    "hotspot",
+    "kirhub",
+    "gao",
+    "hms"
+  ]
+}

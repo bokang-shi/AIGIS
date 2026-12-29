@@ -1,5 +1,7 @@
 # AIGIS Phase XXII · research evidence
 
+**Active evidence** · Start with the [latest scientific index](manuscript/ACTIVE.md), [screening decisions](evidence/biology/screening/README.md) and [updated competitor ledger](evidence/register/LATEST.md). The linked snapshots below preserve the earlier research chronology.
+
 [Use the release](../../docs/research-release.md) · [Study the architecture](../../docs/study/README.md) · [Original score history](evidence/trajectory/README.md) · [Scientific claims and evidence](manuscript/README.md) · [Historical competitor follow-up](evidence/register/README.md)
 
 The 1.0.0rc1 software and this development programme share the six-stage Architecture v1.0. The installed command accepts raw molecules. The studies here also include retrospective comparisons, specialists with different training resources and experiments that require an existing development archive. Experimental tables do not determine the installed defaults.

@@ -1,5 +1,9 @@
 # AIGIS
 
+**Active research branch** · [Latest results, scope and limitations](research/phase22/manuscript/ACTIVE.md) · [Competitive update](research/phase22/evidence/register/LATEST.md) · [Frozen software tag](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1)
+
+This branch carries later development evidence alongside the tagged software. Use the tag for a reproducible software study. The later model comparisons do not change the installed defaults.
+
 <img src="website/assets/brand/aigis-wordmark.svg" alt="AIGIS" width="340">
 
 **Association-Informed Graph Integration and Scoring** ranks human protein targets for a small molecule. Start with one SMILES string or a library of compounds. The software checks chemical identity, assembles evidence, nominates and ranks targets, and returns a report for every submitted row. Eligible rows have ten distinct ranked proteins. Withheld rows include the reason.
