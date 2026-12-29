@@ -1,0 +1,165 @@
+{
+  "control_sha256": "fb3c9bb25c2faace044046f49653c613bae8451e640ca22924cea599a0800f27",
+  "files": {
+    "atom_pair22.py": "12a89c0dd4211080e4ea2ff6090f8a3e6cc36b51b3819f6b2696a93509983f75",
+    "historical_library.py": "248a105f2d6829ff4dc0ad37263360ac39eb797b037059887b67ec52ea816436",
+    "issue52.py": "79d8d1e9544ddeb11089c6fc51dc9572c9862c95ad8290be1e8759f90720c667",
+    "launch.pbs": "52197a38fd246f47146b177ea986496f5272cc6021392e7bfc455ba92b64b5ce",
+    "operator52.py": "67636ad0e235a26610c65d565645ad749f106b1581881c8379f1e246a294e87d",
+    "trial52.py": "e6a2bca59d3156e3977e5b590ce468e10488d8908f3e23aa5b7c4cf4f9b4629b",
+    "worker52.py": "69fa3b5e3b65766654326e55b87b69a942d010145d651425b0d3962c6bbee8dd"
+  },
+  "limits": {
+    "input_bytes": 1048576,
+    "max_blocks": 32,
+    "max_molecular_rows": 160,
+    "max_rows": 5120
+  },
+  "measurements": "Single CPU jobs. Stage clocks include process startup on the installation. Molecular times exclude prior CUDA encoding. Repeated14 reuses a single verified prefix in twelve blocks.",
+  "mixed14": {
+    "adaptive_mode": "protected",
+    "approved": 28,
+    "audit_sha256": "de1cfcd9bf75affa1410548bf986cd3b330709312e6a629a9bc2ace43fdbe59a",
+    "block_rows": 14,
+    "blocks": 2,
+    "candidates": 28,
+    "changed_control_fields": 0,
+    "control_fields_unchanged": 24,
+    "cost": {
+      "install": {
+        "cpu": 0.694,
+        "peak_kib": 45996,
+        "returncode": 0,
+        "seconds": 6.997,
+        "threads": 1
+      },
+      "issue": {
+        "cpu": 169.347,
+        "peak_kib": 7105760,
+        "returncode": 0,
+        "seconds": 67.2,
+        "threads": 20
+      },
+      "molecular": {
+        "cpu": 2561.185,
+        "peak_kib": 43841656,
+        "returncode": 0,
+        "seconds": 403.699,
+        "threads": 20
+      },
+      "network": {
+        "cpu": 144.02,
+        "peak_kib": 2735416,
+        "returncode": 0,
+        "seconds": 49.548,
+        "threads": 20
+      }
+    },
+    "cross_block_duplicates": 1,
+    "duplicate_pairs": 2,
+    "exports": 7,
+    "final_molecular_block_seconds": 91.1194,
+    "first_molecular_block_seconds": 287.1979,
+    "library_coverage": 0.6538461538461539,
+    "n": 28,
+    "neighbors": 22,
+    "owners": 26,
+    "peers": "atom22",
+    "policy": "adaptive",
+    "registry_sha256": "f1f9508d6008ad600a560fc57be5ae2b548d0a20f865571e452fd90ff5f7ee37",
+    "release_anchor_sha256": "3e1c49a2075f18ff01d070b12b0d22d89c09a5710b890282aef2ced4d7aa83ba",
+    "report_sha256": "e86a360bdea28996c7ecda423d827a7bb8c8b9c6abd663c6ac77f7571d3c849a",
+    "unique": 26,
+    "wheel_sha256": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280"
+  },
+  "release": "929f6e59d7f6cde692472343a304d33f7c3a450fef2169d91ba14c7f35d65e84",
+  "repeated14": {
+    "adaptive_mode": "protected",
+    "approved": 168,
+    "audit_sha256": "a13040a6d6fc28edd017626b932a2d84daa5c0957b03ab6c7fe42a0c03619f19",
+    "block_rows": 14,
+    "blocks": 12,
+    "candidates": 168,
+    "cost": {
+      "inputs": {
+        "cpu": 0.441,
+        "peak_kib": 53120,
+        "returncode": 0,
+        "seconds": 4.253,
+        "threads": 1
+      },
+      "install": {
+        "cpu": 0.662,
+        "peak_kib": 46792,
+        "returncode": 0,
+        "seconds": 7.382,
+        "threads": 1
+      },
+      "issue": {
+        "cpu": 585.292,
+        "peak_kib": 7129672,
+        "returncode": 0,
+        "seconds": 130.177,
+        "threads": 20
+      },
+      "molecular": {
+        "cpu": 8298.384,
+        "peak_kib": 43793764,
+        "returncode": 0,
+        "seconds": 1135.185,
+        "threads": 20
+      },
+      "network": {
+        "cpu": 360.989,
+        "peak_kib": 2735456,
+        "returncode": 0,
+        "seconds": 81.13,
+        "threads": 20
+      }
+    },
+    "exports": 7,
+    "final_molecular_block_seconds": 81.5164,
+    "first_molecular_block_seconds": 286.5108,
+    "library_coverage": 0.7692307692307693,
+    "lists_changed_from_original": {
+      "W_complete__companions": 0,
+      "admission_complete__companions": 0,
+      "complete__companions": 0,
+      "historical_either": 0,
+      "historical_supply": 0,
+      "native": 0,
+      "starting_order": 0
+    },
+    "n": 168,
+    "neighbors": 12,
+    "owners": 13,
+    "peers": "ordinary",
+    "policy": "either",
+    "registry_sha256": "f1f9508d6008ad600a560fc57be5ae2b548d0a20f865571e452fd90ff5f7ee37",
+    "release_anchor_sha256": "3e1c49a2075f18ff01d070b12b0d22d89c09a5710b890282aef2ced4d7aa83ba",
+    "repetition_disagreements": {
+      "W_complete__companions": 0,
+      "admission_complete__companions": 0,
+      "complete__companions": 0,
+      "historical_either": 0,
+      "historical_supply": 0,
+      "native": 0,
+      "starting_order": 0
+    },
+    "report_sha256": "ebbff2aa40b93dfd2b2d515143f42c37f7afdfe118d193c091b8e24c36d15816",
+    "top1_changed_from_original": {
+      "W_complete__companions": 0,
+      "admission_complete__companions": 0,
+      "complete__companions": 0,
+      "historical_either": 0,
+      "historical_supply": 0,
+      "native": 0,
+      "starting_order": 0
+    },
+    "unique": 13,
+    "wheel_sha256": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280"
+  },
+  "schema": "aigis-historical-library-proof-v1",
+  "scope": "Transport and repeated-input agreement. No experimental grades.",
+  "specialist": "a7712c17ad80d8a1f8ae181690f30615073ca84b1ecc1eae87ba4a5ae934af04"
+}

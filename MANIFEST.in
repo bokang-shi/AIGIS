@@ -40,3 +40,4 @@ include docs/reviewed-batch.json docs/reviewed-acceleration.json
 include scripts/_reviewed_acceleration.cpp
 include docs/historical-atom-order.json
 include docs/historical-throughput.json
+include docs/historical-library.json
