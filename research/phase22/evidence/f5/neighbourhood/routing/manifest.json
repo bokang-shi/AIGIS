@@ -1,0 +1,50 @@
+{
+  "development_only": true,
+  "files": {
+    "DESIGN.md": {
+      "bytes": 3218,
+      "sha256": "97f1404ab6ace6eb9e5e49f2f41d357c756d25419f3e6823d24dd601a7e67c1d"
+    },
+    "README.md": {
+      "bytes": 6544,
+      "sha256": "89be18a78a34637c667cb2dd302052b716c16edb91fb198495e329fdde0bcbc6"
+    },
+    "affinity.tsv": {
+      "bytes": 2988,
+      "rows": 18,
+      "sha256": "e9dbad8578a2ef3be8d16b701ea4cf021522b3563b8496929a89a09e78061a72"
+    },
+    "design.tsv": {
+      "bytes": 8840,
+      "rows": 81,
+      "sha256": "47be947a390d9f11eae1a334eb2ba20e9e8a3767d58c47adcc19e9ad8730aaa4"
+    },
+    "metrics.tsv": {
+      "bytes": 3362,
+      "rows": 30,
+      "sha256": "bf7de5e0d52b16765a9927638e5a3a3126af4e017ceb5ec12962052ed24ae56c"
+    },
+    "paired.tsv": {
+      "bytes": 32750,
+      "rows": 204,
+      "sha256": "5b0f9488e91160ed901f7015dfdc6a185cadc5364f4019ce4d186bc4580c0379"
+    },
+    "shuffle.tsv": {
+      "bytes": 808,
+      "rows": 3,
+      "sha256": "48e54be4c7654ab3fb4ac4913a3739894cc93db2a4931cbcd0db3992156e98dc"
+    }
+  },
+  "generated_sha256": "5c44249f09f217f7b4b780e76fecf4808f52dc4161456221c488e221ad555cde",
+  "issued_margins": 1441800,
+  "margin_sha256": "c9a1c69137bc9ebd93154fd87c9c03ed5fc9ac9faa8423f96a30ff5618b31b1a",
+  "matched_margins": 1484082,
+  "parent": "7bdf532eb3bea869f16eded5197117b2158890202047614c48b34ae5943056b1",
+  "registry": "47ee81fc05499a6f61b2a9fb332b23065a30a3833c2ca72118e730563c35ecff",
+  "source": {
+    "locks_route22.py": "b535f047c4cca133bde6d8a9a6e2255bae8db978716ac19df81c97ae0935d1e3",
+    "review_family22.py": "70ff4b7a7f2995cd2c974cb4729b7b08e1b9050621904c1b68b6bb6fee29fa60",
+    "review_route22.py": "e1332a01d5aa6338d45af651cb076f40c559058cebfabfa5cc964b5f31eb1c7e"
+  },
+  "task": "held_protein_fixed_bank_choices"
+}

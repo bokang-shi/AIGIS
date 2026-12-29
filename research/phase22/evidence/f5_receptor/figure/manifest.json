@@ -1,0 +1,35 @@
+{
+  "files": {
+    "F5_receptor_support.pdf": {
+      "bytes": 40917,
+      "sha256": "d8bc46bdecdff17bd690dc82a58690f484a8723fcbf8493e5a8574d7d4ebf7b4"
+    },
+    "F5_receptor_support.svg": {
+      "bytes": 132169,
+      "sha256": "6a4ff70f979816e7a4c77e258e2440b37f6b5bcca8006baf1941714836f0b9aa"
+    },
+    "README.md": {
+      "bytes": 2759,
+      "sha256": "0d48e501a7840b2621567b212e49a1f0060ec20adbf44fd2ee6476c1aa5c5ba8"
+    },
+    "aggregates.tsv": {
+      "bytes": 2162,
+      "original_sha256": "58c6b5ba95b0d7678fd4729aff2d9ffed8d5bd35fcf122c49e1fbba471ef2fa2",
+      "sha256": "d8e2b0724aa9176b4c204addaa0e747ccab5d666bd22b0374bd11e53b293ea24"
+    },
+    "draw_receptors.py": {
+      "bytes": 8722,
+      "sha256": "55dea06ae0bddbcb31a5fa4c0eecc056fc69294a8614a403140f125bade93978"
+    },
+    "sources.json": {
+      "bytes": 1360,
+      "original_sha256": "49fc1996be006b79c3e8f66cf226fe43a8c7a523fbb3bae96f0a168e29228a26",
+      "sha256": "c2250a62e2dfc2ceb67f9e0262c0a8eb18fc94699f45cf05aef01da984a71ee9"
+    }
+  },
+  "height_mm": 138,
+  "inspected": true,
+  "original_manifest_sha256": "14c863e82313a6b1c35344e045561a4bdecfb19019c25083dee335d12efdbc2a",
+  "source": "draw_receptors.py",
+  "width_mm": 183
+}

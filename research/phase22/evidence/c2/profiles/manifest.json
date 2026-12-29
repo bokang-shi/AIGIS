@@ -1,0 +1,90 @@
+{
+  "distinct_first_choices": 35,
+  "files": {
+    "DESIGN.md": {
+      "bytes": 4956,
+      "sha256": "d0f1b6c0eaf1ed19521d9c91c6e376c879b4d0b7312215e4e46fcbc5d259dee3"
+    },
+    "INTEGRATION.md": {
+      "bytes": 6240,
+      "sha256": "bd1bdbd76ca5c890bc1aaa7f00835504f280bef4b3a93d96c02db8b97a846222"
+    },
+    "README.md": {
+      "bytes": 6111,
+      "sha256": "b7c550e1ad061551936cb2152791ac7157aab25deaa30f28a4762b88fb34adb7"
+    },
+    "calibration.tsv": {
+      "bytes": 1346,
+      "rows": 15,
+      "sha256": "96708bb8d4daff8a34141aba1130c69714cd2b7d41b58388372767e253a8ff47"
+    },
+    "ceilings.tsv": {
+      "bytes": 861,
+      "rows": 10,
+      "sha256": "61aa9f827bebdb594fdf4ebb245b97462790de7dc223f2e4152b1821b4c2d1b4"
+    },
+    "coverage.tsv": {
+      "bytes": 2225,
+      "rows": 45,
+      "sha256": "72165c8c6d955100179379ada9b0f842da3b7af5d67c6dc3ad1da916f4b72573"
+    },
+    "covered.tsv": {
+      "bytes": 411,
+      "rows": 6,
+      "sha256": "06dd81bc10bd1b18d33b91f66f2e7df614eebeeda39c70e9c907c037568da3f2"
+    },
+    "development.tsv": {
+      "bytes": 164985,
+      "rows": 400,
+      "sha256": "0ac9f19e18060c63e329280f8ffb317c4bbf91502b624249c369a54108934736"
+    },
+    "metrics.tsv": {
+      "bytes": 9817,
+      "rows": 41,
+      "sha256": "44525e6156453bfae8594b785aa55463eb2d6297a4f4e3952652a255defe26d4"
+    },
+    "paired.tsv": {
+      "bytes": 144038,
+      "rows": 1064,
+      "sha256": "18b32ef38c135dca1da4bda52e2ab5a54402ca840caaf32d2b281244cb2678ed"
+    },
+    "prevalence.tsv": {
+      "bytes": 10264,
+      "rows": 105,
+      "sha256": "2dead1f45eb512e3fc2779ad1497df69bcedfcdf59f152d17c2f3089d2fab26e"
+    },
+    "selection.tsv": {
+      "bytes": 4654,
+      "rows": 40,
+      "sha256": "d569a90f65556a044a57080b5b6a31aa0aea3123027eb8c1e1a8dea9797035f7"
+    },
+    "strata.tsv": {
+      "bytes": 36133,
+      "rows": 246,
+      "sha256": "f1089e1610e0537adb9bf499c942ca637615df00221bc8b3b922782d37cad621"
+    },
+    "topk.tsv": {
+      "bytes": 32410,
+      "rows": 400,
+      "sha256": "31599eb4babe020b7221237d8e5bd265929c23231867bf505d66ea23f5069b87"
+    }
+  },
+  "held_development_choice": "phase17",
+  "integration_fits": 120,
+  "judgement": "127e3cfd9cf8626baa25e5d868efefd0e8dde78ae664e4d76236ff797cdc87ed",
+  "networks": 15,
+  "neural_eligibility": "bb84b72c0260bb7d8960d19073603c35f9865f27d15e0c94c46865d1ecdc8909",
+  "neural_packet": "37d934aaa3bc3c325990863a34fd4dd53f67d982362ee67ca6b5b76cad7b64a6",
+  "neural_receipt": "5c0f1c94ed27e0aeb68471dfc90c3259362dcbd4bdfd9e69d88fcae26090dd76",
+  "neural_source": "31ddcc0dc3298e9780518b79555af3934b527c70f9391ed51947f6aa3e857046",
+  "new_nominees": "complete_open",
+  "new_policy": "fe83a96123325a38c1e0d082a3ee548e2053351476730ba6e19e84a0b93c0f16",
+  "policies": 40,
+  "prior_policy": "9e6a7e164ef93fa6deb9031eb263de06a1bc2e604e7c301cd2ab281f35e15147",
+  "reader_sha256": "ca4ad266819a18dd78587d6c1e098a22315ea248974897edb944e6a97d9f0da1",
+  "replicates": 6000,
+  "reported_primary": "masked_blend",
+  "scaffolds": 85,
+  "scope": "ChEMBL34_D_100_previously_reviewed",
+  "simultaneous_half_width": 0.10417475908994675
+}

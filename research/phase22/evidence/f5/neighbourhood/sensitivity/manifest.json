@@ -1,0 +1,29 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4103,
+      "sha256": "32f0d7f5084efea9d42886d9e7b5032a6695ebb45769a01a358030ace171924e"
+    },
+    "interactions.tsv": {
+      "rows": 10,
+      "sha256": "1a50058c49902e958aab5f6d52c6c4131a77c8629cf6e567a6ce135c219aff5b"
+    },
+    "policies.tsv": {
+      "rows": 270,
+      "sha256": "e6f3c0236d402ed02dac48a12212495b32534a521019b50a71eb98666d2c797f"
+    }
+  },
+  "locked": "2619787c4962beb4e96f1775e4d0c8d17ea70051b399fdd5dd3e891fd31ba219",
+  "modes": [
+    "fixed_MCC",
+    "reestimated_MCC",
+    "fixed_bin_thresholds",
+    "reestimated_bin_thresholds",
+    "fixed_bin_fractions",
+    "varying_bin_calls"
+  ],
+  "repetitions": 4096,
+  "reviewed": true,
+  "seed": 76301,
+  "source": "a4f7be95e00dc63943007a5472a1876a97e6b524723f97965b54a7c77cd5ed6c"
+}

@@ -1,0 +1,72 @@
+{
+  "code": {
+    "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6",
+    "series_graph22.py": "0f363bda67408351d5b68f7065ad45261745fcf880be1b6ce3d483a9504c23f0",
+    "series_regions22.py": "fba04671548783f9528c3dcbd22ecf4b88ac21c7d165f5b54298332ec1c9ac72",
+    "series_wave22.py": "ecf0b90442bb96404178d052aab9c7b5482932e3ccf2c1d59b696853814325a5",
+    "support_graph22.py": "024d4ac6b70a4a137448cdc3e78b4d0420757a3ebe676e8690a7527978d90d98",
+    "vault.py": "b04165f7c9c260f1364f782204f4a7a35d8414f6496df37702212f1e87bd2ca8",
+    "wave_libraries22.py": "32738c1a951e9c1c9b8ed707c2911490ebcf8721274cf74983bd2a92db4a2a7f",
+    "wave_regions22.py": "e25ce5cef285d95f98611b05b0803e490b8dcd820060334c86861f5491a94695",
+    "wavecross22.py": "4871498c85c7c7e4a50ec8bbd9b8b77be4108126cc9e8cd33b5de66172ca76e4"
+  },
+  "development_only": true,
+  "export_note": "Trim empty final lines and mark missing terminal fields NA. No numerical changes.",
+  "inputs": {
+    "dt/series2/issue.npz": "0ab9a4d30c204ab32a81c0cbd6c484c25126c2a0a72e74f95693e0a33609ffe9",
+    "dt/series2/manifest.json": "f5cfbc16323e01fb9b5aa3e92c9c15854105a04954341a4f107732c3c0504fcb",
+    "dt/wave2/libraries.json": "fafc7a16dd725602bc154560a6b6d8b09248e6213a2715193c108a90b60cd31e",
+    "dt/wave2/libraries.npz": "76c78497135e6284e4c718633f1ded69464885c9c8d2b0520451ac2962812ef7",
+    "outcomes": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+    "registry_axis": "6fa2da3069757f509bce71748ae9139ee08f5b61e85a364e0a8d14c8c687e508",
+    "registry_metadata": "2c0a9766326a17f7cc69a36066f422d9146e345cbc2c4430df8d40dc45a7837e"
+  },
+  "original_manifest_sha256": "7dffd4e4d596b577d7939f1b9a5b988c98d1d86f39f08e473ff921eda44ac60e",
+  "outputs": {
+    "allocation.tsv": {
+      "rows": 598,
+      "sha256": "3b5a00bce144b53b3d97302faf3d2033d7912fd7921379abae6adb7c0906b4ca"
+    },
+    "associations.tsv": {
+      "original_sha256": "f06aab1679e9bf6cfaa01bad274d78d132b60a1adeb8c83c286f04aebcaa3be2",
+      "rows": 420,
+      "sha256": "c80581f2b6e34028eb9feb4a4b80d4ee4e43af0274fe6f77cfbffab787a3d379"
+    },
+    "contrasts.tsv": {
+      "original_sha256": "f0d6567228ac771d801010ddb72ea9f8c2ec2f9a27a580fcde871a9cfa51e297",
+      "rows": 360,
+      "sha256": "d89a31c75cdd7acb3c46eed07a94c64ad3151774e55e22746a8e5f5e66c03831"
+    },
+    "overview.tsv": {
+      "rows": 15,
+      "sha256": "86bcd8f4e9acba37bafb683f499a4a300d2aa1f9a57e481e833f4dc47890dcca"
+    },
+    "predictions.tsv": {
+      "rows": 170,
+      "sha256": "73792fa3d5ad41ac4a29411d263159587d961766f2cb54f14b958e9f9e9904e1"
+    },
+    "sizes.tsv": {
+      "rows": 5,
+      "sha256": "e0620b79542bb12ada0234de1f2e1bb5b56e291c44f63016cb3e1d8cde07a0e3"
+    },
+    "subsets.tsv": {
+      "rows": 495,
+      "sha256": "8678bdaa6c15bad9299d2c7c286b2559d6d84d4c1d6b17ab324a40a2a6b926d1"
+    },
+    "support.svg": {
+      "original_sha256": "5bd2941847566c2583050a2c068894d635b2454f63ab5ce6b258275892e5ae7c",
+      "sha256": "fe4db5e299e610061b91057c49ce5ae498284f82bf7589815473d2f5e071ed6a"
+    },
+    "support.tsv": {
+      "rows": 1080,
+      "sha256": "d96bf29db0af48512e83b4dc54de10a847002b701b80051b49d8710c4b1aba02"
+    },
+    "target_examples.tsv": {
+      "original_sha256": "aa2abda2aa49117d1e3e22b5de40802b141e07589afe421b4b8054e34c019fa9",
+      "rows": 37,
+      "sha256": "06e05851580d24266f74279f6e72e490f98af583574e3b399d10b6ce3acd81f5"
+    }
+  },
+  "production_changes": false,
+  "source": "af2f994a3b3b0e6c01ee5b70f9b7b091849aa70e07e958c79a58ed2ec25cdae4"
+}

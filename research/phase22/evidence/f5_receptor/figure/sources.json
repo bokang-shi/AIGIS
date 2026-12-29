@@ -1,0 +1,18 @@
+{
+  "data": "d8e2b0724aa9176b4c204addaa0e747ccab5d666bd22b0374bd11e53b293ea24",
+  "description": "Keeping close training receptors available increased held-protein AUROC by 0.05151 over withholding close neighbours. The improvement was largest when the query had a high-affinity neighbour. The lower panels compare support choices within the same model banks and the corresponding shuffled controls.",
+  "files": {
+    "matched/design.tsv": "df9c1417feeef400c7ad8f5d1467b07853c019945e5ac09a1051c257cdd6f61a",
+    "matched/metrics.tsv": "5bd907cb973ec770d64f98fc70a702b8f18f0f8a817054458729b8cbbe7c708d",
+    "matched/paired.tsv": "7e2bd46d136f5760c4c2d552acf4cdefdb113d45963afa8063dbe3130fb60e87",
+    "matched/subgroup_pairs.tsv": "34e6ecab2744d08a69775e30db547e95a03e7443a966e47a6dceee3ab454baaa",
+    "routing/metrics.tsv": "bf7de5e0d52b16765a9927638e5a3a3126af4e017ceb5ec12962052ed24ae56c",
+    "routing/shuffle.tsv": "48e54be4c7654ab3fb4ac4913a3739894cc93db2a4931cbcd0db3992156e98dc"
+  },
+  "matched_source": "../../f5/neighbourhood",
+  "n": 25,
+  "original_data_sha256": "58c6b5ba95b0d7678fd4729aff2d9ffed8d5bd35fcf122c49e1fbba471ef2fa2",
+  "prior": "2619787c4962beb4e96f1775e4d0c8d17ea70051b399fdd5dd3e891fd31ba219",
+  "routing": "47ee81fc05499a6f61b2a9fb332b23065a30a3833c2ca72118e730563c35ecff",
+  "routing_source": "../../f5/neighbourhood/routing"
+}

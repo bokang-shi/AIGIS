@@ -1,0 +1,7 @@
+stage	scope	queries	total	scored	leaders	complete	candidates	possible
+fit	trained_heads	13824	138240	136814	13726	12603	872383	884736
+fit	historical_first24	13824	138240	119710	13824	5729	331776	884736
+fit	augmented	13824	138240	119773	13824	5774	334110	884736
+apply	trained_heads	100	1000	977	99	82	6235	6400
+apply	historical_first24	100	1000	936	100	65	2400	6400
+apply	augmented	100	1000	936	100	65	2444	6400
