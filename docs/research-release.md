@@ -4,6 +4,8 @@ Start with **Independent Prediction, established coverage, Balanced, response of
 
 This is a research release on a dedicated branch. The original `aigis`, `aigis-gui` and `aigis-xv` commands retain their original purposes. Architecture v1.0 still describes six responsibilities. Package version numbers, historical production checkpoints, and experimental rankings are separate identifiers.
 
+See [native inference readiness](native-readiness.md) for entry points, supported settings, asset requirements and the limits of each verification.
+
 ## Start without a private model
 
 Use CPython 3.11. The package includes the released Python and C++ sources, configuration, examples, weight indexes, and local browser assets. Model weights and evidence banks require a separate authorised installation.
