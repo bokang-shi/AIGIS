@@ -4,6 +4,7 @@
 
 - [Manager Cat's Complete Technical and Workflow Guide](AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) covers the science, implementation, arithmetic and evidence in 13 chapters. Start with the five-session plan on page 3. Use the PDF outline or the links in each footer to move between the contents, study plan, system map and glossary.
 - [Architecture and Workflow Reference](AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf) gives the flowchart, modes, model inventory, entry points, verified examples and performance boundaries in eight pages.
+- [Operator companion](operations/README.md) walks through input checks, installed prediction, local staging, CPU settings, historical library processing and verification in 12 pages. [Open the PDF](operations/AIGIS_v1.0_Manager_Cat_Operator_Companion.pdf).
 
 The six responsibilities follow [Architecture v1.0](../architecture.md). The [research release](../research-release.md) uses the guarded molecular kernel by default. The [Agreement profile](../agreement.md) and the two-model average are alternative established installations. Reviewed coverage uses its own inference worker. The [historical acquisition launcher](../historical-acquisition.md) is a separate reconstruction. The guide distinguishes these procedures from the original architecture diagram and fixed historical rankings.
 

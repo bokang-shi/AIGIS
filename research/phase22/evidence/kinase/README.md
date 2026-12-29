@@ -52,3 +52,11 @@ These are retrospective, partly correlated development analyses. All intervals a
 ## Matched access to unlabelled compounds
 
 The [library experiment](libraries/README.md) applies the same nine mechanisms to every system. The 15% blend led with .290551 against .240829 and .196465 on the six-study transfer comparison, while PPB3 improved to .624966 on PKIS1.
+
+## Can within-assay potency differences improve ranking?
+
+The [comparison graph](../../studies/kinase/COMPETITION.md) removes a common molecule and assay effect before estimating each query's receptor preferences. The primary rule mixed a 15% anchored estimate with the receptor specialist. On PKIS1 it achieved .382246 MAP@10 against .391145 for that specialist, a change of −.008899 [−.021339, +.001253]. Changing historical target preferences to a permutation reduced the result by only .001264 [−.005903, +.008914]. The best new PKIS1 combination scored .390023. Neither result approaches PPB3 at .599805 or PPB4 at .413560.
+
+Across all six screens the primary result of .285803 exceeded PPB3 and PPB4 by .050159 [.026750, .074910] and .099455 [.078011, .121733]. The earlier receptor specialist already led at .290186. The new strategy lost .004383 [−.008733, −.000690] against it. The broader advantage therefore predates the comparison graph. Receptor smoothing helped against one rewiring on PKIS1 but its .000663 gain over no smoothing was uncertain. Preserve the previous specialist.
+
+[Scores](competition/scores.tsv) · [Paired effects](competition/paired.tsv) · [Strata](competition/strata.tsv) · [Run specifications](../../studies/kinase/competition.json)
