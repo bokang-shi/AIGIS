@@ -162,3 +162,9 @@
 !/h6_geometry/seeds.tsv
 !/h6_geometry/sizes.tsv
 !/h6_geometry/summary.tsv
+!/h6_prior/coverage.tsv
+!/h6_prior/paired.tsv
+!/h6_prior/parts.tsv
+!/h6_prior/scores.tsv
+!/h6_prior/screens.tsv
+!/h6_prior/sensitivity.tsv
