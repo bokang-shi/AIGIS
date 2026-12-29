@@ -7,9 +7,11 @@ For each seed, sort molecules by their three closest landmarks, then similarity 
 Run the following in a compute allocation with independent temporary directories for parallel generators. The reader needs all twelve completed forecast receipts. Keep the current historical archives read-only.
 
 ```sh
-python roster22.py repeatA 4198,29171,127076,174719,291071,720337
-python roster22.py repeatA 891829,1232321,4527599,5105477,6801311,8416319
-python replicate22.py repeatA repeatsA 4198,29171,127076,174719,291071,720337,891829,1232321,4527599,5105477,6801311,8416319
+python roster22.py repeatB 4198,29171,127076,174719,291071,720337
+python roster22.py repeatB 891829,1232321,4527599,5105477,6801311,8416319
+python replicate22.py repeatB repeatsB 4198,29171,127076,174719,291071,720337,891829,1232321,4527599,5105477,6801311,8416319
 ```
 
 The analysis compares four operators for six starting predictors. Mean query AP across partitions supplies the paired scaffold contrast. The spread across partitions records how the library design matters. Seeds are never counted as additional molecules.
+
+Use the corrected roster source recorded in the reader. A preliminary build omitted one pointer type in the Python binding. Its incomplete results were excluded. Each replacement seed checks nine queries in eight layouts against a direct NumPy calculation.

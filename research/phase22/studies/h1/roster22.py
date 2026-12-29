@@ -24,7 +24,7 @@ def setup():
     tmp=Path(os.environ['TMPDIR'])/'subgraph.so'
     subprocess.run(['g++','-O3','-march=native','-std=c++17','-fopenmp','-fPIC','-shared',str(CPP),'-o',str(tmp)],check=True)
     lib=ct.CDLL(str(tmp))
-    lib.subgraph.argtypes=[ct.c_int]*3+[ct.c_void_p]*8
+    lib.subgraph.argtypes=[ct.c_int]*3+[ct.c_void_p]*9
     lib.subgraph.restype=None
     seeds=g.engine();elect=v.engine()
     return z,x,count,lib,seeds,elect
@@ -60,7 +60,23 @@ def build(z,x,count,lib,seeds,seed):
     members=np.concatenate(packed)
     addr=np.full((N,len(family),32),-1,'i4')
     weight=np.zeros_like(addr,dtype='f4')
-    lib.subgraph(N,len(family),THREADS,*ptr(x,count,clean,owners,members,start,end,addr,weight))
+    args=[N,len(family),THREADS,*ptr(x,count,clean,owners,members,start,end,addr,weight)]
+    assert len(args)==len(lib.subgraph.argtypes)
+    lib.subgraph(*args)
+    # Recompute all candidate similarities for independently selected contacts.
+    bits=np.unpackbits(np.arange(256,dtype='u1')[:,None],axis=1).sum(1).astype('i4')
+    assert (weight[ix,:,0]>0).mean()>.99 and np.isfinite(weight).all()
+    for i in rng.choice(ix,9,replace=False):
+        for j in range(len(family)):
+            block=members[start[i,j]:end[i,j]]
+            block=block[owners[block]!=owners[i]]
+            score=np.zeros(len(block))
+            for col,beta in enumerate(g.WEIGHT):
+                overlap=bits[x[block,col]&x[i,col]].sum(axis=1)
+                score+=beta*overlap/np.maximum(1,count[block,col]+count[i,col]-overlap)
+            picked=addr[i,j,:min(32,len(block))]
+            np.testing.assert_allclose(weight[i,j,:len(picked)],np.sort(score)[::-1][:32],atol=3.e-7)
+            np.testing.assert_allclose(weight[i,j,:len(picked)],score[np.searchsorted(block,picked)],atol=3.e-7)
     assert not np.any((addr>=0)&(owners[addr]==owners[:,None,None]))
     assert ((addr>=0).sum(2)==np.clip(end-start-1,0,32)).all()
     assert (np.diff(weight,axis=2)<=0).all()
@@ -105,7 +121,7 @@ def run(label,seeds):
             print('SEALED',seed,base,sig[path.name],flush=True)
         rec=dict(seed=seed,bases=BASE,methods=METHOD,layouts=L,files=sig,code=sha(Path(__file__)),
               engine=sha(v.CPP),subset=sha(CPP),graph=g.GRAPH,menus=g.UPLOAD,seed_model='landmark_1792',
-              labels=False,avg_similarity=w[z['clean'],:,0].mean(0,dtype='d').tolist(),changed_nearest=mixed,
+              labels=False,exact_probes=72,avg_similarity=w[z['clean'],:,0].mean(0,dtype='d').tolist(),changed_nearest=mixed,
               seconds=round(time.monotonic()-start,2),job=os.environ['PBS_JOBID'],release=os.environ['REL'])
         write(doc,rec)
         print('REGISTERED',label,seed,sha(doc),rec['seconds'],flush=True)

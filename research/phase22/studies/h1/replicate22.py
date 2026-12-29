@@ -7,14 +7,14 @@ import graph22 as g
 import roster22 as m
 import eval22 as r
 from graph22 import sha,OUT,SCR,N,THREADS,write,prepare
-ISSUE='679396844b713f77d1c671d0808aefff9bee9b6daa9167658154eac6a0143c07'
+ISSUE='128b34a5a55bf3783803a3751ca59870f8f0c64b3f4d116f1c8d3c28695885c1'
 SUBSET='a99e5e16fc4baf56a9641114316bff2973798e34aab34d5fd6c1bb0f5a230425'
 def registry(tag,seeds):
     proof={};sim=[]
     def check(seed):
         p=OUT/tag/str(seed)/'issued.json'
         q=json.loads(p.read_bytes())
-        assert q['seed']==seed and q['code']==ISSUE and q['engine']==r.ENGINE and q['subset']==SUBSET
+        assert q['exact_probes']==72 and q['seed']==seed and q['code']==ISSUE and q['engine']==r.ENGINE and q['subset']==SUBSET
         assert q['bases']==m.BASE and q['methods']==m.METHOD and q['layouts']==m.L
         assert q['menus']==g.UPLOAD and not q['labels'] and q['graph']==g.GRAPH
         for name,dg in q['files'].items():assert sha(SCR/tag/str(seed)/name)==dg
