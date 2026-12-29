@@ -250,6 +250,8 @@ Each of the 14 rows in the full request still differed from its Windows counterp
 
 ### A faster historical CPU pass
 
+See [additional CPU and CUDA measurements](historical-throughput.md) for paired singletons, fresh requests, the 168-row whole-library replay and numerical sensitivity to CPU settings.
+
 A private [timing experiment](historical-portability.json) compared two implementations of the donor search. Both read the same frozen tensors from an omitted-role molecular prefix. The experimental implementation processes smaller groups of donors to reuse the CPU cache. It keeps each query separate during multiplication. This experiment changes neither the installed default nor the website.
 
 | 160 inputs | Reference | Smaller groups | Speedup | Dot-product step alone |

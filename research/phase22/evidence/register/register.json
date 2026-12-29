@@ -6,6 +6,12 @@
       "closed": 2,
       "level": 0
     },
+    "repeat": {
+      "ahead": 16,
+      "behind": 5,
+      "closed": 2,
+      "level": 0
+    },
     "sensitivity": {
       "ahead": 16,
       "behind": 5,
@@ -13,7 +19,7 @@
       "level": 0
     }
   },
-  "design": "One row per original deficit. The two ledgers differ only in the F5 rule.",
+  "design": "One row per original deficit. The three ledgers differ only in the F5 rule.",
   "previous": {
     "ahead": 10,
     "behind": 10,
@@ -22,12 +28,15 @@
   },
   "tables": {
     "comparable.tsv": "a630b212be9cb2c2bee948c79a11eb1bc72eb196b355f4e2637d9f3f5c24d159",
+    "repeat.tsv": "7040d7d5e48573886a3c89398819806c388bc6a54f2217e011306256436a9d92",
     "sensitivity.tsv": "7ce009d4d9fc8270c988d1396bf1e617df93fe60d2af8cdf562327ef97bf0047"
   },
   "utf8_lf": {
     "c2/reporting/metrics.tsv": "ed112a3ce85ce09a0920b03d4debdf6df1fdf46e0773fcc4081b48914d9e38dd",
     "c2/reporting/paired.tsv": "a0cb2d864c9273345398df57a6d7c901351685c9c5760eb478afc5fd2943f5eb",
     "f5/ledger/primary.tsv": "0d5c4c9d3ac75af9f01d4a3ddd2ae547de9210eece61da80d40a106bf86089b6",
+    "f5_receptor/support/guardRepeatA/paired.tsv": "d2bf858db642a7193109f5e28611fcede2a71075d91c47fdf2618a2ab7a1628a",
+    "f5_receptor/support/guardRepeatA/summary.tsv": "b3eeaaed1f210831f539353e181cb1ab7b9055b36ec3e6d10867d4f817ee8695",
     "h1/contrasts.tsv": "0499f78049a8f0ad2b72a80e09c8eeb6cfaec5773ccfe476298184292e2677b8",
     "h1/metrics.tsv": "df9545c023df58538f3ef8b069fada042e775ae6724626e1974eb72cb25a6ce2",
     "h6/nested_a/paired.tsv": "53143e1ebad03400708b0b103d394ad3f5f712ba7a6536e5258fd1b5a2999663",

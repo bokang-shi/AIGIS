@@ -1,0 +1,174 @@
+{
+  "atlas": "8fd8dae7d25394729c89b938242196d9a822b8741b1fb5f68260764f8e62b3c9",
+  "auxiliary": {
+    "atlas": "8791f30e51eaa3785c4759117abbba981e5234571dd4b4e73721e5a6459f8acb",
+    "control": "d76dd019bc110b83a76b2555a92609ad554bfcb5b10b31308d089829153ec780",
+    "donor": "biosnap",
+    "labels": "33bb64718c01ea79640eb1841d96a26c6222dc427d7b023ea5bb5ff6936e0143",
+    "matrices": {
+      "ax_positive": [
+        7476,
+        1231
+      ],
+      "ax_rate": [
+        7476,
+        1231
+      ],
+      "ax_reported": [
+        7476,
+        1231
+      ],
+      "ax_support": [
+        7476,
+        1231
+      ],
+      "d_conditional": [
+        7476,
+        128
+      ],
+      "d_conditional_other": [
+        7476,
+        128
+      ],
+      "d_permuted": [
+        7476,
+        128
+      ],
+      "d_permuted_other": [
+        7476,
+        128
+      ],
+      "d_presence": [
+        7476,
+        128
+      ],
+      "d_presence_other": [
+        7476,
+        128
+      ],
+      "d_rates": [
+        7476,
+        20
+      ],
+      "d_reference": [
+        7476,
+        192
+      ],
+      "d_signed": [
+        7476,
+        128
+      ],
+      "d_signed_other": [
+        7476,
+        128
+      ],
+      "t_conditional": [
+        1231,
+        128
+      ],
+      "t_conditional_other": [
+        1231,
+        128
+      ],
+      "t_permuted": [
+        1231,
+        128
+      ],
+      "t_permuted_other": [
+        1231,
+        128
+      ],
+      "t_presence": [
+        1231,
+        128
+      ],
+      "t_presence_other": [
+        1231,
+        128
+      ],
+      "t_rates": [
+        1231,
+        41
+      ],
+      "t_reference": [
+        1231,
+        192
+      ],
+      "t_signed": [
+        1231,
+        128
+      ],
+      "t_signed_other": [
+        1231,
+        128
+      ]
+    },
+    "molecules": 1656,
+    "private_prediction_axes_only": true,
+    "proteins": 1009,
+    "recipient_outcomes": false,
+    "restriction": "distinct",
+    "rows": 4610,
+    "source_indices": "6a8cc94932e75d04acb96be8e0d7bf54ba01d77e1db8985f2d0cac869fa9c8cc",
+    "tag": "bindingdb",
+    "version": "00723438214b894bddad794808502eb7205b586ec4d6163a7a92ebf2342ce98d"
+  },
+  "cohort": 14928,
+  "external": true,
+  "forecasts": "01a9ee335d7d71ccd117eeb96d95d30ba8d778c8dc823609aaafb9857f498194",
+  "issued": "9418e8730e4f676a632b07c41059dd871335d25e6bc04e0c3249ccf7ea7b07ea",
+  "main": "in_classifier",
+  "methods": 124,
+  "raw_receipt_sha256": "a4a98eab6761a22d60d12addaef8e42a180f1521351a9c235104a82903e264d5",
+  "reserved_open": false,
+  "series": "portY",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "2edcf0e419f53d2101d14e65576613310563eb61b766dda1156e2d74edc9efe7",
+      "original": "2edcf0e419f53d2101d14e65576613310563eb61b766dda1156e2d74edc9efe7",
+      "rows": 984
+    },
+    "fits.tsv": {
+      "export": "e7db0bcd465b7222613df533e7774921f3d9cb6b9adafce39de5068ba49db8bc",
+      "original": "e7db0bcd465b7222613df533e7774921f3d9cb6b9adafce39de5068ba49db8bc",
+      "rows": 96
+    },
+    "pooled.tsv": {
+      "export": "4a6647439980cfbac2648b1c2744535e0c1d758a2fd231384bfc2a2529ccc9f3",
+      "original": "4a6647439980cfbac2648b1c2744535e0c1d758a2fd231384bfc2a2529ccc9f3",
+      "rows": 124
+    },
+    "pooled_contrasts.tsv": {
+      "export": "c14e01dba2ca8405233715bc10a967aad9e9cb57c9b6e551076e3ed1417edb44",
+      "original": "c14e01dba2ca8405233715bc10a967aad9e9cb57c9b6e551076e3ed1417edb44",
+      "rows": 984
+    },
+    "seeds.tsv": {
+      "export": "e2d5eaeee608da9785ea62e55963a612046f5e13f7b6ad104b37252aa93811b9",
+      "original": "e2d5eaeee608da9785ea62e55963a612046f5e13f7b6ad104b37252aa93811b9",
+      "rows": 744
+    },
+    "summary.tsv": {
+      "export": "2b3591d466696a42f8672da62e2bc1f62a36d33934006d5c66ef276c3d72fea2",
+      "original": "2b3591d466696a42f8672da62e2bc1f62a36d33934006d5c66ef276c3d72fea2",
+      "rows": 124
+    },
+    "support.tsv": {
+      "export": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "original": "d2d99a0f141567feb75d865060cda4a8a8759fdb1e7f3c95e5aeea50c443a920",
+      "rows": 192
+    }
+  },
+  "tag": "bindingdb",
+  "training_parts": 96,
+  "whole_support": {
+    "drug": [
+      2591,
+      8966
+    ],
+    "t": [
+      407,
+      140126
+    ]
+  }
+}

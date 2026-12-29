@@ -1,0 +1,623 @@
+{
+  "cuda_heads": {
+    "cpu_cores_allocated": 6,
+    "duplicate_checks": {
+      "permuted": true,
+      "reference": true,
+      "tiled": true
+    },
+    "full_encoding_ratio": 1.7585,
+    "interpretation": "Unlabelled exactness check. Estimate on one sequential warm pair. Timings vary with CPU and historical data access. The singleton warmups and seeded rearrangement are parity controls only.",
+    "manifest_sha256": "c2056f55d30e4644eef70667c2698d2a54e2e4b71f2baa4dd3f8d7b218da2ba7",
+    "measurements": {
+      "permuted": {
+        "cpu_to_gpu_bytes": 5036556288,
+        "exact_aligned": 14,
+        "packet_digest": "66bfa7fdfdf6d69fa00390461186cf4d8844a83e65f33c4fa689d842e04b76d0",
+        "panel_digest": "b849619c25fd435f371c3bff0eb03853efae373c7548e5af3e76b3e5d5b0f608",
+        "pass_receipt": "7ff02acc61c75d9b8acff3065e60d76c8e42997a0c9f7742c44c99d66f4b93e2",
+        "peak_cuda_bytes": 9378432512,
+        "read_seconds": 53.4325,
+        "rows": 14,
+        "seconds": 318.64435,
+        "seed": 5531,
+        "slot_seconds": 207.64267
+      },
+      "pre-reference": {
+        "cpu_to_gpu_bytes": 2452824064,
+        "exact_aligned": 1,
+        "packet_digest": "be1abe6da6ef19938f7aaf2efcf6235b19b9849efbfbb8a70d0045bcc180ecff",
+        "panel_digest": "1a28fae6ff46ed61882b71f15dc72ac151c59af090ef734031e4e44f02a258a0",
+        "pass_receipt": "1a56313daa79314cb719475880abbd4687717fc4e6c28d8d455c1de695f37bc9",
+        "peak_cuda_bytes": 6801294848,
+        "read_seconds": 50.1484,
+        "rows": 1,
+        "seconds": 151.40289,
+        "seed": 181,
+        "slot_seconds": 44.89748
+      },
+      "pre-tiled": {
+        "cpu_to_gpu_bytes": 2452824064,
+        "exact_aligned": 1,
+        "packet_digest": "be1abe6da6ef19938f7aaf2efcf6235b19b9849efbfbb8a70d0045bcc180ecff",
+        "panel_digest": "1a28fae6ff46ed61882b71f15dc72ac151c59af090ef734031e4e44f02a258a0",
+        "pass_receipt": "6f8d3d4254c8c02f15e613ad5f6c6610cb615ce7583f0d8c12c97b7b7a30003f",
+        "peak_cuda_bytes": 6798992896,
+        "read_seconds": 18.4582,
+        "rows": 1,
+        "seconds": 87.92025,
+        "seed": 181,
+        "slot_seconds": 28.9973
+      },
+      "reference": {
+        "cpu_to_gpu_bytes": 5036556288,
+        "exact_aligned": 14,
+        "packet_digest": "fa1b473297c9e795d761a5621d789d227ac8799d714a3e55189ad2d5ec563ec8",
+        "panel_digest": "1dcc3402dc8d4c5a1463c6de0367f4b063d5e54fabf1addeff177ce22b18d2c3",
+        "pass_receipt": "f7d90c794f06f5b67af5a3659176d0dd5377852b00ff35b3f236fdc8c5622f43",
+        "peak_cuda_bytes": 9378432512,
+        "read_seconds": 56.6908,
+        "rows": 14,
+        "seconds": 425.15364,
+        "seed": 181,
+        "slot_seconds": 320.86675
+      },
+      "tiled": {
+        "cpu_to_gpu_bytes": 5036556288,
+        "exact_aligned": 14,
+        "packet_digest": "fa1b473297c9e795d761a5621d789d227ac8799d714a3e55189ad2d5ec563ec8",
+        "panel_digest": "1dcc3402dc8d4c5a1463c6de0367f4b063d5e54fabf1addeff177ce22b18d2c3",
+        "pass_receipt": "9c9fda56a69481759e265c664e7775874765f92d0ac1f36a715966173466e2b6",
+        "peak_cuda_bytes": 9378432512,
+        "read_seconds": 54.2094,
+        "rows": 14,
+        "seconds": 241.77081,
+        "seed": 181,
+        "slot_seconds": 140.10867
+      }
+    },
+    "method": "One fixed-width source pass per request. Individual molecular encodings, candidate proposals and final fitted placement remain isolated.",
+    "outcomes": 0,
+    "payload_fields": 27,
+    "receipt_sha256": "b311cedc65871c8bf2069b3dc05eacfc862537b94780acb5d877a341fd2e17dd",
+    "rows": 14,
+    "runtime": {
+      "capability": [
+        8,
+        9
+      ],
+      "cublas": ":4096:8",
+      "cuda": "12.8",
+      "deterministic": true,
+      "device": "NVIDIA L40S",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "rdkit": "2024.03.4",
+      "system": "Linux",
+      "threads": 3,
+      "torch": "2.9.1+cu128"
+    },
+    "schema": "historical-proposal-tiles-v1",
+    "setup_seconds": 100.9498,
+    "source_panels": 14,
+    "source_pass_ratio": 2.29013,
+    "study_sha256": "85b77fc64458e9c4f238fdb3603a4c666c162798263ae8c4b2428518f024cd16",
+    "unique": 13,
+    "verified_model_files": 870,
+    "worker_sha256": "973425322cf483794ea21119b526f9055a567e4ef61c322cf180c74af3f855a3"
+  },
+  "evidence_sha256": {
+    "cuda_heads": "243758df77606edd700c285fd90bfcf329507ac83319f89152182ebca87d0d7d",
+    "recognition": "766ba416deb29f5a0184bef8b441beab1e845fc1846849f7929280582fdfa1b1",
+    "warm_donors": "6724f37a04e206355d0c188abd4a955ca619d983bb42b7a318866a94fcd8c9ed",
+    "whole_library": "c8221c1539f4ff0459d3d4a130156f04ed764ab4a14dcf3dc1579058915304a3"
+  },
+  "recognition": {
+    "cases": {
+      "full": [
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 5.01188,
+          "seconds": 57.51227,
+          "threads": 20,
+          "variant": "original"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [
+              "utility"
+            ],
+            "orders": [],
+            "packet": [
+              "components",
+              "skeleton",
+              "x"
+            ],
+            "recognition_fields": []
+          },
+          "exact": false,
+          "recognition_seconds": 20.512,
+          "seconds": 94.89763,
+          "threads": 1,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [
+              "utility"
+            ],
+            "orders": [],
+            "packet": [
+              "components"
+            ],
+            "recognition_fields": []
+          },
+          "exact": false,
+          "recognition_seconds": 12.0198,
+          "seconds": 79.90427,
+          "threads": 2,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 4.76025,
+          "seconds": 60.17248,
+          "threads": 6,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": [
+              "graph_iso",
+              "isotropic",
+              "language_iso"
+            ]
+          },
+          "exact": false,
+          "recognition_seconds": 2.31434,
+          "seconds": 52.64974,
+          "threads": 20,
+          "variant": "direct"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 2.88921,
+          "seconds": 52.90819,
+          "threads": 20,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 5.1807,
+          "seconds": 56.04097,
+          "threads": 20,
+          "variant": "original"
+        }
+      ],
+      "single": [
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 4.70534,
+          "seconds": 18.94462,
+          "threads": 20,
+          "variant": "original"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 3.00656,
+          "seconds": 15.1905,
+          "threads": 20,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": [
+              "graph_iso",
+              "language_iso"
+            ]
+          },
+          "exact": false,
+          "recognition_seconds": 1.34065,
+          "seconds": 12.56638,
+          "threads": 20,
+          "variant": "direct"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 4.69998,
+          "seconds": 18.71045,
+          "threads": 6,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 11.93395,
+          "seconds": 27.02728,
+          "threads": 2,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [
+              "utility"
+            ],
+            "orders": [],
+            "packet": [
+              "components",
+              "skeleton",
+              "x"
+            ],
+            "recognition_fields": []
+          },
+          "exact": false,
+          "recognition_seconds": 20.29451,
+          "seconds": 34.95362,
+          "threads": 1,
+          "variant": "exact"
+        },
+        {
+          "differences": {
+            "dots": [],
+            "fields": [],
+            "orders": [],
+            "packet": [],
+            "recognition_fields": []
+          },
+          "exact": true,
+          "recognition_seconds": 5.16317,
+          "seconds": 18.91445,
+          "threads": 20,
+          "variant": "original"
+        }
+      ]
+    },
+    "labels": false,
+    "probe": {
+      "full": 14,
+      "single": 1
+    },
+    "release": "f6ac383a8cc4a2d6e9ac6c61ca217b998410ac23d1744c2384ea9156e61fd85f",
+    "report": "231608fb1089c85a6a2878c96c32492c244da30497668d9de32cadc95832d480",
+    "runtime": {
+      "capability": "AVX2",
+      "cpu": "AMD EPYC 7742 64-Core Processor",
+      "machine": "x86_64",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Linux",
+      "threads": 20,
+      "torch": "2.9.1+cu128"
+    },
+    "schema": "historical-h-recognition-v1",
+    "scope": "Donor-tiled CPU operator and same Windows-generated E prefix. Ordered singleton and library cases with one warm-up per kernel. One observation per intervention on a shared node.",
+    "separate_claim": false,
+    "study": "2dd22642f21a59a39d024ecd67fa90c6951db297986c13a652620342e99852a6",
+    "variants": {
+      "direct": "Use the actual row count for the product and the same reduced ranking. Matrix arithmetic can differ.",
+      "exact": "Keep the same product dimensions and merge only active rows, retaining the 128 best global integer keys per 16 historical chunks.",
+      "original": "Full 256-query product and local integer reduction at 1,024 donors."
+    }
+  },
+  "schema": "historical-software-paired-checks-v1",
+  "warm_donors": {
+    "batch": "Same 12 exposed fields after alignment to the Windows order on the repeat, singleton and permutation. Both original prefix results match earlier CPU installations.",
+    "blocked_product_sha256": "4ff2d73a12dd950d880df4d6da95844d532f9fc3df0714a38235e21643da70ce",
+    "distinct_inputs": 13,
+    "historical_cpu_sha256": "58611e59dae4a15a24e2181a09f4dabde58d147aeebb65a69051cd31d43bec8b",
+    "manifest_sha256": "325dfe0c94a7f820af19c3d2510c38dce4b8125cab986f6b44c96e94e7b4220a",
+    "measurement": "Paired single-use readings, alternating evaluation order after separate warm-ups. Each application includes molecular preparation on the loaded CPU model, ranking and historical expert. It excludes E and any Joint step.",
+    "measurements": {
+      "host": {
+        "capability": "AVX2",
+        "cpu": "AMD EPYC 7742 64-Core Processor",
+        "machine": "x86_64",
+        "numpy": "2.4.6",
+        "python": "3.11.5",
+        "rdkit": "2024.03.4",
+        "system": "Linux",
+        "threads": 20,
+        "torch": "2.9.1+cu128"
+      },
+      "preparation_seconds": 183.3417,
+      "worker_peak_kib": 45030100
+    },
+    "outcomes": 0,
+    "parity": "Within each pair the digests of 13 packet sections, 12 fields, 59 ten-position menus and the two complete float16 products agree. The profile repeat agrees on inputs and rankings.",
+    "receipt_sha256": "94b4c5f8a6e47a1faefba4fd53430c363eb2ba08b8006912b7b2e70dd832640a",
+    "records": {
+      "Linux": {
+        "cache": {
+          "dot_seconds": 1.1732,
+          "sha256": "5f917b571cdcdefe6bd3b73328f23d1388421f799057d77bea49975daf7e5c8f"
+        },
+        "dot_ratio": 19.87236,
+        "ratio": 1.41936,
+        "reference_seconds": 67.826,
+        "rows": 14,
+        "stock": {
+          "dot_seconds": 23.31424,
+          "sha256": "c022f3e48cd88506c9f4cfc93bb6f4c91acdef5b0bf36c20fce36ab6e694dd3d"
+        },
+        "tiled_seconds": 47.7862,
+        "verified_fields_sha256": "6b89f74e6e66341a2d372df191ff7e5d2a1c18180a28758ed8c58fd62e088834"
+      },
+      "Windows": {
+        "cache": {
+          "dot_seconds": 1.15183,
+          "sha256": "12ff05d44e7349bc79b030a805c0946335948755b004bba8234ba8313124c050"
+        },
+        "dot_ratio": 18.967,
+        "ratio": 1.45085,
+        "reference_seconds": 67.7486,
+        "rows": 14,
+        "stock": {
+          "dot_seconds": 21.84669,
+          "sha256": "659c2b6ba1a1ae1be74c68f58ddd21ce0033aae5c3511b10b7d0de9915b41026"
+        },
+        "tiled_seconds": 46.6958,
+        "verified_fields_sha256": "4a0fa7e71acf3450b10d1daa0a963dce067dd4d51648a422578be624593d0104"
+      },
+      "permutation": {
+        "cache": {
+          "dot_seconds": 1.10624,
+          "sha256": "ff73ec45fc921c117264ec8a7494e80489e496d2b73931016348b29c29d33084"
+        },
+        "dot_ratio": 20.28469,
+        "ratio": 1.56031,
+        "reference_seconds": 68.8967,
+        "rows": 14,
+        "stock": {
+          "dot_seconds": 22.43964,
+          "sha256": "e134cc967fe1b19e3f0212c624e00ecfbe11065d295586697417eba880da3033"
+        },
+        "tiled_seconds": 44.1557,
+        "verified_fields_sha256": "ad5833499584055e14f9f90496edc60e82e1cf7cb510408c2f738e3dd387c62d"
+      },
+      "repeated": {
+        "cache": {
+          "dot_seconds": 1.0936,
+          "sha256": "8165a24d3d072c087c62439fa3e0e38d0a8b53e6849b41316af4a612da5bfb8c"
+        },
+        "dot_ratio": 35.24936,
+        "ratio": 1.35248,
+        "reference_seconds": 115.9595,
+        "rows": 28,
+        "stock": {
+          "dot_seconds": 38.54877,
+          "sha256": "f0c99abfad70133df76add68ab87430522c99082538cfcceb05b8cf8423c152b"
+        },
+        "tiled_seconds": 85.7386,
+        "verified_fields_sha256": "55eb1bb6fbbfc423fda64113ca50aa484cfee824349d8fb24f19c8571e96f2b5"
+      },
+      "singleton": {
+        "cache": {
+          "dot_seconds": 1.09769,
+          "sha256": "1de7ddb0d6101785f57d34644b54f5d9b24658cfc579a59970cf406eb88f6dcf"
+        },
+        "dot_ratio": 3.35484,
+        "ratio": 1.12314,
+        "reference_seconds": 16.1473,
+        "rows": 1,
+        "stock": {
+          "dot_seconds": 3.68258,
+          "sha256": "66fbcac5b746e187373156e4a84169d738959c2469853a7d16889137ca71820f"
+        },
+        "tiled_seconds": 14.3769,
+        "verified_fields_sha256": "5af6b43f22bcf3179f93f1f8624c14244eac8f57d628ff3415dab0e0fa1aedf2"
+      }
+    },
+    "reference_hardware": {
+      "Linux": "f4d77e15396d9f0224e279cf42aed6bf1599efc611a8fe07c06bd4226f17df72",
+      "Windows": "558de811afbf9272413ed92f5c168327b056ccedf789f83dc98cb32182b7c2b5"
+    },
+    "rows_source": 14,
+    "schema": "fresh-h-donor-tiles-v1",
+    "warnings": "Measurements are for the specific installation. The unlabelled repeat has 13 distinct canonical inputs. The qualification is numerical consistency within each pair, not identity between the two separately generated prefixes."
+  },
+  "whole_library": {
+    "all_orders_identical": true,
+    "application": "07479af32a8e4a6b9238b785f4c33567b4576032e8ab1719cd675201db2edef6",
+    "baseline": {
+      "steps": {
+        "inputs": {
+          "cpu": 0.441,
+          "peak_kib": 53120,
+          "returncode": 0,
+          "seconds": 4.253,
+          "threads": 1
+        },
+        "install": {
+          "cpu": 0.662,
+          "peak_kib": 46792,
+          "returncode": 0,
+          "seconds": 7.382,
+          "threads": 1
+        },
+        "issue": {
+          "cpu": 585.292,
+          "peak_kib": 7129672,
+          "returncode": 0,
+          "seconds": 130.177,
+          "threads": 20
+        },
+        "molecular": {
+          "cpu": 8298.384,
+          "peak_kib": 43793764,
+          "returncode": 0,
+          "seconds": 1135.185,
+          "threads": 20
+        },
+        "network": {
+          "cpu": 360.989,
+          "peak_kib": 2735456,
+          "returncode": 0,
+          "seconds": 81.13,
+          "threads": 20
+        }
+      },
+      "total": 1358.127
+    },
+    "blocks": 12,
+    "changed_strategies": {
+      "W": 0,
+      "W_complete": 0,
+      "W_complete__companions": 0,
+      "admission": 0,
+      "admission_complete": 0,
+      "admission_complete__companions": 0,
+      "complete": 0,
+      "complete__companions": 0,
+      "historical_either": 0,
+      "historical_expert": 0,
+      "historical_supply": 0,
+      "native": 0,
+      "pair_diagnostic": 0,
+      "starting_order": 0
+    },
+    "check": "31ad939738d1e20964fe71c3d11be2c3e2a57b914a9493f4c32de7e8b374f4d1",
+    "combined_fields_identical": 24,
+    "cost_note": "Separate scheduled jobs on a shared system. I/O, startup and node load vary. No CUDA encoding time included. CPU controls exclude the audit export. The original and tiled workers were not timed concurrently.",
+    "dependencies": "325dfe0c94a7f820af19c3d2510c38dce4b8125cab986f6b44c96e94e7b4220a",
+    "distinct": 13,
+    "dot_check": true,
+    "entries_per_product": 1401655,
+    "exports": 7,
+    "graph_fields_identical": 5,
+    "host": {
+      "capability": "AVX2",
+      "cpu": "AMD EPYC 7742 64-Core Processor",
+      "machine": "x86_64",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Linux",
+      "threads": 20,
+      "torch": "2.9.1+cu128"
+    },
+    "loading_seconds": 224.6848,
+    "model_operator": "929f6e59d7f6cde692472343a304d33f7c3a450fef2169d91ba14c7f35d65e84",
+    "molecular_factor": 0.92569,
+    "products": 24,
+    "reference": "ebbff2aa40b93dfd2b2d515143f42c37f7afdfe118d193c091b8e24c36d15816",
+    "release": "907593c350fb22c401d62de458235d961075a8135795d8aa4f8a27760fdabbe3",
+    "rows": 168,
+    "rows_per_product": 14,
+    "sample_per_tile": 164023,
+    "schema": "whole-library-h-tiled-v1",
+    "source": "One verified block of 14 unlabelled inputs repeated twelve times. Combine all rows before one vote.",
+    "source_fields_identical": 24,
+    "tiled": {
+      "steps": {
+        "inputs": {
+          "cpu": 0.459,
+          "peak_kib": 53168,
+          "returncode": 0,
+          "seconds": 4.422,
+          "threads": 1
+        },
+        "install": {
+          "cpu": 0.73,
+          "peak_kib": 46952,
+          "returncode": 0,
+          "seconds": 7.37,
+          "threads": 1
+        },
+        "issue": {
+          "cpu": 642.707,
+          "peak_kib": 7131576,
+          "returncode": 0,
+          "seconds": 141.12,
+          "threads": 20
+        },
+        "molecular": {
+          "cpu": 10183.555,
+          "peak_kib": 44823952,
+          "returncode": 0,
+          "seconds": 1226.317,
+          "threads": 20
+        },
+        "network": {
+          "cpu": 425.246,
+          "peak_kib": 2735532,
+          "returncode": 0,
+          "seconds": 90.878,
+          "threads": 20
+        }
+      },
+      "total": 1470.107
+    },
+    "tiling_record": "b877141219f5ac8fbf8e48bac387a058ff12f7490667cde8f753e61c6d17dffe",
+    "worker_files": {
+      "donor68.py": "560615b2930f2fb45a89be2da3648a4960a55d6488eeef093961746f8d3d891f",
+      "launch.pbs": "b510ffd191def1d43e35c3655ba6c96a18aa888e0d5dbf4ad1b94a3ab74e6086",
+      "operator68.py": "ad49fb1e233c9ba7b31028e35fedca31866d3aa8a832f9e087c5aae0bcefd454",
+      "pilot68.py": "89a10f3eb949887d265a9c4845fccc302caeb192e2ef7430357b7840d3f0977f"
+    }
+  }
+}

@@ -39,3 +39,4 @@ include docs/specialist-operator.json docs/specialist-transfer.json
 include docs/reviewed-batch.json docs/reviewed-acceleration.json
 include scripts/_reviewed_acceleration.cpp
 include docs/historical-atom-order.json
+include docs/historical-throughput.json

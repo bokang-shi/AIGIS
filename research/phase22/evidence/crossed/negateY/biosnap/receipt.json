@@ -1,0 +1,178 @@
+{
+  "atlas": "a14606208b09e763cff051ac569af89544c31c2041f01ab1bd079a6b618fb065",
+  "auxiliary": {
+    "atlas": "7360a80002ca246f302e131850cfe82c101649b38fb0003e165ced22d092bd29",
+    "control": "d76dd019bc110b83a76b2555a92609ad554bfcb5b10b31308d089829153ec780",
+    "donor": "bindingdb",
+    "labels": "4eceaafffbe7efcfa2416dc6859d9a00436884763e445bc7d6d70137a3f8bedd",
+    "matrices": {
+      "ax_positive": [
+        2541,
+        1279
+      ],
+      "ax_rate": [
+        2541,
+        1279
+      ],
+      "ax_reported": [
+        2541,
+        1279
+      ],
+      "ax_support": [
+        2541,
+        1279
+      ],
+      "d_conditional": [
+        2541,
+        128
+      ],
+      "d_conditional_other": [
+        2541,
+        128
+      ],
+      "d_permuted": [
+        2541,
+        128
+      ],
+      "d_permuted_other": [
+        2541,
+        128
+      ],
+      "d_presence": [
+        2541,
+        128
+      ],
+      "d_presence_other": [
+        2541,
+        128
+      ],
+      "d_rates": [
+        2541,
+        20
+      ],
+      "d_reference": [
+        2541,
+        192
+      ],
+      "d_signed": [
+        2541,
+        128
+      ],
+      "d_signed_other": [
+        2541,
+        128
+      ],
+      "t_conditional": [
+        1279,
+        128
+      ],
+      "t_conditional_other": [
+        1279,
+        128
+      ],
+      "t_permuted": [
+        1279,
+        128
+      ],
+      "t_permuted_other": [
+        1279,
+        128
+      ],
+      "t_presence": [
+        1279,
+        128
+      ],
+      "t_presence_other": [
+        1279,
+        128
+      ],
+      "t_rates": [
+        1279,
+        41
+      ],
+      "t_reference": [
+        1279,
+        192
+      ],
+      "t_signed": [
+        1279,
+        128
+      ],
+      "t_signed_other": [
+        1279,
+        128
+      ]
+    },
+    "molecules": 3640,
+    "private_prediction_axes_only": true,
+    "proteins": 712,
+    "recipient_outcomes": false,
+    "restriction": "distinct",
+    "rows": 6287,
+    "source_indices": "e4c0a4c30448a5fe3d3152e45436a8ffd65af03b76112215b528923887620da3",
+    "tag": "biosnap",
+    "version": "00723438214b894bddad794808502eb7205b586ec4d6163a7a92ebf2342ce98d"
+  },
+  "cohort": 9766,
+  "draws": 64,
+  "forecasts": "ca67fb63f7702851c80c0dbc2b2a9cec9296a32857216fa97f8dc1f05cadb25d",
+  "issued": "e8adeb152a184f844c6985c00adfd06c26d748eee577b0865c194eaa39802bc9",
+  "main": "add_paired_avg",
+  "methods": 17,
+  "raw_receipt_sha256": "80fce073106f780903e391407739a07bd2039b15c786930f921db1d752224746",
+  "reserved_open": false,
+  "source": "bdd7405c70c4f42d54f38a5668bd33324942e69b67e0ebf3da6172fbd92d6afe",
+  "tables": {
+    "comparisons.tsv": {
+      "export": "79de184ad694ee125a510fa3cba96fc42cd8ce0b34551867082459b6e7c75f40",
+      "original": "79de184ad694ee125a510fa3cba96fc42cd8ce0b34551867082459b6e7c75f40",
+      "rows": 64
+    },
+    "draws.tsv": {
+      "export": "c5a84a1bab4928a3ad7b4fbbf98e65a3abe387cb6aa6cffea42f67540652966d",
+      "original": "c5a84a1bab4928a3ad7b4fbbf98e65a3abe387cb6aa6cffea42f67540652966d",
+      "rows": 384
+    },
+    "pooled.tsv": {
+      "export": "b23176cb730e7910083aceb8f55e6ecb399507e5b1ef5efdd0ab736b1ed7492e",
+      "original": "b23176cb730e7910083aceb8f55e6ecb399507e5b1ef5efdd0ab736b1ed7492e",
+      "rows": 17
+    },
+    "pooled_contrasts.tsv": {
+      "export": "0bacff7bba44e6320cc78c1154cc9af362419f39c7fa8d58bc1445e96619b594",
+      "original": "0bacff7bba44e6320cc78c1154cc9af362419f39c7fa8d58bc1445e96619b594",
+      "rows": 64
+    },
+    "seeds.tsv": {
+      "export": "19d9aeb437cb745d171c51513d66f3dfcd31434866031d3a5e8ab0f6b3967d7c",
+      "original": "19d9aeb437cb745d171c51513d66f3dfcd31434866031d3a5e8ab0f6b3967d7c",
+      "rows": 102
+    },
+    "summary.tsv": {
+      "export": "b9e6a7c7f042d2f5cc22021a24480f8b69ad0140f78f09102e00c20ea69f367b",
+      "original": "b9e6a7c7f042d2f5cc22021a24480f8b69ad0140f78f09102e00c20ea69f367b",
+      "rows": 17
+    },
+    "support.tsv": {
+      "export": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+      "original": "3c6a115863525dbbd8b93d80f40c4a815ee49466eccdfdaaf527c19f33694942",
+      "rows": 192
+    },
+    "uncertainty.tsv": {
+      "export": "2429fbeb6d83a2c78c1be0668dd371eca685787c3d8a9e36eaf38de6851d023a",
+      "original": "2429fbeb6d83a2c78c1be0668dd371eca685787c3d8a9e36eaf38de6851d023a",
+      "rows": 36
+    }
+  },
+  "tag": "biosnap",
+  "whole_support": {
+    "drug": [
+      1644,
+      9175
+    ],
+    "t": [
+      887,
+      18500
+    ]
+  }
+}

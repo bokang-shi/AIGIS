@@ -1,0 +1,183 @@
+{
+  "comparison": "Exact method vectors, validation choices, decisions and original writer tables",
+  "context": "Reviewed BioSNAP F5 development data",
+  "original_tables": 96,
+  "presentation": "The published matched.tsv role label follows metrics.tsv, with all values retained.",
+  "private_score_archives": 7,
+  "proofs": {
+    "density": {
+      "sha256": "d7804ebffd2e7633618a14ddbb171a506e133554beac538441c66affe1d6eacf",
+      "statement": "Six independent CPU fits and every reload passed"
+    },
+    "dual_lock": {
+      "sha256": "cd934c8bf5c9120ebf99a037e0c6c957b47a11a5e26c723137e5722b6dee4e71",
+      "statement": "Synthetic writes and control readouts passed 34 score vectors 29 paired cells"
+    },
+    "guard": {
+      "sha256": "b1ba30deaf8c8fdbccafb59bb359ea09fb688461bb4dbe885ccbd71e742cfa53",
+      "statement": "80 receptor exclusions, exactly 2560 fitting rows per seed, 12 complete calibration and restart checks"
+    },
+    "lock": {
+      "sha256": "b75a69a8321cfb37f2c32f11880017d94c0eecd0b01f7b835d39c24f72abd0b8",
+      "statement": "Synthetic data, validation locks, previous anchors and paired sensitivity passed"
+    },
+    "rank": {
+      "sha256": "a9c55b7b5457cd0cb41b3da9f0874a6d580393ee113c984e3fc2fd5954ddb213",
+      "statement": "All 15 boosters, replicated input orders and restart verified"
+    },
+    "staging": {
+      "sha256": "65795215a91ac939ef79b64f20e2315e90b74fb1938358487478006f6bc96fda",
+      "statement": "Verified six independent reloads and 25 exact outer blocks"
+    }
+  },
+  "protocols": {
+    "confidenceA": {
+      "evidence": {
+        "affinity": {
+          "files": 2,
+          "original": "75344876fc3c4298e09219c022d446c397dddb0aed3f3a54c7f15d5702dd42ce",
+          "portable": "ca9abda6265cb7e2143edb319afbced571c33bdbd70809ee9a1b156925732d2b"
+        },
+        "intervals": {
+          "files": 3,
+          "original": "bb6f968590e80e4504033ff14dae73b937d640cc5dcb6d96c0c88af58bab92b2",
+          "portable": "dce08f2cdb54a114c20e49e4c3463bcf4fc22c876bb6e0160a5c51c19bddd41c"
+        },
+        "public": {
+          "files": 10,
+          "original": "f008379a3c4c2b2b7bfd7837595cdab14c5c317b849773f59d1ae403322f5e61",
+          "portable": "1daab18dc46f0a49adbfb10e5ae5f871705facb61ef63115c7f30df04f1719ee"
+        }
+      },
+      "identical_methods": 32,
+      "portable_seal": "9c14e5bbde81430f67aca6d330a5cd3359ffdff44c0479164aff33991dfa7f6f",
+      "score_archive": "e095d22dd1a6c7f3f7cb385c210ffc1a4b9159c32ec63b70cffbcb99ffe3e748",
+      "seal": "afafde51b0402e631e42b25cb67076ade9e80bbd200ff072a193c1591f255417"
+    },
+    "corroboratedA": {
+      "evidence": {
+        "intervals": {
+          "files": 3,
+          "original": "51c08228f0561ee7959a2f6b256751cf5c50ed4ca002aa6eb28968cabdda1964",
+          "portable": "9730f07ac32ffd32c8684b793eed22448caa999ed069ded0e8d3a7d36c3f0664"
+        },
+        "public": {
+          "files": 8,
+          "original": "45b30fb2fa9fde9127d5a5c7a2df1d7aff0a558ac0cf8388facb38641ea42506",
+          "portable": "79262a99ba618c8a3ddb097caf2576449a0781c6ba4a27e8911fd7d887efa958"
+        }
+      },
+      "identical_methods": 78,
+      "portable_seal": "5ca54123d28f20ce72a013d24aab68a6d9d1d3f627dc1afbc8ccef8414d51b02",
+      "score_archive": "5729810813b792b2e2ffd9f89bb3035d381c311a3f0a49ed8946aa390f3ceca6",
+      "seal": "3d9e9962d7451d1abccc0ff0011b68ea7949a7b6097fecda93e6b4928567fd42"
+    },
+    "densityA": {
+      "evidence": {
+        "intervals": {
+          "files": 3,
+          "original": "3bcedab0cc132f5de5aba10244ffd6830a3081116d4852620c6a05b40378a55b",
+          "portable": "8f2ec2b6aab008d440919407ca9f341f35237ad962f31d38fe4723ccdbd023a4"
+        },
+        "public": {
+          "files": 10,
+          "original": "8d2d7f5f540bc5a709881c4eaf0d8b2890b2ba4db8e1d81a0e1921d4bd2e7d06",
+          "portable": "4bbda2ab6eeb604a969c7c5d01ec8b14723474a3b30c4ad4341a1684db1f6988"
+        }
+      },
+      "identical_methods": 34,
+      "portable_seal": "e60f1d5e1762faf60ae3babca1fcce8dd4320da55e45899344314896a4e00f38",
+      "score_archive": "0d244d45058ee809a0870429d9fc29f58f0d37387dfbd0d31267cea389d8e9c3",
+      "seal": "e9fc1d135c54cbe1060655b73d609cc71703eb1b20f15c92cc36164ccce99462"
+    },
+    "directA": {
+      "evidence": {
+        "intervals": {
+          "files": 3,
+          "original": "9d7e6960ad6ced911ebfb223ad9368e070478d6d5883fff535bffcff0101e818",
+          "portable": "f4d6947b0bec6fb142f9b304b9c03a2a2b192f59bf8403e9b4c7a844c7f27a81"
+        },
+        "public": {
+          "files": 9,
+          "original": "fd8eb42cc5b3491b3e407f3f9c0abb5a418b5099746cd316fad77fe515a850f2",
+          "portable": "d01a74659569f84958522cde0da1df7a39e40e3cc9cfb1bcfdf5896028fd527d"
+        }
+      },
+      "identical_methods": 24,
+      "portable_seal": "85b1075510e5735982eb3526e881a043d890cd9ac7ccec8a7038e67e37889ca4",
+      "score_archive": "309771a9336fbfa6af94344d7adae363a56e6ac6762f95ef7f65351c7fdd5040",
+      "seal": "096097e95669d516c5b9a05256ddd57e89ae50df6b98d2b8cc808c25ea75567b"
+    },
+    "guardA": {
+      "evidence": {
+        "extra": {
+          "files": 4,
+          "original": "c8236c1ce60a001ad327539ec9e111e7e857e5879ae3d98e4f0aafd041faa0b8",
+          "portable": "a4ffd74b21a45442df2d935d3d7ec2eb9a615888c567d152dc8e5607a4bc01f0"
+        },
+        "intervals": {
+          "files": 3,
+          "original": "1a220799f53ef888a36df7d13b08f9818c5bd145922655f6e05ff210fd652ba2",
+          "portable": "387d1e22f6b5f9bd6051bfbe0e3045ff278ed532453a7be9f4753c4cf23ab822"
+        },
+        "public": {
+          "files": 9,
+          "original": "ccf9713fa8db5d58976638d519aff2eb2859334b6e6e1dba6b01bb7a4fe8ee5d",
+          "portable": "23261b7c6ac4bd3f3fb64eb7adaf9a44aac7e83b1d7251525c79dd5c4fd22589"
+        }
+      },
+      "identical_methods": 62,
+      "portable_seal": "c13ed7b0a77da4a31b4a85d9051e0862ade75c38cb6e87ede1e0eac5b34448a5",
+      "score_archive": "aab8bcf2bc4bd3a226dd82542821c0701291250270c1c8c5a6df47a83673afd4",
+      "seal": "fbfc4b0737fc7cdfde3a89178ef3c718513c5072ae141144fde56d9ca5233af1"
+    },
+    "guardRepeatA": {
+      "evidence": {
+        "intervals": {
+          "files": 3,
+          "original": "b9f6c053eef0ca88e25875d8282a3534d1244fe6fef7bfd687cfc86b2dfde771",
+          "portable": "9707eb34143170bb19d7fdc63cf95655f0f1674fa7088f1529cb45fc074f4571"
+        },
+        "public": {
+          "files": 8,
+          "original": "21a5fa80976b4c40697f3e2c54903a10e45a8eac9ab8789455196b5d05b65325",
+          "portable": "fb2c887defab693a86743847513385d382e1a9a27150ce5dbc490d85e80c05de"
+        },
+        "register": {
+          "files": 4,
+          "original": "1b89eb3885219a4ae8a410f4e6059c2a334b0acd36eaddc3394856cfac2b8e66",
+          "portable": "ca886a29a1ae2210242e41d767770102bccc0980a224e9f65790a9d761c4ba3d"
+        }
+      },
+      "identical_methods": 94,
+      "portable_seal": "109199162c7002b147feeec4d0d59e40c316bbf5e693ed0f5fee19e0b083689a",
+      "score_archive": "90dfb962446e88ccf90f36f30883785c66615f081faaabf172b561d20cae3d7f",
+      "seal": "3fa856c6bfc8fd8acc1f530f4f46a893a12eef399f89315611e276b7eaba8620"
+    },
+    "rankA": {
+      "evidence": {
+        "intervals": {
+          "files": 3,
+          "original": "31216e6432c91ad5b21f1233d866d75a4f65e7b93b8fafe73257b2ed283f73f4",
+          "portable": "13a998340e4bf5b03057ee6a665a25c0de1804e4ff2e5856911d65b4976fd020"
+        },
+        "partial": {
+          "files": 2,
+          "original": "c6c85d2064572ba9a7cf2b3c1b798b384e8d1732f0051ae2ad016e385b570eab",
+          "portable": "4ac652b9809e945c8e22c398a05f820574ce8d9f1cafad2e320566f48e57b3ab"
+        },
+        "public": {
+          "files": 9,
+          "original": "f9bdb89b0024cd5d517d5009eb7156ff3ed2163f3de226169a7bdbc4b6ad7b3c",
+          "portable": "bdf57deffb5ede36101d6f0c5163271f7c7c6f9ab74e40e4e1b9505c441fc274"
+        }
+      },
+      "identical_methods": 31,
+      "portable_seal": "99728323c6a2ee5bb02949880f7cf0ca16d82e5033ee3350afce4f69e8bc673e",
+      "score_archive": "0c519e6cc5cd5106a628cfdc086a1fa8822376a4610d686617bb66f6d600dfdd",
+      "seal": "bf4f9d8747f19bc81dbf771a9cc8f3e3a000148cffbad97ca9ac4458582fbe0e"
+    }
+  },
+  "replayed_from_protected_margins": true,
+  "scope": "No retraining of the complete research bank. The proof scripts train smaller controls."
+}
