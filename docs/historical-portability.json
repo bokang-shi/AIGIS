@@ -1,0 +1,577 @@
+{
+  "absolute_embedding_and_query_drift": {
+    "article": {
+      "changed_scalars": 3,
+      "maximum": 0.006755948066711426,
+      "median": 0.0
+    },
+    "molecular_graph": {
+      "changed_scalars": 11569,
+      "maximum": 1.9371509552001953e-07,
+      "median": 0.0
+    },
+    "molecular_text": {
+      "changed_scalars": 10050,
+      "maximum": 9.5367431640625e-07,
+      "median": 6.705522537231445e-08
+    },
+    "probability": {
+      "changed_scalars": 9,
+      "maximum": 0.011052116751670837,
+      "median": 0.0
+    }
+  },
+  "acquisition": {
+    "addressed_pairs_per_run": 1263,
+    "broad": {
+      "all_rows": {
+        "leader_changes": 0,
+        "order_changes": 10,
+        "replacements": 0,
+        "set_changes": 0
+      },
+      "first_occurrences": {
+        "leader_changes": 0,
+        "order_changes": 9,
+        "replacements": 0,
+        "set_changes": 0
+      }
+    },
+    "candidate_lists": {
+      "leader_changes": 0,
+      "order_changes": 12,
+      "replacements": 4,
+      "set_changes": 3
+    },
+    "common_pairs": 1259,
+    "common_pairs_with_different_source": 1,
+    "general": {
+      "all_rows": {
+        "leader_changes": 0,
+        "order_changes": 3,
+        "replacements": 2,
+        "set_changes": 2
+      },
+      "first_occurrences": {
+        "leader_changes": 0,
+        "order_changes": 2,
+        "replacements": 1,
+        "set_changes": 1
+      }
+    },
+    "shared_score_drift": {
+      "bio": {
+        "changed_scalars": 456,
+        "maximum": 2.384185791015625e-07,
+        "median": 0.0
+      },
+      "chem": {
+        "changed_scalars": 1257,
+        "maximum": 0.0012121200561523438,
+        "median": 0.00015616416931152344
+      },
+      "drug": {
+        "changed_scalars": 1259,
+        "maximum": 0.0007417201995849609,
+        "median": 0.0001074075698852539
+      },
+      "first": {
+        "changed_scalars": 1256,
+        "maximum": 0.2645440101623535,
+        "median": 0.003952503204345703
+      },
+      "front": {
+        "changed_scalars": 1254,
+        "maximum": 0.35729217529296875,
+        "median": 0.0030984878540039062
+      },
+      "guard": {
+        "changed_scalars": 371,
+        "maximum": 1.1920928955078125e-07,
+        "median": 0.0
+      },
+      "initial": {
+        "changed_scalars": 1256,
+        "maximum": 0.6852421760559082,
+        "median": 0.0036416053771972656
+      },
+      "leader": {
+        "changed_scalars": 1253,
+        "maximum": 0.2519721984863281,
+        "median": 0.003757476806640625
+      },
+      "measured": {
+        "changed_scalars": 357,
+        "maximum": 0.2048664689064026,
+        "median": 0.0
+      },
+      "prior": {
+        "changed_scalars": 1257,
+        "maximum": 0.28617095947265625,
+        "median": 0.0060367584228515625
+      },
+      "record": {
+        "changed_scalars": 618,
+        "maximum": 0.6798093318939209,
+        "median": 0.0
+      },
+      "sort": {
+        "changed_scalars": 1255,
+        "maximum": 0.2099924087524414,
+        "median": 0.002349853515625
+      }
+    }
+  },
+  "cpu_operator": {
+    "rank_overlap": {
+      "Independent Prediction": {
+        "W": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 17,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 14,
+            "set_changes": 7
+          }
+        },
+        "W_complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 17,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 14,
+            "set_changes": 7
+          }
+        },
+        "W_complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 18,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 15,
+            "set_changes": 7
+          }
+        },
+        "admission": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "admission_complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "admission_complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 16,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 13,
+            "set_changes": 7
+          }
+        },
+        "complete": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "complete__companions": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 16,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 13,
+            "set_changes": 7
+          }
+        },
+        "corroborated": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "historical_expert": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 5,
+            "set_changes": 5
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 4,
+            "set_changes": 4
+          }
+        },
+        "native": {
+          "all_rows": {
+            "leader_changes": 2,
+            "order_changes": 11,
+            "replacements": 8,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 2,
+            "order_changes": 10,
+            "replacements": 7,
+            "set_changes": 7
+          }
+        },
+        "pair_diagnostic": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        },
+        "starting_order": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 15,
+            "set_changes": 8
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 12,
+            "set_changes": 7
+          }
+        }
+      },
+      "Joint Prediction": {
+        "W": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "W_complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "W_complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission_complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "admission_complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "complete": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "complete__companions": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "historical_either": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "historical_expert": {
+          "all_rows": {
+            "leader_changes": 3,
+            "order_changes": 10,
+            "replacements": 5,
+            "set_changes": 5
+          },
+          "first_occurrences": {
+            "leader_changes": 3,
+            "order_changes": 9,
+            "replacements": 4,
+            "set_changes": 4
+          }
+        },
+        "historical_supply": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "native": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "pair_diagnostic": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        },
+        "starting_order": {
+          "all_rows": {
+            "leader_changes": 0,
+            "order_changes": 14,
+            "replacements": 12,
+            "set_changes": 12
+          },
+          "first_occurrences": {
+            "leader_changes": 0,
+            "order_changes": 13,
+            "replacements": 11,
+            "set_changes": 11
+          }
+        }
+      }
+    },
+    "system": "Linux",
+    "threads": 20
+  },
+  "distinct_canonical": 13,
+  "encoders": {
+    "left": {
+      "canonical_receipt_sha256": "558de811afbf9272413ed92f5c168327b056ccedf789f83dc98cb32182b7c2b5",
+      "cpu_peak_gib": 42.44109,
+      "cpu_receipt_sha256": "fb3c9bb25c2faace044046f49653c613bae8451e640ca22924cea599a0800f27",
+      "encoding_seconds": 305.172,
+      "raw_reads": 413724,
+      "system": "Windows",
+      "threads": 3,
+      "total_operator_seconds": 790.4039999999999,
+      "verification": "stamp",
+      "versions": {
+        "cuda": "12.8",
+        "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      }
+    },
+    "right": {
+      "canonical_receipt_sha256": "f4d77e15396d9f0224e279cf42aed6bf1599efc611a8fe07c06bd4226f17df72",
+      "cpu_peak_gib": 42.16204,
+      "cpu_receipt_sha256": "a3bc5e4d09be67fd873c9a60f1afac51cde91166f380cabaccce20f5277e5a2b",
+      "encoding_seconds": 589.3439,
+      "raw_reads": 413760,
+      "system": "Linux",
+      "threads": 6,
+      "total_operator_seconds": 758.478,
+      "verification": "full",
+      "versions": {
+        "cuda": "12.8",
+        "device": "NVIDIA L40S",
+        "numpy": "2.4.6",
+        "torch": "2.9.1+cu128"
+      }
+    }
+  },
+  "field_count": 27,
+  "identical_fields": [
+    "distB",
+    "distC",
+    "distP23",
+    "distW",
+    "fp",
+    "input_smiles",
+    "q"
+  ],
+  "identical_within_device_repetition": true,
+  "note": "Private fresh-input sensitivity probe. No outcome labels or claims of accuracy. The specialist routes have separate semantics from the public launcher.",
+  "policy": {
+    "encoder": "proposal-populations-singleton-v1",
+    "encoding_width": 1,
+    "equivalent_recipe": true,
+    "graph_cache": "e211029f4440f8eabef9d79d7bcf1c12d2e2f00e10800c9f25584db011243728",
+    "nomination_population": "expert448",
+    "rdkit": "2024.03.4",
+    "resource_count": 870,
+    "resources_manifest": "86bea750925383258f04f7b08e452776395aa1e5ff61b97be0ff519e3a5c6704",
+    "target_budget": 10,
+    "training_role": "frozen"
+  },
+  "qualification": "Both the accelerator and host environment changed. Order changes do not establish a hardware cause.",
+  "rows": 14,
+  "schema": "historical-h-portability-v1"
+}

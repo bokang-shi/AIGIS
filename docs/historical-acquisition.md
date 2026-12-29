@@ -174,3 +174,32 @@ Six new molecules from [library.json](../examples/research/library.json) were en
 | Joint Prediction | 262.865 s | `O60760` |
 
 The maximum measured single-process resident memory for the CPU validation was 39.80 GiB. The timings include fresh worker startup and validation. Treat them as fixture observations. This example illustrates genuine inference under a particular historical implementation. It does not supply a held H benchmark score.
+
+## Repeating the historical run
+
+Keep the complete E prefix, its trusted SHA-256, the ordered request and the CPU result together in private storage. The same model on another CUDA device can issue a different ranking. Repeat downstream comparisons from one verified prefix whenever possible. For a new encoding, record the GPU, host system and thread count and compare candidate membership as well as the top ten.
+
+The encoder prints its GPU, CUDA, Torch, NumPy and RDKit versions alongside the digest. The `finish` and `predict` commands add `historical-runtime.json` beside the original Phase XX result. This separate receipt records those encoding versions and the CPU interpreter's software versions, operating system, machine architecture and thread count. It binds both the prefix digest and the output file digests. The original E packet and the original CPU result contract are unchanged. Keep the printed `runtime_sha256` in your run log.
+
+```bash
+aigis-historical verify library.json "$RESULTS/h-joint" \
+  --runtime-sha256 "$RUNTIME_SHA256"
+```
+
+A supplied runtime digest requires the matching receipt. Without it, `verify` checks any available runtime receipt against the result and accepts older outputs that predate this feature. The digest must come from a trusted record to detect replacement of the entire bundle.
+
+### Cross-environment sensitivity
+
+A [private, label-free probe](historical-portability.json) used 14 fresh canonical inputs, including one exact repeat. Both runs used the frozen single-molecule encoder and the same 870-file resource manifest. One used Windows, an RTX 5080 Laptop GPU and three CPU threads. The other used Linux, an L40S and six CPU threads. Both used Torch 2.9.1+cu128, CUDA 12.8, NumPy 2.4.6 and RDKit 2024.03.4. The repeat was exact in each run.
+
+All five fingerprint views and four distance vectors agreed. The maximum absolute graph and text embedding differences were 1.94 × 10⁻⁷ and 9.54 × 10⁻⁷. Of 1,263 nominated molecule–target pairs, 1,259 were common. Differences in candidate order and score were more frequent than differences in membership.
+
+Both prefixes then ran through the same 20-thread Linux [specialist operator](specialist-operator.md). Counts below compare **13 distinct canonical inputs**, excluding the second copy. They describe its historical strategies, which have different policies from the direct `aigis-historical` launcher.
+
+| Operator strategy | Ordered tens changed | Target sets changed | Top choices changed |
+|---|---:|---:|---:|
+| Independent Prediction, `native` | 10 | 7 | 2 |
+| Independent Prediction, `starting_order` | 9 | 7 | 3 |
+| Joint Prediction, `starting_order` | 13 | 11 | 0 |
+
+This probe measures repeatability across configurations. It has no labels, cannot identify the more accurate output and does not isolate the contribution of the GPU from other environment differences. Its scope excludes the guarded CPU predictor and the reviewed predictor.

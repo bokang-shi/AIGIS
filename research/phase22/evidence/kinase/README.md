@@ -48,3 +48,7 @@ The 158-compound study measured residual activity. The scoring scale here is inh
 In a separate [six-screen preference analysis](../h6_prior/README.md), 35,085 choices have neither association listed under the potency-or-inhibition definition. The historical ordinary AIGIS predictor gets 63.23% of those choices right, versus 58.49% and 59.92%. Reweighting screens and panels equally gives 73.88%, 64.38% and 63.40%. One screen can reverse the latter PPB3 contrast. Narrowing the proxy to only Ki and Kd reverses both reweighted contrasts. The comparison depends on which records count as historical evidence. See [all sensitivity scores](orientation/selectivity.tsv) and [paired effects](orientation/preference.tsv).
 
 These are retrospective, partly correlated development analyses. All intervals are nominal and omit model selection and multiplicity. The strongest follow-up would use harmonised exposure definitions, identical training sources and a prospectively fixed score policy.
+
+## Matched access to unlabelled compounds
+
+The [library experiment](libraries/README.md) applies the same nine mechanisms to every system. The 15% blend led with .290551 against .240829 and .196465 on the six-study transfer comparison, while PPB3 improved to .624966 on PKIS1.

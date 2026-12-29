@@ -25,6 +25,74 @@ NOTICE = ("Historical acquisition H, frozen fresh-input path. Includes developme
           "calibration. Separate from the recommended guarded predictor and from held-role F.")
 
 
+RUNTIME = "historical-runtime.json"
+PORTABILITY = ("CUDA device changes can alter the historical candidate lists and ranking. "
+               "Retain the original E prefix for repeat comparisons.")
+
+
+def _versions(data, names):
+    if (not isinstance(data, dict) or set(data) != set(names)
+            or any(not isinstance(v, str) or not 1 <= len(v) <= 120 or not v.isprintable()
+                   for v in data.values())):
+        raise ValueError("Incomplete historical runtime identity.")
+    return data
+
+
+def _encoding(book):
+    versions = _versions(book["versions"], ("device", "cuda", "numpy", "torch"))
+    return dict(versions, rdkit=book["key"]["resources"]["rdkit"])
+
+
+def _backend(args, env, temporary):
+    # Collect only software and platform names from the exact ranking interpreter.
+    # Exclude host identifiers, file paths, scheduler details and user inputs.
+    code = (
+        "import json, platform, numpy, torch\n"
+        "print(json.dumps(dict(system=platform.system(), machine=platform.machine(), "
+        "python=platform.python_version(), numpy=numpy.__version__, torch=str(torch.__version__))))"
+    )
+    raw = subprocess.check_output(
+        [str(args.torch_python), "-B", "-c", code], cwd=temporary,
+        env=env, stdin=subprocess.DEVNULL, timeout=120,
+    )
+    versions = _versions(checked_json(raw), ("system", "machine", "python", "numpy", "torch"))
+    return dict(versions, threads=args.threads)
+
+
+def _runtime(folder, result, encoder, receiver):
+    return {
+        "schema": "aigis.historical.runtime.v1",
+        "mode": result["mode"],
+        "request_sha256": result["request_sha256"],
+        "predictions_sha256": file_sha(folder / "predictions.json"),
+        "complete_sha256": file_sha(folder / "complete.json"),
+        "receipt_sha256": result["provenance"]["packet"],
+        "resident_sha256": RESIDENT_MANIFEST,
+        "encoding": encoder, "ranking": receiver, "portability": PORTABILITY,
+    }
+
+
+def _read_runtime(folder, result, pin=None):
+    path = folder / RUNTIME
+    if pin is None and not path.exists():
+        return {}  # Earlier packages wrote the Phase XX result contract alone.
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 8192:
+        raise ValueError("Missing or invalid historical runtime receipt.")
+    raw = path.read_bytes()
+    if pin is not None and (not SHA.fullmatch(pin) or digest(raw) != pin):
+        raise ValueError("The historical runtime digest does not match.")
+    item = checked_json(raw)
+    encoder = _versions(item["encoding"], ("device", "cuda", "numpy", "torch", "rdkit"))
+    receiver = dict(item["ranking"])
+    threads = receiver.pop("threads")
+    _versions(receiver, ("system", "machine", "python", "numpy", "torch"))
+    if (type(threads) is not int or not 1 <= threads <= 24
+            or item != _runtime(folder, result, encoder, item["ranking"])):
+        raise ValueError("Historical runtime receipt belongs to a different output.")
+    return dict(runtime_sha256=digest(raw), encoding=encoder, ranking=item["ranking"],
+                portability=PORTABILITY)
+
+
 def _request(path):
     data, parsed = read_request(path)
     if (parsed.coverage != "established" or parsed.objective != "balanced" or parsed.response
@@ -55,14 +123,16 @@ def _run(python, operation, request, out, temporary, env, *extra):
 
 
 def _check_receipt(req, folder, pin):
-    if not SHA.fullmatch(pin) or file_sha(folder / "receipt.json") != pin:
+    raw = (folder / "receipt.json").read_bytes()
+    if not SHA.fullmatch(pin) or digest(raw) != pin:
         raise ValueError("The supplied historical E receipt digest does not match.")
-    book = checked_json((folder / "receipt.json").read_bytes())
+    book = checked_json(raw)
     if (book["labels"] != 0 or book["molecules"] != req.size
             or book["key"]["source"] != digest(req.molecules())
             or book["key"]["held_role"] is not None or book["key"]["paired"] is not False
             or set(book["roles"]) != {"frozen"}):
         raise ValueError("Expected a fresh frozen E prefix for these exact molecules.")
+    return book
 
 
 def _encode(args, req, source, tmp, output, env):
@@ -95,16 +165,20 @@ def _finish(args, req, source, tmp, bridge, pin, env):
     for key in ("WORK", "XIX", "XX", "LAST", "REL", "TMPDIR"):
         if not os.environ.get(key):
             raise RuntimeError(f"The PBS driver must supply {key}.")
-    _check_receipt(req, bridge, pin)
+    encoder = _encoding(_check_receipt(req, bridge, pin))
     home = Path(env["XX"])
     env.update(CUDA_VISIBLE_DEVICES="-1",
                AIGIS_NATIVE_PRIOR=str(home / PRIOR), AIGIS_NATIVE_REFERENCE=str(home / REFERENCE))
+    receiver = _backend(args, env, tmp)
     _run(args.torch_python, "predict", source, args.output.absolute(), tmp, env,
          "--threads", str(args.threads), "--bridge", str(bridge), "--receipt-sha256", pin)
     result = verify(args.output, req)
     if result["provenance"]["packet"] != pin:
         raise ValueError("The ranking worker did not attest the supplied prefix.")
-    return {"notice": NOTICE, "input_sha256": req.raw_sha256, "receipt_sha256": pin,
+    runtime = encode(_runtime(args.output, result, encoder, receiver))
+    write_new(args.output / RUNTIME, runtime)
+    return {**_read_runtime(args.output, result, digest(runtime)),
+            "notice": NOTICE, "input_sha256": req.raw_sha256, "receipt_sha256": pin,
             "ranked": len(result["results"]), "resident_sha256": RESIDENT_MANIFEST,
             "predictions_sha256": file_sha(args.output / "predictions.json")}
 
@@ -146,7 +220,8 @@ def execute(args):
     data, req = _request(args.request)
     if args.operation == "verify":
         result = verify(args.output, req)
-        return dict(rows=len(result["results"]), notice=NOTICE)
+        return dict(rows=len(result["results"]), notice=NOTICE,
+                    **_read_runtime(args.output, result, args.runtime_sha256))
     if args.output.is_symlink() or args.output.exists():
         raise FileExistsError("Use a new directory.")
     if not args.torch_python.is_absolute() or not args.torch_python.is_file():
@@ -162,7 +237,9 @@ def execute(args):
         write_new(source, encode(data))
         if args.operation == "encode":
             pin = _encode(args, req, source, tmp, args.output.absolute(), env)
-            return dict(notice=NOTICE, receipt_sha256=pin, molecules=req.size)
+            book = _check_receipt(req, args.output, pin)
+            return dict(notice=NOTICE, receipt_sha256=pin, molecules=req.size,
+                        encoding=_encoding(book), threads=args.threads, portability=PORTABILITY)
         if args.operation == "predict":
             bridge = tmp / "bridge"
             pin = _encode(args, req, source, tmp, bridge, env)
@@ -190,10 +267,12 @@ def main(argv=None):
         if name == "finish":
             unit.add_argument("--bridge", type=Path, required=True)
             unit.add_argument("--receipt-sha256", required=True)
+        if name == "verify":
+            unit.add_argument("--runtime-sha256", help="require the supplied historical runtime digest")
     args = cmd.parse_args(argv)
     try:
         print(json.dumps(execute(args), sort_keys=True))
-    except (ValueError, OSError, KeyError, TypeError, RuntimeError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"aigis-historical: {error}", file=sys.stderr)
         return 2
     return 0
