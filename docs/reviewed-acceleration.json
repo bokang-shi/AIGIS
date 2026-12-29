@@ -1,0 +1,586 @@
+{
+  "catalogue": 20429,
+  "paired_timing": {
+    "arithmetic_checks": {
+      "evidence_focus": {
+        "calls": 45,
+        "differ": 0,
+        "elements": 5760,
+        "worst": 0.0
+      },
+      "evidence_index": {
+        "calls": 45,
+        "differ": 0,
+        "elements": 5760,
+        "worst": 0.0
+      },
+      "evidence_sim": {
+        "calls": 45,
+        "differ": 0,
+        "elements": 5760,
+        "worst": 0.0
+      },
+      "field_exact": {
+        "calls": 90,
+        "differ": 0,
+        "elements": 107311950,
+        "worst": 0.0
+      },
+      "graph_compare": {
+        "calls": 105,
+        "differ": 0,
+        "elements": 101714400,
+        "worst": 0.0
+      },
+      "matches": {
+        "calls": 6,
+        "differ": 0,
+        "elements": 45,
+        "worst": 0.0
+      }
+    },
+    "audit_sha256": "08c890c014208321b6464a82edd5248c79c5dbdd8e4742ff73d3a775503b446d",
+    "cli_references": 24,
+    "environment": {
+      "compiler": "g++ (GCC) 13.2.0",
+      "cpu": "AMD EPYC 7742 64-Core Processor",
+      "numpy": "2.4.6",
+      "threads_per_worker": 5,
+      "torch": "2.9.1+cu128",
+      "workers": 4
+    },
+    "kernel_build_sha256": "2893004764099496cfc78f8add863f49ceb831bef6df8a009217a97bb5e99b07",
+    "measurements": [
+      {
+        "accelerated_median_seconds": 17.67015,
+        "accelerated_seconds": [
+          16.277247,
+          21.082544,
+          17.67015
+        ],
+        "case": "ind",
+        "median_seconds": 68.455312,
+        "mode": "Independent Prediction",
+        "objective": "Balanced",
+        "ratio_of_medians": 3.874065,
+        "reference_seconds": [
+          65.717305,
+          68.455312,
+          71.679254
+        ],
+        "response": false,
+        "rows": 6,
+        "runs_per_setting": 3
+      },
+      {
+        "accelerated_median_seconds": 3.782568,
+        "accelerated_seconds": [
+          3.549155,
+          4.380279,
+          3.782568
+        ],
+        "case": "one",
+        "median_seconds": 16.648662,
+        "mode": "Independent Prediction",
+        "objective": "Balanced",
+        "ratio_of_medians": 4.401418,
+        "reference_seconds": [
+          15.431922,
+          16.648662,
+          17.896276
+        ],
+        "response": false,
+        "rows": 1,
+        "runs_per_setting": 3
+      },
+      {
+        "accelerated_median_seconds": 41.767063,
+        "accelerated_seconds": [
+          43.924043,
+          39.610083
+        ],
+        "case": "aliases",
+        "median_seconds": 150.180329,
+        "mode": "Joint Prediction",
+        "objective": "Balanced",
+        "ratio_of_medians": 3.595664,
+        "reference_seconds": [
+          153.731663,
+          146.628995
+        ],
+        "response": false,
+        "rows": 14,
+        "runs_per_setting": 2
+      },
+      {
+        "accelerated_median_seconds": 4.552677,
+        "accelerated_seconds": [
+          4.552677,
+          4.74122,
+          4.219687
+        ],
+        "case": "choice",
+        "median_seconds": 17.657298,
+        "mode": "Independent Prediction",
+        "objective": "Selective",
+        "ratio_of_medians": 3.878443,
+        "reference_seconds": [
+          15.768702,
+          17.657298,
+          18.73662
+        ],
+        "response": true,
+        "rows": 1,
+        "runs_per_setting": 3
+      },
+      {
+        "accelerated_median_seconds": 20.584816,
+        "accelerated_seconds": [
+          20.584816,
+          19.589977,
+          21.130724
+        ],
+        "case": "library",
+        "median_seconds": 68.53992,
+        "mode": "Joint Prediction",
+        "objective": "Balanced",
+        "ratio_of_medians": 3.329635,
+        "reference_seconds": [
+          66.168561,
+          74.525889,
+          68.53992
+        ],
+        "response": true,
+        "rows": 6,
+        "runs_per_setting": 3
+      },
+      {
+        "accelerated_median_seconds": 48.493307,
+        "accelerated_seconds": [
+          53.198502,
+          43.788112
+        ],
+        "case": "split",
+        "median_seconds": 180.475422,
+        "mode": "Joint Prediction",
+        "objective": "Balanced",
+        "ratio_of_medians": 3.721656,
+        "reference_seconds": [
+          186.399754,
+          174.551091
+        ],
+        "response": false,
+        "rows": 17,
+        "runs_per_setting": 2
+      }
+    ],
+    "report_sha256": "341d93e73d7ad5d77b8c2208a83b996a298d263e1d3f3996026785a2f8e9b90b",
+    "rows": 267,
+    "runs": 42,
+    "timing": "Wall seconds per subsequent request after the audit call. Excludes process setup, audit and diagnostic-only variants."
+  },
+  "private_inputs_included": false,
+  "release": "1.0.0rc1",
+  "schema": "aigis-reviewed-acceleration-v1",
+  "scope": "Development fixtures with repeated requests. Timing and deterministic replay only. Separate trials reuse inputs.",
+  "source_launcher": {
+    "anchors": "77034d5877764cc301865b7b15f07222e16f8caeeb33734fd5b5e8371b261095",
+    "audit_sha256": "0e3324014f7e61bf0c7747e4c3180b7ba2d89e11051a6c68a53574ef63ec3aac",
+    "cli_references": 12,
+    "distinct_requests": 12,
+    "groups": [
+      {
+        "backend": "shared-cpu-avx2-v1",
+        "batch_sha256": "96d05cca5e3c622f2be1e4ce36602c9419417725e5398fa2dfb33b4dc41b4985",
+        "checks": {
+          "alias_bytes": 287066880,
+          "calls": {
+            "evidence_focus": 9,
+            "evidence_index": 9,
+            "evidence_sim": 9,
+            "field": 18,
+            "graph_1": 45,
+            "graph_6": 15,
+            "identity": 4
+          },
+          "checked": {
+            "evidence_focus": 128,
+            "evidence_index": 128,
+            "evidence_sim": 128,
+            "field": 1192355,
+            "graph_1": 150688,
+            "graph_6": 904128,
+            "identity": 1
+          },
+          "compiler": "13.2.0",
+          "kernel_sha256": "01c5280c1e718b7dc940bf03cea6abbdbb86e1f13895ccac7e92596faa2c1b66",
+          "numpy": "2.4.6",
+          "options": [
+            "-std=c++17",
+            "-fopenmp",
+            "-shared",
+            "-fPIC",
+            "-O3",
+            "-mpopcnt",
+            "-mavx2",
+            "-mf16c",
+            "-ffp-contract=off",
+            "-fno-fast-math"
+          ],
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "script_sha256": "37b18e7ff37014796fa7a0fd9fbf46c62d02175feb12c9b97f424d296a9d5bdd",
+          "torch": "2.9.1+cu128"
+        },
+        "group": "boost",
+        "model_seconds": 97.996,
+        "peak_kib": 13304288,
+        "seconds": 176.442,
+        "sequence": [
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 19.004
+          },
+          {
+            "byte_exact": true,
+            "case": "choice",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "selective",
+            "response": true,
+            "rows": 1,
+            "worker_seconds": 9.494
+          },
+          {
+            "byte_exact": true,
+            "case": "library",
+            "cli_reference": true,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": true,
+            "rows": 6,
+            "worker_seconds": 22.593
+          },
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 4.396
+          }
+        ]
+      },
+      {
+        "backend": "shared-cpu-avx2-v1",
+        "batch_sha256": "c3de5184c3288115ef50faa7eca02763794d6346a3a1669bdef24344f811fd31",
+        "checks": {
+          "alias_bytes": 287066880,
+          "calls": {
+            "evidence_focus": 88,
+            "evidence_index": 88,
+            "evidence_sim": 88,
+            "field": 176,
+            "graph_14": 30,
+            "graph_15": 15,
+            "graph_16": 30,
+            "graph_6": 15,
+            "graph_7": 15,
+            "identity": 5
+          },
+          "checked": {
+            "evidence_focus": 128,
+            "evidence_index": 128,
+            "evidence_sim": 128,
+            "field": 1192355,
+            "graph_14": 2109632,
+            "graph_15": 2260320,
+            "graph_16": 2411008,
+            "graph_6": 904128,
+            "graph_7": 1054816,
+            "identity": 14
+          },
+          "compiler": "13.2.0",
+          "kernel_sha256": "01c5280c1e718b7dc940bf03cea6abbdbb86e1f13895ccac7e92596faa2c1b66",
+          "numpy": "2.4.6",
+          "options": [
+            "-std=c++17",
+            "-fopenmp",
+            "-shared",
+            "-fPIC",
+            "-O3",
+            "-mpopcnt",
+            "-mavx2",
+            "-mf16c",
+            "-ffp-contract=off",
+            "-fno-fast-math"
+          ],
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "script_sha256": "37b18e7ff37014796fa7a0fd9fbf46c62d02175feb12c9b97f424d296a9d5bdd",
+          "torch": "2.9.1+cu128"
+        },
+        "group": "graph",
+        "model_seconds": 98.042,
+        "peak_kib": 12733584,
+        "seconds": 405.655,
+        "sequence": [
+          {
+            "byte_exact": true,
+            "case": "aliases",
+            "cli_reference": false,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 14,
+            "worker_seconds": 62.332
+          },
+          {
+            "byte_exact": true,
+            "case": "changed",
+            "cli_reference": false,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 14,
+            "worker_seconds": 41.708
+          },
+          {
+            "byte_exact": true,
+            "case": "exposed",
+            "cli_reference": false,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 15,
+            "worker_seconds": 49.93
+          },
+          {
+            "byte_exact": true,
+            "case": "wide",
+            "cli_reference": false,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 39,
+            "worker_seconds": 110.579
+          },
+          {
+            "byte_exact": true,
+            "case": "library",
+            "cli_reference": true,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": true,
+            "rows": 6,
+            "worker_seconds": 21.375
+          }
+        ]
+      },
+      {
+        "backend": "shared-cpu-avx2-v1",
+        "batch_sha256": "85f5a86a9c742bfb1734c698b22caa6f1486e36f6aca5391f72af396fb0dba84",
+        "checks": {
+          "alias_bytes": 287066880,
+          "calls": {
+            "evidence_focus": 62,
+            "evidence_index": 62,
+            "evidence_sim": 62,
+            "field": 124,
+            "graph_1": 60,
+            "graph_16": 30,
+            "graph_6": 30,
+            "graph_7": 30,
+            "identity": 8
+          },
+          "checked": {
+            "evidence_focus": 128,
+            "evidence_index": 128,
+            "evidence_sim": 128,
+            "field": 1192355,
+            "graph_1": 150688,
+            "graph_16": 2411008,
+            "graph_6": 904128,
+            "graph_7": 1054816,
+            "identity": 1
+          },
+          "compiler": "13.2.0",
+          "kernel_sha256": "01c5280c1e718b7dc940bf03cea6abbdbb86e1f13895ccac7e92596faa2c1b66",
+          "numpy": "2.4.6",
+          "options": [
+            "-std=c++17",
+            "-fopenmp",
+            "-shared",
+            "-fPIC",
+            "-O3",
+            "-mpopcnt",
+            "-mavx2",
+            "-mf16c",
+            "-ffp-contract=off",
+            "-fno-fast-math"
+          ],
+          "processor": "AMD EPYC 7742 64-Core Processor",
+          "script_sha256": "37b18e7ff37014796fa7a0fd9fbf46c62d02175feb12c9b97f424d296a9d5bdd",
+          "torch": "2.9.1+cu128"
+        },
+        "group": "pure",
+        "model_seconds": 98.003,
+        "peak_kib": 13308768,
+        "seconds": 341.092,
+        "sequence": [
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 19.123
+          },
+          {
+            "byte_exact": true,
+            "case": "alert",
+            "cli_reference": false,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": true,
+            "rows": 1,
+            "worker_seconds": 9.517
+          },
+          {
+            "byte_exact": true,
+            "case": "ind",
+            "cli_reference": false,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 6,
+            "worker_seconds": 22.255
+          },
+          {
+            "byte_exact": true,
+            "case": "choice",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "selective",
+            "response": true,
+            "rows": 1,
+            "worker_seconds": 4.995
+          },
+          {
+            "byte_exact": true,
+            "case": "extra",
+            "cli_reference": false,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": true,
+            "rows": 7,
+            "worker_seconds": 26.386
+          },
+          {
+            "byte_exact": true,
+            "case": "sensitivity",
+            "cli_reference": false,
+            "mode": "Independent Prediction",
+            "objective": "selective",
+            "response": false,
+            "rows": 6,
+            "worker_seconds": 19.248
+          },
+          {
+            "byte_exact": true,
+            "case": "panel",
+            "cli_reference": false,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 39,
+            "worker_seconds": 114.983
+          },
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 4.709
+          }
+        ]
+      },
+      {
+        "backend": "shared-cpu",
+        "batch_sha256": "4cd5ce9bc5e8d9519f66f46719001dcc40636e593157b9b631c3877e208836dc",
+        "checks": null,
+        "group": "reference",
+        "model_seconds": 101.841,
+        "peak_kib": 12994892,
+        "seconds": 254.802,
+        "sequence": [
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 25.895
+          },
+          {
+            "byte_exact": true,
+            "case": "choice",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "selective",
+            "response": true,
+            "rows": 1,
+            "worker_seconds": 20.684
+          },
+          {
+            "byte_exact": true,
+            "case": "library",
+            "cli_reference": true,
+            "mode": "Joint Prediction",
+            "objective": "balanced",
+            "response": true,
+            "rows": 6,
+            "worker_seconds": 71.645
+          },
+          {
+            "byte_exact": true,
+            "case": "one",
+            "cli_reference": true,
+            "mode": "Independent Prediction",
+            "objective": "balanced",
+            "response": false,
+            "rows": 1,
+            "worker_seconds": 16.592
+          }
+        ]
+      }
+    ],
+    "launcher_change": "Offline checks additionally reject empty or incomplete numerical receipts. Both calculation workers are byte-identical to the measured sources.",
+    "launcher_sha256": "d51e8e4060b2d634f1a49d79bbfcd8c5f1704aac142f808b653770c44e7a5b2c",
+    "measured_sources": {
+      "_reviewed_acceleration.cpp": "01c5280c1e718b7dc940bf03cea6abbdbb86e1f13895ccac7e92596faa2c1b66",
+      "_reviewed_acceleration.py": "37b18e7ff37014796fa7a0fd9fbf46c62d02175feb12c9b97f424d296a9d5bdd",
+      "_reviewed_worker.py": "be494b244167c6f78b6e13968de3930d91c8c76409575d80221196c07bd9d423",
+      "reviewed_batch.py": "8977ecc6f33e443b35ad854a458e27b729b4e3437e7612903ee18920a2471a3a"
+    },
+    "report_sha256": "3d2993f43b46ba5e5e3853cd803e885ad548af5a565092b354168af78df9edc2",
+    "rows": 168,
+    "runs": 21,
+    "threads_per_worker": 5,
+    "wheel_sha256": "abf198707af61978fda53bed7bd4fac1025e4b969f688439267806c0ded85280",
+    "workers": 4
+  }
+}

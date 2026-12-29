@@ -1,6 +1,7 @@
 """Run a sequence of reviewed-human requests with a single CPU model load.
 
 Use the normal installation configuration and a private scheduled Linux worker.
+Use --accelerated to select the checked Linux AVX2 implementation.
 Use --verify to check the requests and their completed exports offline.
 """
 from __future__ import annotations
@@ -24,6 +25,36 @@ from research.phase20.interface import JOINT, checked_json, digest, encode, writ
 SCHEMA = "aigis-reviewed-batch-v1"
 WORKER = Path(__file__).resolve().with_name("_reviewed_worker.py")
 WORKER_SHA = "be494b244167c6f78b6e13968de3930d91c8c76409575d80221196c07bd9d423"
+ACCELERATED = WORKER.with_name("_reviewed_acceleration.py")
+KERNEL = WORKER.with_name("_reviewed_acceleration.cpp")
+ACCELERATED_SHA = "37b18e7ff37014796fa7a0fd9fbf46c62d02175feb12c9b97f424d296a9d5bdd"
+KERNEL_SHA = "01c5280c1e718b7dc940bf03cea6abbdbb86e1f13895ccac7e92596faa2c1b66"
+FAST_BACKEND = "shared-cpu-avx2-v1"
+
+
+def entrypoint(accelerated):
+    if script_sha(WORKER) != WORKER_SHA:
+        raise ValueError("Unexpected reviewed worker. Restore the scripts from the same revision.")
+    if not accelerated:
+        return WORKER
+    if script_sha(ACCELERATED) != ACCELERATED_SHA or script_sha(KERNEL) != KERNEL_SHA:
+        raise ValueError("Unexpected reviewed acceleration source.")
+    return ACCELERATED
+
+
+def backend(record):
+    """Accept earlier CPU receipts. Check the optional worker and its numerical checks separately."""
+    if record["backend"] == "shared-cpu" and "acceleration" not in record:
+        return
+    info = record.get("acceleration")
+    if (record["backend"] != FAST_BACKEND or not isinstance(info, dict)
+            or info.get("script_sha256") != ACCELERATED_SHA or info.get("kernel_sha256") != KERNEL_SHA
+            or not isinstance(info.get("checked"), dict) or not isinstance(info.get("calls"), dict)
+            or not info["calls"] or set(info["calls"]) != set(info["checked"])
+            or not {"field", "evidence_index", "evidence_focus", "evidence_sim"} <= set(info["calls"])
+            or not all(type(v) is int and v > 0 for v in info["calls"].values())
+            or not all(type(v) is int and v > 0 for v in info["checked"].values())):
+        raise ValueError("Missing or inconsistent reviewed acceleration receipt.")
 
 
 def script_sha(path: Path) -> str:
@@ -60,9 +91,10 @@ def inspection(paths, output):
     batch = checked_json(record.read_bytes())
     if (batch["schema"] != SCHEMA or batch["release"] != __version__
             or batch["program_sha256"] != reviewed.PROGRAM or batch["engine_sha256"] != reviewed.CHECKS
-            or batch["worker_sha256"] != WORKER_SHA or batch["backend"] != "shared-cpu"
+            or batch["worker_sha256"] != WORKER_SHA
             or not isinstance(batch["requests"], list) or len(batch["requests"]) != len(paths)):
         raise ValueError("Wrong batch or reviewed implementation.")
+    backend(batch)
     records = batch["requests"]
     for i, (_, req) in enumerate(load_cases(paths), 1):
         folder = output / f"{i:04d}"
@@ -84,8 +116,6 @@ def environment(config, scratch):
     if not os.access(config.auxiliary_python, os.X_OK):
         raise ValueError("The configured auxiliary Python is unavailable.")
     check_sources()
-    if script_sha(WORKER) != WORKER_SHA:
-        raise ValueError("Unexpected reviewed worker. Restore both scripts from the same revision.")
     root = Path(config.roots["XVIII"]).resolve(strict=True)
     release = root / "releases" / reviewed.RELEASE
     if (file_sha(release / "SHA256SUMS") != reviewed.CHECKS
@@ -104,10 +134,11 @@ def environment(config, scratch):
 
 
 @contextmanager
-def process(config, scratch):
+def process(config, scratch, accelerated=False):
     """Use one private control pipe. Logs on stderr are separate from completion bytes."""
+    program = entrypoint(accelerated)
     env = environment(config, scratch)
-    command = [config.auxiliary_python, "-B", "-P", str(WORKER)]
+    command = [config.auxiliary_python, "-B", "-P", str(program)]
     with subprocess.Popen(command, cwd=scratch, env=env, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, start_new_session=True) as proc:
         try:
@@ -123,13 +154,15 @@ def process(config, scratch):
                 proc.wait()
 
 
-def execute(paths, output, settings):
+def execute(paths, output, settings, *, accelerated=False):
     config = Installation.read(settings)
     if not os.environ.get("TMPDIR") or not os.environ.get("PBS_JOBID"):
         raise RuntimeError("Use the scheduled worker, or --verify for a completed run.")
     if output.is_symlink() or output.exists():
         raise FileExistsError("Choose a new output folder.")
     cases = list(load_cases(paths, config))
+    if accelerated and any(request.size > 39 for _, request in cases):
+        raise ValueError("Use the default backend above 39 rows per request.")
     if not config.reviewed:
         raise ValueError("The installation does not cover the reviewed catalogue.")
     started = time.monotonic()
@@ -143,7 +176,7 @@ def execute(paths, output, settings):
                         response=config.locations("response") if any(req.response for _, req in cases) else None)
         write_new(scratch / "plan.json", encode(workload))
         output.mkdir(mode=0o700, exist_ok=False)
-        with process(config, scratch) as proc:
+        with process(config, scratch, accelerated=accelerated) as proc:
             for i, (_, req) in enumerate(cases, 1):
                 if proc.stdout.read(1) != b"+":
                     raise RuntimeError(f"Reviewed worker failed on request {i}. Check the private log.")
@@ -162,6 +195,10 @@ def execute(paths, output, settings):
                      engine_sha256=reviewed.CHECKS, program_sha256=reviewed.PROGRAM,
                      backend="shared-cpu", threads=config.threads, requests=receipts,
                      setup=setup, elapsed_seconds=round(time.monotonic() - started, 3))
+        if accelerated:
+            info = checked_json((scratch / "acceleration.json").read_bytes())
+            batch.update(backend=FAST_BACKEND, acceleration=dict(info, script_sha256=ACCELERATED_SHA))
+        backend(batch)
         write_new(output / "batch.json", encode(batch))
     return inspection(paths, output)
 
@@ -171,13 +208,17 @@ def main(argv=None):
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--installation", type=Path, help="Operator-owned reviewed installation")
     choice.add_argument("--verify", action="store_true", help="Verify a completed batch without inference")
+    parser.add_argument("--accelerated", action="store_true",
+                        help="Use the checked Linux CPU kernels with a provisioned installation")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("requests", type=Path, nargs="+", help="Separate JSON request files, in order")
     args = parser.parse_args(argv)
+    if args.verify and args.accelerated:
+        parser.error("--verify detects the backend from the receipt. Omit --accelerated.")
     if args.verify:
         result = inspection(args.requests, args.output)
     else:
-        result = execute(args.requests, args.output, args.installation)
+        result = execute(args.requests, args.output, args.installation, accelerated=args.accelerated)
     print(encode(result).decode("utf8").rstrip())
 
 
