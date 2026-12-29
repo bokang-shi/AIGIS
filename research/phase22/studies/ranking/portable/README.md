@@ -26,3 +26,9 @@ For the optional W filter, compute the leader decision on the untouched incumben
 For a proposed partner, require at least three co-active ligands, a .50 lower fifth posterior percentile for co-activity among anchor actives, a .50 smoothed co-activity fraction in both directions, and .70 smoothed agreement among measured partners. The mean of the four sequence, domain and regional similarities must reach .75 and either the physical relation must exceed .50 or the sequence similarity must exceed .25. The builder reproduces both original ID and score arrays exactly. The identity-disjoint screen produced 93 links from 81 anchors, and excluding shared series produced 90 links from 77 anchors.
 
 The historical development results for leader plus companions were MAP@10 .776792 Independent and .821524 Joint. With the W filter they were .776780 and .821516. Improvements cluster in a few series. These values do not certify arbitrary fresh-query performance or a 20,429-protein release.
+
+## Optional 22-owner peer selection
+
+[`atom_pair22.select`](atom_pair22.py) uses RDKit and accepts eligible SMILES, their owner IDs and one ordered representative index per owner. It returns the 22 nearest other owners as row addresses and sparse-set similarity values. Use these addresses only within the supplied library. It requires at least 23 eligible owners at that depth. It cannot construct identity screens from raw SMILES by itself.
+
+This [alternative analysis](../../../evidence/ranking_followup/README.md) improved the development average while losing slightly outside three influential groups. The default peer definition is unchanged.

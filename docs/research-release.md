@@ -109,7 +109,7 @@ The first request pays startup costs. Later requests reuse the approved model ob
 
 Four parallel test processes completed 28 requests. All 21 cases with prior cold-reference prediction digests matched byte for byte. The main kernel CLI worker peaked at 2.71 GiB and the optional average worker at 2.91 GiB by the largest-process measure. The HTTP timings start at submission after server startup and include polling and downloads. They exclude the initial asset audit. Repeated observations on the same machine and inputs do not establish a general throughput bound.
 
-Boundary checks included 161 accepted alias rows representing six voters, preserving every Selective rank across internal tiles. A 512-row input with 506 withheld rows retained the six approved rankings. These tests do not measure 512 distinct eligible molecules. Keep the ordinary cold `predict` route for full-featured installations, including reviewed or response-enabled configurations.
+Boundary checks included 161 accepted alias rows representing six voters, preserving every Selective rank across internal tiles. A 512-row input with 506 withheld rows retained the six approved rankings. These tests do not measure 512 distinct eligible molecules. Keep the ordinary cold `predict` route for full-featured installations, including reviewed or response-enabled configurations. For recurring reviewed requests on a provisioned PBS worker, the separate [reviewed batch launcher](reviewed-batch.md) keeps that model loaded and supports optional response annotation. It does not change the installed commands.
 
 ## Install against existing private storage
 

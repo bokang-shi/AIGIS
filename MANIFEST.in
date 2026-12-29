@@ -36,3 +36,4 @@ recursive-include docs/study *.pdf *.py LICENSE_DEJAVU
 recursive-include research/phase22/evidence *.tsv
 include docs/historical-comparisons.json docs/historical-specialists.json docs/historical-inventory.json docs/check_historical_inventory.py
 include docs/specialist-operator.json
+include docs/reviewed-batch.json

@@ -1,0 +1,341 @@
+{
+  "optional": {
+    "cache": {
+      "fields/channel.npz": {
+        "bytes": 55802952,
+        "fields_sha256": "c517c2c7f5e02c88e337783fae43401ce36a072671bb30e94d61290df6c64430",
+        "names_sha256": "3f101d010ed90734cd5c405ab698e73618dfc69cb380d27fedc44f480f3ece04",
+        "sha256": "7b37b81bdd09ec87f1951c40ce970d176d0bed56378cda8913d62bd4b02c7e4d",
+        "shape": [
+          27483,
+          507
+        ]
+      },
+      "fields/project.npz": {
+        "bytes": 33688656,
+        "fields_sha256": "f607b4e931e1185b241f64d28122f434dca7059e1164597bbe726a6483f599d3",
+        "names_sha256": "cd7af4513bbe69eebb93c37b4487a7505ada67d95e62dee00117956e816c38eb",
+        "sha256": "e16651013c2cb2f23fcfc6a9caa7a554e8ee85bba4478ed12b434a47b729dfff",
+        "shape": [
+          27483,
+          306
+        ]
+      },
+      "witness/witness_r5.npz": {
+        "bytes": 93455370,
+        "fields_sha256": "0040d4ffcb734b57407ef243705843ea744e100ca26bc2d2f0fb4e583c23baca",
+        "names_sha256": "db233c8c9db5f79ac81c205fea34468b5ce3eb349abd77d00be4dbc0014b0f53",
+        "sha256": "a74e735e691dcbac1b9be6d734f334d4e99a37c997a5a9597bcdf1b7a5a72465",
+        "shape": [
+          27483,
+          848
+        ]
+      }
+    },
+    "reference": {
+      "budget_witness/changes.tsv": {
+        "bytes": 683152,
+        "sha256": "0ba05cc11bfa8b11832b50f9b38e0886a3b5f328e0e1638df8ec59054c046382"
+      },
+      "budget_witness/points.tsv": {
+        "bytes": 9519,
+        "sha256": "f4644d6d422eabafdd59ee13993998990e284fa746e4440dd78897143df180a5"
+      },
+      "contrasts/paired.tsv": {
+        "bytes": 55576,
+        "sha256": "68a092efa50171158914cf7b72ae481d31f5d012fa58d489dd620addd0f2ca81"
+      },
+      "ledger/rules.tsv": {
+        "bytes": 219462,
+        "sha256": "27ff36476dfcc98749442a761d8340d65e0cf61796eba2d8ceea77a4885882b3"
+      },
+      "work/classification.tsv": {
+        "bytes": 2538,
+        "sha256": "757f39caab8af32206a2ab313117eeb0553a16367fb579c0a9e9cbde4eab3a66"
+      },
+      "work/equal.tsv": {
+        "bytes": 1463,
+        "sha256": "d04e31447055f3e3f0fe776d26acd21edcf844c60e7fe7d5032c3379f679bee1"
+      },
+      "work/paired.tsv": {
+        "bytes": 55240,
+        "sha256": "f5f93e7082a02aa580fec7193e39b46c885538c11f9095106b16b719f8de1d4a"
+      }
+    }
+  },
+  "original_fits": {
+    "aligned_14711": {
+      "model_sha256": "a4a55d786400d0a80333f08fecbf6f541d037e5886976685c69ec028d470ca3d",
+      "raw180_sha256": "e221b5d19862eefaaa78b91a49d3f1de49c220d317f07af1b3d4328c60ddb810",
+      "width": 461
+    },
+    "aligned_19819": {
+      "model_sha256": "51d40fc98e50de8f9073324a29f0fa73ff56bfa937729163840a70f829497ba2",
+      "raw180_sha256": "156a27dfa18afff9b5eaeeda7974fde91abd155964e70565b88597066a358d6e",
+      "width": 461
+    },
+    "aligned_79031": {
+      "model_sha256": "2e7e7cfa5a0d0fe5070fbe9c1c8064399e6c1630bc544fd939e5cb8105ff01de",
+      "raw180_sha256": "d503db1ad04ee79503092114471f155fc13a5c349e433785c78f8868f5d50854",
+      "width": 461
+    },
+    "chemical_14711": {
+      "model_sha256": "3eb405df6065eca14e00bef5383a30fc3188d62f2ea0142f0ff4c92e00ecd0a0",
+      "raw180_sha256": "b6eca909b26fa44a2f1291e5be6e465fe430fcf47067577a73c8bb20340dc4db",
+      "width": 74
+    },
+    "chemical_19819": {
+      "model_sha256": "a2708381aa7265bc253f4bf373a757afc34b9a686aae94fac9473130c0e6dffc",
+      "raw180_sha256": "584c2e6aab0264e61418ee7ca05280cc3695e729f505cc190de06c82de82c917",
+      "width": 74
+    },
+    "chemical_79031": {
+      "model_sha256": "a872cee7357f7364b00374f46943c8c26725ba34c2ee74ab775524b87a8b78cc",
+      "raw180_sha256": "8d7ef5f97955c857e8b6d5c5e10acb19a51ac008b06eaac49fc006d3eab1cc80",
+      "width": 74
+    },
+    "direct_14711": {
+      "model_sha256": "1198c00ef1ee41792470d19d8a212d53bdbccd1ccf44c67bc380e31cb428e0fd",
+      "raw180_sha256": "7feb2877c0c73ae814806c9759a85557ed3781874614c70696da7b0eabfcac27",
+      "width": 86
+    },
+    "direct_19819": {
+      "model_sha256": "93574dfc2de3fe7f79f679e9c968c498426eb57e37e08b1c9c19b25e0b08675f",
+      "raw180_sha256": "fcb71db539072dd0b230ef50c36c0b1d3fdb692cc3c71c0f6e0fee21207bf30b",
+      "width": 86
+    },
+    "direct_79031": {
+      "model_sha256": "ce2576b315cd4197b51fe7e31e84e0621f48b2c452c0909ed85b680ebd549f92",
+      "raw180_sha256": "4f4446d9d42d94365e57c34db7d01bdc1825787e364cb18f710e2c5c16b27ef8",
+      "width": 86
+    },
+    "distinct_14711": {
+      "model_sha256": "e130e2b255c039ce25d8d6ca839c044037dacbf47d929bebde2ee76376acdf23",
+      "raw180_sha256": "0f778f69cea7c261422aa74b261d49254391648ce83c8d404c44b7e312b426f0",
+      "width": 449
+    },
+    "distinct_19819": {
+      "model_sha256": "aa834eab4714d3a23c961a127a389115c82e2e4231609e0e67ade09d92a7cc90",
+      "raw180_sha256": "e3b79d4c4f45b238577ce7651a05c1eb77063d4402161a9b09dcb0673450a061",
+      "width": 449
+    },
+    "distinct_79031": {
+      "model_sha256": "35f4ff408b46db23209c9d1554908f15d5c3f0df4adf1da951123bef24166567",
+      "raw180_sha256": "c6063fac74440f99f6c6219fb7c85b01d41b4a876be386270e886fbf544a0ae8",
+      "width": 449
+    },
+    "evidence_14711": {
+      "model_sha256": "e550316e3db5f3be32e0f143e0049c13b84d9c6d4f2fc7fb45c75712361fdfa1",
+      "raw180_sha256": "00fea697b56c83827749e66701ae1f8f4fdde65191483788103ebb247db3cd9d",
+      "width": 507
+    },
+    "evidence_19819": {
+      "model_sha256": "a6a7a0d31c96411d31e9ccc85f9edc927e45247b35cfe85cec00905dbbca251b",
+      "raw180_sha256": "ff01158e95fcac3ed2fced989a89b813b63994f373b02ff8ef7d02b2f623f6ea",
+      "width": 507
+    },
+    "evidence_79031": {
+      "model_sha256": "239a40d3e8f5d9ba3c88c9ded7394fc1fda4a729c3b5a1c5ee31bc5b9e485d01",
+      "raw180_sha256": "8642d78c8719a74b6f9e14e4ea48d540f3f8b31de4c25957b65444b680d0af24",
+      "width": 507
+    },
+    "ranking_14711": {
+      "model_sha256": "d1e1a6db944af6958d3c1a4f98da14ab866536d4c26d71df962d8ef8cb9839dc",
+      "raw180_sha256": "3b0c6fdc59813d3a2a6d6020ef6f4f3d833fd0ede4b0958edabad0d6f9be6fbc",
+      "width": 685
+    },
+    "ranking_19819": {
+      "model_sha256": "49bb8be57063f3f0e356ed7d6852d0c9aba1951a042a545ce008c62fcecb1a8a",
+      "raw180_sha256": "62d9a638ce8e2a8bf248cf3f6a35131db43e06edfd4dc5ad0aad9fb01174ff00",
+      "width": 685
+    },
+    "ranking_79031": {
+      "model_sha256": "a93d2d205a4a3630a472293a2443287b110e42e32f397be2c0c079eee4e1cd9e",
+      "raw180_sha256": "a6d6237447a3402e70d76a611e074397c96e0a730b53dc8763de8b7d656953ed",
+      "width": 685
+    },
+    "rotated_14711": {
+      "model_sha256": "584188ae1edb0e4a01b9a5c4300b68c1ba1efbf5503719cc54503351e667f7c1",
+      "raw180_sha256": "085046715ae9ed7343023cf8bc010437fd79e94b8d9889e8d4b282491627eb33",
+      "width": 461
+    },
+    "rotated_19819": {
+      "model_sha256": "3a9d69e55b00ded1bf67abe98de783aec8b06437746d963e520661a959ecdbc4",
+      "raw180_sha256": "c06f231e495856f9328a2db17f064d1d897047ea69019bebe43fa0e43a103482",
+      "width": 461
+    },
+    "rotated_79031": {
+      "model_sha256": "9431d9ba177b292d78214f480842c1abfbc36b1ae0bfe17b6b82f04d0106e11d",
+      "raw180_sha256": "ef8fc8130ac9a5e18a2a517c6fe5e88c77fdae9a8392be5e00a35f3fca1705c3",
+      "width": 461
+    },
+    "specific_14711": {
+      "model_sha256": "5dc3c8e050ae5daf87a2c89ef432aba0ab5845cc79e63795a77890c2cdffb31d",
+      "raw180_sha256": "a42d5b9c16ddfc9da853385882c44337578d2127bb8fa1fd96bb77c47c458f5f",
+      "width": 685
+    },
+    "specific_19819": {
+      "model_sha256": "70087becb887684222e60098ae12ea271611a5dc332a72be2e86d5825676536d",
+      "raw180_sha256": "7c9cc4d9b7a2c0d4ea9670f55979fbf927ab99b8ad5c1508377a951afb8efd0c",
+      "width": 685
+    },
+    "specific_79031": {
+      "model_sha256": "c31cbb42903862465558b9f2f36d487d83f18652f40c30365fb2f9f678dbab52",
+      "raw180_sha256": "f8d9dd68c2e3c4371f7be1a1bd15c67c4323ba8b15b1f3bd7a4b38ffe7c1e4f3",
+      "width": 685
+    }
+  },
+  "original_locks": {
+    "lock_A": {
+      "bytes": 18384,
+      "sha256": "93821ba494d22f648add2c114384218562db2c7a2122057dce75e15c2cf34f61"
+    },
+    "lock_I": {
+      "bytes": 25713,
+      "sha256": "d770f0c91d95181e95d23630a03897afef47782abe7fbeddcc9cb454bc03d800"
+    }
+  },
+  "original_source_sha256": {
+    "budget22.py": "e587fa0a4b987d4d6911d37070c555b435dc4c71a07aafbacb8a111a09f13674",
+    "channel22.py": "0b12a896bcce131a05c92a631329f720e5eb5188493590ba73e5aac06f4d6d12",
+    "choose22.py": "6c35d0a5c675cda094bdda8f8996710970050ee911d88ed0af966d141f7f73ef",
+    "common22.py": "bd32eadf33e3cf7f896be100a7c3de3746b582dde52a262f2bfdcc055907bf35",
+    "conditional22.py": "9ad4957ef603f0ca58ac588e711cd87d6ab1bebcf4e62ca3cba3de993ba2cade",
+    "contrasts22.py": "40b0d43dd2306029f15f5eec74784543031eff6b114fdd8fee89351bea9adad9",
+    "fit22.py": "c090ff12f313401d040460f12ff34be5a39d0334ad1f51f15b987b76ab6be803",
+    "fit_witness22.py": "fa464966a57a9cdb2ae6dc603a1d6631cfda82124e18de01692d98afed7e42a2",
+    "metrics22.py": "294295fad8a719a2cabc8f31384a3d2b85163f48c68f89e07f16d4a439e61b9b",
+    "project22.py": "b6adcafefffe5a48311056b32105e89d24f946c9a53baa12c7fd80b39866aada",
+    "select_witness22.py": "f0610c3f7f52c8fe838d6df150835ebd9f33300cb3457bb14de96a1b55f7548a",
+    "witness22.py": "98aebaedf1e2b8a0db5342a4c13355043b935520808e351c000c7382a7cc088a",
+    "work22.py": "a8eeb41762e915c51cdb0dca3e870c409ac33935b8e5480e434c2ab6db9ec52d"
+  },
+  "required": {
+    "core": {
+      "grams/protein/bert.npy": {
+        "bytes": 19027172,
+        "sha256": "81e8435f5cb733f960451e349a74462060984345d7cc05c6402f9020f543a6d4"
+      },
+      "grams/protein/c0.npy": {
+        "bytes": 81360528,
+        "sha256": "915854a8b63aa0d7b15924483e2fa38d7d11b593b1c95b9c7cb01a3f3ed74a56"
+      },
+      "grams/protein/c1.npy": {
+        "bytes": 81360528,
+        "sha256": "f3f2dd9b473bd060e7d895a3352a672cae10391370a23a0e69dbe0f82739dc7a"
+      },
+      "grams/protein/c2.npy": {
+        "bytes": 81360528,
+        "sha256": "0ea9b68a4d77e42f801754c3ccf69c69bcf808d8166337f27be757cc3417fd4a"
+      },
+      "grams/protein/c3.npy": {
+        "bytes": 81360528,
+        "sha256": "602a3aa7417fe2f5ccf8f0dfa33fbd69153b685e4186c7b84e42607bcd7ea4e9"
+      },
+      "grams/protein/c4.npy": {
+        "bytes": 81360528,
+        "sha256": "cf78cdb0fab530985dca1b632592d9ac1768a1bdb11799bbcf8cd7f54357049a"
+      },
+      "grams/protein/domain.npy": {
+        "bytes": 19027172,
+        "sha256": "e2edc5ff502593e5f39cf7f26158f9da278cbaa2d5c2c27db9fb5afb92f88b96"
+      },
+      "grams/protein/lang.npy": {
+        "bytes": 19027172,
+        "sha256": "5533bad4759b478ce28595f14c473f375f75ac7b3d6d15a246057327b7907913"
+      },
+      "grams/protein/local.npy": {
+        "bytes": 19027172,
+        "sha256": "cd4bbb608334a7ffe476cf9f158e92a99982f1f5afb51fed1170f9a52d4130e4"
+      },
+      "grams/protein/seq.npy": {
+        "bytes": 19027172,
+        "sha256": "6562e02535abfe0ac8688e4bac5fe4d93d0a57347ad5c031e5946318a4079518"
+      },
+      "grams/protein/sw.npy": {
+        "bytes": 19027172,
+        "sha256": "1216aa8246b6887e85d5b043e5d23f043dea6c635a084203f7bafa8d6467208d"
+      },
+      "grams/protein/tetra.npy": {
+        "bytes": 19027172,
+        "sha256": "5bfe98a93eea7565d7c20f9a95f3edd2e8b594f5aedb60af96d93b32822fe7f7"
+      },
+      "head/protein/final.npz": {
+        "bytes": 1627772,
+        "sha256": "da35a842c33fb5b018c0e16c5ff13e920f6866c8c44a64746c982a7c2acf6b73"
+      },
+      "komet/protein_frozen.npz": {
+        "bytes": 98784,
+        "sha256": "b77e0536ddb27c9ff2731fb54e89feff495eb322017ff731e1d9d84eb47358a6"
+      },
+      "komet/protein_inputs.npz": {
+        "bytes": 595220,
+        "sha256": "ef2e6c736225c2b9cd1bb31aada817ca48dd69cf84c87dfe0b6dec08fb9752a8"
+      },
+      "protein.npz": {
+        "bytes": 109316679,
+        "sha256": "893e4af0048a69c0ab224d7ac7db8f241340626a6bcda7d0ccb83dce00bc76f1"
+      }
+    },
+    "history": {
+      "drug_edges_411341/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "3b7e75dbc713e5000a36b57888075c1bd1cbef3708dd3e1c40206c713f8ae518"
+      },
+      "drug_edges_520577/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "f3632733f915ca15301ee810bd3eb4354751e021ba2535b6d3f7e958e779e351"
+      },
+      "drug_edges_770473/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "65c96985cc123c4c0072620ff1807f41e1caaccb1dec8e9d94d94cd891240bdb"
+      },
+      "drug_edges_868663/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "21c372e95d7f4542829ca48d5153c9cbe30d9b5d2d3f67635bd0612f82a019fb"
+      },
+      "drug_edges_954851/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "cb209dee150bb56eaff9b4e09e3a14bd96cd1e5c673e668740cba598409c1584"
+      },
+      "relation_411341/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "e15e65d36b28d0858e6892b1c5a479c7ec0c40899b9cb6f194601a8280724c85"
+      },
+      "relation_520577/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "4eb1913d238d14fbaf7b7f8e825180d070cf597ba31c7f5dfadd2c72c3eb6dca"
+      },
+      "relation_770473/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "e491d9ebfc33fb32957234b319a8e869666556d7169f4f80790e578dad1fe19f"
+      },
+      "relation_868663/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "d34bdeb0a0013f10c9f0828861498562a2113f107a9f87846c5b22ea7ec004be"
+      },
+      "relation_954851/forecast.npy": {
+        "bytes": 32560,
+        "sha256": "29419c093585fbf92d517e640fdbe42a01a4b519d4b1d556a4a7646a74782f54"
+      }
+    },
+    "review": {
+      "test.csv": {
+        "sha256": "595de5f51b82dc61e6627fdb6206043a246bad1b5b2c4ddf5771224e464d43c3"
+      }
+    }
+  },
+  "scope": "F5 held-protein public development split only. No observations, model files or row identifiers included.",
+  "score_array_sha256": {
+    "AIGIS": "9cc769792db357f90dd3c79e314fc249a16f6cd87e35d7456f2f2d06e6daebbd",
+    "Komet": "3004e20b90a117515002af64843f7a1c2bb907aacc45eef06b249646a18f7fd9",
+    "ordinary__ligand_aligned_k180": "f63d304db7e6d2b98cf8ac1e389aa43b2313f3733d96438fe469d353b8ce8f81",
+    "ordinary__ligand_chemical_k180": "432c7a2f5d932f3b6e52b310531515edacb927bf0985c121a50abfe7c1afc90c",
+    "ordinary__ligand_direct_k180": "976dce2a8aac0d545bcaa068c40fb01f2da3b2c14285e1a9e2be0340b2a7ba44",
+    "ordinary__ligand_distinct_k180": "5942a7cabf81e5d686319d78c90e6dfe6263f6bc5c5c90ec860d5853829fec85",
+    "ordinary__ligand_rotated_k180": "f65d2468a9336c2bef229d8014a8a40d5a8bf11d983c9bc45dcc2325fe4923e2",
+    "ordinary__support_log_180": "9262b2188fc310b372ca52d2307f52ad96d27ebfd686ef9581f20f5610737f95",
+    "with_drug_edges": "915a1fefdb30794e5db11d6ed28c3e2759a8af875be2faa1d860ebc5c0522aba",
+    "with_relation": "03b197a88c99708af75d442fc9304687e6a19356e80f7f7606ae3d49268edb29"
+  }
+}
