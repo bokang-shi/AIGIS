@@ -855,3 +855,6 @@
 !/km_graph/additive/biosnap/support.tsv
 !/km_graph/additive/biosnap/whole.tsv
 !/km_graph/additive/biosnap/whole_contrasts.tsv
+!/discovery/forward/exchange.tsv
+!/discovery/forward/paired.tsv
+!/discovery/forward/ranks.tsv
