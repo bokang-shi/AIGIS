@@ -82,3 +82,7 @@ Against original chemistry, the functional log-odds comparison gained .048360 [.
 ## Blocked protein reassignments
 
 The [520-fit follow-up](blocks/README.md) kept assay support and family composition intact. Functional assignment gained .010944 MAP@10 in Independent Prediction and .017566 in Joint Prediction over the within-family, within-support control. All 32 refits per contrast fell below aligned MAP. The trade-off in measured weak pairs at ten persisted.
+
+## Direct competition for admission
+
+In the [240 additional refits](competition/README.md), five biological views gained .026396 Joint MAP over chemistry and .024203 over equal-capacity reassignment. The gain survived all five library layouts. With functional and annotation views and protein-informed contacts, assigning extra cost to measured weak rivals recovered 36 more active pairs while avoiding 240 weak returns relative to equal-cost competition.

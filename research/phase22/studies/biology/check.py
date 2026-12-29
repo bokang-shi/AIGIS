@@ -36,7 +36,7 @@ def verify():
             assert size == b["rows"]
             tables += 1
             count += size
-    for path in ("recipes.json", "signed.json", "blocks.json"):
+    for path in ("recipes.json", "signed.json", "blocks.json", "competition.json"):
         p = HERE / path
         if not p.is_file():
             continue
@@ -103,6 +103,27 @@ def verify():
         if key == "ap":
             assert int(item["n"]) == 14631 and int(item["as_good"]) == 0
             assert float(item["minimum_omission"]) > 0
+    comp = {(x["layout"], x["method"]): x for x in rows("competition", "summary")}
+    assert len(comp) == 5 * 408
+    for item in rows("competition", "contrasts"):
+        a = comp[item["layout"], item["method"]]
+        b = comp[item["layout"], item["reference"]]
+        key = item["metric"]
+        diff = float(a[key]) - float(b[key])
+        if key in ("ap", "recall", "pref"):
+            close(diff, item["mean"])
+        else:
+            close(diff, item["net"])
+    for key in ["ind", "chem"]:
+        for ref in ["direct", "matched"]:
+            scores = [item for item in rows("competition", "roles")
+                      if item["layout"] == "official" and item["metric"] == "ap" and
+                      item["method"] == f"multiview__{key}__contest__contest" and
+                      item["reference"] == f"{ref}__{key}__contest__contest"]
+            assert len(scores) == 4 and sum(int(x["n"]) for x in scores) == 14631
+            close(sum(float(x["net"]) for x in scores) / 14631,
+                  float(comp["official", scores[0]["method"]]["ap"]) -
+                  float(comp["official", scores[0]["reference"]]["ap"]))
     print(f"Verified {tables} tables, {count:,} rows, {len(parts)} component sums and {len(sums)} pair partitions.")
 
 

@@ -28,4 +28,6 @@ Use the recorded Python 3.11 worker with NumPy, SciPy, LightGBM and threadpoolct
 4. For peer exchange use bEdgesA and bCurrentA. An obsolete 96-owner split was one query short in role 3. The first joint run stopped on the membership check. Corrected exchange uses the current jCrossB owner and library assignments. bJoinB may reuse a prior packet only when the contact hashes and **all** arrays agree. With no previous packets, the same entry point executes each layout from scratch. bJReadB checks the full 18,323-member roster, each role and the repeated Independent orders before grading.
 5. Run bS00 through bS08 plus bS27, bS28, bS36, bS37, bS39 and bS49 for the added objectives. The four issue jobs, two selection jobs and the two admission jobs are listed separately. bSlicesA consumes already sealed orders. bSignJA supplies bSignRA with all response-aware peer policies.
 
+6. Follow [competition.json](competition.json) in the order bViewsA, bCompA, bPostA and bCReadA. The [all-target protocol](TOURNAMENT.md) describes 240 fits, inverse-weighted competing negatives and joint mixing. The exact first and second loss derivatives can be checked with contest_loss22.py.
+
 The public release always exposes the validated inference paths. These development interventions require their own data and never enable a new installed model.
