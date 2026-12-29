@@ -261,6 +261,23 @@ One Linux node ran two simultaneous 12-thread workers on AMD EPYC 7742 processor
 
 Each pair agreed bit for bit on all 448,529,600 donor scores, all registered output fields and 59 ordered tens per row. An earlier run on another host agreed exactly on role zero. For role one both methods reproduced the same small discrepancy against that earlier run. Three alternative ordering policies each swapped two positions in one row. Neither the target set nor the leader changed. These measurements support a speedup on the tested host. They provide no new estimate of predictive accuracy or guarantee on other machines.
 
+## Check for historical overlap before encoding
+
+The full-availability H receiver refuses an entire molecular batch if any radius-two Morgan fingerprint is byte-identical to a donor fingerprint in its 21,856-record witness history. This test concerns one representation. Distinct molecules can share a fingerprint. It runs before ordering, so an affected batch may have no per-query alerts or final predictions.
+
+With an authorised local copy of the private H history, [run the optional preflight](../scripts/historical_alias_guard.py) on the complete request before allocating a GPU.
+
+```bash
+history="$WORK/resources/phase15_promotion_2026-12-20/witness/full/history.npz"
+python scripts/historical_alias_guard.py request.json --history "$history" || exit $?
+```
+
+The helper authenticates the history, reads only its fingerprint array and checks the ordered canonical inputs under RDKit 2024.03.4. It prints a JSON record with request digests and any one-based overlap positions. Keep this record private. Exit code 3 means refuse the request. Exit code 2 signals an invalid input or installation. Exit code 0 clears this exact check only. The request still has to pass H and any additional specialist checks.
+
+The preflight accepts up to 5,120 rows within 1 MiB for a separate multi-block operator. A direct H call remains limited to 160 rows. Preserve the original request on refusal. Changing a Joint library changes the experiment. Do not bypass the receiver or reuse the generated prefix for changed inputs.
+
+The preflight reproduced all 13 donor matches in a 28-row private control, for which the scheduled H receiver stopped before ranking. In a separate 28-row transport test with replacement inputs, no historical fingerprint matched. These checks do not assess prediction accuracy.
+
 ## Keep atom traversal reproducible
 
 Pass the same standardised single parent through the [canonical input function](../research/phase20/molecules.py) before creating a private prefix. Preserve stereochemistry, charge and isotopes. Reparse that canonical isomeric SMILES before computing the five fingerprints, and record the RDKit version with the resulting bytes. When resuming a historical calculation, keep the old spelling, order and bytes in a distinct archive. A change of atom traversal can change the fifth view even if the InChIKey and canonical SMILES stay identical.
