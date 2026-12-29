@@ -6,6 +6,8 @@ This tool returns **ordered accessions only** on the original 2,117-protein axis
 
 ## Choosing a comparison
 
+For a single larger historical Joint Prediction, see the [whole-library operator](historical-library.md). A specialist batch here makes a separate decision for each request in the plan.
+
 | Upstream model | Input limit per request | What runs |
 |---|---:|---|
 | `kernel` | 512 | Guarded established predictor and, for Joint Prediction, the calibrated peer relay |

@@ -1,0 +1,1054 @@
+{
+  "concurrent_workers": 4,
+  "exact": "Canonical isomeric parent, raw and neutral identity keys, all five packed fingerprints, plus the signed-neighbour mask for that specific operation. Any conflict in an eligible fingerprint class disables its grouping. Permissions and voter ownership use the original full request.",
+  "files": {
+    "replay75.py": "f62f38ec34ce8d83f6669d89953abca13b178575eec899406b069f70af63a49c",
+    "test_research_acceleration.py": "9bdf00fa930939c8b59f983fb43ff8e4addfde01bb2c8e5c9276c4fa469141da",
+    "test_research_repeats.py": "ac5dd81c399af82fb23f7d57b1892ab1bc9e241fae73cea1aa802101b0f7c9ce"
+  },
+  "fixture_sha256": "7135992fd4ff3ee672add48e22fcd01d6941c434e49ad91f40509723f5199a69",
+  "issued": 1960,
+  "legacy_requests": 40,
+  "mode": "Opt-in repeated molecular calculations on the accelerated established CPU worker.",
+  "modules": {
+    "aigis/release/acceleration.py": "12a0599d14a007523bc03fa901fcab0d364167ba07f657e62132fede525cad66",
+    "aigis/release/cli.py": "7af99ae1b6ab6ca40577663a55515bda5a6e1f497a5674a3eab59fb51540636d",
+    "aigis/release/contracts.py": "d4e0b642eb191885aa426d7f3371a8a0f61406e6ddaa4035c7629eb80930fad1",
+    "aigis/release/established.py": "edcdef131598e3e371bb35fb18e1b4d39e7b6e7f510a25f8c3a58d2c418c8a58",
+    "aigis/release/installation.py": "c5273c9485eb3a8611898309d504ff35eaf653438e3779a3eab68d0f679563f2",
+    "aigis/release/repetitions.py": "29611ec4b0dd8bf23ad6ba17c67ef545bcc3d89efe923c26abf20a82a4998538",
+    "aigis/release/session.py": "94750c3bf00c8e3187254f2c0a21ad97c47d147dcb69b20749eb93dd744c375b",
+    "aigis/release/staging.py": "2ad78c4a9ea5121aa954a2e74061a74e6315f34c5b75dc647898ec985291700f"
+  },
+  "paired": 51,
+  "paired_with_earlier_forecast": 39,
+  "prototype_sha256": "6c63154259c1146c22ced2f00f2a93145cd16688ae67994c7d04154e303bc8d1",
+  "recovery": "The original paired HTTP stress sequence exceeded eight retained jobs after its seven initial references had succeeded in a different session. The 13 paired HTTP cases were rerun as two clean sessions of eight and five per option. Each full session verified rejection of its ninth job. CLI and initial archived checks use the first report.",
+  "release_sha256": "f9f33a0d31dcc91c1d474af857d01cbb67d54337acb7f03192e8d261bce8bb8a",
+  "report_sha256": "1a43e5b6a55b004d9f12869a093b1721bdf16fdea514a5c909c91e9c146eddd3",
+  "rows": 2212,
+  "schema": "aigis-repeat-replay-v1",
+  "scope": "Within each authenticated HTTP or CLI pair, all four emitted result files were byte-identical. Every output folder was verified against its own submitted request. No measurements of predictive efficacy.",
+  "threads": 5,
+  "timing": "Four simultaneous processes at five CPU threads each. Each pair uses separate resident sessions. Times for first calls include startup. Observations include parsing and delivery. The web client includes status polling. No peak memory reading from the web worker.",
+  "tracks": {
+    "agreement": {
+      "archived": {
+        "model": "agreement",
+        "requests": 7
+      },
+      "cases": {
+        "after": {
+          "accelerated_seconds": 51.764,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "b446241903d8941060baa2908c3d2bbb8c5c41013875658738a07b49238ff7d6",
+            "predictions.json": "8e8660aa8131be39603023dec16038eace653fe6ea486ca66ab39daf3dde7061",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "c54f8a1cba9a67225ac6694e8c114b50ff76370a88d2f98ab84a1f0518af94ec"
+          },
+          "direct": "5d333536b2bf3d40cceb12305d272a06a3a0b0c4d936b2413b245ac05c0b1e18",
+          "distinct": 3,
+          "observed_ratio": 0.9998,
+          "position": 9,
+          "prior": true,
+          "reuse_seconds": 51.775,
+          "submitted": 4,
+          "voters": 3
+        },
+        "keys": {
+          "accelerated_seconds": 4.827,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "33eaa51e2d2d70966befd90dbc919a01356e5000f97b7aa89e31af86cedda432",
+            "predictions.json": "fc4405f239f80ace75eac1a7e76faed8643c7383a66c515e2357e4d4e18087e3",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "ac06816193dc281a4a471a282fe6c73e2503a3493fdb5a2c82ab7b9ca7219f2a"
+          },
+          "direct": "7c91943a6edcf76671a23fe93a2b874afa94d57bec8b33e7b74b225066a41e68",
+          "distinct": 10,
+          "observed_ratio": 1.2301,
+          "position": 11,
+          "prior": false,
+          "reuse_seconds": 3.924,
+          "submitted": 17,
+          "voters": 6
+        },
+        "keys_repeat": {
+          "accelerated_seconds": 4.828,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "33eaa51e2d2d70966befd90dbc919a01356e5000f97b7aa89e31af86cedda432",
+            "predictions.json": "fc4405f239f80ace75eac1a7e76faed8643c7383a66c515e2357e4d4e18087e3",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "ac06816193dc281a4a471a282fe6c73e2503a3493fdb5a2c82ab7b9ca7219f2a"
+          },
+          "direct": "7c91943a6edcf76671a23fe93a2b874afa94d57bec8b33e7b74b225066a41e68",
+          "distinct": 10,
+          "observed_ratio": 1.2307,
+          "position": 12,
+          "prior": false,
+          "reuse_seconds": 3.923,
+          "submitted": 17,
+          "voters": 6
+        },
+        "last": {
+          "accelerated_seconds": 1.512,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "b446241903d8941060baa2908c3d2bbb8c5c41013875658738a07b49238ff7d6",
+            "predictions.json": "8e8660aa8131be39603023dec16038eace653fe6ea486ca66ab39daf3dde7061",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "c54f8a1cba9a67225ac6694e8c114b50ff76370a88d2f98ab84a1f0518af94ec"
+          },
+          "direct": "5d333536b2bf3d40cceb12305d272a06a3a0b0c4d936b2413b245ac05c0b1e18",
+          "distinct": 3,
+          "observed_ratio": 1.0007,
+          "position": 13,
+          "prior": true,
+          "reuse_seconds": 1.511,
+          "submitted": 4,
+          "voters": 3
+        },
+        "mixed": {
+          "accelerated_seconds": 41.545,
+          "accepted": 149,
+          "digests": {
+            "complete.json": "f6c011c3d26326e46993e80b26836c35197100ebc231ac4b44cca404322613ff",
+            "predictions.json": "f9f040cc53f585a26d69b2ae21f31bd1ea591bcecbb42fd92e77c88f18b80a49",
+            "status.tsv": "e74b696b5d65cea7c8e44c3bf850de4d140648a688fa5363c90eaab0a273a79a",
+            "targets.tsv": "085503ca00d52975b5dce3358ee4e8a3d0bdc423e88bdf1a0964d426c46eb29f"
+          },
+          "direct": "4112a5cf294fe97e33db443c479aec5cc42a2320e3e0d3e7879f3dcf4abee36c",
+          "distinct": 13,
+          "observed_ratio": 4.7092,
+          "position": 8,
+          "prior": true,
+          "reuse_seconds": 8.822,
+          "submitted": 169,
+          "voters": 12
+        },
+        "reverse": {
+          "accelerated_seconds": 3.918,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "61950d941bb8a5dd2c66b68c7bf2524b10668c547aab349ecb9f33bd8e9cc261",
+            "predictions.json": "5e854db8e7cfcf438c909622ce5b2202cd24cf204463357a3f9e4984fee62518",
+            "status.tsv": "4d3939686cf206e5c0150567ed14a03de0b8eb3f9b564970fbba706c3a202854",
+            "targets.tsv": "dd9cd4671f9672bfdd563c06be0e0284a98a1ec77f5173233c67b9617794fac4"
+          },
+          "direct": "fd19edaebe5e02a9a1f98437be0d92fe9b08639120f5f4299c66a8d614df2735",
+          "distinct": 7,
+          "observed_ratio": 1.6224,
+          "position": 7,
+          "prior": true,
+          "reuse_seconds": 2.415,
+          "submitted": 20,
+          "voters": null
+        },
+        "selective": {
+          "accelerated_seconds": 47.326,
+          "accepted": 161,
+          "digests": {
+            "complete.json": "b206ac64b697d5adc986f0e1f8796f734932d1aaed05e38f01c7b6f4e1f2c6a4",
+            "predictions.json": "14bdb9dd291e61667cf27f09625f65b1d91b056c8c9c2ab6cbae08fc6e7dd77b",
+            "status.tsv": "6ad8a823ed7d2edbb67801f8ee59b1ff3ebf9c5a48feaaa853003ee94600b209",
+            "targets.tsv": "b6d7b791e53769487eb64671f3e7d4049fe0919f5c858720eac7df28e7e3a6aa"
+          },
+          "direct": "028b10d8c723eba159da21736c541b8fc6de83c73d88c0251af0d150b40850a9",
+          "distinct": 6,
+          "observed_ratio": 5.7729,
+          "position": 6,
+          "prior": true,
+          "reuse_seconds": 8.198,
+          "submitted": 161,
+          "voters": 6
+        },
+        "small": {
+          "accelerated_seconds": 4.824,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "36a358189658de470fd4df6f9bb6ef86134137a2e9149a79dcf60b826a8b796b",
+            "predictions.json": "f418fc9d89cb1de64a5094708951594b0e61a7f807410b6aea4f40da8f67d82d",
+            "status.tsv": "13b5f031cf447d5c5c068690cb4fc3b2531f02f51d5d6682f7da3435db78b869",
+            "targets.tsv": "0f95b98dc1452fb18c7e94d276d4beb21770d4ac960a3d1b36463e3a213e6b8b"
+          },
+          "direct": "ad482edd0a2538950eaedd9354655ef1c08b38cc05dd8df4c65e829e27ee281e",
+          "distinct": 7,
+          "observed_ratio": 1.7742,
+          "position": 5,
+          "prior": true,
+          "reuse_seconds": 2.719,
+          "submitted": 20,
+          "voters": 6
+        },
+        "solo": {
+          "accelerated_seconds": 0.908,
+          "accepted": 1,
+          "digests": {
+            "complete.json": "1f75db918b56f0f17e239dea9e53897c99b73361c98d1e09de9fbfefbc31a855",
+            "predictions.json": "99d4e0bc5e2ac733878fe50bc60e62ad6617e1a34103b01a25114f5c5761d089",
+            "status.tsv": "5022c4d440f4b3178bba3f6b8ba84c9f03c3f7f2574e797de42a92345d428adc",
+            "targets.tsv": "a1ec5ac45bf0f50be7b33c295736867dfae0774a2f4b52e323f2209968c7ce5b"
+          },
+          "direct": "0bcc6c1e813690ec67640fc55af23bb97ee3317831334bf831448f041ad4f2e7",
+          "distinct": 1,
+          "observed_ratio": 1.0,
+          "position": 2,
+          "prior": true,
+          "reuse_seconds": 0.908,
+          "submitted": 1,
+          "voters": null
+        },
+        "unique": {
+          "accelerated_seconds": 2.413,
+          "accepted": 6,
+          "digests": {
+            "complete.json": "3b56957b7faab4bbdd2652ec64ad43156ba12cc20d8d184bedc3a9b072f8e25d",
+            "predictions.json": "480e50860ba8015f013ba1a45b8ef733367f284722fb0a0532ff080215f57c2e",
+            "status.tsv": "aa789f8a4b2569c16600e84bbc75fbd97fe8b4171a74c61c310fc7f89bac37ab",
+            "targets.tsv": "47ccdf807972b48db0657ca7a11340bfedfa6d6b4c6765a8902272b2b1cf5e70"
+          },
+          "direct": "3898b2b141f4d3a14cbaf9c6492b61658e1daddbbaeee544f46150539717e929",
+          "distinct": 6,
+          "observed_ratio": 0.9992,
+          "position": 3,
+          "prior": true,
+          "reuse_seconds": 2.415,
+          "submitted": 6,
+          "voters": 6
+        },
+        "veto": {
+          "accelerated_seconds": 0.306,
+          "accepted": 0,
+          "digests": {
+            "complete.json": "7a35b499dc963e0aff707bf6c6450a43030171501573b6e8f8a307322bf31e65",
+            "predictions.json": "e8782c533f233e04edf185553694b2ae0b5631d3dc09a94fc55c5ab4bc39e488",
+            "status.tsv": "593d8a1fb2c980f36a1eae640dec2a779aa192bf0e96d817924157c615b62a60",
+            "targets.tsv": "ea1cb8be2c4f8890bd083c483342e5be346ac2779bbe159a66cc7908b73a2abe"
+          },
+          "direct": "ac66f3db85122c1f545d29ddd4955fae6cc0b9ae950bd010a3d7f3d8770b1c70",
+          "distinct": 1,
+          "observed_ratio": 1.0,
+          "position": 4,
+          "prior": true,
+          "reuse_seconds": 0.306,
+          "submitted": 24,
+          "voters": null
+        },
+        "warm": {
+          "accelerated_seconds": 51.776,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "b446241903d8941060baa2908c3d2bbb8c5c41013875658738a07b49238ff7d6",
+            "predictions.json": "8e8660aa8131be39603023dec16038eace653fe6ea486ca66ab39daf3dde7061",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "c54f8a1cba9a67225ac6694e8c114b50ff76370a88d2f98ab84a1f0518af94ec"
+          },
+          "direct": "5d333536b2bf3d40cceb12305d272a06a3a0b0c4d936b2413b245ac05c0b1e18",
+          "distinct": 3,
+          "observed_ratio": 0.9998,
+          "position": 1,
+          "prior": true,
+          "reuse_seconds": 51.788,
+          "submitted": 4,
+          "voters": 3
+        },
+        "wide": {
+          "accelerated_seconds": 5.431,
+          "accepted": 16,
+          "digests": {
+            "complete.json": "abce2b40c529b2d12cec87792419b6e9ed73298a1323a4acc1e5b8e017808d5b",
+            "predictions.json": "557cbf01fde65e57c4e1ab494416473c021b89fb803ef931940171f269295596",
+            "status.tsv": "c0348a3d707b02b3bd65d800d56463bedc4efa454ba6d8edbfe109a5d490e6e0",
+            "targets.tsv": "7f61a02270bf4046af1ec51c3050b15c179e670ab7cb5ab568175fc5d25c927e"
+          },
+          "direct": "ec3f4c64393e8fd7835845d91aaca6d95943f7eadcf2c421b1bf996a2e7943ad",
+          "distinct": 16,
+          "observed_ratio": 1.0004,
+          "position": 10,
+          "prior": false,
+          "reuse_seconds": 5.429,
+          "submitted": 16,
+          "voters": 13
+        }
+      },
+      "client": "authenticated loopback",
+      "cost": {},
+      "first": "concurrent",
+      "profile": "agreement"
+    },
+    "average": {
+      "archived": {
+        "model": "average",
+        "requests": 6
+      },
+      "cases": {
+        "after": {
+          "accelerated_seconds": 1.758,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "c57310b98d40033a1b03f35602f03ba03d355d8c7cf42cf69011fdfc0fd53b76",
+            "predictions.json": "37d0c7d6026bef1f058eb3113700ebb7a8063c996fa9a457fa1f05b695a4dc2f",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "d6ec617c13ec4c5a1826ef6af5dc3facf0bbe567020c6cdcc56e39b7bed273c0"
+          },
+          "direct": "047dbe4ea6674efcb823c65c4058cc21b1877ef4708c89a24fdb95a635010d42",
+          "distinct": 3,
+          "observed_ratio": 1.1712,
+          "position": 9,
+          "prior": true,
+          "reuse_seconds": 1.501,
+          "submitted": 4,
+          "voters": 3
+        },
+        "independent": {
+          "accelerated_seconds": 6.401,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "138e8f289ece8076efa8d9985965d1f4efac12760496a4d83aed976b5c65345e",
+            "predictions.json": "2ea29bd2bb7e4dd4d2e3a9fcd828468c9e423309f81d6f0971c86eb03249199f",
+            "status.tsv": "13b5f031cf447d5c5c068690cb4fc3b2531f02f51d5d6682f7da3435db78b869",
+            "targets.tsv": "c6abf662dd5eb8d1404c762d979aa8c105e0b2918788fba618570bcfe6bd300d"
+          },
+          "direct": "61ac6c00a809a2de485c342e2589da4742ef7d8e6df4ac0a3b09baea63927bb6",
+          "distinct": 7,
+          "observed_ratio": 2.48,
+          "position": 7,
+          "prior": true,
+          "reuse_seconds": 2.581,
+          "submitted": 20,
+          "voters": null
+        },
+        "keys": {
+          "accelerated_seconds": 4.832,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "40a3d80571b15f8a0185301efe1efaa2da70bf8b5e476a1a981c105e2802499d",
+            "predictions.json": "754328a2e00193c3b575afb35058ced8e2fc608c451b3f2f5faab044d8ce82a7",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "eeda93fd5da47c72408b8fe68cd970681cad7b6b13256e77a3c45255a44953e3"
+          },
+          "direct": "f864816531595785bae826ca83d87e8ed2c580cfb393b832133771660d20e3d5",
+          "distinct": 10,
+          "observed_ratio": 1.2726,
+          "position": 11,
+          "prior": false,
+          "reuse_seconds": 3.797,
+          "submitted": 17,
+          "voters": 6
+        },
+        "keys_repeat": {
+          "accelerated_seconds": 4.98,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "40a3d80571b15f8a0185301efe1efaa2da70bf8b5e476a1a981c105e2802499d",
+            "predictions.json": "754328a2e00193c3b575afb35058ced8e2fc608c451b3f2f5faab044d8ce82a7",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "eeda93fd5da47c72408b8fe68cd970681cad7b6b13256e77a3c45255a44953e3"
+          },
+          "direct": "f864816531595785bae826ca83d87e8ed2c580cfb393b832133771660d20e3d5",
+          "distinct": 10,
+          "observed_ratio": 1.2656,
+          "position": 12,
+          "prior": false,
+          "reuse_seconds": 3.935,
+          "submitted": 17,
+          "voters": 6
+        },
+        "last": {
+          "accelerated_seconds": 1.93,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "c57310b98d40033a1b03f35602f03ba03d355d8c7cf42cf69011fdfc0fd53b76",
+            "predictions.json": "37d0c7d6026bef1f058eb3113700ebb7a8063c996fa9a457fa1f05b695a4dc2f",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "d6ec617c13ec4c5a1826ef6af5dc3facf0bbe567020c6cdcc56e39b7bed273c0"
+          },
+          "direct": "047dbe4ea6674efcb823c65c4058cc21b1877ef4708c89a24fdb95a635010d42",
+          "distinct": 3,
+          "observed_ratio": 1.2444,
+          "position": 13,
+          "prior": true,
+          "reuse_seconds": 1.551,
+          "submitted": 4,
+          "voters": 3
+        },
+        "mixed": {
+          "accelerated_seconds": 68.325,
+          "accepted": 149,
+          "digests": {
+            "complete.json": "43370c83412ebe7a84a359e481b7bf896c658baa6dc1e93b6c94ef32b7da9b35",
+            "predictions.json": "3ffa74323d6b72eeacc869fdf060416e0210ece4d31250e1d30bef66b9fb5f67",
+            "status.tsv": "e74b696b5d65cea7c8e44c3bf850de4d140648a688fa5363c90eaab0a273a79a",
+            "targets.tsv": "d92f919c2bf31c465dab13bd77336944e63695f67debe7e7d79a2679407826e5"
+          },
+          "direct": "80564cbd873a84cbadc31a3f579b58933577c7ee1a79dad08b0eb2cc2a9e4dcb",
+          "distinct": 13,
+          "observed_ratio": 5.8482,
+          "position": 6,
+          "prior": true,
+          "reuse_seconds": 11.683,
+          "submitted": 169,
+          "voters": 12
+        },
+        "selective": {
+          "accelerated_seconds": 18.114,
+          "accepted": 49,
+          "digests": {
+            "complete.json": "381db8fba380ce58e6df0c3906af61f328e1c082d7cb493beb5250422268f3bd",
+            "predictions.json": "7090a8ac39e57fe84e4e198006e54f03365c868ce466082ac0d6bd9ba777041a",
+            "status.tsv": "dfb9558c40c2689b2149ea983bb09ff6bc470ac193e71a715e99c51b61af46f5",
+            "targets.tsv": "edb6a847b2653de62f007ebb1f36ec2ffa22f47113bcaa1060d15416d4f88859"
+          },
+          "direct": "8a3ec47df449463e80e8b3f29c339495b42e6c0f4d1a153383e8e6f1c8ec4cf7",
+          "distinct": 6,
+          "observed_ratio": 4.1187,
+          "position": 8,
+          "prior": true,
+          "reuse_seconds": 4.398,
+          "submitted": 49,
+          "voters": 6
+        },
+        "small": {
+          "accelerated_seconds": 6.757,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "012d815b3ddf871fe514f717de15d2c932565e249a399aee330bb35af1271111",
+            "predictions.json": "2fe36e770f814ff622e8d24aea624b6c44d345e4e4fe095fa2411bafe8743239",
+            "status.tsv": "13b5f031cf447d5c5c068690cb4fc3b2531f02f51d5d6682f7da3435db78b869",
+            "targets.tsv": "cdbd98006e0632b183e4a7f1359a4b617007755af9682bc9aa2ddd0f59b6111b"
+          },
+          "direct": "5849bde2581ad983fad36d226e963fb94c6a40fb0973688702664360eda6f680",
+          "distinct": 7,
+          "observed_ratio": 2.1988,
+          "position": 5,
+          "prior": true,
+          "reuse_seconds": 3.073,
+          "submitted": 20,
+          "voters": 6
+        },
+        "solo": {
+          "accelerated_seconds": 1.251,
+          "accepted": 1,
+          "digests": {
+            "complete.json": "138be411832c80809fdbcec93dca093c8d8eb7e2cd5410bb44cb12eaddbc159f",
+            "predictions.json": "084f3af672574ab1596748eb7d887cb91f5d92fc60e38e036d93b4f670591ffb",
+            "status.tsv": "5022c4d440f4b3178bba3f6b8ba84c9f03c3f7f2574e797de42a92345d428adc",
+            "targets.tsv": "782bfaac19d1062c147b59832614f4f4ec7658dfc7f31e17d4ec07eaab1fb790"
+          },
+          "direct": "565d10bef9644e5e9b0b8dc502dd118b890a72f8e65f2ebefaf57f2da4165376",
+          "distinct": 1,
+          "observed_ratio": 0.6733,
+          "position": 2,
+          "prior": true,
+          "reuse_seconds": 1.858,
+          "submitted": 1,
+          "voters": null
+        },
+        "unique": {
+          "accelerated_seconds": 2.826,
+          "accepted": 6,
+          "digests": {
+            "complete.json": "94b0f3647fba8940c19bfb21c451d0cb6b871f8bb8ed6363c67eb5752279b23f",
+            "predictions.json": "f1bd2d6d3c30e17e64620b92ba923a652fbeca69818a7bddef0c9a492c2ab586",
+            "status.tsv": "aa789f8a4b2569c16600e84bbc75fbd97fe8b4171a74c61c310fc7f89bac37ab",
+            "targets.tsv": "3b61b4a57b41cb07482106d61ac4772c9d600e5fb7c715f461ec83cd09fee65d"
+          },
+          "direct": "f5fe7466087c72894f253409f80f5b14de208ddade64e5fd4624f8df7f445908",
+          "distinct": 6,
+          "observed_ratio": 1.3846,
+          "position": 3,
+          "prior": true,
+          "reuse_seconds": 2.041,
+          "submitted": 6,
+          "voters": 6
+        },
+        "veto": {
+          "accelerated_seconds": 0.041,
+          "accepted": 0,
+          "digests": {
+            "complete.json": "f117060ea2ee4fb9f2cba1b89c03c190f8a0dbd48db353695fa755a59c0007d4",
+            "predictions.json": "f6b5a5d609f636423a5612f59d2a2b9b474d155ec1ad9cf7feb1fa1898dd5394",
+            "status.tsv": "593d8a1fb2c980f36a1eae640dec2a779aa192bf0e96d817924157c615b62a60",
+            "targets.tsv": "ea1cb8be2c4f8890bd083c483342e5be346ac2779bbe159a66cc7908b73a2abe"
+          },
+          "direct": "13688d1e25ac14fafcad78aa6e9fbbf8d1d15c817bbfe65c82f0d6c815c6c6d7",
+          "distinct": 1,
+          "observed_ratio": 1.025,
+          "position": 4,
+          "prior": true,
+          "reuse_seconds": 0.04,
+          "submitted": 24,
+          "voters": null
+        },
+        "warm": {
+          "accelerated_seconds": 58.612,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "c57310b98d40033a1b03f35602f03ba03d355d8c7cf42cf69011fdfc0fd53b76",
+            "predictions.json": "37d0c7d6026bef1f058eb3113700ebb7a8063c996fa9a457fa1f05b695a4dc2f",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "d6ec617c13ec4c5a1826ef6af5dc3facf0bbe567020c6cdcc56e39b7bed273c0"
+          },
+          "direct": "047dbe4ea6674efcb823c65c4058cc21b1877ef4708c89a24fdb95a635010d42",
+          "distinct": 3,
+          "observed_ratio": 1.3608,
+          "position": 1,
+          "prior": true,
+          "reuse_seconds": 43.072,
+          "submitted": 4,
+          "voters": 3
+        },
+        "wide": {
+          "accelerated_seconds": 5.085,
+          "accepted": 16,
+          "digests": {
+            "complete.json": "aa0e5c70ab07e272dc6ed858cf277a5b503152ec54007cdbb19104b3caf4f268",
+            "predictions.json": "2674b33703163973ec5b8ab4b758e5767a4ee1d3e9575200bc9176d9cae62d49",
+            "status.tsv": "c0348a3d707b02b3bd65d800d56463bedc4efa454ba6d8edbfe109a5d490e6e0",
+            "targets.tsv": "1a98c73ca56addb5c0081924abe1888743195b25137b5b52a4974c35d22c93a1"
+          },
+          "direct": "322ead99da4118597ea6f8815b71b2a1f0640acfe0ab1d19683f629373a1c7d0",
+          "distinct": 16,
+          "observed_ratio": 0.9403,
+          "position": 10,
+          "prior": false,
+          "reuse_seconds": 5.408,
+          "submitted": 16,
+          "voters": 13
+        }
+      },
+      "client": "installed CLI",
+      "cost": {
+        "grouped": {
+          "cpu_seconds": 173.176,
+          "max_process_kib": 5069440,
+          "seconds": 85.525
+        },
+        "reference": {
+          "cpu_seconds": 478.564,
+          "max_process_kib": 5033704,
+          "seconds": 181.785
+        }
+      },
+      "first": "reuse",
+      "profile": "average"
+    },
+    "batch": {
+      "archived": {
+        "model": "kernel",
+        "requests": 14
+      },
+      "cases": {
+        "after": {
+          "accelerated_seconds": 1.37,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.642,
+          "position": 8,
+          "prior": true,
+          "reuse_seconds": 2.134,
+          "submitted": 4,
+          "voters": 3
+        },
+        "independent": {
+          "accelerated_seconds": 46.29,
+          "accepted": 161,
+          "digests": {
+            "complete.json": "4e830d60092dcc2736297e9213212f5604ffc8c73db6514e32343f85ab15d73f",
+            "predictions.json": "ad21b8d8954018ed34b619fc61f1fcc0d402fc6083c7d7e132e71338e5a9d79f",
+            "status.tsv": "6ad8a823ed7d2edbb67801f8ee59b1ff3ebf9c5a48feaaa853003ee94600b209",
+            "targets.tsv": "30ec6c284f50471677b6c6de294bd3c5994469a8953437ef14e7877382988da5"
+          },
+          "direct": "a8d33448dc4b188a71efaa38e3a43b9bc0e0cefafbd76a1c7f2f84e07748be67",
+          "distinct": 6,
+          "observed_ratio": 7.7343,
+          "position": 7,
+          "prior": true,
+          "reuse_seconds": 5.985,
+          "submitted": 161,
+          "voters": null
+        },
+        "keys": {
+          "accelerated_seconds": 4.857,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "fb5e0449b92133d9935efc47d9914ee564feb1f7015106dfc28396766a112911",
+            "predictions.json": "efe720b5bf1bd6f74f16305e373fc8c2ded66d84142dc9eb1382374ed796ab7b",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "d1bae394493e3b0366d886c5ec38504a1f69934daab05c7c3dec3d9ec811b20d"
+          },
+          "direct": "f6d522c43eef3e040991bb73513f0684885624e6f72491be3db4e90efb7d3da4",
+          "distinct": 10,
+          "observed_ratio": 0.9591,
+          "position": 10,
+          "prior": false,
+          "reuse_seconds": 5.064,
+          "submitted": 17,
+          "voters": 6
+        },
+        "keys_repeat": {
+          "accelerated_seconds": 4.801,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "fb5e0449b92133d9935efc47d9914ee564feb1f7015106dfc28396766a112911",
+            "predictions.json": "efe720b5bf1bd6f74f16305e373fc8c2ded66d84142dc9eb1382374ed796ab7b",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "d1bae394493e3b0366d886c5ec38504a1f69934daab05c7c3dec3d9ec811b20d"
+          },
+          "direct": "f6d522c43eef3e040991bb73513f0684885624e6f72491be3db4e90efb7d3da4",
+          "distinct": 10,
+          "observed_ratio": 0.9353,
+          "position": 11,
+          "prior": false,
+          "reuse_seconds": 5.133,
+          "submitted": 17,
+          "voters": 6
+        },
+        "last": {
+          "accelerated_seconds": 1.477,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.7437,
+          "position": 12,
+          "prior": true,
+          "reuse_seconds": 1.986,
+          "submitted": 4,
+          "voters": 3
+        },
+        "selective": {
+          "accelerated_seconds": 55.306,
+          "accepted": 161,
+          "digests": {
+            "complete.json": "c25c1c75b6600bef646225766b20cc9a34a20079db469c15314e33a6e263b492",
+            "predictions.json": "80aa002ebb33e26508081e9c4c9ad80be956232ed9808bec3220c0c14e22d856",
+            "status.tsv": "6ad8a823ed7d2edbb67801f8ee59b1ff3ebf9c5a48feaaa853003ee94600b209",
+            "targets.tsv": "4c8d162fedc4d7a62b2d66d58ace40ae25832751ba95d130b1eb43b081c3d567"
+          },
+          "direct": "f0a2f1fe15e9c8a0b3444b822476f963278c26052fe8bb2f0fce390a962ce25b",
+          "distinct": 6,
+          "observed_ratio": 6.3106,
+          "position": 6,
+          "prior": true,
+          "reuse_seconds": 8.764,
+          "submitted": 161,
+          "voters": 6
+        },
+        "small": {
+          "accelerated_seconds": 5.983,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "654c7882cf8e65526a0ea8525f46fd13ca9c0a916f1b2b96e1069fca5cf43ed4",
+            "predictions.json": "5be76be1aaac7b790669244124e40c8f75e1760fda62ece2ce771796e2f46444",
+            "status.tsv": "13b5f031cf447d5c5c068690cb4fc3b2531f02f51d5d6682f7da3435db78b869",
+            "targets.tsv": "9048bf87160bf4b35b5992fe7b4ea4304083c30df9bcab8f8fbdf7b9ec5cca0f"
+          },
+          "direct": "8312cafd9170539e849f50c8f1c9dfe10065a61e63346b4ad3840856e0fa623a",
+          "distinct": 7,
+          "observed_ratio": 1.7665,
+          "position": 5,
+          "prior": true,
+          "reuse_seconds": 3.387,
+          "submitted": 20,
+          "voters": 6
+        },
+        "solo": {
+          "accelerated_seconds": 1.396,
+          "accepted": 1,
+          "digests": {
+            "complete.json": "57e4c9d9f1715237598582bab3c7a6830251409288a5e3bf5c05700ac002cf37",
+            "predictions.json": "9d96c17ab24bfdc2f7c35099cf6fa1f19f409c61600d06bc678e20810b9fd99e",
+            "status.tsv": "5022c4d440f4b3178bba3f6b8ba84c9f03c3f7f2574e797de42a92345d428adc",
+            "targets.tsv": "0985d2c145d301a5fdc1ea17904dd336c7b65a3ecf54e264f1a3e3243daeacf2"
+          },
+          "direct": "cc4a67362689f6d7c6afdd2d2c8ddba169a8667b0442d4be52d481138245687b",
+          "distinct": 1,
+          "observed_ratio": 1.8272,
+          "position": 2,
+          "prior": true,
+          "reuse_seconds": 0.764,
+          "submitted": 1,
+          "voters": null
+        },
+        "unique": {
+          "accelerated_seconds": 3.227,
+          "accepted": 6,
+          "digests": {
+            "complete.json": "c5ddc3eeccc7c214901bd5ccb4d3cb1389352c047a2bbc9a2f20c83e19c04680",
+            "predictions.json": "a2157e75b6968f2447d8cc40993c89422834c32bc32a7bdac534b4dd479263ad",
+            "status.tsv": "aa789f8a4b2569c16600e84bbc75fbd97fe8b4171a74c61c310fc7f89bac37ab",
+            "targets.tsv": "e2053b784f5a39e2436cba7a059207bdaf0d0503a861e831fe409448fdc2142e"
+          },
+          "direct": "62aaaaa44099aa520279b3123da88fa4f8a0a0956e80abbeebb9a223c08db4d8",
+          "distinct": 6,
+          "observed_ratio": 1.1504,
+          "position": 3,
+          "prior": true,
+          "reuse_seconds": 2.805,
+          "submitted": 6,
+          "voters": 6
+        },
+        "veto": {
+          "accelerated_seconds": 0.045,
+          "accepted": 0,
+          "digests": {
+            "complete.json": "bbfaabbee375c90a8937f66da069512e55228cb8af30a082c99b374d03198bc2",
+            "predictions.json": "cbb28ee31bbdabb478cb86ea4bf5595c56a70a94f4b5b4184af2f21ca3a1700e",
+            "status.tsv": "593d8a1fb2c980f36a1eae640dec2a779aa192bf0e96d817924157c615b62a60",
+            "targets.tsv": "ea1cb8be2c4f8890bd083c483342e5be346ac2779bbe159a66cc7908b73a2abe"
+          },
+          "direct": "5f0e9c2dcda2c88915b429f6b00d79e026987947890ffc10a1c48d9790279d7e",
+          "distinct": 1,
+          "observed_ratio": 0.9574,
+          "position": 4,
+          "prior": true,
+          "reuse_seconds": 0.047,
+          "submitted": 24,
+          "voters": null
+        },
+        "warm": {
+          "accelerated_seconds": 28.312,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.6176,
+          "position": 1,
+          "prior": true,
+          "reuse_seconds": 45.841,
+          "submitted": 4,
+          "voters": 3
+        },
+        "wide": {
+          "accelerated_seconds": 5.25,
+          "accepted": 16,
+          "digests": {
+            "complete.json": "cbf640e66f019b5a24aa0f02bb7ede1e4d08aa693e6f0fa77c4c24d5655bb49a",
+            "predictions.json": "c4a384ae34a72f0663a6559ba76c9e5b697a4070cf767f6b90fa86a369f10155",
+            "status.tsv": "c0348a3d707b02b3bd65d800d56463bedc4efa454ba6d8edbfe109a5d490e6e0",
+            "targets.tsv": "9324422280b5978e3d0a5f09e469be9ad0ca38c2911247ab5b39cafcb2654bd3"
+          },
+          "direct": "87706651da10a90e3306b2606571e60771c2f0e722ef9e06c540e6978e4670f8",
+          "distinct": 16,
+          "observed_ratio": 0.7,
+          "position": 9,
+          "prior": false,
+          "reuse_seconds": 7.5,
+          "submitted": 16,
+          "voters": 13
+        }
+      },
+      "client": "installed CLI",
+      "cost": {
+        "grouped": {
+          "cpu_seconds": 187.689,
+          "max_process_kib": 4693940,
+          "seconds": 90.22
+        },
+        "reference": {
+          "cpu_seconds": 531.9,
+          "max_process_kib": 4737780,
+          "seconds": 159.148
+        }
+      },
+      "first": "original",
+      "profile": "kernel"
+    },
+    "edge": {
+      "archived": {
+        "model": "agreement",
+        "requests": 13
+      },
+      "cases": {
+        "after": {
+          "accelerated_seconds": 1.401,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.7844,
+          "position": 9,
+          "prior": true,
+          "reuse_seconds": 1.786,
+          "submitted": 4,
+          "voters": 3
+        },
+        "boundary": {
+          "accelerated_seconds": 137.998,
+          "accepted": 488,
+          "digests": {
+            "complete.json": "b846119b19cedcac8b2996314f2ff375d53e9dc90a2254ca1a02460fef05f9a2",
+            "predictions.json": "40356df4f5288f231b4a741079bd20ccfad6e03c7e0d0e357598449135152701",
+            "status.tsv": "77b6ff49d5f4de4f0f07aa4d537e299a905192d30f7575b869d4d07a2ece06ce",
+            "targets.tsv": "487683d154e52e969fd5140d7acc73eab91f828a7d98a504e03b8ae668578c3b"
+          },
+          "direct": "15b69275cb90425628ec440e8bd4394baeceaeefefaa4314b35afc0ac564dae2",
+          "distinct": 7,
+          "observed_ratio": 8.8228,
+          "position": 8,
+          "prior": true,
+          "reuse_seconds": 15.641,
+          "submitted": 512,
+          "voters": 6
+        },
+        "keys": {
+          "accelerated_seconds": 4.309,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "fb5e0449b92133d9935efc47d9914ee564feb1f7015106dfc28396766a112911",
+            "predictions.json": "efe720b5bf1bd6f74f16305e373fc8c2ded66d84142dc9eb1382374ed796ab7b",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "d1bae394493e3b0366d886c5ec38504a1f69934daab05c7c3dec3d9ec811b20d"
+          },
+          "direct": "f6d522c43eef3e040991bb73513f0684885624e6f72491be3db4e90efb7d3da4",
+          "distinct": 10,
+          "observed_ratio": 1.05,
+          "position": 11,
+          "prior": false,
+          "reuse_seconds": 4.104,
+          "submitted": 17,
+          "voters": 6
+        },
+        "keys_repeat": {
+          "accelerated_seconds": 4.321,
+          "accepted": 15,
+          "digests": {
+            "complete.json": "fb5e0449b92133d9935efc47d9914ee564feb1f7015106dfc28396766a112911",
+            "predictions.json": "efe720b5bf1bd6f74f16305e373fc8c2ded66d84142dc9eb1382374ed796ab7b",
+            "status.tsv": "0e2e838de5b56417b2688d6f978cd50eb01a2bfcd8e0e55ce0300c6089595a48",
+            "targets.tsv": "d1bae394493e3b0366d886c5ec38504a1f69934daab05c7c3dec3d9ec811b20d"
+          },
+          "direct": "f6d522c43eef3e040991bb73513f0684885624e6f72491be3db4e90efb7d3da4",
+          "distinct": 10,
+          "observed_ratio": 1.0347,
+          "position": 12,
+          "prior": false,
+          "reuse_seconds": 4.176,
+          "submitted": 17,
+          "voters": 6
+        },
+        "last": {
+          "accelerated_seconds": 1.329,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.7517,
+          "position": 13,
+          "prior": true,
+          "reuse_seconds": 1.768,
+          "submitted": 4,
+          "voters": 3
+        },
+        "mixed": {
+          "accelerated_seconds": 49.87,
+          "accepted": 149,
+          "digests": {
+            "complete.json": "8759423b5f6bb1ad832dfabd84009a2a84c1fa4f1c9da35ddfc740ea5d349ec1",
+            "predictions.json": "01841c3e3b3d55e523fb1281d7e22887e2c6236f7656b9829ddedd5a5a4bbe42",
+            "status.tsv": "e74b696b5d65cea7c8e44c3bf850de4d140648a688fa5363c90eaab0a273a79a",
+            "targets.tsv": "ef3e037228d63a8da878c0a21f88c76b49fbc06aac232a0cc29e533649612e5d"
+          },
+          "direct": "67da599ed37054db69364ecf0487fb39e08d2387e02aafab87365d7754b800cf",
+          "distinct": 13,
+          "observed_ratio": 4.882,
+          "position": 6,
+          "prior": true,
+          "reuse_seconds": 10.215,
+          "submitted": 169,
+          "voters": 12
+        },
+        "reverse": {
+          "accelerated_seconds": 43.563,
+          "accepted": 149,
+          "digests": {
+            "complete.json": "d4ff9a31d6c97ccf87cc1f6d955833739034446ccf9a181fe7a3eb04761c905f",
+            "predictions.json": "1a9b7b26510ff4f7ac298732c1d295baf7e5dbb4623709cef6b008d6673b6ee5",
+            "status.tsv": "9f246831626003b8846e80f5f2565c5eeba7656887c4bce154ef68d5ce2b156d",
+            "targets.tsv": "f8df0e4e5f388f1fe4ea32561be1bb3d3f81a8ff9a13c01c1bd192ffc4e4b3d9"
+          },
+          "direct": "e8b260140984da536bec62c75218a0ff9709117aeceda4b4e77caba887a11ff7",
+          "distinct": 13,
+          "observed_ratio": 4.355,
+          "position": 7,
+          "prior": true,
+          "reuse_seconds": 10.003,
+          "submitted": 169,
+          "voters": 12
+        },
+        "small": {
+          "accelerated_seconds": 4.483,
+          "accepted": 14,
+          "digests": {
+            "complete.json": "654c7882cf8e65526a0ea8525f46fd13ca9c0a916f1b2b96e1069fca5cf43ed4",
+            "predictions.json": "5be76be1aaac7b790669244124e40c8f75e1760fda62ece2ce771796e2f46444",
+            "status.tsv": "13b5f031cf447d5c5c068690cb4fc3b2531f02f51d5d6682f7da3435db78b869",
+            "targets.tsv": "9048bf87160bf4b35b5992fe7b4ea4304083c30df9bcab8f8fbdf7b9ec5cca0f"
+          },
+          "direct": "8312cafd9170539e849f50c8f1c9dfe10065a61e63346b4ad3840856e0fa623a",
+          "distinct": 7,
+          "observed_ratio": 1.5233,
+          "position": 5,
+          "prior": true,
+          "reuse_seconds": 2.943,
+          "submitted": 20,
+          "voters": 6
+        },
+        "solo": {
+          "accelerated_seconds": 0.6,
+          "accepted": 1,
+          "digests": {
+            "complete.json": "57e4c9d9f1715237598582bab3c7a6830251409288a5e3bf5c05700ac002cf37",
+            "predictions.json": "9d96c17ab24bfdc2f7c35099cf6fa1f19f409c61600d06bc678e20810b9fd99e",
+            "status.tsv": "5022c4d440f4b3178bba3f6b8ba84c9f03c3f7f2574e797de42a92345d428adc",
+            "targets.tsv": "0985d2c145d301a5fdc1ea17904dd336c7b65a3ecf54e264f1a3e3243daeacf2"
+          },
+          "direct": "cc4a67362689f6d7c6afdd2d2c8ddba169a8667b0442d4be52d481138245687b",
+          "distinct": 1,
+          "observed_ratio": 0.8547,
+          "position": 2,
+          "prior": true,
+          "reuse_seconds": 0.702,
+          "submitted": 1,
+          "voters": null
+        },
+        "unique": {
+          "accelerated_seconds": 2.111,
+          "accepted": 6,
+          "digests": {
+            "complete.json": "c5ddc3eeccc7c214901bd5ccb4d3cb1389352c047a2bbc9a2f20c83e19c04680",
+            "predictions.json": "a2157e75b6968f2447d8cc40993c89422834c32bc32a7bdac534b4dd479263ad",
+            "status.tsv": "aa789f8a4b2569c16600e84bbc75fbd97fe8b4171a74c61c310fc7f89bac37ab",
+            "targets.tsv": "e2053b784f5a39e2436cba7a059207bdaf0d0503a861e831fe409448fdc2142e"
+          },
+          "direct": "62aaaaa44099aa520279b3123da88fa4f8a0a0956e80abbeebb9a223c08db4d8",
+          "distinct": 6,
+          "observed_ratio": 0.7851,
+          "position": 3,
+          "prior": true,
+          "reuse_seconds": 2.689,
+          "submitted": 6,
+          "voters": 6
+        },
+        "veto": {
+          "accelerated_seconds": 0.042,
+          "accepted": 0,
+          "digests": {
+            "complete.json": "bbfaabbee375c90a8937f66da069512e55228cb8af30a082c99b374d03198bc2",
+            "predictions.json": "cbb28ee31bbdabb478cb86ea4bf5595c56a70a94f4b5b4184af2f21ca3a1700e",
+            "status.tsv": "593d8a1fb2c980f36a1eae640dec2a779aa192bf0e96d817924157c615b62a60",
+            "targets.tsv": "ea1cb8be2c4f8890bd083c483342e5be346ac2779bbe159a66cc7908b73a2abe"
+          },
+          "direct": "5f0e9c2dcda2c88915b429f6b00d79e026987947890ffc10a1c48d9790279d7e",
+          "distinct": 1,
+          "observed_ratio": 1.0,
+          "position": 4,
+          "prior": true,
+          "reuse_seconds": 0.042,
+          "submitted": 24,
+          "voters": null
+        },
+        "warm": {
+          "accelerated_seconds": 34.876,
+          "accepted": 4,
+          "digests": {
+            "complete.json": "cf4a38fcd4c4da1593e53c7dce15238b147394b692c02d2a8767d58333f25b3d",
+            "predictions.json": "e6a7b6807145ddb5e121e9f61a2f579296c0123f620402278e647d728d5afe8d",
+            "status.tsv": "eb9beaa445eb6dd2bf94de22cf580ea2eda55a60e5216cbbc206b46b0c46f909",
+            "targets.tsv": "27a879cf104aa1640b08b3dde858f04f5affd2c744440afc5df20bd1c180bcb3"
+          },
+          "direct": "c68125520f8c5fb8b45f0c2e75afc9c3195c3c5f740965133623d50210ea277f",
+          "distinct": 3,
+          "observed_ratio": 0.9514,
+          "position": 1,
+          "prior": true,
+          "reuse_seconds": 36.659,
+          "submitted": 4,
+          "voters": 3
+        },
+        "wide": {
+          "accelerated_seconds": 4.542,
+          "accepted": 16,
+          "digests": {
+            "complete.json": "cbf640e66f019b5a24aa0f02bb7ede1e4d08aa693e6f0fa77c4c24d5655bb49a",
+            "predictions.json": "c4a384ae34a72f0663a6559ba76c9e5b697a4070cf767f6b90fa86a369f10155",
+            "status.tsv": "c0348a3d707b02b3bd65d800d56463bedc4efa454ba6d8edbfe109a5d490e6e0",
+            "targets.tsv": "9324422280b5978e3d0a5f09e469be9ad0ca38c2911247ab5b39cafcb2654bd3"
+          },
+          "direct": "87706651da10a90e3306b2606571e60771c2f0e722ef9e06c540e6978e4670f8",
+          "distinct": 16,
+          "observed_ratio": 0.7232,
+          "position": 10,
+          "prior": false,
+          "reuse_seconds": 6.28,
+          "submitted": 16,
+          "voters": 13
+        }
+      },
+      "client": "installed CLI",
+      "cost": {
+        "grouped": {
+          "cpu_seconds": 215.961,
+          "max_process_kib": 4764652,
+          "seconds": 97.753
+        },
+        "reference": {
+          "cpu_seconds": 1023.561,
+          "max_process_kib": 4928328,
+          "seconds": 290.028
+        }
+      },
+      "first": "reuse",
+      "profile": "kernel"
+    }
+  },
+  "web_recovery": {
+    "capacity_rejections": 2,
+    "files": {
+      "test_research_acceleration.py": "9bdf00fa930939c8b59f983fb43ff8e4addfde01bb2c8e5c9276c4fa469141da",
+      "test_research_repeats.py": "ac5dd81c399af82fb23f7d57b1892ab1bc9e241fae73cea1aa802101b0f7c9ce",
+      "web75.py": "ddd63045a3d58c8e6cff76b305a8af1d519b23fa381df94e75e047e8404b2626"
+    },
+    "release": "850d547c69392aa519b258349720bad22c6fce5469e71bec31c7f6fe39a26e87",
+    "report": "0ee20af558f08d5be517c6d9e73681df6cc43f8fede6e4c6e07181d40fc7457f",
+    "sessions": [
+      8,
+      5
+    ],
+    "startup_cases": [
+      "warm",
+      "after"
+    ]
+  },
+  "wheel_sha256": "e883d4bcd7a7f98e67a8a65ecdc70634d9736e6f1a4e7cbf08a79c5538405215"
+}

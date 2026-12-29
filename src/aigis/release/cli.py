@@ -57,6 +57,9 @@ def parser():
     for command in (check, batch, serve):
         command.add_argument("--accelerated", action="store_true",
                              help="check or use the exact Linux AVX2 warm backend (+2.24 GiB of arrays)")
+    for command in (batch, serve):
+        command.add_argument("--reuse-repeats", action="store_true",
+                             help="reuse exact within-request molecular calculations with --accelerated")
     serve.add_argument("--port", type=int, default=8765)
     return cli
 
@@ -103,10 +106,12 @@ def execute(args):
         return predict(args.request, args.output, args.installation)
     if args.command == "batch":
         from .session import batch
-        return batch(args.requests, args.output, args.installation, accelerated=args.accelerated)
+        return batch(args.requests, args.output, args.installation, accelerated=args.accelerated,
+                     reuse_repeats=args.reuse_repeats)
     if args.command == "serve":
         from .staging import serve
-        serve(args.installation, args.port, warm=args.warm, accelerated=args.accelerated)
+        serve(args.installation, args.port, warm=args.warm, accelerated=args.accelerated,
+              reuse_repeats=args.reuse_repeats)
         return None
     raise ValueError("Unknown command.")
 

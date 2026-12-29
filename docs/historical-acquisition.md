@@ -80,6 +80,8 @@ A separate check kept the omitted-role histories, witness model and downstream l
 
 ## Operating boundary
 
+For a library longer than 160 rows, the separate [whole-library operator](historical-library.md) combines verified molecular blocks before running one Joint Prediction. The historical encoder limit remains 160 per invocation.
+
 The [launcher](../src/aigis/release/historical.py) accepts 1–160 standardised parents on the established axis, Balanced only, with `response` set to `false`. The normal admissibility checks for a Joint library still apply. H has its own historical identity policy. Read the per-query `identity_alert` values. Do not infer equivalence to the modern guarded kernel.
 
 1. The canonical E encoder uses the frozen molecular configuration with no omitted role. It evaluates each molecule independently at width one. It records source, input and payload digests in a private prefix directory.

@@ -113,6 +113,8 @@ Four parallel test processes completed 28 requests. All 21 cases with prior cold
 
 Boundary checks included 161 accepted alias rows representing six voters, preserving every Selective rank across internal tiles. A 512-row input with 506 withheld rows retained the six approved rankings. These tests do not measure 512 distinct eligible molecules. Keep the ordinary cold `predict` route for full-featured installations, including reviewed or response-enabled configurations. For recurring reviewed requests on a provisioned PBS worker, the separate [reviewed batch launcher](reviewed-batch.md) keeps that model loaded and supports optional response annotation. It does not change the installed commands.
 
+For exact repeats within an accelerated batch or warm server request, the operator may add `--reuse-repeats`. See [chemistry, limits and paired timings](repeat-acceleration.md).
+
 ## Install against existing private storage
 
 The preferred installation opens existing assets in place. No full model tree is copied. The following is for the operator inside an authorised batch allocation with the campaign environments configured. `FIT_PY` selects chemistry and `GPU_PY` selects the auxiliary environment, including when its work is CPU-only.
