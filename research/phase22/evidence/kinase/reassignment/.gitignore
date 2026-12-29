@@ -1,0 +1,5 @@
+# Only explicitly documented aggregates.
+!/controls.tsv
+!/paired.tsv
+!/scores.tsv
+!/strata.tsv

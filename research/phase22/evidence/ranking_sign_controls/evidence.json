@@ -1,0 +1,259 @@
+{
+ "development": true,
+ "entry": {
+  "contrast_aligned": {
+   "entry": "a9b7ae2e4e7b7f1e59625940598f44fd57deaba31b2c5700b267befa362da5bc",
+   "method": {
+    "assignment": "full",
+    "batch": 736,
+    "epochs": 15,
+    "lr": 0.00163,
+    "name": "contrast_aligned",
+    "net": {
+     "experts": 3,
+     "head": 64,
+     "structured": true
+    },
+    "policy": "all",
+    "power": 0.72,
+    "priority": 0,
+    "scope": "disjoint",
+    "seed": 151298,
+    "weights": [
+     0.34,
+     0.49,
+     0.6,
+     0.3,
+     0.31,
+     0.08,
+     0.25
+    ]
+   },
+   "reader": "2a56fa4753c57b210f7d6f0321e1333f462c685c2a039fc2fb511dc11de95941",
+   "record": "5e986b6ad3a4c16bddd75d897e24f0e5f6da6d4c9c99574f695402de89565ddf",
+   "weights": "ad2ca0ef5ff560bf904fc0d70303c24667060e215171e2815642ca279cd01783"
+  },
+  "contrast_omitted": {
+   "entry": "57a3e2b8ebfff91d92ad44d7c7c44b4ec4c7d64f73cb2dd7d0ad43c09725a7b9",
+   "method": {
+    "assignment": "off",
+    "batch": 736,
+    "epochs": 15,
+    "lr": 0.00163,
+    "name": "contrast_omitted",
+    "net": {
+     "experts": 3,
+     "head": 64,
+     "structured": false
+    },
+    "policy": "all",
+    "power": 0.72,
+    "priority": 0,
+    "scope": "disjoint",
+    "seed": 151298,
+    "weights": [
+     0.34,
+     0.49,
+     0.6,
+     0.3,
+     0.31,
+     0.08,
+     0.25
+    ]
+   },
+   "reader": "21d53f1051b8a2c1fcb7ff7b530743710fbe1ce8d6866bb4b4e9b58648f3f02d",
+   "record": "6c7ffd1e81b2e30cba8ccfdfe05076698b14b475274782d6e972c6f683fbeff9",
+   "weights": "504dfbe31b17d7835a32b0daa0d6fd0b74c49ed877963ecb539f8eba9353d315"
+  },
+  "contrast_permuted": {
+   "entry": "404fa524e5ff59154420990e1e264d18f33eba739091013fa9d0fb781a26cc3c",
+   "method": {
+    "assignment": "reassigned",
+    "batch": 736,
+    "epochs": 15,
+    "lr": 0.00163,
+    "name": "contrast_permuted",
+    "net": {
+     "experts": 3,
+     "head": 64,
+     "structured": true
+    },
+    "policy": "all",
+    "power": 0.72,
+    "priority": 0,
+    "scope": "disjoint",
+    "seed": 151298,
+    "weights": [
+     0.34,
+     0.49,
+     0.6,
+     0.3,
+     0.31,
+     0.08,
+     0.25
+    ]
+   },
+   "reader": "6dbaf1d109337171e8ae3a7bd406147264b4e8dca362a045a9a745411b6fe144",
+   "record": "62a91f889402a57d2c082fdb9b8230d210ab34de48112879e12d965214afe8ea",
+   "weights": "0915ad8a84ef9276708a92e875df57bf70cb38de9ad187de3513dcaf3aa3a44c"
+  }
+ },
+ "inputs": {
+  "retrospective/common/e19.json": "a55eea96c47e6256c2181bd6a6a3fa380c73a874c136978ca6ceb29152b23656",
+  "retrospective/conditional/e23.json": "588111df1f37b0a0743465a1b3409a141bdaa4313133380da63fd805486a3b39",
+  "retrospective/conditioned/common.json": "a1980a342414cb03ed38ba24c093b9fbc2d5041d97857bf76217874265d115de",
+  "retrospective/conditioned/complete.json": "99a60f80cb94e8688aa2ae5ca93984e493c89b478bae764bcb0efcdca69e35c2",
+  "retrospective/conditioned/complete/index.json": "da683357ac5c9069ba7efdbb2e56181db5c6cc362b040515974444c2909855bc",
+  "retrospective/conditioned/conditional.json": "9524f162f334c4684ee2c32340a1c46f4f22d269ac25ddf35e8b9087420e42d0",
+  "retrospective/conditioned/contrast_aligned.json": "ca3df19795437271450e3b6d20dfd6bf301d4367e92d46c186bc5599e778aac3",
+  "retrospective/conditioned/contrast_omitted.json": "268d7f3b697712f67bbeeceec0e20ae311cbebb1969a473335e23f6566491289",
+  "retrospective/conditioned/contrast_permuted.json": "74e6c28cd9c967e42029a41492a1fd2b7777f6cab296fa646898b9975e1d4e3a",
+  "retrospective/conditioned/forecast_lock.json": "c9b858df6b1a98f089b9db251f884f3036803347b5f3ea54c3537870ee72f71b",
+  "retrospective/conditioned/paired.json": "85549eeffd241a4f0cddc9d6bd9b691412f4b6d7dc98a03984660ca6cacf5561",
+  "retrospective/contrast_aligned/e15.json": "3ab9adf773c392d0dea26693f9fc741e1e63105e0a92335effb5af10e15c183a",
+  "retrospective/contrast_omitted/e15.json": "9c8a4720f283dcf5d2ce547cbcaeb6abcbf43eab8dc07819c56c519ca7fe9d61",
+  "retrospective/contrast_permuted/e15.json": "7f32dc93dee36b610e5b8e1fd2eb584e5d1ef77b1625f8734fab0eec98afae6a",
+  "retrospective/paired/e19.json": "fcf2672189c6a0e4f75a4f900f9697e3344266a3c36c9b114735a679ed905aef",
+  "retrospective/scores/common_19.json": "57a7ca0615d0032f7792d11f971d2d425410ffaca8032ce00826ed61e0f8b3e0",
+  "retrospective/scores/conditional_23.json": "056993dffe0449b93356779a50371417439d30090c764c7bfe7c41b897f28008",
+  "retrospective/scores/contrast_aligned_15.json": "6365d9225b7f730e30b2f9290b0e23a37c59ee848b5edbbb26b76037c23185b9",
+  "retrospective/scores/contrast_omitted_15.json": "2df324bb6b359ab7162a79c9c7d8e8e93e9939848561219fe51ae886689a0c8c",
+  "retrospective/scores/contrast_permuted_15.json": "96c925bbeb15d8cf98c219795f4f0b95c400a4021563a3a0513dd013d29e4cc1",
+  "retrospective/scores/paired_19.json": "3a30b4171ab055432e326d041005f91291122f0b108dee3ecb02571ccce6a10a",
+  "retrospective/selectivity/assessment/fixed_final.json": "827d9a00b399c638f2f630afe8bba5ccc1fe2d2d4d005eadbe3126634076bd07",
+  "retrospective/selectivity/assessment/orientation_contrast.json": "ed68076afe32ebac36c5a3700c1ea87232071f03c037896d8f2a79f7cbcb6709",
+  "retrospective/selectivity/common.json": "3efd05bbbdd5ec69beb447d3cd5732378c035ef3a1be4fd46568461214d540b3",
+  "retrospective/selectivity/conditional.json": "841d03929240e174ecb07cf2fed52a684a0738d3ac8c4474c6310bbfa4227953",
+  "retrospective/selectivity/contrast_aligned.json": "5e986b6ad3a4c16bddd75d897e24f0e5f6da6d4c9c99574f695402de89565ddf",
+  "retrospective/selectivity/contrast_aligned_entry.json": "a9b7ae2e4e7b7f1e59625940598f44fd57deaba31b2c5700b267befa362da5bc",
+  "retrospective/selectivity/contrast_aligned_reader.json": "2a56fa4753c57b210f7d6f0321e1333f462c685c2a039fc2fb511dc11de95941",
+  "retrospective/selectivity/contrast_omitted.json": "6c7ffd1e81b2e30cba8ccfdfe05076698b14b475274782d6e972c6f683fbeff9",
+  "retrospective/selectivity/contrast_omitted_entry.json": "57a3e2b8ebfff91d92ad44d7c7c44b4ec4c7d64f73cb2dd7d0ad43c09725a7b9",
+  "retrospective/selectivity/contrast_omitted_reader.json": "21d53f1051b8a2c1fcb7ff7b530743710fbe1ce8d6866bb4b4e9b58648f3f02d",
+  "retrospective/selectivity/contrast_permuted.json": "62a91f889402a57d2c082fdb9b8230d210ab34de48112879e12d965214afe8ea",
+  "retrospective/selectivity/contrast_permuted_entry.json": "404fa524e5ff59154420990e1e264d18f33eba739091013fa9d0fb781a26cc3c",
+  "retrospective/selectivity/contrast_permuted_reader.json": "6dbaf1d109337171e8ae3a7bd406147264b4e8dca362a045a9a745411b6fe144",
+  "retrospective/selectivity/paired.json": "23a8ea2c96ecc917ffd1fa0acdc489bc208c6459fd1858e07e104ce4b40f3779"
+ },
+ "lock": {
+  "anticipated_history": {
+   "molecules": 934782,
+   "records": 1913005,
+   "ungraded": 59523
+  },
+  "architectures": [
+   "contrast_aligned",
+   "contrast_permuted",
+   "contrast_omitted"
+  ],
+  "code": "1fc7a9089fc7bcc7f73345250d924005576017ba22fa93cd8ed898867f9f1abe",
+  "cohort": {
+   "carrier": "d303099cf8bd10b7f17cad2c4336629574b62ab5723b293dfb5a9ec32fd2bda9",
+   "eligible": 2117,
+   "ignored": 15874,
+   "inference": "142cbd0667063f3e6e0846d6f4e3d62b15a8805cfd478a29db7cfd0af9d75641",
+   "later": "68c28d3e774189114bcfb035dc360b59498064456e43e29169179b58ee643b73",
+   "master": "836f047c7e3cf0d5dbbe71568733d9bc41b43995e60e1b57c8c04c7ebf92ae3f",
+   "mixed": 6119,
+   "opposed": 10753,
+   "query_count": 18323
+  },
+  "comparators": [
+   "aligned vs. permuted",
+   "aligned vs. static omitted",
+   "aligned vs. common sign plus 0.5 dose"
+  ],
+  "created_utc": "2026-12-29T16:15:15.238659+00:00",
+  "exploratory": "Other swap and tail variants, per-group findings and logit ensembles.",
+  "final_epoch": 15,
+  "inference": "Static controls refit all parameters. Receptor identities, assay priors and ligand evidence remain.",
+  "labels_in_inference": false,
+  "preexisting": {
+   "common": "a1980a342414cb03ed38ba24c093b9fbc2d5041d97857bf76217874265d115de",
+   "conditional": "9524f162f334c4684ee2c32340a1c46f4f22d269ac25ddf35e8b9087420e42d0"
+  },
+  "primary": "Macro within-query measured preference using C/P sign logit plus 0.4 dose",
+  "programs": {
+   "bridge_graph22.py": "21a58ceddd01d32150cc205aa5d0680a2bc1671e411ec3be4b55d74e44b36b28",
+   "conditioned_fit22.py": "28e12479821773a53b5f92d7f8a0ee1d068c59cbf3702108d058ef38625d081d",
+   "conditioned_net22.py": "1fa99c0a303592ade023d1f85ec2cdad412803d2040b6c0862758a9569bc7cc3",
+   "conditioned_orders22.py": "a993b4a1a2b6fceee406379d17588ad5fc7474f386d40af49350140ee182a418",
+   "conditioned_replay22.py": "a3b326c39c983f257d203510386b06a91dc83302c852c9b7546c0e5655eddfb2",
+   "conditioned_study22.py": "93121d44783f6248c794f96f345ed68f6371134a1e1ee8c471fbc0e38e81aee9",
+   "extended_blindread22.py": "d1f03da6397f699f652e88874fb7cbe268287fffedf7b91cfdb21d5b98cbc094",
+   "extended_eval22.py": "9a6c7a4228fa10967cd0260428ff99070356ff51e2e863ae5806922730888397",
+   "extended_fit22.py": "0344cf852d40621b5517914d246af6ca9292482381852807453e3d966d2eb963",
+   "extended_material22.py": "81be192f11b8b7bb95ecc4bb0be77fb03a2e18aeb7400788e2c11ef751d12704",
+   "extended_net22.py": "3371a4fe917a07b0b3be330d8286456dedfba813f88211ead5859b1756ad6a8c",
+   "extended_replay22.py": "4608bb5e5d7096867bacb06e8652a90c6feacaf4cd9bf8e30fd2b7d6b63f05a4",
+   "extended_strata22.py": "64f5bb9ed63afd7c6b5b36a6fe547c11761236e80f9505e65b0723d17a6ae12d",
+   "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6"
+  },
+  "scope": "Previously used development outcomes. The lock concerns the supplementary fit and reader only.",
+  "secondary": "Standalone combined retrieval. Transfer to fixed v14 ten via strict single-swap. Preserve the leader.",
+  "seed": 151298,
+  "statistics": "Paired chemistry groups. Evaluate the rare, reversible, distant and KIT-group omitted masks separately."
+ },
+ "note": "Wrapper for strict checkpoint loading was added after registration. The inner model required explicit binding. The original programs and lock are included.",
+ "older_changes": false,
+ "outputs": {
+  "direction.tsv": {
+   "rows": 216,
+   "sha256": "c8c22ec4d1bbee3c1426bff074dc30c242144e7c29e49255a943e94b0f0f04f5"
+  },
+  "fits.tsv": {
+   "rows": 6,
+   "sha256": "b4ab02e32a79c7172a1ffee49e8b811547631c5f773794ef7a790d5180efd1ed"
+  },
+  "measure.tsv": {
+   "rows": 403,
+   "sha256": "6c859485837b273c61d0e7b3a6f53dd02192247bad8980b8fd01cf96f361654e"
+  },
+  "receptors.tsv": {
+   "rows": 112,
+   "sha256": "4bb2c0960acb7c13bcc64cf9916d051455c9372269615e38efa49a3d47a79a00"
+  },
+  "reversals.tsv": {
+   "rows": 39,
+   "sha256": "c6047d1496c1412b430758aa45a8352711c181cccb52586b03007e5b1409c9ef"
+  },
+  "standalone.tsv": {
+   "rows": 48,
+   "sha256": "111f9ae46c74a4cbd0fc3921b9f4f95cb999b0bded338f119e3b9a2db1a1303b"
+  },
+  "transfer.tsv": {
+   "rows": 192,
+   "sha256": "a7f2d3f2ce41858d5d16d52f6b01df1137c69d00f7fa070cf7d91601d33c98ad"
+  }
+ },
+ "polarity": "reference minus method within each assay subset, or final minus initial for v14",
+ "prior": "c9b858df6b1a98f089b9db251f884f3036803347b5f3ea54c3537870ee72f71b",
+ "production_changes": false,
+ "protected": 15874,
+ "reference": "contrast_aligned_primary",
+ "reserved_open": false,
+ "scope": "Previously used open development roster. Additional transfer, new receptor and reversed-direction checks are exploratory.",
+ "source": {
+  "bridge_graph22.py": "21a58ceddd01d32150cc205aa5d0680a2bc1671e411ec3be4b55d74e44b36b28",
+  "conditioned_entry22.py": "a9b78c2a863b7fe2a0efe13021a675f2eea97b6d33b8e232a28f6d1aaf378f59",
+  "conditioned_fit22.py": "28e12479821773a53b5f92d7f8a0ee1d068c59cbf3702108d058ef38625d081d",
+  "conditioned_lock22.py": "1fc7a9089fc7bcc7f73345250d924005576017ba22fa93cd8ed898867f9f1abe",
+  "conditioned_net22.py": "1fa99c0a303592ade023d1f85ec2cdad412803d2040b6c0862758a9569bc7cc3",
+  "conditioned_orders22.py": "a993b4a1a2b6fceee406379d17588ad5fc7474f386d40af49350140ee182a418",
+  "conditioned_replay22.py": "a3b326c39c983f257d203510386b06a91dc83302c852c9b7546c0e5655eddfb2",
+  "conditioned_study22.py": "93121d44783f6248c794f96f345ed68f6371134a1e1ee8c471fbc0e38e81aee9",
+  "conditioned_summary22.py": "c7037edc0d51d710dbe5e19f80cba0369ba51c892844a47416dcfdc32f27061d",
+  "extended_blindread22.py": "d1f03da6397f699f652e88874fb7cbe268287fffedf7b91cfdb21d5b98cbc094",
+  "extended_eval22.py": "9a6c7a4228fa10967cd0260428ff99070356ff51e2e863ae5806922730888397",
+  "extended_fit22.py": "0344cf852d40621b5517914d246af6ca9292482381852807453e3d966d2eb963",
+  "extended_material22.py": "81be192f11b8b7bb95ecc4bb0be77fb03a2e18aeb7400788e2c11ef751d12704",
+  "extended_net22.py": "3371a4fe917a07b0b3be330d8286456dedfba813f88211ead5859b1756ad6a8c",
+  "extended_replay22.py": "4608bb5e5d7096867bacb06e8652a90c6feacaf4cd9bf8e30fd2b7d6b63f05a4",
+  "extended_strata22.py": "64f5bb9ed63afd7c6b5b36a6fe547c11761236e80f9505e65b0723d17a6ae12d",
+  "readout.py": "4f4877626df30b21ce757f72d4ac23a0fb85d10c1588cfae23793942b4527ce6",
+  "receptor_polarity22.py": "4d9d60eeb69d2a60c7d2587dead729d90dd33635ac54ae361df49caa2d943b3b",
+  "reversal_joint22.py": "c8d2d7bb709e6197e62c2225dade807889abd8cbc5093b2ecb26cea1ce83c9b6"
+ },
+ "study": "64b1ee66c1486641bf13ca4a85d45606eb57556a1be3f0293d2bd5eb3ae3862d",
+ "version": 22
+}

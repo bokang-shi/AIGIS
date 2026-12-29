@@ -1,0 +1,4 @@
+# Only explicitly documented aggregates.
+!/paired.tsv
+!/scores.tsv
+!/strata.tsv

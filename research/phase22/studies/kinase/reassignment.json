@@ -1,0 +1,41 @@
+{
+  "programs": {
+    "kinase/CONDITIONAL.md": "3e5330436ee2ff7538e832fbc7dcf64f75069aebf451951c9a083d611dc0cd8f",
+    "kinase/DUEL.md": "f2d8cde456fda15d27c0d098af425b6933c28193f76df53afef2b29ee0bc2dd8",
+    "kinase/ELITE.md": "d6bef2288d218ebbce610ad8f2c77cac45618bb5efbc75c40365b744dffdafad",
+    "kinase/REASSIGN.md": "c3d5866d514ff23f187ba32e81604266b215e6933babf3ef967ec3d850fa04ef",
+    "kinase/approved22.py": "35efe53d58baeacd9850d6ad0f048b04ddf6df5e3402f492cd4ebdf0910d0c14",
+    "kinase/assess22.py": "5f3d45344565f2375e9ec6f5ff500c240e42eb53aa58463f0167b7bda0344553",
+    "kinase/conditional22.py": "8e73851157ef4ee4afd2e6c220fa1eda2fb3cac1fc1540a6907aadbc53b13de1",
+    "kinase/duel22.py": "4fb007b03e388928dd4baadeb571251b9730d4a729394a5b207e2527e79b6a00",
+    "kinase/duel_read22.py": "a922c04488fe655112f9563cbed4d01e42c507024743bd93e87711d89b31ea48",
+    "kinase/elite22.py": "f01aef918b2cab89b1921976b4f2d786c881d74cc43fe0a4b9cbe32f851644a4",
+    "kinase/elite_read22.py": "95219baed808c2b17d16b96a747aa7b87f9ca2d994a53e79ba2c95dab37558a2",
+    "kinase/measure20.py": "3ce6529cb4d1fe16873a5003e6299487c5ff3c5ec2474c4d8207da30385d35b5",
+    "kinase/panelstats.cpp": "717b5206f82ec858ffde550fa0ed93e37d507eace5ad8c24b8a1c4b4320d758d",
+    "kinase/reassign22.py": "daf9506c6721797e584546b43b67f0c2252b5c96df6996daa3539bb31fd52861",
+    "kinase/reversal_eval19.cpp": "7c9c27d46f106d9271119a4ecb361a20ff8c686adab9cce48e30caa6057310f4",
+    "kinase/screen19.py": "82cf5acc7d49215e3ffb1c8b44848626663d439eb9367d7b9739f5d400e1432b",
+    "native/io22.py": "7b294c3721f5783e6fd4ae6c66db5d64de9cc63ece2bc33393a6ea14d8558cae"
+  },
+  "recipes": {
+    "kReassignA": {
+      "args": [
+        "kReassignA"
+      ],
+      "cpu": 20,
+      "env": "gpu",
+      "extra": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "MKL_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "PYTHONFAULTHANDLER": "1"
+      },
+      "gb": 14,
+      "program": "c8cd1381b19024c2",
+      "script": "kinase/reassign22.py",
+      "wall": "00:12:00"
+    }
+  },
+  "reuse": {}
+}

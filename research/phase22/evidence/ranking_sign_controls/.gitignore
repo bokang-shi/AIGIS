@@ -1,0 +1,8 @@
+# Only explicitly documented aggregates.
+!/direction.tsv
+!/fits.tsv
+!/measure.tsv
+!/receptors.tsv
+!/reversals.tsv
+!/standalone.tsv
+!/transfer.tsv
