@@ -90,3 +90,30 @@ done
 ```
 
 This uses a Linux CPU allocation with a fork-based process pool. Include the Phase XX helper folder. The stamp on each fit covers the inputs, split, training outcomes and retained packet. Forests are regenerated from the seeding recipe. The study preserves all held forecasts and split receipts.
+
+## Auxiliary transfer between development panels
+
+[Study results](../../evidence/crossed/TRANSFER.md) use only the two original source training sets. Match the source and axis hashes in [auxiliary.json](auxiliary.json). The [recipe file](transfer.json) identifies shared code in [the earlier crossed implementation](../../../phase20/crossed/) and the exact arguments and source digests. Keep those modules on the Python path. Regenerate the signed indices with `external22.py` using the two development dataset directories, axis directory and a separate empty output directory. The directory layout beneath the dataset root is one folder per source with its existing `cluster/source_train.csv`. Use the authenticated indices and manifest under `inputs/crossed/externalA`. The molecular source uses RDKit. The historical sequence-word matrices from the earlier motif study remain necessary.
+
+The auxiliary fit constructs separate report, signed, conditional and sign-permuted matrices, downweights large panels and learns 128 paired factors per matrix. The conditional source subtracts a smoothed logistic contribution for each observed molecule and protein. Two levels of neighbour weighting project new points into this space using five compound fingerprints, molecular graph embeddings, sequence representations and local amino-acid words. All centring references for this step come from the auxiliary source.
+
+Within each receiving training intersection, 192 randomly drawn training observations define corresponding molecular and receptor landmarks. Four independent draws support nine feature choices. Ridge fits use ordinary and within-axis centred residuals, with four loss balances. `separate22.py` constructs the auxiliary views. `readthrough22.py` fits those conditional models and seals the predictions. `through_grade22.py` verifies every training and assessment index and produces paired summaries. Recipes X and Y denote strict and distinct filters respectively. Neither student nor auxiliary scores belong to the released predictor.
+
+The historical auxiliary receipt used Windows CRLF line endings. Git stores [the public receipt](auxiliary.json) with LF. The signed hash covers the original bytes. For an authorised replay, use this check from the study directory after generating the two files. It requires the original indices and content before writing the separate authenticated copy. Set the two directories to different paths.
+
+```python
+from pathlib import Path
+from hashlib import sha256
+import json
+
+generated = Path("regenerated")
+destination = Path("inputs/crossed/externalA")
+original = Path("auxiliary.json").read_text(encoding="utf-8").replace("\n", "\r\n").encode()
+assert sha256(original).hexdigest() == "d76dd019bc110b83a76b2555a92609ad554bfcb5b10b31308d089829153ec780"
+index = (generated / "indices.npz").read_bytes()
+assert sha256(index).hexdigest() == json.loads(original)["fingerprint"]
+assert json.loads((generated / "signed.json").read_bytes()) == json.loads(original)
+destination.mkdir(parents=True, exist_ok=False)
+(destination / "indices.npz").write_bytes(index)
+(destination / "signed.json").write_bytes(original)
+```

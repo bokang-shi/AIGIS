@@ -60,3 +60,5 @@ A second comparison fits two randomised-forest configurations in each of the 96 
 | BioSNAP | [Logistic](logitReadA/biosnap/summary.tsv) | .846976 | .822283 | .756707 |
 
 Each column selects its own method. Neither study improves the leading AUROC across the programme. On BioSNAP, the strongest within-protein logistic correction uses the chemistry-only component. On BindingDB, an alignment contrast helps within-drug ranking and a conditional objective helps within-protein ranking. The two corrections transfer differently across the two benchmark populations.
+
+The [cross-source follow-up](TRANSFER.md) trains on additional development records after excluding overlapping auxiliary clusters. It improves the balance across the four principal metrics in both studies. Keep those training resources separate when comparing against other methods.

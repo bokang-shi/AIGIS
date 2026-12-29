@@ -32,3 +32,5 @@ The [crossed experiment](../../studies/joint/CONTACT_STUDY.md) changes the mappi
 Start with [molecule and peer scores](metrics.tsv), [control checks](controls.tsv), [subgroups](subgroups.tsv) and the [edge and operator interactions](contrasts/interaction.tsv). The [response screen](../response_voting/metrics.tsv) precedes the specificity study. The [tree screen](nReadTree/metrics.tsv) and [set models](nReadNet/metrics.tsv) are upstream candidate-level experiments. Keep their `late` and `pooled` populations separate. [Historical feature differences](nAuditH/differences.tsv) are a technical audit. Receipts retain the source table digests and any export changes. The large response comparison table is an excerpt, selected by method, reference and layout, without using the direction of an effect.
 
 The scripts and [execution manifest](../../studies/joint/recipes.json) describe private development runs. No configuration on this page changes the released default, and no independent reserved evaluation enters these tables.
+
+The [24 additional layouts](repeated/README.md) include the planned alignment contrast and repeated response-aware comparisons.

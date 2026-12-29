@@ -1,0 +1,83 @@
+{
+  "archive": "f479eb49ccc5a18399a3cc9d796898ec4842f6ed632e0df8a75c9a30abef5d7a",
+  "inputs": {
+    "chemical": "fea745eb811bf6228c4706eab1d54095961afa506c0dea0bfa2ec1fbf72de3c9",
+    "p3_1": "a487de068ae14b0aede9411df874a490481b659f5deede5bf95facd8aa59a836",
+    "relative_1": "a3f009126c075d50d4600d51dbdabac86bccd4a75b841526a8605c8671f60de1",
+    "select_2": "b466bb596e77d194a13caf991f94c9eedc1d859ce7b733c3ac05864413ca440d"
+  },
+  "issued": "3f7adc4b983fb79983bf85181660036ecfec9b44a744ce7a9137cb75dbc39895",
+  "issuer": "2a1a972fd1c96b444c5afb1953a8c0ad15b5752b9a9ff356beb95726d5dd616d",
+  "kept": [
+    "same__pool__context__join0.38",
+    "same__pool__permuted__join0.38",
+    "same__pool__switch__join0.38",
+    "other__pool__context__join0.38",
+    "same__fingerprint__context__join0.38",
+    "same__hidden__context__join0.38",
+    "same__pool__interaction__join0.38",
+    "same__p3_1__switch__join0.38",
+    "same__fingerprint__switch__join0.38",
+    "other__pool__switch__floor15",
+    "same__relative_1__permuted__join0.38",
+    "other__pool__permuted__exposure",
+    "other__pool__interaction__exposure",
+    "other__pool__switch__exposure",
+    "other__pool__context__exposure",
+    "same__pool__permuted__floor5",
+    "other__pool__interaction__BCP",
+    "same__pool__interaction__BCP",
+    "same__pool__interaction__exposure",
+    "same__pool__switch__floor15"
+  ],
+  "primary": "same__pool__context__join0.38",
+  "prior": "fea745eb811bf6228c4706eab1d54095961afa506c0dea0bfa2ec1fbf72de3c9",
+  "raw_receipt_sha256": "552474375c068aa4b5c9193ca468cc7fba1cc64c6d1905e3119380a093f87aef",
+  "reader": "b3df8d301f2742a03445f52efc1455ed7ba6f5a15a10a8659dd51f940414be81",
+  "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+  "sealed": {
+    "axes": "e65e86b085fcc709dc24f173d8996ebacffd987bed9db28c02ca5f5d9c13694f",
+    "donor_count": 63118,
+    "fields": 223,
+    "forecasts": "f4d448b6b9ac415f69c9f58db735583db99af3f103487cdaacd1da6858d5a89f",
+    "inputs": {
+      "chemical": "fea745eb811bf6228c4706eab1d54095961afa506c0dea0bfa2ec1fbf72de3c9",
+      "p3_1": "a487de068ae14b0aede9411df874a490481b659f5deede5bf95facd8aa59a836",
+      "relative_1": "a3f009126c075d50d4600d51dbdabac86bccd4a75b841526a8605c8671f60de1",
+      "select_2": "b466bb596e77d194a13caf991f94c9eedc1d859ce7b733c3ac05864413ca440d"
+    },
+    "labels": false,
+    "molecular_source": "d1719ed14e63094cd3baf23f11e682d3596751573bde2868d10b0483cd0434f1",
+    "network": "fea745eb811bf6228c4706eab1d54095961afa506c0dea0bfa2ec1fbf72de3c9",
+    "requests": "e6a57cb96fc3d2613d9fdf2206d760f6b7b465eb94972fcf947e3e8fbe9e16cf",
+    "rows": 2644833,
+    "shape": [
+      223,
+      84842
+    ],
+    "support": "3e43b4daf0618964843254d4e23fe1c4e39c75827e3f9a956d499639648a1f51"
+  },
+  "tables": {
+    "arms.tsv": {
+      "export": "eba882f7e053f7514dc2a50d7131235ce557e80ab634be8525ae0d108ef33c5e",
+      "original": "eba882f7e053f7514dc2a50d7131235ce557e80ab634be8525ae0d108ef33c5e",
+      "rows": 1374
+    },
+    "bins.tsv": {
+      "export": "1b437116d2bdf729961c60e7edf7b2fab8f964606e0597b8749d6d218463bef2",
+      "original": "1b437116d2bdf729961c60e7edf7b2fab8f964606e0597b8749d6d218463bef2",
+      "rows": 144
+    },
+    "paired.tsv": {
+      "export": "8e4e226d937adbb98c0bf523e8917be8c064e42d3ac42fb8754f0928017fe4b2",
+      "original": "8e4e226d937adbb98c0bf523e8917be8c064e42d3ac42fb8754f0928017fe4b2",
+      "rows": 312
+    },
+    "summary.tsv": {
+      "export": "4d3e8a6c819b78e768fae52fd54731a4e6e9624fd05b8650c4c50c567706cf45",
+      "original": "4d3e8a6c819b78e768fae52fd54731a4e6e9624fd05b8650c4c50c567706cf45",
+      "rows": 229
+    }
+  },
+  "tests": 222
+}
