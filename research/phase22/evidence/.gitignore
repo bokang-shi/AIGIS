@@ -715,3 +715,9 @@
 !/f5_receptor/komet/matched/transfer/public/interactions.tsv
 !/f5_receptor/komet/matched/transfer/public/metrics.tsv
 !/f5_receptor/komet/matched/transfer/public/randomisation.tsv
+!/f5_receptor/komet/assisted/intervals/crossed.tsv
+!/f5_receptor/komet/assisted/public/cells.tsv
+!/f5_receptor/komet/assisted/public/paired.tsv
+!/f5_receptor/komet/assisted/public/positive_coverage.tsv
+!/f5_receptor/komet/assisted/public/selective_coverage.tsv
+!/f5_receptor/komet/assisted/public/summary.tsv

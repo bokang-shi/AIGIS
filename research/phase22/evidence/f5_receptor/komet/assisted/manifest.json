@@ -1,0 +1,43 @@
+{
+  "development_only": true,
+  "files": {
+    "intervals/crossed.tsv": {
+      "bytes": 113092,
+      "rows": 690,
+      "sha256": "92cb6b942b9ffac67b0b30407508cfe75f6bd25a9f9e2f46b0dafc30aefe35da"
+    },
+    "public/cells.tsv": {
+      "bytes": 18983,
+      "rows": 90,
+      "sha256": "8d6655b9417ae8646e0f7c5b512cd0956f83333deceba898cd5f534930bab4b2"
+    },
+    "public/paired.tsv": {
+      "bytes": 44595,
+      "rows": 322,
+      "sha256": "5a18447f39ee73454a99712b2264edde7b46b9c594c5c50f377506af2106adcf"
+    },
+    "public/positive_coverage.tsv": {
+      "bytes": 41493,
+      "rows": 288,
+      "sha256": "7bc295f9305fb25c37fa0ba9517c4078729ba4a3f991de362c73845348d027cc"
+    },
+    "public/selective_coverage.tsv": {
+      "bytes": 46963,
+      "rows": 288,
+      "sha256": "8242bd753858cc8500dce3c8d4ff8ccf2626ba2b1c19607f242fefe6687e85ce"
+    },
+    "public/summary.tsv": {
+      "bytes": 10932,
+      "rows": 32,
+      "sha256": "20f2af8593193559d02d965744302d4a8b009b10b2be3f686b5186eede009367"
+    }
+  },
+  "molecular_connectivities": 2882,
+  "proteins": 436,
+  "readme": "f95c071ac017044303f5826aedc66b08846fd19193748297fce6fe35a6c6c468",
+  "receipt_sha256": "9319a79e6f9cd7785f84fa3c6421e5eff3cd988d1681c6157c24ec5982fa170d",
+  "reported": 2578,
+  "reviewer_records": 5340,
+  "score_seal": "bcbe3000ea80825fd80f24b89b63aff36dced7c1a862273310a6998b7cc59687",
+  "study": "assisted"
+}

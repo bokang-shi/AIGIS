@@ -1,0 +1,34 @@
+{
+  "files": {
+    "ASSISTED.md": {
+      "sha256": "e917b097572e428212a933f28f84ba9775b6d9619d7365b87af2a1db968c80d2"
+    },
+    "COVERAGE.md": {
+      "sha256": "8e452ea8f56884ebbed90f66e226108e8df0a671e1b51f3ac34d15dc3ad63d5f"
+    },
+    "FUSION.md": {
+      "sha256": "a718cae853db2be5a8b358b37357c3c9aea9d6547ba9f4399a75a0dfa88c12ac"
+    },
+    "fuse_fields22.py": {
+      "sha256": "55d017e95818a3d650842cde97f5fccaeb92b8cd1bbbbde4ff908a8c108a0d7a"
+    },
+    "fuse_issue22.py": {
+      "sha256": "dfb03e11a5ed509ad5c997bee9a91b101d10cc60b5d60088e41af29ae717e5fa"
+    },
+    "fuse_read22.py": {
+      "sha256": "28027ee31b899ab3ff41434b498442aabadfa2e290ab0d934dd3a6f37ad99793"
+    },
+    "fuse_train22.py": {
+      "sha256": "235c82414f10116ce392c3ea86ba22ff16fa5f64d8c36c63749f26ab829580f5"
+    },
+    "fusion_archive.json": {
+      "sha256": "9319a79e6f9cd7785f84fa3c6421e5eff3cd988d1681c6157c24ec5982fa170d"
+    },
+    "fusion_audit22.py": {
+      "sha256": "23e5e559e433605ff5fbbd8fa0862cc0de48430e86b415a684540d2daee4bf88"
+    },
+    "test_fusion22.py": {
+      "sha256": "944b7d4164c475c67256f367fdfe02ca79707f43e7c5a3718cc9c74829acb9db"
+    }
+  }
+}
