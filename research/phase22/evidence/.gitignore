@@ -118,3 +118,12 @@
 !/f5/work/manifest.json
 !/f5/work/paired.tsv
 !/f5/f5.json
+!/h6/transport_a/arms.tsv
+!/h6/transport_a/paired.tsv
+!/h6/transport_a/search.tsv
+!/h6/transport_a/summary.tsv
+!/h6/nested_a/arms.tsv
+!/h6/nested_a/paired.tsv
+!/h6/nested_a/search.tsv
+!/h6/nested_a/summary.tsv
+!/h6/weighting.tsv
