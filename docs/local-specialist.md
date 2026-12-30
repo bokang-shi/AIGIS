@@ -1,5 +1,7 @@
 # Specialist H on Windows
 
+> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.0 guide](research-release.md) and [architecture](architecture.md).
+
 Use **Established → Specialist H · Local GPU** for the ordered historical predictor on this private installation. Choose **Independent Prediction** for one molecule or unrelated structures. Choose **Joint Prediction** for a related library. **Check inputs** previews structures. **Predict** starts the calculation. Save results before changing settings.
 
 The model ranks ten proteins for each eligible molecule from 2,117 established targets. It uses Balanced ranking and returns ordinal ranks. A parent rank shows where a target was placed before final ordering. The protected positions must retain their order. The model makes no calibrated affinity estimate.

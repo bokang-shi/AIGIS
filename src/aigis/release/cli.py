@@ -1,4 +1,4 @@
-"""Research-release command line. Keep trusted deployment choices out of molecule requests."""
+"""Predict human protein targets from molecules and libraries."""
 from __future__ import annotations
 
 import argparse
@@ -11,23 +11,23 @@ from research.phase20.interface import encode, write_new
 from . import __version__
 from .contracts import prepare, read_request, verify
 from .installation import Installation, check_sources
-from .runner import predict
+from .prediction import paths, predict
 
 
 def parser():
-    cli = argparse.ArgumentParser(prog="aigis-research", description=__doc__)
+    cli = argparse.ArgumentParser(prog="aigis", description=__doc__)
     cli.add_argument("--version", action="version", version=__version__)
     commands = cli.add_subparsers(dest="command", required=True)
     for name, help_text in [
         ("prepare", "validate and canonicalise inputs without a model"),
-        ("predict", "predict a complete request on an installed research model"),
+        ("predict", "predict a complete request on an installed model"),
     ]:
         command = commands.add_parser(name, help=help_text)
         command.add_argument("request", type=Path, help="UTF-8 JSON request")
         command.add_argument("output", type=Path, help="new private directory")
         if name == "predict":
             command.add_argument("--local-reviewed", action="store_true",
-                                 help="run the installed Reviewed catalogue on this Windows computer")
+                                 help=argparse.SUPPRESS)
             engines = command.add_mutually_exclusive_group(required=True)
             engines.add_argument("--installation", type=Path)
             engines.add_argument("--provider", type=Path, help="opt into a trusted scheduled worker")
@@ -45,10 +45,11 @@ def parser():
     config.add_argument("installation", type=Path, help="new private JSON file")
     config.add_argument("--home", type=Path, required=True, help="parent directory of the private campaign roots")
     config.add_argument("--threads", type=int, default=2)
-    config.add_argument("--established", choices=["kernel", "average", "agreement", "off"], default="agreement")
+    config.add_argument("--established", choices=["kernel", "average", "agreement", "standard", "on", "off"], default="on",
+                           metavar="{on,off}")
     config.add_argument("--reviewed", action="store_true")
     config.add_argument("--response", action="store_true")
-    config.add_argument("--auxiliary-python", type=Path, help="Torch environment for reviewed or response")
+    config.add_argument("--auxiliary-python", type=Path, help="Torch environment for proteome or response")
     check = commands.add_parser("check", help="verify source pins and optionally all installed model assets")
     check.add_argument("--installation", type=Path)
     check.add_argument("--inventory", type=Path, help="write a new private inventory of verified files")
@@ -67,8 +68,8 @@ def parser():
         command.add_argument("--reuse-repeats", action="store_true",
                              help="reuse exact within-request molecular calculations with --accelerated")
     serve.add_argument("--local-reviewed", action="store_true",
-                       help="offer the installed Reviewed catalogue locally on Windows")
-    serve.add_argument("--local-specialist", type=Path, help="operator configuration for Specialist H on Windows")
+                       help=argparse.SUPPRESS)
+    serve.add_argument("--local-specialist", type=Path, help=argparse.SUPPRESS)
     serve.add_argument("--provider", type=Path, help="offer an additional scheduled prediction route")
     serve.add_argument("--open", action="store_true", help="open the loopback website after startup")
     serve.add_argument("--port", type=int, default=8765)
@@ -89,7 +90,7 @@ def execute(args):
         # Keep a venv executable's symlink intact.
         python = str(args.auxiliary_python.expanduser().absolute()) if args.auxiliary_python else None
         inst = Installation.at_home(
-            args.home, established=None if args.established == "off" else args.established,
+            args.home, established={"on": "agreement", "standard": "agreement", "off": None}.get(args.established, args.established),
             reviewed=args.reviewed, response=args.response, auxiliary_python=python, threads=args.threads)
         inst.save(args.installation)
         return dict(configured=inst.groups, threads=inst.threads, verified=False)
@@ -99,7 +100,11 @@ def execute(args):
             from .installation import accelerated_backend
             info["acceleration"] = accelerated_backend().preflight()
         if args.installation:
-            installation = Installation.read(args.installation)
+            settings, prior = paths(args.installation)
+            installation = Installation.read(settings)
+            if prior:
+                from .local_specialist import DesktopSpecialist
+                info["admission_files"] = len(DesktopSpecialist(prior).files)
             if args.accelerated:
                 from .session import supported
                 supported(installation)
@@ -114,18 +119,15 @@ def execute(args):
             raise ValueError("An inventory or transfer list requires --installation.")
         return info
     if args.command == "predict":
-        if args.local_reviewed:
-            if args.provider:
-                raise ValueError("Choose a local installation for --local-reviewed.")
-            from .local_reviewed import predict as local_predict
-            return local_predict(args.request, args.output, args.installation)
-        if args.provider:
-            from .provider import Provider
-            return Provider.read(args.provider).predict(args.request, args.output)
-        return predict(args.request, args.output, args.installation)
+        return predict(args.request, args.output, args.installation,
+                       local_reviewed=args.local_reviewed,
+                       provider=args.provider)
     if args.command == "batch":
         from .session import batch
-        return batch(args.requests, args.output, args.installation, accelerated=args.accelerated,
+        settings, prior = paths(args.installation)
+        if prior:
+            raise ValueError("Use predict for whole libraries with learned admission.")
+        return batch(args.requests, args.output, settings, accelerated=args.accelerated,
                      reuse_repeats=args.reuse_repeats, target_index=args.target_index)
     if args.command == "serve":
         from .staging import serve
@@ -144,8 +146,19 @@ def main(argv=None):
     try:
         receipt = execute(args)
     except (ValueError, OSError, KeyError, ImportError, TypeError, RuntimeError, ArithmeticError) as error:
-        print(f"aigis-research: {error}", file=sys.stderr)
+        print(f"aigis: {error}", file=sys.stderr)
         return 2
     if receipt is not None:
         print(json.dumps(receipt, sort_keys=True))
     return 0
+
+def entry(argv=None):
+    """Use the production CLI by default while preserving unambiguous legacy commands."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    old = {"fusion", "expanded", "general", "compact", "transfer", "research",
+           "index", "configurations"}
+    if args and (args[0] in old or (args[0] == "predict" and
+                                  any(s.split("=", 1)[0] == "--reference" for s in args))):
+        from aigis.cli import main as legacy
+        return legacy(args)
+    return main(args)

@@ -164,7 +164,7 @@ def _progress(line, count):
               "Historical transfer": "Loading protein relationships",
               "Second stack": "Loading the second candidate model",
               "Candidate and graph model": "Preparing reference comparisons",
-              "Opened historical ranking models": "Ranking targets with Specialist H",
+              "Opened historical ranking models": "Ranking targets with Learned admission",
               "Scored molecular candidates": "Combining specialist scores",
               "signed historical donors": "Comparing related targets"}
     for pattern, status in labels.items():
@@ -190,7 +190,7 @@ class DesktopSpecialist:
                 or not self.chemistry.samefile(sys.executable)
                 or not 1 <= self.threads <= 12 or not shutil.which("g++")
                 or not shutil.which("sha256sum")):
-            raise ValueError("The local H runtime requires its installed Windows interpreters, compiler and sha256sum.")
+            raise ValueError("The local Learned admission runtime requires its installed Windows interpreters, compiler and sha256sum.")
         check_sources()
         sealed = self.path.parent / "verified.json"
         if file_sha(sealed) != self.options["verified_sha256"]:
@@ -210,7 +210,7 @@ class DesktopSpecialist:
 
     def accepts(self, request):
         if method(request) == "reviewed":
-            raise ValueError("Specialist H requires Established coverage.")
+            raise ValueError("Learned admission requires Established coverage.")
 
     def _call(self, command, folder, stage, count, notify, env):
         # Only routine progress is exposed to the web app. Diagnostics are local
@@ -229,34 +229,47 @@ class DesktopSpecialist:
                         notify(message)
                         last = message
                     if any(text in line for text in ("Insufficient RAM", "Headroom before", "Insufficient free RAM",
+                                                    "Insufficient memory before CUDA",
                                                     "MemoryError", "WinError 1455", "not enough memory")):
-                        problem = "Close memory-intensive apps and try Specialist H again."
+                        problem = "Free some memory, then restart the workspace."
                     if "atom22 needs" in line or "Insufficient chemical owners" in line:
                         problem = "This library has too few distinct eligible structures for the selected Joint rule."
                     if "requires CUDA" in line or "Insufficient graph memory" in line:
-                        problem = "Specialist H needs the local NVIDIA GPU. Close other GPU workloads and retry."
+                        problem = "Learned admission needs the local NVIDIA GPU. Close other GPU workloads and retry."
                 code = child.wait()
             finally:
                 if child.poll() is None:
                     child.terminate()
-        print(f"Local H · {stage} · exit {code} · {time.monotonic() - began:.1f} s",
+        print(f"Learned admission · {stage} · exit {code} · {time.monotonic() - began:.1f} s",
               file=sys.stderr, flush=True)
         if code:
-            raise SpecialistProblem(problem or ("Specialist H stopped during " + stage +
+            raise SpecialistProblem(problem or ("Learned admission stopped during " + stage +
                                                 ". No alternate model was used."))
 
     def predict(self, source, output, *, notify=lambda message: None):
-        payload, req = read_request(source)
-        self.accepts(req)
-        self.check()
+        """Replay the standalone 1.0 order for archived compatibility checks only."""
         if output.exists() or output.is_symlink():
             raise FileExistsError(output)
+        payload, req = read_request(source)
+        result = self.propose(payload, req, notify=notify)
+        deliver(result, req, output)
+        return verify(output, req)
+
+    def propose(self, payload, req, *, notify=lambda message: None, allow_overlap=False):
+        """Generate a verified proposal in memory. No standalone result is published."""
+        self.accepts(req)
+        self.check()
+        if hashlib.sha256(encode(payload)).hexdigest() != req.raw_sha256:
+            raise ValueError("The encoded admission request changed.")
         notify("Checking historical identities")
         hits = overlap(req.smiles, self.root / HISTORY_PATH)
+        if hits and allow_overlap:
+            # Overlap is a refusal to contribute an order, never a model bypass.
+            return None
         if hits:
             examples = ", ".join(map(str, hits[:6])) + ("…" if len(hits) > 6 else "")
             raise SpecialistProblem("Historical reference overlap at input " + examples +
-                                    ". Remove the overlapping rows or choose Agreement.")
+                                    ". Remove the overlapping rows or check the reference overlap.")
         env = _env(self.threads)
         with tempfile.TemporaryDirectory(prefix="aigis-h-") as temp:
             folder = Path(temp)
@@ -286,7 +299,7 @@ class DesktopSpecialist:
             commands = [("prepare", "molecular ranking")]
             if method(req) != "independent":
                 commands.append(("joint", "Joint Prediction"))
-            commands.append(("finish", "specialist ordering"))
+            commands.append(("finish", "accession ordering"))
             entry = ("import sys;sys.path.append(sys.argv.pop(1));"
                      "from aigis.release._specialist_cpu import _run;_run()")
             for action, stage in commands:
@@ -305,5 +318,5 @@ class DesktopSpecialist:
                         json.dumps(reply["results"], sort_keys=True).encode()).hexdigest()):
                 raise ValueError("Mismatched specialist ranking.")
             result = historical_result(req, reply)
-            deliver(result, req, output)
-        return verify(output, req)
+            result.update(response=False, submitted=req.size)
+            return result

@@ -1,0 +1,66 @@
+archive_row,panel,n,unit,metric,better,training,research_configuration,research_aigis,comparator,comparator_score,advantage,reported_low,reported_high,source
+04_R00071,Compound exclusion / reference library,3574,queries,MAP@10,higher,S,VI gb15_D,0.8707679061146324,MolTarPred refined,0.8260510369042251,0.0447168692,,,E002
+04_R00218,Scaffold exclusion / reference library,3574,queries,MAP@10,higher,S,VI D,0.8395569466399994,MolTarPred refined,0.7790217267984494,0.0605352198,,,E002
+04_R00441,PPB3 training / ten shared folds,1184185,molecules,MAP@10,higher,M,XIV Views,0.810701250045,PPB3 single refit,0.763757689098,0.0469435609,0.04584,0.04804,E004 E005
+04_R07666,"Extension 1,170 / common D training",1170,drugs,MAP@10,higher,M,XVII matched,0.3145563161889279,PPB3 seven refits,0.2871705026630681,0.0273858135,0.01916928481678571,0.03528509814579371,E027
+04_R08000,"CMTNN / ChEMBL 34, five folds / Scaffold",1650249,pairs,AUROC,higher,M,XIII backbone,0.922624823923,CMTNN 34 refit,0.893938869009,0.0286859549,,,E038 E039
+04_R08006,"CMTNN / ChEMBL 34, five folds / Random",1650249,pairs,AUROC,higher,M,XIII backbone,0.939675429829,CMTNN 34 refit,0.903814090679,0.0358613392,,,E038 E039
+04_R08141,DAVIS / original ConPLex split,6011,pairs,AUROC,higher,M,XIII task ensemble,0.958625321187,ConPLex refit ×5,0.930473066578,0.0281522546,,,E046
+04_R08211,BindingDB / original ConPLex split,13289,pairs,AUROC,higher,M,XIII task ensemble,0.950344614996,ConPLex refit ×5,0.915760712184,0.0345839028,,,E046
+04_R08287,BioSNAP / original ConPLex split,5497,pairs,AUROC,higher,M,XIII task ensemble,0.97812210824,ConPLex refit ×5,0.919576927609,0.0585451806,,,E046
+04_R08363,BioSNAP / cold drug / original ConPLex split,5593,pairs,AUROC,higher,M,XIII task ensemble,0.941683524114,ConPLex refit ×5,0.894894851806,0.0467886723,,,E046
+04_R08439,BioSNAP / cold protein / original ConPLex split,5340,pairs,AUROC,higher,M,XIII task ensemble,0.93667059152,ConPLex refit ×5,0.859304051044,0.0773665405,,,E046
+05_R07963,SwissTargetPrediction 2014 / ChEMBL 16 / Sampled,1797,pairs,AUROC,higher,S,XVI measured_auc,0.94751610659,SwissTargetPrediction 2014,0.937543645595,0.0099724610,-0.00892381854056,0.0294586795312,revisited.tsv
+05_R07965,SwissTargetPrediction 2014 / ChEMBL 16 / Sampled,1797,pairs,AP,higher,S,XVI measured_auc,0.933820856816,SwissTargetPrediction 2014,0.902339118709,0.0314817381,0.00888297097968,0.0554824854579,revisited.tsv
+05_R09375,Six screening arms / measured selectivity,84578,choices,Choice,higher,R,matched_endpoint_48,0.810817187787,PPB3 mean,0.814401852231,-0.0035846644,-0.020941932738,0.0137726038489,revisited.tsv
+05_R09376,Six screening arms / measured selectivity,84578,choices,Choice,higher,R,matched_endpoint_48,0.810817187787,PPB4 active max,0.817918607689,-0.0071014199,-0.0243018769332,0.0100990371275,revisited.tsv
+05_R09858,PKIS and other development screens / 364 shared kinases / PKIS1,184,compounds,MAP@10,higher,R,split_support,0.42165715930203074,PPB3 mean,0.599804596471,-0.1781474372,-0.2804326551801163,-0.07364856216613563,kinase/family_check/scores.tsv
+05_R09876,PKIS and other development screens / 364 shared kinases / PKIS1,184,compounds,MAP@10,higher,R,split_support,0.42165715930203074,PPB4 active max,0.413560025238,0.0080971341,-0.061503479780353615,0.07660190173665025,kinase/family_check/scores.tsv
+06_row_1,H1 registered / Binding,47278,records,Active@10,higher,R,report_slack,0.8235331443800499,PPB3 mean,0.6740767375946529,0.1494564068,0.10131514940194652,0.1975976641688475,S04
+06_row_3,H1 registered / Binding,47278,records,Active@10,higher,R,report_slack,0.8235331443800499,PPB4 active max,0.67737636955878,0.1461567748,0.09805291636117908,0.19426063328136078,S04
+06_row_5,H1 registered / Binding,5396,records,Weak@10,lower,R,report_slack,0.3356189770200148,PPB3 mean,0.4106745737583395,0.0750555967,-0.02996624360231899,0.18007743707896834,S04
+06_row_7,H1 registered / Binding,5396,records,Weak@10,lower,R,report_slack,0.3356189770200148,PPB4 active max,0.35748702742772426,0.0218680504,-0.07229428148707637,0.11603038230249518,S04
+06_row_8,H1 registered / Binding,1898,panels,Preference,higher,R,report_slack,0.8984392252753685,PPB3 mean,0.7854801072485181,0.1129591180,0.05881412421086574,0.16710411184283505,S04
+06_row_10,H1 registered / Binding,1898,panels,Preference,higher,R,report_slack,0.8984392252753685,PPB4 active max,0.7398150465818112,0.1586241787,0.09694699845950003,0.22030135892761507,S04
+06_row_56,H1 screened / Binding,47187,records,Active@10,higher,R,pruned_report_slack,0.8232352130883506,PPB3 mean,0.6737236950855109,0.1495115180,0.10130898674060494,0.19771404926507458,S04
+06_row_58,H1 screened / Binding,47187,records,Active@10,higher,R,pruned_report_slack,0.8232352130883506,PPB4 active max,0.6770296903808253,0.1462055227,0.09803904003884828,0.19437200537620247,S04
+06_row_60,H1 screened / Binding,5390,records,Weak@10,lower,R,pruned_report_slack,0.3346938775510204,PPB3 mean,0.4100185528756957,0.0753246753,-0.029815443814969866,0.1804647944643205,S04
+06_row_62,H1 screened / Binding,5390,records,Weak@10,lower,R,pruned_report_slack,0.3346938775510204,PPB4 active max,0.3567717996289425,0.0220779221,-0.07220047320710396,0.11635631736294813,S04
+06_row_63,H1 screened / Binding,1895,panels,Preference,higher,R,pruned_report_slack,0.8981465169248809,PPB3 mean,0.7856682024051121,0.1124783145,0.05827093584150431,0.16668569319803347,S04
+06_row_65,H1 screened / Binding,1895,panels,Preference,higher,R,pruned_report_slack,0.8981465169248809,PPB4 active max,0.7399308487663734,0.1582156682,0.09645383076215788,0.2199775055548576,S04
+06_row_147,C2 / Clean approved drugs,100,drugs,Hit@1,higher,M,breadth_mild_order,0.53,PPB3 seven refits,0.51,0.0200000000,,,F06
+06_row_148,C2 / Clean approved drugs,100,drugs,Hit@10,higher,M,breadth_mild_order,0.82,PPB3 seven refits,0.82,0.0000000000,,,F06
+06_row_149,C2 / Clean approved drugs,100,drugs,Hits@10,higher,M,breadth_mild_order,244.0,PPB3 seven refits,234.0,10.0000000000,,,F06
+06_row_150,C2 / Clean approved drugs,100,drugs,MAP@10,higher,M,breadth_mild_order,0.3336122881840551,PPB3 seven refits,0.3184883128367655,0.0151239753,,,F06
+06_row_151,C2 / Clean approved drugs,100,drugs,Recall@10,higher,M,breadth_mild_order,0.48844306007689375,PPB3 seven refits,0.47254728705878024,0.0158957730,,,F06
+06_row_152,C2 / Clean approved drugs,100,drugs,MRR@10,higher,M,breadth_mild_order,0.618936507936508,PPB3 seven refits,0.6062857142857144,0.0126507937,,,F06
+06_row_209,Matched F5 / BioSNAP cold protein,5340,pairs,auc,higher,M,B_specific_mean,0.9249488374026534,"Komet B matched, 18 forecasts",0.8708251854240388,0.0541236520,0.03528638709658019,0.07296091686064918,F08 F09
+06_row_210,Matched F5 / BioSNAP cold protein,5340,pairs,ap,higher,M,B_specific_mean,0.9330124054167755,"Komet B matched, 18 forecasts",0.8918699036028392,0.0411425018,0.02346476008247071,0.0588202435454019,F08 F09
+06_row_211,Matched F5 / BioSNAP cold protein,5340,pairs,mcc,higher,M,B_specific_mean,0.6952472720939727,"Komet B matched, 18 forecasts",0.6156522109874077,0.0795950611,0.044518246728388285,0.11467187548474173,F08 F09
+06_row_212,Matched F5 / BioSNAP cold protein,5340,pairs,precision,higher,M,B_specific_mean,0.9423274974253347,"Komet B matched, 18 forecasts",0.8844984802431611,0.0578290172,0.032445958330826634,0.08321207603352054,F08 F09
+06_row_213,Matched F5 / BioSNAP cold protein,5340,pairs,recall,higher,M,B_specific_mean,0.7098525989138867,"Komet B matched, 18 forecasts",0.6772692009309542,0.0325833980,-0.002845803330837955,0.068012599296703,F08 F09
+06_row_216,Atlas raw / query_mixed,168,drugs,macro AUROC,higher,R,order_kernelDorderedMarginKi,0.8658555902,DTA Atlas / avg_ic50,0.8357952906,0.0300602996,-0.0127242042,0.0728448035,P01
+06_row_218,Atlas raw / query_Kd,35,drugs,macro AUROC,higher,R,exchange_turn_guard_bias_biology,0.8316823131,DTA Atlas / avg_kd,0.8226592827,0.0090230304,-0.0531709636,0.0712170245,P01
+06_row_220,Atlas raw / query_Ki,44,drugs,macro AUROC,higher,R,order_kernelDchemicalMarginKd,0.9133522727,DTA Atlas / avg_ki,0.8754613442,0.0378909285,-0.0339062186,0.1096880756,P01
+06_row_222,Atlas raw / query_IC50,110,drugs,macro AUROC,higher,R,order_kernelDorderedMarginKi,0.8735264564,DTA Atlas / avg_ic50,0.8777238415,-0.0041973851,-0.0541595824,0.0457648122,P01
+06_row_232,Atlas raw / protein_mixed,351,proteins,macro AUROC,higher,R,all_offset_level_activity_45,0.8025222046,DTA Atlas / avg_kd,0.7780191299,0.0245030747,,,P01
+06_row_233,Atlas processed / protein_mixed,351,proteins,macro AUROC,higher,R,all_offset_level_activity_45,0.8025222046,DTA Atlas / equal_rank,0.8358468376,-0.0333246330,,,P01
+06_row_234,Atlas raw / protein_Kd,231,proteins,macro AUROC,higher,R,all_carry_raw_order,0.810470363,DTA Atlas / avg_kd,0.8810582439,-0.0705878809,-0.1001577803,-0.0410179816,P01
+06_row_236,Atlas raw / protein_Ki,42,proteins,macro AUROC,higher,R,screen_doseXbasicMeanKi,0.9103043055,DTA Atlas / avg_ki,0.9463802401,-0.0360759346,-0.0665087106,-0.0056431587,P01
+06_row_238,Atlas raw / protein_IC50,93,proteins,macro AUROC,higher,R,screen_shapedirectMeanKi,0.8139986102,DTA Atlas / avg_ic50,0.8741138988,-0.0601152886,-0.1258798381,0.0056492608,P01
+06_row_250,Atlas reversals raw / all,480,drug_pairs,macro_drug_pair,higher,R,exchange_turn_guard_adjust_biology,0.8438438906,DTA Atlas / avg_kd,0.9084859595,-0.0646420689,,,P02
+06_row_251,Atlas reversals processed / all,480,drug_pairs,macro_drug_pair,higher,R,exchange_turn_guard_adjust_biology,0.8438438906,DTA Atlas / normalized_avg_kd,0.9095114363,-0.0656675457,,,P02
+06_row_272,Literature only / DrugBAN BioSNAP,907,pairs,AUROC,higher,L,historical best source,0.8520519303705144,DrugCMF Source,0.822,0.0300519304,,,B05
+06_row_278,Literature only / DrugBAN BindingDB,1779,pairs,AUROC,higher,L,historical best source,0.6410456084900746,DrugCMF Source,0.702,-0.0609543915,,,B05
+06_row_280,Later review / Shared axis of 2117,14632,positive queries,MAP@10,higher,R,Two-bank review,0.742965487353741,PPB3 mean of seven released networks,0.40094914277903615,0.3420163446,0.29032434086684367,0.3937083482825662,P17
+06_row_290,Later review / Shared axis of 2117,14632,positive queries,MAP@10,higher,R,Two-bank review,0.742965487353741,PPB4 maximum of four active networks,0.41596056246066254,0.3270049249,0.2752009455085194,0.37880890427763764,P17
+06_row_300,Later review / Shared axis of 2117,14632,positive queries,MAP@10,higher,R,Two-bank review,0.742965487353741,ConPLex released,0.026083438831610642,0.7168820485,0.6777285437453328,0.7560355532989284,P17
+06_row_325,Later review / Shared axis of 555,10627,positive queries,MAP@10,higher,R,Two-bank review,0.7605693846777094,CMTNN 35,0.044790072506737603,0.7157793122,0.6621727698074762,0.7693858545344672,P17
+06_row_340,Later review / Shared axis of 653,11039,positive queries,MAP@10,higher,P,Two-bank review,0.7455399466003753,SuperPred 3.0 ChEMBL 29 count-matched reconstruction,0.060140143459624394,0.6853998031,0.6298662223910712,0.7409333838904306,P17
+06_row_345,Later review / Shared axis of 457,7484,positive queries,MAP@10,higher,R,Two-bank review,0.7359608372641175,TargetNet RF,0.06099325828080505,0.6749675790,0.6282728460969419,0.7216623118696833,P17
+06_row_350,Six arms / Equal-screen weighting,84578,choices,Choice,higher,R,explore_order_reverse_16_0.3_all_0.95,0.8038262961587632,PPB3 mean,0.8144018522310408,-0.0105755561,,,S09
+06_row_351,Six arms / Equal-screen weighting,162821,reversals,Ordering,higher,R,explore_order_reverse_16_0.3_all_0.95,0.8461788564909823,PPB3 mean,0.8402019949777045,0.0059768615,,,S09
+06_row_352,Six arms / Equal-screen weighting,162821,reversals,Both right,higher,R,explore_order_reverse_16_0.3_all_0.95,0.5768987399159945,PPB3 mean,0.5153023839187595,0.0615963560,,,S09
+06_row_353,Six arms / Equal-screen weighting,84578,choices,Choice,higher,R,explore_order_reverse_16_0.3_all_0.95,0.8038262961587632,PPB4 active max,0.8179186076893292,-0.0140923115,,,S09
+06_row_354,Six arms / Equal-screen weighting,162821,reversals,Ordering,higher,R,explore_order_reverse_16_0.3_all_0.95,0.8461788564909823,PPB4 active max,0.8231411433780387,0.0230377131,,,S09
+06_row_355,Six arms / Equal-screen weighting,162821,reversals,Both right,higher,R,explore_order_reverse_16_0.3_all_0.95,0.5768987399159945,PPB4 active max,0.5054572611971029,0.0714414787,,,S09

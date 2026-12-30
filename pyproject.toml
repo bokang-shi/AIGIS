@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "1.0.0"
+version = "1.1.0"
 description = "Human protein target prediction for small molecules and compound libraries"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -49,7 +49,7 @@ ml = ["numpy==1.26.4", "scipy==1.17.1", "scikit-learn==1.2.0", "joblib==1.6.0"]
 aigis-historical = "aigis.release.historical:main"
 aigis-research = "aigis.release.cli:main"
 aigis-xv = "aigis.phase15.__main__:main"
-aigis = "aigis.cli:main"
+aigis = "aigis.release.cli:entry"
 aigis-gui = "aigis.gui.cli:main"
 
 [project.urls]

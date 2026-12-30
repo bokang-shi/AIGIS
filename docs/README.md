@@ -1,25 +1,24 @@
 # AIGIS documentation
 
-[Explore example predictions](https://bokang-shi.github.io/AIGIS/examples.html) · [Source code](../src/aigis/release/) · [Example files](../examples/research/)
+## Use the software
 
-## Using AIGIS
-
-| Task | Guide |
+| Task | Start here |
 | --- | --- |
-| Install the software or check structures without weights | [Installation](research-release.md) |
-| Predict from SMILES or a library, read results and export files | [Prediction workspace](private-staging.md) |
-| Choose a catalogue, objective and engine | [Prediction options](release-1.0.md) |
-| Automate a local workflow | [Command line](research-release.md#run-a-prediction) · [HTTP API](private-staging.md#api-contract) |
-| Interpret a score or a withheld result | [Evidence fields](research-release.md#read-the-evidence) |
+| Walk through a prediction | [Illustrated user guide](AIGIS_User_Guide.pdf) · [Saved example explorer](https://bokang-shi.github.io/AIGIS/examples.html) |
+| Install the package or verify models | [Installation](research-release.md) |
+| Supply a SMILES string or a library | [Local workspace](private-staging.md) · [Six example compounds](../examples/research/AIGIS_Example_Library.tsv) |
+| Automate predictions | [Command line and Python](research-release.md#run-a-prediction) · [HTTP API](private-staging.md#api-contract) |
 
-## Methods and evaluation
+## Understand the method
 
-- [Architecture v1.0](architecture.md) describes the six stages from molecule to target list.
-- [Agreement](agreement.md) explains how molecular estimates and evidence from related compounds are combined.
-- [Specialist H](historical-acquisition.md) covers acquisition and ranking. [Execution environments](historical-backends.md) explains when a shortlist may change.
-- [Research results](https://bokang-shi.github.io/AIGIS/research.html) summarise matched development comparisons. The [research tree](../research/) contains methods and supporting evidence.
-- [Illustrated guides](study/) follow a molecule and a library through the models.
+[Architecture and model inventory](architecture.md) · [Principal diagram](study/architecture.pdf) · [Concise reference](study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete technical guide](study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 
-## Deployment
+## Evaluate the evidence
 
-[Private assets](research-release.md#asset-map-and-recovery) · [Scheduled providers](release-1.0.md#private-provider-contract) · [Batch prediction](reviewed-batch.md) · [CPU performance](cpu-acceleration.md) · [Access terms](../LICENSING.md)
+The [benchmark comparison](evidence/benchmark-comparison.md) groups like-for-like runs and separates historical scores from installed software checks. The [manuscript index](evidence/manuscript-index.md) links each claim to its source and scope. [Model and data access](../LICENSING.md) explains which resources are supplied separately.
+
+## Research history
+
+[Archive map and recovery](history.md) · [Releases](../CHANGELOG.md) · [Study guide sources](study/README.md)
+
+The release documentation above describes **software 1.1.0** and **architecture 1.0**. Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.

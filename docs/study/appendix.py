@@ -38,7 +38,7 @@ def paths():
                 (
                     '4',
                     '`installation.py`',
-                    'Read Installation.read, accepts, locations and audit. Check which files the selected profile requires.',
+                    'Begin in prediction.py. Trace paths into Installation.read, accepts, locations and audit.',
                 ),
                 (
                     '5',
@@ -48,7 +48,7 @@ def paths():
                 (
                     '6',
                     '`established.py` and `experimental.py`',
-                    'Follow predict, _rank and _select. Where does Agreement change the order before Selective?',
+                    'Follow predict, _rank and _select. Where does sign calibration change support before admission?',
                 ),
                 (
                     '7',
@@ -133,8 +133,8 @@ def library_map():
 def specialists():
     return page(
         13,
-        'Find the other operating routes',
-        'The six responsibilities are shared. The reviewed predictor, optional response scorer and offline historical reconstruction have distinct model dependencies.',
+        'Locate the specialised calculations',
+        'The Full proteome calculation, response annotator and learned admission prior rely on distinct fitted resources. Follow each one from its call site.',
         'P18 · community/predict18.py   /   P20 · reviewed.py, response/, native/   /   docs/historical-acquisition.md',
         sub('Reviewed human catalogue'),
         table(
@@ -174,8 +174,8 @@ def specialists():
                     'MixedResponseScorer and mixed_margin combine the three response variants. Read response/weights.json for the expected checkpoint identities.',
                 ),
                 (
-                    'Release   `historical.py`',
-                    'execute selects encode, finish or predict. verify checks the distinct historical output.',
+                    'Release   `admission.py`',
+                    'Admission checks availability and extracts the order. integrate aligns query and target identifiers.',
                 ),
                 (
                     'P20   `native/acquisition_fast20.py`',
@@ -266,16 +266,16 @@ def restore():
         code(
             'python scripts/release_inventory.py',
             'python -m unittest discover -s tests -p "test_research_release.py" -v',
-            'aigis-research check',
+            'aigis check',
             title='Source and contract checks   /   from an installed checkout',
             caption='These checks do not reconstruct licensed data or fit models. Run the public example preparation from Chapter 9 to test the chemistry parser.',
         ),
         sub(
             'The private operator’s recovery procedure',
-            'Read the installation’s logical roots and file inventory. WORK supplies earlier chemistry, XVIII provides reviewed bundles and history, XIX holds earlier response models and XX provides updated fits and kernels. The historical route adds its own pinned dependencies.',
+            'Read the installation’s logical roots and file inventory. WORK supplies earlier chemistry, XVIII provides reviewed bundles and history, XIX holds earlier response models and XX provides updated fits and kernels. XXII adds calibrated evidence. The learned prior has its own pinned installation.',
         ),
         code(
-            'aigis-research check --installation installed.json \\',
+            'aigis check --installation installed.json \\',
             '  --inventory private-inventory.json',
             title='Use an authorised allocation for a substantial model audit',
             caption='A missing model requires its matching pack. Preserve each relative path, filename case, byte content and line ending. Compare the restored file sizes and digests with the known inventory.',
@@ -293,8 +293,8 @@ def restore():
                     'The checked Torch runtime has its own NumPy and scientific dependencies. Reviewed and response calculations can be CPU-only.',
                 ),
                 (
-                    'Historical H',
-                    'The E encoder adds a CUDA environment. The H receiver needs substantial host RAM and executable temporary storage.',
+                    'Learned admission',
+                    'The molecular encoder needs a CUDA environment. The CPU receiver uses host RAM and private scratch storage.',
                 ),
             ],
             font=11.2,
@@ -543,13 +543,13 @@ def questions():
 
 
 def sheets():
+    from production import inventory_map
     return [
         paths(),
         library_map(),
         specialists(),
-        inventory(),
+        inventory_map(),
         restore(),
-        tests(),
         terminology(),
         symbols(),
         evidence(),

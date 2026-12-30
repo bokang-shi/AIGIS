@@ -7,7 +7,7 @@
     const response = await fetch("assets/rankings.json", {credentials: "omit"});
     if (!response.ok) throw Error("Example unavailable");
     const data = await response.json();
-    const example = kind => data["agreement/" + kind].rows[0];
+    const example = kind => data[kind].rows[0];
     const render = kind => {
       for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.case === kind));
       const query = example(kind);
@@ -32,6 +32,7 @@
     };
     buttons.forEach(button => button.addEventListener("click", () => render(button.dataset.case)));
     render("single");
+    document.querySelector(".switch").hidden = false;
   } catch {
     document.querySelector(".switch").hidden = true;
     panel.textContent = "Open the example explorer to see the full ranking.";

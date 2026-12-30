@@ -74,7 +74,7 @@ def agreement():
     return page(
         5,
         'A second reading of the same offers',
-        'A candidate with many historical records can seem attractive even if much of its measured history is weak. The optional Agreement model separates those questions.',
+        'A candidate with many historical records can seem attractive even if much of its measured history is weak. The sign calibration separates those questions.',
         'src/aigis/release/experimental.py   /   Phase XXII archive · native/learn22.py, native/frames22.py',
         figure(219, components),
         table(
@@ -107,14 +107,14 @@ def agreement():
             'A placement change',
             'The core of 96 and 16 challengers stay intact. A different within-list order can still admit a different tenth protein. Chapter 12 compares this intervention with an additional change to Joint contacts.',
         ),
-        label='Stage 4   /   Optional Agreement profile',
+        label='Stage 4   /   Measured-sign calibration',
     )
 
 
 def calculation():
     return page(
         5,
-        'How Agreement can reverse a decision',
+        'How sign calibration can reverse a decision',
         'Consider two of the same 112 offers in one fitted role. All values here are illustrative. Let L(p) = ln[p / (1 − p)] denote log odds.',
         'src/aigis/release/experimental.py · combine   /   Phase XXII archive · joint/response22.py',
         table(
@@ -323,7 +323,7 @@ def operational():
             'Two checks with different meanings',
             'Thirty requests, including seven kernel controls, and 17 cross-checks passed. A separate omitted-role replay matched 916,150 ordered positions per strategy across 20 role and layout combinations. Each molecule appears in several layouts.',
         ),
-        label='Operator comparison   /   Optional Agreement profile',
+        label='Operator comparison   /   Measured-sign calibration',
     )
 
 

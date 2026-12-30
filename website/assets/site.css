@@ -76,6 +76,12 @@ figcaption { justify-content: space-between; font-size: 14px; }
 .toc { display: grid; gap: 12px; align-content: start; position: sticky; top: 26px; font-size: 14px; }
 .toc a { font-weight: 480; color: var(--muted); }
 .toc span { margin-bottom: 4px; }
+.toc .download { margin-top: 8px; color: var(--jade); font-weight: 620; }
+.choices { row-gap: 18px; }
+.diagram { background: white; border: 1px solid var(--line); border-radius: 9px; padding: clamp(12px, 2vw, 24px); margin-block: 24px; }
+.diagram img { width: 100%; max-width: 610px; height: auto; display: block; margin-inline: auto; }
+.diagram figcaption { flex-wrap: wrap; gap: 5px 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.diagram a:first-child { display: block; }
 .reading h2 { margin-bottom: 17px; }
 .reading section+section { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 30px; }
 .reading ul, .steps { padding-left: 1.3em; }
@@ -94,10 +100,10 @@ pre { background: #122e27; color: #ebfaf2; border-radius: 8px; padding: 17px; fo
 .inputs>label:first-child { margin-top: 0; }
 select { border-radius: 6px; background: #fff; border: 1px solid #9cb4a8; font-size: 14px; padding: 10px; color: var(--forest); width: 100%; }
 .inputs img { margin-top: 10px; }
-.inputs code { font-size: 13px; display: block; overflow-wrap: anywhere; padding: 10px; background: var(--paper); border-radius: 6px; }
-.inputs .small, .inputs a, details, .data>p, .data>a { display: block; margin-top: 14px; }
-.inputs a, summary { color: var(--jade); font-size: 14px; font-weight: 550; }
-summary { cursor: pointer; }
+.inputs code { font-size: 12px; display: block; overflow-wrap: anywhere; padding: 10px; background: var(--paper); border-radius: 6px; }
+.inputs .small, .inputs a, .data>p, .data>a { display: block; margin-top: 14px; }
+.inputs a { color: var(--jade); font-size: 14px; font-weight: 550; }
+
 .scroll { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); background: white; border-radius: 9px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 caption { text-align: left; padding: 12px 16px; }
@@ -107,6 +113,12 @@ td { border-top: 1px solid var(--line); }
 td:first-child, th:first-child, .explorer :is(td,th):nth-child(2) { text-align: left; }
 .explorer tr:first-child td { background: #f3f9f5; color: var(--forest); font-weight: 600; }
 .explorer td:nth-child(2) { font-family: var(--font-technical); }
+.explorer td a { text-decoration: underline; text-decoration-color: #a3c1b1; text-underline-offset: 3px; }
+.explorer td a:hover { text-decoration-color: currentColor; }
+#release { border-top: 1px solid var(--line); padding-top: 14px; }
+.inputs #source { margin-top: 3px; }
+#query-field[hidden] + img { margin-top: 14px; }
+.inputs select { min-height: 44px; }
 @media(max-width:900px) {
   .bar { gap: 20px; }
   .repo { padding-left: 17px; }
@@ -114,6 +126,7 @@ td:first-child, th:first-child, .explorer :is(td,th):nth-child(2) { text-align: 
   .preview { padding: 19px; }
   .hero h1 { font-size: 46px; }
   .explorer { grid-template-columns: 280px minmax(0,1fr); }
+  .explorer th { white-space: normal; }
   .inputs { padding: 17px; }
   th,td { padding-inline: 10px; }
 }
@@ -132,6 +145,7 @@ td:first-child, th:first-child, .explorer :is(td,th):nth-child(2) { text-align: 
   .reading aside { display: none; }
   .about { padding-bottom: 0; gap: 10px; }
   .inputs img { max-height: 158px; object-fit: contain; }
+  .inputs code { font-size: 13px; }
   .commands { grid-template-columns: minmax(0,1fr); gap: 0; }
   .terms { grid-template-columns: 1fr; gap: 6px; }
   .terms dd { margin-bottom: 5px; }
@@ -142,10 +156,18 @@ td:first-child, th:first-child, .explorer :is(td,th):nth-child(2) { text-align: 
 }
 @media(max-width:480px) {
   .hero h1 { font-size: clamp(36px,10.8vw,46px); }
+  pre { font-size: 13px; padding: 14px; }
   .cta a { width: 100%; text-align: center; }
   .bar nav a { font-size: 12px; }
   .reading .scroll { margin-inline: -5px; }
   .reading th { white-space: normal; }
   th,td { padding: 9px 8px; }
-  .explorer :is(th,td) { font-size: 12px; }
+  .explorer :is(th,td) { font-size: 12px; padding-inline: 6px; }
+  .inputs select { font-size: 16px; }
+  .inputs, .preview { padding: 16px; }
+}
+@media(max-width:360px) {
+  .explorer :is(th,td) { padding-inline: 3px; }
+  .explorer :is(th,td):last-child { white-space: normal; }
+  .inputs { padding: 13px; }
 }

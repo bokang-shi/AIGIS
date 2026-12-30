@@ -27,7 +27,7 @@ FOREST, JADE, SAGE, CELADON = '#173D2D', '#36785B', '#91AC87', '#E3EBE1'
 FOG, SOFT, INK, GREY = '#F2F6F0', '#F8FAF7', '#202923', '#465B50'
 SILVER, STONE, WHITE, WARN, WARM = '#BBCDC0', '#65756C', '#FFFFFF', '#913C34', '#FBF4F1'
 R, B, C, Q, S = 'Carlito', 'CarlitoStrong', 'Cousine', 'StudyMath', 'StudyMathBold'
-VERSION = '1.0.0rc1'
+VERSION = '1.1.0'
 BOOK = "Manager Cat's Complete Technical and Workflow Guide"
 QUICK = 'Architecture and Workflow Reference'
 STAGES = [
@@ -46,11 +46,11 @@ CHAPTERS = [
     ('Admission and ranking', 'From competing offers to a ranked list'),
     ('Joint Prediction', 'What each additional molecule can change'),
     ('Selectivity and response', 'Separate a ranking decision from a response estimate'),
-    ('Reviewed coverage', 'Trace the 20,429-protein route'),
+    ('Full human proteome', 'Trace the 20,429-protein search'),
     ('Delivery', 'Run, inspect and explain a prediction'),
     ('Training', 'Rebuild the evidence without leaking outcomes'),
     ('Benchmark interpretation', 'Choose the correct denominator and comparison'),
-    ('Research decisions', 'Trace the history and prepare for discussion'),
+    ('Research history', 'Compare earlier methods and archived examples'),
     ('Reference material', 'Find the implementation and supporting evidence'),
 ]
 CHECKS, WIDTHS, MISSING = [], {}, set()

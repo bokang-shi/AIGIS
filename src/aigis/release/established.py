@@ -107,7 +107,7 @@ class Models:
         return Neighbours(self.molecule.scanner.sc)
 
 
-def _rank(packet, library, scanner, models):
+def _rank(packet, library, scanner, models, *, request=None, admission=None):
     """Evaluate a single molecular panel and optionally one graph over the complete library."""
     f = packet
     installation = models.installation
@@ -145,6 +145,11 @@ def _rank(packet, library, scanner, models):
             info.update(peer_weight=float(front.trust[i]),
                         contributing_peers=int(front.op.indptr[i + 1] - front.op.indptr[i]),
                         shared=bool(front.trust[i] > 0))
+    if admission is not None:
+        from .admission import integrate
+        decisions, ledger = integrate(request, f.positions, models.names, decisions, admission)
+        for meta, detail in zip(row_info, ledger, strict=True):
+            meta.update(detail)
     selected = decisions
     if scanner is not None:
         chunks, selection = [], []
@@ -157,6 +162,7 @@ def _rank(packet, library, scanner, models):
     notes = []
     for i, order in enumerate(selected):
         row = []
+        frozen = list(decisions[i])
         for rank, t in enumerate(order):
             col = np.searchsorted(f.axis, t)
             fields_for_target = dict(retrieval_score=float(posterior[i, col]),
@@ -164,6 +170,8 @@ def _rank(packet, library, scanner, models):
                                      ranking_score=float(ranking[i, col]), selection_score=None)
             info = dict(kernel_offer=bool(t in offers[i]),
                         molecular_top_ten=bool(t in initial[i]), balanced_top_ten=bool(t in decisions[i]))
+            if admission is not None:
+                info["balanced_rank"] = frozen.index(t) + 1 if t in frozen else None
             if scanner is not None:
                 fields_for_target["selection_score"], info["selective"] = selection[i][rank]
             row.append((fields_for_target, info))
@@ -171,7 +179,7 @@ def _rank(packet, library, scanner, models):
     return selected, voters, row_info, notes
 
 
-def predict(request, installation: Installation, scorer=None, *, models=None) -> dict:
+def predict(request, installation: Installation, scorer=None, *, models=None, admission=None) -> dict:
     """Compute a new guarded request. No supplied candidate set or identity mask."""
     direct.check_profile(request, kernel=True)
     joint = request.mode == JOINT
@@ -194,7 +202,7 @@ def predict(request, installation: Installation, scorer=None, *, models=None) ->
         orders, voters, rows, targets = [], 0 if joint else None, [], []
         if len(packet.positions):
             scanner = models.scanner if request.objective == "selective" else None
-            orders, voters, rows, targets = _rank(packet, library, scanner, models)
+            orders, voters, rows, targets = _rank(packet, library, scanner, models, request=request, admission=admission)
     stamp = dict(sources=check.SIGNATURE, mapping=direct.AXIS, history=direct.HISTORY,
                  guard=direct.GUARD, molecular=app.FORECAST, shared=app.BINDING if joint else None,
                  voters=voters, role="mean", submitted=request.size, approved=len(packet.positions),
@@ -209,10 +217,19 @@ def predict(request, installation: Installation, scorer=None, *, models=None) ->
                      agreement_weights=AGREEMENT_ASSETS, conflict_discount=joint)
     if request.objective == "selective":
         stamp.update(search=dict(kernel=KERNEL, protected=PREFIX, contenders=DEPTH))
+    if admission is not None:
+        stamp["admission"] = {k: v for k, v in admission.items() if k != "orders"}
     result = direct.deliver_rows(request, packet.positions, orders, names, stamp, scorer)
     for row, extra, items in zip(result["results"], rows, targets, strict=True):
         row["evidence"].update(extra)
-        if agreement:
+        if extra.get("admission") == "learned":
+            route = "integrated_joint" if joint else "integrated_independent"
+            if request.objective == "selective":
+                route += "_selective"
+            row["applied"] = route
+            for item in row["targets"]:
+                item["evidence"]["ordering"] = route
+        elif agreement:
             route = "agreement_relay" if joint and voters > 1 else "agreement_molecular"
             if request.objective == "selective":
                 route += "_selective"

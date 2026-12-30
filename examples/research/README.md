@@ -1,4 +1,10 @@
-# Reproducing the research examples
+# Example molecules and reference outputs
+
+Open the [six-compound TSV](AIGIS_Example_Library.tsv) in the [current workspace](../../docs/private-staging.md) or run the [CLI](../../docs/research-release.md#run-a-prediction). All four JSON inputs use the current request contract. Version 1.1.0 operational checks are described in the [evidence index](../../docs/evidence/manuscript-index.md).
+
+## Archived reference results
+
+The stored outputs below retain their original software and fitted configurations. A current run may issue a different order.
 
 These small raw-SMILES requests have no activity labels. Their outputs demonstrate what the installed model actually emitted. They are unsuitable for measuring prediction quality. All four examples accepted every submitted row.
 

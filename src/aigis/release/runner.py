@@ -15,7 +15,7 @@ from .installation import Installation, check_sources
 
 
 def predict(request_path: Path, output: Path, installation_path: Path, *,
-            timeout: float | None = None, quiet: bool = False) -> dict:
+            timeout: float | None = None, quiet: bool = False, admission=None) -> dict:
     if output.is_symlink() or output.exists():
         raise FileExistsError("Use a new output directory.")
     check_sources()
@@ -32,6 +32,10 @@ def predict(request_path: Path, output: Path, installation_path: Path, *,
         source, settings = scratch / "request.json", scratch / "installation.json"
         write_new(source, encode(payload))
         installation.save(settings)
+        if admission is not None:
+            if req.coverage != "established":
+                raise ValueError("Invalid admission axis.")
+            write_new(scratch / "admission.json", encode(admission))
         cmd = [sys.executable, "-B", "-m", "aigis.release.worker",
                str(source), str(output.absolute()), str(settings)]
         proc = subprocess.Popen(cmd, env=env, cwd=scratch, stdin=subprocess.DEVNULL,

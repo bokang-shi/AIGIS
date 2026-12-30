@@ -1,57 +1,26 @@
 # Prediction workspace
 
-[Install AIGIS](research-release.md) · [Example results](https://bokang-shi.github.io/AIGIS/examples.html) · [API](#api-contract)
+[Illustrated guide](AIGIS_User_Guide.pdf) · [Installation](research-release.md) · [HTTP API](#api-contract)
 
-## Try the interface
+## Open a workspace
 
-From an environment with fitted models and a configured `cpu.json`, run
+Open **Start → AIGIS** on the configured Windows computer. On another installation, run `aigis serve --installation aigis.json --warm --open`. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
 
-```bash
-aigis-research serve --installation cpu.json --warm --open
-```
-
-For structure previews without a model, use `aigis-research serve --prepare-only --open` instead. Copy the text after **Private session token** in the launcher into the browser. Keep the launcher running. **Lock session** clears the current view. To stop the server, press Ctrl+C in its terminal.
-
-### Both catalogues on Windows
-
-With the [dual installation](research-release.md#windows-browser-launch), start the workspace with `aigis-research serve --installation both.json --warm --local-reviewed --open`. In **Target coverage**, choose **Established** (2,117 proteins) or **Full proteome** (20,429 reviewed human proteins). Both run locally on the CPU. Save results before changing coverage. The first prediction loads the selected model. Switching catalogues unloads the previous worker, and five idle minutes release the Reviewed worker.
-
-On a provisioned machine, add `--local-specialist specialist.json` to enable [Specialist H](local-specialist.md) under Established. It runs locally on the GPU and CPU. H and the other local engines share one queue.
-
-Full proteome supports Balanced and Selective for Independent Prediction. Joint Prediction uses Balanced. Start with **Try one** or **Try library** to check the installation.
+Open the address printed in the terminal and copy the value after **Private session token** into the browser. Leave the terminal open. The credential stays in that tab's memory. Use **Lock session** to clear the view. Stop the server with Ctrl+C when finished.
 
 ## Make a prediction
 
-1. Select **Try one** or paste one parent SMILES per line. You can also open a `.txt`, `.smi` or `.tsv` file up to 1 MiB. In a TSV, use `query_id` and `smiles` as column names. In a SMILES file, put the structure first and an optional ID second.
-2. Choose **Independent Prediction** for individual molecules. Choose **Joint Prediction** to share evidence across a library of at least two distinct structures. Keep the complete library together.
-3. **Check inputs** draws each structure. **Predict** runs a local model. For a scheduled engine, confirm the transfer and choose **Submit job**. The workspace shows a selector only when there is a choice. The first prediction loads the model. Keep the launcher open to reuse it for subsequent requests.
-4. Use **Query** to change molecules. Select a UniProt accession for evidence. A dash indicates a missing or inapplicable value. A withheld result has a reason in the query status.
-5. Save **Ranked targets** for a spreadsheet or **All evidence** for analysis. The export covers every input. Save the files before changing your inputs or settings. Downloads are available for 30 minutes after completion.
+1. Choose **Try one** or **Try library**, paste parent SMILES or open the [six-row library](../examples/research/AIGIS_Example_Library.tsv). Paste one structure per line, optionally preceded by a unique ID and a tab. Files can use plain text, SMILES followed by an optional identifier in .smi or query_id and smiles columns in .tsv.
+2. Choose **Independent Prediction** for separate estimates or **Joint Prediction** for a related library. Keep at least two distinct structures together for Joint.
+3. Choose **Established targets** (2,117) or **Full human proteome** (20,429). Choose **Balanced** or **Selective** where offered. Full-proteome Joint uses Balanced. Tick **Include pharmacological response evidence** to annotate the ranked list.
+4. Select **Check inputs** and review the structures. Select **Predict** once. If the only available catalogue is remote, the workspace requires explicit consent before transfer. The paired Windows installation supports both catalogues locally.
+5. Select the input under **Query** and a protein accession to inspect its evidence. Save before changing inputs or settings. Each export covers the entire request.
 
-## Reading the results
+## Read the results
 
-**Balanced** favours retrieval. **Selective** uses measured evidence to reduce weak returns. In Established coverage it preserves the top three and can replace lower ranks. **Response evidence** adds a relative measure of activity for supported targets without changing the order. Requests with this option start a separate model process.
+Read ranks in order. On Established targets, the calibrated support fields describe retrieval, molecular evidence and the effect of library sharing. Learned ordering can admit a target outside that original panel. Its numerical support can be lower than the next target. Selective protects the first three Established targets and can change the remaining membership. Full human proteome results give ordinal ranks on their own axis. A missing response value may indicate an identity alert or a protein outside the response model.
 
-Compare the **Molecular** and **Ranking** columns to see how the library changed the score. H and Reviewed primarily report ranks. Use the [evidence dictionary](research-release.md#read-the-evidence) for definitions and the [engine guide](release-1.0.md) for the supported combinations.
-
-## Running a service
-
-Add `--provider provider.json` to connect a configured [scheduled provider](release-1.0.md#private-provider-contract). Local workers can stay warm between requests. Each request creates a separate library graph.
-
-<details>
-<summary>Service configuration and performance</summary>
-
-For repeated use on a supported host, `--warm --accelerated` selects the [verified Linux vector backend](cpu-acceleration.md). It retains 2.24 GiB of model arrays. Accelerator settings belong to the operator. Users cannot request this change in a molecular submission.
-
-For small libraries or single inputs, add [`--target-index`](target-index.md) to `--warm --accelerated` for single-query parallelism. The status response then includes `target_index`. This option also works with exact repeat reuse.
-
-Libraries with repeated structures can use the [within-request reuse option](repeat-acceleration.md). Add `--reuse-repeats` to `--warm --accelerated`. The authenticated status response then includes `reuse_repeats`. The same library still receives one vote per authorised owner.
-
-Startup checks the selected assets and may read several GiB. Inference on CX3 runs inside PBS. The website listens only on IPv4 loopback. Keep the browser on the laptop and use an approved private driver to submit work. A separate Reviewed installation can run directly inside its authorised allocation.
-
-For noninteractive operation, provision `AIGIS_STAGING_TOKEN` as a private random value using a local secrets facility. Use 32 to 160 characters from the letters, digits, underscore and hyphen alphabet. The launcher removes this variable from the worker environment. Keep tokens out of arguments, URLs, source control, saved scripts and batch logs.
-
-</details>
+A session with limited startup memory uses the calibrated panel. The interface discloses this and the JSON records the admission decision. A later worker error ends that request. See [installation and limits](research-release.md) and [scientific interpretation](architecture.md).
 
 ## API contract
 
@@ -67,13 +36,13 @@ Use the exact loopback origin, the `Authorization: Bearer …` header for every 
 | `GET /api/jobs/{id}` | None | `state`, available `downloads` and optional display `symbols` for issued targets |
 | `GET /api/jobs/{id}/{filename}` | None | One of the four verified files, after completion |
 
-A request contains exactly `mode`, `coverage`, `objective`, `response` and `queries`. The maximum is 512 rows, 1,024 characters per SMILES and 1 MiB for the encoded request. Each row has `query_id` and `smiles`. The operator chooses all executables, model paths, thread limits and checkpoints. The `established_model` field in `/api/status` identifies an installed kernel, average or [Agreement](agreement.md) model. The input form discloses an Agreement installation explicitly. The API accepts no uploaded code, arbitrary filenames or model choices.
+A request contains exactly `mode`, `coverage`, `objective`, `response` and `queries`. The maximum is 512 rows, 1,024 characters per SMILES and 1 MiB for the encoded request. Each row has `query_id` and `smiles`. The operator chooses all executables, model paths, thread limits and checkpoints. Installation identifiers in the status and provenance records allow operators to trace a run. The request schema accepts no file paths, executables, checkpoints or model choices.
 
 A job progresses from `queued` to `running` and then `complete` or `failed`. Only a complete job exposes downloads. A validation error returns 400, missing authorisation 401, an invalid origin 403, absent or expired resources 404, an unavailable catalogue 409 and a full queue 429. The server withholds worker details from the client. Reproduce failures using the private CLI and an unused output directory.
 
 ### Small authenticated client
 
-Run this on the same host as an installed prediction server in a private working directory. First create `library.json` using `aigis-research example library library.json`. The client prompts for the session token, submits a genuine library request and verifies all downloads. The same example with `--prepare-only` cannot submit a prediction.
+Run this on the same host as an installed prediction server in a private working directory. First create `library.json` using `aigis example library library.json`. The client prompts for the session token, submits a genuine library request and verifies all downloads. The same example with `--prepare-only` cannot submit a prediction.
 
 ```python
 from getpass import getpass
@@ -84,10 +53,11 @@ import subprocess
 import sys
 import time
 
+port = int(input("Port printed in the AIGIS terminal "))
 auth = "Bearer " + getpass("Session token ")
 
 def api(path, body=None):
-    conn = HTTPConnection("127.0.0.1", 8765, timeout=30)
+    conn = HTTPConnection("127.0.0.1", port, timeout=30)
     try:
         headers = {"Authorization": auth, "Content-Type": "application/json"}
         conn.request("GET" if body is None else "POST", path, body, headers)
@@ -122,6 +92,6 @@ subprocess.run([sys.executable, "-m", "aigis.release", "verify",
 
 ## Operating limits and privacy
 
-The service keeps at most eight records and accepts up to three outstanding jobs. One local worker and one optional provider run independently. Local jobs have a one-hour timeout. The operator driver has up to twelve hours including queue time. The in-memory record expires 30 minutes after completion. Locking the browser clears its token and view. It does not revoke the terminal token, cancel PBS work or delete files from operator storage.
+The service binds to IPv4 loopback. It accepts up to three outstanding jobs, retains up to 32 records and stops accepting new work when retained downloads reach 64 MiB. Earlier downloads expire 30 minutes after completion. A single local worker serialises model execution. A configured remote provider can run separately. For repeated local requests, the last eligible learned ordering can be reused for up to 30 minutes when only objective or response changes.
 
-Requests and verification files use private temporary directories. The historical reviewed service also records a separate persistent private result under `XVIII/private-results`. Browser downloads, existing CLI files and that historical record do not disappear when the in-memory job expires. This service offers no anonymous submission, multi-user isolation, durable job queue or institutional retention guarantee.
+Locking the browser does not revoke the terminal token, stop running work or remove saved files. Protect downloads, CLI outputs and any private provider receipts. For unattended operation supply AIGIS_STAGING_TOKEN through a private secrets facility, using a random 32–160 character URL-safe token. Keep it out of URLs, logs and source control. This is a single-operator workspace.

@@ -71,7 +71,9 @@ def main(source: Path, destination: Path, settings: Path):
     if request.coverage == "established":
         from .established import predict
         scorer = ResponseWorker(installation.auxiliary_python, config) if request.response else None
-        result = predict(request, installation, scorer)
+        extra = scratch / "admission.json"
+        admission = checked_json(extra.read_bytes()) if extra.exists() else None
+        result = predict(request, installation, scorer, admission=admission)
     else:
         result = _reviewed(source, installation, scratch, config)
     deliver(result, request, destination)

@@ -603,7 +603,7 @@ def bridge():
     return page(
         3,
         'One matrix, two kinds of evidence',
-        'This is the boundary between full-catalogue scoring and the first hard restriction on which targets can reach the final ten.',
+        'The calibrated calculation scores the full Established catalogue before narrowing the field. Peers and learned admission can still supply other targets.',
         'P20 · joint/forecast_service20.py · Collect   /   native/tail_score20.py · aligned, probabilities',
         figure(365, synthesis),
         sub(

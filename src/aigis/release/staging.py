@@ -41,7 +41,8 @@ ASSETS = {
 }
 DOWNLOADS = ("predictions.json", "targets.tsv", "status.tsv", "complete.json")
 LIFETIME = 1800
-MAX_JOBS = 8
+MAX_JOBS = 32
+MAX_RETAINED_BYTES = 64 * 1024**2
 MAX_ACTIVE = 3
 HARD_TIMEOUT = 3600
 SECURITY_HEADERS = [
@@ -114,6 +115,8 @@ class Jobs:
         self.installation = installation
         self.provider = provider
         self.local_h = bool(getattr(provider, "local", False))
+        from .admission import Admission
+        self.admission = Admission(provider) if self.local_h else None
         self.remote = (ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider")
                        if provider and not self.local_h else None)
         self.warm = warm
@@ -133,6 +136,8 @@ class Jobs:
         self.lock = Lock()
 
     def expire(self):
+        if self.admission is not None:
+            self.admission.expire()
         with self.lock:
             now = time.monotonic()
             for key, item in list(self.jobs.items()):
@@ -147,7 +152,10 @@ class Jobs:
         self.expire()
         with self.lock:
             active = sum(job.ended is None for job in self.jobs.values())
-            if active >= MAX_ACTIVE or len(self.jobs) >= MAX_JOBS:
+            # Keep downloads for their advertised lifetime. Refuse a new request
+            # at the high-water mark rather than evicting someone's earlier results.
+            retained = sum(len(data) for job in self.jobs.values() for data in (job.files or {}).values())
+            if active >= MAX_ACTIVE or len(self.jobs) >= MAX_JOBS or retained >= MAX_RETAINED_BYTES:
                 return None
             key = secrets.token_hex(16)
             job = self.jobs[key] = _Job()
@@ -163,7 +171,7 @@ class Jobs:
                 tmp = Path(folder)
                 settings, source, output = tmp / "operator.json", tmp / "request.json", tmp / "issued"
                 write_new(source, encode(payload))
-                if scheduled and self.local_h:
+                if self.local_h and request.coverage == "established":
                     from .local_specialist import SpecialistProblem
 
                     def progress(message):
@@ -175,12 +183,15 @@ class Jobs:
                     if self.reviewed is not None:
                         self.reviewed.unload()
                     try:
-                        self.provider.predict(source, output, notify=progress)
+                        ledger = self.admission(payload, request, progress)
+                        progress("Combining molecular and protein evidence")
+                        self.installation.save(settings)
+                        predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True, admission=ledger)
                     except SpecialistProblem as problem:
                         progress(str(problem))
                         raise
                     except Exception:
-                        progress("Local H could not verify the request or its fitted assets.")
+                        progress("Prediction could not complete. Check the installation and available memory.")
                         raise
                     progress(None)
                 elif scheduled:
@@ -233,6 +244,8 @@ class Jobs:
             self.session.close()
         if self.reviewed is not None:
             self.reviewed.unload()
+        if self.admission is not None:
+            self.admission.last = None
         with self.lock:
             self.jobs.clear()
 
@@ -315,6 +328,7 @@ class Staging:
         if "historical" in routes:
             offered.add("established")
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
+                    **({"admission_ready": self.jobs.admission.ready} if self.jobs and self.jobs.admission else {}),
                     **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
                     prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
                     **({"target_index": True} if self.target_index else {}),
@@ -350,13 +364,13 @@ class Staging:
                 if path == "/api/prepare":
                     rows = [dict(query_id=k, smiles=s) for k, s in zip(req.ids, req.smiles, strict=True)]
                     return _reply(start, 200, dict(rows=rows, distinct=len(set(req.smiles))))
-                scheduled = path == "/api/provider"
+                scheduled = path == "/api/provider" and not getattr(self.provider, "local", False)
                 if (not self.jobs or (scheduled and not self.provider)
                         or (not scheduled and req.coverage not in self.status()["available"])):
                     return _reply(start, 409, dict(error="This target catalogue is unavailable here."))
                 job = self.jobs.submit(payload, req, scheduled=scheduled)
                 if job is None:
-                    return _reply(start, 429, dict(error="The private job queue is full. Try later."))
+                    return _reply(start, 429, dict(error="The workspace is busy or its download storage is full. Save results and retry after earlier jobs expire."))
                 return _reply(start, 202, dict(id=job))
             except (ValueError, TypeError, RecursionError, OverflowError):
                 return _reply(start, 400, dict(error="Check the profile, identifiers and parent SMILES."))
@@ -422,7 +436,14 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         raise ValueError("Repeated-row reuse requires --accelerated.")
     if type(target_index) is not bool or (target_index and not accelerated):
         raise ValueError("A target index requires --accelerated.")
+    from .prediction import paths, onboard
+    if path:
+        path, embedded = paths(path)
+        if embedded and specialist_path:
+            raise ValueError("Only one admission configuration can be bound.")
+        specialist_path = embedded or specialist_path
     deployment = Installation.read(path) if path else None
+    local_reviewed = local_reviewed or onboard(deployment)
     if local_reviewed:
         if deployment is None:
             raise ValueError("Use --installation with --local-reviewed.")
@@ -444,7 +465,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
     provider = None
     if specialist_path:
         if provider_path or not deployment or not deployment.established:
-            raise ValueError("Use --local-specialist with an Established installation and no --provider.")
+            raise ValueError("Local admission requires an Established installation without a remote provider.")
         from .local_specialist import DesktopSpecialist
         provider = DesktopSpecialist(specialist_path)
     if provider_path:

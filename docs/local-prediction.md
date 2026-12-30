@@ -1,5 +1,7 @@
 # Predict human protein targets locally
 
+> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.0 guide](research-release.md) and [architecture](architecture.md).
+
 > **Historical guide.** See [Architecture v1.0](architecture.md) for the current research framework or [earlier configurations and releases](legacy.md) for related instructions.
 
 For the combined ranking in RC7, follow the [Fusion guide](fusion.md). Fusion can run on its own or alongside the original tasks.

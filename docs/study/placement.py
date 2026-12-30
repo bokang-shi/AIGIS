@@ -3,6 +3,7 @@
 import math
 
 from agreement import agreement, calculation
+from production import learned, ordering, packet, requisites, resolve
 from layout import (
     CELADON,
     FOG,
@@ -222,8 +223,8 @@ def independent():
     rows = [(i + 1, t, f'{v:.2f}', f'{p:.5f}', f'{p / DEN:.5f}') for i, ((t, v), p) in enumerate(zip(IND_ROWS, SIG))]
     return page(
         5,
-        'Read an Independent Prediction',
-        'Continue the T12 example. These fictitious identifiers and margins show a complete ten-target order plus the two nearest misses.',
+        'Read a calibrated Independent order',
+        'Continue the T12 example without a learned prior. These fictitious identifiers and margins show the calibrated ten and the two nearest misses.',
         'P20 · native/error_live20.py · select   /   joint/residual_relay20.py · payload   /   candidate.py',
         mathbox(
             'uᵢ = sigmoid(zᵢ)                   pᵢ = uᵢ / Σⱼ uⱼ',
@@ -239,7 +240,7 @@ def independent():
             strong=(0, 9),
             font=11.4,
             pad=4.55,
-            caption='Ranks 1 to 10 form the issued Balanced list. The other 100 offers are assumed to score below T11. Protein IDs outside the 112 receive zero molecular mass in this arm.',
+            caption='Ranks 1 to 10 form the calibrated ten. The other 100 offers are assumed to score below T11. Protein IDs outside the 112 receive zero molecular mass in this arm.',
         ),
         sub(
             'Check two numbers by hand',
@@ -247,7 +248,7 @@ def independent():
         ),
         note(
             'Where the ten can still change',
-            'For this Independent Balanced calculation, the margin order is final. Joint Prediction can replace targets through library evidence. Selective can revisit the tail. Requesting measured response alone cannot change any rank.',
+            'A verified learned order takes precedence where eligible. Joint Prediction can also use library evidence. Selective revisits the tail. Optional response leaves the chosen order intact.',
         ),
         label='Stage 4   /   Fully worked order',
     )
@@ -360,13 +361,13 @@ def choices():
                 ),
                 (
                     'Was it proposed?',
-                    'Neither the core nor the chemistry expansion contains it.',
+                    'It is absent from the core, expansion, relevant peers and learned order.',
                     'Improve discovery or use an additional source such as a supported peer.',
                 ),
                 (
                     'Was it admitted?',
-                    'Among 112 scored offers, eleven other proteins beat it.',
-                    'Check coverage bias, ranker inputs, competition and the margin at rank ten.',
+                    'It falls outside the resolved Balanced ten.',
+                    'Check the admission basis, support and competition at rank ten.',
                 ),
                 (
                     'Was it early?',
@@ -398,4 +399,4 @@ def choices():
 
 
 def sheets():
-    return [features(), rarity(), trees(), independent(), projected(), mean(), agreement(), calculation(), choices()]
+    return [features(), rarity(), trees(), agreement(), calculation(), independent(), learned(), packet(), ordering(), resolve(), requisites(), choices()]

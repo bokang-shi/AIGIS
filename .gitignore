@@ -55,3 +55,4 @@ Thumbs.db
 *.parquet
 /resources/
 /private/
+!examples/research/AIGIS_Example_Library.tsv

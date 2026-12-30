@@ -106,10 +106,11 @@ class LocalSpecialistTests(unittest.TestCase):
 
     def test_redacted_error_and_progress(self):
         req = contracts.parse(self.payload)
-        for failure, expected in ((RuntimeError("private"), "Local H could not"),
+        for failure, expected in ((RuntimeError("private"), "Prediction could not"),
                                   (SpecialistProblem("Historical reference overlap"), "Historical reference")):
             pool = staging.Jobs(self.config, provider=self.model)
-            with patch.object(self.model, "predict", side_effect=failure):
+            with patch.object(pool.admission, "ready", True), patch.object(self.model, "check"), \
+                    patch.object(self.model, "propose", side_effect=failure):
                 job = pool.submit(self.payload, req, scheduled=True)
                 pool.pool.shutdown(wait=True)
                 result = pool.get(job, None)

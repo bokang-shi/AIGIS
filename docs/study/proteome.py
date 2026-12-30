@@ -156,8 +156,8 @@ def route_map(c, w, h):
 def route():
     return page(
         8,
-        'A second implementation of six stages',
-        'Selecting reviewed coverage changes the evidence banks, nomination rules, placement model and library mechanism together. The final interface stays familiar.',
+        'Search the full human proteome',
+        'Full proteome uses a reviewed registry and support-aware rules for nomination, placement and library evidence. The final interface stays familiar.',
         'P20 · reviewed.py   /   P18 · community/predict18.py, residual/response_api18.py',
         figure(
             378,
@@ -180,7 +180,7 @@ def route():
         ),
         note(
             'Interpretation',
-            'Reviewed output is rank-only. Missing numerical retrieval, molecular or ranking scores do not imply a score of zero. An established score cannot be copied across to explain a reviewed rank.',
+            'Full proteome reports ranks. Missing numerical retrieval, molecular or ranking scores do not imply a score of zero. An established score cannot be copied across to explain a reviewed rank.',
         ),
         label='Route map   /   Entry and fallback',
     )
@@ -430,7 +430,7 @@ def replace():
         ),
         sub(
             'How objectives use the estimates',
-            'Reviewed Independent Balanced uses the full fit with the moderate penalty. Independent Selective applies the same penalty using the earlier fit. Joint Balanced starts from the earlier conditional recovery score. Recovery is an internal reference, outside the core user choices.',
+            'Full proteome Independent Balanced uses the full fit with the moderate penalty. Independent Selective applies the same penalty using the earlier fit. Joint Balanced starts from the earlier conditional recovery score. Recovery is an internal reference, outside the core user choices.',
         ),
         note(
             'A useful implementation test',
@@ -444,7 +444,7 @@ def graph():
     return page(
         8,
         'How a reviewed library shares evidence',
-        'The reviewed Joint route builds a chemical graph over a submitted library. Each query can receive information both about its existing panel and about proteins absent from it.',
+        'Full proteome Joint Prediction builds a chemical graph over a submitted library. Each query can receive information both about its existing panel and about proteins absent from it.',
         'P18 · community/portable_graph18.py, community/net18.py',
         flow(
             [
@@ -474,7 +474,7 @@ def graph():
             '3   Construct a panel of at most 24',
             'Sum credit by accession. Remove the query’s own 18 offers and select the six largest positive totals. Resolve exact ties by the smaller catalogue index. An unfilled slot is masked. For every candidate record which neighbour proposed it, where and at what similarity.',
         ),
-        label='Reviewed Joint Prediction   /   Graph construction',
+        label='Full proteome Joint   /   Graph construction',
     )
 
 
@@ -524,7 +524,7 @@ def network():
         para(
             'The network combines the pooled value, attention summaries and support strength. After adding this context, two attention-weighted summaries over valid slots describe the competition. A final network reads each state, its difference from slot one and both summaries. Average the four sigmoid outputs across the three fits.'
         ),
-        label='Reviewed Joint Prediction   /   Neural scoring',
+        label='Full proteome Joint   /   Neural scoring',
     )
 
 
@@ -567,7 +567,7 @@ def tail():
             'The exact rule',
             'A qualifying group can cast one vote per target from slots 1, 2, 3, 11 or 12. Insert up to three missing, twice-confirmed offers in proposal order. With no usable links, retain recovery. The first five are protected against this internal reference.',
         ),
-        label='Reviewed Joint Prediction   /   Tail policy',
+        label='Full proteome Joint   /   Tail policy',
     )
 
 
@@ -612,7 +612,7 @@ def safeguards():
             'Question for a supervisor meeting',
             'If a hit is described as zero-shot, ask about the date of its support mask, overlap with newer observations, sequence duplicates, family proximity and the evaluation competitor set. Chapter 11 shows what changes when those questions are answered.',
         ),
-        label='Reviewed coverage   /   Interpretation',
+        label='Full proteome   /   Interpretation',
     )
 
 
