@@ -104,6 +104,8 @@ function help() {
   el("strategy").textContent = joint
     ? "Share evidence across at least two distinct molecules."
     : "Score each molecule separately.";
+  el("coverage-note").textContent = reviewed && !scheduled
+    ? "Reviewed human proteins. The first prediction takes longer while the model loads." : "";
   el("objectiveNote").textContent = el("objective").value === "selective"
     ? reviewed ? "Use measured responses to refine the order."
       : "Keep the first three targets and reduce weak returns."
@@ -345,7 +347,9 @@ async function execute(predict) {
       }
       const elapsed = Math.floor((Date.now() - began) / 1000);
       const detail = scheduled ? "Waiting for the private scheduler and prediction worker"
-        : status.state === "queued" ? "Queued for prediction" : "Predicting targets on this computer";
+        : status.state === "queued" ? "Queued for prediction"
+        : data.coverage === "reviewed" ? "Predicting across 20,429 proteins locally"
+        : "Predicting targets on this computer";
       announce(detail + " · " + elapsed + " s");
       await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }

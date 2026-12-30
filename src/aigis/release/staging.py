@@ -64,22 +64,43 @@ class _Job:
     symbols: dict[str, str] | None = None
 
 
+# Optional display metadata. This registry was aligned to all 20,429 accessions
+# and sequence digests of the Reviewed model. It never contributes to ranking.
+REVIEWED_SYMBOLS = "18eb5d08ae9461bdc82d5677cb3a6041928031693cdf99f1d05d6ecd7375d67b"
+
+
 def _symbols(installation, raw):
-    """Label only returned accessions. Never expose a catalogue or alter a signed download."""
-    if not installation.established:
-        return {}
+    """Label only returned accessions. Keep the issued download unchanged."""
     try:
-        axis = installation.path(AXIS).read_bytes()
-        if digest(axis) != index("assets.json", MODEL_ASSETS)["established"]["files"][AXIS]:
-            return {}
-        issued = {t["accession"] for row in checked_json(raw)["results"] for t in row["targets"]}
-        rows = csv.DictReader(io.StringIO(axis.decode("utf-8")), delimiter="\t")
-        return {r["accession"]: r["symbol"] for r in rows if r["accession"] in issued and r["symbol"]}
+        packet = checked_json(raw)
+        issued = {t["accession"] for row in packet["results"] for t in row["targets"]}
+        sources = []
+        if packet.get("coverage") == "reviewed" and installation.reviewed:
+            sources.append(("XVIII/registry/full/reviewed.tsv", REVIEWED_SYMBOLS, "acc", "gene"))
+        if installation.established:
+            sources.append((AXIS, index("assets.json", MODEL_ASSETS)["established"]["files"][AXIS],
+                            "accession", "symbol"))
+        symbols = {}
+        for name, expected, key, column in sources:
+            path = installation.path(name)
+            if not path.is_file():
+                continue
+            axis = path.read_bytes()
+            if digest(axis) != expected:
+                continue
+            for row in csv.DictReader(io.StringIO(axis.decode("utf-8")), delimiter="\t"):
+                if row[key] in issued and row[column]:
+                    symbols.setdefault(row[key], row[column])
+            if len(symbols) == len(issued):
+                break
+        return symbols
     except (OSError, ValueError, KeyError, csv.Error):
         return {}
 
 
-def _cpu(installation):
+def _cpu(installation, *, local_reviewed=False):
+    if local_reviewed and installation.established:
+        return replace(installation, reviewed=False, response=False, auxiliary_python=None)
     if installation.response and not installation.reviewed:
         return replace(installation, response=False, auxiliary_python=None)
     return installation
@@ -88,14 +109,20 @@ def _cpu(installation):
 class Jobs:
     """One native process at a time. Keep a bounded set of verified downloads in memory."""
     def __init__(self, installation: Installation, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False, provider=None):
+                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False):
         self.installation = installation
         self.provider = provider
         self.remote = ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider") if provider else None
+        self.warm = warm
+        self.reviewed = None
+        if local_reviewed:
+            from .local_reviewed import ReviewedSession
+            self.reviewed = ReviewedSession(installation, quiet=True, timeout=HARD_TIMEOUT)
         self.session = None
-        if warm:
+        if warm and installation.established:
             from .session import Session
-            self.session = Session(_cpu(installation), quiet=True, timeout=HARD_TIMEOUT,
+            self.session = Session(_cpu(installation, local_reviewed=local_reviewed), quiet=True,
+                                   timeout=HARD_TIMEOUT,
                                    accelerated=accelerated, reuse_repeats=reuse_repeats,
                                    target_index=target_index)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="prediction")
@@ -135,11 +162,24 @@ class Jobs:
                 write_new(source, encode(payload))
                 if scheduled:
                     self.provider.predict(source, output)
-                elif self.session is not None and not request.response:
-                    self.session.predict(source, output)
+                elif self.reviewed is not None and request.coverage == "reviewed":
+                    if self.session is not None:
+                        self.session.unload()
+                    try:
+                        self.reviewed.predict(source, output)
+                    finally:
+                        if not self.warm:
+                            self.reviewed.unload()
                 else:
-                    self.installation.save(settings)
-                    predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True)
+                    if self.reviewed is not None:
+                        self.reviewed.unload()
+                    if self.session is not None and request.coverage == "established" and not request.response:
+                        self.session.predict(source, output)
+                    else:
+                        if self.reviewed is not None and self.session is not None:
+                            self.session.unload()
+                        self.installation.save(settings)
+                        predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True)
                 verify(output, request)
                 files = {name: (output / name).read_bytes() for name in DOWNLOADS}
             job.symbols = _symbols(self.installation, files["predictions.json"])
@@ -167,6 +207,8 @@ class Jobs:
             self.remote.shutdown(wait=True, cancel_futures=True)
         if self.session is not None:
             self.session.close()
+        if self.reviewed is not None:
+            self.reviewed.unload()
         with self.lock:
             self.jobs.clear()
 
@@ -209,11 +251,14 @@ def _reply(start, code, body, media="application/json", download=None):
 
 class Staging:
     def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False, provider=None):
+                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False):
         if not re.fullmatch("[A-Za-z0-9_-]{32,160}", token):
             raise ValueError("Use a random URL-safe token of at least 32 characters.")
         self._auth = "Bearer " + token
         self.deployment = deployment
+        self.local_reviewed = local_reviewed
+        if local_reviewed and (deployment is None or not deployment.reviewed):
+            raise ValueError("Local Reviewed predictions require a configured Reviewed installation.")
         self.provider = provider
         if provider and deployment is None:
             raise ValueError("Scheduled profiles require a configured installation.")
@@ -230,14 +275,14 @@ class Staging:
         self.accelerated = accelerated
         self.warm = warm
         self.jobs = Jobs(deployment, provider=provider, warm=warm, accelerated=accelerated,
-                         reuse_repeats=reuse_repeats, target_index=target_index) if deployment else None
+                         reuse_repeats=reuse_repeats, target_index=target_index, local_reviewed=local_reviewed) if deployment else None
 
     def status(self):
         d = self.deployment
         axes = []
         if d and d.established:
             axes.append("established")
-        if d and d.reviewed and os.getenv("PBS_JOBID"):
+        if d and d.reviewed and (self.local_reviewed or os.getenv("PBS_JOBID")):
             axes.append("reviewed")
         routes = list(self.provider.routes) if self.provider else []
         offered = set(axes)
@@ -320,6 +365,8 @@ class _PrivateServer(WSGIServer):
         app = self.get_app()
         if app.jobs:
             app.jobs.expire()
+            if app.jobs.reviewed is not None:
+                app.jobs.reviewed.expire()
 
     def handle_error(self, request, client_address):
         print("The private staging request ended unexpectedly.", file=sys.stderr)
@@ -327,8 +374,9 @@ class _PrivateServer(WSGIServer):
 
 @contextmanager
 def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False,
-                 target_index=False, provider=None):
+                 target_index=False, provider=None, local_reviewed=False):
     app = Staging(token, installation, provider=provider, warm=warm, accelerated=accelerated,
+                  local_reviewed=local_reviewed,
                   reuse_repeats=reuse_repeats, target_index=target_index)
     try:
         with make_server("127.0.0.1", port, app, server_class=_PrivateServer,
@@ -339,7 +387,7 @@ def local_server(port, token, installation, *, warm=False, accelerated=False, re
 
 
 def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False,
-          target_index=False, provider_path=None, open_browser=False):
+          target_index=False, provider_path=None, open_browser=False, local_reviewed=False):
     if not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged loopback port.")
     check_sources()
@@ -350,16 +398,22 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
     if type(target_index) is not bool or (target_index and not accelerated):
         raise ValueError("A target index requires --accelerated.")
     deployment = Installation.read(path) if path else None
+    if local_reviewed:
+        if deployment is None:
+            raise ValueError("Use --installation with --local-reviewed.")
+        from .local_reviewed import supported as reviewed_supported
+        reviewed_supported(deployment)
     if warm:
         if deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
         from .session import supported
-        supported(_cpu(deployment))
+        if deployment.established or not local_reviewed:
+            supported(_cpu(deployment, local_reviewed=local_reviewed))
         if accelerated:
             from .installation import accelerated_backend
             accelerated_backend().preflight()
     if deployment:
-        if deployment.reviewed and not os.getenv("PBS_JOBID"):
+        if deployment.reviewed and not local_reviewed and not os.getenv("PBS_JOBID"):
             raise RuntimeError("The reviewed release requires its scheduled PBS worker.")
         deployment.audit()
     provider = None
@@ -373,7 +427,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         token = secrets.token_urlsafe(32)
         print(f"Private session token {token}", file=sys.stderr)
     with local_server(port, token, deployment, provider=provider, warm=warm, accelerated=accelerated,
-                      reuse_repeats=reuse_repeats, target_index=target_index) as http:
+                      reuse_repeats=reuse_repeats, target_index=target_index, local_reviewed=local_reviewed) as http:
         print(f"Private AIGIS staging on http://127.0.0.1:{port}/", file=sys.stderr, flush=True)
         if open_browser:
             import webbrowser

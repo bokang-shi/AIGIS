@@ -66,10 +66,11 @@
                 </div>
                 <div id="coverage-field">
                   <label for="coverage">Target coverage</label>
-                  <select id="coverage">
+                  <select id="coverage" aria-describedby="coverage-note">
                     <option value="established">Established · 2,117 proteins</option>
-                    <option value="reviewed">Reviewed · 20,429 proteins</option>
+                    <option value="reviewed">Full proteome · 20,429 proteins</option>
                   </select>
+                  <p class="hint" id="coverage-note"></p>
                 </div>
                 <div id="routing" hidden>
                   <label for="engine">Prediction engine</label>

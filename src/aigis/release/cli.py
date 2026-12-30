@@ -26,6 +26,8 @@ def parser():
         command.add_argument("request", type=Path, help="UTF-8 JSON request")
         command.add_argument("output", type=Path, help="new private directory")
         if name == "predict":
+            command.add_argument("--local-reviewed", action="store_true",
+                                 help="run the installed Reviewed catalogue on this Windows computer")
             engines = command.add_mutually_exclusive_group(required=True)
             engines.add_argument("--installation", type=Path)
             engines.add_argument("--provider", type=Path, help="opt into a trusted scheduled worker")
@@ -55,7 +57,7 @@ def parser():
     modes = serve.add_mutually_exclusive_group(required=True)
     modes.add_argument("--installation", type=Path)
     modes.add_argument("--prepare-only", action="store_true", help="enable chemistry previews only")
-    serve.add_argument("--warm", action="store_true", help="reuse models in one established CPU-only session")
+    serve.add_argument("--warm", action="store_true", help="reuse the active CPU model across requests")
     for command in (check, batch, serve):
         command.add_argument("--accelerated", action="store_true",
                              help="check or use the exact Linux AVX2 warm backend (+2.24 GiB of arrays)")
@@ -64,6 +66,8 @@ def parser():
                              help="use a warm target index with --accelerated (+31.65 MiB of arrays)")
         command.add_argument("--reuse-repeats", action="store_true",
                              help="reuse exact within-request molecular calculations with --accelerated")
+    serve.add_argument("--local-reviewed", action="store_true",
+                       help="offer the installed Reviewed catalogue locally on Windows")
     serve.add_argument("--provider", type=Path, help="offer an additional scheduled prediction route")
     serve.add_argument("--open", action="store_true", help="open the loopback website after startup")
     serve.add_argument("--port", type=int, default=8765)
@@ -109,6 +113,11 @@ def execute(args):
             raise ValueError("An inventory or transfer list requires --installation.")
         return info
     if args.command == "predict":
+        if args.local_reviewed:
+            if args.provider:
+                raise ValueError("Choose a local installation for --local-reviewed.")
+            from .local_reviewed import predict as local_predict
+            return local_predict(args.request, args.output, args.installation)
         if args.provider:
             from .provider import Provider
             return Provider.read(args.provider).predict(args.request, args.output)
@@ -122,6 +131,7 @@ def execute(args):
         if args.prepare_only and args.provider:
             raise ValueError("Preparation cannot use a prediction provider.")
         serve(args.installation, args.port, provider_path=args.provider, open_browser=args.open,
+              local_reviewed=args.local_reviewed,
               warm=args.warm, accelerated=args.accelerated,
               reuse_repeats=args.reuse_repeats, target_index=args.target_index)
         return None

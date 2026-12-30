@@ -12,6 +12,12 @@ aigis-research serve --installation cpu.json --warm --open
 
 For structure previews without a model, use `aigis-research serve --prepare-only --open` instead. Copy the text after **Private session token** in the launcher into the browser. Keep the launcher running. **Lock session** clears the current view. To stop the server, press Ctrl+C in its terminal.
 
+### Both catalogues on Windows
+
+With the [dual installation](research-release.md#windows-browser-launch), start the workspace with `aigis-research serve --installation both.json --warm --local-reviewed --open`. In **Target coverage**, choose **Established** (2,117 proteins) or **Full proteome** (20,429 reviewed human proteins). Both run locally on the CPU. Save results before changing coverage. The first prediction loads the selected model. Switching catalogues unloads the previous worker, and five idle minutes release the Reviewed worker.
+
+Full proteome supports Balanced and Selective for Independent Prediction. Joint Prediction uses Balanced. Start with **Try one** or **Try library** to check the installation.
+
 ## Make a prediction
 
 1. Select **Try one** or paste one parent SMILES per line. You can also open a `.txt`, `.smi` or `.tsv` file up to 1 MiB. In a TSV, use `query_id` and `smiles` as column names. In a SMILES file, put the structure first and an optional ID second.

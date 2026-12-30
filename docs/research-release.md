@@ -82,6 +82,15 @@ python -m aigis.release serve --installation cpu.json --warm --open
 
 The Windows loader checks the original C++ source and uses the same integer intersections, compiler floating-point options and C ABI. The launcher cleans up native libraries after the worker exits. Linux acceleration flags stay Linux-only. A separately configured response installation can also serve warm requests. A request for response evidence starts a fresh process.
 
+For both catalogues in the same Windows browser, use a verified private installation with Established and Reviewed enabled, the auxiliary interpreter, the original Reviewed assets, and the matching Windows `series.dll` alongside the Broad bundle's Linux kernel. The desktop adapter checks the Windows library, the frozen worker and both configuration digests before scoring. Neither a public checkout nor an Established-only installation contains the fitted Reviewed model.
+
+```powershell
+python -m aigis.release check --installation both.json
+python -m aigis.release serve --installation both.json --warm --local-reviewed --open
+```
+
+The same opt-in flag works with `predict` for a Reviewed request. The Windows worker runs on the CPU outside PBS. The [batch driver](reviewed-batch.md) still requires a compute allocation on CX3.
+
 ### Reference Linux timings
 
 | Fresh CPU command | Queries | Threads | Wall time | Largest process RSS |
@@ -188,7 +197,7 @@ aigis-research check --installation restored.json --inventory restored-inventory
 cmp cpu-inventory.json restored-inventory.json
 ```
 
-Repeat the rsync and verification steps after an interrupted transfer, using the same directory and list and fresh inventory names. If a size or digest disagrees, rerun the transfer with `--checksum` and investigate any remaining mismatch. There is no deletion option in this workflow. With nonstandard independent roots, map the private inventory per root instead. The minimal restoration used the CPU kernel. The full reviewed installation has additional PBS, interpreter and directory requirements.
+Repeat the rsync and verification steps after an interrupted transfer, using the same directory and list and fresh inventory names. If a size or digest disagrees, rerun the transfer with `--checksum` and investigate any remaining mismatch. There is no deletion option in this workflow. With nonstandard independent roots, map the private inventory per root instead. The minimal restoration used the CPU kernel. Reviewed also needs an auxiliary interpreter and private bundle directories. Use a PBS allocation on CX3 or the verified Windows desktop installation.
 
 ## Run a prediction
 
@@ -288,7 +297,7 @@ The distribution builder filters the research namespace to the named inference f
 |---|---|
 | Unexpected source or model | Check the active wheel and clear unrelated `PYTHONPATH` entries. Restore exact LF files and model hashes. |
 | Missing compiler or shared-library loading error | Check the C++17 compiler, OpenMP, 64-bit ABI, executable temporary directory and PATH. Use Linux for accelerated or scheduled workers. |
-| Reviewed launch rejected | Use the approved PBS driver, the verified reviewed installation, visible chemistry interpreter, and a writable private result directory. |
+| Reviewed launch rejected | Check the Reviewed assets, chemistry and auxiliary interpreters. Use the PBS driver on CX3 or the Windows desktop build with `--local-reviewed`. |
 | No ranks for an established input | Read `status.tsv`. An overlap guard is a deliberate scientific decision. Do not bypass it. |
 | Missing response | Check the requested flag, the auxiliary environment, the pinned member files, and `response_status`. |
 | A job ended before a complete receipt | Retain the private diagnostic log and rerun in a fresh directory. Do not treat partial files as complete. |
