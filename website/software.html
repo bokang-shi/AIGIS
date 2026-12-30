@@ -31,7 +31,7 @@
   </header>
   <main id="content" class="wrap software">
     <header class="page-top">
-      <p class="kicker">Software 1.1.0</p>
+      <p class="kicker">Software 1.1.1</p>
       <h1>Install AIGIS</h1>
       <p class="lede">The public package checks and draws molecular structures. For target prediction, you also need fitted models and reference data supplied by your lab.</p>
     </header>
@@ -49,7 +49,7 @@
         <section id="setup">
           <h2>Set up Python</h2>
           <p>If your lab supplied a configured Windows installation, <a href="documentation.html#start">open the workspace</a>. To install from source, start with Git and Python 3.11.</p>
-          <pre><code>git clone --branch v1.1.0 https://github.com/bokang-shi/AIGIS.git
+          <pre><code>git clone --branch v1.1.1 https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv</code></pre>
           <p>Activate the environment in your terminal.</p>
@@ -71,24 +71,25 @@ aigis check</code></pre>
         </section>
         <section id="local">
           <h2>Run a prediction</h2>
-          <p>Use the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">installation guide</a> to set up your fitted assets and dependencies. Replace <code>installation.json</code> with the path to the configuration your operator supplies.</p>
-          <pre><code>aigis serve --installation installation.json --open</code></pre>
+          <p>Use the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">installation guide</a> to set up your fitted assets and dependencies. On a configured Windows computer, open <strong>AIGIS</strong> from Start or use the command below.</p>
+          <pre><code>aigis serve --open</code></pre>
           <p>Keep the terminal open and enter the session token in the browser. Paste a SMILES string or load a library, choose your scientific settings and select <strong>Predict</strong>.</p>
+          <p>On the test laptop, the first learned prediction took about two minutes. A six-compound Joint library then took 94 seconds. Keep the workspace open to reuse loaded models. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/inference-performance.md">Timings and memory limits ↗</a></p>
           <p><a href="documentation.html">Follow the workspace guide →</a></p>
         </section>
         <section id="cli">
           <h2>Use the command line</h2>
           <p>With a fitted installation, run the six-compound example and verify its results against the request. Use a new input filename and output directory each time.</p>
           <pre><code>aigis example library input.json
-aigis predict input.json results --installation installation.json
+aigis predict input.json results
 aigis verify results --request input.json</code></pre>
-          <p>Keep the configuration, fitted assets and predictions in your private workspace. <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Model and data access ↗</a></p>
+          <p>To use a different installation, add <code>--installation installation.json</code> to the prediction command. Keep models and results private. <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Model and data access ↗</a></p>
         </section>
       </article>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.1.0 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.1.1 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

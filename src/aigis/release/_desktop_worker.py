@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from time import perf_counter
 
 
 # One legacy Joint adapter declares only the Linux Broad identifier. The scorer
@@ -72,7 +73,7 @@ def _build(batch, paths):
     return worker
 
 
-def main(program: Path, pin: str):
+def main(program: Path, pin: str, *, optimized=False):
     scratch = Path.cwd().resolve()
     if (not __debug__ or sys.platform != "win32" or os.environ.get("PBS_JOBID")
             or scratch != Path(os.environ["TMPDIR"]).resolve()
@@ -101,14 +102,41 @@ def main(program: Path, pin: str):
             if job.resolve(strict=True) != job or not job.is_dir():
                 raise ValueError("Expected a private request directory.")
             packet = batch.checked_json((job / "request.json").read_bytes())
-            request = batch.Request.parse(packet, chemistry_python=str(chem))
+            start = perf_counter()
+            request = batch.Request.parse(packet, chemistry_python=None if optimized else str(chem))
             if (request.coverage != "reviewed" or not 1 <= request.size <= 512
                     or request.route not in ("balanced", "tail", "selective")
                     or request.response and not paths):
                 raise ValueError("Unsupported local Reviewed request.")
+            parsed = perf_counter()
             if worker is None:
-                worker = _build(batch, paths)
-            forecast, _ = batch.compute(worker, request)
+                if optimized and (scratch / "operators.json").is_file():
+                    operators = batch.checked_json((scratch / "operators.json").read_bytes())
+                    path = Path(__file__).resolve().with_name("fast_reviewed_cache.py")
+                    spec = importlib.util.spec_from_file_location("_aigis_reviewed_cache", path)
+                    cache = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(cache)
+                    if not isinstance(operators["sha256"], str):
+                        raise ValueError("Require a Reviewed cache digest.")
+                    worker = cache.build_worker(_build, batch, paths, Path(operators["directory"]),
+                                                operators["sha256"])
+                else:
+                    worker = _build(batch, paths)
+                if optimized:
+                    # The private bundle owns its own 'aigis' import. Keep its
+                    # search order unchanged and load only this sibling module.
+                    path = Path(__file__).resolve().with_name("fast_reviewed.py")
+                    spec = importlib.util.spec_from_file_location("_aigis_fast_reviewed", path)
+                    module = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(module)
+                    engine = module.ReviewedEngine(batch, worker)
+            if optimized:
+                built = perf_counter()
+                forecast, _ = engine.compute(request)
+                timings = dict(engine.timings, validation=parsed - start, models=built - parsed)
+                batch.write_new(job / "timings.json", batch.encode(timings))
+            else:
+                forecast, _ = batch.compute(worker, request)
             batch.write_new(job / "forecast.json", forecast)
             os.write(channel, b"+")
     finally:
@@ -116,4 +144,6 @@ def main(program: Path, pin: str):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2])
+    if sys.argv[3:] not in ([], ["--optimized"]):
+        raise SystemExit("Unexpected local Reviewed option.")
+    main(Path(sys.argv[1]), sys.argv[2], optimized=bool(sys.argv[3:]))

@@ -1,6 +1,6 @@
 # Agreement model for established proteins
 
-> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.0 guide](research-release.md) and [architecture](architecture.md).
+> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.1 guide](research-release.md) and [architecture](architecture.md).
 
 New AIGIS 1.0.0 CPU configurations use Agreement. Earlier Kernel installations remain valid. Use [the installer](research-release.md) to create a separate profile. Agreement reuses the identity screening, 2,117-protein axis, 112-offer calibration, library graph construction, response scorer and public interfaces. It changes the molecular margins and the reliability assigned to peer reports. It cannot change the reviewed catalogue model.
 

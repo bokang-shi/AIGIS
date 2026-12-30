@@ -270,6 +270,9 @@ class DesktopSpecialist:
             examples = ", ".join(map(str, hits[:6])) + ("…" if len(hits) > 6 else "")
             raise SpecialistProblem("Historical reference overlap at input " + examples +
                                     ". Remove the overlapping rows or check the reference overlap.")
+        return self._compute(payload, req, notify)
+
+    def _compute(self, payload, req, notify):
         env = _env(self.threads)
         with tempfile.TemporaryDirectory(prefix="aigis-h-") as temp:
             folder = Path(temp)
@@ -307,16 +310,20 @@ class DesktopSpecialist:
                 self._call([str(self.gpu), "-B", "-P", "-c", entry, cfg["python_extra"][0],
                             action, str(self.path), str(folder), seal, str(self.threads)],
                            folder, stage, req.size, notify, env)
-            reply = checked_json((folder / "reply.json").read_bytes())
-            proof = folder / "proof.json"
-            if file_sha(proof) != reply["proof_sha256"]:
-                raise ValueError("Specialist proof mismatch.")
-            record = checked_json(proof.read_bytes())
-            if (record["input"] != req.raw_sha256 or record["bridge"] != seal
-                    or record["labels"] != 0 or record["role"] != "fresh"
-                    or record["parent_and_order_sha256"] != hashlib.sha256(
-                        json.dumps(reply["results"], sort_keys=True).encode()).hexdigest()):
-                raise ValueError("Mismatched specialist ranking.")
-            result = historical_result(req, reply)
-            result.update(response=False, submitted=req.size)
-            return result
+            return self._reply(folder, req, seal)
+
+    @staticmethod
+    def _reply(folder, req, seal):
+        reply = checked_json((folder / "reply.json").read_bytes())
+        proof = folder / "proof.json"
+        if file_sha(proof) != reply["proof_sha256"]:
+            raise ValueError("Specialist proof mismatch.")
+        record = checked_json(proof.read_bytes())
+        if (record["input"] != req.raw_sha256 or record["bridge"] != seal
+                or record["labels"] != 0 or record["role"] != "fresh"
+                or record["parent_and_order_sha256"] != hashlib.sha256(
+                    json.dumps(reply["results"], sort_keys=True).encode()).hexdigest()):
+            raise ValueError("Mismatched specialist ranking.")
+        result = historical_result(req, reply)
+        result.update(response=False, submitted=req.size)
+        return result

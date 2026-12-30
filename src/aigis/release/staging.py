@@ -116,16 +116,19 @@ class Jobs:
         self.provider = provider
         self.local_h = bool(getattr(provider, "local", False))
         from .admission import Admission
-        self.admission = Admission(provider) if self.local_h else None
+        self.runtime = provider if getattr(provider, "resident", False) else None
+        self.admission = (self.runtime.admission if self.runtime is not None else
+                          Admission(provider) if self.local_h else None)
         self.remote = (ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider")
                        if provider and not self.local_h else None)
         self.warm = warm
         self.reviewed = None
         if local_reviewed:
             from .local_reviewed import ReviewedSession
-            self.reviewed = ReviewedSession(installation, quiet=True, timeout=HARD_TIMEOUT)
+            self.reviewed = ReviewedSession(installation, quiet=True, timeout=HARD_TIMEOUT,
+                                            **(self.runtime.cache.reviewed_options() if self.runtime else {}))
         self.session = None
-        if warm and installation.established:
+        if warm and installation.established and self.runtime is None:
             from .session import Session
             self.session = Session(_cpu(installation, local_reviewed=local_reviewed), quiet=True,
                                    timeout=HARD_TIMEOUT,
@@ -136,7 +139,9 @@ class Jobs:
         self.lock = Lock()
 
     def expire(self):
-        if self.admission is not None:
+        if self.runtime is not None:
+            self.runtime.expire()
+        elif self.admission is not None:
             self.admission.expire()
         with self.lock:
             now = time.monotonic()
@@ -183,10 +188,17 @@ class Jobs:
                     if self.reviewed is not None:
                         self.reviewed.unload()
                     try:
-                        ledger = self.admission(payload, request, progress)
-                        progress("Combining molecular and protein evidence")
-                        self.installation.save(settings)
-                        predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True, admission=ledger)
+                        if self.runtime is not None:
+                            try:
+                                self.runtime.execute(source, output, notify=progress)
+                            finally:
+                                if not self.warm:
+                                    self.runtime.unload()
+                        else:
+                            ledger = self.admission(payload, request, progress)
+                            progress("Combining molecular and protein evidence")
+                            self.installation.save(settings)
+                            predict(source, output, settings, timeout=HARD_TIMEOUT, quiet=True, admission=ledger)
                     except SpecialistProblem as problem:
                         progress(str(problem))
                         raise
@@ -197,6 +209,8 @@ class Jobs:
                 elif scheduled:
                     self.provider.predict(source, output)
                 elif self.reviewed is not None and request.coverage == "reviewed":
+                    if self.runtime is not None:
+                        self.runtime.unload()
                     if self.session is not None:
                         self.session.unload()
                     try:
@@ -244,6 +258,8 @@ class Jobs:
             self.session.close()
         if self.reviewed is not None:
             self.reviewed.unload()
+        if self.runtime is not None:
+            self.runtime.close()
         if self.admission is not None:
             self.admission.last = None
         with self.lock:
@@ -330,7 +346,8 @@ class Staging:
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
                     **({"admission_ready": self.jobs.admission.ready} if self.jobs and self.jobs.admission else {}),
                     **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
-                    prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
+                    prepared_only=d is None, available=axes, warm=self.warm,
+                    accelerated=self.accelerated or bool(self.jobs and self.jobs.runtime is not None),
                     **({"target_index": True} if self.target_index else {}),
                     **({"reuse_repeats": True} if self.reuse_repeats else {}),
                     established_model=d.established if d else None,
@@ -436,12 +453,15 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         raise ValueError("Repeated-row reuse requires --accelerated.")
     if type(target_index) is not bool or (target_index and not accelerated):
         raise ValueError("A target index requires --accelerated.")
-    from .prediction import paths, onboard
+    from .prediction import configuration, onboard
+    runtime = None
     if path:
-        path, embedded = paths(path)
+        path, embedded, runtime = configuration(path)
         if embedded and specialist_path:
             raise ValueError("Only one admission configuration can be bound.")
         specialist_path = embedded or specialist_path
+        if runtime:
+            warm = True
     deployment = Installation.read(path) if path else None
     local_reviewed = local_reviewed or onboard(deployment)
     if local_reviewed:
@@ -453,7 +473,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         if deployment is None:
             raise ValueError("A warm session needs a CPU installation.")
         from .session import supported
-        if deployment.established or not local_reviewed:
+        if not runtime and (deployment.established or not local_reviewed):
             supported(_cpu(deployment, local_reviewed=local_reviewed))
         if accelerated:
             from .installation import accelerated_backend
@@ -466,8 +486,12 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
     if specialist_path:
         if provider_path or not deployment or not deployment.established:
             raise ValueError("Local admission requires an Established installation without a remote provider.")
-        from .local_specialist import DesktopSpecialist
-        provider = DesktopSpecialist(specialist_path)
+        if runtime:
+            from .fast_runtime import Runtime
+            provider = Runtime(path, specialist_path, runtime, timeout=HARD_TIMEOUT)
+        else:
+            from .local_specialist import DesktopSpecialist
+            provider = DesktopSpecialist(specialist_path)
     if provider_path:
         from .provider import Provider
         provider = Provider.read(provider_path)

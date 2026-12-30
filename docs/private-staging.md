@@ -4,7 +4,7 @@
 
 ## Open a workspace
 
-Open **Start → AIGIS** on the configured Windows computer. On another installation, run `aigis serve --installation aigis.json --warm --open`. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
+Open **Start → AIGIS** on the configured Windows computer. From an activated environment, run `aigis serve --open`. Use `--installation aigis.json` to override the default. The configured Windows runtime keeps workers available automatically. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
 
 Open the address printed in the terminal and copy the value after **Private session token** into the browser. Leave the terminal open. The credential stays in that tab's memory. Use **Lock session** to clear the view. Stop the server with Ctrl+C when finished.
 
@@ -92,6 +92,6 @@ subprocess.run([sys.executable, "-m", "aigis.release", "verify",
 
 ## Operating limits and privacy
 
-The service binds to IPv4 loopback. It accepts up to three outstanding jobs, retains up to 32 records and stops accepting new work when retained downloads reach 64 MiB. Earlier downloads expire 30 minutes after completion. A single local worker serialises model execution. A configured remote provider can run separately. For repeated local requests, the last eligible learned ordering can be reused for up to 30 minutes when only objective or response changes.
+The service binds to IPv4 loopback. It accepts up to three outstanding jobs, retains up to 32 records and stops accepting new work when retained downloads reach 64 MiB. Earlier downloads expire 30 minutes after completion. A single local worker serialises model execution. A configured remote provider can run separately. The configured Windows session can reuse up to eight learned admission results for 30 minutes. Changing the objective or response recomputes the affected steps. Switching catalogues releases the previous workers. See [runtime and memory](inference-performance.md).
 
 Locking the browser does not revoke the terminal token, stop running work or remove saved files. Protect downloads, CLI outputs and any private provider receipts. For unattended operation supply AIGIS_STAGING_TOKEN through a private secrets facility, using a random 32–160 character URL-safe token. Keep it out of URLs, logs and source control. This is a single-operator workspace.

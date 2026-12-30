@@ -67,8 +67,19 @@ def _environment(installation, scratch):
 class ReviewedSession:
     """Load on demand. Only a fresh request directory name crosses the control pipe."""
 
-    def __init__(self, installation: Installation, *, quiet=False, timeout=3600):
+    def __init__(self, installation: Installation, *, quiet=False, timeout=3600, optimized=False,
+                 cache: Path | None = None, cache_sha256: str | None = None):
         supported(installation)
+        if type(optimized) is not bool:
+            raise ValueError("Use a Boolean Reviewed optimization setting.")
+        self.optimized = optimized
+        self.cache = None
+        if cache is not None or cache_sha256 is not None:
+            if (not optimized or cache is None or not isinstance(cache_sha256, str)
+                    or len(cache_sha256) != 64 or set(cache_sha256) - set("0123456789abcdef")):
+                raise ValueError("Use a pinned Reviewed cache with the optimized worker.")
+            self.cache = dict(directory=str(Path(cache).resolve(strict=True)), sha256=cache_sha256)
+        self.timings = {}
         self.installation = installation
         self.quiet = quiet
         self.timeout = timeout
@@ -85,6 +96,10 @@ class ReviewedSession:
         write_new(self._work / "paths.json", encode(config.locations("response") if config.response else {}))
         cmd = [config.auxiliary_python, "-B", "-P", str(HERE / "_desktop_worker.py"),
                str(batch_module()), BATCH_SHA]
+        if self.optimized:
+            cmd.append("--optimized")
+            if self.cache:
+                write_new(self._work / "operators.json", encode(self.cache))
         self._proc = subprocess.Popen(cmd, cwd=self._work, env=env, stdin=subprocess.PIPE,
                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL if self.quiet else None)
 
@@ -142,6 +157,8 @@ class ReviewedSession:
                     if not _completion(proc.stdout, self.timeout):
                         raise RuntimeError("Local Reviewed prediction failed. Check the private installation.")
                     result = checked_json((job / "forecast.json").read_bytes())
+                    if self.optimized:
+                        self.timings = checked_json((job / "timings.json").read_bytes())
                     deliver(result, request, output)
                     receipt = verify(output, request)
                     self._last_used = time.monotonic()

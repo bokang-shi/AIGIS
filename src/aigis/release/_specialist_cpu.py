@@ -341,19 +341,13 @@ def _windows_scratch(work):
     tempfile.TemporaryDirectory = scoped
 
 
-def _run():
-    if os.name != "nt" or not __debug__ or os.environ.get("PBS_JOBID"):
-        raise RuntimeError("Use an isolated Windows process with assertions enabled.")
-    action, config, directory, receipt, nthreads = sys.argv[1:]
+def _environment(config, folder, work, threads):
     setup = json.loads(Path(config).read_bytes())
     root = Path(setup["assets"]).resolve(strict=True)
-    folder = Path(directory).resolve(strict=True)
     chemistry = Path(setup["chemistry_python"]).resolve(strict=True)
     sys.path.append(str(chemistry.parents[1] / "Lib/site-packages"))
-    threads = int(nthreads)
-    if not 1 <= threads <= 12 or action not in ("inspect", "prepare", "joint", "finish", "offers"):
+    if not 1 <= threads <= 12:
         raise ValueError("Unknown desktop operation.")
-    work = Path(tempfile.mkdtemp(dir=folder, prefix="scratch-" + action + "-"))
     _windows_scratch(work)
     for label in ("WORK", "LAST", "XVIII", "XIX", "XX", "XXII"):
         os.environ[label] = str(root / label)
@@ -365,6 +359,19 @@ def _run():
         AIGIS_ROOT=str(root / "WORK/resources"), AIGIS_NATIVE=str(root / "WORK/native"),
         AIGIS_NOMINATION_PYTHON=str(chemistry), FIT_PY=str(chemistry),
         EXCHANGE=str(folder), DELIVERY=str(folder), FAST_CPU="no", CUDA_VISIBLE_DEVICES="-1")
+    return root
+
+
+def _run():
+    if os.name != "nt" or not __debug__ or os.environ.get("PBS_JOBID"):
+        raise RuntimeError("Use an isolated Windows process with assertions enabled.")
+    action, config, directory, receipt, nthreads = sys.argv[1:]
+    folder = Path(directory).resolve(strict=True)
+    threads = int(nthreads)
+    if action not in ("inspect", "prepare", "joint", "finish", "offers"):
+        raise ValueError("Unknown desktop operation.")
+    work = Path(tempfile.mkdtemp(dir=folder, prefix="scratch-" + action + "-"))
+    root = _environment(config, folder, work, threads)
     from .historical import _request
     from threadpoolctl import threadpool_limits
     import torch
@@ -423,7 +430,7 @@ def _check_models(t):
     _status("Opened related-target admission models")
 
 
-def _finish(t, req, seal, root):
+def _finish(t, req, seal, root, *, graph_fn=None):
     import numpy as np
     from .provider import method, historical_result
     from research.phase20.interface import JOINT
@@ -442,15 +449,17 @@ def _finish(t, req, seal, root):
         x.update(previous=y["previous"], current=y["current"], supply=y["current"],
                  either=y["either"])
         path = config / "15b8e3219a07a54a/engineering/fresh92"
-        sys.path.insert(0, str(path))
+        if str(path) not in sys.path:
+            sys.path.insert(0, str(path))
         from issue52 import compute
         scheme = "ordinary" if route == "joint" else "atom22"
-        graph = _functions("desktop_graph", path / "worker52.py", COHORT,
-                           ("graph",), dict(np=np, NS=NS)).graph
+        graph = graph_fn or _functions("desktop_graph", path / "worker52.py", COHORT,
+                                       ("graph",), dict(np=np, NS=NS)).graph
     else:
         x["current"] = x["admitted"]
         path = config / "fa772f52e5e8548a/engineering/rival112"
-        sys.path.insert(0, str(path))
+        if str(path) not in sys.path:
+            sys.path.insert(0, str(path))
         from issue112 import compute
     if Path(sys.modules[compute.__module__].__file__).resolve().parent != path:
         raise ValueError("Unexpected specialist policy.")

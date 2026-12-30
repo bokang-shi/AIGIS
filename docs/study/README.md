@@ -1,6 +1,6 @@
 # AIGIS 1.1.0 study publications
 
-[Architecture v1.0](../architecture.md) defines the six stages. The documents here describe their implementation in **software 1.1.0**.
+[Architecture v1.0](../architecture.md) defines the six stages. These **1.1.0** editions also describe the science in **1.1.1**. For current Windows setup and timings use the [installation guide](../research-release.md) and [performance report](../inference-performance.md).
 
 - [Manager Cat’s Complete Technical and Workflow Guide](AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) covers the calculations, operator workflow, worked examples and historical evidence. Start with the study plan on page 3 or the architecture figure on page 5.
 - [Architecture and Workflow Reference](AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) covers the same system in eight pages. Use the footer links to switch between the diagram, settings, commands and development comparison.

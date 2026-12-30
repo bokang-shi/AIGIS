@@ -1,6 +1,8 @@
 # How AIGIS predicts protein targets
 
-**Software 1.1.0 · Architecture 1.0**
+**Software 1.1.1 · Architecture 1.0**
+
+Version 1.1.1 changes how the same six stages run on Windows. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The architecture reference and long guide remain the 1.1.0 editions.
 
 [One-page figure](study/architecture.pdf) · [Eight-page reference](study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete guide](study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 

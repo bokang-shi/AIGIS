@@ -1,6 +1,6 @@
 # AIGIS website
 
-The public site explains AIGIS 1.1.0 and displays four saved runs from the [29 December 2026 archive](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1/examples/research). The explorer reads the published rankings in the browser. For new structures, use the [local workspace](../docs/research-release.md).
+The public site explains AIGIS 1.1.1 and displays four saved runs from the [29 December 2026 archive](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1/examples/research). The explorer reads the published rankings in the browser. For new structures, use the [local workspace](../docs/research-release.md).
 
 ## Preview locally
 
