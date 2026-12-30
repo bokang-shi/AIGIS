@@ -1,6 +1,6 @@
 # AIGIS
 
-**Association-Informed Graph Integration and Scoring** predicts human protein targets from molecular structures. Supply a SMILES string or a compound library to obtain ten ranked proteins per eligible molecule, with supporting evidence for each target.
+Association-Informed Graph Integration and Scoring (AIGIS) predicts human protein targets from molecular structures. Supply a SMILES string or a compound library to obtain ten ranked proteins per eligible molecule, with supporting evidence for each target.
 
 [Explore predictions](https://bokang-shi.github.io/AIGIS/examples.html) · [Installation](docs/research-release.md) · [User guide](docs/private-staging.md) · [Architecture](docs/architecture.md) · [Documentation](docs/README.md)
 
