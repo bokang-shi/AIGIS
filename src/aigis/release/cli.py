@@ -68,6 +68,7 @@ def parser():
                              help="reuse exact within-request molecular calculations with --accelerated")
     serve.add_argument("--local-reviewed", action="store_true",
                        help="offer the installed Reviewed catalogue locally on Windows")
+    serve.add_argument("--local-specialist", type=Path, help="operator configuration for Specialist H on Windows")
     serve.add_argument("--provider", type=Path, help="offer an additional scheduled prediction route")
     serve.add_argument("--open", action="store_true", help="open the loopback website after startup")
     serve.add_argument("--port", type=int, default=8765)
@@ -128,10 +129,10 @@ def execute(args):
                      reuse_repeats=args.reuse_repeats, target_index=args.target_index)
     if args.command == "serve":
         from .staging import serve
-        if args.prepare_only and args.provider:
+        if args.prepare_only and (args.provider or args.local_specialist):
             raise ValueError("Preparation cannot use a prediction provider.")
         serve(args.installation, args.port, provider_path=args.provider, open_browser=args.open,
-              local_reviewed=args.local_reviewed,
+              local_reviewed=args.local_reviewed, specialist_path=args.local_specialist,
               warm=args.warm, accelerated=args.accelerated,
               reuse_repeats=args.reuse_repeats, target_index=args.target_index)
         return None

@@ -16,6 +16,8 @@ For structure previews without a model, use `aigis-research serve --prepare-only
 
 With the [dual installation](research-release.md#windows-browser-launch), start the workspace with `aigis-research serve --installation both.json --warm --local-reviewed --open`. In **Target coverage**, choose **Established** (2,117 proteins) or **Full proteome** (20,429 reviewed human proteins). Both run locally on the CPU. Save results before changing coverage. The first prediction loads the selected model. Switching catalogues unloads the previous worker, and five idle minutes release the Reviewed worker.
 
+On a provisioned machine, add `--local-specialist specialist.json` to enable [Specialist H](local-specialist.md) under Established. It runs locally on the GPU and CPU. H and the other local engines share one queue.
+
 Full proteome supports Balanced and Selective for Independent Prediction. Joint Prediction uses Balanced. Start with **Try one** or **Try library** to check the installation.
 
 ## Make a prediction

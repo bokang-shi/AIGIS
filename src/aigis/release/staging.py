@@ -62,6 +62,7 @@ class _Job:
     ended: float | None = None
     files: dict[str, bytes] | None = None
     symbols: dict[str, str] | None = None
+    detail: str | None = None
 
 
 # Optional display metadata. This registry was aligned to all 20,429 accessions
@@ -112,7 +113,9 @@ class Jobs:
                  reuse_repeats=False, target_index=False, provider=None, local_reviewed=False):
         self.installation = installation
         self.provider = provider
-        self.remote = ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider") if provider else None
+        self.local_h = bool(getattr(provider, "local", False))
+        self.remote = (ThreadPoolExecutor(max_workers=1, thread_name_prefix="provider")
+                       if provider and not self.local_h else None)
         self.warm = warm
         self.reviewed = None
         if local_reviewed:
@@ -148,7 +151,7 @@ class Jobs:
                 return None
             key = secrets.token_hex(16)
             job = self.jobs[key] = _Job()
-            pool = self.remote if scheduled else self.pool
+            pool = self.remote if scheduled and not self.local_h else self.pool
             pool.submit(self._run, job, payload, request, scheduled)
             return key
 
@@ -160,7 +163,27 @@ class Jobs:
                 tmp = Path(folder)
                 settings, source, output = tmp / "operator.json", tmp / "request.json", tmp / "issued"
                 write_new(source, encode(payload))
-                if scheduled:
+                if scheduled and self.local_h:
+                    from .local_specialist import SpecialistProblem
+
+                    def progress(message):
+                        with self.lock:
+                            job.detail = message
+
+                    if self.session is not None:
+                        self.session.unload()
+                    if self.reviewed is not None:
+                        self.reviewed.unload()
+                    try:
+                        self.provider.predict(source, output, notify=progress)
+                    except SpecialistProblem as problem:
+                        progress(str(problem))
+                        raise
+                    except Exception:
+                        progress("Local H could not verify the request or its fitted assets.")
+                        raise
+                    progress(None)
+                elif scheduled:
                     self.provider.predict(source, output)
                 elif self.reviewed is not None and request.coverage == "reviewed":
                     if self.session is not None:
@@ -199,6 +222,7 @@ class Jobs:
             if name:
                 return (item.files or {}).get(name)
             return dict(state=item.state, downloads=list(item.files or {}),
+                        **({"detail": item.detail} if item.detail else {}),
                         **({"symbols": item.symbols} if item.files and item.symbols else {}))
 
     def close(self):
@@ -291,6 +315,7 @@ class Staging:
         if "historical" in routes:
             offered.add("established")
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
+                    **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
                     prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
                     **({"target_index": True} if self.target_index else {}),
                     **({"reuse_repeats": True} if self.reuse_repeats else {}),
@@ -387,7 +412,7 @@ def local_server(port, token, installation, *, warm=False, accelerated=False, re
 
 
 def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_repeats=False,
-          target_index=False, provider_path=None, open_browser=False, local_reviewed=False):
+          target_index=False, provider_path=None, open_browser=False, local_reviewed=False, specialist_path=None):
     if not 1024 <= port <= 65535:
         raise ValueError("Use an unprivileged loopback port.")
     check_sources()
@@ -417,6 +442,11 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
             raise RuntimeError("The reviewed release requires its scheduled PBS worker.")
         deployment.audit()
     provider = None
+    if specialist_path:
+        if provider_path or not deployment or not deployment.established:
+            raise ValueError("Use --local-specialist with an Established installation and no --provider.")
+        from .local_specialist import DesktopSpecialist
+        provider = DesktopSpecialist(specialist_path)
     if provider_path:
         from .provider import Provider
         provider = Provider.read(provider_path)

@@ -73,14 +73,16 @@ function routes() {
   const remote = coverage === "reviewed" ? "reviewed" : "historical";
   if (capabilities.provider_routes.includes(remote)) {
     const name = remote === "historical" ? "Specialist H" : "Reviewed";
-    engine.add(new Option(name + " · Scheduled", remote));
+    const localH = remote === "historical" && capabilities.local_specialist;
+    engine.add(new Option(name + (localH ? " · Local GPU" : " · Scheduled"), remote));
   }
 }
 
 function help() {
   const engine = el("engine").value;
   const historical = engine === "historical";
-  const scheduled = engine !== "local";
+  const localH = historical && capabilities.local_specialist;
+  const scheduled = engine !== "local" && !localH;
   const joint = el("mode").value === "Joint Prediction";
   const reviewed = el("coverage").value === "reviewed";
   const preview = capabilities.prepared_only;
@@ -110,7 +112,9 @@ function help() {
     ? reviewed ? "Use measured responses to refine the order."
       : "Keep the first three targets and reduce weak returns."
     : "";
-  el("engineNote").textContent = historical ? "Balanced ranking only. Up to 160 molecules." : "";
+  el("engineNote").textContent = localH
+    ? "Uses the local GPU and CPU. Allow about 10 minutes for a small request. Balanced ranking only."
+    : historical ? "Balanced ranking only. Up to 160 molecules." : "";
   el("response").disabled = preview || historical || (!capabilities.response && engine !== "reviewed");
   if (el("response").disabled) el("response").checked = false;
   el("response-field").hidden = el("response").disabled;
@@ -310,7 +314,9 @@ async function render() {
 }
 
 async function execute(predict) {
-  const scheduled = el("engine").value !== "local";
+  const provider = el("engine").value !== "local";
+  const localH = el("engine").value === "historical" && capabilities.local_specialist;
+  const scheduled = provider && !localH;
   if (predict && scheduled && !el("consent").checked) {
     announce("Confirm that you want to send these molecules to the private cluster.", true);
     return;
@@ -332,24 +338,24 @@ async function execute(predict) {
     await render();
     announce(canonical.length === 1 ? "Structure ready" : canonical.length + " inputs · " + checked.distinct + " distinct structures");
     if (!predict || capabilities.prepared_only) return;
-    if (scheduled && el("engine").value === "historical" && canonical.length > 160)
-      throw new Error("Specialist H accepts at most 160 rows. Use the local engine for larger libraries.");
-    activeJob = (await api(scheduled ? "/api/provider" : "/api/jobs", data)).id;
+    if (el("engine").value === "historical" && canonical.length > 160)
+      throw new Error("Specialist H accepts at most 160 rows. Choose Agreement for larger libraries.");
+    activeJob = (await api(provider ? "/api/provider" : "/api/jobs", data)).id;
     const began = Date.now();
     const path = "/api/jobs/" + activeJob;
     while (true) {
       const status = await api(path);
       if (status.state === "failed")
-        throw new Error("The prediction worker failed. Check the private installation using the CLI.");
+        throw new Error(status.detail || "The prediction worker failed. Check the private installation using the CLI.");
       if (status.state === "complete") {
         symbols = status.symbols || {};
         break;
       }
       const elapsed = Math.floor((Date.now() - began) / 1000);
-      const detail = scheduled ? "Waiting for the private scheduler and prediction worker"
+      const detail = status.detail || (scheduled ? "Waiting for the private scheduler and prediction worker"
         : status.state === "queued" ? "Queued for prediction"
         : data.coverage === "reviewed" ? "Predicting across 20,429 proteins locally"
-        : "Predicting targets on this computer";
+        : localH ? "Starting Specialist H on this computer" : "Predicting targets on this computer");
       announce(detail + " · " + elapsed + " s");
       await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }

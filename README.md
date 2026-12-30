@@ -13,6 +13,8 @@
 
 The **Established** catalogue covers 2,117 proteins. **Reviewed** extends the search to 20,429 human proteins. Choose **Balanced** for general retrieval or **Selective** to reduce predictions supported by weak interactions. [Compare modes and coverage](docs/release-1.0.md).
 
+Private Windows installations can also run [Specialist H](docs/local-specialist.md) on the local GPU and CPU for Established targets. Agreement remains the default.
+
 ## Get started
 
 [Open the example explorer](https://bokang-shi.github.io/AIGIS/examples.html) to compare a molecule on its own and alongside five other compounds. The explorer uses saved model outputs and requires no installation.
