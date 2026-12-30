@@ -1,4 +1,4 @@
-# Install AIGIS 1.1.0
+# Install AIGIS 1.1.1
 
 Use CPython 3.11. The public package checks structures and opens a local workspace. Prediction on new compounds needs separately provisioned fitted assets. The [public explorer](https://bokang-shi.github.io/AIGIS/examples.html) displays saved examples.
 
@@ -48,30 +48,25 @@ The second file binds a previously verified private molecular, biological and or
 
 ### Windows browser launch
 
-On the provisioned PC open **Start → AIGIS**. A source checkout also provides [Launch_AIGIS.cmd](../scripts/Launch_AIGIS.cmd). Pass the private installation JSON as its first argument or set AIGIS_INSTALLATION in the activated environment. Without either, the script opens structure preview. For another Windows installation activate the chemistry environment and run the commands below. Windows discovers both catalogues from the installation. A prepared shortcut can use a different port from the command-line default of 8765.
+On the configured PC, open **Start → AIGIS**. From an activated AIGIS environment, run `aigis serve --open`. Enter the private session token from the terminal in the browser. Keep the terminal open to reuse loaded models. A shortcut can use a different port from the command-line default of 8765.
+
+The [illustrated guide](AIGIS_User_Guide.pdf) covers the first prediction. The [workspace and HTTP API](private-staging.md) describe downloads, limits and local authentication.
+
+### Configure a Windows workstation
+
+Use this one-time setup for a new private installation. Keep the original paired manifest (here `paired.json`), fitted data, both Python environments, the local compiler and CUDA available. Allow **26 GiB free** for setup. Choose a destination that does not yet exist. If the PC is already configured for 1.1.1, skip this step.
 
 ```powershell
-python -m aigis check --installation .\aigis.json
-python -m aigis serve --installation .\aigis.json --warm --open
+$root = Join-Path $env:LOCALAPPDATA "AIGIS"
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+python -m aigis.release.fast_install .\paired.json "$root\1.1.1"
+aigis check --installation "$root\1.1.1\aigis.json"
+aigis serve --open
 ```
 
-Enter the private session token from the terminal in the browser. The [illustrated guide](AIGIS_User_Guide.pdf) covers the first prediction. The [workspace and HTTP API](private-staging.md) describe downloads, limits and local authentication.
+`predict`, `batch`, `serve` and the Python prediction API use the explicit installation first, then the absolute path in `AIGIS_INSTALLATION`. On Windows outside PBS they next look for `%LOCALAPPDATA%\AIGIS\1.1.1\aigis.json`. An operator may install elsewhere and set `$env:AIGIS_INSTALLATION = "D:\Models\AIGIS\aigis.json"`. Use `aigis serve --prepare-only --open` for preview. The checkout's [Windows launcher](../scripts/Launch_AIGIS.cmd) also accepts an explicit path and opens preview when unconfigured.
 
-### Accelerated Windows installation
-
-The optimisation branch supports a private, machine-specific cache alongside the original two-file Windows installation. Use a provisioned system with both Python environments, the local compiler, CUDA, the verified admission inventory and at least 26 GiB of free disk space during setup. Keep the generated files in a private directory on the same PC. They contain fitted data and compiled libraries.
-
-Run once in the chemistry environment using the original operator configuration and a new, empty destination path that does not yet exist.
-
-```powershell
-python -m aigis.release.fast_install .\aigis.json .\local-cache
-python -m aigis check --installation .\local-cache\aigis.json
-python -m aigis serve --installation .\local-cache\aigis.json --warm --open
-```
-
-Use the resulting configuration with `predict` for one request or `batch` for a series of complete requests. The browser keeps workers available between predictions. Switching catalogues releases the previous models. The first request opens the fitted assets. Later requests can reuse the exact historical search, gallery scores and molecular posterior when the validated inputs agree. The session retains up to eight admission results in memory for 30 minutes, keyed by the ordered request under one fixed installation. Changing the objective or response setting reapplies the requested downstream operations. Each Joint library stays intact.
-
-The learned limit of 160 submitted rows, startup memory check, identity exclusions and output evidence are unchanged. A failed learned worker stops the request. Use the original wheel and its original operator configuration for rollback. Rebuild the cache after changing the fitted installation, numerical environments or machine.
+Keep generated arrays and compiled libraries private. Rebuild in a new directory after changing fitted assets, the machine or numerical environments. Retain the original wheel, manifest and fit inventories for [rollback](history.md). See [timings, parity and memory limits](inference-performance.md) before sizing a batch.
 
 ### Asset map and recovery
 
@@ -94,7 +89,7 @@ Start with the [example request](../examples/research/library.json). The same fi
 
 ```bash
 aigis example library library.json
-aigis predict library.json results --installation aigis.json
+aigis predict library.json results
 aigis verify results --request library.json
 ```
 
@@ -103,11 +98,11 @@ The Python entry point returns a completion receipt and writes the same files.
 ```python
 from aigis.release import predict
 
-receipt = predict("library.json", "python-results", "aigis.json")
+receipt = predict("library.json", "python-results")
 print(receipt["submitted"], receipt["files"])
 ```
 
-Keep a Joint library together. A CPU-only operator with multiple independent requests can use `aigis batch series single.json library.json --installation cpu.json` against a plain Established CPU configuration, without response. For the paired installation use `predict` or `serve`. A warm session can retain compatible loaded resources. A switched catalogue may require a reload.
+These examples assume a configured default. On any platform, pass `--installation aigis.json` to the CLI or `installation="aigis.json"` to Python to override it. Use `aigis batch series single.json library.json` for multiple complete requests on the configured Windows installation. A plain Established CPU configuration also supports batches without response. For a legacy two-file installation use `predict` or `serve`. Keep each Joint library together.
 
 ## Read the evidence
 
@@ -120,7 +115,7 @@ Keep a Joint library together. A CPU-only operator with multiple independent req
 
 **The browser offers only preview.** Restart with `--installation` and the correct private manifest. Check the address printed in that terminal.
 
-**The first prediction is slow.** The Windows example took 7 min 39 s for one structure and 10 min 57 s for six in Joint Prediction. An immediate Selective rerun of the single structure reused its verified proposal and took 25 s. Keep the window open. The workspace states when available memory limits the run to calibrated evidence. Close unused applications and restart before the next request to change that condition.
+**The first prediction is slow.** Loading fitted models takes time. On the test laptop the first learned Independent result took about two minutes. Six Joint inputs then took 94 seconds in the same session. Keep the workspace open for repeat requests. If startup memory limits a session to calibrated evidence, close unused applications and restart AIGIS.
 
 **A result differs between computers.** Compare canonical input hashes, ordered library membership, admission basis, installed fits and numerical backend. The [benchmark record](evidence/benchmark-comparison.md) describes where ranks have differed. Reproduce the same configuration before attributing a change to the scientific method.
 

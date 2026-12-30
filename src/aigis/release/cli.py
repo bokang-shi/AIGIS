@@ -11,7 +11,7 @@ from research.phase20.interface import encode, write_new
 from . import __version__
 from .contracts import prepare, read_request, verify
 from .installation import Installation, check_sources
-from .prediction import configuration, predict
+from .prediction import configuration, default_installation, predict
 
 
 def parser():
@@ -28,13 +28,13 @@ def parser():
         if name == "predict":
             command.add_argument("--local-reviewed", action="store_true",
                                  help=argparse.SUPPRESS)
-            engines = command.add_mutually_exclusive_group(required=True)
-            engines.add_argument("--installation", type=Path)
+            engines = command.add_mutually_exclusive_group()
+            engines.add_argument("--installation", type=Path, help="override the configured local installation")
             engines.add_argument("--provider", type=Path, help="opt into a trusted scheduled worker")
-    batch = commands.add_parser("batch", help="run separate requests through one warm established CPU session")
+    batch = commands.add_parser("batch", help="run whole requests in sequence in a shared workspace")
     batch.add_argument("output", type=Path, help="new private directory")
     batch.add_argument("requests", type=Path, nargs="+", help="one or more UTF-8 JSON requests in order")
-    batch.add_argument("--installation", type=Path, required=True)
+    batch.add_argument("--installation", type=Path, help="override the configured local installation")
     sample = commands.add_parser("example", help="copy one included request to a new JSON file")
     sample.add_argument("name", choices=["single", "library", "reviewed", "selective-response"])
     sample.add_argument("output", type=Path)
@@ -55,10 +55,10 @@ def parser():
     check.add_argument("--inventory", type=Path, help="write a new private inventory of verified files")
     check.add_argument("--files-from", type=Path, help="write a new private NUL-separated rsync list")
     serve = commands.add_parser("serve", help="start authenticated private staging on IPv4 loopback")
-    modes = serve.add_mutually_exclusive_group(required=True)
-    modes.add_argument("--installation", type=Path)
+    modes = serve.add_mutually_exclusive_group()
+    modes.add_argument("--installation", type=Path, help="override the configured local installation")
     modes.add_argument("--prepare-only", action="store_true", help="enable chemistry previews only")
-    serve.add_argument("--warm", action="store_true", help="reuse the active CPU model across requests")
+    serve.add_argument("--warm", action="store_true", help="keep loaded models between requests (automatic with a Windows cache)")
     for command in (check, batch, serve):
         command.add_argument("--accelerated", action="store_true",
                              help="check or use the exact Linux AVX2 warm backend (+2.24 GiB of arrays)")
@@ -141,7 +141,12 @@ def execute(args):
         from .staging import serve
         if args.prepare_only and (args.provider or args.local_specialist):
             raise ValueError("Preparation cannot use a prediction provider.")
-        serve(args.installation, args.port, provider_path=args.provider, open_browser=args.open,
+        path = args.installation
+        if not args.prepare_only and path is None:
+            path = default_installation()
+            if path is None:
+                raise ValueError("Supply --installation for a fitted workspace or --prepare-only for preview.")
+        serve(path, args.port, provider_path=args.provider, open_browser=args.open,
               local_reviewed=args.local_reviewed, specialist_path=args.local_specialist,
               warm=args.warm, accelerated=args.accelerated,
               reuse_repeats=args.reuse_repeats, target_index=args.target_index)

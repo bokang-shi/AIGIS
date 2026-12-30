@@ -10,8 +10,30 @@ from .contracts import read_request
 from .installation import Installation
 
 
-def configuration(config):
-    """Accept existing installation JSON or a private two-file deployment manifest."""
+def default_installation():
+    """Resolve a trusted operator setting without searching the caller's directory."""
+    from . import __version__
+
+    configured = os.environ.get("AIGIS_INSTALLATION")
+    if configured:
+        path = Path(configured).expanduser()
+        if not path.is_absolute():
+            raise ValueError("Use an absolute path for AIGIS_INSTALLATION.")
+        return path
+    local = os.environ.get("LOCALAPPDATA")
+    if os.name == "nt" and not os.environ.get("PBS_JOBID") and local and Path(local).is_absolute():
+        path = Path(local) / "AIGIS" / __version__ / "aigis.json"
+        if path.is_file():
+            return path
+    return None
+
+
+def configuration(config=None):
+    """Accept simple, paired and cache-bound private installations."""
+    if config is None:
+        config = default_installation()
+    if config is None:
+        raise ValueError("A fitted installation is required. Supply --installation or set AIGIS_INSTALLATION.")
     path = Path(config).expanduser().absolute()
     data = checked_json(path.read_bytes())
     if set(data) in ({"installation", "admission"}, {"installation", "admission", "runtime"}):
@@ -44,8 +66,6 @@ def predict(request, output, installation=None, *, local_reviewed=False, provide
             raise ValueError("Use a local installation or a configured provider.")
         from .provider import Provider
         return Provider.read(Path(provider)).predict(source, output)
-    if installation is None:
-        raise ValueError("A fitted installation is required.")
     settings, prior, runtime = configuration(installation)
     deployment = Installation.read(settings)
     deployment.accepts(query)

@@ -24,15 +24,13 @@ python -m pip install "numpy==1.26.4" .
 aigis serve --prepare-only --open
 ```
 
-To rank new molecules, use the separately supplied [fitted installation](docs/research-release.md#install-against-existing-private-storage). Start the workspace with the operator's configuration file.
-
-```bash
-aigis serve --installation aigis.json --warm --open
-```
+To rank new molecules, use a [fitted installation](docs/research-release.md#install-against-existing-private-storage). On a configured Windows PC, open **Start → AIGIS** or run `aigis serve --open`. The browser, HTTP API, CLI and Python interface use the same installed models and local cache. For an explicit configuration, run `aigis serve --installation aigis.json --warm --open`.
 
 Enter the token printed in the terminal. Select **Try one** or **Try library**, then **Check inputs** and **Predict**. Select a UniProt accession to inspect supporting evidence. Save TSV or JSON before changing the settings. Ranks are research hypotheses. The scores have no affinity units.
 
-## AIGIS 1.1.0
+## AIGIS 1.1.1
+
+The first request loads the models. On the test laptop a learned Independent prediction took **120 seconds** from a cold start. A six-molecule Joint library took **94 seconds** in the same session and **1.3 seconds** on exact repeat. Performance depends on available memory and library size. [Timing, parity and memory measurements](docs/inference-performance.md) explain the limits and the 160-row learned admission threshold.
 
 - [Prediction workspace and HTTP API](docs/private-staging.md) · [Python and command line](docs/research-release.md#run-a-prediction) · [Examples](examples/research/)
 - [Architecture reference](docs/study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete technical and workflow guide](docs/study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)

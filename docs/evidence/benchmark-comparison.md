@@ -1,4 +1,6 @@
-# AIGIS 1.1.0 · Benchmark comparison
+# AIGIS 1.1.1 · Benchmark comparison
+
+[Windows inference measurements for 1.1.1](../inference-performance.md) cover speed and output parity. The published development comparisons and older runtime observations below retain their original configurations.
 
 **30 December 2026** · [Manuscript evidence index](manuscript-index.md) · [Matched scores](matched.csv) · [Paired effects](contrasts.csv) · [Coverage and objectives](coverage.csv) · [External comparisons](external.csv)
 

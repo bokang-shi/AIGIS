@@ -2,7 +2,7 @@
 
 The [current workflow](architecture.md) defines scientific choices independently of the names used in earlier research. These names remain searchable in recorded output, tests, manifests and the original studies.
 
-| Earlier component | Status in 1.1.0 | Reason |
+| Earlier component | Status in 1.1.1 | Reason |
 | --- | --- | --- |
 | [Agreement](agreement.md) | Calibrated molecular support, sign reconciliation, peer support, challengers and the order when no learned proposal applies | Supports selectivity, a larger input envelope and an evidence trail even for targets with a different final rank |
 | [Specialist H](local-specialist.md) and later ordering | Private molecular encoder and protein-aware admission proposal for compatible Established requests | Retains the stronger accession order before the common Established objective and optional response annotation |
@@ -17,12 +17,13 @@ A Git revision restores public source only. Keep the matching private manifest, 
 
 | Recovery point | What it contains |
 | --- | --- |
-| [Previous public main](https://github.com/bokang-shi/AIGIS/tree/16fe280b04076ff8b87e954e112f5d12aa649404) | The public tree immediately before the 1.1.0 merge |
+| [v1.1.0](https://github.com/bokang-shi/AIGIS/tree/v1.1.0) | Unified release before worker and cache consolidation, commit `029fb15264e2806edb138829f2bf14fdd676b11a`. Restore its matching wheel, paired configuration, verified assets and shortcut. |
+| [Pre-1.1.0 main](https://github.com/bokang-shi/AIGIS/tree/16fe280b04076ff8b87e954e112f5d12aa649404) | The public tree immediately before the 1.1.0 merge |
 | [Previous Windows integration](https://github.com/bokang-shi/AIGIS/tree/cf412f7) | Local dual-catalogue and separate learned-order controls |
 | [v1.0.0](https://github.com/bokang-shi/AIGIS/tree/v1.0.0) | Frozen software, [earlier technical guides](https://github.com/bokang-shi/AIGIS/tree/v1.0.0/docs/study) and release instructions |
 | [v1.0.0rc1](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1) | Release candidate and earlier example receipts |
 | [Pre-proteome](https://github.com/bokang-shi/AIGIS/tree/pre-proteome-20261222) | Original pre-expansion recovery point |
 
-For an isolated reproduction, use `git worktree add --detach ../aigis-1.0.0 v1.0.0`. Install into a separate environment following those tagged instructions and use the corresponding private configuration. To undo the release on a shared branch, revert the release merge using its first parent after reviewing subsequent changes. Leave all published tags in place.
+For an isolated reproduction, use `git worktree add --detach ../aigis-1.1.0 v1.1.0`. Install into a separate environment following those tagged instructions and use the corresponding private configuration. To undo the release on a shared branch, revert the release merge using its first parent after reviewing subsequent changes. Leave all published tags in place.
 
 For version-specific examples, use [stored prediction folders](../examples/research/). The [current evidence index](evidence/manuscript-index.md) separates their use as software examples from evaluations on labelled populations.

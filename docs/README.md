@@ -21,4 +21,4 @@ The [benchmark comparison](evidence/benchmark-comparison.md) groups like-for-lik
 
 [Archive map and recovery](history.md) · [Releases](../CHANGELOG.md) · [Study guide sources](study/README.md)
 
-The release documentation above describes **software 1.1.0** and **architecture 1.0**. Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.
+The release documentation above describes **software 1.1.1** and **architecture 1.0**. See [Windows performance and limits](inference-performance.md) for this update. The technical guides remain the 1.1.0 editions. Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.

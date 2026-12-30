@@ -346,7 +346,8 @@ class Staging:
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
                     **({"admission_ready": self.jobs.admission.ready} if self.jobs and self.jobs.admission else {}),
                     **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
-                    prepared_only=d is None, available=axes, warm=self.warm, accelerated=self.accelerated,
+                    prepared_only=d is None, available=axes, warm=self.warm,
+                    accelerated=self.accelerated or bool(self.jobs and self.jobs.runtime is not None),
                     **({"target_index": True} if self.target_index else {}),
                     **({"reuse_repeats": True} if self.reuse_repeats else {}),
                     established_model=d.established if d else None,
@@ -459,6 +460,8 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         if embedded and specialist_path:
             raise ValueError("Only one admission configuration can be bound.")
         specialist_path = embedded or specialist_path
+        if runtime:
+            warm = True
     deployment = Installation.read(path) if path else None
     local_reviewed = local_reviewed or onboard(deployment)
     if local_reviewed:

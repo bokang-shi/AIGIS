@@ -1,6 +1,6 @@
 # Specialist H on Windows
 
-> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.0 guide](research-release.md) and [architecture](architecture.md).
+> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.1 guide](research-release.md) and [architecture](architecture.md).
 
 Use **Established → Specialist H · Local GPU** for the ordered historical predictor on this private installation. Choose **Independent Prediction** for one molecule or unrelated structures. Choose **Joint Prediction** for a related library. **Check inputs** previews structures. **Predict** starts the calculation. Save results before changing settings.
 

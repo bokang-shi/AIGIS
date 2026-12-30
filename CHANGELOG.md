@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.1 · 30 December 2026
+
+AIGIS now keeps the fitted Windows workers available between predictions. The CLI, Python API and browser use the same configured installation. The six scientific stages, target catalogues, ranking options and response calculations are unchanged.
+
+- Reuse exact molecular searches and model outputs where the ordered inputs and fitted assets agree. Keep each Joint library together.
+- Load the configured Windows installation by default. Use `aigis batch` to process multiple requests in a single session. Existing explicit installations, preview mode and scheduled providers remain available.
+- Verify saved 1.1.0 receipts alongside new results. See the [runtime measurements and limitations](docs/inference-performance.md), [installation guide](docs/research-release.md) and [rollback instructions](docs/history.md).
+
 ## 1.1.0 · 30 December 2026
 
 AIGIS now exposes four scientific choices through the workspace, CLI, Python and HTTP interfaces. The release retains architecture 1.0.

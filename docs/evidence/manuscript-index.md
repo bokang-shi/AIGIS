@@ -1,4 +1,6 @@
-# AIGIS 1.1.0 · Manuscript evidence index
+# AIGIS 1.1.1 · Manuscript evidence index
+
+[Windows inference measurements for 1.1.1](../inference-performance.md) cover speed and output parity. The published development comparisons and older runtime observations below retain their original configurations.
 
 [Benchmark comparison](benchmark-comparison.md) · [Architecture](../architecture.md) · [Matched development results](matched.csv) · [Paired contrasts](contrasts.csv) · [External studies](external.csv)
 
