@@ -152,12 +152,20 @@ class Session:
                 active.__exit__(*sys.exc_info())
                 raise
 
+    def unload(self):
+        """Free the model now. A later request starts a fresh worker."""
+        with self._lock:
+            self._unload()
+
+    def _unload(self):
+        active, self._open = self._open, None
+        if active is not None:
+            active.__exit__(None, None, None)
+
     def close(self):
         with self._lock:
             self._closed = True
-            active, self._open = self._open, None
-            if active is not None:
-                active.__exit__(None, None, None)
+            self._unload()
 
     def __enter__(self):
         return self

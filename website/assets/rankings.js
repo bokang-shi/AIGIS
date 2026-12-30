@@ -2,81 +2,119 @@
 
 (async () => {
   const el = id => document.getElementById(id);
-  const mode = el("case"), model = el("model"), query = el("query");
+  const saved = el("case"), query = el("query");
   const fmt = x => x == null ? "—" : x.toFixed(5);
-  const notes = {
-    single: "The model ranks this compound using its own evidence. The last column shows how the same target ranks when five peers join the library.",
-    library: "The library can change both membership and order. Molecular scores come before sharing. Ranking scores include the library contribution.",
-    "selective-response": "Selective keeps the first three targets and can replace or reorder the rest. Response is a separate activity score.",
-    reviewed: "The reviewed catalogue spans 20,429 proteins. This route supplies ordinal ranks. Numeric molecular and ranking scores are unavailable."
+  const yesNo = x => x == null ? "—" : x ? "Yes" : "No";
+  const releaseURL = "https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1/examples/research/";
+  const cases = {
+    single: {
+      reference: "library",
+      headings: ["Molecular", "Ranking"],
+      comparison: "Joint rank",
+      description: "This molecule was scored alone. Compare the last column to see where each target ranks alongside five other compounds.",
+    },
+    library: {
+      reference: "single",
+      headings: ["Molecular", "Ranking"],
+      comparison: "Independent rank",
+      description: "Molecular scores precede evidence sharing. Ranking scores include the contribution of other compounds in this library.",
+    },
+    "selective-response": {
+      reference: "library",
+      headings: ["Priority", "Response"],
+      comparison: "Balanced rank",
+      description: "Selective kept the first three targets and used the priority score to refine the remaining seven places. Response reports relative activity separately.",
+    },
+    reviewed: {
+      headings: ["Direct support", "2024 record"],
+      description: "The full human proteome contains 20,429 reviewed proteins. The last two columns show direct historical support and presence in the 2024 records.",
+    }
   };
-  function cells(tr, tag, values) {
+
+  function fillRow(tr, tag, values) {
     tr.replaceChildren();
     for (const value of values) {
       const cell = document.createElement(tag);
-      cell.textContent = value;
       if (tag === "th") cell.scope = "col";
+      cell.append(value);
       tr.append(cell);
     }
   }
+
+  function accession(id) {
+    const a = document.createElement("a");
+    a.href = "https://www.uniprot.org/uniprotkb/" + encodeURIComponent(id) + "/entry";
+    a.textContent = id;
+    a.setAttribute("aria-label", id + " on UniProt");
+    return a;
+  }
+
   try {
     const response = await fetch("assets/rankings.json", {credentials: "omit"});
     if (!response.ok) throw Error("Missing archive");
     const archive = await response.json();
-    const initial = location.hash.slice(1);
-    if (Array.from(mode.options).some(o => o.value === initial)) mode.value = initial;
-    let preferredModel = model.value;
-    function show() {
-      const kind = mode.value;
-      const reviewed = kind === "reviewed";
-      const selective = kind === "selective-response";
-      model.disabled = reviewed;
-      el("comparison").hidden = reviewed;
-      model.options[1].textContent = reviewed ? "Reviewed" : "Kernel";
-      model.value = reviewed ? "outputs" : preferredModel;
-      const path = model.value + "/" + kind;
-      const example = archive[path];
-      const previous = query.value;
+
+    function show(kind, selectedID) {
+      const study = cases[kind];
+      const example = archive[kind];
+      const row = example.rows.find(r => r.id === selectedID) || example.rows[0];
+      saved.value = kind;
       query.replaceChildren(...example.rows.map(r => new Option(r.id, r.id)));
-      query.disabled = example.rows.length === 1;
-      const row = example.rows.find(r => r.id === previous) || example.rows[0];
       query.value = row.id;
-      const other = archive[model.value + "/" + (kind === "single" ? "library" : selective ? "library" : "single")];
-      const reference = !reviewed && other.rows.find(r => r.id === row.id);
+      query.disabled = example.rows.length === 1;
+      el("query-field").hidden = query.disabled;
+      const reference = study.reference && archive[study.reference].rows.find(r => r.id === row.id);
+      const full = example.coverage === "reviewed";
+      const coverage = full ? "20,429 reviewed proteins" : "2,117 established proteins";
+      const objective = example.objective === "selective" ? "Selective" : "Balanced";
+      el("scope").textContent = coverage + " · " + objective + (example.response ? " with response evidence" : "");
+      el("release").textContent = "AIGIS " + example.release + " archive, 29 Dec 2026";
+      el("source").href = releaseURL + example.source;
       el("smiles").textContent = row.smiles;
       el("example-structure").src = "assets/" + row.id + ".svg";
-      el("query-field").hidden = query.disabled;
-      el("source").href = "https://github.com/bokang-shi/AIGIS/tree/main/examples/research/" + path;
-      el("scope").textContent = reviewed ? "Reviewed · 20,429 proteins" :
-        model.selectedOptions[0].textContent + " · 2,117 established proteins";
+      el("example-structure").alt = "Molecular structure of " + row.id;
       el("insight").textContent = row.targets[0][0] + " ranks first for " + row.id;
-      el("explanation").textContent = notes[kind];
-      const columns = ["Rank", "UniProt"];
-      if (!reviewed) columns.push(...(selective ? ["Priority", "Response"] : ["Molecular", "Ranking"]));
-      if (reference) columns.push(selective ? "Balanced rank" : kind === "single" ? "Joint rank" : "Independent rank");
-      cells(el("head"), "th", columns);
+      el("explanation").textContent = study.description;
+
+      const columns = ["Rank", "UniProt", ...study.headings];
+      if (reference) columns.push(study.comparison);
+      fillRow(el("head"), "th", columns);
       el("ranks").replaceChildren();
-      row.targets.forEach(([id, mass, score, priority, margin], i) => {
-        const values = [i + 1, id];
-        if (!reviewed) values.push(...(selective ? [fmt(priority), fmt(margin)] : [fmt(mass), fmt(score)]));
+      row.targets.forEach(([id, first, second], i) => {
+        const format = full ? yesNo : fmt;
+        const values = [String(i + 1), accession(id), format(first), format(second)];
         if (reference) {
           const match = reference.targets.findIndex(t => t[0] === id);
-          values.push(match < 0 ? "Outside 10" : match + 1);
+          values.push(match < 0 ? "Outside 10" : String(match + 1));
         }
         const tr = document.createElement("tr");
-        cells(tr, "td", values);
+        fillRow(tr, "td", values);
         el("ranks").append(tr);
       });
-      el("caption").textContent = reviewed ? "Ordinal predictions only." :
-        (selective ? "A dash marks an inapplicable priority or missing margin. " : "Scores are rounded. ") +
-        (reference ? "Outside 10 means the protein was absent from the comparison list." :
-         "The standalone example covers example-01 only.");
+      el("caption").textContent = full
+        ? "A high rank without direct support is a hypothesis for follow-up."
+        : (example.response ? "A dash marks an unavailable priority or response. " : "Scores are rounded. ") +
+          (reference ? "Outside 10 means the protein was absent from the comparison list."
+                     : "Only example-01 has a saved independent ranking.");
     }
-    model.addEventListener("change", () => { preferredModel = model.value; show(); });
-    mode.addEventListener("change", show);
-    query.addEventListener("change", show);
-    show();
-  } catch (_) {
+
+    function fromLocation() {
+      const [kind, id] = location.hash.slice(1).split("/");
+      show(Object.hasOwn(cases, kind) ? kind : "single", id);
+    }
+    function change() {
+      show(saved.value, query.value);
+      const suffix = query.disabled || query.selectedIndex === 0 ? "" : "/" + query.value;
+      history.replaceState(null, "", "#" + saved.value + suffix);
+    }
+    saved.addEventListener("change", change);
+    query.addEventListener("change", change);
+    window.addEventListener("hashchange", fromLocation);
+    fromLocation();
+    saved.disabled = false;
+    el("ranking-table").hidden = false;
+  } catch {
+    saved.disabled = query.disabled = true;
     el("insight").textContent = "Open the source files to view these rankings.";
   }
 })();

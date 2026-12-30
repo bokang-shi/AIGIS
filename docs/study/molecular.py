@@ -291,12 +291,12 @@ def representations():
         'An embedding is a learned numerical representation. A chemical fingerprint instead applies specified rules. Both can be fixed inputs to a separate learned model.',
         'docs/architecture.md · stages 1 and 2   /   P20 · native/carrier20.py, native/KERNEL_RESULTS.md',
         sub(
-            'The earlier multiview predictor',
-            'In the earlier system a graph network, **CheMeleon**, encoded the bonded structure and a language model, **MoLFormer**, encoded molecular tokens. Their selected internal layers supplied frozen vectors. The language representation used a canonical string without stereochemistry.',
+            'A learned molecular representation',
+            'The learned stack builds on graph and language encoders. **CheMeleon** encodes the bonded structure. **MoLFormer** processes molecular tokens from a canonical string without stereochemistry. The table traces the multiview network from which these representations originate.',
         ),
         table(
             [32, 24, 44],
-            ['Historical input', 'Width', 'What entered the mixer'],
+            ['Encoder input', 'Width', 'What entered the mixer'],
             [
                 ('Fingerprint block', '10,240 bits', 'One joint token and five individual view tokens.'),
                 ('CheMeleon layer 6', '2,048 values', 'One token from the molecular graph.'),
@@ -310,20 +310,20 @@ def representations():
             caption='A token is a vector the network processes as one unit. Learned pooling combined the tokens for three roles. The historical attention network had about 45.9 million parameters.',
         ),
         sub(
-            'The established research worker',
-            'The current molecular calculation uses the five packed fingerprints directly. It compares them with signed historical ligand records and with a fitted support set. A **kernel** maps a pair of structures to a similarity value that a regression can combine across many examples. Chapter 4 works through the solve.',
+            'The calibrated calculation',
+            'The calibrated calculation uses the five packed fingerprints directly. It compares them with signed historical ligand records and with a fitted support set. A **kernel** maps a pair of structures to a similarity value that a regression can combine across many examples. Chapter 4 works through the solve.',
         ),
         flow(
             [
                 ('5 views', 'packed bits'),
                 ('Similarity', 'historical ligands'),
                 ('Scores', '2,117 targets'),
-                ('Offers', '112 per model'),
+                ('Offers', '112 calibrated'),
             ]
         ),
         note(
             'A common reading mistake',
-            'The older 8-token network explains a research result in its own setting. Adding its vector widths to the current established model would give a fictitious input dimension. The reviewed worker has a separate asset chain in Chapter 8.',
+            'The learned order and calibrated panel meet through protein accessions. Concatenating the graph and language widths to the calibrated panel would give a fictitious input dimension. Chapter 5 describes the actual handoff.',
         ),
         label='Stage 1   /   Representation lineage',
     )

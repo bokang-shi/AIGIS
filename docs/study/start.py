@@ -3,15 +3,10 @@
 import math
 
 from layout import (
-    CELADON,
-    FOG,
     FOREST,
     GREY,
-    INK,
     JADE,
     SAGE,
-    SOFT,
-    STAGES,
     WHITE,
     B,
     R,
@@ -23,121 +18,13 @@ from layout import (
     note,
     page,
     para,
-    rect,
     small,
     sub,
     table,
     text,
 )
-from workshop import routes
-
-
-def circuit(c, w, h):
-    # Left margin marks stable responsibilities. Each lane follows a distinct worker.
-    x1, x2 = 27, 270
-    d = 233
-
-    def group(x, y, head, desc, col=FOREST):
-        rect(c, x, y, d, 33, col)
-        text(c, x + d / 2, y + 14, head, B, 12.5, WHITE, 'center', d - 8)
-        text(c, x + d / 2, y + 26, desc, R, 10.2, CELADON, 'center', d - 8)
-
-    def stage(y, i):
-        circ(c, 10, y, 9, FOREST)
-        text(c, 10, y + 3.7, str(i), B, 11.4, WHITE, 'center')
-        text(c, 26, y + 4, STAGES[i - 1], B, 13.1, FOREST, limit=454)
-
-    def box(x, y, width, label, what, fill=FOG):
-        rect(c, x, y, width, 40, fill)
-        text(c, x + 8, y + 15, label, B, 11.6, FOREST, limit=width - 14)
-        text(c, x + 8, y + 30, what, R, 10.8, INK, limit=width - 14)
-
-    def link(x, y, z):
-        arrow(c, x, y, x, z, JADE, 1.2, 4)
-
-    for previous, following in zip((10, 130, 209, 288, 367), (130, 209, 288, 367, 446)):
-        arrow(c, 10, previous + 11, 10, following - 11, SAGE, 1.15, 4.5)
-    stage(10, 1)
-    box(
-        x1,
-        24,
-        w - x1,
-        'SMILES plus unique query identifiers',
-        'Validate a single parent, canonicalise and check identities. Select one target catalogue.',
-        CELADON,
-    )
-    for xx in (x1 + d / 2, x2 + d / 2):
-        link(xx, 64, 77)
-    group(x1, 78, 'Established targets', '2,117 eligible proteins')
-    group(x2, 78, 'Reviewed human proteins', '20,429 catalogue positions', JADE)
-    for y, i, aa, bb, cc, dd in [
-        (
-            130,
-            2,
-            'Five fingerprints and signed banks',
-            'Molecular heads, protein scores and kernel',
-            'Historical and refreshed predictions',
-            'Compute evidence against the installed banks',
-        ),
-        (
-            209,
-            3,
-            'Form a shortlist for each molecule',
-            '96 consensus offers plus 16 kernel additions',
-            'Transfer to less familiar proteins',
-            'Align protein evidence and propose challengers',
-        ),
-        (
-            288,
-            4,
-            'Score offers using 213 features',
-            'Place targets, then allow Joint messages',
-            'Evaluate admissions against the anchor',
-            'Joint tail policy protects the first five ranks',
-        ),
-        (
-            367,
-            5,
-            'Balanced or Selective',
-            'Selective can replace ranks 4 to 10',
-            'Policy chosen with the reviewed worker',
-            'Selective requires Independent Prediction',
-        ),
-        (
-            446,
-            6,
-            'An issued row has ten distinct targets',
-            'Record withheld queries and guard reasons',
-            'Keep route and fallback information',
-            'Record where protected results were used',
-        ),
-    ]:
-        stage(y, i)
-        box(x1, y + 14, d, aa, bb, FOG if i % 2 == 0 else SOFT)
-        box(x2, y + 14, d, cc, dd, FOG if i % 2 == 0 else SOFT)
-        # A common left rail links the six duties. Each lane has the same sequence.
-    for xx in (x1 + d / 2, x2 + d / 2):
-        link(xx, 500, 513)
-    box(
-        x1,
-        514,
-        w - x1,
-        'Optional measured-response annotation follows the final order',
-        'Attach a separate margin or reason for missing evidence. Preserve every returned rank.',
-        CELADON,
-    )
-
-
-def architecture():
-    return page(
-        1,
-        'The six-stage architecture',
-        'Follow one column from top to bottom. The numbers identify scientific responsibilities. A worker may compute several of them together.',
-        'docs/architecture.md   /   P20 · CANDIDATE.md, reviewed.py   /   docs/research-release.md',
-        figure(555, circuit),
-        label='System map',
-        anchor='architecture',
-    )
+from atlas import map_page
+from production import established, programme
 
 
 def mechanism(c, w, h):
@@ -215,8 +102,8 @@ def axes():
     return page(
         1,
         'Choose the prediction you need',
-        'Make three decisions before choosing a model. Record all three with the results. A fourth switch controls whether to request response evidence.',
-        'P20 · CANDIDATE.md, reviewed.py   /   docs/research-release.md',
+        'Four settings describe a request. Choose a strategy, a target universe, a ranking objective and whether to attach response evidence.',
+        'src/aigis/release/prediction.py, contracts.py   /   research/phase20/interface.py',
         table(
             [24, 35, 41],
             ['Choice', 'First option', 'Second option'],
@@ -228,18 +115,18 @@ def axes():
                 ),
                 (
                     'Coverage',
-                    '**Established**\n2,117 eligible human targets with historical representation.',
-                    '**Reviewed**\n20,429 positions in a dated human protein catalogue. Includes weakly supported proteins.',
+                    '**Established targets**\n2,117 eligible human targets with historical representation.',
+                    '**Full human proteome**\n20,429 positions in a dated human protein catalogue. Includes weakly supported proteins.',
                 ),
                 (
                     'Objective',
-                    '**Balanced**\nUse the ordinary ranking policy for this route.',
-                    '**Selective**\nPrefer a route intended to reduce weak returns, subject to protection rules.',
+                    '**Balanced**\nUse the resolved order for this coverage.',
+                    '**Selective**\nUse the coverage-specific rule designed to limit measured weak returns.',
                 ),
                 (
                     'Annotation',
                     '**Off**\nRequest the target list alone.',
-                    '**Measured response**\nAttach a separate assay-derived score where eligible.',
+                    '**Response on**\nAttach a separate assay-derived score where eligible.',
                 ),
             ],
             font=11.5,
@@ -251,14 +138,14 @@ def axes():
             [
                 ('Established', 'Independent', 'Yes, default', 'Yes'),
                 ('Established', 'Joint', 'Yes', 'Yes'),
-                ('Reviewed', 'Independent', 'Yes', 'Yes'),
-                ('Reviewed', 'Joint', 'Yes', 'Unavailable'),
+                ('Full proteome', 'Independent', 'Yes', 'Yes'),
+                ('Full proteome', 'Joint', 'Yes', 'Unavailable'),
             ],
             strong=(0,),
         ),
         note(
             'Recommended starting point',
-            'For a single new compound start with the guarded full-kernel model, established coverage, Independent Prediction and Balanced ranking. Leave response off unless assay interpretation is a separate question. Operators can also install Agreement or the two-model average.',
+            'Begin with Independent Prediction, Established targets and Balanced for one compound. The seven supported combinations each allow response on or off. “Full proteome” means Full human proteome in the workspace and “reviewed” in JSON.',
         ),
         para(
             'Use Joint Prediction for a deliberately assembled library. A queue of unrelated requests from different users has no scientific justification as a common library.'
@@ -319,7 +206,7 @@ def contract():
 def editions():
     return page(
         1,
-        'One architecture, several generations',
+        'How earlier releases differed',
         'Architecture v1.0 fixes the six duties. A software release identifies the actual calculations and assets that perform them.',
         'docs/architecture.md   /   P20 · README.md, DIRECT.md, CANDIDATE.md, CLOSEOUT.md',
         table(
@@ -362,7 +249,7 @@ def editions():
 
 
 def sheets():
-    return [why(), architecture(), axes(), contract(), reading(), editions(), routes()]
+    return [why(), map_page(), axes(), programme(), established(), contract(), reading()]
 
 
 def reading():

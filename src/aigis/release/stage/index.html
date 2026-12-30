@@ -16,6 +16,7 @@
       <img src="/assets/mark.svg" alt="" width="35" height="41">
       <strong>AIGIS</strong><span class="title">Target prediction</span>
       <div class="grow"></div>
+      <span class="meta" id="build"></span>
       <button id="lock" class="plain" type="button" hidden>Lock session</button>
     </div>
   </header>
@@ -66,18 +67,14 @@
                 </div>
                 <div id="coverage-field">
                   <label for="coverage">Target coverage</label>
-                  <select id="coverage">
-                    <option value="established">Established · 2,117 proteins</option>
-                    <option value="reviewed">Reviewed · 20,429 proteins</option>
+                  <select id="coverage" aria-describedby="coverage-note">
+                    <option value="established">Established targets · 2,117 proteins</option>
+                    <option value="reviewed">Full human proteome · 20,429 proteins</option>
                   </select>
-                </div>
-                <div id="routing" hidden>
-                  <label for="engine">Prediction engine</label>
-                  <select id="engine" aria-describedby="engineNote"></select>
-                  <p class="hint" id="engineNote"></p>
+                  <p class="hint" id="coverage-note"></p>
                 </div>
                 <div id="objective-field">
-                  <label for="objective">Objective</label>
+                  <label for="objective">Ranking objective</label>
                   <select id="objective" aria-describedby="objectiveNote">
                     <option value="balanced">Balanced</option>
                     <option value="selective">Selective</option>
@@ -85,7 +82,7 @@
                   <p class="hint" id="objectiveNote"></p>
                 </div>
                 <div id="response-field">
-                  <label class="check"><input type="checkbox" id="response" aria-describedby="responseNote">Include response evidence</label>
+                  <label class="check"><input type="checkbox" id="response" aria-describedby="responseNote">Include pharmacological response evidence</label>
                   <p class="hint" id="responseNote"></p>
                 </div>
                 <div id="remote" hidden>

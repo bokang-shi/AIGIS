@@ -126,7 +126,7 @@ def _validate(result: dict, profile: dict):
     if historical:
         from .provider import check_historical
         check_historical(result)
-        if result["release"] != __version__:
+        if result["release"] not in {__version__, "1.0.0"}:
             raise ValueError("Unsupported historical receipt.")
     if (result["catalogue"] != CATALOGUES[result["coverage"]]
             or result["schema"] != SCHEMA or result["release"] != profile.get("release", __version__)
@@ -201,7 +201,7 @@ def verify(folder: Path, request: Request | None = None) -> dict:
     kind = receipt["kind"]
     expected = {"prepared": {"queries.smi", "queries.tsv"},
                 "predictions": {"predictions.json", "status.tsv", "targets.tsv"}}
-    if (receipt["schema"] != SCHEMA or receipt["release"] not in {__version__, "1.0.0rc1"}
+    if (receipt["schema"] != SCHEMA or receipt["release"] not in {__version__, "1.0.0", "1.0.0rc1"}
             or kind not in expected or set(receipt["files"]) != expected[kind]
             or tuple(receipt[k] for k in ("coverage", "mode", "objective")) not in PROFILES
             or type(receipt["response"]) is not bool or type(receipt["submitted"]) is not int

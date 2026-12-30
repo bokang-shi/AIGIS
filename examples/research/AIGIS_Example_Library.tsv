@@ -1,0 +1,7 @@
+query_id	smiles
+example-01	O=C(NC1CCOC1)c1cc(F)c(OC2CC2)c(F)c1
+example-02	O=C(NC1CCOC1)c1cc(F)c(OC2CCC2)c(F)c1
+example-03	O=C(NC1CCOC1)c1cc(F)c(OCC2CC2)c(Cl)c1
+example-04	O=C(NC1CCNC1)c1cc(F)c(OC2CC2)c(F)c1
+example-05	COc1ccc(S(=O)(=O)NC2CCOC2)c(F)c1C
+example-06	COCC1CCN(C(=O)c2cncnc2C)CC1

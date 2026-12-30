@@ -323,7 +323,7 @@ def stripes(c, w, h):
 def numerical():
     return page(
         6,
-        'What changes in the final order?',
+        'How does the calibrated order change?',
         'Apply the three coefficients to a miniature four-target universe. The live calculation uses all 2,117 columns, including zero mass outside each molecular offer set.',
         'P20 · joint/residual_relay20.py · payload, combine   /   two_step20.py · advance, mix',
         table(
@@ -351,7 +351,7 @@ def numerical():
         ),
         sub(
             'The leading target changes from P to Q',
-            'The Independent order is P, Q, R, S. After two contacts it is Q, S, R, P. S had no local mass for A. Its strong contribution from C gives it second place. On the full axis this can bring a protein outside A’s initial 112 into the final ten.',
+            'The Independent order is P, Q, R, S. After two contacts it is Q, S, R, P. S had no local mass for A. Its strong contribution from C gives it second place. A protein absent from A’s initial 112 can reach the calibrated ten. A verified learned order can still take precedence.',
         ),
         note(
             'The effect is conditional',
@@ -461,4 +461,5 @@ def audit():
 
 
 def sheets():
-    return [context(), contact(), edge(), trust(), second(), numerical(), experiment(), audit()]
+    from production import community, consistency, library_order
+    return [context(), contact(), edge(), consistency(), trust(), second(), numerical(), library_order(), community()]

@@ -1,5 +1,7 @@
 # Prediction options
 
+> **Research archive.** This record describes an earlier configuration. For the current software use the [1.1.0 guide](research-release.md) and [architecture](architecture.md).
+
 Choose a strategy, catalogue and objective. Available engines depend on the installed model assets. [Open the browser guide](private-staging.md) or [compare example predictions](https://bokang-shi.github.io/AIGIS/examples.html).
 
 | Catalogue | Strategy | Balanced | Selective | Separate response evidence |

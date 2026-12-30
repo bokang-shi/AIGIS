@@ -64,18 +64,18 @@ def cat(c, x, y, k=1.0, col=JADE):
 
 def cover(c, n):
     c.bookmarkPage('front')
-    c.addOutlineEntry('AIGIS v1.0', 'front')
+    c.addOutlineEntry('AIGIS v1.1.0', 'front')
     rect(c, 0, 0, PW, PH, SOFT)
     oldmark(c, M - 5, 38, 58)
     text(c, M + 54, 77, 'AIGIS', B, 27, FOREST)
-    text(c, PW - M, 63, 'RESEARCH EDITION', B, 11.5, FOREST, 'right')
+    text(c, PW - M, 63, 'SOFTWARE RELEASE', B, 11.5, FOREST, 'right')
     text(c, PW - M, 80, 'v' + VERSION, C, 10.6, JADE, 'right')
     line(c, M, 114, PW - M, 114, JADE, 1)
     cat(c, M + 2, 152, 0.9)
     text(c, M + 40, 171, 'MANAGER CAT’S', B, 15.7, JADE)
     text(c, M - 2, 239, 'Complete Technical', B, 53, FOREST, limit=W + 1)
     text(c, M - 2, 295, 'and Workflow Guide', B, 53, FOREST, limit=W + 1)
-    text(c, M + 1, 343, 'AIGIS v1.0', B, 21.4, JADE)
+    text(c, M + 1, 343, 'AIGIS v1.1.0', B, 21.4, JADE)
     text(c, M + 1, 371, 'Association-Informed Graph Integration and Scoring', R, 15.3, GREY)
     # A molecule, packed bit views, a directed evidence graph and a final rank.
     rect(c, 0, 416, PW, 273, FOREST)
@@ -109,21 +109,21 @@ def cover(c, n):
         text(c, x, 655, s, B, 10.8, CELADON, 'center')
     text(c, M, 746, 'Independent Prediction   /   Joint Prediction', B, 17.1, FOREST)
     text(c, M, 772, 'Established targets and the reviewed human proteome', R, 13.2, GREY)
-    text(c, PW - M, 746, 'PHASE XXII', B, 11, JADE, 'right')
-    text(c, PW - M, 772, '29 DEC 2026', C, 10.5, GREY, 'right')
+    text(c, PW - M, 746, 'ARCHITECTURE v1.0', B, 11, JADE, 'right')
+    text(c, PW - M, 772, '30 DEC 2026', C, 10.5, GREY, 'right')
     c.linkRect('Open contents', 'contents', (M, PH - 380, PW - M, PH - 147), relative=0, thickness=0)
     c.showPage()
 
 
 def base(c, no, n, title, short, quick=False):
     oldmark(c, M - 1, 19, 22)
-    text(c, M + 24, 34, 'AIGIS   /   v1.0', B, 10.8, FOREST)
+    text(c, M + 24, 34, 'AIGIS 1.1.0', B, 10.8, FOREST)
     text(c, M + 107, 34, 'Architecture reference' if quick else 'Manager Cat’s study guide', R, 10.5, JADE)
     text(c, PW - M, 34, short.upper(), B, 9.9, FOREST, 'right', 206)
     line(c, M, 49, PW - M, 49, SILVER, 0.8)
     line(c, M, PH - 60, PW - M, PH - 60, SILVER, 0.7)
     text(c, M, PH - 39, title, B, 9.6, GREY, limit=W - 54, floor=0.89)
-    text(c, M, PH - 22, 'RESEARCH RELEASE   /   v' + VERSION, B, 8.8, JADE)
+    text(c, M, PH - 22, 'SOFTWARE   /   v' + VERSION, B, 8.8, JADE)
     for idx, (caption, dest) in enumerate(c.study_navigation):
         xx = M + 176 + idx * 72
         text(c, xx, PH - 22, caption, B, 10.1, JADE, 'center')
@@ -218,7 +218,7 @@ def studies(c, sheets, pages, n):
         M,
         y + 116,
         W,
-        'The version refers to the six-stage architecture. The release identifier pins this particular implementation. Some model assets require authorised access.',
+        'Architecture v1.0 defines six responsibilities. Software 1.1.0 implements them. Prediction requires a fitted installation. Chapter 12 preserves earlier experiments and worked examples.',
         z=11.8,
         lead=15.8,
         col=GREY,
@@ -233,7 +233,7 @@ def draw_sheet(c, s, no, n, seq, quick, first):
         c.addOutlineEntry(f'{s.ch:02}   ' + CHAPTERS[s.ch - 1][0], 'ch' + str(s.ch), level=0, closed=True)
     c.bookmarkPage(anchor)
     c.addOutlineEntry(s.short, anchor, level=(0 if quick else 1))
-    base(c, no, n, s.source, ('Research reference' if quick else f'{s.ch:02}   {CHAPTERS[s.ch - 1][0]}'), quick)
+    base(c, no, n, s.source, ('Architecture v1.0' if quick else f'{s.ch:02}   {CHAPTERS[s.ch - 1][0]}'), quick)
     label = s.label or 'Study guide'
     text(
         c,
@@ -288,7 +288,7 @@ def build(path, sheets, quick=False):
     path.parent.mkdir(exist_ok=True, parents=True)
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1, invariant=1, lang='en-GB', initialFontName=R)
     name = QUICK if quick else BOOK
-    c.setTitle('AIGIS v1.0 — ' + name)
+    c.setTitle('AIGIS v1.1.0 — ' + name)
     c.setAuthor('AIGIS research project')
     c.setSubject('Independent and Joint Prediction of human protein targets')
     c.setCreator('AIGIS study publications')

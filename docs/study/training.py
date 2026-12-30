@@ -410,7 +410,7 @@ def deploy():
     return page(
         10,
         'Which fits see a new structure?',
-        'The role-specific development experiment and the installed mean procedure use the same kinds of components. The particular sets of parameters differ.',
+        'The calibrated computation uses different fits for held development queries and new structures. The learned ordering follows the same held-role principle.',
         'P20 · joint/forecast_service20.py, native/chemical_live20.py, native/KERNEL_RESULTS.md',
         table(
             [29, 34, 37],
@@ -431,7 +431,7 @@ def deploy():
                 (
                     'Joint edge',
                     'The fit for the omitted role.',
-                    'Average four fitted edge estimates for the supplied library.',
+                    'Apply consistency within each fit and average the four edge estimates.',
                 ),
                 (
                     'Objective',

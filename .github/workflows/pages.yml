@@ -2,7 +2,7 @@ name: Deploy project website
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'examples/research/**', 'src/aigis/gui/**', 'scripts/build_website.py', 'scripts/check_website.py', '.github/workflows/pages.yml']
+    paths: ['website/**', 'docs/study/architecture.svg', 'pyproject.toml', 'examples/research/**', 'src/aigis/gui/**', 'scripts/build_website.py', 'scripts/check_website.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

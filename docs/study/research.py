@@ -615,7 +615,7 @@ def conflict():
 def decisions():
     return page(
         12,
-        'Which components should I use?',
+        'What did the earlier release recommend?',
         'Choose the question before seeing the ranking. Keep the active installed procedure, the recovery reference and specialist models distinct in a methods section.',
         'docs/research-release.md, docs/historical-acquisition.md   /   P20 · CLOSEOUT.md',
         table(
@@ -704,7 +704,25 @@ def limits():
 
 
 def sheets():
+    from dataclasses import replace
+    from production import history
+    import appendix
+    import delivery
+    import library
+    import placement
+    import selective
+    import start
+    import workshop
+
+    # Preserve complete traces with the methods that generated them.
+    def archived(p, label):
+        return replace(p, ch=12, label=label)
+
+    past = [start.editions(), workshop.routes(), placement.projected(), placement.mean(),
+            library.experiment(), library.audit(), selective.risk_data(), appendix.inventory(), appendix.tests()]
     return [
+        history(),
+        *[archived(p, 'Earlier releases   /   Method and evidence') for p in past],
         early(),
         factorial(),
         development(),
@@ -731,4 +749,5 @@ def sheets():
         pooled_selective(),
         decisions(),
         limits(),
+        *[archived(p, "Archived implementation   /   Worked trace") for p in delivery.archive()],
     ]

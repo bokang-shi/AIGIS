@@ -1,0 +1,5 @@
+# Aggregate development scorecards with no per-molecule or per-protein records.
+!matched.csv
+!contrasts.csv
+!coverage.csv
+!external.csv

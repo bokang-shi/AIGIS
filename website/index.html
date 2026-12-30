@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Human protein target prediction · AIGIS</title>
-  <meta name="description" content="Predict human protein targets from a single small molecule or a library. Explore real rankings and compare Independent and Joint Prediction.">
+  <meta name="description" content="Predict human protein targets from a single small molecule or a library. Compare saved Independent and Joint rankings or set up a fitted installation.">
   <meta property="og:title" content="AIGIS · Human protein target prediction">
-  <meta property="og:description" content="Predict human protein targets from a single small molecule or a library. Explore real rankings and compare Independent and Joint Prediction.">
+  <meta property="og:description" content="Predict human protein targets from a single small molecule or a library. Compare saved Independent and Joint rankings or set up a fitted installation.">
   <meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png">
   <meta name="theme-color" content="#123f32">
   <link rel="canonical" href="https://bokang-shi.github.io/AIGIS/">
@@ -34,17 +34,17 @@
       <div class="intro">
         <p class="kicker">Molecular pharmacology</p>
         <h1>Predict human<br>protein targets</h1>
-        <p class="lede">AIGIS ranks ten potential targets for a small molecule using its structure, related ligands and biological evidence.</p>
+        <p class="lede">AIGIS ranks ten potential targets for each small molecule using its structure, related ligands and protein biology.</p>
         <div class="cta">
-          <a class="primary" href="examples.html">Explore predictions <span aria-hidden="true">→</span></a>
-          <a class="secondary" href="software.html#local">Use your own SMILES</a>
+          <a class="primary" href="examples.html">Explore saved results <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="software.html#local">Run AIGIS locally</a>
         </div>
-        <p class="small">Explore saved results here. Run new predictions with a fitted installation.</p>
+        <p class="small">To predict from your own SMILES, you need a fitted installation.</p>
       </div>
       <figure class="preview">
-        <figcaption><strong>Example compound</strong><a href="examples.html">All 10 ranks ↗</a></figcaption>
+        <figcaption><strong>Archived example</strong><a href="examples.html">All ten targets →</a></figcaption>
         <img class="structure" src="assets/example-01.svg" width="480" height="235" alt="Molecular structure of example 01">
-        <div class="switch" role="group" aria-label="Example ranking">
+        <div class="switch" role="group" hidden aria-label="Example ranking">
           <button type="button" data-case="single" aria-pressed="true">Independent</button>
           <button type="button" data-case="library" aria-pressed="false">Joint</button>
         </div>
@@ -69,7 +69,7 @@
     </section>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.1.0 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

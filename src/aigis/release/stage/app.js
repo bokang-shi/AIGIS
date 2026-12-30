@@ -61,26 +61,15 @@ function resetView() {
   announce("");
 }
 
-function routes() {
-  const engine = el("engine");
-  const coverage = el("coverage").value;
-  const installed = capabilities.available.includes(coverage);
-  engine.replaceChildren();
-  if (installed || capabilities.prepared_only) {
-    const model = coverage === "reviewed" ? "Reviewed" : capabilities.established_model || "Preview";
-    engine.add(new Option(model[0].toUpperCase() + model.slice(1) + " · Local", "local"));
-  }
-  const remote = coverage === "reviewed" ? "reviewed" : "historical";
-  if (capabilities.provider_routes.includes(remote)) {
-    const name = remote === "historical" ? "Specialist H" : "Reviewed";
-    engine.add(new Option(name + " · Scheduled", remote));
-  }
+// Scientific choices determine the route. Only an unavailable local catalogue
+// may require an explicitly consented remote transfer.
+function needsTransfer() {
+  return !capabilities.prepared_only && !capabilities.available.includes(el("coverage").value);
 }
 
 function help() {
-  const engine = el("engine").value;
-  const historical = engine === "historical";
-  const scheduled = engine !== "local";
+  const scheduled = needsTransfer();
+  const historical = scheduled && el("coverage").value === "established";
   const joint = el("mode").value === "Joint Prediction";
   const reviewed = el("coverage").value === "reviewed";
   const preview = capabilities.prepared_only;
@@ -91,12 +80,9 @@ function help() {
   if (!selective) el("objective").value = "balanced";
   el("coverage-field").hidden = preview || capabilities.available.length === 1 &&
     !capabilities.profiles.some(row => row.coverage !== el("coverage").value);
-  el("routing").hidden = preview || el("engine").options.length < 2;
   el("objective-field").hidden = preview || !selective;
   const maxRows = historical ? 160 : capabilities.max_queries;
-  const label = el("engine").selectedOptions[0]?.textContent || "";
-  const description = [];
-  if (el("routing").hidden) description.push(label);
+  const description = [scheduled ? "Private cluster" : "Local"];
   if (el("coverage-field").hidden) description.push(reviewed ? "20,429 proteins" : "2,117 proteins");
   description.push("Up to " + maxRows + " rows");
   el("environment").textContent = preview ? "Structure preview · Up to " + maxRows + " rows" :
@@ -104,12 +90,19 @@ function help() {
   el("strategy").textContent = joint
     ? "Share evidence across at least two distinct molecules."
     : "Score each molecule separately.";
+  el("coverage-note").textContent = reviewed && !scheduled
+    ? "The first prediction takes longer while the model loads." : "";
+  if (joint && reviewed) el("coverage-note").textContent += " Joint Prediction uses Balanced ranking for this catalogue.";
   el("objectiveNote").textContent = el("objective").value === "selective"
     ? reviewed ? "Use measured responses to refine the order."
       : "Keep the first three targets and reduce weak returns."
     : "";
-  el("engineNote").textContent = historical ? "Balanced ranking only. Up to 160 molecules." : "";
-  el("response").disabled = preview || historical || (!capabilities.response && engine !== "reviewed");
+  if (!reviewed && capabilities.local_specialist) {
+    el("coverage-note").textContent = capabilities.admission_ready
+      ? "Learned admission can take about 10 minutes for a small request. Large libraries use the calibrated panel."
+      : "Using the calibrated panel. For learned admission, free memory and restart the workspace.";
+  }
+  el("response").disabled = preview || historical || (!capabilities.response && !scheduled);
   if (el("response").disabled) el("response").checked = false;
   el("response-field").hidden = el("response").disabled;
   el("responseNote").textContent = el("response").checked
@@ -131,10 +124,10 @@ el("access").addEventListener("submit", async event => {
   el("error").textContent = "";
   try {
     capabilities = await api("/api/status");
+    el("build").textContent = "AIGIS " + capabilities.release;
     for (const option of el("coverage").options)
       option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
     if (capabilities.available.length) el("coverage").value = capabilities.available[0];
-    routes();
     el("run").hidden = capabilities.prepared_only;
     el("login").hidden = true;
     el("workspace").hidden = el("lock").hidden = false;
@@ -196,10 +189,12 @@ function rankTable(row) {
   const body = el("predictions");
   body.replaceChildren();
   const reviewed = packet.coverage === "reviewed";
+  const integrated = row.evidence?.admission === "learned";
   const historical = packet.delivery === "historical_h";
-  el("ordinal").hidden = !historical;
+  el("ordinal").hidden = !historical && !integrated;
+  if (integrated) el("ordinal").textContent = "Rank includes learned admission. Scores describe supporting evidence and may follow a different order.";
   if (historical) el("ordinal").textContent =
-    "H returns ordinal predictions. Parent rank shows the position before the final ordering step.";
+    "Parent rank shows the position before final ordering.";
   let columns = historical ? [["parent_rank", "Parent rank"], ["protected", "Protected"]] : reviewed
     ? [["direct_historical_support", "Historical support"], ["registered_in_2024", "2024 record"],
        ["anchor_rank", "Anchor rank"]]
@@ -207,6 +202,7 @@ function rankTable(row) {
   if (!historical && !reviewed && row.targets.every(t => t.ranking_score === t.molecular_score)) {
     columns = [["retrieval_score", "Retrieval"], ["ranking_score", "Molecular ranking"]];
   }
+  if (integrated) columns = [["balanced_rank", "Balanced rank"], ["ranking_score", "Support"]];
   if (!reviewed && packet.objective === "selective") columns.push(["selection_score", "Selective"]);
   if (packet.response) columns.push(["response_margin", "Response"]);
   const secondary = ["retrieval_score", "molecular_score", "selection_score", "registered_in_2024", "anchor_rank"];
@@ -236,6 +232,12 @@ function rankTable(row) {
       for (const [key] of columns) if (key in t) scores[key] = t[key];
       if (packet.response) scores.response_status = t.response_status;
       const facts = {...t.evidence};
+      delete facts.ordering;
+      if (integrated) {
+        delete facts.balanced_rank;
+        facts.molecular_support = t.molecular_score;
+        facts.retrieval_support = t.retrieval_score;
+      }
       if (packet.objective === "balanced") delete facts.balanced_top_ten;
       describe(el("evidence"), {...scores, ...facts});
     });
@@ -250,7 +252,7 @@ function rankTable(row) {
     for (const [k] of columns) {
       const value = (k in t ? t[k] : t.evidence[k]) ?? null;
       const shown = value === null ? "—" : typeof value === "boolean" ? (value ? "Yes" : "No")
-        : ["anchor_rank", "parent_rank"].includes(k) ? String(value) : value.toFixed(5);
+        : ["anchor_rank", "parent_rank", "balanced_rank"].includes(k) ? String(value) : value.toFixed(5);
       const v = item("td", shown);
       if (secondary.includes(k)) v.className = "secondary-column";
       v.title = k === "response_margin" && value === null
@@ -287,9 +289,7 @@ async function render() {
       } else if (typeof evidence.qualifying_peers === "number") {
         el("context").textContent += " · " + evidence.qualifying_peers + " qualifying peers";
       }
-      el("order").textContent = packet.delivery === "historical_h" ? "Specialist H" :
-        packet.coverage === "reviewed" ? "Reviewed" :
-        el("engine").selectedOptions[0].textContent.split(" · ")[0];
+      el("order").textContent = "AIGIS " + packet.release;
       rankTable(row);
       el("ranked").hidden = false;
     } else {
@@ -308,7 +308,7 @@ async function render() {
 }
 
 async function execute(predict) {
-  const scheduled = el("engine").value !== "local";
+  const scheduled = needsTransfer();
   if (predict && scheduled && !el("consent").checked) {
     announce("Confirm that you want to send these molecules to the private cluster.", true);
     return;
@@ -330,22 +330,22 @@ async function execute(predict) {
     await render();
     announce(canonical.length === 1 ? "Structure ready" : canonical.length + " inputs · " + checked.distinct + " distinct structures");
     if (!predict || capabilities.prepared_only) return;
-    if (scheduled && el("engine").value === "historical" && canonical.length > 160)
-      throw new Error("Specialist H accepts at most 160 rows. Use the local engine for larger libraries.");
     activeJob = (await api(scheduled ? "/api/provider" : "/api/jobs", data)).id;
     const began = Date.now();
     const path = "/api/jobs/" + activeJob;
     while (true) {
       const status = await api(path);
       if (status.state === "failed")
-        throw new Error("The prediction worker failed. Check the private installation using the CLI.");
+        throw new Error(status.detail || "The prediction worker failed. Check the private installation using the CLI.");
       if (status.state === "complete") {
         symbols = status.symbols || {};
         break;
       }
       const elapsed = Math.floor((Date.now() - began) / 1000);
-      const detail = scheduled ? "Waiting for the private scheduler and prediction worker"
-        : status.state === "queued" ? "Queued for prediction" : "Predicting targets on this computer";
+      const detail = status.detail || (scheduled ? "Waiting for the private scheduler and prediction worker"
+        : status.state === "queued" ? "Queued for prediction"
+        : data.coverage === "reviewed" ? "Predicting across 20,429 proteins locally"
+        : "Predicting targets on this computer");
       announce(detail + " · " + elapsed + " s");
       await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }
@@ -389,10 +389,9 @@ el("save").addEventListener("click", async () => {
   }
 });
 el("smiles").addEventListener("input", resetView);
-for (const id of ["mode", "objective", "coverage", "response", "engine"])
+for (const id of ["mode", "objective", "coverage", "response"])
   el(id).addEventListener("change", () => {
     resetView();
-    if (id === "coverage") routes();
     help();
   });
 async function example(name) {

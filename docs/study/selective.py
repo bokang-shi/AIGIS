@@ -82,11 +82,11 @@ def policy():
         ),
         sub(
             'Two different requests',
-            'A researcher who wants to avoid historical weak returns can choose Selective before scoring. A researcher who wants supplementary pharmacological context can request response with either established objective. Enabling the latter leaves the ranked list intact.',
+            'A researcher who wants to avoid historical weak returns can choose Selective before scoring. A researcher who wants supplementary pharmacological context can request response alongside any supported objective. Enabling the latter leaves the ranked list intact.',
         ),
         note(
-            'Reviewed coverage has its own policy',
-            'The 48-position calculation in this chapter is specific to established coverage. Reviewed Selective chooses an alternative Independent route. The reviewed release has no Joint Selective combination.',
+            'Full proteome has its own policy',
+            'The 48-position calculation in this chapter is specific to established coverage. Full proteome Selective uses an alternative Independent readout. Full proteome Joint supports Balanced only.',
         ),
         label='Stage 5   /   Evidence boundaries',
     )
@@ -139,7 +139,7 @@ def penalty():
     return page(
         7,
         'How Selective challenges the tail',
-        'Start with the current ten after any averaging or Joint voting. Add the 38 highest full-kernel molecular offers whose proteins are absent from the ten.',
+        'Start with the resolved Balanced ten, including any verified learned order. Add the 38 highest calibrated molecular offers whose proteins are absent from the ten.',
         'P20 · selective_kernel.py · adjust   /   selectivity.py · Neighbours   /   closest20.cpp',
         sub(
             'Two historical searches per protein',
@@ -149,7 +149,7 @@ def penalty():
             'clip(x) = min(1, max(0, x))',
             'risk = min{clip[(w − 0.24) / 0.26], clip[(w − a) / 0.15]}',
             'priority at slot j = ln sigmoid(zⱼ) − 1.6 × risk',
-            caption='z is the full-kernel logit at the corresponding sorted molecular position. The first three displayed proteins keep their order. Stable sorting selects the other seven from the remaining panel.',
+            caption='z is the calibrated logit at the corresponding sorted molecular position. The first three displayed proteins keep their order. Stable sorting selects the other seven from the remaining panel.',
         ),
         figure(157, risk_curve),
         sub(
@@ -158,7 +158,7 @@ def penalty():
         ),
         note(
             'The cost follows a slot',
-            'The model takes the first 48 full-kernel log-sigmoid values in descending order. It pairs them by slot with the ten decisions followed by the 38 additions. After Joint or averaging, the score spacing can come from a different protein at that position.',
+            'The model takes the first 48 calibrated log-sigmoid values in descending order. It pairs them by slot with the ten decisions followed by the 38 additions. After Joint or averaging, the score spacing can come from a different protein at that position.',
         ),
         label='Stage 5   /   Selective policy',
     )
@@ -510,7 +510,6 @@ def sheets():
         policy(),
         penalty(),
         slot(),
-        risk_data(),
         experiments(),
         neural(),
         protein(),

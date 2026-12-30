@@ -31,52 +31,73 @@
   </header>
   <main id="content" class="wrap documentation">
     <header class="page-top">
-      <p class="kicker">Workspace</p><h1>Prediction guide</h1>
-      <p class="lede">Follow a compound from SMILES input to ten ranked protein targets and the evidence behind each result.</p>
+      <p class="kicker">Prediction workspace</p>
+      <h1>Prediction guide</h1>
+      <p class="lede">Use a fitted installation to rank targets for your compounds. To practise without installing AIGIS, <a href="examples.html">explore saved results</a>.</p>
     </header>
     <div class="reading">
-      <aside><nav class="toc" aria-label="On this page">
+      <aside>
+        <nav class="toc" aria-label="On this page">
           <span>On this page</span>
+          <a href="#start">Open the workspace</a>
           <a href="#inputs">Enter compounds</a>
           <a href="#reference">Choose settings</a>
           <a href="#workflow">Read the ranking</a>
           <a href="#export">Save results</a>
-        </nav></aside>
+          <a class="download" href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_User_Guide.pdf">User guide (PDF) ↗</a>
+        </nav>
+      </aside>
       <article>
+        <section id="start">
+          <h2>Open the workspace</h2>
+          <p>On a configured Windows computer, open <strong>AIGIS</strong> from Start. Alternatively, use the <a href="software.html#local">launch command</a> for your installation. Keep the terminal open.</p>
+          <p>Copy the code after <strong>Private session token</strong> into the browser’s <strong>Session token</strong> field, then select <strong>Connect</strong>. Keep this code private.</p>
+        </section>
         <section id="inputs">
           <h2>Enter compounds</h2>
-          <p>Start with <strong>Try one</strong> or paste one parent SMILES per line. To name a compound, enter a unique ID, a tab and the structure. Drop a text, SMILES or TSV file into the input area to load a library.</p>
-         <pre><code>example-01&#9;O=C(NC1CCOC1)c1cc(F)c(OC2CC2)c(F)c1</code></pre>
-         <p>Choose <strong>Check inputs</strong> to preview each structure. The workspace accepts up to 512 rows. Specialist H accepts 160.</p>
+          <p>Select <strong>Try one</strong> for a single compound or <strong>Try library</strong> for six examples. To enter your own structures, paste one parent SMILES per line. You can add a unique ID followed by a tab before each structure.</p>
+          <pre><code>example-01&#9;O=C(NC1CCOC1)c1cc(F)c(OC2CC2)c(F)c1</code></pre>
+          <p><strong>Open file</strong> accepts one .txt, .smi or .tsv file up to 1 MiB. Use <code>query_id</code> and <code>smiles</code> as TSV column headers. Put the structure first in a .smi file. Choose <strong>Check inputs</strong> and inspect the drawing for each compound.</p>
         </section>
         <section id="reference">
           <h2>Choose settings</h2>
-          <p><strong>Independent Prediction</strong> scores each molecule separately. <strong>Joint Prediction</strong> shares evidence across a library of two or more distinct molecules. Keep the whole library together when comparing results.</p>
-         <p><strong>Established</strong> covers 2,117 proteins. <strong>Reviewed</strong> searches 20,429 human proteins, including targets with limited direct evidence. The workspace shows the engines available to you.</p>
-         <p><strong>Balanced</strong> is the default. Choose <strong>Selective</strong> to reduce weak returns where supported. The optional response model adds a relative activity score after ranking.</p>
+          <dl class="terms choices">
+            <dt>Strategy</dt>
+            <dd>Choose <strong>Independent Prediction</strong> for a single molecule or unrelated compounds. <strong>Joint Prediction</strong> shares evidence across a library of at least two distinct molecules. Keep related compounds together.</dd>
+            <dt>Target coverage</dt>
+            <dd>Choose <strong>Established targets</strong> for the 2,117-protein catalogue. <strong>Full human proteome</strong> extends the search to 20,429 reviewed human proteins, including those with little direct evidence.</dd>
+            <dt>Ranking objective</dt>
+            <dd><strong>Balanced</strong> prioritises target recovery. <strong>Selective</strong> uses measured activity to reduce weak interactions in the ranking. Joint Prediction across the full human proteome supports Balanced only.</dd>
+            <dt>Optional output</dt>
+            <dd><strong>Include pharmacological response evidence</strong> adds a relative activity score for supported targets. This annotation leaves the target order unchanged.</dd>
+          </dl>
+          <p>You can submit up to 512 rows. For established targets, a fitted installation can use an additional learned ranking for requests of up to 160 rows, subject to memory and identity checks. Larger requests use the calibrated molecular and protein evidence. Keep the input set fixed when comparing strategies.</p>
         </section>
         <section id="workflow">
           <h2>Read the ranking</h2>
-          <p>Select <strong>Predict</strong> for local inference or <strong>Submit job</strong> for a scheduled request. Pick a molecule using <strong>Query</strong>, then select a UniProt accession to inspect its evidence.</p>
-         <dl class="terms">
-          <dt>Retrieval</dt><dd>Initial score across the established proteins.</dd>
-          <dt>Molecular</dt><dd>Score for the molecule before evidence sharing.</dd>
-          <dt>Ranking</dt><dd>Score after library evidence and before Selective ordering.</dd>
-          <dt>Response</dt><dd>Relative support for activity among the targets for this molecule.</dd>
-         </dl>
-         <p>H and Reviewed focus on rank order. A dash indicates missing or inapplicable evidence. A historical overlap flag identifies a compound already represented in the reference data. Some models withhold ranks for these molecules.</p>
-         <p>Scores help prioritise hypotheses. They have no affinity units. <a href="examples.html#library">Inspect an example →</a></p>
+          <p>Select <strong>Predict</strong>. For a library, choose a compound under <strong>Query</strong>. Each eligible compound has its own list of ten candidate targets. Select a UniProt ID in the workspace to inspect its evidence. The columns vary by coverage and objective.</p>
+          <dl class="terms">
+            <dt>Rank</dt><dd>Final position for this compound. Rank 1 is the first target to investigate.</dd>
+            <dt>Balanced rank</dt><dd>Position before Selective refinement. A new entry can have no previous position.</dd>
+            <dt>Support</dt><dd>Strength of the molecular and protein evidence after any library contribution. Learned ranking can place a target above one with a higher support score.</dd>
+            <dt>Molecular and Ranking</dt><dd>Scores before and after sharing evidence across a library. These appear in the saved examples.</dd>
+            <dt>Historical support</dt><dd>Whether the protein has direct historical evidence in the full human proteome catalogue.</dd>
+            <dt>Response</dt><dd>Relative support for activity among the targets of this molecule.</dd>
+          </dl>
+          <p>Some results report ranks alone. A dash marks unavailable or inapplicable evidence. A reference overlap flag identifies a compound already represented in the data. Check the query status if a row is withheld.</p>
+          <p>Scores have no affinity units and give no probability of binding. <a href="examples.html#library">Inspect a saved ranking →</a></p>
         </section>
         <section id="export">
           <h2>Save results</h2>
-          <p>Choose <strong>Ranked targets</strong> for a spreadsheet, <strong>All evidence</strong> for the full prediction or <strong>Query status</strong> for a list of issued and withheld rows. Downloads cover the entire request and expire after 30 minutes.</p>
-         <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/private-staging.md#api-contract">HTTP API</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md#read-the-evidence">Evidence fields</a></p>
+          <p>Use <strong>Ranked targets</strong> for a spreadsheet, <strong>All evidence</strong> for the full JSON record and <strong>Query status</strong> for the outcome of each input. Select <strong>Save</strong> for each file you need.</p>
+          <p>Download links cover the entire request and expire 30 minutes after completion. Save before changing settings, editing inputs or locking the session.</p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_User_Guide.pdf">User guide (PDF) ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">Installation notes ↗</a></p>
         </section>
       </article>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.1.0 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

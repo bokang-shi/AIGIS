@@ -392,8 +392,8 @@ def joint_plot(c, w, h):
 def established():
     return page(
         11,
-        'The established development comparison',
-        'These grouped estimates use actual structure processing and role-specific prediction. The supplied library for each period and role determines the Joint result.',
+        'Earlier Established development controls',
+        'These Phase XX estimates compare earlier components. The results use structure processing and role-specific prediction with a library for each period and role.',
         'P20 · joint/TANIMOTO_EVIDENCE.md, joint/ENSEMBLE_EVIDENCE.md',
         figure(
             164,
@@ -786,7 +786,7 @@ def competitors():
                 ),
             ],
             font=11.25,
-            caption='The AIGIS methods differ by row. The table illustrates historical protocol-specific comparisons. It is not a test of the current default.',
+            caption='Each row uses a historical AIGIS procedure under its own protocol. The updated software requires its own matched evaluation.',
         ),
         sub(
             'What the historical count means',
@@ -805,6 +805,7 @@ def competitors():
 
 
 def sheets():
+    from production import comparison, fidelity
     return [
         populations(),
         ap(),
@@ -813,6 +814,8 @@ def sheets():
         binary(),
         paired(),
         study_interval(),
+        comparison(),
+        fidelity(),
         established(),
         alignment(),
         distance(),

@@ -34,7 +34,7 @@ def method(request):
     if request.coverage == "reviewed":
         return "reviewed"
     if request.objective != "balanced" or request.response or request.size > 160:
-        raise ValueError("H requires Established Balanced, 1–160 rows and response off.")
+        raise ValueError("The admission component requires Established Balanced, 1–160 rows and response off.")
     if request.mode == INDEPENDENT:
         return "independent"
     owners = len(set(request.smiles))
@@ -92,7 +92,7 @@ def historical_result(request, packet):
                 objective=request.objective, request_sha256=request.raw_sha256,
                 canonical_input_sha256=digest(request.tsv()), issued_input_sha256=digest(subset.tsv()),
                 delivery="historical_h", architecture="1.0", development=True, response_model=None,
-                status=status, results=rows, notice="Historical H returns ordinal ranks only.",
+                status=status, results=rows, notice="Learned admission returns ordinal ranks only.",
                 provenance=dict(method=choice, proof_sha256=packet["proof_sha256"],
                                 decisions=decisions, labels=False, acquisition="frozen"))
 

@@ -37,3 +37,10 @@ include docs/historical-library.json
 include docs/repeat-acceleration.json docs/target-index.json
 include docs/historical-backend-block.json
 include docs/historical-roles.json docs/historical-community.json docs/historical-backends.json docs/check_historical_roles.py
+include CHANGELOG.md docs/AIGIS_User_Guide.pdf
+include examples/research/AIGIS_Example_Library.tsv
+include docs/study/architecture.svg docs/study/architecture.pdf
+include docs/study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf
+include docs/study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf
+include docs/evidence/replay.py docs/evidence/coverage.csv docs/evidence/matched.csv
+include docs/evidence/contrasts.csv docs/evidence/external.csv

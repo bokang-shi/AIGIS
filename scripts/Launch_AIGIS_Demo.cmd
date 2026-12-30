@@ -1,6 +1,6 @@
 @echo off
-python -m aigis.gui.cli --demo --open-browser
-if errorlevel 1 (
-  echo Install Python 3.11 and AIGIS with the gui extra first. See docs/gui.md.
-  pause
-)
+rem Compatibility entry point. Keep the offline demo in preview mode.
+setlocal
+set "AIGIS_INSTALLATION="
+call "%~dp0Launch_AIGIS.cmd"
+exit /b %ERRORLEVEL%

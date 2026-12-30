@@ -12,13 +12,13 @@ from pypdf import PdfReader
 from check_examples import match
 from observed import LIBRARY, REVIEWED, SELECTIVE, SINGLE
 
-GUIDE = 'AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
-REFERENCE = 'AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf'
+GUIDE = 'AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
+REFERENCE = 'AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf'
 
 
 def verify_pdf(filename: Path, title: str, complete: bool):
     pdf = PdfReader(filename, strict=True)
-    match(pdf.metadata.title == 'AIGIS v1.0 — ' + title, filename.name)
+    match(pdf.metadata.title == 'AIGIS v1.1.0 — ' + title, filename.name)
     targets = {page.indirect_reference.idnum for page in pdf.pages}
     pages = []
     count = len(pdf.pages)
@@ -56,12 +56,16 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         '2,117',
         '20,429',
         '2,607',
-        'aigis-research',
-        'aigis-historical',
+        'AIGIS 1.1.0',
+        'Architecture v1.0',
+        'Full proteome',
+        'aigis serve',
+        'aigis predict',
         'MAP@10',
-        '.821524',
-        '.680712',
-        '.714240',
+        '0.771726',
+        '0.827115',
+        '0.675034',
+        '0.716624',
         'Q9Y5N1',
         'Q15858',
         'O76039',
@@ -75,6 +79,7 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         ),
         'unexpected local, private or malformed text',
     )
+    match('1.0.0rc1' not in full, 'superseded version in current book')
     if complete:
         starts = [
             pdf.get_destination_page_number(item) + 1
@@ -86,9 +91,20 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         index = Path(__file__).with_name('README.md').read_text(encoding='utf-8')
         indexed = [(int(a), int(b)) for a, b in re.findall(r'\| (\d+)–(\d+) \|', index)]
         match(indexed == spans, 'README guide page ranges must match the chapter outline')
+        history, end = spans[11]
+        current = ' '.join(pages[:history-1] + pages[end:])
+        match('aigis-research' not in current and 'aigis-historical' not in current, 'archived command in current pages')
+        for marker in ('7.25 GiB', '70 / 70', '21 / 21', '0.78016519', 'Q7Z5P4', '140 annotations'):
+            match(marker in current, 'current methods and evidence ' + marker)
         for heading in (
             'Calculate similarity from real bits',
-            'How Agreement can reverse a decision',
+            'How sign calibration can reverse a decision',
+            'Read a learned candidate tensor',
+            'How library size affects ordering',
+            'Does the learned order survive?',
+            'When can a community admit a rival?',
+            'Watch one protein move from five to six',
+            'Find the model behind each calculation',
             'Find the decisive speaker from the downloads',
             'Follow two proteins into the offer set',
             'Follow votes through six molecules',
@@ -130,3 +146,15 @@ if __name__ == '__main__':
     out = parser.parse_args().folder
     verify_pdf(out / GUIDE, "Manager Cat's Complete Technical and Workflow Guide", True)
     verify_pdf(out / REFERENCE, 'Architecture and Workflow Reference', False)
+
+    # The manuscript figure is cropped to the diagram instead of an A4 page.
+    figure = PdfReader(out / 'architecture.pdf', strict=True)
+    match(len(figure.pages) == 1, 'One manuscript diagram')
+    svg = (out / 'architecture.svg').read_text(encoding='utf-8')
+    match('role="img"' in svg and '<desc ' in svg and '1.1.0' in svg, 'SVG description')
+    content = ' '.join(figure.pages[0].extract_text().split())
+    for stage in ('Molecular input and representation', 'Molecular prediction and reference-ligand evidence',
+                  'Protein-aware candidate generation', 'Evidence integration, candidate admission and ranking',
+                  'Pharmacological refinement and selectivity', 'Ranked protein-target output'):
+        match(content.count(stage) == 1, 'manuscript diagram stage ' + stage)
+    print('Manuscript figure and SVG checked')

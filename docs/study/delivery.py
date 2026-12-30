@@ -22,7 +22,6 @@ from layout import (
     circ,
     code,
     figure,
-    flow,
     line,
     mathbox,
     note,
@@ -45,20 +44,20 @@ def starts():
     return page(
         9,
         'Start with a model-free check',
-        'The research wheel contains the interface and model implementations. An authorised installation supplies the private historical evidence and fitted parameters needed for prediction.',
+        'The software package contains the interface and model implementations. An authorised installation supplies the private historical evidence and fitted parameters needed for prediction.',
         'pyproject.toml   /   src/aigis/release/cli.py, contracts.py   /   examples/research/single.json',
         code(
             'python -m pip install ".[research]"',
-            'aigis-research --version',
-            'aigis-research check',
+            'aigis --version',
+            'aigis check',
             title='From the research checkout in a clean Python 3.11 environment',
             caption='Use the matching release and platform guide for the pinned scientific environment. A source check alone does not establish that the private models are present.',
         ),
         sub('Copy one of the included public examples'),
         code(
-            'aigis-research example single single.json',
-            'aigis-research prepare single.json prepared',
-            'aigis-research verify prepared --request single.json',
+            'aigis example single single.json',
+            'aigis prepare single.json prepared',
+            'aigis verify prepared --request single.json',
             title='Every output name must be new',
             caption='The preparation step parses and canonicalises the molecule. It writes queries.smi, queries.tsv and complete.json. The output contains no target predictions.',
         ),
@@ -81,53 +80,6 @@ def starts():
             'Supply UTF-8 JSON up to 1 MiB with 1 to 512 rows and at most 1,024 characters per SMILES. Query IDs are unique, 1 to 64 ASCII characters, start alphanumeric and otherwise permit letters, digits, full stops, hyphens and underscores. Joint requires two distinct canonical molecules.',
         ),
         label='Practical 1   /   Command line',
-    )
-
-
-def predict():
-    return page(
-        9,
-        'Run a prediction on an installed system',
-        'Use a Linux research worker with the approved private asset tree. On CX3, perform scoring inside a scheduled allocation. The reviewed worker requires a PBS job.',
-        'src/aigis/release/cli.py · parser   /   installation.py · Installation   /   runner.py · predict',
-        sub(
-            '1. Bind the operator’s installation',
-            'The operator supplies a trusted parent directory containing the campaign asset roots. The installation file records paths, enabled routes and worker settings. Exclude this file and any generated inventory from public repositories.',
-        ),
-        code(
-            'aigis-research configure installed.json --home "$MODEL_HOME"',
-            'aigis-research check --installation installed.json',
-            title='Established kernel example with an existing asset tree',
-            caption='MODEL_HOME here stands for an operator-provided environment variable. Configuration records a location. The subsequent check verifies the installation.',
-        ),
-        sub('2. Run from the original JSON'),
-        code(
-            'aigis-research predict single.json result --installation installed.json',
-            'aigis-research verify result --request single.json',
-            title='A result directory is published once',
-            caption='The runner validates the request, snapshots it in private scratch space, calls an isolated worker and checks the resulting receipt. Reuse the request for another comparison with a new output directory.',
-        ),
-        table(
-            [37, 63],
-            ['Operator choice', 'Consequence'],
-            [
-                ('`--established kernel`', 'Recommended guarded full-kernel calculation.'),
-                ('`--established average`', 'Requires both full and projected model installations.'),
-                ('`--established agreement`', 'Adds five molecular heads and a Joint contact check.'),
-                ('`--reviewed`', 'Enable the separately provisioned reviewed worker.'),
-                ('`--response`', 'Enable the optional measured-response model.'),
-                (
-                    '`--auxiliary-python`',
-                    'Point to the appropriate second interpreter for the selected auxiliary work.',
-                ),
-            ],
-            font=11.4,
-        ),
-        note(
-            'Operational boundary',
-            'The request cannot name a model file or supply a Python executable. A different installation can change which model implements the same user-facing objective. Record the installation choice alongside the result.',
-        ),
-        label='Practical 2   /   Installed worker',
     )
 
 
@@ -291,9 +243,9 @@ def supplied():
         'The public library request uses the same first molecule. It changes the mode to Joint Prediction and adds five chemically distinct rows.',
         'examples/research/library.json   /   P20 · joint/peer_interest20.py   /   study/observed.py',
         code(
-            'aigis-research example library library.json',
-            'aigis-research predict library.json joint --installation installed.json',
-            'aigis-research verify joint --request library.json',
+            'aigis example library library.json',
+            'aigis predict library.json joint --installation installed.json',
+            'aigis verify joint --request library.json',
             title='One request, one graph',
         ),
         table(
@@ -451,8 +403,8 @@ def broader():
     yn = lambda val: 'Yes' if val else 'No'
     return page(
         9,
-        'Read the reviewed result differently',
-        'Changing the coverage field runs a separate worker. The reviewed Independent Balanced example returns ten ordinal predictions with an evidence record for each.',
+        'Read a Full proteome result',
+        'Full proteome changes the eligible proteins and their support rules. This Independent Balanced example returns ten positions with evidence for each.',
         'examples/research/reviewed.json   /   P20 · reviewed.py   /   research release · predictions.json',
         table(
             [10, 18, 14, 18, 20, 20],
@@ -475,7 +427,7 @@ def broader():
             'Do not fill in absent scores',
             'The reviewed export leaves retrieval, molecular, ranking and selection scores blank. Its ranks remain usable. The response field can also be missing for an accession outside the 2,607-protein response axis.',
         ),
-        label='Practical 6   /   Reviewed coverage',
+        label='Worked example   /   Full proteome',
     )
 
 
@@ -483,7 +435,7 @@ def schema():
     return page(
         9,
         'What to keep from a completed run',
-        'Keep the exact request and entire verified result directory. A targets table alone loses unissued rows, release provenance and integrity information.',
+        'The command line writes a complete directory. The browser offers three downloads. Keep the original request with either set to retain the context of each prediction.',
         'src/aigis/release/contracts.py · EVIDENCE, exports, deliver, verify   /   established.py · _rank',
         table(
             [31, 69],
@@ -491,7 +443,7 @@ def schema():
             [
                 (
                     '`complete.json`',
-                    'Read the release and request identity, canonical input digest and output-file hashes. The writer creates this receipt last.',
+                    'Command line only. This receipt binds release, request, canonical input digest and file hashes. The writer creates it last.',
                 ),
                 ('`status.tsv`', 'Account for every submitted query, including withheld entries.'),
                 ('`predictions.json`', 'Inspect nested prediction, query evidence, provenance and score definitions.'),
@@ -504,12 +456,12 @@ def schema():
         sub('Interpret the columns before plotting'),
         table(
             [34, 66],
-            ['Field', 'Meaning in the research release'],
+            ['Field', 'Meaning in software 1.1.0'],
             [
                 ('`rank` and `accession`', 'Authoritative ordinal position and UniProt identifier.'),
                 ('`retrieval_score`', 'Protein posterior mass across all 2,117 eligible targets.'),
-                ('`molecular_score`', 'Normalised calibrated offer mass, with ID-aligned averaging if installed.'),
-                ('`ranking_score`', 'After any library sharing and before Selective adjustment.'),
+                ('`molecular_score`', 'Normalised mass from the calibrated panel.'),
+                ('`ranking_score`', 'Calibrated support after library sharing, before learned admission.'),
                 ('`selection_score`', 'Final unprotected Selective priority on the established route.'),
                 ('`response_margin`', 'Separate standardised comparison among measured-response positions.'),
                 ('`response_status`', '`available`, `not_requested`, `overlap_guard` or `outside_response_axis`.'),
@@ -521,52 +473,6 @@ def schema():
             'Use `verify` with the original request. The request digest is based on a consistent JSON encoding. A separate digest binds the canonical query table. A valid receipt checks the recorded files and fields. It cannot certify scientific accuracy.',
         ),
         label='Stage 6   /   Output contract',
-    )
-
-
-def web():
-    return page(
-        9,
-        'Use the private staging interface',
-        'The research interface connects to a private local service. A visible input form or a rendered molecule alone does not establish a working predictor.',
-        'src/aigis/release/staging.py · Staging, Jobs, serve   /   stage/index.html, stage/app.js',
-        flow(
-            [
-                ('Authorise', 'private session'),
-                ('Submit', 'one JSON request'),
-                ('Predict', 'isolated worker'),
-                ('Download', 'verified result'),
-            ]
-        ),
-        sub(
-            '1. Start a private session',
-            'The operator starts `serve` with the CLI installation file. Connect on the same host via the authorised interface. The service listens on IPv4 loopback and defaults to port 8765. Keep session credentials out of reports.',
-        ),
-        sub(
-            '2. Choose a route available in that installation',
-            'Select coverage, mode, objective and optional response. Review the submitted rows and preview the structure where useful. The server validates the same request fields as the command line. A preview is a chemistry check only.',
-        ),
-        sub(
-            '3. Preserve the evidence',
-            'Save the request and all four downloads promptly. The server accepts up to three jobs, runs one at a time and retains at most eight job records. Downloads disappear from memory at shutdown or after 30 minutes. A private reviewed result may also persist outside the browser.',
-        ),
-        table(
-            [32, 68],
-            ['Interface state', 'What it demonstrates'],
-            [
-                ('Structure preview', 'The chemistry parser can interpret this structure.'),
-                ('Request accepted', 'The request fits a supported profile. No ranking is available yet.'),
-                (
-                    'Verified result',
-                    'The worker completed a calculation and the recorded files passed consistency checks.',
-                ),
-            ],
-        ),
-        note(
-            'Deployment status',
-            'This is private research staging. Public operation would require a separate deployment decision, data-handling review and a supported inference service.',
-        ),
-        label='Practical 7   /   Private staging',
     )
 
 
@@ -612,8 +518,8 @@ def troubleshooting():
                 ),
                 (
                     'Ranking scores look out of order.',
-                    'Selective changed unprotected positions.',
-                    'Read the recorded rank, panel slot and selection priority.',
+                    'Learned admission or Selective changed the order.',
+                    'Check the applied policy, Balanced rank and slot.',
                 ),
                 (
                     'Response is blank.',
@@ -632,33 +538,21 @@ def troubleshooting():
     )
 
 
+
 def sheets():
+    from production import (operate, desktop, example, admission_numbers, selective_trace, publication,
+                            full_example, replay, timing)
     return [
-        starts(),
-        predict(),
-        trace(),
-        nominates(),
-        single(),
-        supplied(),
-        first_neighbour(),
-        voted(),
-        donor_bound(),
-        detour(),
-        incoming(),
-        trace_change(),
-        observed_selective(),
-        placement_numbers(),
-        operational(),
-        contrast(),
-        peer_admission(),
-        broader(),
-        schema(),
-        web(),
-        staging_checks(),
-        session(),
-        accelerated(),
-        timing(),
-        troubleshooting(),
+        starts(), operate(), desktop(), example(), admission_numbers(), replay(), selective_trace(),
+        broader(), full_example(), publication(), schema(), timing(), troubleshooting(),
+    ]
+
+
+def archive():
+    return [
+        trace(), nominates(), single(), supplied(), first_neighbour(), voted(), donor_bound(),
+        detour(), incoming(), trace_change(), observed_selective(), placement_numbers(),
+        operational(), contrast(), peer_admission(), staging_checks(), session(), accelerated(), timing(),
     ]
 
 
@@ -712,9 +606,9 @@ def session():
         'A warm process keeps fitted assets available between requests. Each request still has its own chemical identity checks, library graph, output directory and verification record.',
         'src/aigis/release/session.py · Session, batch   /   docs/release-verification.json · cpu, warm',
         code(
-            'aigis-research batch series single.json library.json --installation cpu.json',
-            'aigis-research verify series/0001 --request single.json',
-            'aigis-research verify series/0002 --request library.json',
+            'aigis batch series single.json library.json --installation cpu.json',
+            'aigis verify series/0001 --request single.json',
+            'aigis verify series/0002 --request library.json',
             title='Separate requests on an authorised established CPU installation',
             caption='The series includes an index in batch.json. The first request cannot vote in the second. A scientific library must arrive as a single Joint request.',
         ),

@@ -8,6 +8,9 @@ from setuptools.command.build_py import build_py
 class EngineBuild(build_py):
     def find_package_modules(self, package, package_dir):
         modules = super().find_package_modules(package, package_dir)
+        if package == "aigis.release":
+            # Ship the same worker source used for the scheduled reference runs.
+            modules.append((package, "_reviewed_worker", "scripts/_reviewed_worker.py"))
         if not package.startswith("research."):
             return modules
         manifest = Path(__file__).parent / "src/aigis/release/engine.json"
