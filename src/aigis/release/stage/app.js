@@ -99,7 +99,7 @@ function help() {
     : "";
   if (!reviewed && capabilities.local_specialist) {
     el("coverage-note").textContent = capabilities.admission_ready
-      ? "Learned admission can take about 10 minutes for a small request. Large libraries use the calibrated panel."
+      ? "The first prediction loads the models. Libraries over 160 molecules use the calibrated panel."
       : "Using the calibrated panel. For learned admission, free memory and restart the workspace.";
   }
   el("response").disabled = preview || historical || (!capabilities.response && !scheduled);

@@ -10,15 +10,19 @@ from .contracts import read_request
 from .installation import Installation
 
 
-def paths(config):
+def configuration(config):
     """Accept existing installation JSON or a private two-file deployment manifest."""
     path = Path(config).expanduser().absolute()
     data = checked_json(path.read_bytes())
-    if set(data) == {"installation", "admission"}:
+    if set(data) in ({"installation", "admission"}, {"installation", "admission", "runtime"}):
         # Only a trusted operator file may bind paths. Requests reject extra fields.
-        return tuple((path.parent / data[k]).resolve(strict=True)
-                     for k in ("installation", "admission"))
-    return path, None
+        return tuple((path.parent / data[k]).resolve(strict=True) if k in data else None
+                     for k in ("installation", "admission", "runtime"))
+    return path, None, None
+
+
+def paths(config):
+    return configuration(config)[:2]
 
 
 def onboard(deployment):
@@ -42,9 +46,24 @@ def predict(request, output, installation=None, *, local_reviewed=False, provide
         return Provider.read(Path(provider)).predict(source, output)
     if installation is None:
         raise ValueError("A fitted installation is required.")
-    settings, prior = paths(installation)
+    settings, prior, runtime = configuration(installation)
     deployment = Installation.read(settings)
     deployment.accepts(query)
+    if runtime and not (local_reviewed and query.coverage != "reviewed"):
+        if query.coverage == "established":
+            from .fast_runtime import Runtime
+            with Runtime(settings, prior, runtime) as session:
+                return session.execute(source, output)
+        if onboard(deployment):
+            from .fast_runtime import Cache
+            from .local_reviewed import ReviewedSession
+            options = Cache.load(runtime, settings, prior).reviewed_options()
+            deployment.audit()
+            session = ReviewedSession(deployment, **options)
+            try:
+                return session.predict(source, output)
+            finally:
+                session.unload()
     if query.coverage == "reviewed" and (onboard(deployment) or local_reviewed):
         from .local_reviewed import predict as run
         return run(source, output, settings)

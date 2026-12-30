@@ -11,7 +11,7 @@ from research.phase20.interface import encode, write_new
 from . import __version__
 from .contracts import prepare, read_request, verify
 from .installation import Installation, check_sources
-from .prediction import paths, predict
+from .prediction import configuration, predict
 
 
 def parser():
@@ -100,11 +100,14 @@ def execute(args):
             from .installation import accelerated_backend
             info["acceleration"] = accelerated_backend().preflight()
         if args.installation:
-            settings, prior = paths(args.installation)
+            settings, prior, runtime = configuration(args.installation)
             installation = Installation.read(settings)
             if prior:
                 from .local_specialist import DesktopSpecialist
                 info["admission_files"] = len(DesktopSpecialist(prior).files)
+                if runtime:
+                    from .fast_runtime import Cache
+                    info["runtime_sha256"] = Cache.load(runtime, settings, prior).sha256
             if args.accelerated:
                 from .session import supported
                 supported(installation)
@@ -124,7 +127,12 @@ def execute(args):
                        provider=args.provider)
     if args.command == "batch":
         from .session import batch
-        settings, prior = paths(args.installation)
+        settings, prior, runtime = configuration(args.installation)
+        if runtime:
+            if args.accelerated or args.reuse_repeats or args.target_index:
+                raise ValueError("The desktop installation already configures its checked workers.")
+            from .fast_runtime import batch as local_batch
+            return local_batch(args.requests, args.output, settings, prior, runtime)
         if prior:
             raise ValueError("Use predict for whole libraries with learned admission.")
         return batch(args.requests, args.output, settings, accelerated=args.accelerated,

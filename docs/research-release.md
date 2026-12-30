@@ -57,6 +57,22 @@ python -m aigis serve --installation .\aigis.json --warm --open
 
 Enter the private session token from the terminal in the browser. The [illustrated guide](AIGIS_User_Guide.pdf) covers the first prediction. The [workspace and HTTP API](private-staging.md) describe downloads, limits and local authentication.
 
+### Accelerated Windows installation
+
+The optimisation branch supports a private, machine-specific cache alongside the original two-file Windows installation. Use a provisioned system with both Python environments, the local compiler, CUDA, the verified admission inventory and at least 26 GiB of free disk space during setup. Keep the generated files in a private directory on the same PC. They contain fitted data and compiled libraries.
+
+Run once in the chemistry environment using the original operator configuration and a new, empty destination path that does not yet exist.
+
+```powershell
+python -m aigis.release.fast_install .\aigis.json .\local-cache
+python -m aigis check --installation .\local-cache\aigis.json
+python -m aigis serve --installation .\local-cache\aigis.json --warm --open
+```
+
+Use the resulting configuration with `predict` for one request or `batch` for a series of complete requests. The browser keeps workers available between predictions. Switching catalogues releases the previous models. The first request opens the fitted assets. Later requests can reuse the exact historical search, gallery scores and molecular posterior when the validated inputs agree. The session retains up to eight admission results in memory for 30 minutes, keyed by the ordered request under one fixed installation. Changing the objective or response setting reapplies the requested downstream operations. Each Joint library stays intact.
+
+The learned limit of 160 submitted rows, startup memory check, identity exclusions and output evidence are unchanged. A failed learned worker stops the request. Use the original wheel and its original operator configuration for rollback. Rebuild the cache after changing the fitted installation, numerical environments or machine.
+
 ### Asset map and recovery
 
 The base configuration uses logical roots. Preserve private assets, file hashes, the original environment and relative structure together. The [asset registry](../src/aigis/release/assets.json), [additional fits](../src/aigis/release/experimental.json), [source pins](../src/aigis/release/engine.json) and [installation checks](../src/aigis/release/installation.py) specify the retained dependencies.
