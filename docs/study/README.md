@@ -1,6 +1,6 @@
 # AIGIS v1.0 study publications
 
-**Research release 1.0.0rc1 · 29 December 2026**
+Technical guides · 29 December 2026
 
 - [Manager Cat's Complete Technical and Workflow Guide](AIGIS_v1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) covers the science, implementation, arithmetic and evidence in 13 chapters. Start with the five-session plan on page 3. Use the PDF outline or the links in each footer to move between the contents, study plan, system map and glossary.
 - [Architecture and Workflow Reference](AIGIS_v1.0_Architecture_and_Workflow_Reference.pdf) gives the flowchart, modes, model inventory, entry points, verified examples and performance boundaries in eight pages.
@@ -30,9 +30,11 @@ Both PDFs use vector diagrams and embedded fonts. On a phone, open the file in a
 
 ## Rebuild and check
 
-Use a separate documentation environment from the repository root. Building the PDFs requires the complete checkout, including its fonts, shield vectors, public example requests and aggregate research tables. It needs no model weights, job scheduler, private benchmark inputs or network after dependency installation.
+Use a separate documentation environment. To reproduce this edition, start at the repository root and open its tagged source in a separate directory. This includes the original typography, diagrams and example data. No fitted models are needed.
 
 ```bash
+git worktree add --detach ../aigis-study v1.0.0
+cd ../aigis-study
 python -m pip install reportlab matplotlib fonttools brotli pypdf
 python -B docs/study/check_examples.py
 python -B docs/study/make.py --out study-build
@@ -59,4 +61,4 @@ Footers identify implementation files and research records. P18, P19, P20 and P2
 
 ## Typography and artwork
 
-Carlito and Cousine are read directly from the existing WOFF2 files in `src/aigis/gui/static/fonts`. The repository includes the [Carlito notice](../../src/aigis/gui/static/fonts/carlito/OFL.txt) and [Cousine notice](../../src/aigis/gui/static/fonts/cousine/OFL.txt). The formula typeface is DejaVu Sans from Matplotlib, with its [font notice](LICENSE_DEJAVU). Readers need no font installation. The builder uses the existing [AIGIS shield](../../website/assets/brand/aigis-mark.svg). The explanatory diagrams are drawn in the chapter sources.
+The tagged source includes the original WOFF2 files and the [Carlito notice](https://github.com/bokang-shi/AIGIS/blob/v1.0.0/src/aigis/gui/static/fonts/carlito/OFL.txt) and [Cousine notice](https://github.com/bokang-shi/AIGIS/blob/v1.0.0/src/aigis/gui/static/fonts/cousine/OFL.txt). The formula typeface is DejaVu Sans from Matplotlib, with its [font notice](LICENSE_DEJAVU). Readers need no font installation. The builder uses the existing [AIGIS shield](../../website/assets/brand/aigis-mark.svg). The explanatory diagrams are drawn in the chapter sources.

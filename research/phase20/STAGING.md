@@ -2,7 +2,7 @@
 
 ## Current site
 
-The public [website](../../website/README.md) is static. Its [demo client](../../website/demo/assets/app.js) recognises a fixed collection of explicitly synthetic examples. The interactive non-demo GUI already uses status, structure rendering, job submission and polling. Keep the synthetic path isolated. It cannot verify a fresh model call. This research branch leaves the site, service, Pages workflow and production CLI alone.
+The [public site](../../website/README.md) presents saved predictions. See the [current workspace guide](../../docs/private-staging.md) for live inference.
 
 ## Research workers
 

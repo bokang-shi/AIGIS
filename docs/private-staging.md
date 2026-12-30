@@ -1,24 +1,37 @@
-# Private prediction workspace
+# Prediction workspace
 
-The research wheel contains a local browser workspace and an authenticated API. Both use the same chemistry parser, eligibility checks, workers and receipt verifier as the [batch command](research-release.md). It serves one operator on one computer. The public AIGIS site continues to be a separate, static site.
+[Install AIGIS](research-release.md) · [Example results](https://bokang-shi.github.io/AIGIS/examples.html) · [API](#api-contract)
 
 ## Try the interface
 
-From a clean CPython 3.11 environment with the wheel installed, use
-
-```bash
-aigis-research serve --prepare-only --open
-```
-
-The launcher opens `http://127.0.0.1:8765/` on the same computer. Enter the temporary token printed in the terminal. Choose **Try one** or **Try library**, then **Check inputs**. Inspect each canonical molecule. Use **Lock** before leaving the browser. Stop the server with Ctrl+C.
-
-To use fitted models, start with a trusted [checked installation](research-release.md#install-against-existing-private-storage). For a Windows or Linux CPU installation use
+From an environment with fitted models and a configured `cpu.json`, run
 
 ```bash
 aigis-research serve --installation cpu.json --warm --open
 ```
 
-The warm option reuses the model process. Each submission has separate inputs, overlap decisions and a fresh peer graph. If response is installed, the browser sends requests that need response evidence to a cold worker. Use `--provider provider.json` to offer an additional [scheduled route](release-1.0.md#private-provider-contract). The operator installs the driver separately. Scheduled jobs require explicit selection and confirmation. No job falls back to another predictor.
+For structure previews without a model, use `aigis-research serve --prepare-only --open` instead. Copy the text after **Private session token** in the launcher into the browser. Keep the launcher running. **Lock session** clears the current view. To stop the server, press Ctrl+C in its terminal.
+
+## Make a prediction
+
+1. Select **Try one** or paste one parent SMILES per line. You can also open a `.txt`, `.smi` or `.tsv` file up to 1 MiB. In a TSV, use `query_id` and `smiles` as column names. In a SMILES file, put the structure first and an optional ID second.
+2. Choose **Independent Prediction** for individual molecules. Choose **Joint Prediction** to share evidence across a library of at least two distinct structures. Keep the complete library together.
+3. **Check inputs** draws each structure. **Predict** runs a local model. For a scheduled engine, confirm the transfer and choose **Submit job**. The workspace shows a selector only when there is a choice. The first prediction loads the model. Keep the launcher open to reuse it for subsequent requests.
+4. Use **Query** to change molecules. Select a UniProt accession for evidence. A dash indicates a missing or inapplicable value. A withheld result has a reason in the query status.
+5. Save **Ranked targets** for a spreadsheet or **All evidence** for analysis. The export covers every input. Save the files before changing your inputs or settings. Downloads are available for 30 minutes after completion.
+
+## Reading the results
+
+**Balanced** favours retrieval. **Selective** uses measured evidence to reduce weak returns. In Established coverage it preserves the top three and can replace lower ranks. **Response evidence** adds a relative measure of activity for supported targets without changing the order. Requests with this option start a separate model process.
+
+Compare the **Molecular** and **Ranking** columns to see how the library changed the score. H and Reviewed primarily report ranks. Use the [evidence dictionary](research-release.md#read-the-evidence) for definitions and the [engine guide](release-1.0.md) for the supported combinations.
+
+## Running a service
+
+Add `--provider provider.json` to connect a configured [scheduled provider](release-1.0.md#private-provider-contract). Local workers can stay warm between requests. Each request creates a separate library graph.
+
+<details>
+<summary>Service configuration and performance</summary>
 
 For repeated use on a supported host, `--warm --accelerated` selects the [verified Linux vector backend](cpu-acceleration.md). It retains 2.24 GiB of model arrays. Accelerator settings belong to the operator. Users cannot request this change in a molecular submission.
 
@@ -30,14 +43,7 @@ Startup checks the selected assets and may read several GiB. Inference on CX3 ru
 
 For noninteractive operation, provision `AIGIS_STAGING_TOKEN` as a private random value using a local secrets facility. Use 32 to 160 characters from the letters, digits, underscore and hyphen alphabet. The launcher removes this variable from the worker environment. Keep tokens out of arguments, URLs, source control, saved scripts and batch logs.
 
-## Make a prediction
-
-1. Paste one parent SMILES per line or a unique ID, a tab and a SMILES. Drop or open a text file. TSV may have `query_id` and `smiles` headers. In a `.smi` file use SMILES first with an optional short ID. An explicit TSV header determines column order.
-2. Choose **Independent Prediction** or **Joint Prediction**. Joint Prediction needs at least two different canonical molecules. Select the catalogue, engine and objective. Reviewed Joint Prediction is Balanced only. H accepts 1–160 inputs on Established Balanced with response off. Restricted rows can prevent a library from qualifying for its selected route.
-3. Select **Check inputs**, then **Predict** for a local request. For scheduled computation confirm transfer to the private cluster and select **Submit job**. Select a query, then an accession for details. The local browser labels issued accessions with available symbols from the registered target mapping. Downloads keep the original model fields.
-4. Save all four downloads to one new private directory before they expire. Each selection downloads one file. Keep the original request for independent input verification.
-
-The displayed values are rounded. `predictions.json` and `targets.tsv` carry the underlying values. `status.tsv` preserves a decision for every query. `complete.json` binds the downloads to the canonical inputs and version. Run `aigis-research verify RESULT_DIRECTORY`, or add `--request REQUEST.json` when the original JSON request is available. The [evidence dictionary](research-release.md#read-the-evidence) defines every numeric score. The reviewed route provides an ordinal list and available support metadata. Blank fields must stay missing.
+</details>
 
 ## API contract
 
@@ -111,7 +117,3 @@ subprocess.run([sys.executable, "-m", "aigis.release", "verify",
 The service keeps at most eight records and accepts up to three outstanding jobs. One local worker and one optional provider run independently. Local jobs have a one-hour timeout. The operator driver has up to twelve hours including queue time. The in-memory record expires 30 minutes after completion. Locking the browser clears its token and view. It does not revoke the terminal token, cancel PBS work or delete files from operator storage.
 
 Requests and verification files use private temporary directories. The historical reviewed service also records a separate persistent private result under `XVIII/private-results`. Browser downloads, existing CLI files and that historical record do not disappear when the in-memory job expires. This service offers no anonymous submission, multi-user isolation, durable job queue or institutional retention guarantee.
-
-## Before public deployment
-
-Keep the current public website separate. A future service needs an approved hosting design, a validated model release, asset and data rights review, an explicit input and output retention policy, and a documented secure boundary between web requests and computation. It also needs user-level access control, encrypted transport, abuse and capacity limits, isolated workers, safe orchestration, incident handling, cost limits, monitored failure recovery, and an accessible public interface tested against that deployment. Re-evaluate prediction and response scope on the approved release. Development benchmark scores cannot be advertised as measurements of a public service.

@@ -1,10 +1,6 @@
-# AIGIS 1.0.0
+# Prediction options
 
-This version brings the [release candidate](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1) onto main with the fresh-input ordering code from [active research](https://github.com/bokang-shi/AIGIS/tree/001ff0a197123adbfd299d349df2fe39ecadd685/research/phase22/studies/ranking/portable). The [architecture](architecture.md#release-100) remains v1.0. The user chooses **Independent Prediction** or **Joint Prediction**, then coverage and objective. Engine selection is constrained by what the operator installed.
-
-## Run a prediction
-
-Use the [installation instructions](research-release.md) to prepare a private model store and the [browser guide](private-staging.md) to submit a single structure or a library. The main command is `aigis-research`. The equivalent Python module is `aigis.release`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) reads only the original checked examples. The earlier synthetic demonstration remains separate.
+Choose a strategy, catalogue and objective. Available engines depend on the installed model assets. [Open the browser guide](private-staging.md) or [compare example predictions](https://bokang-shi.github.io/AIGIS/examples.html).
 
 | Catalogue | Strategy | Balanced | Selective | Separate response evidence |
 | --- | --- | --- | --- | --- |
@@ -13,7 +9,7 @@ Use the [installation instructions](research-release.md) to prepare a private mo
 | Reviewed, 20,429 proteins | Independent Prediction | Reviewed | Reviewed | Optional where supported |
 | Reviewed, 20,429 proteins | Joint Prediction | Reviewed | Unavailable | Optional where supported |
 
-The seven supported combinations have not changed. Kernel and Average remain selectable alternatives to Agreement within the established CPU path. A user cannot supply an executable, asset root, role, checkpoint, model weights or thresholds through a prediction request. Neither a missing score nor a withheld prediction is assigned an invented value.
+A dash in the results marks evidence that is missing or does not apply.
 
 ## Why Agreement is the local default
 
@@ -21,9 +17,11 @@ The [matched comparison](../research/phase22/evidence/operating_modes/README.md)
 
 These results support choosing the stronger tested CPU configuration on that panel. They do not measure the accuracy of the Reviewed catalogue, arbitrary new libraries or the reserved independent evaluations.
 
-## Historical H
+<a id="historical-h"></a>
 
-Choose **Historical H** for the specialist on Established Balanced requests. The operator must install the licensed molecular acquisition, specialist, protected ordering and receipt readers. The browser requires explicit consent before submitting to this provider. The CLI uses `--provider` in place of `--installation` for a scheduled prediction. A rejected or failed request never silently turns into Agreement.
+## Specialist H
+
+Choose **Specialist H** for the specialist on Established Balanced requests. The operator must install the licensed molecular acquisition, specialist, protected ordering and receipt readers. The browser requires explicit consent before submitting to this provider. The CLI uses `--provider` in place of `--installation` for a scheduled prediction. A rejected or failed request never silently turns into Agreement.
 
 | Request | Selected computation | Final ordering |
 | --- | --- | --- |
@@ -34,7 +32,7 @@ Choose **Historical H** for the specialist on Established Balanced requests. The
 
 Joint Prediction always requires at least two distinct molecules. These are preflight choices for the integrated provider, with a 160-row limit on the entire request. Identity screening and owner resolution inside the worker can further restrict eligibility. If a chosen method cannot run, keep the library intact and select an appropriate alternative explicitly. The [separate long-library operator](historical-library.md) has a different execution contract. The final ordering step preserves its parent set. Community admission earlier in the calculation can change that set.
 
-### Evidence and limits
+### Development evidence
 
 H has a different acquisition history from the CPU comparison. The [fixed-rule study](https://github.com/bokang-shi/AIGIS/tree/001ff0a197123adbfd299d349df2fe39ecadd685/research/phase22/studies/ranking/study_v18) recorded the following development MAP@10 results.
 
@@ -46,7 +44,12 @@ H has a different acquisition history from the CPU comparison. The [fixed-rule s
 
 The first two numeric columns include both selection groups. The last column covers 9,160 other development molecules, including 7,234 with actives. Each interval includes zero. Independent ordering increased both active and weak exposure near the top. This is a retrieval specialist. Its small ordering gains are provisional. Do not attribute the entire difference from Agreement to reranking. No reserved results were used.
 
+<details>
+<summary>Implementation and evidence files</summary>
+
 The [fresh-input checks](../research/phase22/studies/ranking/portable/FRESH_H.md) document the provider and order calculations independently of benchmark scoring. The packaged [ordering adapter](../src/aigis/release/ordering.py) accepts only a trusted offer packet, registered graph and ranking assets, with all four fits. It never takes an omitted-role selection from a user. The [ordering manifest](../src/aigis/release/ordering.json) pins seven implementation files. The optional `ordering` dependency group belongs in a separate provider environment. The trained graph, trees and upstream H provider are private. Preliminary models, held-role replays, unfinished full-scope workers and training scripts are outside this inference path.
+
+</details>
 
 ## Private provider contract
 
@@ -68,15 +71,4 @@ The [bridge](../src/aigis/release/provider.py) runs the configured driver with i
 
 ## Recovery
 
-The previous production commit is `635623746256a9ca88e7ac137099340606c92008`, tagged [pre-proteome-20261222](https://github.com/bokang-shi/AIGIS/tree/pre-proteome-20261222). The [v1.0.0rc1](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1) tag points to `7cda5cb0f94fa488af0a8bf10a3fac678e3fd7c4`. To inspect either release without changing the current working tree, use new sibling directories.
-
-```bash
-git fetch origin --tags
-git worktree add --detach ../aigis-previous pre-proteome-20261222
-git worktree add --detach ../aigis-rc1 v1.0.0rc1
-git rev-parse 'v1.0.0^1'
-```
-
-The first parent of the 1.0.0 merge must resolve to the previous production commit. To reverse that merge on a clean, up-to-date main branch, use `git revert -m 1 v1.0.0`, review the resulting tree and push the revert. Keep the tags intact.
-
-Source recovery alone cannot restore a trained predictor. Use the original private environment, four fold configurations, historical asset inventory, adapted model banks, native tools and replay receipts for the previous version. Follow the [pre-proteome record](../PRE_PROTEOME.md) and the operator's offline recovery sheet. Keep versioned environments side by side. Never commit private model bundles or their operator paths.
+For a previous release, use its [tagged source](https://github.com/bokang-shi/AIGIS/tags), the corresponding installation profile and the matching private model inventory. [Restoration instructions](research-release.md#asset-map-and-recovery) describe how to check the files before use.

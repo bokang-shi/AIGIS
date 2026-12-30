@@ -2,7 +2,7 @@
 
 **22 December 2026 · Architecture v1.0 · Grouped development results**
 
-[Architecture](architecture.md) · [Run and recover](../research/hpc/review.md) · [Aggregate metrics](pre-proteome-results.json) · [Proteome plan](proteome-plan.md)
+[Architecture](architecture.md) · [Run and recover](../research/hpc/review.md) · [Aggregate metrics](pre-proteome-results.json)
 
 Keep the original adapted predictor as the default and as the recovery reference. The strongest balanced fitted configuration adds a two-bank review. Use it explicitly with its matching weights. The review improved the saved development rankings in both prediction modes. The development population informed model selection, including the choice of fitted instances. Independent confirmation remains outstanding.
 

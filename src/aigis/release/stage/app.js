@@ -48,6 +48,7 @@ function resetView() {
   canonical = [];
   activeJob = null;
   el("consent").checked = false;
+  el("retention").hidden = true;
   packet = null;
   symbols = {};
   viewNumber++;
@@ -71,10 +72,9 @@ function routes() {
   }
   const remote = coverage === "reviewed" ? "reviewed" : "historical";
   if (capabilities.provider_routes.includes(remote)) {
-    const name = remote === "historical" ? "Historical H" : "Reviewed";
+    const name = remote === "historical" ? "Specialist H" : "Reviewed";
     engine.add(new Option(name + " · Scheduled", remote));
   }
-  el("routing").hidden = capabilities.prepared_only;
 }
 
 function help() {
@@ -83,36 +83,45 @@ function help() {
   const scheduled = engine !== "local";
   const joint = el("mode").value === "Joint Prediction";
   const reviewed = el("coverage").value === "reviewed";
+  const preview = capabilities.prepared_only;
   const selective = !historical && capabilities.profiles.some(
     row => row.coverage === el("coverage").value && row.mode === el("mode").value
       && row.objective === "selective");
   el("objective").options[1].disabled = !selective;
   if (!selective) el("objective").value = "balanced";
+  el("coverage-field").hidden = preview || capabilities.available.length === 1 &&
+    !capabilities.profiles.some(row => row.coverage !== el("coverage").value);
+  el("routing").hidden = preview || el("engine").options.length < 2;
+  el("objective-field").hidden = preview || !selective;
+  const maxRows = historical ? 160 : capabilities.max_queries;
+  const label = el("engine").selectedOptions[0]?.textContent || "";
+  const description = [];
+  if (el("routing").hidden) description.push(label);
+  if (el("coverage-field").hidden) description.push(reviewed ? "20,429 proteins" : "2,117 proteins");
+  description.push("Up to " + maxRows + " rows");
+  el("environment").textContent = preview ? "Structure preview · Up to " + maxRows + " rows" :
+    description.join(" · ");
   el("strategy").textContent = joint
-    ? "Keep the library together. At least two distinct molecules are required."
-    : "Each molecule is scored on its own.";
-  el("objectiveNote").textContent = !selective
-    ? historical ? "H uses Balanced ordering only." : "Reviewed Joint Prediction uses Balanced ordering only."
-    : el("objective").value === "selective"
-      ? reviewed ? "Use the reviewed model’s measured-response evidence."
-        : "Protect ranks 1–3 and penalise weak historical neighbours at later ranks."
-      : "";
-  el("engineNote").textContent = historical
-    ? "Specialist · Up to 160 rows. Returns ranks only. " + (joint
-      ? "Eligible libraries can use 22 peers or Community ordering."
-      : "Preserves the leader and reorders ranks 2–10.")
-    : scheduled ? "Scheduled search across the reviewed catalogue."
-      : capabilities.prepared_only ? "" : "Runs on this computer.";
-  el("response").disabled = historical || !capabilities.response && engine !== "reviewed";
+    ? "Share evidence across at least two distinct molecules."
+    : "Score each molecule separately.";
+  el("objectiveNote").textContent = el("objective").value === "selective"
+    ? reviewed ? "Use measured responses to refine the order."
+      : "Keep the first three targets and reduce weak returns."
+    : "";
+  el("engineNote").textContent = historical ? "Balanced ranking only. Up to 160 molecules." : "";
+  el("response").disabled = preview || historical || (!capabilities.response && engine !== "reviewed");
   if (el("response").disabled) el("response").checked = false;
-  el("responseNote").textContent = el("response").disabled
-    ? "Response is unavailable on this engine." : "A separate margin for supported targets.";
+  el("response-field").hidden = el("response").disabled;
+  el("responseNote").textContent = el("response").checked
+    ? "Adds a relative activity score. May take longer." : "";
   el("remote").hidden = !scheduled;
   el("run").textContent = scheduled ? "Submit job" : "Predict";
-  el("retention").textContent = capabilities.prepared_only
-    ? "Structure checks are available. Prediction requires a private model installation."
-    : "Browser downloads expire 30 minutes after completion. Save the files you need." +
-      (reviewed && !scheduled ? " Reviewed predictions also have a private operator copy." : "");
+  el("retention").textContent = "Save results before changing settings. Downloads expire after 30 minutes.";
+  el("empty-title").textContent = joint ? "Ready for a library" : "Ready for a molecule";
+  el("empty-text").textContent = preview
+    ? "Paste a SMILES string or open a file and select Check inputs to view the structures."
+    : "Check inputs to preview structures, or " + (scheduled ? "submit a job" : "select Predict") +
+      " to rank ten targets per eligible compound.";
 }
 
 el("access").addEventListener("submit", async event => {
@@ -122,10 +131,6 @@ el("access").addEventListener("submit", async event => {
   el("error").textContent = "";
   try {
     capabilities = await api("/api/status");
-    el("release").textContent = "Research " + capabilities.release;
-    el("environment").textContent = capabilities.prepared_only
-      ? "Private session · Input checks only"
-      : "Private session · Up to " + capabilities.max_queries + " molecules";
     for (const option of el("coverage").options)
       option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
     if (capabilities.available.length) el("coverage").value = capabilities.available[0];
@@ -134,7 +139,7 @@ el("access").addEventListener("submit", async event => {
     el("login").hidden = true;
     el("workspace").hidden = el("lock").hidden = false;
     help();
-    describe(el("semantics"), capabilities.scores);
+    describe(el("semantics"), Object.fromEntries(Object.entries(capabilities.scores).filter(([k]) => k !== "interpretation")));
     el("smiles").focus();
   } catch (e) {
     token = "";
@@ -195,10 +200,13 @@ function rankTable(row) {
   el("ordinal").hidden = !historical;
   if (historical) el("ordinal").textContent =
     "H returns ordinal predictions. Parent rank shows the position before the final ordering step.";
-  const columns = historical ? [["parent_rank", "Parent rank"], ["protected", "Protected"]] : reviewed
+  let columns = historical ? [["parent_rank", "Parent rank"], ["protected", "Protected"]] : reviewed
     ? [["direct_historical_support", "Historical support"], ["registered_in_2024", "2024 record"],
        ["anchor_rank", "Anchor rank"]]
     : [["retrieval_score", "Retrieval"], ["molecular_score", "Molecular"], ["ranking_score", "Ranking"]];
+  if (!historical && !reviewed && row.targets.every(t => t.ranking_score === t.molecular_score)) {
+    columns = [["retrieval_score", "Retrieval"], ["ranking_score", "Molecular ranking"]];
+  }
   if (!reviewed && packet.objective === "selective") columns.push(["selection_score", "Selective"]);
   if (packet.response) columns.push(["response_margin", "Response"]);
   const secondary = ["retrieval_score", "molecular_score", "selection_score", "registered_in_2024", "anchor_rank"];
@@ -226,7 +234,10 @@ function rankTable(row) {
       el("target").textContent = [t.accession, symbols[t.accession], "Evidence"].filter(Boolean).join(" · ");
       const scores = {};
       for (const [key] of columns) if (key in t) scores[key] = t[key];
-      describe(el("evidence"), {...scores, response_status: t.response_status, ...t.evidence});
+      if (packet.response) scores.response_status = t.response_status;
+      const facts = {...t.evidence};
+      if (packet.objective === "balanced") delete facts.balanced_top_ten;
+      describe(el("evidence"), {...scores, ...facts});
     });
     const cell = document.createElement("td");
     cell.append(button);
@@ -276,7 +287,9 @@ async function render() {
       } else if (typeof evidence.qualifying_peers === "number") {
         el("context").textContent += " · " + evidence.qualifying_peers + " qualifying peers";
       }
-      el("order").textContent = row.applied.replaceAll("_", " ");
+      el("order").textContent = packet.delivery === "historical_h" ? "Specialist H" :
+        packet.coverage === "reviewed" ? "Reviewed" :
+        el("engine").selectedOptions[0].textContent.split(" · ")[0];
       rankTable(row);
       el("ranked").hidden = false;
     } else {
@@ -308,14 +321,17 @@ async function execute(predict) {
     const checked = await api("/api/prepare", data);
     canonical = checked.rows;
     for (const row of canonical) el("molecule").add(new Option(row.query_id, row.query_id));
+    el("picker").hidden = canonical.length < 2;
+    el("single-query").hidden = canonical.length !== 1;
+    el("single-query").textContent = canonical.length === 1 ? canonical[0].query_id : "";
     el("empty").hidden = true;
     el("view").hidden = false;
     if (window.innerWidth <= 800) el("progress").scrollIntoView({block: "start"});
     await render();
-    announce(canonical.length + " accepted inputs · " + checked.distinct + " distinct structures");
+    announce(canonical.length === 1 ? "Structure ready" : canonical.length + " inputs · " + checked.distinct + " distinct structures");
     if (!predict || capabilities.prepared_only) return;
     if (scheduled && el("engine").value === "historical" && canonical.length > 160)
-      throw new Error("Historical H accepts at most 160 rows. Use the local engine for larger libraries.");
+      throw new Error("Specialist H accepts at most 160 rows. Use the local engine for larger libraries.");
     activeJob = (await api(scheduled ? "/api/provider" : "/api/jobs", data)).id;
     const began = Date.now();
     const path = "/api/jobs/" + activeJob;
@@ -334,13 +350,20 @@ async function execute(predict) {
       await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }
     packet = await api(path + "/predictions.json");
-    announce(packet.results.length + " of " + packet.submitted + " molecules received rankings.");
+    const complete = packet.results.length;
+    const seconds = Math.max(1, Math.round((Date.now() - began) / 1000));
+    const elapsed = seconds < 60 ? seconds + " s" : Math.floor(seconds / 60) + " min " + seconds % 60 + " s";
+    const outcomes = complete === packet.submitted
+      ? (complete === 1 ? "1 molecule ranked" : complete + " molecules ranked")
+      : complete + " of " + packet.submitted + " molecules ranked";
+    announce(outcomes + " · " + elapsed);
     const accepted = new Set(packet.results.map(row => row.query_id));
     for (const option of el("molecule").options) {
       if (!accepted.has(option.value)) option.text += " · withheld";
     }
     if (packet.results.length) el("molecule").value = packet.results[0].query_id;
     el("exports").hidden = false;
+    el("retention").hidden = false;
     await render();
   } catch (e) {
     problem(e);

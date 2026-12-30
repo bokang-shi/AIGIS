@@ -1,18 +1,12 @@
-# AIGIS architecture
-
-**Version 1.0 · 21 December 2026** · [Implementation reviewed at 71e1670](https://github.com/bokang-shi/AIGIS/tree/71e1670d0a8e0a6ff3adbb65cad98979c3f3d8c6)
+# AIGIS architecture v1.0
 
 AIGIS ranks human proteins for a small molecule using its structure, the targets of similar compounds, relationships between proteins and measured responses. Each engine selects ten targets for an eligible input. The final ordering and evidence fields depend on the model and objective.
 
 **Independent Prediction** scores each molecule independently using stored chemical and biological evidence. **Joint Prediction** also shares evidence between related, unlabelled query molecules.
 
-**Software status** · [Version 1.0.0](release-1.0.md) implements these six responsibilities on Established and Reviewed coverage. The diagrams, equations and historical candidate counts below describe the original configuration at the architecture freeze. The [pre-proteome checkpoint](pre-proteome.md) adds an optional two-bank review within stages 4 and 5.
+<a id="release-100"></a>
 
-![Shared six-stage AIGIS architecture for Independent Prediction and Joint Prediction](figures/aigis-architecture.svg)
-
-*Figure 1. Shared six-stage architecture at the freeze.* The original implementation combines broad association prediction, measured-endpoint prediction and multiview molecular attention. The candidate counts shown apply to the reference Independent Prediction route.
-
-## Release 1.0.0
+## Six stages
 
 | Frozen stage | Current implementation |
 | --- | --- |
@@ -25,13 +19,13 @@ AIGIS ranks human proteins for a small molecule using its structure, the targets
 
 The [installation guide](research-release.md) describes all seven supported mode, coverage and objective combinations. H is an engine for two of those combinations. Changing the runtime or provider leaves the architecture and the two prediction strategies intact.
 
-## What the freeze covers
+![Shared six-stage AIGIS architecture for Independent Prediction and Joint Prediction](figures/aigis-architecture.svg)
 
-The six stages define the responsibilities, information flow and interfaces of AIGIS. Stage 2 combines both predictors with multiview molecular attention. Protein evidence informs candidate generation and ranking. Dimensions, candidate budgets, retrieval depths, model widths, losses and coefficients can change. Preserve each fitted configuration for reproducibility.
-
-**Structural changes need explicit project-owner approval.** Before adding a stage, removing a core module, changing an interface or replacing this workflow, describe the proposed change, expected benefit, evidence, compatibility impact and comparison plan. Keep the approved architecture in force until that proposal is accepted.
+*Figure 1. Six stages in the reference model.* The original implementation combines broad association prediction, measured-endpoint prediction and multiview molecular attention. The candidate counts shown apply to the reference Independent Prediction route.
 
 ## Technical flow
+
+The equations below describe the reference implementation. See [prediction options](release-1.0.md) for the models available today.
 
 ![Two complementary predictors and multiview molecular attention feed a 72-slot candidate table, followed by selection, dose ordering and lower-rank review](figures/aigis-inference.svg)
 
@@ -132,49 +126,6 @@ The single-molecule Python interface returns `rank`, `protein_index`, `chembl_ta
 
 **Illustrative example.** A protein initially at rank 6 can move to rank 4 through dose evidence and become protected. An unselected candidate can subsequently enter at rank 8 if its utility is 1.10 and the displaced candidate scores 0.60. That 0.50 gain clears the threshold. These numbers illustrate the rule. The scores have no units of affinity.
 
-## Pre-proteome configuration
-
-The following inventory records the 22 December reference. For the current model choices see [Release 1.0.0](#release-100).
-
-The selected development result combines predictions from several held-out groups. The Python interface uses one fitted configuration for a new molecule. Matching the development result requires the same fitted components and scoring rules.
-
-| Route | Status and scope |
-| --- | --- |
-| Independent Prediction | The reference uses adapted molecular models. The optional review combines both banks on 18,324 later molecules across four outer folds. The earlier 3,532 retain the study-based adjustment without paired dose ordering. |
-| Single-query Python interface | The Python interface takes one SMILES and one fitted manifest. Attach historical retrieval, local measured evidence and the required ranking corrections explicitly. The default constructor alone cannot reproduce the pooled result. |
-| Joint Prediction | Related queries can contribute evidence and nominate extra targets. The result depends on the group of molecules supplied. Fitted ranking rules and candidate counts can differ from Figure 2. |
-| Full molecular refit | Six of six fits completed. Its standalone pooled MAP@10 was 0.751581. The adapted reference scored 0.751925. The review uses the full bank for additional evidence. |
-| Optional components | Latent primary-target distributions contribute to the two-bank review. Receptor-conditioned readouts for unseen proteins remain separate. |
-
-**Molecular fitting.** Four development groups give six distinct pairs of excluded groups. Each adapted fit starts from a historical checkpoint and trains for five epochs with seven historical rows per new training row. For a held-out group, three eligible adapted fits contribute alongside two historical attention-family fits and two chemical-state fits. Six separately adapted ablation fits serve as controls. Nested predictions feed downstream training without using the held group's labels.
-
-**Choosing the mode.** In the [Python interface](phase16.md), `predict_many` performs Independent Prediction. For Joint Prediction, `predict_series` can use up to 48 related neighbours and nominate up to 24 additional targets. The later comparison also transferred study contrasts. Its scores apply to the supplied library.
-
-**Access and reproducibility.** The repository supplies algorithms and fitting code. Prediction requires authorised model weights, histories and assay libraries. Independent evaluation of the selected configuration remains pending.
-
-## Glossary of historical names
-
-| Historical identifier | Meaning in the six-stage model |
-| --- | --- |
-| `Broad` | Stage 2 broad association predictor using the wider target catalogue and reference ligands. |
-| `General` | Stage 2 measured-endpoint predictor combining human protein evidence from three libraries. |
-| `B`, `C`, `P23` | Broad ChEMBL associations, quantitative ChEMBL records and BindingDB patent records through 2023, respectively. |
-| `Leader`, `leader` | Historical benchmark ranking policy. Its scores help form the current core candidate set. |
-| `Specific Witness`, `specific_witness` | Phase XV policy that checks local measured outcomes. It contributes to the historical single-query scores. |
-| `Pinnacle`, `pinnacle` | Preliminary ranking that supplies the starting scores for the local measured-evidence policy. |
-| `solo` | The earlier independent-query admission and priority scores used as the starting point for later corrections. |
-| `views`, `ablate` | Molecular attention fit and matched control. The control is used for comparisons. |
-| `adapt_views` | Warm-start molecular training and the associated downstream refit. This name alone does not select a final ranking policy. |
-| `capture`, `balance`, `selection` | The adjusted pre-exchange list, its balanced competition rule and the resulting development row, respectively. |
-| `Balanced` and `Adaptive` | A fixed ranking rule and a query-dependent choice of rule for Joint Prediction. These are distinct from the exchange rule in Independent Prediction. |
-| `full_views` | Pending full training and refitting under the same six-stage architecture. |
-| `standalone`, `Series` | Stored identifiers for Independent Prediction and Joint Prediction, respectively. Batching independent queries does not enable evidence sharing. |
-| `primary`, `both_response` | An optional latent primary-target model and a research combination using that model with local score corrections. |
-
-**Reading a result.** Record the catalogue, cohort, mode, fit manifest and policy alongside each metric. The selected result is `adapt_views / selection / standalone / pooled`. In `adapt_views / both_response / standalone / later`, a local correction and an optional latent primary-target model change the decision.
-
-**Reading the counts.** A protein catalogue specifies which identifiers a model can address. An eligibility mask limits which identifiers can compete. A nomination budget limits the candidates carried forward. The output budget specifies how many appear in the result. For this configuration the corresponding numbers are 2,637, 2,117, up to 72 and 10.
-
 ## Protein interface and expansion
 
 Stage 4 receives one **logical record per query and protein** from stage 3. The [version 1 candidate schema](protein-candidate-v1.schema.json) defines that boundary for future adapters. Current code uses aligned arrays. Serialising a JSON object at inference time is unnecessary.
@@ -189,15 +140,6 @@ Stage 4 receives one **logical record per query and protein** from stage 3. The 
 **Catalogue proteins.** Retain the existing output heads and historical lookup for represented targets. Use UniProt accession for identity. A gene symbol is a display label. Resolve aliases and remove duplicates before admission.
 
 **Unfamiliar proteins.** The experimental [external ranking interface](phase17-unseen-proteins.md) uses a shared molecule-protein model and evidence from measured donor proteins. Its recipient blocks accept a sequence embedding and aligned sequence, embedding, family, function, physical-interaction and pathway similarities. Sequence-only inputs are supported. This scorer can evaluate a new protein without allocating it a trained output neuron.
-
-## Design questions recorded before proteome expansion
-
-1. **Comparability.** Learn a common scale or admission rule on held-out development proteins before mixing the two routes. Raw external scores and catalogue logits have different meanings.
-2. **Protein identity and coverage.** Pin the accession release and donor order. Resolve isoforms, missing annotations and overlapping candidates. Keep the external index separate and allow missing display annotations.
-3. **Transfer beyond families.** Measure recovery separately for sparse proteins, new proteins with a represented family and wholly unseen families. Check how adding new candidates affects recovery of the original targets.
-4. **Refinement with missing evidence.** Define and test the fallback for proteins without paired measurements. A missing contrast cannot establish a preference. The current dose lookup and fixed-width competition code need an adapter for mixed ranking.
-
-These questions were recorded before the Reviewed catalogue was integrated. The current build can issue predictions on the wider axis. Whether retrieval generalises to poorly supported proteins remains a separate evaluation question.
 
 ## Implementation map
 

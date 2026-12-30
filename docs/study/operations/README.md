@@ -17,7 +17,7 @@ New predictions require the relevant private data, models, native environment an
 
 ## Build and verify
 
-Use the [study renderer and documented dependencies](../README.md#rebuild-and-check) from this checkout. The tested build used Python 3.13, ReportLab 5.1.3, Matplotlib 3.10.8, fontTools 4.61.1 and Brotli 1.2.1. The checker used pypdf 6.21.4. The renderer decodes the checkout’s WOFF2 files. The [typography instructions and font notices](../README.md#typography-and-artwork) apply here as well. No model installation or research data are required for this rebuild.
+Run these commands from the [study edition checkout](../README.md#rebuild-and-check) with its documented dependencies. The tested build used Python 3.13, ReportLab 5.1.3, Matplotlib 3.10.8, fontTools 4.61.1 and Brotli 1.2.1. The checker used pypdf 6.21.4. The renderer uses the fonts included with that edition. The [typography instructions and font notices](../README.md#typography-and-artwork) apply here as well. No model installation or research data are required for this rebuild.
 
 From the repository root, run
 

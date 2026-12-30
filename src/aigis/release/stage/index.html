@@ -4,120 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Prediction workspace · AIGIS</title>
+  <title>Target prediction · AIGIS</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/design-tokens.css">
   <link rel="stylesheet" href="/assets/app.css">
   <script defer src="/assets/app.js"></script>
 </head>
 <body>
-  <header><div class="wrap mast">
-    <img src="/assets/mark.svg" alt="" width="46" height="52">
-    <strong>AIGIS</strong><span>Prediction workspace</span>
-    <div class="grow"></div><span id="release">Version 1.0.0</span>
-    <button id="lock" class="plain" hidden>Lock</button>
-  </div></header>
+  <header class="header">
+    <div class="wrap mast">
+      <img src="/assets/mark.svg" alt="" width="35" height="41">
+      <strong>AIGIS</strong><span class="title">Target prediction</span>
+      <div class="grow"></div>
+      <button id="lock" class="plain" type="button" hidden>Lock session</button>
+    </div>
+  </header>
   <main class="wrap">
     <section id="login" class="entry">
-      <p class="label">Private session · This computer</p>
-      <h1>Open your prediction workspace</h1>
-      <p>Paste the session token printed in the AIGIS launcher window. The browser keeps it in this tab’s memory.</p>
+      <h1>Open your workspace</h1>
+      <p>Copy the code after <strong>Private session token</strong> in the AIGIS terminal. Leave the terminal open while you work.</p>
       <form id="access">
         <label for="token">Session token</label>
         <div class="inline">
-          <input id="token" type="password" required autocomplete="off" maxlength="160" spellcheck="false">
+          <input type="password" id="token" autocomplete="off" spellcheck="false" required>
           <button type="submit">Connect</button>
         </div>
+        <p id="error" class="warning" role="alert"></p>
       </form>
-      <p id="error" class="warning" role="alert"></p>
+      <details>
+        <summary>Where is the token?</summary>
+        <p>Switch to the terminal that launched AIGIS. On Windows, press Alt + Tab and look for the AIGIS window. Copy only the random characters on the token line.</p>
+      </details>
     </section>
     <div id="workspace" hidden>
-      <section class="intro">
-        <div>
-          <p class="label">Human protein targets</p>
-          <h1>Target prediction</h1>
-        </div>
-        <p id="environment">Research use only</p>
-      </section>
       <div class="workspace">
         <aside>
           <form id="request">
             <fieldset id="controls">
               <legend>Compounds</legend>
-              <label for="smiles">Parent SMILES</label>
-              <p class="hint">One per line, or a unique ID followed by a tab and the SMILES.</p>
-              <textarea id="smiles" wrap="off" spellcheck="false" rows="5" placeholder="Paste SMILES or drop a file" autocomplete="off" required></textarea>
+              <div class="meta" id="environment"></div>
+              <div class="field-title">
+                <label for="smiles">Parent SMILES</label>
+                <button type="button" class="plain" id="clear">Clear</button>
+              </div>
+              <textarea id="smiles" wrap="off" spellcheck="false" rows="4" aria-describedby="entry-help" placeholder="Paste SMILES or drop a file" autocomplete="off" required></textarea>
+              <p id="entry-help" class="hint">One per line. Optional ID followed by a tab.</p>
               <div class="tools">
                 <button type="button" class="plain" id="load">Open file</button>
                 <input type="file" id="file" accept=".smi,.txt,.tsv" hidden>
                 <button type="button" class="plain" id="single">Try one</button>
                 <button type="button" class="plain" id="example">Try library</button>
-                <button type="button" class="plain" id="clear">Clear</button>
               </div>
-              <hr>
-              <label for="mode">Prediction strategy</label>
-              <select id="mode">
-                <option>Independent Prediction</option>
-                <option>Joint Prediction</option>
-              </select>
-              <p class="hint" id="strategy"></p>
-              <label for="coverage">Target coverage</label>
-              <select id="coverage">
-                <option value="established">Established · 2,117 proteins</option>
-                <option value="reviewed">Reviewed · 20,429 proteins</option>
-              </select>
-              <div id="routing" hidden>
-                <label for="engine">Prediction engine</label>
-                <select id="engine"></select>
-              </div>
-              <p class="hint" id="engineNote"></p>
-              <label for="objective">Objective</label>
-              <select id="objective">
-                <option value="balanced">Balanced</option>
-                <option value="selective">Selective</option>
-              </select>
-              <p class="hint" id="objectiveNote"></p>
-              <label class="check"><input type="checkbox" id="response">Include response evidence</label>
-              <p class="hint" id="responseNote"></p>
-              <div id="remote" hidden>
-                <label class="check"><input type="checkbox" id="consent">Send this request to the private cluster</label>
-                <p class="hint">The scheduler may queue this job. Inputs and results stay in the operator’s private storage. Keep the launcher connected.</p>
+              <div class="settings">
+                <div>
+                  <label for="mode">Strategy</label>
+                  <select id="mode" aria-describedby="strategy">
+                    <option>Independent Prediction</option>
+                    <option>Joint Prediction</option>
+                  </select>
+                  <p id="strategy" class="hint"></p>
+                </div>
+                <div id="coverage-field">
+                  <label for="coverage">Target coverage</label>
+                  <select id="coverage">
+                    <option value="established">Established · 2,117 proteins</option>
+                    <option value="reviewed">Reviewed · 20,429 proteins</option>
+                  </select>
+                </div>
+                <div id="routing" hidden>
+                  <label for="engine">Prediction engine</label>
+                  <select id="engine" aria-describedby="engineNote"></select>
+                  <p class="hint" id="engineNote"></p>
+                </div>
+                <div id="objective-field">
+                  <label for="objective">Objective</label>
+                  <select id="objective" aria-describedby="objectiveNote">
+                    <option value="balanced">Balanced</option>
+                    <option value="selective">Selective</option>
+                  </select>
+                  <p class="hint" id="objectiveNote"></p>
+                </div>
+                <div id="response-field">
+                  <label class="check"><input type="checkbox" id="response" aria-describedby="responseNote">Include response evidence</label>
+                  <p class="hint" id="responseNote"></p>
+                </div>
+                <div id="remote" hidden>
+                  <label class="check"><input type="checkbox" id="consent">Send inputs to the private cluster</label>
+                  <p class="hint">The cluster stores inputs and results. Queue times vary. Keep the launcher connected.</p>
+                </div>
               </div>
               <div class="actions">
-                <button type="button" id="preview" class="secondary">Check inputs</button>
+                <button type="button" class="secondary" id="preview">Check inputs</button>
                 <button type="submit" id="run">Predict</button>
               </div>
             </fieldset>
           </form>
-          <p id="retention" class="notice"></p>
         </aside>
         <section class="output" aria-label="Prediction results">
           <div id="progress" role="status" aria-live="polite"></div>
           <div id="empty">
-            <img src="/assets/mark.svg" width="86" height="96" alt="">
-            <h2>Explore a molecule or library</h2>
-            <p>Paste SMILES or open a .smi, .txt or .tsv file. Use <strong>Check inputs</strong> to preview structures on this computer. Choose <strong>Predict</strong> to rank ten protein targets per eligible compound.</p>
+            <img src="/assets/mark.svg" width="66" height="78" alt="">
+            <h1 id="empty-title">Ready for a molecule</h1>
+            <p id="empty-text">Use <strong>Check inputs</strong> to preview structures or <strong>Predict</strong> to rank ten targets for each eligible compound.</p>
           </div>
           <div id="view" hidden>
             <div class="topline">
-              <div><label for="molecule">Query</label><select id="molecule"></select></div>
-              <div id="exports" hidden>
-                <label for="format">Download</label>
-                <div class="inline">
-                  <select id="format">
-                    <option value="targets.tsv">Ranked targets · TSV</option>
-                    <option value="predictions.json">All evidence · JSON</option>
-                    <option value="status.tsv">Query status · TSV</option>
-                    <option value="complete.json">Receipt · JSON</option>
-                  </select>
-                  <button id="save" class="secondary" type="button">Save</button>
-                </div>
+              <div id="picker"><label for="molecule">Query</label><select id="molecule"></select></div>
+              <strong id="single-query" hidden></strong>
+              <div id="exports" class="inline" hidden>
+                <label class="sr" for="format">Download format</label>
+                <select id="format">
+                  <option value="targets.tsv">Ranked targets · TSV</option>
+                  <option value="predictions.json">All evidence · JSON</option>
+                  <option value="status.tsv">Query status · TSV</option>
+                </select>
+                <button class="secondary" id="save" type="button">Save</button>
               </div>
             </div>
             <div class="molecule">
               <img id="structure" width="280" height="150" alt="Selected molecular structure">
               <div>
-                <p class="label" id="profile"></p>
+                <p class="overline" id="profile"></p>
                 <code id="canonical"></code>
                 <p id="context"></p>
               </div>
@@ -126,27 +133,25 @@
             <div id="ranked" hidden>
               <div class="line"><h2>Ranked proteins</h2><span id="order"></span></div>
               <p id="ordinal" class="hint" hidden></p>
-              <div class="table" tabindex="0">
-                <table>
-                  <thead><tr id="columns"></tr></thead>
-                  <tbody id="predictions"></tbody>
-                </table>
+              <div class="table" tabindex="0" role="region" aria-label="Target ranking">
+                <table><thead><tr id="columns"></tr></thead><tbody id="predictions"></tbody></table>
               </div>
-              <p class="hint">Select a UniProt accession to inspect its supporting evidence. A dash marks unavailable or inapplicable evidence.</p>
+              <p class="hint">Select a UniProt ID for evidence. A dash means the value is unavailable.</p>
               <div class="detail">
                 <h3 id="target"></h3>
                 <dl id="evidence"></dl>
               </div>
               <details>
-                <summary>How to read these scores</summary>
+                <summary>How to read the scores</summary>
+                <p>These scores prioritise targets for follow-up. They have no affinity units and do not give the probability of binding.</p>
                 <dl id="semantics"></dl>
               </details>
             </div>
+            <p class="hint" id="retention" hidden></p>
           </div>
         </section>
       </div>
     </div>
   </main>
-  <footer class="wrap">Research use only. Predictions are hypotheses. No score is a measured affinity or binding probability.</footer>
 </body>
 </html>

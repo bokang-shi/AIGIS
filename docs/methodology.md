@@ -31,4 +31,4 @@ The historical Phase II-C ID-order NPZ stores a candidate-union indicator as its
 6. **Configuration scope.** Named defaults are JSON resources; callers may construct explicit configurations using implemented fields. New scoring functions, activity terms, target-popularity penalties and biological propagation are deliberately absent. Changed configurations have no implied validation claim.
 7. **Reproducible environment.** Python 3.11, NumPy 1.26.4 and RDKit 2024.3.4 are pinned. Bundle loading rejects a different RDKit version rather than silently claiming numerical reproduction.
 
-All of these are documented implementation adaptations. None selects new scientific parameters or changes the frozen benchmark. See [the implementation report](IMPLEMENTATION_REPORT.md) for checks, limitations and future integration steps.
+All of these are documented implementation adaptations. None selects new scientific parameters or changes the frozen benchmark. See [the implementation report](https://github.com/bokang-shi/AIGIS/blob/v1.0.0/docs/IMPLEMENTATION_REPORT.md) for checks, limitations and future integration steps.

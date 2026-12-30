@@ -1,4 +1,4 @@
-"""Validate local assets, page anchors and shared-demo synchronisation."""
+"""Check local pages, linked assets, example provenance and the shared visual identity."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -33,13 +33,9 @@ def main():
             if not target.is_file():errors.append(f'{path.name}: missing {link}')
             elif url.fragment and target in pages and url.fragment not in pages[target].ids:errors.append(f'{path.name}: missing anchor {link}')
     source=ROOT/'src/aigis/gui'
-    for subdirectory,original in [('assets','static'),('data','demo')]:
-        for p in (source/original).rglob('*'):
-            if p.name in {'workbench.js', 'workbench.css'}:
-                if (SITE/'demo'/subdirectory/p.relative_to(source/original)).exists():
-                    errors.append('Local model client in the static demonstration: '+p.name)
-                continue
-            if p.is_file() and (SITE/'demo'/subdirectory/p.relative_to(source/original)).read_bytes()!=p.read_bytes():errors.append('Stale demo asset: '+p.name)
+    for name in ("brand/aigis-mark.svg", "brand/favicon.svg"):
+        if (SITE/"assets"/name).read_bytes() != (source/"static"/name).read_bytes():
+            errors.append(f"Stale brand asset {name}")
     if (SITE/'assets/design-tokens.css').read_bytes() != (source/'static/design-tokens.css').read_bytes():
         errors.append('Website and GUI token files differ')
     import re
@@ -60,7 +56,7 @@ def main():
         if not (SITE/f'assets/example-{name:02d}.svg').is_file():
             errors.append(f'Missing example structure {name}')
     if errors:raise SystemExit('\n'.join(errors))
-    print(f'{len(pages)} HTML pages, links/anchors/assets and synthetic boundaries checked.')
+    print(f'{len(pages)} HTML pages, links/anchors/assets and example integrity checked.')
 
 
 if __name__=='__main__':main()

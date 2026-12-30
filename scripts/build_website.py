@@ -1,4 +1,4 @@
-"""Synchronise the actual GUI frontend into the buildless static walkthrough."""
+"""Build the static example data and copy the shared style and brand assets."""
 from pathlib import Path
 import shutil
 
@@ -42,30 +42,14 @@ def examples():
 
 
 def main():
-    source = ROOT/'src/aigis/gui'
-    destination = ROOT/'website/demo'
-    for subdirectory, origin in [('assets','static'),('data','demo')]:
-        target = destination/subdirectory
-        target.mkdir(parents=True,exist_ok=True)
-        for p in (source/origin).rglob('*'):
-            if p.is_file() and p.name not in {'workbench.js', 'workbench.css'}:
-                relative = p.relative_to(source/origin)
-                (target/relative).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(p,target/relative)
-    # Site, installed GUI and static walkthrough share the exact same tokens/assets.
-    site_assets = ROOT/'website/assets'
-    shutil.copyfile(source/'static/design-tokens.css', site_assets/'design-tokens.css')
-    for directory in ['fonts', 'brand']:
-        if (source/'static'/directory).is_dir():
-            shutil.copytree(source/'static'/directory,site_assets/directory,dirs_exist_ok=True)
-    html = (source/'templates/index.html').read_text(encoding='utf-8')
-    html = html.replace('data-backend="http"','data-backend="static"').replace('href="demo/','href="data/').replace('href="static/','href="assets/').replace('src="static/','src="assets/')
-    html = html.replace('href="#page-heading" class="brand"','href="../index.html" class="brand"')
-    html = html.replace('<a class="brand" href="#page-heading">','<a class="brand" href="../index.html">')
-    (destination/'index.html').write_text(html,encoding='utf-8',newline='\n')
-    (site_assets / "rankings.json").write_text(examples(), encoding="utf-8", newline="\n")
-    (ROOT/'website/.nojekyll').touch()
-    print('Static walkthrough synchronised from the installed GUI frontend.')
+    assets = ROOT / "website/assets"
+    source = ROOT / "src/aigis/gui/static"
+    for name in ("design-tokens.css", "brand/aigis-mark.svg", "brand/favicon.svg"):
+        shutil.copyfile(source / name, assets / name)
+    (assets / "rankings.json").write_text(examples(), encoding="utf-8", newline="\n")
+    (ROOT / "website/.nojekyll").touch()
+    print("Published examples and website assets refreshed.")
 
 
-if __name__ == '__main__': main()
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@
   const notes = {
     single: "The model ranks this compound using its own evidence. The last column shows how the same target ranks when five peers join the library.",
     library: "The library can change both membership and order. Molecular scores come before sharing. Ranking scores include the library contribution.",
-    "selective-response": "Ranks 1–3 are protected. The selector can admit a new protein or reorder lower ranks. Response is a separate signed margin.",
+    "selective-response": "Selective keeps the first three targets and can replace or reorder the rest. Response is a separate activity score.",
     reviewed: "The reviewed catalogue spans 20,429 proteins. This route supplies ordinal ranks. Numeric molecular and ranking scores are unavailable."
   };
   function cells(tr, tag, values) {
@@ -23,13 +23,17 @@
     const response = await fetch("assets/rankings.json", {credentials: "omit"});
     if (!response.ok) throw Error("Missing archive");
     const archive = await response.json();
+    const initial = location.hash.slice(1);
+    if (Array.from(mode.options).some(o => o.value === initial)) mode.value = initial;
+    let preferredModel = model.value;
     function show() {
       const kind = mode.value;
       const reviewed = kind === "reviewed";
       const selective = kind === "selective-response";
       model.disabled = reviewed;
+      el("comparison").hidden = reviewed;
       model.options[1].textContent = reviewed ? "Reviewed" : "Kernel";
-      if (reviewed) model.value = "outputs";
+      model.value = reviewed ? "outputs" : preferredModel;
       const path = model.value + "/" + kind;
       const example = archive[path];
       const previous = query.value;
@@ -41,9 +45,10 @@
       const reference = !reviewed && other.rows.find(r => r.id === row.id);
       el("smiles").textContent = row.smiles;
       el("example-structure").src = "assets/" + row.id + ".svg";
-      el("version").textContent = "· " + example.release;
+      el("query-field").hidden = query.disabled;
       el("source").href = "https://github.com/bokang-shi/AIGIS/tree/main/examples/research/" + path;
-      el("scope").textContent = reviewed ? "Reviewed · 20,429 proteins" : "Established · 2,117 eligible proteins";
+      el("scope").textContent = reviewed ? "Reviewed · 20,429 proteins" :
+        model.selectedOptions[0].textContent + " · 2,117 established proteins";
       el("insight").textContent = row.targets[0][0] + " ranks first for " + row.id;
       el("explanation").textContent = notes[kind];
       const columns = ["Rank", "UniProt"];
@@ -67,9 +72,11 @@
         (reference ? "Outside 10 means the protein was absent from the comparison list." :
          "The standalone example covers example-01 only.");
     }
-    for (const control of [mode, model, query]) control.addEventListener("change", show);
+    model.addEventListener("change", () => { preferredModel = model.value; show(); });
+    mode.addEventListener("change", show);
+    query.addEventListener("change", show);
     show();
   } catch (_) {
-    el("insight").textContent = "The saved results could not be read. Open the original files below.";
+    el("insight").textContent = "Open the source files to view these rankings.";
   }
 })();

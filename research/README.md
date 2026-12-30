@@ -100,4 +100,4 @@ For an isolated new-query run, construct `Predictor(root, configuration="specifi
 
 ## Further resources
 
-[Source provenance](provenance.json) identifies the archived origin of the extracted ranking functions. [Imperial HPC](hpc/README.md) describes the PBS job templates. The [historical CPU distribution](../docs/rc7-recovery.md) remains separately recoverable.
+[Source provenance](provenance.json) identifies the archived origin of the extracted ranking functions. [Imperial HPC](hpc/README.md) describes the PBS job templates. The [historical CPU distribution](https://github.com/bokang-shi/AIGIS/blob/v1.0.0/docs/rc7-recovery.md) remains separately recoverable.

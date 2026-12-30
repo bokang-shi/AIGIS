@@ -1,14 +1,12 @@
-# AIGIS 1.0.0 installation and inference
+# Installation and inference
 
-Start with **Independent Prediction, Established, Balanced, response off**. The default for new CLI configurations is [Agreement](agreement.md). It calibrates molecular scores and changes the reliability of library contacts. Joint Prediction consumes one declared library. Existing installations keep their recorded engine. Use `--established kernel` for the earlier CPU configuration.
+Use **Python 3.11**. You can preview structures with the public package. Ranking new compounds requires the corresponding private models and reference data.
 
-This is the main software release. Architecture v1.0 retains its six responsibilities. Use `aigis-research` or `python -m aigis.release` for current inference. The original `aigis`, `aigis-gui`, `aigis-historical` and `aigis-xv` commands retain their previous purposes. See [release scope, scheduled engines and rollback](release-1.0.md).
-
-See [native inference readiness](native-readiness.md) for entry points, supported settings, asset requirements and the limits of each verification.
+[Preview structures](#start-without-a-private-model) · [Windows](#windows-browser-launch) · [Install models](#install-against-existing-private-storage) · [Predict](#run-a-prediction) · [Troubleshooting](#troubleshooting)
 
 ## Start without a private model
 
-Use CPython 3.11. The package includes the released Python and C++ sources, configuration, examples, weight indexes, and local browser assets. Model weights and evidence banks require a separate authorised installation.
+From a checkout of the repository, create a virtual environment and check a sample molecule.
 
 ```bash
 python -m venv .venv
@@ -191,14 +189,6 @@ cmp cpu-inventory.json restored-inventory.json
 ```
 
 Repeat the rsync and verification steps after an interrupted transfer, using the same directory and list and fresh inventory names. If a size or digest disagrees, rerun the transfer with `--checksum` and investigate any remaining mismatch. There is no deletion option in this workflow. With nonstandard independent roots, map the private inventory per root instead. The minimal restoration used the CPU kernel. The full reviewed installation has additional PBS, interpreter and directory requirements.
-
-### Historical recovery evidence from the release candidate
-
-The earlier recovery exercise used 1,128 inventoried files and the then-inherited biology path. It ran within a provisioned cluster environment. Use the 1.0.0 inventory for new restores.
-
-All seven resulting `predictions.json` files were byte-identical to their prior CLI or authenticated HTTP references. These comprised the [four published examples](../examples/research/README.md), the average model's six-input Joint Prediction, reviewed Joint Prediction with response, and reviewed Independent Selective with response. The latter two supplied response margins for 39 of 60 and 5 of 10 positions respectively. The four public examples also had zero maximum score difference under the live smoke checker.
-
-The trial verified model restoration and inference within the existing Linux batch environment. It did not provision a new operating system, test off-campus connectivity, restore the separate H installation or establish a second independent backup.
 
 ## Run a prediction
 

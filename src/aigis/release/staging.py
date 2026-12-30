@@ -39,9 +39,6 @@ ASSETS = {
     "/assets/mark.svg": (GUI / "brand/aigis-mark.svg", "image/svg+xml"),
     "/favicon.svg": (GUI / "brand/favicon.svg", "image/svg+xml"),
 }
-for _name in ("carlito/Carlito-Bold.woff2", "carlito/Carlito-Regular.woff2", "cousine/Cousine-Regular.woff2"):
-    ASSETS[f"/assets/fonts/{_name}"] = (GUI / "fonts" / _name, "font/woff2")
-
 DOWNLOADS = ("predictions.json", "targets.tsv", "status.tsv", "complete.json")
 LIFETIME = 1800
 MAX_JOBS = 8

@@ -8,7 +8,7 @@ Both modes use the same six-stage AIGIS architecture, including the broad associ
 
 ## Running the model
 
-Prepare the GPU and nomination environments and shared reference resources using the [historical setup instructions](legacy.md#run-the-research-model). Use the same GPU environment and a separate private directory for the fitted series models. Set `AIGIS_SERIES_HEADS` to that directory. The directory must contain `heads.json`, `graphs.npz`, seven receiver files and five edge models. The loader checks the SHA-256 digests in the manifest. The trained models and licensed data are held separately.
+Prepare the GPU and nomination environments and shared reference resources using the [historical setup instructions](https://github.com/bokang-shi/AIGIS/blob/v1.0.0/docs/legacy.md#run-the-research-model). Use the same GPU environment and a separate private directory for the fitted series models. Set `AIGIS_SERIES_HEADS` to that directory. The directory must contain `heads.json`, `graphs.npz`, seven receiver files and five edge models. The loader checks the SHA-256 digests in the manifest. The trained models and licensed data are held separately.
 
 Build the extra native kernel once in a fresh directory.
 
