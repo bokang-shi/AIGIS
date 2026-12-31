@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.2.0 · 31 December 2026
+
+The local workspace now includes [Additional targets](docs/additional-targets.md) alongside Target prediction. Explore a known parent by ChEMBL ID or SMILES, compare Overall with History, and export the eligible additional rankings. Established supports a measured-panel Joint Prediction update. Reviewed retains its independent ranking.
+
+The optional history bank stays local. Both tasks share the session, queue and result lifetime. Ordinary prediction keeps the six-stage architecture, existing settings and overlap checks. The software can verify 1.1.1 output receipts. Keep the original 1.1.1 installation and its model files for rollback.
+
 ## 1.1.1 · 30 December 2026
 
 AIGIS now keeps the fitted Windows workers available between predictions. The CLI, Python API and browser use the same configured installation. The six scientific stages, target catalogues, ranking options and response calculations are unchanged.

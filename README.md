@@ -4,6 +4,11 @@ Association-Informed Graph Integration and Scoring (AIGIS) ranks human protein t
 
 [Explore saved predictions](https://bokang-shi.github.io/AIGIS/examples.html) · [User guide](docs/AIGIS_User_Guide.pdf) · [Installation](docs/research-release.md) · [Methods](docs/architecture.md) · [Evidence](docs/evidence/benchmark-comparison.md)
 
+## Choose a task
+
+- **Target prediction** ranks proteins for new compounds. Choose the settings below.
+- **[Additional targets](docs/additional-targets.md)** explores recognised compounds. Use a ChEMBL ID or parent SMILES to inspect historical evidence and rank proteins outside the recorded interactions. This tab appears when the private history bank is installed.
+
 ## Plan a prediction
 
 | Scientific choice | Options |
@@ -28,9 +33,9 @@ To rank new molecules, use a [fitted installation](docs/research-release.md#inst
 
 Enter the token printed in the terminal. Select **Try one** or **Try library**, then **Check inputs** and **Predict**. Select a UniProt accession to inspect supporting evidence. Save TSV or JSON before changing the settings. Ranks are research hypotheses. The scores have no affinity units.
 
-## AIGIS 1.1.1
+## AIGIS 1.2.0
 
-The first request loads the models. On the test laptop a learned Independent prediction took **120 seconds** from a cold start. A six-molecule Joint library took **94 seconds** in the same session and **1.3 seconds** on exact repeat. Performance depends on available memory and library size. [Timing, parity and memory measurements](docs/inference-performance.md) explain the limits and the 160-row learned admission threshold.
+For ordinary target prediction, the first request loads the models. On the test laptop a learned Independent prediction took **120 seconds** from a cold start. A six-molecule Joint library took **94 seconds** in the same session and **1.3 seconds** on exact repeat. Performance depends on available memory and library size. [Timing, parity and memory measurements](docs/inference-performance.md) explain the limits and the 160-row learned admission threshold.
 
 - [Prediction workspace and HTTP API](docs/private-staging.md) · [Python and command line](docs/research-release.md#run-a-prediction) · [Examples](examples/research/)
 - [Architecture reference](docs/study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete technical and workflow guide](docs/study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)

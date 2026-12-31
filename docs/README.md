@@ -7,6 +7,7 @@
 | Walk through a prediction | [Illustrated user guide](AIGIS_User_Guide.pdf) · [Saved example explorer](https://bokang-shi.github.io/AIGIS/examples.html) |
 | Install the package or verify models | [Installation](research-release.md) |
 | Supply a SMILES string or a library | [Local workspace](private-staging.md) · [Six example compounds](../examples/research/AIGIS_Example_Library.tsv) |
+| Explore an already measured compound | [Additional targets](additional-targets.md) |
 | Automate predictions | [Command line and Python](research-release.md#run-a-prediction) · [HTTP API](private-staging.md#api-contract) |
 
 ## Understand the method
@@ -21,4 +22,4 @@ The [benchmark comparison](evidence/benchmark-comparison.md) groups like-for-lik
 
 [Archive map and recovery](history.md) · [Releases](../CHANGELOG.md) · [Study guide sources](study/README.md)
 
-The release documentation above describes **software 1.1.1** and **architecture 1.0**. See [Windows performance and limits](inference-performance.md) for this update. The technical guides remain the 1.1.0 editions. Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.
+The release documentation above describes **software 1.2.0** and **architecture 1.0**. See [Windows performance and limits](inference-performance.md) for this update. The technical guides remain the 1.1.0 editions. Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.

@@ -101,6 +101,9 @@ def execute(args):
             info["acceleration"] = accelerated_backend().preflight()
         if args.installation:
             settings, prior, runtime = configuration(args.installation)
+            from .discovery import configured
+            if configured(args.installation):
+                info["additional_targets"] = True
             installation = Installation.read(settings)
             if prior:
                 from .local_specialist import DesktopSpecialist

@@ -124,6 +124,7 @@ el("access").addEventListener("submit", async event => {
   el("error").textContent = "";
   try {
     capabilities = await api("/api/status");
+    el("tasks").hidden = !capabilities.additional_targets;
     el("build").textContent = "AIGIS " + capabilities.release;
     for (const option of el("coverage").options)
       option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
