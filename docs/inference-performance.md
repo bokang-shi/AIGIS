@@ -1,12 +1,26 @@
-# AIGIS 1.1.1 performance and limits
+# AIGIS 1.2.0 performance and limits
 
 [Installation](research-release.md#windows-browser-launch) · [Prediction settings](architecture.md) · [Rollback](history.md)
 
 The Windows installation uses the same fitted models for the browser, HTTP service, Python API and CLI. The workspace and `aigis batch` keep workers available across requests. Separate invocations of `aigis predict` each start a new process. Switching catalogues unloads the previous models.
 
+## Additional targets in 1.2.0
+
+The installed Windows wheel ran these requests in one local session on 31 December 2026. Each time is a single observation. The workloads differ in size and catalogue, so the times do not establish which strategy is faster.
+
+| Request | Input and coverage | Elapsed |
+| --- | --- | ---: |
+| Additional targets, Independent Prediction | Four rows, including a repeated compound and an invalid row. Three results across both catalogues | 42.6 s |
+| Additional targets, Joint Prediction | One measured donor and one receiving compound, Established only | 27.9 s |
+| Ordinary Target prediction | One Reviewed compound after the discovery requests | 46.8 s |
+
+The installed version reproduced every result row in four saved 24.7 cases covering independent inputs, a simulated measured panel, weak-only history and a related form. The subsequent ordinary Reviewed result matched v1.1.1. The local regression run recorded 610 passes, 109 skips and no failures. Both GitHub software checks and website deployment passed on the [production commit](https://github.com/bokang-shi/AIGIS/commit/e210b4f85fb596955c8b05f49ed36f631ce6c13e).
+
+The two tasks share a local queue. A history job releases resident ordinary models, so the next ordinary prediction may reload them. See the [workspace guide](additional-targets.md) for eligibility and the [historical comparison](evidence/additional-targets.md) for predictive performance.
+
 ## How long does a prediction take?
 
-These measurements come from the 30 December 2026 release candidate on a Windows laptop with a Ryzen AI 9 HX 370, 32 GiB RAM and an RTX 5080 Laptop GPU with 16 GiB VRAM. The controller used three CPU threads. These are individual observations. Hardware, input structures, memory pressure and model residency all affect the elapsed time.
+The following measurements come from the 30 December 2026 v1.1.1 release candidate on a Windows laptop with a Ryzen AI 9 HX 370, 32 GiB RAM and an RTX 5080 Laptop GPU with 16 GiB VRAM. The controller used three CPU threads. These are individual observations. Hardware, input structures, memory pressure and model residency all affect the elapsed time.
 
 | Established targets with learned ranking | v1.1.0 CLI | v1.1.1 workspace |
 | --- | ---: | ---: |
@@ -49,7 +63,7 @@ The desktop setup needs 26 GiB of free disk space during installation, in additi
 
 Keeping models resident increases committed memory. With response enabled the session reached 24.57 GiB of private memory. Windows checks for at least 7.25 GiB of available physical memory at session startup for learned ranking. This is an eligibility check. Later allocations still depend on RAM, page-file headroom and GPU memory. The workspace discloses when it starts with calibrated evidence only. If a learned worker fails, the request stops. Close unused applications and restart AIGIS before retrying.
 
-## Prediction parity
+## Prediction parity in 1.1.1
 
 The release candidate matched the v1.1.0 reference on four distinct learned requests (14 input rows, 140 ranked targets) covering Independent and Joint Prediction, Balanced, and Selective with response. The comparison checked ranks, values, statuses and scientific evidence, excluding the release identifier and the run-specific admission proof. The calibrated panel matched across all six sizes above (279 rows, 2,790 ranks). Full-proteome comparisons matched at 1, 6 and 16 inputs. The remaining full-proteome rows report timings only.
 

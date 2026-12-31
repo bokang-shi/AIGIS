@@ -1,12 +1,18 @@
-# AIGIS 1.1.1 · Benchmark comparison
+# AIGIS 1.2.0 · Benchmark comparison
 
-[Windows inference measurements for 1.1.1](../inference-performance.md) cover speed and output parity. The published development comparisons and older runtime observations below retain their original configurations.
+[Windows inference measurements](../inference-performance.md) cover speed and output parity. The development comparisons and runtime observations below retain their original configurations.
 
-**30 December 2026** · [Manuscript evidence index](manuscript-index.md) · [Matched scores](matched.csv) · [Paired effects](contrasts.csv) · [Coverage and objectives](coverage.csv) · [External comparisons](external.csv)
+**31 December 2026** · [Manuscript evidence index](manuscript-index.md) · [Matched scores](matched.csv) · [Paired effects](contrasts.csv) · [Coverage and objectives](coverage.csv) · [External comparisons](external.csv)
+
+## Additional targets for known compounds
+
+The [ChEMBL 36 follow-up](additional-targets.md) tested recovery of later interactions for known compounds. In 96 compounds with a later active, the 24.7 method used in v1.2.0 scored **0.37642 MAP@10**. Eligible Agreement scored 0.25316 and H with refill scored 0.35421. The paired difference from H was inconclusive. The [aggregate table](additional-targets.csv) includes eight rankings and the measured weak returns across 176 graded compounds.
+
+## Ordinary target prediction
 
 AIGIS can retain a learned ten-target order and use the calibrated molecular model for evidence and Selective ranking. On the same 14,631 positive development queries, the learned order recovered **1,239 more measured actives** in Independent Prediction and **1,373 more** in Joint Prediction than the calibrated order. The cost was **790 and 964 additional measured weak returns**. That trade-off motivates separate Balanced and Selective objectives.
 
-These are retrospective component results. **The combined release has no end-to-end accuracy estimate yet.** The browser checks below establish software operation. The independent evaluation reserve remains closed.
+These results describe the individual components. An end-to-end accuracy estimate for the combined ordinary predictor remains open. The browser checks establish software operation. Independent evaluation reserves remain closed.
 
 ## Which claims apply to the release?
 
@@ -15,7 +21,7 @@ These are retrospective component results. **The combined release has no end-to-
 | Which order should Balanced retain? | Use the learned order when available and eligible. The native model supplies the calibrated evidence and a tested order when the learned component cannot apply. |
 | Can Selective recover some of the weak-return cost? | The earlier native study reduced weak returns at a small cost in actives. Its effect size cannot be applied to a different starting ten. |
 | Does the broader catalogue improve accuracy? | The reviewed-catalogue study tests annual updates and transfer to unfamiliar proteins under its own evaluation protocol. Its population differs from the established benchmark. |
-| Does the released application beat a named competitor? | The external studies assess specific research configurations. A direct comparison for the complete 1.1.0 application is unavailable. |
+| Does the released application beat a named competitor? | The external studies assess specific research configurations. There is no direct comparison for the complete v1.2.0 application. |
 
 ## 1. Which ordering earns a place in the shared architecture?
 

@@ -4,6 +4,8 @@ Use CPython 3.11. The public package checks structures and opens a local workspa
 
 [Preview](#start-without-a-private-model) · [Private installation](#install-against-existing-private-storage) · [Windows](#windows-browser-launch) · [Run](#run-a-prediction) · [Evidence](#read-the-evidence) · [Troubleshooting](#troubleshooting)
 
+[Download AIGIS 1.2.0](https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.0) for the wheel, checksums, user guide and example library. In a fresh Python 3.11 environment, install the downloaded wheel with `python -m pip install "numpy==1.26.4" ./aigis-1.2.0-py3-none-any.whl`. The source installation below is an alternative.
+
 ## Start without a private model
 
 From the repository root, create a virtual environment. On Windows replace the first two lines with `py -3.11 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`.

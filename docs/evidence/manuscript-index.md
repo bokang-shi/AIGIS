@@ -1,16 +1,22 @@
-# AIGIS 1.1.1 · Manuscript evidence index
+# AIGIS 1.2.0 · Manuscript evidence index
 
-[Windows inference measurements for 1.1.1](../inference-performance.md) cover speed and output parity. The published development comparisons and older runtime observations below retain their original configurations.
+[Windows inference measurements](../inference-performance.md) cover speed and output parity. The development comparisons and runtime observations below retain their original configurations.
 
 [Benchmark comparison](benchmark-comparison.md) · [Architecture](../architecture.md) · [Matched development results](matched.csv) · [Paired contrasts](contrasts.csv) · [External studies](external.csv)
 
-This index connects each potential manuscript claim to its experimental unit, comparison and limitation. It covers work through 30 December 2026. All scientific comparisons used development evidence. No reserved independent evaluation contributed to selection, scoring or reporting.
+This index connects each potential manuscript claim to its experimental unit, comparison and limitation. It covers work through 31 December 2026. All scientific comparisons used development evidence. No reserved independent evaluation contributed to selection, scoring or reporting.
 
 ## A defensible central claim
 
 On the historical human-protein development panel, learned admission improved active recovery, especially for compounds with low similarity to the reference collection. It also returned more measured weak interactions. A separate controlled experiment showed that correctly assigning protein information improved competition across all 2,117 eligible proteins, even against a control with equally many features. Joint Prediction added value on a distinct annual cohort of compounds with unfamiliar frameworks.
 
 These three observations come from different experiments. Their effects cannot be summed into an accuracy estimate for the combined release. The main figures should identify the fitted system and development population in every panel.
+
+## Additional targets for previously measured compounds
+
+The [ChEMBL 36 follow-up](additional-targets.md) asks whether a recognised compound has further recorded actives outside its earlier target history. Excluding known pairs before selection improved Agreement. The integrated method then gained 0.12326 MAP@10 over eligible Agreement, with a paired 95% interval from +0.05155 to +0.19949. Report the additional six weak returns alongside the extra eight active returns. The interval against H with refill includes zero.
+
+Use the [aggregate table](additional-targets.csv) for this separate development study. Keep its 96 positive compounds distinct from the historical retrieval panel. [Software parity](../inference-performance.md#additional-targets-in-120) verifies installation behaviour.
 
 ## Main figures and tables
 

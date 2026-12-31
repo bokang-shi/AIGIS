@@ -2,6 +2,8 @@
 
 Use this task for compounds with historical assay records. For a new molecule, start with **Target prediction**. Both tasks run in the same local browser session.
 
+[Illustrated guide, page 4](AIGIS_User_Guide.pdf#page=4) · [ChEMBL 36 results](evidence/additional-targets.md) · [Local timings](inference-performance.md#additional-targets-in-120)
+
 ## Try a known compound
 
 1. Open **AIGIS**, connect with the private session token and select **Additional targets**.

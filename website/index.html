@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Human protein target prediction · AIGIS</title>
-  <meta name="description" content="Predict human protein targets from a single small molecule or a library. Compare saved Independent and Joint rankings or set up a fitted installation.">
+  <meta name="description" content="Predict human protein targets for new molecules or find additional targets for known compounds. Explore saved rankings and the ChEMBL 36 study.">
   <meta property="og:title" content="AIGIS · Human protein target prediction">
-  <meta property="og:description" content="Predict human protein targets from a single small molecule or a library. Compare saved Independent and Joint rankings or set up a fitted installation.">
+  <meta property="og:description" content="Predict human protein targets for new molecules or find additional targets for known compounds. Explore saved rankings and the ChEMBL 36 study.">
   <meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png">
   <meta name="theme-color" content="#123f32">
   <link rel="canonical" href="https://bokang-shi.github.io/AIGIS/">
@@ -34,12 +34,12 @@
       <div class="intro">
         <p class="kicker">Molecular pharmacology</p>
         <h1>Predict human<br>protein targets</h1>
-        <p class="lede">AIGIS ranks ten potential targets for each small molecule using its structure, related ligands and protein biology.</p>
+        <p class="lede">Rank human proteins for new molecules or find additional targets for compounds with known activity.</p>
         <div class="cta">
           <a class="primary" href="examples.html">Explore saved results <span aria-hidden="true">→</span></a>
           <a class="secondary" href="software.html#local">Run AIGIS locally</a>
         </div>
-        <p class="small">To predict from your own SMILES, you need a fitted installation.</p>
+        <p class="small">For known compounds, see <a href="documentation.html#additional">how to use Additional targets</a>.</p>
       </div>
       <figure class="preview">
         <figcaption><strong>Archived example</strong><a href="examples.html">All ten targets →</a></figcaption>
@@ -51,6 +51,20 @@
         <div id="sample" aria-live="polite">
           <p>Compare this molecule alone and in a library of six.</p>
         </div>
+      </figure>
+    </section>
+    <section class="known-study" aria-labelledby="known-title">
+      <div>
+        <p class="kicker">Additional targets &nbsp; / &nbsp; ChEMBL 36</p>
+        <h2 id="known-title">What else might a known compound bind?</h2>
+        <p>AIGIS uses earlier assay results as evidence and excludes recorded targets before choosing ten. In a retrospective study, the first prediction matched a later active target for 31 of 96 compounds, compared with 16 for eligible Agreement.</p>
+        <a href="research.html#additional">See the comparison and its limits →</a>
+      </div>
+      <figure class="first-hits">
+        <figcaption>Compounds with an active target at rank one</figcaption>
+        <div class="hit-line"><span>Additional targets</span><b>31 / 96</b></div>
+        <div class="hit-line"><span>H with refill</span><b>27 / 96</b></div>
+        <div class="hit-line"><span>Eligible Agreement</span><b>16 / 96</b></div>
       </figure>
     </section>
     <section class="routes">

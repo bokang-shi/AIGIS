@@ -43,6 +43,7 @@
           <a href="#joint">Joint Prediction</a>
           <a href="#architecture">Six stages</a>
           <a href="#ranking">How targets enter the list</a>
+          <a href="#additional">Additional targets</a>
           <a href="#models">Technical guides</a>
         </nav>
       </aside>
@@ -78,6 +79,12 @@
           <p><strong>Established targets.</strong> AIGIS scores 112 candidate proteins for each eligible molecule. Where available, a learned ranking supplies the Balanced top ten. AIGIS matches these proteins by UniProt accession and keeps their molecular support scores separate from their positions.</p>
           <p>Selective keeps the first three positions. It considers the Balanced ten and 38 alternatives, using measured active and weak interactions of related ligands to refine the remaining seven places.</p>
           <p><strong>Full human proteome.</strong> The wider catalogue includes proteins with few measurements. AIGIS uses separate fitted weights and adjusts how much evidence it transfers from related proteins according to the direct support available. Joint Prediction in this catalogue supports Balanced only.</p>
+        </section>
+        <section id="additional">
+          <h2>Additional targets</h2>
+          <p>For a known compound, AIGIS matches the parent structure to its historical identity group. It keeps past measurements as evidence and excludes previously recorded targets before selecting the additional ten. A related form can rule out a protein without qualifying the submitted parent for prediction.</p>
+          <p>The <strong>Overall</strong> view shows how the Established model ranks proteins when it admits the known compound, including proteins already measured. <strong>History</strong> explains the exclusions. <strong>Additional</strong> shows the remaining eligible predictions.</p>
+          <p>In a comparable, partly measured library, measured compounds can inform the Established ranking for unmeasured compounds. Reviewed results stay independent. <a href="documentation.html#additional">Use the workspace</a> or <a href="research.html#additional">read the temporal comparison</a>.</p>
         </section>
         <section id="models">
           <h2>Technical guides</h2>

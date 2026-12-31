@@ -39,16 +39,23 @@
       <aside>
         <nav class="toc" aria-label="On this page">
           <span>On this page</span>
-          <a href="#setup">Set up Python</a>
+          <a href="#download">Download</a>
+          <a href="#setup">Install from source</a>
           <a href="#preview">Preview structures</a>
           <a href="#local">Run a prediction</a>
           <a href="#cli">Use the command line</a>
         </nav>
       </aside>
       <article>
+        <section id="download">
+          <h2>Download AIGIS 1.2.0</h2>
+          <p><a href="https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.0">Get the Python wheel, user guide, examples and checksums ↗</a>. If your lab has already installed AIGIS, <a href="documentation.html#start">open the workspace</a>.</p>
+          <p>To use the wheel, activate a Python 3.11 environment and run this command in the download folder. Then go to <a href="#preview">Preview structures</a>.</p>
+          <pre><code>python -m pip install "numpy==1.26.4" ./aigis-1.2.0-py3-none-any.whl</code></pre>
+        </section>
         <section id="setup">
-          <h2>Set up Python</h2>
-          <p>If your lab supplied a configured Windows installation, <a href="documentation.html#start">open the workspace</a>. To install from source, start with Git and Python 3.11.</p>
+          <h2>Install from source</h2>
+          <p>For a source installation, start with Git and Python 3.11.</p>
           <pre><code>git clone --branch v1.2.0 https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv</code></pre>
@@ -75,7 +82,7 @@ aigis check</code></pre>
           <pre><code>aigis serve --open</code></pre>
           <p>Keep the terminal open and enter the session token in the browser. Paste a SMILES string or load a library, choose your scientific settings and select <strong>Predict</strong>.</p>
           <p>For a known compound, open <a href="documentation.html#additional">Additional targets</a> in the same workspace. This task requires the private history bank.</p>
-          <p>On the test laptop, the first learned prediction took about two minutes. A six-compound Joint library then took 94 seconds. Keep the workspace open to reuse loaded models. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/inference-performance.md">Timings and memory limits ↗</a></p>
+          <p>On a test laptop, one Additional targets request took 42.6 seconds for four rows, including a repeat and one invalid input. A separate measured-panel request with one receiving compound took 27.9 seconds. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/inference-performance.md">Timings and memory limits ↗</a></p>
           <p><a href="documentation.html">Follow the workspace guide →</a></p>
         </section>
         <section id="cli">

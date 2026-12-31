@@ -33,7 +33,7 @@
     <header class="page-top">
       <p class="kicker">Prediction workspace</p>
       <h1>Prediction guide</h1>
-      <p class="lede">Use a fitted installation to rank targets for your compounds. To practise without installing AIGIS, <a href="examples.html">explore saved results</a>.</p>
+      <p class="lede">Use a fitted installation to rank targets for your compounds. Choose <a href="#inputs">Target prediction</a> for new structures or <a href="#additional">Additional targets</a> for compounds with prior measurements.</p>
     </header>
     <div class="reading">
       <aside>
@@ -45,7 +45,7 @@
           <a href="#workflow">Read the ranking</a>
           <a href="#additional">Additional targets</a>
           <a href="#export">Save results</a>
-          <a class="download" href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_User_Guide.pdf">User guide (PDF) ↗</a>
+          <a class="download" href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.0/AIGIS_1.2.0_User_Guide.pdf">User guide (PDF) ↗</a>
         </nav>
       </aside>
       <article>
@@ -90,15 +90,16 @@
         </section>
         <section id="additional">
           <h2>Additional targets</h2>
-          <p>For compounds with prior measurements, select <strong>Additional targets</strong> in the local workspace. This tab appears on installations with the history bank. Try <strong>CHEMBL809</strong> or supply up to 16 parent SMILES or ChEMBL IDs, one per line. Choose <strong>Find additional targets</strong>.</p>
+          <p>For compounds with prior measurements, select <strong>Additional targets</strong> in the local workspace. This tab appears on installations with the history bank. Select <strong>Try sertraline</strong> to load <code>CHEMBL809</code>, or supply up to 16 parent SMILES or ChEMBL IDs, one per line. Choose <strong>Find additional targets</strong>.</p>
           <p><strong>History</strong> lists recorded evidence. <strong>Overall</strong> can include known targets. <strong>Additional</strong> excludes recorded assignments before ranking eligible proteins. A related form can exclude a target without qualifying the submitted parent for a ranking.</p>
+          <p>Choose <strong>Established and Reviewed</strong> for both catalogues or <strong>Established only</strong> for the smaller panel. In the sertraline example the software excluded 154 Established and 165 Reviewed targets before returning ten eligible proteins per list. <a href="research.html#additional">See how the method was evaluated.</a></p>
           <p>For a partly measured library, see <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/additional-targets.md">Joint Prediction with measurements ↗</a>. Use <strong>Save results · JSON</strong> to keep the complete request results.</p>
         </section>
         <section id="export">
           <h2>Save results</h2>
           <p>Use <strong>Ranked targets</strong> for a spreadsheet, <strong>All evidence</strong> for the full JSON record and <strong>Query status</strong> for the outcome of each input. Select <strong>Save</strong> for each file you need.</p>
           <p>Download links cover the entire request and expire 30 minutes after completion. Save before changing settings, editing inputs or locking the session.</p>
-          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/AIGIS_User_Guide.pdf">User guide (PDF) ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">Installation notes ↗</a></p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.0/AIGIS_1.2.0_User_Guide.pdf">User guide (PDF) ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">Installation notes ↗</a></p>
         </section>
       </article>
     </div>

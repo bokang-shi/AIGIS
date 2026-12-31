@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Model evaluation · AIGIS</title>
-  <meta name="description" content="How do related compounds and measured responses affect the targets that AIGIS retrieves?">
+  <meta name="description" content="Compare additional-target discovery for known compounds, Independent and Joint Prediction, and selectivity.">
   <meta property="og:title" content="AIGIS · Model evaluation">
-  <meta property="og:description" content="How do related compounds and measured responses affect the targets that AIGIS retrieves?">
+  <meta property="og:description" content="Compare additional-target discovery for known compounds, Independent and Joint Prediction, and selectivity.">
   <meta property="og:image" content="https://bokang-shi.github.io/AIGIS/assets/social-preview.png">
   <meta name="theme-color" content="#123f32">
   <link rel="canonical" href="https://bokang-shi.github.io/AIGIS/research.html">
@@ -33,13 +33,14 @@
     <header class="page-top">
       <p class="kicker">Development evidence</p>
       <h1>Model evaluation</h1>
-      <p class="lede">How much did library evidence change retrieval, and what did a more selective ranking cost in active targets?</p>
+      <p class="lede">Two studies ask different questions. Can AIGIS find further targets for a known compound? How much does a related library help retrieve active targets?</p>
     </header>
     <div class="reading">
       <aside>
         <nav class="toc" aria-label="On this page">
           <span>On this page</span>
-          <a href="#study">Study design</a>
+          <a href="#additional">Additional targets</a>
+          <a href="#study">Library study design</a>
           <a href="#results">Target retrieval</a>
           <a href="#response">Selectivity</a>
           <a href="#evidence">Evidence and limitations</a>
@@ -47,9 +48,29 @@
         </nav>
       </aside>
       <article>
+        <section id="additional">
+          <h2>Additional targets for known compounds</h2>
+          <p>Starting with activity records through 2023, researchers used ChEMBL 36 to look for later measurements first reported online in 2024. Of 215 known compounds, 176 had follow-up measurements and 96 had at least one later active target. The available data cover part of 2024.</p>
+          <p><strong>Removing known pairs before selection mattered.</strong> Filtering Agreement’s completed top ten recovered 39 later active pairs. Excluding known targets before choosing ten recovered 51. The method integrated in AIGIS 1.2.0 recovered 59.</p>
+          <div class="scroll" role="region" aria-label="Additional target results for Established proteins" tabindex="0">
+            <table class="discovery-results">
+              <caption>Established catalogue · 2,117 human proteins</caption>
+              <thead><tr><th scope="col">Ranking</th><th scope="col">MAP@10</th><th scope="col">Hit@1</th><th scope="col">Recall@10</th><th scope="col">Active</th><th scope="col">Weak</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Eligible Agreement</th><td>0.25316</td><td>16.7%</td><td>46.2%</td><td>51</td><td>39</td></tr>
+                <tr><th scope="row">H with refill</th><td>0.35421</td><td>28.1%</td><td>52.4%</td><td>55</td><td>47</td></tr>
+                <tr><th scope="row">Additional targets</th><td>0.37642</td><td>32.3%</td><td>52.4%</td><td>59</td><td>45</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Ranking metrics average over 96 compounds with a later active. Active and weak counts cover all 176 graded compounds at a 1 µM threshold. Unknown outcomes are excluded from both counts.</p>
+          <p>The method ranked a later active first for <strong>31 of 96 compounds</strong>. Eligible Agreement did so for 16 and the H specialist with refill for 27. Against Agreement, MAP@10 rose by 0.12326 (paired 95% interval +0.05155 to +0.19949), with eight more active and six more weak returns. The smaller gain over H was uncertain (+0.02221, interval -0.01754 to +0.06254).</p>
+          <p>This retrospective study tested the discovery method with earlier history. The installed workspace uses a later snapshot. A target absent from the records still requires experimental confirmation.</p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/additional-targets.md">All eight methods and scores ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.0/AIGIS_1.2.0_Brief.pdf">One-page report (PDF) ↗</a> · <a href="documentation.html#additional">Try it locally →</a></p>
+        </section>
         <section id="study">
-          <h2>Study design</h2>
-          <p>The development comparison covered 18,323 compounds and 2,117 established targets. Researchers split groups of related compounds into four folds and held out one fold at a time. For Joint Prediction, each held-out fold formed one library of 4,580 to 4,582 compounds.</p>
+          <h2>Library study design</h2>
+          <p>A separate development comparison covered 18,323 compounds and 2,117 established targets. Researchers split groups of related compounds into four folds and held out one fold at a time. For Joint Prediction, each held-out fold formed one library of 4,580 to 4,582 compounds.</p>
           <p>The 14,631 compounds with measured active targets contribute to the retrieval metrics below. Mean average precision at ten (MAP@10) rewards early recovery of active targets. Hit@1 measures how often the first target is active. Recall@10 measures the fraction of known actives in the first ten.</p>
         </section>
         <section id="results">
@@ -74,7 +95,7 @@
         </section>
         <section id="evidence">
           <h2>Evidence and limitations</h2>
-          <p>These are development results for individual components. The research libraries exceeded the workspace limit of 512 rows and the learned ranking limit of 160. Calibration used development data. The combined workflow in 1.1.1, including Selective after learned ranking, still needs a matched evaluation.</p>
+          <p>The two studies use different populations and cannot be combined into one score. The research libraries exceeded the workspace limit of 512 rows and the learned ranking limit of 160. The complete ordinary workflow, including Selective after learned ranking, still needs a matched evaluation. The reserved independent evaluations remain closed.</p>
           <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/benchmark-comparison.md">Benchmark comparison ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/manuscript-index.md">Manuscript evidence index ↗</a></p>
         </section>
         <section id="attribution">
@@ -82,7 +103,7 @@
           <ul>
             <li>Peón et al. (2019). <a href="https://doi.org/10.1111/cbdd.13516">MolTarPred</a>.</li>
             <li>He, Caba &amp; Ballester (2025). <a href="https://doi.org/10.1039/D5DD00199D">A precise comparison of molecular target prediction methods</a>.</li>
-            <li><a href="https://doi.org/10.6019/chembl.database.34">ChEMBL 34</a>, <a href="https://doi.org/10.1093/nar/gkae1075">BindingDB</a> and <a href="https://www.uniprot.org/">UniProt</a> provide chemical, assay and protein reference data.</li>
+            <li><a href="https://doi.org/10.6019/chembl.database.34">ChEMBL 34</a>, <a href="https://www.ebi.ac.uk/about/news/updates-from-data-resources/chembl-36/">ChEMBL 36</a>, <a href="https://doi.org/10.1093/nar/gkae1075">BindingDB</a> and <a href="https://www.uniprot.org/">UniProt</a> provide chemical, assay and protein reference data.</li>
             <li><a href="https://www.rdkit.org/">RDKit</a> supports structure processing and molecular drawings.</li>
           </ul>
         </section>

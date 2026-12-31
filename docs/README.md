@@ -16,6 +16,8 @@
 
 ## Evaluate the evidence
 
+The [Additional targets study](evidence/additional-targets.md) measures recovery of later interactions for known compounds. See the [one-page report](evidence/AIGIS_1.2.0_Brief.pdf) and [aggregate results](evidence/additional-targets.csv).
+
 The [benchmark comparison](evidence/benchmark-comparison.md) groups like-for-like runs and separates historical scores from installed software checks. The [manuscript index](evidence/manuscript-index.md) links each claim to its source and scope. [Model and data access](../LICENSING.md) explains which resources are supplied separately.
 
 ## Research history
