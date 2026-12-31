@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "1.1.1"
+version = "1.2.0"
 description = "Human protein target prediction for small molecules and compound libraries"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -80,6 +80,8 @@ include = ["aigis", "aigis.*", "research.phase19.response", "research.phase19.in
 "aigis.fusion" = ["bundles.json"]
 aigis = ["configs/*.json"]
 "aigis.gui" = ["templates/*.html", "static/*.css", "static/*.js", "static/brand/*.svg", "demo/*.json", "demo/*.svg"]
+"aigis.release.discovery" = ["sources.json"]
+"aigis.release.discovery.engine.workspace" = ["dice.cpp"]
 "aigis.release" = ["*.json", "*.cpp", "stage/*.html", "stage/*.js", "stage/*.css"]
 "research.phase19.response" = ["weights.json"]
 "research.phase20" = ["closest20.cpp"]

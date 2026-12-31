@@ -8,13 +8,15 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/design-tokens.css">
   <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/discovery.css">
   <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/discovery.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="wrap mast">
       <img src="/assets/mark.svg" alt="" width="35" height="41">
-      <strong>AIGIS</strong><span class="title">Target prediction</span>
+      <strong>AIGIS</strong><span class="title">Prediction workspace</span>
       <div class="grow"></div>
       <span class="meta" id="build"></span>
       <button id="lock" class="plain" type="button" hidden>Lock session</button>
@@ -38,7 +40,75 @@
       </details>
     </section>
     <div id="workspace" hidden>
-      <div class="workspace">
+      <nav id="tasks" class="modes" aria-label="Prediction task" hidden>
+        <button type="button" id="switch-usual" aria-pressed="true">Target prediction</button>
+        <button type="button" id="switch-known" aria-pressed="false">Additional targets</button>
+      </nav>
+      <div id="known-grid" class="workspace" hidden>
+        <aside>
+          <form id="discovery">
+            <fieldset id="d-controls">
+              <legend>Known compounds</legend>
+              <p class="hint">One parent per line · up to 16 rows</p>
+              <div class="field-title"><label for="d-text">Parent SMILES or ChEMBL ID</label></div>
+              <textarea id="d-text" rows="5" autocomplete="off" spellcheck="false" placeholder="CHEMBL809" required></textarea>
+              <p class="hint">One compound per line. An optional label goes before a tab.</p>
+              <div class="tools">
+                <button class="plain" type="button" id="d-example">Try sertraline</button>
+                <button class="plain" type="button" id="d-file-open">Open file</button>
+                <input type="file" id="d-file" accept=".smi,.txt,.tsv" hidden>
+                <button class="plain" type="button" id="d-clear">Clear</button>
+              </div>
+              <div class="settings">
+                <div>
+                  <label for="d-coverage">Additional target coverage</label>
+                  <select id="d-coverage">
+                    <option value="both">Established and Reviewed</option>
+                    <option value="established">Established only</option>
+                  </select>
+                </div>
+              </div>
+              <details class="d-panel" id="d-panel">
+                <summary>Joint Prediction with measurements</summary>
+                <p class="hint">Optional for a shared assay panel. Use one result per line with a label from the list above, a UniProt accession and active or weak, separated by tabs.</p>
+                <label for="d-endpoint">Shared binding endpoint</label>
+                <select id="d-endpoint"><option>Ki</option><option>Kd</option><option>IC50</option></select>
+                <label for="d-signs">New measurements</label>
+                <textarea id="d-signs" placeholder="Label    UniProt    active or weak" rows="3" autocomplete="off" spellcheck="false"></textarea>
+                <label class="d-check"><input type="checkbox" id="d-confirm"><span>Comparable assays. Active at or below 1 µM. Weak above 1 µM. Uncertain results omitted.</span></label>
+                <p class="hint">Only compounds without new measurements receive predictions. Every member needs an Established active for the same parent structure. Leave blank for Independent Prediction.</p>
+              </details>
+              <div class="actions"><button type="submit" id="d-submit">Find additional targets</button></div>
+            </fieldset>
+            <div class="d-explain">
+              <h3>Evidence snapshot</h3>
+              <p>Records through 2025 · Models fitted through 2023</p>
+              <p>Save the JSON to keep a copy. Downloads expire after 30 minutes or when you stop AIGIS.</p>
+            </div>
+          </form>
+        </aside>
+        <section class="output" id="d-output" aria-label="Additional target results">
+          <div id="d-status" aria-live="polite" role="status"></div>
+          <div id="d-welcome">
+            <img src="/assets/mark.svg" width="55" height="65" alt="">
+            <h1>Explore a known compound</h1>
+            <p>Compare a structure with its historical records. Related forms share exclusions. Additional predictions require a matching parent profile.</p>
+            <ol>
+              <li><b>Overall ranking</b>Ten Established targets, including known records</li>
+              <li><b>Historical evidence</b>Matching and related forms, with assay sources</li>
+              <li><b>Additional targets</b>Up to ten hypotheses per eligible catalogue</li>
+            </ol>
+          </div>
+          <div id="d-view" hidden>
+            <div class="topline">
+              <div class="inline"><label for="d-choice">Compound</label><select id="d-choice"></select></div>
+              <button id="d-export" type="button" class="secondary">Save results · JSON</button>
+            </div>
+            <div id="d-result"></div>
+          </div>
+        </section>
+      </div>
+      <div id="ordinary-grid" class="workspace">
         <aside>
           <form id="request">
             <fieldset id="controls">

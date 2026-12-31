@@ -33,6 +33,8 @@ GUI = HERE.parent / "gui/static"
 ASSETS = {
     "/": (STAGE / "index.html", "text/html; charset=utf-8"),
     "/assets/app.js": (STAGE / "app.js", "text/javascript; charset=utf-8"),
+    "/assets/discovery.js": (STAGE / "discovery.js", "text/javascript; charset=utf-8"),
+    "/assets/discovery.css": (STAGE / "discovery.css", "text/css; charset=utf-8"),
     "/assets/app.css": (STAGE / "app.css", "text/css; charset=utf-8"),
     "/assets/examples.json": (HERE / "examples.json", "application/json"),
     "/assets/design-tokens.css": (GUI / "design-tokens.css", "text/css; charset=utf-8"),
@@ -64,6 +66,8 @@ class _Job:
     files: dict[str, bytes] | None = None
     symbols: dict[str, str] | None = None
     detail: str | None = None
+    additional: bool = False
+    started: float = 0.0
 
 
 # Optional display metadata. This registry was aligned to all 20,429 accessions
@@ -111,8 +115,9 @@ def _cpu(installation, *, local_reviewed=False):
 class Jobs:
     """One native process at a time. Keep a bounded set of verified downloads in memory."""
     def __init__(self, installation: Installation, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False):
+                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False, discovery=None):
         self.installation = installation
+        self.discovery = discovery
         self.provider = provider
         self.local_h = bool(getattr(provider, "local", False))
         from .admission import Admission
@@ -154,19 +159,67 @@ class Jobs:
         if runner is None:
             raise ValueError("Unavailable route.")
         runner.accepts(request)
+        pool = self.remote if scheduled and not self.local_h else self.pool
+        return self._enqueue(pool, self._run, payload, request, scheduled)
+
+    def submit_discovery(self, payload):
+        from .discovery import validate
+
+        if self.discovery is None:
+            raise ValueError("No additional targets bank.")
+        validate(payload)
+        return self._enqueue(self.pool, self._run_discovery, payload, additional=True)
+
+    def _enqueue(self, pool, worker, *args, additional=False):
         self.expire()
         with self.lock:
-            active = sum(job.ended is None for job in self.jobs.values())
-            # Keep downloads for their advertised lifetime. Refuse a new request
-            # at the high-water mark rather than evicting someone's earlier results.
+            active = [job for job in self.jobs.values() if job.ended is None]
+            # Retain earlier downloads for the full advertised lifetime.
             retained = sum(len(data) for job in self.jobs.values() for data in (job.files or {}).values())
-            if active >= MAX_ACTIVE or len(self.jobs) >= MAX_JOBS or retained >= MAX_RETAINED_BYTES:
+            if (len(active) >= MAX_ACTIVE or len(self.jobs) >= MAX_JOBS or retained >= MAX_RETAINED_BYTES
+                    or (additional and any(job.additional for job in active))):
                 return None
             key = secrets.token_hex(16)
-            job = self.jobs[key] = _Job()
-            pool = self.remote if scheduled and not self.local_h else self.pool
-            pool.submit(self._run, job, payload, request, scheduled)
+            job = self.jobs[key] = _Job(additional=additional, started=time.monotonic())
+            pool.submit(worker, job, *args)
             return key
+
+    def _run_discovery(self, job, payload):
+        from .discovery import PanelError
+
+        def progress(message):
+            with self.lock:
+                job.detail = message
+
+        with self.lock:
+            job.state, job.detail = "running", "Preparing the history bank"
+        files = None
+        try:
+            # Ordinary desktop jobs use this same serial executor. Release
+            # cached workers while the history engine needs the memory.
+            for worker in (self.reviewed, self.session, self.runtime):
+                if worker is not None:
+                    worker.unload()
+            raw = self.discovery.predict(self.installation, payload, progress, MAX_RETAINED_BYTES)
+            files = {"result.json": raw}
+            state, detail = "done", "Ready to save"
+        except PanelError as exc:
+            state, detail = "failed", str(exc)
+        except Exception:
+            state, detail = "failed", "Additional targets could not finish. Check the local installation."
+        with self.lock:
+            job.files, job.state, job.detail, job.ended = files, state, detail, time.monotonic()
+
+    def get_discovery(self, key, result=False):
+        self.expire()
+        with self.lock:
+            item = self.jobs.get(key)
+            if not item or not item.additional:
+                return None
+            if result:
+                return (item.files or {}).get("result.json")
+            return dict(state=item.state, progress=item.detail or "Queued",
+                        elapsed=round((item.ended or time.monotonic()) - item.started, 1))
 
     def _run(self, job, payload, request, scheduled):
         with self.lock:
@@ -242,7 +295,7 @@ class Jobs:
         self.expire()
         with self.lock:
             item = self.jobs.get(key)
-            if item is None:
+            if item is None or item.additional:
                 return None
             if name:
                 return (item.files or {}).get(name)
@@ -304,7 +357,7 @@ def _reply(start, code, body, media="application/json", download=None):
 
 class Staging:
     def __init__(self, token: str, deployment: Installation | None, *, warm=False, accelerated=False,
-                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False):
+                 reuse_repeats=False, target_index=False, provider=None, local_reviewed=False, discovery=None):
         if not re.fullmatch("[A-Za-z0-9_-]{32,160}", token):
             raise ValueError("Use a random URL-safe token of at least 32 characters.")
         self._auth = "Bearer " + token
@@ -328,7 +381,8 @@ class Staging:
         self.accelerated = accelerated
         self.warm = warm
         self.jobs = Jobs(deployment, provider=provider, warm=warm, accelerated=accelerated,
-                         reuse_repeats=reuse_repeats, target_index=target_index, local_reviewed=local_reviewed) if deployment else None
+                         reuse_repeats=reuse_repeats, target_index=target_index, local_reviewed=local_reviewed,
+                         discovery=discovery) if deployment else None
 
     def status(self):
         d = self.deployment
@@ -346,6 +400,7 @@ class Staging:
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
                     **({"admission_ready": self.jobs.admission.ready} if self.jobs and self.jobs.admission else {}),
                     **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
+                    **({"additional_targets": True} if self.jobs and self.jobs.discovery else {}),
                     prepared_only=d is None, available=axes, warm=self.warm,
                     accelerated=self.accelerated or bool(self.jobs and self.jobs.runtime is not None),
                     **({"target_index": True} if self.target_index else {}),
@@ -372,6 +427,25 @@ class Staging:
             return _reply(start, 401, dict(error="Enter the private session token."))
         if path == "/api/status" and method == "GET":
             return _reply(start, 200, self.status())
+        if path == "/api/discovery" and method == "POST":
+            if not self.jobs or self.jobs.discovery is None:
+                return _reply(start, 409, dict(error="Additional targets are unavailable here."))
+            try:
+                payload = _payload(env)
+            except (ValueError, TypeError, RecursionError, OverflowError):
+                return _reply(start, 400, dict(error="Send a valid JSON request."))
+            try:
+                key = self.jobs.submit_discovery(payload)
+            except ValueError as exc:
+                return _reply(start, 400, dict(error=str(exc)))
+            if key is None:
+                return _reply(start, 429, dict(error="The workspace is busy. Please try again later."))
+            return _reply(start, 202, dict(job=key))
+        match = re.fullmatch(r"/api/discovery/([0-9a-f]{32})(/result)?", path)
+        if self.jobs and match and method == "GET":
+            result = self.jobs.get_discovery(match[1], bool(match[2]))
+            if result is not None:
+                return _reply(start, 200, result)
         if method == "POST" and path in ("/api/structure", "/api/prepare", "/api/jobs", "/api/provider"):
             try:
                 payload = _payload(env)
@@ -430,8 +504,8 @@ class _PrivateServer(WSGIServer):
 
 @contextmanager
 def local_server(port, token, installation, *, warm=False, accelerated=False, reuse_repeats=False,
-                 target_index=False, provider=None, local_reviewed=False):
-    app = Staging(token, installation, provider=provider, warm=warm, accelerated=accelerated,
+                 target_index=False, provider=None, local_reviewed=False, discovery=None):
+    app = Staging(token, installation, provider=provider, discovery=discovery, warm=warm, accelerated=accelerated,
                   local_reviewed=local_reviewed,
                   reuse_repeats=reuse_repeats, target_index=target_index)
     try:
@@ -454,6 +528,8 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
     if type(target_index) is not bool or (target_index and not accelerated):
         raise ValueError("A target index requires --accelerated.")
     from .prediction import configuration, onboard
+    from .discovery import configured
+    discovery = configured(path)
     runtime = None
     if path:
         path, embedded, runtime = configuration(path)
@@ -502,6 +578,7 @@ def serve(path: Path | None, port: int, *, warm=False, accelerated=False, reuse_
         token = secrets.token_urlsafe(32)
         print(f"Private session token {token}", file=sys.stderr)
     with local_server(port, token, deployment, provider=provider, warm=warm, accelerated=accelerated,
+                      discovery=discovery,
                       reuse_repeats=reuse_repeats, target_index=target_index, local_reviewed=local_reviewed) as http:
         print(f"Private AIGIS staging on http://127.0.0.1:{port}/", file=sys.stderr, flush=True)
         if open_browser:

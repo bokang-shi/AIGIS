@@ -8,6 +8,10 @@ Open **Start → AIGIS** on the configured Windows computer. From an activated e
 
 Open the address printed in the terminal and copy the value after **Private session token** into the browser. Leave the terminal open. The credential stays in that tab's memory. Use **Lock session** to clear the view. Stop the server with Ctrl+C when finished.
 
+## Choose a task
+
+Use **Target prediction** for new structures. With a private history bank, select **[Additional targets](additional-targets.md)** to inspect recognised compounds and rank eligible new interactions. Both tasks share the same sign-in. Switching tabs keeps the current results in view when you return.
+
 ## Make a prediction
 
 1. Choose **Try one** or **Try library**, paste parent SMILES or open the [six-row library](../examples/research/AIGIS_Example_Library.tsv). Paste one structure per line, optionally preceded by a unique ID and a tab. Files can use plain text, SMILES followed by an optional identifier in .smi or query_id and smiles columns in .tsv.
@@ -39,6 +43,8 @@ Use the exact loopback origin, the `Authorization: Bearer …` header for every 
 A request contains exactly `mode`, `coverage`, `objective`, `response` and `queries`. The maximum is 512 rows, 1,024 characters per SMILES and 1 MiB for the encoded request. Each row has `query_id` and `smiles`. The operator chooses all executables, model paths, thread limits and checkpoints. Installation identifiers in the status and provenance records allow operators to trace a run. The request schema accepts no file paths, executables, checkpoints or model choices.
 
 A job progresses from `queued` to `running` and then `complete` or `failed`. Only a complete job exposes downloads. A validation error returns 400, missing authorisation 401, an invalid origin 403, absent or expired resources 404, an unavailable catalogue 409 and a full queue 429. The server withholds worker details from the client. Reproduce failures using the private CLI and an unused output directory.
+
+When `GET /api/status` reports `additional_targets: true`, the [additional-target endpoints](additional-targets.md#local-api) are available with the same token. One history request can be outstanding at a time. The worker unloads resident ordinary models to make room. Allow for another cold start when you return to ordinary prediction.
 
 ### Small authenticated client
 
