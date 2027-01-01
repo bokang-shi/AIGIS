@@ -19,12 +19,13 @@ from .validation import validate
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-MANIFEST = "488b704d4b3ca99cc128acb971a674526c084bd28fa4466b9569ad3f31b39ca6"
+MANIFEST = "c979bf057bd9c79a602b4accedf87ec0eb5e91be378482e9cd87e443dd7b7a28"
 STAGES = frozenset({
     "Resolving historical identities",
     "Running the installed Agreement scorer",
     "Ranking eligible Established targets",
-    "Ranking eligible Reviewed targets",
+    "Checking exclusions and the Established comparison",
+    "Ranking full human proteome targets",
     "Checking target exclusions and evidence",
 })
 

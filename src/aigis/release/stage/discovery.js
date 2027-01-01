@@ -1,4 +1,17 @@
 "use strict";
+// Explicit coverage for new clients. Older API clients can still request both.
+function configureDiscovery(status) {
+  const control = el("d-coverage");
+  const supported = status.discovery_coverage || status.available;
+  for (const option of control.options) option.disabled = !supported.includes(option.value);
+  const first = [...control.options].find(option => !option.disabled);
+  el("tasks").hidden = !first;
+  if (first) {
+    control.value = first.value;
+    control.dispatchEvent(new Event("change"));
+  }
+}
+
 (() => {
   // Shared session, same ordinary dispatcher and release-native structure preview.
   const get = id => document.getElementById(id);
@@ -70,39 +83,84 @@
   }
   function resetText(value) {
     clearResult();
-    get("d-text").value=value;
+    get("d-text").value=value.replace(/(?:\r?\n)+$/, "");
+    get("d-text").setSelectionRange(0,0);
+    get("d-text").scrollTop=0;
     get("d-signs").value="";get("d-confirm").checked=false;
     get("d-panel").open=false;get("d-submit").textContent="Find additional targets";
     get("d-text").focus();
   }
-  get("d-coverage").addEventListener("change",clearResult);
+  const established = () => get("d-coverage").value === "established";
+  const hasResults = () => get("d-signs").value.trim().length > 0;
+  function submitLabel() {
+    get("d-submit").textContent = established() && hasResults()
+      ? "Predict with measurements" : "Find additional targets";
+  }
+  get("d-coverage").addEventListener("change", () => {
+    clearResult();
+    const enabled = established();
+    get("d-panel").hidden = !enabled;
+    get("d-panel").open = enabled && hasResults();
+    for (const id of ["d-signs","d-confirm","d-endpoint"]) get(id).disabled = !enabled;
+    get("d-confirm").checked = false;
+    get("d-coverage-note").textContent = enabled
+      ? "Recorded targets are excluded before ranking."
+      : "Recorded targets are excluded. Experiment-guided prediction requires Established targets.";
+    submitLabel();
+  });
   function panelChange() {
     clearResult();
     get("d-confirm").checked=false;
-    get("d-submit").textContent=get("d-signs").value.trim()?"Predict with measurements":"Find additional targets";
+    submitLabel();
   }
   get("d-endpoint").addEventListener("change",panelChange);
   get("d-signs").addEventListener("input",panelChange);
   get("d-confirm").addEventListener("change",clearResult);
   get("d-text").addEventListener("input",()=>{
-    const reset=!!get("d-signs").value.trim();
+    const reset=hasResults();
     get("d-signs").value="";
     panelChange();
-    if(reset)status("Compound list changed. Enter panel results again for these structures.");
+    if(reset)status("Compound list changed. Enter experimental results again for these structures.");
   });
   get("d-clear").onclick = () => resetText("");
-  get("d-example").onclick = () => resetText("Sertraline\tCHEMBL809");
+  const examples = [
+    ["Aspirin", "CHEMBL25"],
+    ["Sertraline", "CHEMBL809"],
+    ["Telmisartan", "CHEMBL1017"],
+    ["Imatinib", "CHEMBL941"],
+    ["Captopril", "CHEMBL1560"]
+  ];
+  let lastExample;
+  get("d-example").onclick = () => {
+    const choices = examples.filter(entry => entry !== lastExample);
+    lastExample = choices[Math.floor(Math.random() * choices.length)];
+    resetText(lastExample.join("\t"));
+  };
   get("d-file-open").onclick = () => get("d-file").click();
-  get("d-file").onchange = async event => {
-    const file = event.target.files[0];
-    event.target.value="";
-    if (!file) return;
+  async function loadKnown(files) {
+    if (get("d-controls").disabled || !files.length) return;
+    if (files.length !== 1) return status("Choose one input file.",true);
+    const file = files[0];
     if (file.size>1024*1024 || !/\.(txt|tsv|smi)$/i.test(file.name)) {
       status("Choose a small .smi, .txt or .tsv file.",true);return;
     }
-    try { resetText((await file.text()).replace(/^\uFEFF/,"").replace(/^label\tcompound\r?\n/i,"")); }
-    catch (_) { status("Unable to read this file.",true); }
+    try {
+      const value = (await file.text()).replace(/^\uFEFF/,"").replace(/^label\tcompound\r?\n/i,"");
+      if (!value.trim()) return status("This file has no compound rows.",true);
+      if (!get("d-controls").disabled) resetText(value);
+    } catch (_) { status("Unable to read this file.",true); }
+  }
+  get("d-file").onchange = async event => {
+    await loadKnown(event.target.files);
+    event.target.value = "";
   };
+  for (const type of ["dragover","dragleave","drop"]) {
+    get("d-text").addEventListener(type,event => {
+      event.preventDefault();
+      get("d-text").classList.toggle("drag",type==="dragover");
+      if (type==="drop") loadKnown(event.dataTransfer.files);
+    });
+  }
   function recordDetail(panel,target,view,key) {
     panel.replaceChildren();
     add(panel,"h3",(target.gene || target.accession) + " · " + target.name);
@@ -194,10 +252,13 @@
     container.replaceChildren();
     if (!records.length) { text(container,"No matching records.");return; }
     const wrap=add(container,"div",undefined,"table"+(view==="history"?" d-history":""));
+    wrap.tabIndex=0;
+    wrap.setAttribute("role","region");
+    wrap.setAttribute("aria-label",views[view]);
     const table=add(wrap,"table");
     const row=add(add(table,"thead"),"tr");
     const fields = view==="extra" ? ["Rank","UniProt","Gene","Active support","Weak support","Priority"] :
-          view==="history" ? ["UniProt","Gene","Evidence","Endpoint","First year"] : ["Rank","UniProt","Gene","History"];
+          view==="history" ? ["UniProt","Gene","Evidence","Endpoint","First year"] : ["Rank","UniProt","Gene","Recorded evidence"];
     fields.forEach(name=>{
       const cell=add(row,"th",name);
       if (["Active support","Weak support","Priority","First year"].includes(name)) cell.classList.add("numeric");
@@ -209,7 +270,11 @@
     panel.setAttribute("aria-live","polite");
     let selected;
     const choose=(tr,entry)=>{
-      if (selected) selected.classList.remove("selected");
+      if (selected) {
+        selected.classList.remove("selected");
+        selected.querySelector("button").setAttribute("aria-pressed","false");
+      }
+      tr.querySelector("button").setAttribute("aria-pressed","true");
       tr.classList.add("selected");selected=tr;
       recordDetail(panel,entry,view,key);
     };
@@ -240,6 +305,11 @@
     sel.onchange=()=>change(sel.value);
     return sel;
   }
+  const views = {
+    extra:"Additional predicted targets",
+    history:"Recorded interactions",
+    overall:"Ranking including known targets"
+  };
   function drawRows(row,view,parent) {
     parent.replaceChildren();
     const bar=add(parent,"div",undefined,"d-title");
@@ -247,9 +317,12 @@
     const extra=add(parent,"div");
     const area=add(parent,"div");
     if (view==="extra") {
-      title.textContent="Additional targets";
-      const catalogs=["joint","established","reviewed"].filter(k=>!!row[k]);
-      if (!catalogs.length) {text(extra,row.explanation || "No historical active maps to this catalogue.");return;}
+      title.textContent=coverageName(data.coverage);
+      const choices = row.joint ? ["joint","established"] : [data.coverage];
+      if (!row[data.coverage]) {
+        text(extra,row.explanation || "No supported predictions for this coverage.","d-caption");
+        return;
+      }
       const change=key=>{
         const target=row[key];
         extra.replaceChildren();
@@ -265,15 +338,16 @@
         drawTable(area,target.targets,view,key);
         text(area,"Each entry is a hypothesis without a direct match in this snapshot. Compare priorities within this ranking only.","d-note");
       };
-      if (catalogs.length>1) options(bar,catalogs.map(k=>[k,row[k].name]),"Discovery catalogue",change);
-      else add(bar,"span",row[catalogs[0]].name,"d-view-key");
-      change(catalogs[0]);
+      if (row.joint) options(bar,[["joint","Experiment-guided prediction"],
+        ["established","Independent Prediction"]],"Compare predictions",change);
+      else if (row[data.coverage].method==="chemical_neighbours") add(bar,"span","Chemistry only","d-view-key");
+      change(choices[0]);
     } else if (view==="history") {
-      title.textContent="Historical evidence";
+      title.textContent="Recorded interactions";
       text(extra,"Active means a qualifying measurement at or below 1 µM. Weak means above 1 µM. Neither label establishes clinical effect.","d-caption");
       const look=add(extra,"div",undefined,"d-filter");
       const find=add(look,"input");find.placeholder="Search by gene, protein or ID";
-      find.setAttribute("aria-label","Filter historical evidence");
+      find.setAttribute("aria-label","Filter recorded interactions");
       const update=()=>{
         const q=find.value.toLowerCase().trim();
         const match=row.history.filter(t=>(!sel.value||t.status===sel.value) &&
@@ -286,9 +360,9 @@
       text(extra,"All listed entries are excluded before nomination, including uncertain and reference-only assignments.","d-caption");
       update();
     } else {
-      title.textContent="Overall ranking";
-      add(bar,"span","Established · Agreement","d-view-key");
-      text(extra,row.withheld?"Target prediction withheld this known compound. Its overall ranking here includes historical evidence.":"Known records may appear among the ten highest overall targets.","d-caption");
+      title.textContent="Established targets";
+      add(bar,"span","2,117 proteins · Agreement","d-view-key");
+      text(extra,"This comparison always uses the Established model. Previously recorded targets can appear here.","d-caption");
       drawTable(area,row.overall,view);
     }
   }
@@ -298,16 +372,21 @@
     const rev=++rendering;
     if (image) URL.revokeObjectURL(image);
     image=null;
-    if (r.issue) {text(root,r.issue,"d-caption");return;}
+    if (r.issue) {
+      add(root,"h2","No eligible match in the installed history");
+      text(root,"Check the ChEMBL ID or parent SMILES. This installation covers a subset of ChEMBL and BindingDB. A valid medicine can be absent or lack an eligible parent match.","d-caption");
+      text(root,"Use one parent per line. Try an example to check the installation.","d-note");
+      return;
+    }
     const line=add(root,"div",undefined,"molecule");
     const picture=add(line,"img");picture.alt="Parent chemical structure";picture.hidden=true;
     const description=add(line,"div");
-    text(description,r.sender?"Measured panel member":r.joint?"Joint Prediction":"Independent Prediction","d-view-key");
+    text(description,r.sender?"Measured compound":r.joint?"Experiment-guided prediction":"Independent Prediction","d-view-key");
     add(description,"h2",r.label+(r.cid && r.label!==r.cid?" · "+r.cid:""));
     add(description,"code",r.smiles);
     const totals=states.map(k=>[k,r.history.filter(t=>t.status===k).length]);
     const summary=totals.filter(([k,n])=>n||k==="active"||k==="weak").map(([k,n])=>number(n)+" "+label[k].toLowerCase());
-    text(description,"Group history · "+number(r.history.length)+" proteins · "+summary.join(" · "),"d-note");
+    text(description,"Recorded in the identity group · "+number(r.history.length)+" proteins · "+summary.join(" · "),"d-note");
     const scope=r.identity;
     if(scope)text(description,"Matching parent · "+number(scope.matched_active)+" active · "+number(scope.matched_weak)+" weak","d-note");
     if(r.mechanisms?.length) {
@@ -323,13 +402,16 @@
       }
       text(box,"Mechanism annotations are separate from potency. Family or complex membership alone gives no individual activity label.","d-note");
     }
-    for(const note of r.eligibility_notes || [])text(description,note,"d-note");
+    for (const note of r.eligibility_notes || []) {
+      if (r.reviewed?.method !== "chemical_neighbours" || !note.startsWith("The full human proteome ranking"))
+        text(description,note,"d-note");
+    }
     if (r.supplemental_exclusions) {
       const n=r.supplemental_exclusions;
       text(description,n+" additional ChEMBL 36 assay registration"+(n===1?"":"s")+" excluded. Activity was not used.","d-note");
     }
     if (r.sender) {
-      text(description,r.explanation,"d-note");
+      text(description,"Results from this compound guide predictions for other members of the library.","d-note");
       text(description,"Submitted "+data.panel.endpoint+" results · "+r.sender.map(t=>t.accession+" "+t.sign).join(", "),"d-note");
     }
     const switches=add(root,"div",undefined,"d-choices");
@@ -339,11 +421,11 @@
       for (const [k,v] of Object.entries(buttons)) v.setAttribute("aria-pressed",String(k===key));
       drawRows(r,key,detail);
     };
-    for (const [key,title] of [["extra","Additional"],["history","History"],["overall","Overall"]]) {
+    for (const [key,title] of Object.entries(views)) {
       if (r.sender && key==="extra")continue;
       buttons[key]=add(switches,"button",title);buttons[key].type="button";buttons[key].onclick=()=>show(key);
     }
-    show(r.established || r.reviewed?"extra":"history");
+    show(r.sender?"history":"extra");
     try {
       const blob=await api("/api/structure",{smiles:r.smiles},true);
       if (rendering===rev) {image=URL.createObjectURL(blob);picture.src=image;picture.hidden=false;}
@@ -354,28 +436,34 @@
     if (!data) return;
     const a=add(document.body,"a");
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
-    a.href=url;a.download="AIGIS-additional-targets.json";a.click();a.remove();
+    a.href=url;
+    a.download="AIGIS-additional-targets-"+(data.coverage==="reviewed"?"full-proteome":"established")+".json";
+    a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),10000);
   };
   get("discovery").addEventListener("submit",async e=>{
     e.preventDefault();clearResult();
     const lines=get("d-text").value.split(/\r?\n/).filter(x=>x.trim());
     get("d-controls").disabled=true;
+    get("d-text").scrollLeft=get("d-text").scrollTop=0;
     try {
       if (!lines.length || lines.length>16) throw new Error("Use 1 to 16 compounds.");
       const queries=lines.map((line,i)=>{
-        const parts=line.trim().split("\t");
-        if (parts.length>2) throw new Error("Use one compound per line, optionally preceded by a label and a tab.");
+        const parts=line.split("\t");
+        if (parts.length>2 || parts.some(p=>!p.trim())) throw new Error("Use one compound per line, optionally preceded by a label and a tab.");
         const compound=parts.at(-1).trim();
         const id=/^CHEMBL[0-9]+$/i.test(compound);
         return {label:parts.length===2?parts[0].trim():"Query "+(i+1),compound:id?compound.toUpperCase():compound};
       });
       startTime=performance.now();status("Checking historical records…");
-      const request={queries,reviewed:get("d-coverage").value==="both"};
-      const entries=get("d-signs").value.split(/\r?\n/).filter(x=>x.trim());
+      const coverage=get("d-coverage").value;
+      if (!coverage || get("d-coverage").selectedOptions[0].disabled)
+        throw new Error("Choose an available target coverage.");
+      const request={queries,coverage};
+      const entries=established() ? get("d-signs").value.split(/\r?\n/).filter(x=>x.trim()) : [];
       if(entries.length) {
         get("d-panel").open=true;
-        if (!get("d-confirm").checked) throw new Error("Confirm the shared assay and 1 µM split for Joint Prediction.");
+        if (!get("d-confirm").checked) throw new Error("Confirm comparable assays and the 1 µM activity threshold.");
         const measurements=entries.map(line=>{
           const parts=line.split("\t").map(k=>k.trim());
           if(parts.length!==3)throw new Error("Use a label, accession and active or weak, separated by tabs.");
@@ -392,13 +480,18 @@
         status(record.progress+" · "+elapsed+" s");
         if (record.state==="failed") throw new Error(record.progress);
       } while(record.state!=="done");
-      data=await api("/api/discovery/"+key+"/result");
-      for (const [i,r] of data.results.entries())get("d-choice").add(new Option(r.label+(r.issue?" · check input":r.sender?" · measured":""),String(i)));
+      const result=await api("/api/discovery/"+key+"/result");
+      if (result.coverage!==coverage || result.results.some(row=>row[established()?"reviewed":"established"]))
+        throw new Error("The returned coverage did not match your request. Run the prediction again.");
+      data=result;
+      for (const [i,r] of data.results.entries())get("d-choice").add(new Option(r.label+(r.issue?" · no eligible match":r.sender?" · measured":""),String(i)));
       get("d-welcome").hidden=true;
       get("d-view").hidden=false;
       get("d-choice").selectedIndex=Math.max(0,data.results.findIndex(r=>!r.issue&&!r.sender));
-      const ready=data.results.filter(r=>r.established||r.reviewed).length;
-      status(ready+" of "+(queries.length-data.results.filter(r=>r.sender).length)+" ranked · "+record.elapsed+" s · Ready to save");
+      const ready=data.results.filter(r=>r[coverage]).length;
+      const unmatched=data.results.filter(r=>r.issue).length;
+      const unavailable=unmatched?" · "+unmatched+" without an eligible match":"";
+      status(ready+" of "+(queries.length-data.results.filter(r=>r.sender).length)+" ranked"+unavailable+" · "+record.elapsed+" s · Ready to save");
       await renderKnown();
       if(window.innerWidth<800)get("d-status").scrollIntoView({block:"start"});
     } catch(err) {status(err.message,true);}

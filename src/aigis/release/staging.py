@@ -400,7 +400,9 @@ class Staging:
         return dict(release=__version__, architecture="1.0", research=True, provider_routes=routes,
                     **({"admission_ready": self.jobs.admission.ready} if self.jobs and self.jobs.admission else {}),
                     **({"local_specialist": True} if getattr(self.provider, "local", False) else {}),
-                    **({"additional_targets": True} if self.jobs and self.jobs.discovery else {}),
+                    # The independently checked history bank binds both desktop rankers.
+                    **({"additional_targets": True, "discovery_coverage": ["established", "reviewed"]}
+                       if self.jobs and self.jobs.discovery else {}),
                     prepared_only=d is None, available=axes, warm=self.warm,
                     accelerated=self.accelerated or bool(self.jobs and self.jobs.runtime is not None),
                     **({"target_index": True} if self.target_index else {}),

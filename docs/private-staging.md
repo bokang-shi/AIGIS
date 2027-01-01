@@ -4,7 +4,7 @@
 
 ## Open a workspace
 
-Open **Start → AIGIS** on the configured Windows computer. From an activated environment, run `aigis serve --open`. Use `--installation aigis.json` to override the default. The configured Windows runtime keeps workers available automatically. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
+Use the separate candidate launcher on the configured Windows computer. From an activated candidate environment, run `aigis serve --open`. Use `--installation aigis.json` to override the default. The configured Windows runtime keeps workers available automatically. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
 
 Open the address printed in the terminal and copy the value after **Private session token** into the browser. Leave the terminal open. The credential stays in that tab's memory. Use **Lock session** to clear the view. Stop the server with Ctrl+C when finished.
 
@@ -14,11 +14,13 @@ Use **Target prediction** for new structures. With a private history bank, selec
 
 ## Make a prediction
 
-1. Choose **Try one** or **Try library**, paste parent SMILES or open the [six-row library](../examples/research/AIGIS_Example_Library.tsv). Paste one structure per line, optionally preceded by a unique ID and a tab. Files can use plain text, SMILES followed by an optional identifier in .smi or query_id and smiles columns in .tsv.
+1. Choose **Try an example** or **Try a library**, paste parent SMILES or open the [six-row library](../examples/research/AIGIS_Example_Library.tsv). Paste one structure per line, optionally preceded by a unique ID and a tab. Files can use plain text, SMILES followed by an optional identifier in .smi or query_id and smiles columns in .tsv.
 2. Choose **Independent Prediction** for separate estimates or **Joint Prediction** for a related library. Keep at least two distinct structures together for Joint.
-3. Choose **Established targets** (2,117) or **Full human proteome** (20,429). Choose **Balanced** or **Selective** where offered. Full-proteome Joint uses Balanced. Tick **Include pharmacological response evidence** to annotate the ranked list.
-4. Select **Check inputs** and review the structures. Select **Predict** once. If the only available catalogue is remote, the workspace requires explicit consent before transfer. The paired Windows installation supports both catalogues locally.
+3. Choose **Established targets** (2,117) or **Full human proteome** (20,429). Choose **Balanced** or **Selective** where offered. Full-proteome Joint uses Balanced. Tick **Include relative activity score** for model-derived evidence where available. It leaves the ranking unchanged. It cannot be interpreted as a measured affinity, predicted IC50 or calibrated binding probability.
+4. Select **Check inputs** and review the structures. Select **Predict** once. If the selected coverage requires a remote provider, the workspace requires explicit consent before transfer. The paired Windows installation supports both catalogues locally.
 5. Select the input under **Query** and a protein accession to inspect its evidence. Save before changing inputs or settings. Each export covers the entire request.
+
+For **Additional targets**, select a coverage and use **Find additional targets**. Open **Recorded interactions** for evidence or **Ranking including known targets** for the Established comparison. **Experiment-guided prediction** appears only for Established targets. Save the JSON before switching coverage. See [examples, exclusions and API requests](additional-targets.md).
 
 ## Read the results
 

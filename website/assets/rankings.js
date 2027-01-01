@@ -21,13 +21,13 @@
     },
     "selective-response": {
       reference: "library",
-      headings: ["Priority", "Response"],
+      headings: ["Priority", "Relative activity"],
       comparison: "Balanced rank",
-      description: "Selective kept the first three targets and used the priority score to refine the remaining seven places. Response reports relative activity separately.",
+      description: "Selective kept the first three targets and used the priority score to refine the remaining seven places. The relative activity score is a separate annotation.",
     },
     reviewed: {
       headings: ["Direct support", "2024 record"],
-      description: "The full human proteome contains 20,429 reviewed proteins. The last two columns show direct historical support and presence in the 2024 records.",
+      description: "The full human proteome contains 20,429 human proteins. The last two columns show direct historical support and presence in the 2024 records.",
     }
   };
 
@@ -65,9 +65,9 @@
       el("query-field").hidden = query.disabled;
       const reference = study.reference && archive[study.reference].rows.find(r => r.id === row.id);
       const full = example.coverage === "reviewed";
-      const coverage = full ? "20,429 reviewed proteins" : "2,117 established proteins";
+      const coverage = full ? "20,429 human proteins" : "2,117 established proteins";
       const objective = example.objective === "selective" ? "Selective" : "Balanced";
-      el("scope").textContent = coverage + " · " + objective + (example.response ? " with response evidence" : "");
+      el("scope").textContent = coverage + " · " + objective + (example.response ? " with relative activity scores" : "");
       el("release").textContent = "AIGIS " + example.release + " archive, 29 Dec 2026";
       el("source").href = releaseURL + example.source;
       el("smiles").textContent = row.smiles;
@@ -93,7 +93,7 @@
       });
       el("caption").textContent = full
         ? "A high rank without direct support is a hypothesis for follow-up."
-        : (example.response ? "A dash marks an unavailable priority or response. " : "Scores are rounded. ") +
+        : (example.response ? "A dash marks an unavailable priority or activity score. " : "Scores are rounded. ") +
           (reference ? "Outside 10 means the protein was absent from the comparison list."
                      : "Only example-01 has a saved independent ranking.");
     }

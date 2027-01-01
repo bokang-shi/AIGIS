@@ -56,3 +56,4 @@ Thumbs.db
 /resources/
 /private/
 !examples/research/AIGIS_Example_Library.tsv
+!examples/research/AIGIS_Additional_Targets.tsv

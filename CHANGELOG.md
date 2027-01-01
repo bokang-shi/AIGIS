@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.2.2 RC1 · Local review · 1 January 2027
+
+- Target prediction and Additional targets now offer the same two coverage choices. Full human proteome can run separately while retaining the Established comparison and historical exclusion checks.
+- The [workspace](docs/private-staging.md) explains Balanced, Selective and the optional relative activity score. [Additional targets](docs/additional-targets.md) separates additional predictions, recorded interactions and the ranking including known targets. Experiment-guided prediction is an optional Established setting.
+- **Try an example** loads one of [five verified medicines](examples/research/AIGIS_Additional_Targets.tsv) without submitting a job. Successive clicks avoid repeating a compound.
+- The discovery API accepts a single `coverage` and preserves the legacy `reviewed` boolean. Existing 1.2.1 prediction exports remain verifiable. The fitted resources, six stages, activity threshold and prediction algorithms are unchanged.
+
+Use the separate candidate environment for review. The public release and rollback point remain 1.2.1.
+
 ## 1.2.1 · 1 January 2027
 
 The [Additional targets workspace](docs/additional-targets.md) separates measured potency, conflicting or withheld evidence and curated mechanisms. It excludes confirmed direct mechanisms before selection. An exploratory chemical neighbour route can rank Reviewed targets for matching weak-only parents with no group active. The update requires the matching private evidence supplement. Ordinary prediction, the 1 µM threshold and model weights are unchanged.

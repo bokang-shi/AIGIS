@@ -1,10 +1,12 @@
 # How AIGIS predicts protein targets
 
-**Software 1.2.1 · Architecture 1.0**
+**Software 1.2.2 RC1 · Architecture 1.0**
 
-[Additional targets](additional-targets.md) applies the six-stage workflow to recognised compounds. Only its isolated scorer admits a known parent through the overlap checks. The Overall view can contain measured targets. The additional rankings exclude historical assignments and sequence equivalents before selection. Ordinary Target prediction retains the existing overlap rules.
+[Additional targets](additional-targets.md) applies the six-stage workflow to recognised compounds. Only its isolated scorer admits a known parent through the overlap checks. The **Ranking including known targets** view can contain measured targets. The additional rankings exclude historical assignments and sequence equivalents before selection. Ordinary Target prediction retains the existing overlap rules.
 
-The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory Reviewed ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The fitted ranking for parents with an active is unchanged.
+The two tasks share the coverage labels **Established targets · 2,117 proteins** and **Full human proteome · 20,429 proteins**. Each request selects one additional ranking. Full-proteome discovery retains the Established Agreement pass for identity safeguards, exclusion checks and the known-inclusive comparison. It does not consume the Established additional ranking. **Experiment-guided prediction** is the optional measured-panel Joint Prediction update on Established targets. The **relative activity score** is a separate annotation for ordinary predictions and leaves the order intact.
+
+The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory full-proteome ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The fitted ranking for parents with an active is unchanged.
 
 The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The 1.2.1 editions cover known compounds on pages 9–12 of the reference and pages 190–198 of the technical guide. Both have a **Recovery** link in the footer.
 

@@ -67,6 +67,10 @@ function needsTransfer() {
   return !capabilities.prepared_only && !capabilities.available.includes(el("coverage").value);
 }
 
+function coverageName(key) {
+  return key === "reviewed" ? "Full human proteome" : "Established targets";
+}
+
 function help() {
   const scheduled = needsTransfer();
   const historical = scheduled && el("coverage").value === "established";
@@ -78,42 +82,41 @@ function help() {
       && row.objective === "selective");
   el("objective").options[1].disabled = !selective;
   if (!selective) el("objective").value = "balanced";
-  el("coverage-field").hidden = preview || capabilities.available.length === 1 &&
-    !capabilities.profiles.some(row => row.coverage !== el("coverage").value);
+  el("coverage-field").hidden = preview;
   el("objective-field").hidden = preview || !selective;
   const maxRows = historical ? 160 : capabilities.max_queries;
   const description = [scheduled ? "Private cluster" : "Local"];
-  if (el("coverage-field").hidden) description.push(reviewed ? "20,429 proteins" : "2,117 proteins");
   description.push("Up to " + maxRows + " rows");
   el("environment").textContent = preview ? "Structure preview · Up to " + maxRows + " rows" :
     description.join(" · ");
   el("strategy").textContent = joint
     ? "Share evidence across at least two distinct molecules."
     : "Score each molecule separately.";
-  el("coverage-note").textContent = reviewed && !scheduled
-    ? "The first prediction takes longer while the model loads." : "";
-  if (joint && reviewed) el("coverage-note").textContent += " Joint Prediction uses Balanced ranking for this catalogue.";
-  el("objectiveNote").textContent = el("objective").value === "selective"
-    ? reviewed ? "Use measured responses to refine the order."
-      : "Keep the first three targets and reduce weak returns."
-    : "";
+  const notes = [];
+  if (joint && reviewed) notes.push("Joint Prediction uses Balanced ranking for the full human proteome.");
+  if (historical) notes.push("This cluster route uses Balanced ranking without activity scores.");
   if (!reviewed && capabilities.local_specialist) {
-    el("coverage-note").textContent = capabilities.admission_ready
-      ? "The first prediction loads the models. Libraries over 160 molecules use the calibrated panel."
-      : "Using the calibrated panel. For learned admission, free memory and restart the workspace.";
+    if (!capabilities.admission_ready) notes.push("Using the calibrated panel. Free memory and restart for learned admission.");
+    else if (el("smiles").value.split(/\r?\n/).filter(line => line.trim()).length > 160)
+      notes.push("Libraries over 160 molecules use the calibrated panel.");
   }
+  el("coverage-note").textContent = notes.join(" ");
+  el("objectiveNote").textContent = el("objective").value === "selective"
+    ? "Reduces ranking support for targets associated with weak historical interactions."
+    : "Prioritises general target retrieval.";
   el("response").disabled = preview || historical || (!capabilities.response && !scheduled);
   if (el("response").disabled) el("response").checked = false;
   el("response-field").hidden = el("response").disabled;
-  el("responseNote").textContent = el("response").checked
-    ? "Adds a relative activity score. May take longer." : "";
+  el("responseLimit").hidden = !el("response").checked;
   el("remote").hidden = !scheduled;
   el("run").textContent = scheduled ? "Submit job" : "Predict";
   el("retention").textContent = "Save results before changing settings. Downloads expire after 30 minutes.";
-  el("empty-title").textContent = joint ? "Ready for a library" : "Ready for a molecule";
+  el("empty-title").textContent = preview ? "Preview your structures" :
+    joint ? "Predict targets for a library" : "Predict targets for new compounds";
   el("empty-text").textContent = preview
     ? "Paste a SMILES string or open a file and select Check inputs to view the structures."
-    : "Check inputs to preview structures, or " + (scheduled ? "submit a job" : "select Predict") +
+    : (joint ? "Enter at least two distinct, related molecules. " : "Enter one or more parent SMILES. ") +
+      "Check inputs to preview structures, then " + (scheduled ? "submit a job" : "select Predict") +
       " to rank ten targets per eligible compound.";
 }
 
@@ -125,10 +128,14 @@ el("access").addEventListener("submit", async event => {
   try {
     capabilities = await api("/api/status");
     el("tasks").hidden = !capabilities.additional_targets;
-    el("build").textContent = "AIGIS " + capabilities.release;
+    el("build").textContent = "AIGIS " + capabilities.release.replace(/rc(\d+)$/, " RC$1");
+    if (capabilities.additional_targets) configureDiscovery(capabilities);
     for (const option of el("coverage").options)
       option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
-    if (capabilities.available.length) el("coverage").value = capabilities.available[0];
+    const first = [...el("coverage").options].find(option => !option.disabled);
+    if (!first) throw new Error("No prediction coverage is available in this installation.");
+    el("coverage").value = capabilities.available.find(axis =>
+      capabilities.profiles.some(row => row.coverage === axis)) || first.value;
     el("run").hidden = capabilities.prepared_only;
     el("login").hidden = true;
     el("workspace").hidden = el("lock").hidden = false;
@@ -152,7 +159,7 @@ function requestData() {
   if (!lines.length || lines.length > capabilities.max_queries)
     throw new Error("Use between 1 and " + capabilities.max_queries + " molecules.");
   const rows = lines.map((line, i) => {
-    const fields = line.trim().split("\t");
+    const fields = line.split("\t");
     if (fields.length > 2 || (fields.length === 2 && !fields[0].trim()))
       throw new Error("Use one SMILES or an ID and a tab before each SMILES.");
     const smiles = fields.pop().trim();
@@ -180,10 +187,14 @@ function describe(node, facts) {
 }
 
 function describeValue(node, key, value) {
-  const label = key.replaceAll("_", " ");
+  const names = {response_margin:"Relative activity score", response_status:"Activity score availability",
+    kernel_offer:"Proposed by the base model", balanced_top_ten:"In the Balanced top ten",
+    molecular_top_ten:"In the molecular top ten"};
+  const label = names[key] || key.replaceAll("_", " ");
   const shown = value === null ? "Unavailable" : typeof value === "string" ? value.replaceAll("_", " ")
     : typeof value === "boolean" ? (value ? "Yes" : "No") : Number.isInteger(value) ? value : value.toFixed(6);
-  node.append(item("dt", label[0].toUpperCase() + label.slice(1)), item("dd", shown));
+  const valueText = String(shown).replace(/\bReviewed\b/g, "Full human proteome");
+  node.append(item("dt", label[0].toUpperCase() + label.slice(1)), item("dd", valueText));
 }
 
 function rankTable(row) {
@@ -203,9 +214,12 @@ function rankTable(row) {
   if (!historical && !reviewed && row.targets.every(t => t.ranking_score === t.molecular_score)) {
     columns = [["retrieval_score", "Retrieval"], ["ranking_score", "Molecular ranking"]];
   }
-  if (integrated) columns = [["balanced_rank", "Balanced rank"], ["ranking_score", "Support"]];
+  if (integrated) {
+    columns = [["ranking_score", "Support"]];
+    if (packet.objective === "selective") columns.unshift(["balanced_rank", "Balanced rank"]);
+  }
   if (!reviewed && packet.objective === "selective") columns.push(["selection_score", "Selective"]);
-  if (packet.response) columns.push(["response_margin", "Response"]);
+  if (packet.response) columns.push(["response_margin", "Relative activity"]);
   const secondary = ["retrieval_score", "molecular_score", "selection_score", "registered_in_2024", "anchor_rank"];
   const labels = row.targets.some(t => symbols[t.accession]);
   const head = el("columns");
@@ -271,7 +285,8 @@ async function render() {
   const id = el("molecule").value;
   const chosen = canonical.find(q => q.query_id === id);
   el("canonical").textContent = chosen.smiles;
-  el("profile").textContent = el("coverage").value + " · " + el("objective").value;
+  el("profile").textContent = capabilities.prepared_only ? "Structure preview"
+    : coverageName(el("coverage").value) + " · " + el("objective").selectedOptions[0].text;
   el("ranked").hidden = el("identity").hidden = true;
   el("structure").removeAttribute("src");
   el("context").textContent = "Canonical input";
@@ -279,7 +294,7 @@ async function render() {
     const row = packet.results.find(q => q.query_id === id);
     if (row) {
       if (row.identity_alert) {
-        el("identity").textContent = "Historical overlap. Treat these hypotheses as flagged. Response evidence is withheld.";
+        el("identity").textContent = "Historical overlap detected. The relative activity score is withheld.";
         el("identity").hidden = false;
       }
       el("context").textContent = packet.mode;
@@ -290,14 +305,14 @@ async function render() {
       } else if (typeof evidence.qualifying_peers === "number") {
         el("context").textContent += " · " + evidence.qualifying_peers + " qualifying peers";
       }
-      el("order").textContent = "AIGIS " + packet.release;
+      el("order").textContent = "AIGIS " + packet.release.replace(/rc(\d+)$/, " RC$1");
       rankTable(row);
       el("ranked").hidden = false;
     } else {
       el("identity").hidden = false;
       const decision = packet.status.find(s => s.query_id === id).state;
       el("identity").textContent = decision === "overlap_guard"
-        ? "Historical overlap. Ranks and library votes were withheld."
+        ? "Historical overlap. Ranks and library votes were withheld." + (capabilities.additional_targets ? " Try Additional targets for this compound." : "")
         : "The specialist withheld this row (" + decision.replaceAll("_", " ") + ").";
     }
   }
@@ -318,6 +333,7 @@ async function execute(predict) {
   el("controls").disabled = true;
   try {
     const data = requestData();
+    el("smiles").scrollLeft = el("smiles").scrollTop = 0;
     announce("Checking inputs…");
     const checked = await api("/api/prepare", data);
     canonical = checked.rows;
@@ -347,7 +363,7 @@ async function execute(predict) {
         : status.state === "queued" ? "Queued for prediction"
         : data.coverage === "reviewed" ? "Predicting across 20,429 proteins locally"
         : "Predicting targets on this computer");
-      announce(detail + " · " + elapsed + " s");
+      announce(detail.replace(/\bReviewed\b/g, "Full human proteome") + " · " + elapsed + " s");
       await new Promise(resolve => setTimeout(resolve, scheduled ? 5000 : 1200));
     }
     packet = await api(path + "/predictions.json");
@@ -389,7 +405,7 @@ el("save").addEventListener("click", async () => {
     problem(e);
   }
 });
-el("smiles").addEventListener("input", resetView);
+el("smiles").addEventListener("input", () => { resetView(); help(); });
 for (const id of ["mode", "objective", "coverage", "response"])
   el(id).addEventListener("change", () => {
     resetView();
@@ -398,6 +414,7 @@ for (const id of ["mode", "objective", "coverage", "response"])
 async function example(name) {
   try {
     const data = (await (await fetch("/assets/examples.json")).json())[name];
+    if (el("controls").disabled) return;
     el("smiles").value = data.queries.map(r => r.query_id + "\t" + r.smiles).join("\n");
     el("mode").value = data.mode;
     resetView();
@@ -415,6 +432,7 @@ async function loadFile(files) {
     if (files.length !== 1 || files[0].size > 1048576)
       throw new Error("Choose one SMILES or TSV file under 1 MiB.");
     const data = (await files[0].text()).replace(/^\uFEFF/, "").trimEnd();
+    if (el("controls").disabled) return;
     const lines = data.split(/\r?\n/);
     const header = lines[0].toLowerCase().trim();
     if (/^(?:query_id|id)\tsmiles$|^smiles$/.test(header)) lines.shift();
@@ -431,6 +449,7 @@ async function loadFile(files) {
     if (!rows.length) throw new Error("This file has no molecule rows.");
     el("smiles").value = rows.join("\n");
     resetView();
+    help();
     announce(rows.length + " rows loaded. Check inputs before prediction.");
   } catch (e) {
     problem(e);
@@ -450,5 +469,6 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 el("clear").addEventListener("click", () => {
   el("smiles").value = "";
   resetView();
+  help();
   el("smiles").focus();
 });

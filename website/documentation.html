@@ -45,18 +45,18 @@
           <a href="#workflow">Read the ranking</a>
           <a href="#additional">Additional targets</a>
           <a href="#export">Save results</a>
-          <a class="download" href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.1/AIGIS_1.2.1_User_Guide.pdf">User guide (PDF) ↗</a>
+          <a class="download" href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.1/AIGIS_1.2.1_User_Guide.pdf">Public 1.2.1 guide (PDF) ↗</a>
         </nav>
       </aside>
       <article>
         <section id="start">
           <h2>Open the workspace</h2>
-          <p>On a configured Windows computer, open <strong>AIGIS</strong> from Start. Alternatively, use the <a href="software.html#local">launch command</a> for your installation. Keep the terminal open so the models stay loaded between requests.</p>
+          <p>For this local review build, use the dedicated AIGIS 1.2.2 RC1 launcher. Alternatively, use the <a href="software.html#local">launch command</a> for your installation. Keep the terminal open so the models stay loaded between requests.</p>
           <p>Copy the code after <strong>Private session token</strong> into the browser’s <strong>Session token</strong> field, then select <strong>Connect</strong>. Keep this code private.</p>
         </section>
         <section id="inputs">
           <h2>Enter compounds</h2>
-          <p>Select <strong>Try one</strong> for a single compound or <strong>Try library</strong> for six examples. To enter your own structures, paste one parent SMILES per line. You can add a unique ID followed by a tab before each structure.</p>
+          <p>Select <strong>Try an example</strong> for a single compound or <strong>Try a library</strong> for six examples. To enter your own structures, paste one parent SMILES per line. You can add a unique ID followed by a tab before each structure.</p>
           <pre><code>example-01&#9;O=C(NC1CCOC1)c1cc(F)c(OC2CC2)c(F)c1</code></pre>
           <p><strong>Open file</strong> accepts one .txt, .smi or .tsv file up to 1 MiB. Use <code>query_id</code> and <code>smiles</code> as TSV column headers. Put the structure first in a .smi file. Choose <strong>Check inputs</strong> and inspect the drawing for each compound.</p>
         </section>
@@ -66,11 +66,11 @@
             <dt>Strategy</dt>
             <dd>Choose <strong>Independent Prediction</strong> for a single molecule or unrelated compounds. <strong>Joint Prediction</strong> shares evidence across a library of at least two distinct molecules. Keep related compounds together.</dd>
             <dt>Target coverage</dt>
-            <dd>Choose <strong>Established targets</strong> for the 2,117-protein catalogue. <strong>Full human proteome</strong> extends the search to 20,429 reviewed human proteins, including those with little direct evidence.</dd>
+            <dd>Choose <strong>Established targets</strong> for the 2,117-protein catalogue. <strong>Full human proteome</strong> extends the search to 20,429 human proteins, including those with little direct evidence.</dd>
             <dt>Ranking objective</dt>
-            <dd><strong>Balanced</strong> prioritises target recovery. <strong>Selective</strong> uses measured activity to reduce weak interactions in the ranking. Joint Prediction across the full human proteome supports Balanced only.</dd>
+            <dd><strong>Balanced</strong> prioritises general target retrieval. <strong>Selective</strong> reduces ranking support for candidates associated with weak historical interactions. Joint Prediction across the full human proteome supports Balanced only.</dd>
             <dt>Optional output</dt>
-            <dd><strong>Include pharmacological response evidence</strong> adds a relative activity score for supported targets. This annotation leaves the target order unchanged.</dd>
+            <dd><strong>Include relative activity score</strong> adds model-derived evidence where available without changing the ranking. The score is neither a measured affinity nor a predicted IC50 or calibrated binding probability.</dd>
           </dl>
           <p>You can submit up to 512 rows. For established targets, a fitted installation can use an additional learned ranking for requests of up to 160 rows, subject to memory and identity checks. Larger requests use the calibrated molecular and protein evidence. Keep the input set fixed when comparing strategies.</p>
         </section>
@@ -83,30 +83,30 @@
             <dt>Support</dt><dd>Strength of the molecular and protein evidence after any library contribution. Learned ranking can place a target above one with a higher support score.</dd>
             <dt>Molecular and Ranking</dt><dd>Scores before and after sharing evidence across a library. These appear in the saved examples.</dd>
             <dt>Historical support</dt><dd>Whether the protein has direct historical evidence in the full human proteome catalogue.</dd>
-            <dt>Response</dt><dd>Relative support for activity among the targets of this molecule.</dd>
+            <dt>Relative activity score</dt><dd>Relative support for activity among the targets of this molecule.</dd>
           </dl>
           <p>Some results report ranks alone. A dash marks unavailable or inapplicable evidence. A reference overlap flag identifies a compound already represented in the data. Check the query status if a row is withheld.</p>
           <p>Scores have no affinity units and give no probability of binding. <a href="examples.html#library">Inspect a saved ranking →</a></p>
         </section>
         <section id="additional">
           <h2>Additional targets</h2>
-          <p>For compounds with prior measurements, select <strong>Additional targets</strong> in the local workspace. This tab appears on installations with the history bank. Select <strong>Try sertraline</strong> to load <code>CHEMBL809</code>, or supply up to 16 parent SMILES or ChEMBL IDs, one per line. Choose <strong>Find additional targets</strong>.</p>
-          <p><strong>History</strong> lists recorded evidence. <strong>Overall</strong> can include known targets. <strong>Additional</strong> excludes recorded assignments before ranking eligible proteins. A related form can exclude a target without qualifying the submitted parent for a ranking.</p>
-          <p>Choose <strong>Established and Reviewed</strong> for both catalogues or <strong>Established only</strong> for the smaller panel. In the sertraline example the software excluded 154 Established and 165 Reviewed targets before returning ten eligible proteins per list. <a href="research.html#additional">See how the method was evaluated.</a></p>
-          <p>To try aspirin, enter <code>CHEMBL25</code> and choose both catalogues. In <strong>History</strong>, inspect PTGS1 and PTGS2. AIGIS shows assay evidence and the recorded mechanism separately. In <strong>Additional</strong>, select Reviewed to see suggestions from chemically similar compounds. <a href="research.html#recovery">Read about this example.</a></p>
-          <p>For a partly measured library, see <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/additional-targets.md">Joint Prediction with measurements ↗</a>. Use <strong>Save results · JSON</strong> to keep the complete request results.</p>
+          <p>Use a desktop with the history bank and its matching evidence supplement. Select <strong>Try an example</strong> to load one of five medicines, or supply up to 16 parent SMILES or ChEMBL IDs, one per line.</p>
+          <p>Choose <strong>Established targets · 2,117 proteins</strong> or <strong>Full human proteome · 20,429 proteins</strong> and select <strong>Find additional targets</strong>. Save the JSON before switching coverage. Each ranking uses a separate model. <a href="research.html#additional">See the evaluation.</a></p>
+          <p><strong>Additional predicted targets</strong> excludes recorded pairs. <strong>Recorded interactions</strong> explains the evidence and exclusions. <strong>Ranking including known targets</strong> shows the Established comparison at either coverage.</p>
+          <p>Enter aspirin (<code>CHEMBL25</code>) and choose <strong>Full human proteome</strong>. Inspect PTGS1 and PTGS2 in recorded interactions. The curated mechanism and potency evidence are separate. AIGIS uses chemically similar compounds for this exploratory ranking. <a href="research.html#recovery">Read about aspirin.</a></p>
+          <p>For a partly measured library, expand <strong>Experiment-guided prediction</strong> under Established targets. Choose a measurement type and enter comparable results for a subset of the compounds. Every parent needs prior Established activity. Only compounds without new measurements receive predictions. Use <strong>Save results · JSON</strong> to keep the results.</p>
         </section>
         <section id="export">
           <h2>Save results</h2>
           <p>Use <strong>Ranked targets</strong> for a spreadsheet, <strong>All evidence</strong> for the full JSON record and <strong>Query status</strong> for the outcome of each input. Select <strong>Save</strong> for each file you need.</p>
           <p>Download links cover the entire request and expire 30 minutes after completion. Save before changing settings, editing inputs or locking the session.</p>
-          <p><a href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.1/AIGIS_1.2.1_User_Guide.pdf">User guide (PDF) ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">Installation notes ↗</a></p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.1/AIGIS_1.2.1_User_Guide.pdf">Public 1.2.1 guide (PDF) ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">Installation notes ↗</a></p>
         </section>
       </article>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.1 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.2.2rc1 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

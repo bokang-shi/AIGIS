@@ -164,6 +164,10 @@ def process(path):
             elif r["fp"] != all_rows[accepted[r["g"]]]["fp"]:
                 raise ValueError("Use one parent fingerprint per historical identity.")
     put(path / "overall.json", ordinary)
+    # Both coverages retain the Agreement comparison and both exclusion checks.
+    # The full-proteome ranker needs neither Established additional-target model.
+    if read_json(path / "request.json").get("coverage") == "reviewed":
+        return
     from workspace.weak import fallback
 
     fallback(path, z, bank, raw, cat, all_rows, matrices)
