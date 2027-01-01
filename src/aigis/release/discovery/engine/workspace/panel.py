@@ -5,7 +5,7 @@ Only eligible pairs enter the final ranking.
 from pathlib import Path
 import sys, ctypes as ct, hashlib, json
 import numpy as np
-from paths24 import N, read, sha, put, mark
+from paths24 import N, EVIDENCE, read, sha, put, mark
 from bridge24 import Operators
 from learn import forecast
 import lightgbm as lgb
@@ -35,7 +35,7 @@ def load_bank():
     assert info["axis"] == sha(N / "reviewed24/catalogue.npz")
     assert info["manifest"] == sha(N / "reviewed24/operational/provenance.json")
     assert info["veto"] == sha(N / "reviewed24/operational/direct_2025.npz")
-    with np.load(DEST / "history.npz") as f:
+    with np.load(EVIDENCE / "established.npz") as f:
         z = {k: f[k] for k in f.files}
     assert z["cut"] == 2025 and z["hist_upper"].max() <= z["cut"]
     bank = np.load(DEST / "bank.npy", mmap_mode="r")

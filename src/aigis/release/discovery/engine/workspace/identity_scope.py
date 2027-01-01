@@ -5,7 +5,8 @@ Read the same signed development pool as operational.build_history, restricted t
 import json
 from pathlib import Path
 import numpy as np
-from paths24 import N, A, sha, table
+from paths24 import N, A, EVIDENCE, sha, table
+from workspace.evidence import annotate, index_reports, reviewed_route
 from expanded import parents
 from research.phase20.molecules import canonical
 
@@ -20,11 +21,14 @@ def describe(rows, ids, view):
     path = N / "reviewed24/reports.npz"
     spec = json.loads((path.parent / "operational/provenance.json").read_bytes())
     assert sha(path) == next(v for k, v in spec["sources"].items() if Path(k).name == "reports.npz")
-    with np.load(path) as r:
-        ix = np.isin(r["g"], groups) & (r["year"] > 0) & (r["year"] <= 2025) & (r["y"] >= 0) & ~r["undated"]
-        x = {k: r[k][ix] for k in ["g", "i", "row", "doc", "year", "y", "ep"]}
+    with np.load(path) as r, np.load(EVIDENCE / "reasons.npz") as rules, np.load(EVIDENCE / "values.npz") as details:
+        ix = np.isin(r["g"], groups)
+        x = {k: r[k][ix] for k in ["g", "i", "row", "doc", "year", "y", "ep", "source"]}
+        x["reason"] = rules["reason"][ix]
+        x.update({k: details[k][ix] for k in ("value", "rel", "ref", "assay", "uncertain_origin")})
+    entries = index_reports(x)
     selected = np.flatnonzero(np.isin(h["h_g"], groups))
-    # An excluded assay cancels the entire pair in the operational signed pool.
+    # Withheld observations remain in the exclusion mask and cannot support an anchor.
     # Join only observations with a released, unconflicted sign and require exact count/identity parity.
     by = {}
     for j in selected:
@@ -32,12 +36,12 @@ def describe(rows, ids, view):
     records = {}
     for k, key in enumerate(zip(x["g"], x["row"])):
         j = by.get(key)
-        if j is not None:
+        if j is not None and x["reason"][k] == 0:
             assert x["y"][k] == h["h_y"][j] and allowed[int(x["doc"][k])]
             records.setdefault(j, []).append(k)
     assert all(len(records.get(j, [])) == int(h["h_count"][j]) for j in selected)
     # A canonical isomeric SMILES match is stronger than group membership.
-    address = sorted({int(x["i"][k]) for ks in records.values() for k in ks})
+    address = sorted({int(x["i"][k]) for k in np.flatnonzero(np.isin(x["reason"], [0, 4, 5]))})
     if address:
         assert not ids["veto"][address].any()
         sm, _ = parents(np.array(address, dtype="i4"))
@@ -61,6 +65,7 @@ def describe(rows, ids, view):
         unresolved = 0
         support = {"active": [], "weak": []}
         for rec in hist:
+            annotate(rec, x, entries.get((g, int(rec["row"])), ()), r["smiles"], text, docs)
             if rec["status"] not in support:
                 continue
             j = by[g, int(rec["row"])]
@@ -111,6 +116,7 @@ def describe(rows, ids, view):
         exact_anchor = bool((mapped >= 0).any())
         est_anchor = bool(a["legacy_ok"][mapped[mapped >= 0]].any())
         weak_mapped = bool((weak >= 0).any())
+        route = reviewed_route(support["active"], support["weak"], r["mask"]["active"])
         r["identity"] = dict(
             parent_only=exact,
             mixed=partial,
@@ -123,7 +129,10 @@ def describe(rows, ids, view):
             same_parent_active=exact_anchor,
             same_established_active=est_anchor,
             same_parent_weak=weak_mapped,
-            use_reviewed=bool(support["active"]),
+            matched_conflicts=sum(v["status"] == "conflict" and v["basis"] != "identity_group" for v in hist),
+            matched_withheld=sum(v["status"] == "withheld" and v.get("parent_observations", 0) > 0 for v in hist),
+            reviewed_route=route,
+            use_reviewed=route is not None,
             use_established=exact_anchor or (not r["mask"]["active"] and weak_mapped),
         )
         r["matched_support"] = support

@@ -1,8 +1,10 @@
 # How AIGIS predicts protein targets
 
-**Software 1.2.0 · Architecture 1.0**
+**Software 1.2.1 · Architecture 1.0**
 
 [Additional targets](additional-targets.md) applies the six-stage workflow to recognised compounds. Only its isolated scorer admits a known parent through the overlap checks. The Overall view can contain measured targets. The additional rankings exclude historical assignments and sequence equivalents before selection. Ordinary Target prediction retains the existing overlap rules.
+
+The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory Reviewed ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The fitted ranking for parents with an active is unchanged.
 
 The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The architecture reference and long guide remain the 1.1.0 editions.
 

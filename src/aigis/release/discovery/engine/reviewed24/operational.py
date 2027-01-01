@@ -1,13 +1,14 @@
 import json
 import pandas as pd
 import numpy as np
-from paths24 import A, sha, pin, table
+from paths24 import A, EVIDENCE, sha, pin, table
 from cohorts import encodepair, SEQSTRIDE
 from prepare import load, R
 from functools import lru_cache
 
 OUT = R / "operational"
 HISTORY = OUT / "history_2025.npz"
+CURATED = EVIDENCE / "reviewed.npz"
 MASK = OUT / "direct_2025.npz"
 MANIFEST = OUT / "provenance.json"
 RELATED = {
@@ -44,7 +45,7 @@ def view():
     a = catalogue_data()
     m = load(MASK, "pair", "first", "flags")
     h = load(
-        HISTORY,
+        CURATED,
         "h_g",
         "h_row",
         "h_y",

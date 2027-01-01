@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.2.1 · 1 January 2027
+
+The [Additional targets workspace](docs/additional-targets.md) separates measured potency, conflicting or withheld evidence and curated mechanisms. It excludes confirmed direct mechanisms before selection. An exploratory chemical neighbour route can rank Reviewed targets for matching weak-only parents with no group active. The update requires the matching private evidence supplement. Ordinary prediction, the 1 µM threshold and model weights are unchanged.
+
 ## 1.2.0 · 31 December 2026
 
 The local workspace now includes [Additional targets](docs/additional-targets.md) alongside Target prediction. Explore a known parent by ChEMBL ID or SMILES, compare Overall with History, and export the eligible additional rankings. Established supports a measured-panel Joint Prediction update. Reviewed retains its independent ranking.

@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 N = Path(os.environ["AIGIS_DISCOVERY_DATA"])
+EVIDENCE = Path(os.environ["AIGIS_DISCOVERY_EVIDENCE"])
 B = N.parent
 A = N / "inputs"
 E = B / "phase12_expansion_2026-12-16"

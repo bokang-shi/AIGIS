@@ -1,10 +1,10 @@
-# Install AIGIS 1.2.0
+# Install AIGIS 1.2.1
 
 Use CPython 3.11. The public package checks structures and opens a local workspace. Prediction on new compounds needs separately provisioned fitted assets. The [public explorer](https://bokang-shi.github.io/AIGIS/examples.html) displays saved examples.
 
 [Preview](#start-without-a-private-model) · [Private installation](#install-against-existing-private-storage) · [Windows](#windows-browser-launch) · [Run](#run-a-prediction) · [Evidence](#read-the-evidence) · [Troubleshooting](#troubleshooting)
 
-[Download AIGIS 1.2.0](https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.0) for the wheel, checksums, user guide and example library. In a fresh Python 3.11 environment, install the downloaded wheel with `python -m pip install "numpy==1.26.4" ./aigis-1.2.0-py3-none-any.whl`. The source installation below is an alternative.
+Use the 1.2.1 wheel supplied with this build or build from the source checkout. In a fresh Python 3.11 environment, install the wheel with `python -m pip install "numpy==1.26.4" ./aigis-1.2.1-py3-none-any.whl`. The source installation below is an alternative.
 
 ## Start without a private model
 
@@ -58,7 +58,7 @@ The [illustrated guide](AIGIS_User_Guide.pdf) covers the first prediction. The [
 
 The [Additional targets guide](additional-targets.md) covers the optional desktop history bank, ChEMBL IDs, parent matching and measured panels. A configured installation shows both tasks after one sign-in.
 
-For an upgrade, keep the previous environment and private files. Install the new package in a separate environment. The 1.2.0 runtime can reuse the validated 1.1.1 cache and configuration. Pass the previous descriptor explicitly for ordinary prediction, or bind it in the new version folder with absolute paths. To roll back, open the original 1.1.1 launcher in its own environment with its original descriptor.
+For an upgrade, keep the previous environment and private files. Install the new package in a separate environment. The 1.2.1 runtime reuses the validated 1.1.1 model cache. Additional targets also needs the [1.2.1 evidence supplement](additional-targets.md) and the 1.2.0 history bank. Use a separate descriptor for this combination. For ordinary prediction alone, omit the history and evidence keys. To roll back, open the original 1.2.0 launcher in its own environment with its original descriptor.
 
 ### Configure a Windows workstation
 
@@ -67,12 +67,12 @@ Use this one-time setup for a new private installation. Keep the original paired
 ```powershell
 $root = Join-Path $env:LOCALAPPDATA "AIGIS"
 New-Item -ItemType Directory -Force -Path $root | Out-Null
-python -m aigis.release.fast_install .\paired.json "$root\1.2.0"
-aigis check --installation "$root\1.2.0\aigis.json"
+python -m aigis.release.fast_install .\paired.json "$root\1.2.1"
+aigis check --installation "$root\1.2.1\aigis.json"
 aigis serve --open
 ```
 
-`predict`, `batch`, `serve` and the Python prediction API use the explicit installation first, then the absolute path in `AIGIS_INSTALLATION`. On Windows outside PBS they next look for `%LOCALAPPDATA%\AIGIS\1.2.0\aigis.json`. An operator may install elsewhere and set `$env:AIGIS_INSTALLATION = "D:\Models\AIGIS\aigis.json"`. Use `aigis serve --prepare-only --open` for preview. The checkout's [Windows launcher](../scripts/Launch_AIGIS.cmd) also accepts an explicit path and opens preview when unconfigured.
+`predict`, `batch`, `serve` and the Python prediction API use the explicit installation first, then the absolute path in `AIGIS_INSTALLATION`. On Windows outside PBS they next look for `%LOCALAPPDATA%\AIGIS\1.2.1\aigis.json`. An operator may install elsewhere and set `$env:AIGIS_INSTALLATION = "D:\Models\AIGIS\aigis.json"`. Use `aigis serve --prepare-only --open` for preview. The checkout's [Windows launcher](../scripts/Launch_AIGIS.cmd) also accepts an explicit path and opens preview when unconfigured.
 
 Keep generated arrays and compiled libraries private. Rebuild in a new directory after changing fitted assets, the machine or numerical environments. Retain the original wheel, manifest and fit inventories for [rollback](history.md). See [timings, parity and memory limits](inference-performance.md) before sizing a batch.
 

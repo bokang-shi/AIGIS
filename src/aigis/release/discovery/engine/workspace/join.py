@@ -6,7 +6,7 @@ A request fixes one comparable series, one binding endpoint and a 1 uM split.
 
 from pathlib import Path
 import numpy as np
-from paths24 import N, sha, put
+from paths24 import N, EVIDENCE, sha, put
 from jointplus24 import disclosure
 from jointplus24.disclosure import apply_disclosures, rank_targets
 
@@ -28,7 +28,7 @@ def prepare(panel, rows):
         len({r["g"] for r in rows}) == len(rows) and len({r["fp"] for r in rows}) == len(rows),
         "use distinct parents. Repeated fingerprints and aliases cannot exchange results.",
     )
-    with np.load(N / "reviewed24/catalogue.npz") as c, np.load(N / "live24/bank/history.npz") as z:
+    with np.load(N / "reviewed24/catalogue.npz") as c, np.load(EVIDENCE / "established.npz") as z:
         axis = z["eligible"]
         seq = c["legacy_seq_group"][axis]
         ids = dict(zip(c["legacy_acc"][axis], seq))
