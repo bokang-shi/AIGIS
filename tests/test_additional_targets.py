@@ -54,6 +54,9 @@ class AdditionalTargets(unittest.TestCase):
         self.assertIn("workspace/dice.cpp", pins["engine"])
         self.assertIn("worker.py", pins["engine"])
         discovery._check(discovery.ENGINE, pins["engine"])
+        self.assertEqual(set(pins["evidence"]), {
+            "established.npz", "mechanisms.json", "reasons.npz", "receipt.json", "reviewed.npz", "values.npz"
+        })
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             settings = root / "aigis.json"
@@ -65,6 +68,9 @@ class AdditionalTargets(unittest.TestCase):
             ordinary = configuration(settings)
             settings.write_text(json.dumps(dict(files, discovery="bank")))
             self.assertEqual(ordinary, configuration(settings))
+            settings.write_text(json.dumps(dict(files, discovery="bank", evidence="supplement")))
+            self.assertEqual(ordinary, configuration(settings))
+            (root / "bank").mkdir()
             with self.assertRaises((ValueError, FileNotFoundError)):
                 discovery.configured(settings)
 

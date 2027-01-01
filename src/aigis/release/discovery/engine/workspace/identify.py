@@ -5,7 +5,7 @@ import os, json, sys, re
 from types import SimpleNamespace
 from pathlib import Path
 import known, operational
-from workspace.supplement import extend
+from workspace.supplement import extend, known_mechanisms
 from workspace.identity_scope import describe, allow
 import numpy as np
 import pandas as pd
@@ -66,6 +66,7 @@ def run(path):
                     fp=__import__("hashlib").sha256(fp).hexdigest(),
                     mask=m,
                     evidence=e,
+                    mechanisms=known_mechanisms(g, text),
                     measured=extra,
                     added=added,
                 )
@@ -92,8 +93,12 @@ def reviewed(path):
         x["label"]
         for x in json.loads((path / "request.json").read_bytes()).get("panel", {}).get("measurements", [])
     }
+    weak_only = []
     for row in data:
         if "g" not in row or not allow(row, "use_reviewed") or row["label"] in senders:
+            continue
+        if row["identity"]["reviewed_route"] == "chemical_neighbours":
+            weak_only.append(row)
             continue
         opt = SimpleNamespace(
             g=None,
@@ -117,6 +122,9 @@ def reviewed(path):
         r = json.loads((loc / "receipt.json").read_bytes())
         assert r["group"] == row["g"] and r["query_fp_sha"] == row["fp"]
         put(path / f"reviewed_{row['slot']}.json", dict(src=str(loc), sha=sha(loc / "receipt.json")))
+    if weak_only:
+        from workspace.unanchored import predict
+        predict(path, weak_only)
 
 
 if __name__ == "__main__":

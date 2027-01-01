@@ -12,13 +12,13 @@ from pypdf import PdfReader
 from check_examples import match
 from observed import LIBRARY, REVIEWED, SELECTIVE, SINGLE
 
-GUIDE = 'AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
-REFERENCE = 'AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf'
+GUIDE = 'AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
+REFERENCE = 'AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf'
 
 
 def verify_pdf(filename: Path, title: str, complete: bool):
     pdf = PdfReader(filename, strict=True)
-    match(pdf.metadata.title == 'AIGIS v1.1.0 — ' + title, filename.name)
+    match(pdf.metadata.title == 'AIGIS v1.2.1 — ' + title, filename.name)
     targets = {page.indirect_reference.idnum for page in pdf.pages}
     pages = []
     count = len(pdf.pages)
@@ -44,6 +44,8 @@ def verify_pdf(filename: Path, title: str, complete: bool):
             match({'Contents', 'Study plan', 'Map', 'Glossary'} <= notices, tag + ' navigation')
         if not complete:
             match({'Map', 'Modes', 'Commands', 'Evidence'} <= notices, tag + ' quick links')
+        if number > 1 or not complete:
+            match('Recovery' in notices, tag + ' recovery navigation')
         for font in page['/Resources']['/Font'].values():
             obj = font.get_object()
             match('/FontFile2' in obj['/FontDescriptor'] and '/ToUnicode' in obj, tag + ' embedded font')
@@ -56,7 +58,7 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         '2,117',
         '20,429',
         '2,607',
-        'AIGIS 1.1.0',
+        'AIGIS 1.2.1',
         'Architecture v1.0',
         'Full proteome',
         'aigis serve',
@@ -66,6 +68,11 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         '0.827115',
         '0.675034',
         '0.716624',
+        'CHEMBL25',
+        'Additional targets',
+        '0.2752',
+        'PTGS1',
+        'PTGS2',
         'Q9Y5N1',
         'Q15858',
         'O76039',
@@ -86,7 +93,7 @@ def verify_pdf(filename: Path, title: str, complete: bool):
             for item in pdf.outline
             if not isinstance(item, list) and re.match(r'^\d\d ', item.title)
         ]
-        match(len(starts) == 13 and starts[0] == 4 and starts == sorted(starts), 'chapter navigation')
+        match(len(starts) == 14 and starts[0] == 4 and starts == sorted(starts), 'chapter navigation')
         spans = [(a, b - 1) for a, b in zip(starts, starts[1:] + [count + 1])]
         index = Path(__file__).with_name('README.md').read_text(encoding='utf-8')
         indexed = [(int(a), int(b)) for a, b in re.findall(r'\| (\d+)–(\d+) \|', index)]
@@ -105,6 +112,9 @@ def verify_pdf(filename: Path, title: str, complete: bool):
             'When can a community admit a rival?',
             'Watch one protein move from five to six',
             'Find the model behind each calculation',
+            'Calculate the chemistry-only ranking',
+            'Use a partially measured library',
+            'Verify a recovery and reproduce it',
             'Find the decisive speaker from the downloads',
             'Follow two proteins into the offer set',
             'Follow votes through six molecules',
@@ -135,7 +145,7 @@ def verify_pdf(filename: Path, title: str, complete: bool):
         ]:
             match(any(all(row[0] in text for row in rows) for text in pages), label + ' observations')
     else:
-        match(count == 8, 'Unexpected reference page count')
+        match(count == 12, 'Unexpected reference page count')
     digest = hashlib.sha256(filename.read_bytes()).hexdigest()
     print(filename.name, count, 'pages,', links, 'internal links, SHA-256', digest)
 
@@ -151,7 +161,7 @@ if __name__ == '__main__':
     figure = PdfReader(out / 'architecture.pdf', strict=True)
     match(len(figure.pages) == 1, 'One manuscript diagram')
     svg = (out / 'architecture.svg').read_text(encoding='utf-8')
-    match('role="img"' in svg and '<desc ' in svg and '1.1.0' in svg, 'SVG description')
+    match('role="img"' in svg and '<desc ' in svg and '1.2.1' in svg, 'SVG description')
     content = ' '.join(figure.pages[0].extract_text().split())
     for stage in ('Molecular input and representation', 'Molecular prediction and reference-ligand evidence',
                   'Protein-aware candidate generation', 'Evidence integration, candidate admission and ranking',

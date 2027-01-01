@@ -37,7 +37,8 @@ def configuration(config=None):
     path = Path(config).expanduser().absolute()
     data = checked_json(path.read_bytes())
     if set(data) in ({"installation", "admission"}, {"installation", "admission", "runtime"},
-                     {"installation", "admission", "runtime", "discovery"}):
+                     {"installation", "admission", "runtime", "discovery"},
+                     {"installation", "admission", "runtime", "discovery", "evidence"}):
         # Only a trusted operator file may bind paths. Requests reject extra fields.
         return tuple((path.parent / data[k]).resolve(strict=True) if k in data else None
                      for k in ("installation", "admission", "runtime"))

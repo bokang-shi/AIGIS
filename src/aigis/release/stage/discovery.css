@@ -39,6 +39,12 @@
 #d-output td.active { color:#0a7045; font-weight:600; }
 #d-output td.weak { color:#964b23; }
 #d-output td.unsigned { color:var(--muted); }
+#d-output td.conflict,#d-output td.withheld { color:#8e401a; font-weight:600; }
+#d-output td.mechanism { color:#1a5269; }
+#d-output .d-mechanisms { margin:8px 0; font-size:14px; max-width:68ch; overflow-wrap:anywhere; }
+#d-output .d-mechanisms summary { cursor:pointer; color:var(--ink); font-weight:600; }
+#d-output .d-observation { margin:9px 0 2px; font-size:13px; }
+#d-output .d-ref { overflow-wrap:anywhere; }
 #d-output .d-ref { font-family:var(--font-technical); font-size:13px; }
 #d-output .d-bar { display:block; margin:0 0 10px; border-radius:4px; height:5px; width:100%; background:var(--wash); }
 #d-choice { max-width:230px; }

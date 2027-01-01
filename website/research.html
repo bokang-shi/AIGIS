@@ -33,13 +33,14 @@
     <header class="page-top">
       <p class="kicker">Development evidence</p>
       <h1>Model evaluation</h1>
-      <p class="lede">Two studies ask different questions. Can AIGIS find further targets for a known compound? How much does a related library help retrieve active targets?</p>
+      <p class="lede">Can AIGIS find further targets for a known compound, even without a qualifying active measurement? How much does a related library help retrieve active targets?</p>
     </header>
     <div class="reading">
       <aside>
         <nav class="toc" aria-label="On this page">
           <span>On this page</span>
           <a href="#additional">Additional targets</a>
+          <a href="#recovery">Weak evidence</a>
           <a href="#study">Library study design</a>
           <a href="#results">Target retrieval</a>
           <a href="#response">Selectivity</a>
@@ -67,6 +68,14 @@
           <p>The method ranked a later active first for <strong>31 of 96 compounds</strong>. Eligible Agreement did so for 16 and the H specialist with refill for 27. Against Agreement, MAP@10 rose by 0.12326 (paired 95% interval +0.05155 to +0.19949), with eight more active and six more weak returns. The smaller gain over H was uncertain (+0.02221, interval -0.01754 to +0.06254).</p>
           <p>This retrospective study tested the discovery method with earlier history. The installed workspace uses a later snapshot. A target absent from the records still requires experimental confirmation.</p>
           <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/additional-targets.md">All eight methods and scores ↗</a> · <a href="https://github.com/bokang-shi/AIGIS/releases/download/v1.2.0/AIGIS_1.2.0_Brief.pdf">One-page report (PDF) ↗</a> · <a href="documentation.html#additional">Try it locally →</a></p>
+        </section>
+        <section id="recovery">
+          <h2>When only weak measurements qualify</h2>
+          <p><strong>Aspirin (CHEMBL25)</strong> has a documented cyclooxygenase mechanism. In the historical data, no direct measurement qualifies as active under the human protein rule. AIGIS 1.2.1 explains the evidence for PTGS1 and PTGS2 and excludes both from additional predictions. It can now rank other proteins using measured activity from chemically similar compounds.</p>
+          <p>Across 1,282 approved parent compounds, Reviewed coverage grew from <strong>554 to 830</strong> (43.2% to 64.7%). Of the 276 additional lists, 273 were for compounds already served by Established. Only three compounds gained their first list in either catalogue.</p>
+          <p>In six historical windows, 688 of 1,994 prediction cases had a later active target. The chemistry route achieved <strong>0.27523 MAP@10</strong>, compared with 0.27519 for the nearest active neighbour and 0.00587 for popularity. The difference from the nearest neighbour was uncertain (paired 95% interval −0.02942 to +0.02966).</p>
+          <p class="small">The change expands access to Reviewed. Evidence for recovery beyond Established remains sparse. These cases differ from the 96-compound comparison above.</p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/assay-recovery.md">Assay sources, controls and results ↗</a> · <a href="documentation.html#additional">Try aspirin locally →</a></p>
         </section>
         <section id="study">
           <h2>Library study design</h2>
@@ -111,7 +120,7 @@
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.0 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.2.1 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

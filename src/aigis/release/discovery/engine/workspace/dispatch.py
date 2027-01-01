@@ -10,7 +10,7 @@ from paths24 import N, G, A, V, sha, put, table
 
 HERE = Path(__file__).resolve().parent
 LOCAL = N / "live24"
-VERSION = "24.7"  # Version of the additional-target scoring policy.
+VERSION = "24.8"  # Version of the additional-target scoring policy.
 from workspace import join, weak
 
 
@@ -27,6 +27,7 @@ def sources(row):
             (4, "Installed ligand reference"),
             (8, "Related assignment under review"),
             (16, "ChEMBL 36 assay registration"),
+            (32, "Curated single-protein mechanism or sequence equivalent"),
         ]
         if row["flags"] & num
     ]
@@ -48,6 +49,8 @@ def history(r, registry, cat):
             dict(
                 registry[acc],
                 status=row["status"],
+                **{k: row[k] for k in ("basis", "counts", "observations", "omitted_observations",
+                                        "detail_endpoints", "detail_year", "parent_observations") if k in row},
                 source=sources(row),
                 identity_scope=row.get("identity_scope", "exclusion"),
                 parent_records=int(row.get("parent_records", 0)),
@@ -58,6 +61,9 @@ def history(r, registry, cat):
                 first=year(row["year"]) or year(row["first"]),
                 last=year(row["last_year"]),
                 reports=int(row["reports"] or 0),
+                withheld_reports=sum(row.get("counts", {}).get(k, 0) for k in (
+                    "nonhuman_assay", "origin_unverified", "assignment_review"
+                )),
                 reference=row["publication_id"] or row["doc"],
                 endpoints=ep,
                 established=row["t"] in mask["established_t"],
@@ -86,7 +92,7 @@ def history(r, registry, cat):
                 parent_reference=None,
             )
         )
-    return sorted(out, key=lambda d: (["active", "weak", "unsigned"].index(d["status"]), d["accession"]))
+    return sorted(out, key=lambda d: (["active", "weak", "conflict", "withheld", "mechanism", "unsigned"].index(d["status"]), d["accession"]))
 
 
 def established(r, raw, registry, cat, docs, context=None):
@@ -212,7 +218,38 @@ def established(r, raw, registry, cat, docs, context=None):
     )
 
 
+def chemical(path, r, registry, cat):
+    assert r["identity"]["matched_weak"] and not r["mask"]["active"]
+    output = path / f"chemical_{r['slot']}.json"
+    receipt = load(output.with_suffix(".receipt.json"))
+    assert receipt == dict(sha=sha(output), source=sha(HERE / "unanchored.py"), vote=sha(HERE / "chemical.py"))
+    data = load(output)
+    assert data["group"] == r["g"] and data["query_fp_sha"] == r["fp"] and data["slot"] == r["slot"]
+    assert data["history_cut"] == 2025 and data["method"] == "chemical_neighbours"
+    assert data["masked"] == len(r["mask"]["row"]) and len(data["targets"]) == min(10, data["nominees"])
+    result = []
+    previous = float("inf")
+    for target in data["targets"]:
+        t = target.pop("row")
+        assert 0 <= t < len(cat["acc"]) and t not in r["mask"]["row"]
+        assert target["rank"] == len(result) + 1 and 0 < target["score"] <= previous
+        previous = target["score"]
+        assert target["chemical_only"] and not target["protein"] and target["profile"] is None
+        assert any(v["sign"] == "active" for v in target["witnesses"])
+        assert all(v["group"] != r["g"] and 0 < v["similarity"] <= 1.000001
+                   and 0 < v["year"] <= 2025 for v in target["witnesses"])
+        result.append(dict(registry[str(cat["acc"][t])], **target))
+    if not result:
+        return None
+    return dict(name="Reviewed · Chemistry only", budget=20429, excluded=data["masked"],
+                nominees=data["nominees"], method=data["method"], evidence_snapshot=2025,
+                exploratory=True, targets=result)
+
+
 def reviewed(path, r, registry, cat):
+    if r["identity"]["reviewed_route"] == "chemical_neighbours":
+        return chemical(path, r, registry, cat)
+    assert r["identity"]["reviewed_route"] == "signed_mix"
     note = path / f"reviewed_{r['slot']}.json"
     if not note.exists():
         return None
@@ -301,7 +338,9 @@ def merge(path):
         research=True,
         scope="Historical records through nominal 2025. Registration may be later. Selected ChEMBL 36 assay registrations also exclude targets.",
         overall="Original Established Agreement molecular scores with only the overlap veto lifted in a private process.",
-        attribution="Prior-record exclusions include gallery assignments, uncertain measurements, sequence equivalents and selected ChEMBL 36 registrations. Added registration IDs provide no activity values.",
+        attribution="Prior exclusions include measurements, gallery assignments, sequence equivalents, verified direct mechanisms and selected ChEMBL 36 registrations. Family annotations supply no individual signs.",
+        threshold_nm=1000,
+        evidence_policy="Eligible bounds or measurements at or below 1 µM qualify as active and values above as weak. Discordant signs are excluded. These labels do not establish clinical activity.",
         interpretation="Additional targets are hypotheses for follow-up. Priorities are specific to each track and have no affinity units.",
         results=[],
     )
@@ -354,7 +393,10 @@ def merge(path):
         )
         h = history(r, registry, cat)
         lookup = {t["accession"]: t["status"] for t in h}
+        assert len(lookup) == len(h)
         one["history"] = h
+        one["mechanisms"] = [dict(m, proteins=[registry[k] for k in m["members"] if k in registry])
+                             for m in r["mechanisms"]]
         o = load(path / "overall.json")[str(slot)]
         assert len(o["targets"]) == 10 and len(set(o["targets"])) == 10
         assert [k in lookup for k in o["targets"]] == o["prior"]
@@ -396,12 +438,19 @@ def merge(path):
         for catname in ["established", "reviewed"] if settings["reviewed"] else ["established"]:
             v = one[catname]
             if v is None:
-                assert not scope["use_" + catname], "Missing eligible prediction bundle"
+                assert (not scope["use_" + catname] or
+                        (catname == "reviewed" and scope["reviewed_route"] == "chemical_neighbours")), (
+                    "Missing eligible prediction bundle"
+                )
                 continue
-            assert len(v["targets"]) == 10 and not set(t["accession"] for t in v["targets"]) & set(lookup)
-            assert len(set(t["accession"] for t in v["targets"])) == 10
+            n = len(v["targets"])
+            assert (1 <= n <= 10 if v["method"] == "chemical_neighbours" else n == 10)
+            assert not set(t["accession"] for t in v["targets"]) & set(lookup)
+            assert len(set(t["accession"] for t in v["targets"])) == n
         if not one["established"] and not one["reviewed"]:
             one["explanation"] = (
+                "No supported unmeasured targets in this catalogue. Overall and History remain available."
+                if settings["reviewed"] and scope["reviewed_route"] == "chemical_neighbours" else
                 "No usable signed profile matches this parent and catalogue. Overall and History remain available."
             )
         notes = []
@@ -418,9 +467,14 @@ def merge(path):
                     "Weak-only scoring requires no historical active anywhere in the group, including related forms."
                 )
         if settings["reviewed"] and not one["reviewed"]:
-            notes.append("Reviewed requires an active measured for this parent.")
+            if scope["reviewed_route"] == "chemical_neighbours":
+                notes.append("No unmeasured target had positive chemical support in Reviewed.")
+            else:
+                notes.append("Reviewed requires a matching active or a matching weak measurement with no active in the group.")
+        if one["reviewed"] and one["reviewed"]["method"] == "chemical_neighbours":
+            notes.append("Exploratory Reviewed ranking from chemical neighbours only. No qualifying active anchor. The list may have fewer than ten targets.")
         one["eligibility_notes"] = notes
-    encoded = json.dumps(packet, ensure_ascii=True, allow_nan=False, indent=2)
+    encoded = json.dumps(packet, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
     (path / "result.json").write_text(encoded + "\n", encoding="utf8")
     return packet
 

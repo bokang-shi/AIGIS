@@ -21,9 +21,10 @@ CHAPTER_FILES = [
     'measure',
     'research',
     'appendix',
+    'recovery',
 ]
-GUIDE = 'AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
-REFERENCE = 'AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf'
+GUIDE = 'AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf'
+REFERENCE = 'AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf'
 
 
 def chapters(parts):
@@ -38,7 +39,7 @@ def chapters(parts):
 
 if __name__ == '__main__':
     # Use the date of the research edition in the PDF metadata by default.
-    os.environ.setdefault('SOURCE_DATE_EPOCH', '1798588800')
+    os.environ.setdefault('SOURCE_DATE_EPOCH', '1798761600')
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--out', type=Path, required=True)
     mode = cli.add_mutually_exclusive_group()

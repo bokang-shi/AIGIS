@@ -2,7 +2,7 @@
 
 Use this task for compounds with historical assay records. For a new molecule, start with **Target prediction**. Both tasks run in the same local browser session.
 
-[Illustrated guide, page 4](AIGIS_User_Guide.pdf#page=4) · [ChEMBL 36 results](evidence/additional-targets.md) · [Local timings](inference-performance.md#additional-targets-in-120)
+[Illustrated guide, page 4](AIGIS_User_Guide.pdf#page=4) · [ChEMBL 36 results](evidence/additional-targets.md) · [Aspirin and weak history](evidence/assay-recovery.md) · [Local timings](inference-performance.md#additional-targets-in-121)
 
 ## Try a known compound
 
@@ -14,10 +14,24 @@ Use this task for compounds with historical assay records. For a new molecule, s
 | View | What it shows |
 | --- | --- |
 | Additional | Up to ten eligible hypotheses per catalogue after historical exclusions. Use the catalogue selector to switch lists. |
-| History | Active, weak and unresolved assignments. Matching parents, related forms and mixed records are distinguished. |
+| History | One row per excluded protein. Select the accession for endpoint, units, source, eligibility and parent attribution. |
 | Overall | The Established Agreement ranking with the recognised parent admitted. Known targets may appear here. |
 
-**How to read an empty list.** A recognised identity can have historical records without a qualifying profile for the submitted parent. Reviewed requires an active record for that parent. Established can also score certain weak-only parents when the group has no historical active. Unrecognised inputs get a row-level explanation. Use separate requests for distinct parents in the same identity group.
+## Reading History
+
+**Active** and **Weak** describe qualifying measurements through nominal 2025. Active requires a value at or below 1 µM. Weak requires a value above 1 µM. A bound counts only if it determines a side. For example, >1,000 nM is weak and ≥1,000 nM is indeterminate. Weak does not establish an absence of pharmacological activity. Assay duration and irreversible mechanisms can affect measured potency.
+
+**Conflict** means opposite eligible signs occur within an endpoint, across endpoints or across related forms. **Withheld** marks assay or assignment review. **Curated** marks a direct single-protein mechanism exclusion without a qualifying measurement. **Unresolved** covers the remaining exclusions, including registrations without signed values. Select an accession for the reason. Up to twelve qualifying or source-reviewed observations are displayed per protein with the number omitted. Source IDs identify a ChEMBL activity or BindingDB record. Counts are proteins unless explicitly marked as measurements.
+
+The header shows available curated mechanisms for the matching parent separately. A verified human direct mechanism can exclude an individual protein even without a potency label. Family and complex annotations provide context without assigning a sign to every member. An empty annotation list does not rule out a known mechanism.
+
+## Weak-only Reviewed predictions
+
+A matching active measurement selects the existing Reviewed profile model. If only weak measurements match and the identity group has no active, **Reviewed · Chemistry only** can instead propose up to ten targets across the 20,429-protein catalogue. It uses two rankings of 256 neighbouring identities, based on the five molecular fingerprints. The query group cannot vote. Positive neighbour support is required and weak observations reduce the score. Historical exclusions still apply. The list can be short or empty. Established keeps its weak-only model when matching weak evidence maps to the historical panel.
+
+This route is exploratory. In six temporal development windows ending in 2025, 688 of 1,994 weak-history episodes had a later qualifying active on the same parent. MAP@10 was 0.2752 on those positive episodes, compared with 0.0059 for popularity and 0.2752 for nearest active similarity. It recovered 320 of 870 later actives, including just one of 25 outside Established. Across all episodes it also returned 479 of 3,894 later weak pairs. A stricter historical entry-date check gave 0.2325 MAP@10 on 432 positive episodes. The approved subset was small and less successful. In a separate comparison using saved forecasts, the two methods shared the same parents, candidate masks and graded pairs. Over 1,128 overlapping journal episodes, Established led on MAP@10 (0.2620 versus 0.2469 across 371 positives). The chemical route found 13 later active pairs missed by Established and missed 32 found by Established. The paired interval for the MAP difference included zero. Historical training and donor sources differed. Use the route as a complementary hypothesis list.
+
+**How to read an empty list.** A recognised parent may have only a registration, an unresolved history, a related form with an active or no supported candidates. The History and Overall views remain available. Use separate requests for distinct parents in the same group.
 
 Historical exclusions cover recorded measurements, unresolved assignments, relevant related forms, sequence equivalents and selected ChEMBL 36 registrations. Registration alone gives no activity value. The fitted discovery models use data through 2023 with a nominal 2025 history snapshot. Registration and annotation dates can be later. Absence from this bank does not establish novelty. Scores are specific to each ranking and have no affinity units.
 
@@ -49,8 +63,8 @@ For measured panels, include a `panel` object with `comparable` set to true, `en
 
 The desktop task requires the separately provisioned Windows history bank, compatible fitted models, the matching shared reference layout and native libraries. The public wheel provides inference code and source checksums. GitHub Pages displays saved examples.
 
-Use a new private operator descriptor. Keep the previous descriptor unchanged. Set `installation`, `admission` and `runtime` to the matching `both.json`, `specialist.json` and `runtime.json` in the same model directory. Set `discovery` to the provisioned history directory containing `inputs`, `live24`, `reviewed24` and `yearly24`. Preserve the adjacent chemical reference, fingerprint and protein registry directories supplied with the bank. Resolve relative paths from the descriptor. Never put private paths in requests.
+Use a new private operator descriptor. Keep the previous descriptor unchanged. Set `installation`, `admission` and `runtime` to the matching `both.json`, `specialist.json` and `runtime.json` in the same model directory. Set `discovery` to the provisioned history directory containing `inputs`, `live24`, `reviewed24` and `yearly24`. Set `evidence` to the separately provisioned 1.2.1 supplement directory with its receipt. By default AIGIS looks in the `evidence` subdirectory of the history bank. Startup verifies both sets of files. Preserve the adjacent chemical reference, fingerprint and protein registry directories supplied with the bank. Resolve relative paths from the descriptor. Never put private paths in requests.
 
-Run `aigis check --installation aigis.json` to check the deployment, engine files and bank receipts. Test a recognised input to exercise the fitted files. Then run `aigis serve --installation aigis.json --open`. For a desktop without the bank, omit the optional `discovery` key. Ordinary prediction works with its original descriptor.
+Run `aigis check --installation aigis.json` to check the deployment, engine files and bank receipts. Test a recognised input to exercise the fitted files. Then run `aigis serve --installation aigis.json --open`. For a desktop without the bank, omit both `discovery` and `evidence`. Ordinary prediction works with its original descriptor.
 
 Both tasks share one local queue. Only one additional-target job may be outstanding. The server releases ordinary model workers before starting a history job, so the next ordinary prediction may need to reload its models. Intermediate files are held in a private temporary directory during computation. The final result is checked against the job receipt before release.

@@ -82,22 +82,23 @@
         </section>
         <section id="additional">
           <h2>Additional targets</h2>
-          <p>For a known compound, AIGIS matches the parent structure to its historical identity group. It keeps past measurements as evidence and excludes previously recorded targets before selecting the additional ten. A related form can rule out a protein without qualifying the submitted parent for prediction.</p>
+          <p>For a known compound, AIGIS matches the parent structure to its historical identity group. It keeps past measurements as evidence and excludes previously recorded targets before selecting up to ten additional proteins. A related form can rule out a protein without qualifying the submitted parent for prediction.</p>
           <p>The <strong>Overall</strong> view shows how the Established model ranks proteins when it admits the known compound, including proteins already measured. <strong>History</strong> explains the exclusions. <strong>Additional</strong> shows the remaining eligible predictions.</p>
+          <p>Reviewed normally uses the parent’s active profile. If the parent has a qualifying weak measurement and its identity group has no qualifying active, AIGIS can use active evidence from chemically similar compounds outside the group. Unsupported positions stay empty. <a href="research.html#recovery">See the evidence for this route.</a></p>
           <p>In a comparable, partly measured library, measured compounds can inform the Established ranking for unmeasured compounds. Reviewed results stay independent. <a href="documentation.html#additional">Use the workspace</a> or <a href="research.html#additional">read the temporal comparison</a>.</p>
         </section>
         <section id="models">
           <h2>Technical guides</h2>
           <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/study/architecture.pdf">Six-stage architecture diagram (PDF) ↗</a></p>
-          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf">Architecture and workflow reference (PDF) ↗</a></p>
-          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf">Complete technical guide with worked examples (PDF) ↗</a></p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf">Architecture and workflow reference (PDF) ↗</a></p>
+          <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf">Complete technical guide · Chapter 14 covers additional target recovery (PDF) ↗</a></p>
           <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/architecture.md">Implementation notes ↗</a> · <a href="research.html">Evaluation results →</a></p>
         </section>
       </article>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.0 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.2.1 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

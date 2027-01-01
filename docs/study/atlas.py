@@ -63,14 +63,14 @@ def circuit(c, w, h):
          'Canonical structures, five fingerprints and fitted features where required.'),
         ('Molecular evidence', 'Match ligands and score evidence',
          'Distinguish active and weak measurements from untested pairs.'),
-        ('Eligible proteins', 'Transfer support and nominate candidates',
-         'Use protein relations across 2,117 or 20,429 eligible proteins.'),
+        ('Eligible proteins', 'Nominate proteins within the chosen catalogue',
+         'Use 2,117 or 20,429 proteins. Exclude known pairs for discovery.'),
         ('Candidate order', 'Resolve admission and order by accession',
          'Established can use a learned order. Joint adds library evidence.'),
         ('Ranking objective', 'Keep the order or refine the shortlist',
          'Balanced retains priorities. Selective uses evidence of weak interactions.'),
-        ('Ten ranked targets', 'Attach evidence and account for each row',
-         'Report UniProt IDs and status. Optional response preserves the ranks.'),
+        ('Ranked targets', 'Attach evidence and account for each row',
+         'Return ten per eligible input or up to ten additional hypotheses.'),
     ]
     for j,(title,rule,detail) in enumerate(rows):
         y=j*92
@@ -92,7 +92,7 @@ def circuit(c, w, h):
 def map_page(quick=False):
     return page(
         1, 'The six-stage architecture',
-        'AIGIS 1.1.0 follows Architecture v1.0. Trace one molecule down the figure. Coverage controls eligibility. Joint Prediction adds context at stage 4.',
+        'Follow a new compound down the figure. For known compounds, open Recovery in the footer. Additional targets uses the same six stages and excludes recorded proteins.',
         'Architecture v1.0   /   src/aigis/release   /   docs/architecture.md',
         figure(HEIGHT, circuit),
         label='System map',

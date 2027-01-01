@@ -110,7 +110,7 @@ def score(opt):
     import operational
     import operational_kernels
 
-    prior = operational.HISTORY
+    prior = operational.CURATED
     direct = operational.direct(g)
     provenance = operational.evidence(g)
     z = load(

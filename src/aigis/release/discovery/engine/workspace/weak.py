@@ -20,9 +20,9 @@ def read(p):
 def rows_for(rows, cat):
     chosen = {}
     for i, r in enumerate(rows):
-        if len(r["mask"]["active"]) or not r["identity"]["same_parent_weak"]:
+        if len(r["mask"]["active"]) or not r["identity"]["use_established"]:
             continue
-        mapped = cat["t"][np.asarray(r["mask"]["weak"], "i4")]
+        mapped = cat["t"][np.asarray(r["matched_support"]["weak"], "i4")]
         if not (mapped >= 0).any():
             continue
         prev = chosen.setdefault(r["g"], i)

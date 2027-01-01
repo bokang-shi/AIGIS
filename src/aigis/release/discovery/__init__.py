@@ -19,7 +19,7 @@ from .validation import validate
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-MANIFEST = "4adb20527a9e7bd7f46786ce8c348babebaa5be68d247f6b1fa67d2ec858011e"
+MANIFEST = "488b704d4b3ca99cc128acb971a674526c084bd28fa4466b9569ad3f31b39ca6"
 STAGES = frozenset({
     "Resolving historical identities",
     "Running the installed Agreement scorer",
@@ -62,13 +62,19 @@ def configured(config):
     if os.name != "nt" or os.getenv("PBS_JOBID") or not __debug__:
         raise ValueError("This history bank requires the checked Windows desktop runtime.")
     names = ("installation", "admission", "runtime")
-    if set(data) != {*names, "discovery"} or not all(type(v) is str and v for v in data.values()):
+    if set(data) not in ({*names, "discovery"}, {*names, "discovery", "evidence"}) or not all(
+        type(v) is str and v for v in data.values()
+    ):
         raise ValueError("Use the full desktop descriptor with a history bank.")
     files = tuple((path.parent / data[k]).resolve(strict=True) for k in names)
     home = files[0].parent
     if files != tuple(home / k for k in ("both.json", "specialist.json", "runtime.json")):
         raise ValueError("The history engine needs the matching desktop model bundle.")
-    bank = Bank((path.parent / data["discovery"]).resolve(strict=True), home)
+    root = (path.parent / data["discovery"]).resolve(strict=True)
+    evidence = (path.parent / data["evidence"]) if "evidence" in data else root / "evidence"
+    if not (evidence / "receipt.json").is_file():
+        raise ValueError("The Additional targets task requires the matching 1.2.1 evidence supplement. Check the operator file.")
+    bank = Bank(root, home, evidence.resolve(strict=True))
     bank.check()
     return bank
 
@@ -90,11 +96,13 @@ def _result(folder, request, limit):
 class Bank:
     root: Path
     home: Path
+    evidence: Path
 
     def check(self):
         pins = _index()
         _check(ENGINE, pins["engine"])
         _check(self.root, pins["bank"])
+        _check(self.evidence, pins["evidence"])
 
     def predict(self, installation, payload, progress, limit):
         self.check()
@@ -105,6 +113,7 @@ class Bank:
             env = installation.worker_env(folder)
             env.update(AIGIS_DISCOVERY_DATA=str(self.root),
                        AIGIS_DISCOVERY_INSTALLATION=str(self.home),
+                       AIGIS_DISCOVERY_EVIDENCE=str(self.evidence),
                        AIGIS_DISCOVERY_JOB=str(folder),
                        PYTHONPATH=str(ENGINE) + os.pathsep + env["PYTHONPATH"])
             cmd = [sys.executable, "-B", "-P", "-u", str(ENGINE / "worker.py")]

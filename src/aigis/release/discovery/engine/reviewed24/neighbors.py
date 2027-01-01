@@ -67,18 +67,24 @@ def kernel():
     return lib
 
 
-def search(lib, z, ids, width=256, *, provided=None):
+def search(lib, z, ids, width=256, *, provided=None, queries=None):
     groups, reps, where = roles(z)
     np.testing.assert_array_equal(ids["g"][reps], groups)
     assert not ids["veto"][reps].any()
     f = fingerprints(reps, ids)
     if provided is not None:
-        assert len(where) == 1
+        assert len(where) == 1 and queries is None
         f[where[0]] = provided
     p = pop(f)
     n = len(where)
     query = f[where]
     qpop = p[where]
+    if queries is not None:
+        # A submitted isomer may differ from its historical representative.
+        # Leave the common donor bank unchanged for every other recipient.
+        assert queries.dtype == np.uint8 and queries.shape == query.shape
+        query = np.ascontiguousarray(queries)
+        qpop = pop(query)
     ix = np.empty((n, 2, width + 1), "i4")
     sims = np.empty_like(ix, dtype="f4")
     for i in range(0, n, 320):

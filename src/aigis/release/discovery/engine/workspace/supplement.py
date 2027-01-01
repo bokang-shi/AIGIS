@@ -8,7 +8,7 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 import json
-from paths24 import N, sha
+from paths24 import N, EVIDENCE, sha
 
 HERE = Path(__file__).resolve()
 OUT = N / "live24" / "registrations36"
@@ -38,13 +38,33 @@ def registrations():
     return {int(g): v for g, v in rows.groupby("g")}
 
 
+@lru_cache(maxsize=1)
+def mechanisms():
+    return json.loads((EVIDENCE / "mechanisms.json").read_bytes())
+
+
+def known_mechanisms(g, smiles):
+    # Exact parent only. Never assign an individual protein the activity of its family.
+    return [{k: v for k, v in item.items() if k not in ("parent", "row")}
+            for item in mechanisms().get(str(g), ()) if item["parent"] == smiles]
+
+
 def extend(g, mask, earlier, cat, related):
     block = registrations().get(int(g))
-    if block is None:
-        return mask, earlier, [], 0
-    additions = {int(r.seq): r for r in block.itertuples()}
+    registrations_by_seq = {int(r.seq): r for r in block.itertuples()} if block is not None else {}
     known = set(map(int, mask["seq"]))
-    assert not known & set(additions)
+    assert not known & set(registrations_by_seq)
+    # Apply exclusions across the chemical closure, even though annotation is parent-specific.
+    # All direct single-protein links were checked against species, variant and sequence.
+    curated = set()
+    for item in mechanisms().get(str(g), ()):
+        if item["kind"] == "SINGLE PROTEIN":
+            index = item["row"]
+            assert item["members"] == [cat["acc"][index]]
+            curated.add(int(cat["seq_group"][index]))
+    if not curated and not registrations_by_seq:
+        return mask, earlier, [], 0
+    additions = (set(registrations_by_seq) | curated) - known
     related_seq = set()
     for t, ids in related.items():
         if int(cat["legacy_seq_group"][t]) in additions:
@@ -54,14 +74,21 @@ def extend(g, mask, earlier, cat, related):
     cur = np.searchsorted(allseq, mask["seq"])
     first = np.full(len(allseq), -1, "i2")
     first[cur] = mask["first"]
-    flags = np.array([16 if s in additions else 8 for s in allseq], "u1")
+    flags = np.array([16 if s in registrations_by_seq else (8 if s in related_seq else 0) for s in allseq], "u1")
     flags[cur] = mask["flags"]
+    if curated:
+        flags[np.isin(allseq, list(curated))] |= 32
+        earlier = earlier.copy()
+        earlier["flags"] = flags[np.searchsorted(allseq, earlier.seq.to_numpy(dtype="i4"))]
     row = np.flatnonzero(np.isin(cat["seq_group"], allseq))
     t = np.flatnonzero(np.isin(cat["legacy_seq_group"], allseq))
     novel = np.setdiff1d(row, mask["row"])
     assert len(novel) >= len(additions)
     newseq = cat["seq_group"][novel]
-    docs = ["ChEMBL 36 · document " + additions[int(k)].documents if k in additions else "" for k in newseq]
+    docs = [
+        "ChEMBL 36 · document " + registrations_by_seq[int(k)].documents
+        if k in registrations_by_seq else "" for k in newseq
+    ]
     append = pd.DataFrame(
         dict(
             g=int(g),
@@ -78,7 +105,8 @@ def extend(g, mask, earlier, cat, related):
         )
     )
     # No historical signed fields, pX values, relative strengths or labels are inferred.
-    data = pd.concat([earlier, append], ignore_index=True).sort_values("row").reset_index(drop=True)
+    data = (pd.concat([earlier, append], ignore_index=True).sort_values("row").reset_index(drop=True)
+            if len(novel) else earlier)
     assert np.array_equal(data.row.to_numpy(), row) and not data.row.duplicated().any()
     out = dict(
         mask,
@@ -101,4 +129,4 @@ def extend(g, mask, earlier, cat, related):
         if len(j):
             acc.append(str(cat["acc"][j[0]]))
     assert len(acc) == len(set(newseq))
-    return out, data, acc, len(additions)
+    return out, data, acc, len(registrations_by_seq)

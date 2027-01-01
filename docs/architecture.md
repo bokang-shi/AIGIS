@@ -1,12 +1,14 @@
 # How AIGIS predicts protein targets
 
-**Software 1.2.0 · Architecture 1.0**
+**Software 1.2.1 · Architecture 1.0**
 
 [Additional targets](additional-targets.md) applies the six-stage workflow to recognised compounds. Only its isolated scorer admits a known parent through the overlap checks. The Overall view can contain measured targets. The additional rankings exclude historical assignments and sequence equivalents before selection. Ordinary Target prediction retains the existing overlap rules.
 
-The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The architecture reference and long guide remain the 1.1.0 editions.
+The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory Reviewed ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The fitted ranking for parents with an active is unchanged.
 
-[One-page figure](study/architecture.pdf) · [Eight-page reference](study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete guide](study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
+The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The 1.2.1 editions cover known compounds on pages 9–12 of the reference and pages 190–198 of the technical guide. Both have a **Recovery** link in the footer.
+
+[One-page figure](study/architecture.pdf) · [Twelve-page reference](study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf) · [Complete guide](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 
 ![AIGIS uses molecular representations and ligand evidence to propose proteins, resolve a ranked list, refine for weak evidence and annotate the final order.](study/architecture.svg)
 
@@ -34,7 +36,7 @@ The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. 
 | Weak-evidence screen | Reduce weak returns after admission | Established uses 48 positions, three protected and a maximum penalty of 1.6. |
 | Response annotation | Supply an independent relative response margin | Three neural variants × three seeds × four snapshots, covering 2,607 accession positions. |
 
-The [model inventory and walkthroughs](study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) give the feature definitions, equations, training exclusions and worked examples. The [base](../src/aigis/release/assets.json), [calibration](../src/aigis/release/experimental.json), [historical](../src/aigis/release/historical_assets.json) and [ordering](../src/aigis/release/ordering.json) registries identify asset sets. The private installation binds the exact files and runtimes.
+The [model inventory and walkthroughs](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) give the feature definitions, equations, training exclusions and worked examples. The [base](../src/aigis/release/assets.json), [calibration](../src/aigis/release/experimental.json), [historical](../src/aigis/release/historical_assets.json) and [ordering](../src/aigis/release/ordering.json) registries identify asset sets. The private installation binds the exact files and runtimes.
 
 ## How Established admission works
 
