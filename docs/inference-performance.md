@@ -1,8 +1,21 @@
-# AIGIS 1.2.0 performance and limits
+# AIGIS 1.2.1 performance and limits
 
 [Installation](research-release.md#windows-browser-launch) · [Prediction settings](architecture.md) · [Rollback](history.md)
 
 The Windows installation uses the same fitted models for the browser, HTTP service, Python API and CLI. The workspace and `aigis batch` keep workers available across requests. Separate invocations of `aigis predict` each start a new process. Switching catalogues unloads the previous models.
+
+## Additional targets in 1.2.1
+
+The installed Windows build ran these browser requests on 1 January 2027. Each row is a single elapsed time in the same session. Input mix, model changes, available memory and disk load affect the timings.
+
+| Request | Time |
+| --- | ---: |
+| Aspirin and four controls, both catalogues | 69.5 s |
+| Four rows including a repeat and an invalid input | 76.8 s |
+| Joint Prediction with measurements, one recipient | 49.8 s |
+| Ordinary Reviewed prediction after switching tasks | 73.8 s |
+
+The final ranking matched the stored ordinary prediction. These observations do not measure a controlled speed change between releases.
 
 ## Additional targets in 1.2.0
 

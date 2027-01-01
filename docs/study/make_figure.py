@@ -14,7 +14,7 @@ def export(path):
     fonts()
     stream = BytesIO()
     c = Canvas(stream, pagesize=(W, HEIGHT), pageCompression=1, invariant=1, initialFontName=R)
-    c.setTitle('AIGIS 1.1.0 | Architecture v1.0')
+    c.setTitle('AIGIS 1.2.1 | Architecture v1.0')
     c.setAuthor('AIGIS research project')
     c.translate(0, HEIGHT - PH)
     circuit(c, W, HEIGHT)
@@ -27,10 +27,10 @@ def export(path):
         svg = document[0].get_svg_image(text_as_path=1)
     idx = svg.index('>', svg.index('<svg '))
     svg = svg[:idx] + ' role="img" aria-labelledby="title description">' + (
-        '<title id="title">AIGIS 1.1.0. Six stages of target prediction</title>'
+        '<title id="title">AIGIS 1.2.1. Six stages of target prediction</title>'
         '<desc id="description">Canonical molecular structures lead to reference-ligand evidence, '
         'protein-aware candidates and molecule or library ranking. Balanced or Selective ranking '
-        'yields ten targets per eligible molecule. Response evidence is optional.</desc>'
+        'yields ten targets per eligible molecule. Additional targets excludes recorded pairs before choosing up to ten supported hypotheses.</desc>'
     ) + svg[idx+1:]
     path.write_text(svg, encoding='utf8', newline='\n')
 

@@ -41,14 +41,14 @@ Enter the token printed in the terminal. Select **Try one** or **Try library**, 
 
 ## Running AIGIS 1.2.1
 
-[Installation instructions](docs/research-release.md) · [Previous release and guide](https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.0)
+[Installation instructions](docs/research-release.md) · [Download v1.2.1](https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.1) · [Rollback](docs/history.md#restore-a-previous-installation)
 
-The scores above cover the original study. The new chemistry-only route has a [separate development evaluation](docs/additional-targets.md#weak-only-reviewed-predictions). The fitted models and history bank are supplied separately. To try a recognised compound on a configured desktop, open **Additional targets**, select **Try sertraline**, then **Find additional targets**.
+For aspirin, try **CHEMBL25** and open **History**. The cyclooxygenase mechanism appears separately from qualifying potency measurements. The [weak-only recovery study](docs/evidence/assay-recovery.md) explains how 276 more approved parents obtained a Reviewed ranking and what the temporal comparison measured. The fitted models and history bank are supplied separately. To try a recognised compound on a configured desktop, open **Additional targets**, select **Try sertraline**, then **Find additional targets**.
 
 For ordinary target prediction, the first request loads the models. In the v1.1.1 laptop tests, a learned Independent prediction took **120 seconds** from a cold start. A six-molecule Joint library took **94 seconds** in the same session and **1.3 seconds** on exact repeat. Performance depends on available memory and library size. [Timing, parity and memory measurements](docs/inference-performance.md) explain the limits and the 160-row learned admission threshold.
 
 - [Prediction workspace and HTTP API](docs/private-staging.md) · [Python and command line](docs/research-release.md#run-a-prediction) · [Examples](examples/research/)
-- [Architecture reference](docs/study/AIGIS_v1.1.0_Architecture_and_Workflow_Reference.pdf) · [Complete technical and workflow guide](docs/study/AIGIS_v1.1.0_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
+- [Architecture reference](docs/study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf) · [Complete technical and workflow guide](docs/study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 - [Benchmark comparison](docs/evidence/benchmark-comparison.md) · [Manuscript evidence](docs/evidence/manuscript-index.md) · [Data and model access](LICENSING.md)
 - [Documentation](docs/README.md) · [Release notes](CHANGELOG.md)
 

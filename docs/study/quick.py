@@ -1,4 +1,4 @@
-"""Eight-page meeting reference to accompany the full Manager Cat guide."""
+"""Twelve-page meeting reference to accompany the full Manager Cat guide."""
 
 from layout import (
     flow,
@@ -8,6 +8,7 @@ from layout import (
     table,
 )
 from atlas import map_page
+from recovery import brief
 from production import comparison, established, example, operate, resolve
 from start import axes
 
@@ -70,4 +71,4 @@ def reviewed():
 
 
 def sheets():
-    return [map_page(True), established(), axes(), resolve(), reviewed(), operate(), example(), comparison()]
+    return [map_page(True), established(), axes(), resolve(), reviewed(), operate(), example(), comparison(), *brief()]

@@ -64,7 +64,7 @@ def cat(c, x, y, k=1.0, col=JADE):
 
 def cover(c, n):
     c.bookmarkPage('front')
-    c.addOutlineEntry('AIGIS v1.1.0', 'front')
+    c.addOutlineEntry('AIGIS v1.2.1', 'front')
     rect(c, 0, 0, PW, PH, SOFT)
     oldmark(c, M - 5, 38, 58)
     text(c, M + 54, 77, 'AIGIS', B, 27, FOREST)
@@ -75,7 +75,7 @@ def cover(c, n):
     text(c, M + 40, 171, 'MANAGER CAT’S', B, 15.7, JADE)
     text(c, M - 2, 239, 'Complete Technical', B, 53, FOREST, limit=W + 1)
     text(c, M - 2, 295, 'and Workflow Guide', B, 53, FOREST, limit=W + 1)
-    text(c, M + 1, 343, 'AIGIS v1.1.0', B, 21.4, JADE)
+    text(c, M + 1, 343, 'AIGIS v1.2.1', B, 21.4, JADE)
     text(c, M + 1, 371, 'Association-Informed Graph Integration and Scoring', R, 15.3, GREY)
     # A molecule, packed bit views, a directed evidence graph and a final rank.
     rect(c, 0, 416, PW, 273, FOREST)
@@ -110,14 +110,14 @@ def cover(c, n):
     text(c, M, 746, 'Independent Prediction   /   Joint Prediction', B, 17.1, FOREST)
     text(c, M, 772, 'Established targets and the reviewed human proteome', R, 13.2, GREY)
     text(c, PW - M, 746, 'ARCHITECTURE v1.0', B, 11, JADE, 'right')
-    text(c, PW - M, 772, '30 DEC 2026', C, 10.5, GREY, 'right')
+    text(c, PW - M, 772, '01 JAN 2027', C, 10.5, GREY, 'right')
     c.linkRect('Open contents', 'contents', (M, PH - 380, PW - M, PH - 147), relative=0, thickness=0)
     c.showPage()
 
 
 def base(c, no, n, title, short, quick=False):
     oldmark(c, M - 1, 19, 22)
-    text(c, M + 24, 34, 'AIGIS 1.1.0', B, 10.8, FOREST)
+    text(c, M + 24, 34, 'AIGIS 1.2.1', B, 10.8, FOREST)
     text(c, M + 107, 34, 'Architecture reference' if quick else 'Manager Cat’s study guide', R, 10.5, JADE)
     text(c, PW - M, 34, short.upper(), B, 9.9, FOREST, 'right', 206)
     line(c, M, 49, PW - M, 49, SILVER, 0.8)
@@ -125,9 +125,9 @@ def base(c, no, n, title, short, quick=False):
     text(c, M, PH - 39, title, B, 9.6, GREY, limit=W - 54, floor=0.89)
     text(c, M, PH - 22, 'SOFTWARE   /   v' + VERSION, B, 8.8, JADE)
     for idx, (caption, dest) in enumerate(c.study_navigation):
-        xx = M + 176 + idx * 72
+        xx = M + 150 + idx * 69
         text(c, xx, PH - 22, caption, B, 10.1, JADE, 'center')
-        c.linkRect(caption, dest, (xx - 34, 5, xx + 34, 35), relative=0, thickness=0)
+        c.linkRect(caption, dest, (xx - 33, 5, xx + 33, 35), relative=0, thickness=0)
     text(c, PW - M, PH - 25, f'{no:02} / {n}', C, 10.1, FOREST, 'right')
 
 
@@ -147,10 +147,10 @@ def toc(c, sheets, pages, n):
         text(c, M + 31, y + 26, name, B, 13.4, FOREST, limit=151)
         text(c, M + 187, y + 26, question, R, 11.8, GREY, limit=260)
         text(c, PW - M - 3, y + 26, f'{nos[0]}-{nos[-1]}' if len(nos) > 1 else str(nos[0]), B, 11.8, FOREST, 'right')
-        c.linkRect(name, 'ch' + str(ch), (M, PH - y - 43, PW - M, PH - y), relative=0, thickness=0)
-        y += 44.8
+        c.linkRect(name, 'ch' + str(ch), (M, PH - y - 41, PW - M, PH - y), relative=0, thickness=0)
+        y += 42.0
     line(c, M, y, PW - M, y, JADE, 0.9)
-    text(c, M, y + 28, 'Find the six-stage map in Chapter 1. Use Chapter 9 at the keyboard.', R, 12.4, INK)
+    text(c, M, y + 28, 'Find the six-stage map in Chapter 1. Use Chapter 14 for known compounds.', R, 12.4, INK)
     c.showPage()
 
 
@@ -189,8 +189,8 @@ def studies(c, sheets, pages, n):
         ),
         (
             'Follow the software',
-            [9, 10],
-            'Take an input through the command line. Separate training-only data, frozen weights and live inputs.',
+            [9, 10, 14],
+            'Run a new molecule and a known parent. Identify which evidence supports a score and which evidence excludes a target.',
         ),
         (
             'Defend the findings',
@@ -218,7 +218,7 @@ def studies(c, sheets, pages, n):
         M,
         y + 116,
         W,
-        'Architecture v1.0 defines six responsibilities. Software 1.1.0 implements them. Prediction requires a fitted installation. Chapter 12 preserves earlier experiments and worked examples.',
+        'Architecture v1.0 defines six responsibilities. Chapter 12 preserves earlier results. Chapter 14 explains Additional targets, the chemistry-only fallback and the 1.2.1 evidence update.',
         z=11.8,
         lead=15.8,
         col=GREY,
@@ -288,7 +288,7 @@ def build(path, sheets, quick=False):
     path.parent.mkdir(exist_ok=True, parents=True)
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1, invariant=1, lang='en-GB', initialFontName=R)
     name = QUICK if quick else BOOK
-    c.setTitle('AIGIS v1.1.0 — ' + name)
+    c.setTitle('AIGIS v1.2.1 — ' + name)
     c.setAuthor('AIGIS research project')
     c.setSubject('Independent and Joint Prediction of human protein targets')
     c.setCreator('AIGIS study publications')
@@ -302,6 +302,7 @@ def build(path, sheets, quick=False):
     else:
         available.update({'contents', 'studies'})
         targets = [('Contents', 'contents'), ('Study plan', 'studies'), ('Map', 'architecture'), ('Glossary', 'terms')]
+    targets.append(('Recovery', 'recovery'))
     c.study_navigation = [(label, key) for label, key in targets if key in available]
     if not quick:
         cover(c, n)

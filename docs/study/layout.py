@@ -27,7 +27,7 @@ FOREST, JADE, SAGE, CELADON = '#173D2D', '#36785B', '#91AC87', '#E3EBE1'
 FOG, SOFT, INK, GREY = '#F2F6F0', '#F8FAF7', '#202923', '#465B50'
 SILVER, STONE, WHITE, WARN, WARM = '#BBCDC0', '#65756C', '#FFFFFF', '#913C34', '#FBF4F1'
 R, B, C, Q, S = 'Carlito', 'CarlitoStrong', 'Cousine', 'StudyMath', 'StudyMathBold'
-VERSION = '1.1.0'
+VERSION = '1.2.1'
 BOOK = "Manager Cat's Complete Technical and Workflow Guide"
 QUICK = 'Architecture and Workflow Reference'
 STAGES = [
@@ -52,6 +52,7 @@ CHAPTERS = [
     ('Benchmark interpretation', 'Choose the correct denominator and comparison'),
     ('Research history', 'Compare earlier methods and archived examples'),
     ('Reference material', 'Find the implementation and supporting evidence'),
+    ('Additional targets', 'Recover eligible targets for known compounds'),
 ]
 CHECKS, WIDTHS, MISSING = [], {}, set()
 
