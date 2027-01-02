@@ -31,7 +31,7 @@
   </header>
   <main id="content" class="wrap software">
     <header class="page-top">
-      <p class="kicker">Software 1.2.1</p>
+      <p class="kicker">Software 1.3.0 · Windows and Python</p>
       <h1>Install AIGIS</h1>
       <p class="lede">The public package checks and draws molecular structures. For target prediction, you also need fitted models and reference data supplied by your lab.</p>
     </header>
@@ -48,15 +48,15 @@
       </aside>
       <article>
         <section id="download">
-          <h2>Download AIGIS 1.2.1</h2>
-          <p><a href="https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.1">Get the Python wheel, user guide, examples and checksums ↗</a>. If your lab has already installed AIGIS, <a href="documentation.html#start">open the workspace</a>.</p>
+          <h2>Public release · AIGIS 1.3.0</h2>
+          <p><a href="https://github.com/bokang-shi/AIGIS/releases/tag/v1.3.0">Get the stable wheel, user guide, examples and checksums ↗</a>. After installation, <a href="documentation.html#start">open the workspace</a>.</p>
           <p>To use the wheel, activate a Python 3.11 environment and run this command in the download folder. Then go to <a href="#preview">Preview structures</a>.</p>
-          <pre><code>python -m pip install "numpy==1.26.4" ./aigis-1.2.1-py3-none-any.whl</code></pre>
+          <pre><code>python -m pip install "numpy==1.26.4" ./aigis-1.3.0-py3-none-any.whl</code></pre>
         </section>
         <section id="setup">
           <h2>Install from source</h2>
-          <p>For a source installation, start with Git and Python 3.11.</p>
-          <pre><code>git clone --branch v1.2.1 https://github.com/bokang-shi/AIGIS.git
+          <p>Start with Git and Python 3.11. In an existing v1.3.0 checkout, skip the first two commands.</p>
+          <pre><code>git clone --branch v1.3.0 https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv</code></pre>
           <p>Activate the environment in your terminal.</p>
@@ -73,7 +73,7 @@ aigis check</code></pre>
           <h2>Preview structures</h2>
           <p>Start the local workspace in preview mode. This step works without fitted models.</p>
           <pre><code>aigis serve --prepare-only --open</code></pre>
-          <p>Paste the session token from the terminal, choose <strong>Connect</strong>, then <strong>Try one</strong> and <strong>Check inputs</strong>. You should see the molecule. For a first look at ranked targets, <a href="examples.html">browse the saved examples</a>.</p>
+          <p>Paste the session token from the terminal, choose <strong>Connect</strong>, then <strong>Try an example</strong> and <strong>Check inputs</strong>. You should see the molecule. For a first look at ranked targets, <a href="examples.html">browse the saved examples</a>.</p>
           <p>Press <strong>Ctrl+C</strong> in the terminal to stop the preview.</p>
         </section>
         <section id="local">
@@ -81,7 +81,7 @@ aigis check</code></pre>
           <p>Use the <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/research-release.md">installation guide</a> to set up your fitted assets and dependencies. On a configured Windows computer, open <strong>AIGIS</strong> from Start or use the command below.</p>
           <pre><code>aigis serve --open</code></pre>
           <p>Keep the terminal open and enter the session token in the browser. Paste a SMILES string or load a library, choose your scientific settings and select <strong>Predict</strong>.</p>
-          <p>For a known compound, open <a href="documentation.html#additional">Additional targets</a> in the same workspace. For the full 1.2.1 workflow, configure the private history bank and matching evidence supplement. Keep your previous configuration for rollback.</p>
+          <p>For a known compound, open <a href="documentation.html#additional">Additional targets</a> in the same workspace. For this workflow, configure the private history bank and matching evidence supplement. Keep your previous configuration for rollback.</p>
           <p>On a test laptop, one Additional targets request took 76.8 seconds for four rows, including a repeat and one invalid input. A separate measured-panel request with one receiving compound took 49.8 seconds. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/inference-performance.md">Timings and memory limits ↗</a></p>
           <p><a href="documentation.html">Follow the workspace guide →</a></p>
         </section>
@@ -97,7 +97,7 @@ aigis verify results --request input.json</code></pre>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.1 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.3.0 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

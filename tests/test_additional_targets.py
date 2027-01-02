@@ -100,6 +100,43 @@ class AdditionalTargets(unittest.TestCase):
             with self.assertRaises(ValueError):
                 discovery.validate(dict(valid, panel=dict(panel, **updates)))
 
+    def test_single_coverage_and_legacy_requests(self):
+        from aigis.release.discovery.validation import tracks
+        for value in ("established", "reviewed"):
+            payload = dict(queries=REQUEST["queries"], coverage=value)
+            self.assertEqual(tracks(discovery.validate(payload)), (value,))
+        self.assertEqual(tracks(discovery.validate(REQUEST)), ("established", "reviewed"))
+        self.assertEqual(tracks(discovery.validate(dict(REQUEST, reviewed=False))), ("established",))
+
+    def test_discovery_coverage_is_separate_and_panel_only_updates_established(self):
+        app = self.app(FixtureBank())
+        self.assertEqual(request(app, "/api/status")[1]["discovery_coverage"], ["established", "reviewed"])
+        rows = REQUEST["queries"] + [dict(label="Other", compound="CHEMBL3039528")]
+        measured = dict(label="Other", accession="P48066", sign="active")
+        panel = dict(comparable=True, endpoint="Ki", measurements=[measured])
+        for invalid in (dict(coverage="both"), dict(coverage=""), dict(coverage=True),
+                        dict(coverage=["established"]), dict(coverage="reviewed", panel=panel),
+                        dict(coverage="established", reviewed=False), dict(coverage="reviewed", reviewed=True)):
+            self.assertEqual(request(app, "/api/discovery", dict(queries=rows, **invalid))[0], 400)
+        self.assertFalse(app.jobs.jobs)
+        for endpoint in ("Ki", "Kd", "IC50"):
+            payload = dict(coverage="established", queries=rows, panel=dict(panel, endpoint=endpoint))
+            self.assertEqual(discovery.validate(payload), payload)
+
+    def test_examples_are_stable_and_valid_labelled_inputs(self):
+        path = Path(__file__).resolve().parents[1] / "examples/research/AIGIS_Additional_Targets.tsv"
+        if not path.exists() and not (path.parents[2] / "pyproject.toml").exists():
+            self.skipTest("Demo input belongs to the source distribution.")
+        header, *lines = path.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(header, "label\tcompound")
+        pairs = [line.split("\t") for line in lines]
+        self.assertEqual(pairs, [["Aspirin", "CHEMBL25"], ["Sertraline", "CHEMBL809"],
+                                 ["Telmisartan", "CHEMBL1017"], ["Imatinib", "CHEMBL941"],
+                                 ["Captopril", "CHEMBL1560"]])
+        rows = [dict(label=label, compound=compound) for label, compound in pairs]
+        for coverage in ("established", "reviewed"):
+            self.assertEqual(discovery.validate(dict(coverage=coverage, queries=rows))["queries"], rows)
+
     def test_job_isolation_expiry_and_download(self):
         bank = FixtureBank()
         app = self.app(bank)

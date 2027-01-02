@@ -270,9 +270,10 @@ class DesktopSpecialist:
             examples = ", ".join(map(str, hits[:6])) + ("…" if len(hits) > 6 else "")
             raise SpecialistProblem("Historical reference overlap at input " + examples +
                                     ". Remove the overlapping rows or check the reference overlap.")
-        return self._compute(payload, req, notify)
+        return self._compute(payload, req, notify,
+                             integrated=allow_overlap and req.mode == "Joint Prediction")
 
-    def _compute(self, payload, req, notify):
+    def _compute(self, payload, req, notify, *, integrated=False):
         env = _env(self.threads)
         with tempfile.TemporaryDirectory(prefix="aigis-h-") as temp:
             folder = Path(temp)
@@ -302,7 +303,7 @@ class DesktopSpecialist:
             commands = [("prepare", "molecular ranking")]
             if method(req) != "independent":
                 commands.append(("joint", "Joint Prediction"))
-            commands.append(("finish", "accession ordering"))
+            commands.append(("admit" if integrated else "finish", "accession ordering"))
             entry = ("import sys;sys.path.append(sys.argv.pop(1));"
                      "from aigis.release._specialist_cpu import _run;_run()")
             for action, stage in commands:
@@ -310,10 +311,10 @@ class DesktopSpecialist:
                 self._call([str(self.gpu), "-B", "-P", "-c", entry, cfg["python_extra"][0],
                             action, str(self.path), str(folder), seal, str(self.threads)],
                            folder, stage, req.size, notify, env)
-            return self._reply(folder, req, seal)
+            return self._reply(folder, req, seal, integrated=integrated)
 
     @staticmethod
-    def _reply(folder, req, seal):
+    def _reply(folder, req, seal, *, integrated=False):
         reply = checked_json((folder / "reply.json").read_bytes())
         proof = folder / "proof.json"
         if file_sha(proof) != reply["proof_sha256"]:
@@ -324,6 +325,8 @@ class DesktopSpecialist:
                 or record["parent_and_order_sha256"] != hashlib.sha256(
                     json.dumps(reply["results"], sort_keys=True).encode()).hexdigest()):
             raise ValueError("Mismatched specialist ranking.")
-        result = historical_result(req, reply)
+        if ("approved_voters" in record) != integrated or record.get("method") != reply["method"]:
+            raise ValueError("Unexpected specialist policy receipt.")
+        result = historical_result(req, reply, voters=record.get("approved_voters"))
         result.update(response=False, submitted=req.size)
         return result

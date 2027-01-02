@@ -71,10 +71,11 @@
         </section>
         <section id="recovery">
           <h2>When only weak measurements qualify</h2>
-          <p><strong>Aspirin (CHEMBL25)</strong> has a documented cyclooxygenase mechanism. In the historical data, no direct measurement qualifies as active under the human protein rule. AIGIS 1.2.1 explains the evidence for PTGS1 and PTGS2 and excludes both from additional predictions. It can now rank other proteins using measured activity from chemically similar compounds.</p>
-          <p>Across 1,282 approved parent compounds, Reviewed coverage grew from <strong>554 to 830</strong> (43.2% to 64.7%). Of the 276 additional lists, 273 were for compounds already served by Established. Only three compounds gained their first list in either catalogue.</p>
+          <p><strong>Release 1.3.0.</strong> AIGIS now recognises additional historical parents and checks the evidence behind disputed measurements. The existing ranking policy remains in use. <a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/release-1.3.md">Read the paired ranking comparison ↗</a></p>
+          <p><strong>Aspirin (CHEMBL25)</strong> has a documented cyclooxygenase mechanism. In the historical data, no direct measurement qualifies as active under the human protein rule. AIGIS 1.2.1 explains the evidence for PTGS1 and PTGS2 and excludes both from additional predictions. It can rank other proteins using measured activity from chemically similar compounds.</p>
+          <p>Across 1,282 approved parent compounds, full-proteome coverage grew from <strong>554 to 830</strong> (43.2% to 64.7%). Of the 276 additional lists, 273 were for compounds already served by Established. Only three compounds gained their first list in either catalogue.</p>
           <p>In six historical windows, 688 of 1,994 prediction cases had a later active target. The chemistry route achieved <strong>0.27523 MAP@10</strong>, compared with 0.27519 for the nearest active neighbour and 0.00587 for popularity. The difference from the nearest neighbour was uncertain (paired 95% interval −0.02942 to +0.02966).</p>
-          <p class="small">The change expands access to Reviewed. Evidence for recovery beyond Established remains sparse. These cases differ from the 96-compound comparison above.</p>
+          <p class="small">The change expands access to full-proteome prediction. Evidence for recovery beyond Established remains sparse. These cases differ from the 96-compound comparison above.</p>
           <p><a href="https://github.com/bokang-shi/AIGIS/blob/main/docs/evidence/assay-recovery.md">Assay sources, controls and results ↗</a> · <a href="documentation.html#additional">Try aspirin locally →</a></p>
         </section>
         <section id="study">
@@ -120,7 +121,7 @@
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.1 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.3.0 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

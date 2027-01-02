@@ -14,7 +14,7 @@ from research.phase20.interface import (
     checked_json, digest, encode, write_new,
 )
 
-from . import __version__
+from . import __version__, response_guard
 from .installation import ASSETS, ENGINE, SHA
 
 SCHEMA = "aigis-research-v1"
@@ -116,7 +116,7 @@ def _finite(value):
     return type(value) in (float, int) and math.isfinite(value)
 
 
-def _validate(result: dict, profile: dict):
+def _validate(result: dict, profile: dict, *, allow_guard=True):
     if any(result[k] != profile[k] for k in (
             "mode", "coverage", "objective", "response", "request_sha256",
             "canonical_input_sha256", "submitted")):
@@ -126,7 +126,7 @@ def _validate(result: dict, profile: dict):
     if historical:
         from .provider import check_historical
         check_historical(result)
-        if result["release"] not in {__version__, "1.2.0", "1.1.1", "1.1.0", "1.0.0"}:
+        if result["release"] not in {__version__, "1.2.2rc1", "1.2.1", "1.2.0", "1.1.1", "1.1.0", "1.0.0"}:
             raise ValueError("Unsupported historical receipt.")
     if (result["catalogue"] != CATALOGUES[result["coverage"]]
             or result["schema"] != SCHEMA or result["release"] != profile.get("release", __version__)
@@ -135,6 +135,9 @@ def _validate(result: dict, profile: dict):
             or result["score_semantics"] != EVIDENCE
             or result["response_model"] != ("shift_odds" if result["response"] else None)):
         raise ValueError("Unexpected predictor, catalogue or response model.")
+    guarded = response_guard.check_stamp(result)
+    if guarded and not allow_guard:
+        raise ValueError("Response training provenance belongs to the delivery step.")
     statuses = result["status"]
     allowed = {"issued", "overlap_guard"} if established else {"issued", "issued_with_alert"}
     if historical:
@@ -150,6 +153,7 @@ def _validate(result: dict, profile: dict):
                 or row["identity_alert"] is not (status["state"] == "issued_with_alert")
                 or not IDENTIFIER.fullmatch(row["applied"])):
             raise ValueError("Unexpected order, identity flag or model route.")
+        known_input = response_guard.marker(row, response_guard.INPUT, guarded and not row["identity_alert"])
         targets = row["targets"]
         if len(targets) != 10 or len({t["accession"] for t in targets}) != 10:
             raise ValueError("Expected ten distinct targets per released row.")
@@ -165,8 +169,10 @@ def _validate(result: dict, profile: dict):
                 if not expected and value is not None:
                     raise ValueError("This profile does not provide this score.")
             margin = item["response_margin"]
+            known_pair = response_guard.marker(item, response_guard.PAIR, known_input)
             state = ("not_requested" if not result["response"] else
                      "overlap_guard" if row["identity_alert"] else
+                     "training_pair" if known_pair else
                      "outside_response_axis" if margin is None else "available")
             if (item["response_status"] != state or
                     (state == "available" and not _finite(margin)) or
@@ -188,7 +194,9 @@ def deliver(result: dict, request: Request, folder: Path) -> dict:
         raise ValueError("The prediction worker returned different inputs.")
     result.update(schema=SCHEMA, release=__version__, engine_sha256=ENGINE, assets_sha256=ASSETS,
                   response=request.response, score_semantics=EVIDENCE, submitted=request.size)
-    _validate(result, profile)
+    _validate(result, profile, allow_guard=False)
+    if response_guard.apply(result, request):
+        _validate(result, profile)
     return _commit(folder, exports(result), "predictions", request)
 
 
@@ -201,7 +209,7 @@ def verify(folder: Path, request: Request | None = None) -> dict:
     kind = receipt["kind"]
     expected = {"prepared": {"queries.smi", "queries.tsv"},
                 "predictions": {"predictions.json", "status.tsv", "targets.tsv"}}
-    if (receipt["schema"] != SCHEMA or receipt["release"] not in {__version__, "1.2.0", "1.1.1", "1.1.0", "1.0.0", "1.0.0rc1"}
+    if (receipt["schema"] != SCHEMA or receipt["release"] not in {__version__, "1.2.2rc1", "1.2.1", "1.2.0", "1.1.1", "1.1.0", "1.0.0", "1.0.0rc1"}
             or kind not in expected or set(receipt["files"]) != expected[kind]
             or tuple(receipt[k] for k in ("coverage", "mode", "objective")) not in PROFILES
             or type(receipt["response"]) is not bool or type(receipt["submitted"]) is not int

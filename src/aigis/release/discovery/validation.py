@@ -5,13 +5,22 @@ import re
 LIMIT = 16
 
 
+def tracks(payload):
+    """Resolve one explicit coverage, or honour the legacy boolean API."""
+    if type(payload) is dict:
+        keys = set(payload) - {"panel"}
+        if keys == {"queries", "coverage"} and payload["coverage"] in ("established", "reviewed"):
+            if "panel" in payload and payload["coverage"] != "established":
+                raise ValueError("Experiment-guided prediction requires Established targets.")
+            return (payload["coverage"],)
+        if keys == {"queries", "reviewed"} and type(payload["reviewed"]) is bool:
+            # Older clients may ask for both. Only Established receives a panel update.
+            return ("established", "reviewed") if payload["reviewed"] else ("established",)
+    raise ValueError("Choose one target coverage for the known compounds.")
+
+
 def validate(payload):
-    if (
-        type(payload) is not dict
-        or set(payload) not in ({"queries", "reviewed"}, {"queries", "reviewed", "panel"})
-        or type(payload["reviewed"]) is not bool
-    ):
-        raise ValueError("Choose a recognised-compound request and a target catalogue.")
+    tracks(payload)
     rows = payload["queries"]
     if type(rows) is not list or not 1 <= len(rows) <= LIMIT:
         raise ValueError("Use 1 to 16 rows for additional targets.")
@@ -45,9 +54,9 @@ def validate_panel(panel, labels):
         or set(panel) != {"endpoint", "comparable", "measurements"}
         or panel.get("comparable") is not True
     ):
-        raise ValueError("Use one comparable assay panel and confirm the active threshold.")
+        raise ValueError("Confirm that the assays are comparable and use the 1 µM threshold.")
     if panel.get("endpoint") not in ("Ki", "Kd", "IC50"):
-        raise ValueError("Choose Ki, Kd or IC50 for the shared panel.")
+        raise ValueError("Choose Ki, Kd or IC50 as the measurement type.")
     items = panel["measurements"]
     if type(items) is not list or not 1 <= len(items) <= 512:
         raise ValueError("Use between 1 and 512 measured results in a panel.")
@@ -68,4 +77,4 @@ def validate_panel(panel, labels):
             raise ValueError("Use one unambiguous result per compound and protein.")
         seen.add((label, acc))
     if len({k for k, t in seen}) == len(labels):
-        raise ValueError("Use at least one distinct receiving compound with no disclosed results.")
+        raise ValueError("Leave at least one other compound without experimental results to receive a prediction.")

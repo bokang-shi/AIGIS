@@ -1,4 +1,6 @@
-# AIGIS 1.2.0 · Manuscript evidence index
+# AIGIS · Manuscript evidence index
+
+[Release 1.3.0 ranking comparison](release-1.3.md) covers the current additional-target decision. The historical index below preserves the 1.2.0 evidence base.
 
 [Windows inference measurements](../inference-performance.md) cover speed and output parity. The development comparisons and runtime observations below retain their original configurations.
 

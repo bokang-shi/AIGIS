@@ -1,4 +1,8 @@
-# AIGIS 1.2.0 · Benchmark comparison
+# AIGIS benchmark comparison
+
+[Release 1.3.0 · Matched response ranking and regression checks](release-1.3.md)
+
+## Frozen 1.2.0 comparisons
 
 [Windows inference measurements](../inference-performance.md) cover speed and output parity. The development comparisons and runtime observations below retain their original configurations.
 

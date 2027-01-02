@@ -72,14 +72,15 @@ def models():
     return out
 
 
-def corrections(z, frame, col, score, parts):
+def corrections(z, frame, col, score, parts, *, query_history=None):
     pin = record(ROOT / "ready.json")
     assert (
         pin["manifest"] == sha(ROOT / "manifest.json")
         and pin["module"] == "1a9b6bee003fb874bfbb2b986d7027a99d4a439ca4f6f9620df3df6ab6f68a9e"
     )
     assert pin["test"] == sha(ROOT / "parity.json") and pin["policy"] == POLICY
-    names, x = transform(z, frame, col)
+    # Endpoint contrasts are query-specific. Tie support remains the immutable donor population.
+    names, x = transform(z if query_history is None else query_history, frame, col)
     pred = tree_scores(models(), x, names, col.shape)
     raw = policy.project(col, parts["history_score"], score, parts["attenuation"], ties(z), pred)
     out = policy.apply(score, col, raw[POLICY])

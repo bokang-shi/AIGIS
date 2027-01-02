@@ -57,12 +57,23 @@ def matrices(z, bank, query, *, lib=None):
     assert q.shape == (n, 5, 256) and bank.shape == (m, 5, 256) and count.shape == (m, 5)
     assert qc.dtype == count.dtype == np.dtype("u2") and min(qc[:, 0]) > 0
     where = np.searchsorted(ids, z["g"]).astype("i4")
-    assert (ids[where] == z["g"]).all()
+    outside = z.get("deployment_rows", np.zeros(n, bool))
+    assert np.array_equal(where == m, outside)
+    assert np.array_equal(ids[where[~outside]], z["g"][~outside])
+    where[outside] = -1  # scan24 compares j to this value, never indexes the donor store with it.
     sims = np.zeros((n, 2, m), "f")
     args = (q, bank, qc, count, where, sims)
     assert all(x.flags.c_contiguous for x in args)
     assert not dll.scan24(n, m, *(x.ctypes.data for x in args))
-    assert (sims[np.arange(n), :, where] == -1).all()
+    normal = np.flatnonzero(~outside)
+    assert (sims[normal, :, where[normal]] == -1).all()
+    # The immutable fingerprint table can outlive a withdrawn donor's last signed record.
+    served = np.zeros(m, bool)
+    served[np.searchsorted(ids, z["hist_g"])] = True
+    sims[:, :, ~served] = -1
+    for i, excluded in z.get("excluded_groups", {}).items():
+        assert outside[i]
+        sims[i][:, np.isin(ids, excluded)] = -1
     out = dict(
         g=z["g"], i=z["i"], donors=ids, representatives=z["reps"], year=z["times"], overlap=np.ones(n, bool)
     )
@@ -73,6 +84,8 @@ def matrices(z, bank, query, *, lib=None):
         ix = np.argsort(-raw, axis=1, kind="stable")[:, :k].copy().astype("i4")
         score = np.take_along_axis(raw, ix, 1)
         assert np.isfinite(score).all() and score.min() >= 0 and (ix != where[:, None]).all()
+        for i, excluded in z.get("excluded_groups", {}).items():
+            assert not np.isin(ids[ix[i]], excluded).any()
         # Independent regression check of all nearest neighbour scores.
         for i in range(n):
             dot = np.unpackbits(bank[ix[i]] & q[i], axis=-1).sum(-1)
@@ -164,6 +177,10 @@ def process(path):
             elif r["fp"] != all_rows[accepted[r["g"]]]["fp"]:
                 raise ValueError("Use one parent fingerprint per historical identity.")
     put(path / "overall.json", ordinary)
+    # Both coverages retain the Agreement comparison and both exclusion checks.
+    # The full-proteome ranker needs neither Established additional-target model.
+    if read_json(path / "request.json").get("coverage") == "reviewed":
+        return
     from workspace.weak import fallback
 
     fallback(path, z, bank, raw, cat, all_rows, matrices)
@@ -179,22 +196,29 @@ def process(path):
     p = np.zeros((n, T), bool)
     w = p.copy()
     blocked = p.copy()
-    roles = np.searchsorted(z["donors"], group)
-    assert np.array_equal(z["donors"][roles], group)
+    from workspace import deployment
+
+    selected = [all_rows[i] for i in ix]
+    reps, outside = deployment.positions(z, selected)
     for k, i in enumerate(ix):
         row = all_rows[i]
         mask = row["mask"]
         blocked[k, mask["t"]] = True
-        lo, hi = np.searchsorted(z["hist_g"], [row["g"], row["g"] + 1])
-        y = z["hist_y"][lo:hi]
-        t = z["hist_t"][lo:hi]
+        if outside[k]:
+            y = np.array([v["y"] for v in row["profile"]], "i1")
+            t = np.array([v["t"] for v in row["profile"]], "i4")
+        else:
+            lo, hi = np.searchsorted(z["hist_g"], [row["g"], row["g"] + 1])
+            y = z["hist_y"][lo:hi]
+            t = z["hist_t"][lo:hi]
         p[k, t[y == 1]] = True
         w[k, t[y == 0]] = True
         for active, name in [(p, "active"), (w, "weak")]:
             query = cat["t"][np.asarray(mask[name], dtype="i4")]
             np.testing.assert_equal(np.flatnonzero(active[k]), np.sort(query[query >= 0]))
     assert p.any(1).all() and not ((p | w) & ~blocked).any() and not (p & w).any()
-    z.update(g=group, i=z["reps"][roles], blocked=blocked, prior_active=p, prior_weak=w)
+    z.update(g=group, i=reps, deployment_rows=outside, blocked=blocked, prior_active=p, prior_weak=w,
+             excluded_groups=deployment.hidden_donors(selected))
     mark("Self-excluded molecular neighbours", len(z["donors"]), len(group))
     m = matrices(z, bank, raw["fp"][ix])
     del bank
@@ -220,12 +244,13 @@ def process(path):
         # protein has no computed feature row and no rank in the output.
         slots = np.arange(len(e), dtype="i2")[None, :]
         address = np.where(mask, (~mask).argmax(1)[:, None], slots).astype("i2")
+        query_history, summaries = deployment.query_inputs(z, selected)
         ids, features = assemble(
             z,
             chemical,
             graph,
             signed,
-            orders_override={"chem": columns, "protein": address},
+            targets=summaries, orders_override={"chem": columns, "protein": address},
             use_shuffle=False,
         )
         assert len(ids["row"]) == np.count_nonzero(~mask)
@@ -236,12 +261,12 @@ def process(path):
     wide = {k: np.where(mask, -np.inf, y) for k, y in heads(frame).items()}
     logits = {k: np.take_along_axis(y, columns, 1) for k, y in wide.items()}
     model_root = LOCAL / "export/2023"
-    neural = evaluate(model_root, z, query_values(z, raw["fp"][ix]))
+    neural = evaluate(model_root, z, query_values(query_history, raw["fp"][ix]))
     final, parts = blend(z, logits, columns, wide, m["peak"][:, e], neural)
     from yearly24 import predict as annual
 
     pre_annual = final
-    final, corrections = annual.corrections(z, frame, columns, pre_annual, parts)
+    final, corrections = annual.corrections(z, frame, columns, pre_annual, parts, query_history=query_history)
     parts.update(pre_annual=pre_annual, **corrections)
     assert np.array_equal(np.isfinite(final), ~mask)
     # Preserve all raw projections locally. Fields for display are gathered
@@ -250,7 +275,10 @@ def process(path):
     writezip(
         scores_path, g=group, eligible=e, direct=mask, internal=final, columns=columns, **wide, **parts
     )
-    x = priorities(z, final, 256)
+    from workspace import source_guard
+    # The stored unchecked matrix is private QA evidence, never a public export.
+    final, parts, withheld, policy = source_guard.adjust(z, frame, final, parts)
+    x = priorities(source_guard.select(z, withheld), final, 256)
     extra = {}
     panel = read_json(path / "request.json").get("panel")
     if panel:
@@ -266,6 +294,7 @@ def process(path):
             mask,
             cat["legacy_acc"][e],
             ties(z),
+            withheld,
         )
         assert np.array_equal(
             np.take_along_axis(extra["baseline_rank"], x, 1), np.broadcast_to(np.arange(1, 257), x.shape)
@@ -354,7 +383,9 @@ def process(path):
         **values,
         priority=gather_ranked(final),
         nearest=m["wide_sim"][:, 0],
-        nominees=(~mask).sum(1),
+        nominees=(~mask & ~withheld).sum(1),
+        source_withheld=withheld.sum(1),
+        source_adjusted=gather_ranked(policy),
     )
     put(
         path / "established.json",

@@ -2,7 +2,7 @@
 
 from paths24 import JOB
 from aigis import __version__
-from aigis.release.discovery.validation import validate
+from aigis.release.discovery.validation import tracks, validate
 from pathlib import Path
 import csv, json, os, sys, time, subprocess
 import numpy as np
@@ -10,7 +10,7 @@ from paths24 import N, G, A, V, sha, put, table
 
 HERE = Path(__file__).resolve().parent
 LOCAL = N / "live24"
-VERSION = "24.8"  # Version of the additional-target scoring policy.
+VERSION = "24.8+source-review"  # Version of the additional-target scoring policy.
 from workspace import join, weak
 
 
@@ -28,6 +28,11 @@ def sources(row):
             (8, "Related assignment under review"),
             (16, "ChEMBL 36 assay registration"),
             (32, "Curated single-protein mechanism or sequence equivalent"),
+            (64, "ChEMBL 34 parent or related form"),
+            (128, "Verified deployment-only ChEMBL 34 parent group"),
+            (256, "BindingDB registration or sequence equivalent"),
+            (512, "Underlying assay under source review"),
+            (1024, "Verified related registration, exclusion only"),
         ]
         if row["flags"] & num
     ]
@@ -62,7 +67,11 @@ def history(r, registry, cat):
                 last=year(row["last_year"]),
                 reports=int(row["reports"] or 0),
                 withheld_reports=sum(row.get("counts", {}).get(k, 0) for k in (
-                    "nonhuman_assay", "origin_unverified", "assignment_review"
+                    "nonhuman_assay", "origin_unverified", "assignment_review",
+                    "ambiguous_interval", "invalid_interval", "withheld_conflict",
+                    "source_assignment", "source_units", "source_species",
+                    "source_endpoint", "cross_source_conflict",
+                    "source_retracted", "cellular_readout"
                 )),
                 reference=row["publication_id"] or row["doc"],
                 endpoints=ep,
@@ -79,7 +88,7 @@ def history(r, registry, cat):
             dict(
                 registry[acc],
                 status="unsigned",
-                source=["Historical accession outside Reviewed"],
+                source=["Historical accession outside the full human proteome"],
                 first=None,
                 last=None,
                 reports=0,
@@ -162,6 +171,8 @@ def established(r, raw, registry, cat, docs, context=None):
                 rank=len(result) + 1,
                 score=val("priority"),
                 primary=val("admitted"),
+                source_adjusted=bool(val("source_adjusted")),
+                **({"response_capped":True} if val("response_capped") else {}),
                 response_shift=val("neural_delta"),
                 attenuation=val("attenuation"),
                 before_annual=val("pre_annual"),
@@ -187,7 +198,7 @@ def established(r, raw, registry, cat, docs, context=None):
             result[-1].update(
                 score=val("panel_score"),
                 independent_score=val("priority"),
-                independent_rank=val("baseline_rank"),
+                independent_rank=val("baseline_rank") or None,
                 panel_shift=val("panel_delta"),
                 panel_evidence=peers,
             )
@@ -197,7 +208,8 @@ def established(r, raw, registry, cat, docs, context=None):
             name="Established · Joint Prediction",
             budget=2117,
             excluded=len(r["mask"]["established_t"]),
-            nominees=int(raw["nominees"][ind]),
+            nominees=2117 - len(r["mask"]["established_t"]) - detail["source_withheld"],
+            source_withheld=detail["source_withheld"],
             method="measured_panel",
             base="annual_selective",
             fit_year=2023,
@@ -211,6 +223,7 @@ def established(r, raw, registry, cat, docs, context=None):
         budget=2117,
         excluded=len(r["mask"]["established_t"]),
         nominees=int(raw["nominees"][ind]),
+        source_withheld=int(raw["source_withheld"][ind]),
         method="annual_selective",
         fit_year=2023,
         evidence_snapshot=2025,
@@ -270,7 +283,8 @@ def reviewed(path, r, registry, cat):
     with np.load(p / "raw.npz") as x:
         cand = x["t"][0]
         v = x["signed_mix"][0]
-        choice = np.argsort(-v, kind="stable")[:10]
+        from workspace import source_guard
+        choice, withheld = source_guard.reviewed(cand, x["names"], x["features"][0], v, 10)
     assert not np.isin(cand, r["mask"]["row"]).any() and len(cand) == card["candidate_budget"]
     assert card["masked"] == len(r["mask"]["row"]) and len(np.unique(cand)) == len(cand)
     y = table(p / "additional.tsv")
@@ -318,7 +332,8 @@ def reviewed(path, r, registry, cat):
         name="Reviewed",
         budget=20429,
         excluded=card["masked"],
-        nominees=len(cand),
+        nominees=int((~withheld).sum()),
+        source_withheld=int(withheld.sum()),
         method="signed_mix",
         targets=result,
     )
@@ -326,6 +341,7 @@ def reviewed(path, r, registry, cat):
 
 def merge(path):
     settings = load(path / "request.json")
+    selected = tracks(settings)
     rows = load(path / "identity.json")
     assert [x["label"] for x in settings["queries"]] == [x["label"] for x in rows]
     packet = dict(
@@ -340,10 +356,12 @@ def merge(path):
         overall="Original Established Agreement molecular scores with only the overlap veto lifted in a private process.",
         attribution="Prior exclusions include measurements, gallery assignments, sequence equivalents, verified direct mechanisms and selected ChEMBL 36 registrations. Family annotations supply no individual signs.",
         threshold_nm=1000,
-        evidence_policy="Eligible bounds or measurements at or below 1 µM qualify as active and values above as weak. Discordant signs are excluded. These labels do not establish clinical activity.",
+        evidence_policy="Eligible measurements, bounds or intervals wholly at or below 1 µM qualify as active and those wholly above as weak. Discordant signs are excluded. These labels do not establish clinical activity.",
         interpretation="Additional targets are hypotheses for follow-up. Priorities are specific to each track and have no affinity units.",
         results=[],
     )
+    if "coverage" in settings:
+        packet["coverage"] = settings["coverage"]
     with np.load(N / "reviewed24/catalogue.npz") as f:
         cat = {k: f[k] for k in ("legacy_acc", "legacy_to_row", "acc")}
     names = G / "full/reviewed.tsv"
@@ -357,6 +375,7 @@ def merge(path):
     docs = table(A / "study_docs.tsv.gz", ["doc", "publication_id"])
     raw = {}
     if (path / "established.json").exists():
+        assert "established" in selected
         info = load(path / "established.json")
         p = path / "established.npz"
         assert sha(p) == info["sha"] and info["bank"] == sha(LOCAL / "bank/receipt.json")
@@ -370,7 +389,7 @@ def merge(path):
         )
         with np.load(p) as z:
             raw = {k: z[k] for k in z.files}
-    fallback = weak.checked(path)
+    fallback = weak.checked(path) if "established" in selected else None
     panel = settings.get("panel")
     if panel:
         info_panel = load(path / "disclosures.json")
@@ -430,12 +449,12 @@ def merge(path):
         one["established"] = (
             established(r, raw, registry, cat, docs) if raw and scope["same_parent_active"] else None
         )
-        if not one["established"] and not panel and scope["use_established"]:
+        if "established" in selected and not one["established"] and not panel and scope["use_established"]:
             one["established"] = weak.present(r, fallback, registry, cat, docs)
         one["reviewed"] = (
-            reviewed(path, r, registry, cat) if settings["reviewed"] and scope["use_reviewed"] else None
+            reviewed(path, r, registry, cat) if "reviewed" in selected and scope["use_reviewed"] else None
         )
-        for catname in ["established", "reviewed"] if settings["reviewed"] else ["established"]:
+        for catname in selected:
             v = one[catname]
             if v is None:
                 assert (not scope["use_" + catname] or
@@ -443,22 +462,31 @@ def merge(path):
                     "Missing eligible prediction bundle"
                 )
                 continue
+            if "coverage" in settings and catname == "reviewed":
+                # Keep the original keys and legacy response. Only the display name changes.
+                v["name"] = "Full human proteome" + (
+                    " · Chemistry only" if v["method"] == "chemical_neighbours" else ""
+                )
             n = len(v["targets"])
             assert (1 <= n <= 10 if v["method"] == "chemical_neighbours" else n == 10)
             assert not set(t["accession"] for t in v["targets"]) & set(lookup)
             assert len(set(t["accession"] for t in v["targets"])) == n
         if not one["established"] and not one["reviewed"]:
             one["explanation"] = (
-                "No supported unmeasured targets in this catalogue. Overall and History remain available."
-                if settings["reviewed"] and scope["reviewed_route"] == "chemical_neighbours" else
-                "No usable signed profile matches this parent and catalogue. Overall and History remain available."
+                "No eligible protein had enough support. You can still inspect recorded interactions."
+                if "reviewed" in selected and scope["reviewed_route"] == "chemical_neighbours" else
+                "No qualifying profile matched this parent for the selected coverage. You can still inspect recorded interactions."
             )
         notes = []
-        if scope["group_only"] or scope["mixed"] or scope["unverified"]:
+        if "deployment" in r:
+            notes.append("Deployment-only history for a verified parent or registered salt. Other forms can exclude targets but never supply ranking signs.")
+        elif scope["group_only"] or scope["mixed"] or scope["unverified"]:
             notes.append(
                 "The history includes related structures or unresolved forms. They exclude known pairs. Group evidence can also inform a ranking once a matching parent qualifies."
             )
-        if not one["established"]:
+        if scope.get("related_active_veto"):
+            notes.append("A related form has a qualifying active measurement, so the weak-only fallback is unavailable.")
+        if "established" in selected and not one["established"]:
             notes.append(
                 "Established requires a matching active in the historical protein bank or a mapped weak-only profile."
             )
@@ -466,13 +494,29 @@ def merge(path):
                 notes.append(
                     "Weak-only scoring requires no historical active anywhere in the group, including related forms."
                 )
-        if settings["reviewed"] and not one["reviewed"]:
+        if "reviewed" in selected and not one["reviewed"]:
             if scope["reviewed_route"] == "chemical_neighbours":
-                notes.append("No unmeasured target had positive chemical support in Reviewed.")
+                notes.append("No eligible protein in the full human proteome had positive chemical support.")
             else:
-                notes.append("Reviewed requires a matching active or a matching weak measurement with no active in the group.")
+                notes.append("Full human proteome prediction requires a matching active, or a matching weak measurement with no active in the group.")
         if one["reviewed"] and one["reviewed"]["method"] == "chemical_neighbours":
-            notes.append("Exploratory Reviewed ranking from chemical neighbours only. No qualifying active anchor. The list may have fewer than ten targets.")
+            notes.append("The full human proteome ranking uses chemical neighbours because the parent has no qualifying active.")
+        for track in ("established", "reviewed", "joint"):
+            result = one.get(track)
+            if not result:
+                continue
+            for target in result["targets"]:
+
+                if target.get("response_capped"):
+                    assert track in ("established","joint") and target["response_shift"]==0
+                    assert target["active_support"]==0 and target["weak_support"]>0
+                    note=(target["accession"] + " · Source review withdrew the earlier active evidence. "
+                          "The Established ranking excludes a positive historical response adjustment.")
+                    if note not in notes:
+                        notes.append(note)
+                if target.get("source_adjusted"):
+                    assert target["protein"] or (track=="joint" and target["panel_shift"]>0)
+                    assert target["response_shift"] == target["annual_response"] == target["annual_retrieval"] == 0
         one["eligibility_notes"] = notes
     encoded = json.dumps(packet, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
     (path / "result.json").write_text(encoded + "\n", encoding="utf8")
@@ -483,6 +527,7 @@ def run(request, path, update):
     if not __debug__ or path != JOB:
         raise RuntimeError("Additional targets require an isolated worker with checks enabled.")
     validate(request)
+    selected = tracks(request)
     clock = time.monotonic()
     timing = []
 
@@ -509,13 +554,17 @@ def run(request, path, update):
     rows = load(path / "identity.json")
     good = [r for r in rows if "g" in r]
     if request.get("panel"):
+        groups = {r["g"] for r in good}
+        if any(groups.intersection(r.get("excluded_groups", [])) for r in good):
+            raise ValueError("Panel check failed. Confirmed aliases cannot exchange results.")
         join.prepare(request["panel"], rows)
     if good:
         fp = {}
         for r in good:
-            if r["g"] in fp and r["fp"] != fp[r["g"]]:
+            key = (r["fp"], r.get("deployment"))
+            if r["g"] in fp and key != fp[r["g"]]:
                 raise ValueError("Use separate requests for distinct parents in the same identity group.")
-            fp[r["g"]] = r["fp"]
+            fp[r["g"]] = key
         panel = path / "panel.tsv"
         with panel.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -529,9 +578,11 @@ def run(request, path, update):
             path / "ordinary",
             "--audit",
         )
-        launch("Ranking eligible Established targets", HERE / "panel.py", path)
-        if request["reviewed"] and any(r["identity"]["use_reviewed"] for r in good):
-            launch("Ranking eligible Reviewed targets", HERE / "identify.py", "reviewed", path)
+        stage = ("Ranking eligible Established targets" if "established" in selected
+                 else "Checking exclusions and the Established comparison")
+        launch(stage, HERE / "panel.py", path)
+        if "reviewed" in selected and any(r["identity"]["use_reviewed"] for r in good):
+            launch("Ranking full human proteome targets", HERE / "identify.py", "reviewed", path)
     update("Checking target exclusions and evidence")
     result = merge(path)
     files = {str(f.relative_to(path)): sha(f) for f in path.rglob("*") if f.is_file()}

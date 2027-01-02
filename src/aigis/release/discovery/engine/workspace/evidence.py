@@ -8,7 +8,15 @@ RELATIONS = ("", "=", ">", ">=", "<", "<=")
 REASONS = (
     "eligible", "ineligible_or_indeterminate", "date_or_source",
     "assignment_review", "nonhuman_assay", "origin_unverified",
+    "ambiguous_interval", "withheld_conflict", "invalid_interval",
+    "source_assignment", "source_units", "source_species",
+    "source_endpoint", "cross_source_conflict",
+    "source_retracted", "cellular_readout",
 )
+SOURCE_REVIEW = frozenset((
+    "source_assignment", "source_units", "source_species", "source_endpoint",
+    "source_retracted", "cellular_readout",
+))
 LIMIT_NM = 1000
 
 
@@ -55,10 +63,20 @@ def classify(rows, flags):
                             else "between_endpoints")
     if signs:
         return next(iter(signs)), "concordant"
+    if any(item["reason"] == "withheld_conflict" for item in rows):
+        return "withheld", "prior_conflict"
+    if any(item["reason"] == "cross_source_conflict" for item in rows):
+        return "withheld", "cross_source_conflict"
+    if any(item["reason"] in SOURCE_REVIEW for item in rows):
+        return "withheld", "source_review"
+    if any(item["reason"] in ("ambiguous_interval", "invalid_interval") for item in rows):
+        return "withheld", "interval_review"
     if any(item["reason"] in ("nonhuman_assay", "origin_unverified", "assignment_review") for item in rows):
         return "withheld", "assay_review"
     if flags & 32:
         return "mechanism", "curated_exclusion"
+    if flags & 512:
+        return "unsigned", "source_exclusion"
     if rows:
         return "unsigned", "no_eligible_measurement"
     if flags & 16:
@@ -75,7 +93,8 @@ def annotate(rec, x, indices, parent, structures, docs):
     for k in indices:
         reason = REASONS[int(x["reason"][k])]
         entry = dict(reason=reason)
-        if reason in ("eligible", "nonhuman_assay", "origin_unverified"):
+        if reason in SOURCE_REVIEW or reason in ("eligible", "nonhuman_assay", "origin_unverified", "ambiguous_interval",
+                      "withheld_conflict", "invalid_interval", "cross_source_conflict"):
             entry["endpoint"] = ENDPOINTS[int(x["ep"][k])]
             source = docs.iloc[int(x["doc"][k])]
             structure = structures.get(int(x["i"][k]))
@@ -91,6 +110,21 @@ def annotate(rec, x, indices, parent, structures, docs):
                 source_id=int(x["ref"][k]), assay_id=int(x["assay"][k]) or None,
                 origin_uncertain=bool(x["uncertain_origin"][k]),
             )
+            if reason in SOURCE_REVIEW:
+                # The source was retracted or cannot support this direct potency.
+                # Keep the locator. A stored number would imply a verified human potency.
+                entry.update(relation=None, value_nm=None)
+            elif "lower_nm" in x and np.isfinite(x["lower_nm"][k]):
+                low = float(x["lower_nm"][k])
+                high = float(x["upper_nm"][k])
+                assert 0 < low <= high < np.inf
+                if reason == "eligible":
+                    assert (side == "active" and high <= LIMIT_NM) or (side == "weak" and low > LIMIT_NM)
+                # The source's first endpoint alone must never be exported as an exact potency.
+                entry.update(lower_nm=low, upper_nm=high, relation="range", value_nm=None,
+                             source_relation=rel, source_value_nm=value)
+            elif reason in ("ambiguous_interval", "invalid_interval"):
+                raise ValueError("Missing potency interval.")
             if reason == "eligible":
                 entry["side"] = side
         observations.append(entry)

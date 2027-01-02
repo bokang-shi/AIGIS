@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Target prediction · AIGIS</title>
+  <title>Prediction workspace · AIGIS</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/design-tokens.css">
   <link rel="stylesheet" href="/assets/app.css">
@@ -49,54 +49,59 @@
           <form id="discovery">
             <fieldset id="d-controls">
               <legend>Known compounds</legend>
-              <p class="hint">One parent per line · up to 16 rows</p>
-              <div class="field-title"><label for="d-text">Parent SMILES or ChEMBL ID</label></div>
-              <textarea id="d-text" rows="5" autocomplete="off" spellcheck="false" placeholder="CHEMBL809" required></textarea>
-              <p class="hint">One compound per line. An optional label goes before a tab.</p>
+              <div class="meta">Local · Up to 16 rows</div>
+              <div class="field-title">
+                <label for="d-text">Parent SMILES or ChEMBL ID</label>
+                <button class="plain" type="button" id="d-clear">Clear</button>
+              </div>
+              <textarea id="d-text" rows="4" autocomplete="off" spellcheck="false" aria-describedby="d-entry-help" placeholder="Paste compounds or drop a file" required></textarea>
+              <p class="hint" id="d-entry-help">One per line. Paste optional labels first, separated by a tab. In .smi files, put the compound first.</p>
               <div class="tools">
-                <button class="plain" type="button" id="d-example">Try sertraline</button>
                 <button class="plain" type="button" id="d-file-open">Open file</button>
                 <input type="file" id="d-file" accept=".smi,.txt,.tsv" hidden>
-                <button class="plain" type="button" id="d-clear">Clear</button>
+                <button class="plain" type="button" id="d-example">Try an example</button>
               </div>
               <div class="settings">
                 <div>
-                  <label for="d-coverage">Additional target coverage</label>
-                  <select id="d-coverage">
-                    <option value="both">Established and Reviewed</option>
-                    <option value="established">Established only</option>
+                  <label for="d-coverage">Target coverage</label>
+                  <select id="d-coverage" aria-describedby="d-coverage-note">
+                    <option value="established">Established targets · 2,117 proteins</option>
+                    <option value="reviewed">Full human proteome · 20,429 proteins</option>
                   </select>
+                  <p class="hint" id="d-coverage-note">Recorded targets are excluded before ranking.</p>
                 </div>
               </div>
               <details class="d-panel" id="d-panel">
-                <summary>Joint Prediction with measurements</summary>
-                <p class="hint">Optional for a shared assay panel. Use one result per line with a label from the list above, a UniProt accession and active or weak, separated by tabs.</p>
-                <label for="d-endpoint">Shared binding endpoint</label>
-                <select id="d-endpoint"><option>Ki</option><option>Kd</option><option>IC50</option></select>
-                <label for="d-signs">New measurements</label>
-                <textarea id="d-signs" placeholder="Label    UniProt    active or weak" rows="3" autocomplete="off" spellcheck="false"></textarea>
-                <label class="d-check"><input type="checkbox" id="d-confirm"><span>Comparable assays. Active at or below 1 µM. Weak above 1 µM. Uncertain results omitted.</span></label>
-                <p class="hint">Only compounds without new measurements receive predictions. Every member needs an Established active for the same parent structure. Leave blank for Independent Prediction.</p>
+                <summary>Experiment-guided prediction</summary>
+                <p class="hint">Use your own experimental results to guide target predictions for other compounds in your library.</p>
+                <p class="hint">Each distinct parent needs prior activity against an Established target. Only compounds without new results receive predictions.</p>
+                <label for="d-endpoint">Measurement type</label>
+                <select id="d-endpoint">
+                  <option value="Ki">Ki — Inhibition constant</option>
+                  <option value="Kd">Kd — Dissociation constant</option>
+                  <option value="IC50">IC50 — Half-maximal inhibitory concentration</option>
+                </select>
+                <label for="d-signs">Experimental results</label>
+                <p class="hint" id="d-format">One new pair per line. Separate the compound label, UniProt accession and active or weak with tabs.</p>
+                <textarea id="d-signs" aria-describedby="d-format d-threshold" placeholder="CompoundA&#9;P48066&#9;active&#10;CompoundA&#9;Q5BJF2&#9;weak" rows="2" autocomplete="off" spellcheck="false"></textarea>
+                <p class="hint" id="d-threshold"><strong>Active</strong> means at or below 1 µM. <strong>Weak</strong> means above 1 µM. Omit uncertain measurements.</p>
+                <label class="d-check"><input type="checkbox" id="d-confirm"><span>My measurements use comparable assays and the 1 µM activity threshold.</span></label>
               </details>
               <div class="actions"><button type="submit" id="d-submit">Find additional targets</button></div>
             </fieldset>
-            <div class="d-explain">
-              <h3>Evidence snapshot</h3>
-              <p>Records through 2025 · Models fitted through 2023</p>
-              <p>Save the JSON to keep a copy. Downloads expire after 30 minutes or when you stop AIGIS.</p>
-            </div>
+            <p class="hint d-snapshot">Records through 2025 · Models fitted through 2023</p>
           </form>
         </aside>
         <section class="output" id="d-output" aria-label="Additional target results">
           <div id="d-status" aria-live="polite" role="status"></div>
           <div id="d-welcome">
-            <img src="/assets/mark.svg" width="55" height="65" alt="">
-            <h1>Explore a known compound</h1>
-            <p>Compare a structure with its historical records. Related forms share exclusions. Additional predictions require a matching parent profile.</p>
+            <img src="/assets/mark.svg" width="54" height="62" alt="">
+            <h1>Find further targets for a known compound</h1>
+            <p>Choose a compound with historical evidence. AIGIS checks its parent structure and excludes recorded targets, including those linked to related forms.</p>
             <ol>
-              <li><b>Overall ranking</b>Ten Established targets, including known records</li>
-              <li><b>Historical evidence</b>Matching and related forms, with assay sources</li>
-              <li><b>Additional targets</b>Up to ten hypotheses per eligible catalogue</li>
+              <li><b>Additional predicted targets</b>Up to ten suggestions for the selected coverage.</li>
+              <li><b>Recorded interactions</b>Inspect measurements, mechanisms and reasons for exclusion.</li>
+              <li><b>Ranking including known targets</b>See the Established ranking before exclusions.</li>
             </ol>
           </div>
           <div id="d-view" hidden>
@@ -105,6 +110,7 @@
               <button id="d-export" type="button" class="secondary">Save results · JSON</button>
             </div>
             <div id="d-result"></div>
+            <p class="hint d-retention">Save results before editing the request or locking the session.</p>
           </div>
         </section>
       </div>
@@ -112,23 +118,23 @@
         <aside>
           <form id="request">
             <fieldset id="controls">
-              <legend>Compounds</legend>
+              <legend>New compounds</legend>
               <div class="meta" id="environment"></div>
               <div class="field-title">
                 <label for="smiles">Parent SMILES</label>
                 <button type="button" class="plain" id="clear">Clear</button>
               </div>
               <textarea id="smiles" wrap="off" spellcheck="false" rows="4" aria-describedby="entry-help" placeholder="Paste SMILES or drop a file" autocomplete="off" required></textarea>
-              <p id="entry-help" class="hint">One per line. Optional ID followed by a tab.</p>
+              <p id="entry-help" class="hint">One per line. Paste optional labels first, separated by a tab. In .smi files, put the SMILES first.</p>
               <div class="tools">
                 <button type="button" class="plain" id="load">Open file</button>
                 <input type="file" id="file" accept=".smi,.txt,.tsv" hidden>
-                <button type="button" class="plain" id="single">Try one</button>
-                <button type="button" class="plain" id="example">Try library</button>
+                <button type="button" class="plain" id="single">Try an example</button>
+                <button type="button" class="plain" id="example">Try a library</button>
               </div>
               <div class="settings">
                 <div>
-                  <label for="mode">Strategy</label>
+                  <label for="mode">Prediction strategy</label>
                   <select id="mode" aria-describedby="strategy">
                     <option>Independent Prediction</option>
                     <option>Joint Prediction</option>
@@ -152,8 +158,9 @@
                   <p class="hint" id="objectiveNote"></p>
                 </div>
                 <div id="response-field">
-                  <label class="check"><input type="checkbox" id="response" aria-describedby="responseNote">Include pharmacological response evidence</label>
-                  <p class="hint" id="responseNote"></p>
+                  <label class="check"><input type="checkbox" id="response" aria-describedby="responseNote responseLimit">Include relative activity score</label>
+                  <p class="hint" id="responseNote">Adds model-derived activity evidence where available. Rankings stay the same.</p>
+                  <p class="hint" id="responseLimit" hidden>This score is not a measured affinity, predicted IC50 or calibrated binding probability.</p>
                 </div>
                 <div id="remote" hidden>
                   <label class="check"><input type="checkbox" id="consent">Send inputs to the private cluster</label>
@@ -170,8 +177,8 @@
         <section class="output" aria-label="Prediction results">
           <div id="progress" role="status" aria-live="polite"></div>
           <div id="empty">
-            <img src="/assets/mark.svg" width="66" height="78" alt="">
-            <h1 id="empty-title">Ready for a molecule</h1>
+            <img src="/assets/mark.svg" width="54" height="62" alt="">
+            <h1 id="empty-title">Predict targets for a new molecule</h1>
             <p id="empty-text">Use <strong>Check inputs</strong> to preview structures or <strong>Predict</strong> to rank ten targets for each eligible compound.</p>
           </div>
           <div id="view" hidden>

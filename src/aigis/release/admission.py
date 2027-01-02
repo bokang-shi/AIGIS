@@ -12,7 +12,7 @@ import time
 
 from research.phase20.interface import digest, encode
 
-from .provider import method
+from .provider import admission_method
 
 MAX_LEARNED = 160
 REUSE_SECONDS = 1800
@@ -91,11 +91,13 @@ def extract(result, req):
     """Bind verified orders to the canonical input, library, strategy and target axis."""
     from .provider import check_historical
     check_historical(result)
+    voters = result["provenance"].get("approved_voters")
+    policy = admission_method(replace(req, response=False, objective="balanced"), voters)
     if (result["canonical_input_sha256"] != digest(req.tsv())
-            or result["mode"] != req.mode or result["delivery"] != "historical_h"
+            or result["delivery"] != "historical_h"
             or result["catalogue"] != 2117 or result["coverage"] != req.coverage
             or tuple(row["query_id"] for row in result["status"]) != req.ids
-            or result["provenance"]["method"] != method(replace(req, response=False, objective="balanced"))):
+            or result["provenance"]["method"] != policy):
         raise ValueError("Admission evidence does not match this request.")
     orders = {}
     for row in result["results"]:
@@ -103,10 +105,11 @@ def extract(result, req):
     if list(orders) != [s["query_id"] for s in result["status"] if s["state"] == "issued"]:
         raise ValueError("Admission order and eligibility disagree.")
     return dict(basis="learned", canonical=digest(req.tsv()), mode=req.mode, orders=orders,
-                proof=result["provenance"]["proof_sha256"], policy=result["provenance"]["method"])
+                proof=result["provenance"]["proof_sha256"], policy=policy,
+                **({"approved_voters": voters} if voters is not None else {}))
 
 
-def integrate(request, positions, mapping, native, packet):
+def integrate(request, positions, mapping, native, packet, *, voters=None):
     """Use accession IDs rather than positional indices. Identity guards precede voting."""
     import numpy as np
     resolved = native.copy()
@@ -119,7 +122,9 @@ def integrate(request, positions, mapping, native, packet):
         if (packet["canonical"] != digest(request.tsv()) or packet["mode"] != request.mode
                 or not set(packet["orders"]) <= set(request.ids)):
             raise ValueError("Stale admission prior.")
-        if request.mode == "Joint Prediction" and set(packet["orders"]) != {request.ids[i] for i in positions}:
+        if request.mode == "Joint Prediction" and (
+                set(packet["orders"]) != {request.ids[i] for i in positions}
+                or packet.get("approved_voters", voters) != voters):
             # A different electorate cannot vote, even on rows present in both groups.
             packet = {"basis": "library_eligibility"}
     lookup = {v: k for k, v in mapping.items()}
