@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigis"
-version = "1.2.2rc1"
+version = "1.3.0"
 description = "Human protein target prediction for small molecules and compound libraries"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"

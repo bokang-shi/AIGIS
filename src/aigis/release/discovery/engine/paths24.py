@@ -43,7 +43,17 @@ def get(p, k):
 
 
 def table(p, cols=None, **kwargs):
-    return pd.read_table(pin(p), usecols=cols, keep_default_na=False, quoting=3, **kwargs)
+    frame = pd.read_table(pin(p), usecols=cols, keep_default_na=False, quoting=3, **kwargs)
+    if (p == A / "study_docs.tsv.gz" and "publication_id" in frame and "doc" in frame
+            and os.environ.get("AIGIS_DISCOVERY_DEPLOYMENT")):
+        # Display only. Preserve the source roster, keys, exclusion gates and signs.
+        from workspace.supplement import registration_closure
+        for doc, (old, new) in registration_closure().get("citations", {}).items():
+            use = frame["doc"].eq(doc)
+            if use.sum() != 1 or not frame.loc[use, "publication_id"].eq(old).all():
+                raise ValueError("Publication correction does not match the installed roster.")
+            frame.loc[use, "publication_id"] = new
+    return frame
 
 
 def put(p, x):

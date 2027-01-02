@@ -38,7 +38,22 @@ def method(request):
     if request.mode == INDEPENDENT:
         return "independent"
     owners = len(set(request.smiles))
+    return _joint_method(owners)
+
+
+def _joint_method(owners):
     return "community" if owners >= 29 else "atom22" if owners >= 23 else "joint"
+
+
+def admission_method(request, voters):
+    """Resolve the integrated proposal after the final historical identity screen."""
+    requested = method(request)
+    if voters is None:
+        return requested
+    if (request.mode != JOINT or request.coverage != "established" or type(voters) is not int
+            or not 0 <= voters <= len(set(request.smiles))):
+        raise ValueError("Invalid approved chemical voter count.")
+    return "independent" if voters == 1 else _joint_method(voters)
 
 
 def _ten(seq):
@@ -53,8 +68,8 @@ def _check_order(parent, issued, keep):
         raise ValueError("Historical order changed membership or a protected rank.")
 
 
-def historical_result(request, packet):
-    choice = method(request)
+def historical_result(request, packet, *, voters=None):
+    choice = admission_method(request, voters)
     if (choice not in H_PROFILES
             or set(packet) != {"schema", "method", "request_sha256", "proof_sha256", "results"}
             or packet["schema"] != "aigis-h-provider-v1" or packet["method"] != choice
@@ -88,12 +103,16 @@ def historical_result(request, packet):
                          evidence=dict(protected_prefix=keep, order_changed=parent != final)))
     subset = replace(request, ids=tuple(request.ids[i] for i in accepted),
                      smiles=tuple(request.smiles[i] for i in accepted))
-    return dict(mode=request.mode, coverage=request.coverage, catalogue=CATALOGUES[request.coverage],
+    if voters is not None and (voters > len(accepted) or bool(voters) != bool(accepted)):
+        raise ValueError("Chemical voters and accepted rows disagree.")
+    return dict(mode=INDEPENDENT if choice == "independent" else request.mode,
+                coverage=request.coverage, catalogue=CATALOGUES[request.coverage],
                 objective=request.objective, request_sha256=request.raw_sha256,
                 canonical_input_sha256=digest(request.tsv()), issued_input_sha256=digest(subset.tsv()),
                 delivery="historical_h", architecture="1.0", development=True, response_model=None,
                 status=status, results=rows, notice="Learned admission returns ordinal ranks only.",
                 provenance=dict(method=choice, proof_sha256=packet["proof_sha256"],
+                                **({"approved_voters": voters} if voters is not None else {}),
                                 decisions=decisions, labels=False, acquisition="frozen"))
 
 

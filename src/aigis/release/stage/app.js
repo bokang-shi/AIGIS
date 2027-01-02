@@ -93,7 +93,7 @@ function help() {
     ? "Share evidence across at least two distinct molecules."
     : "Score each molecule separately.";
   const notes = [];
-  if (joint && reviewed) notes.push("Joint Prediction uses Balanced ranking for the full human proteome.");
+  if (joint && reviewed) notes.push("Full-proteome Joint Prediction uses its own molecular reference. Qualifying peers can change ranks 6–10.");
   if (historical) notes.push("This cluster route uses Balanced ranking without activity scores.");
   if (!reviewed && capabilities.local_specialist) {
     if (!capabilities.admission_ready) notes.push("Using the calibrated panel. Free memory and restart for learned admission.");
@@ -128,7 +128,7 @@ el("access").addEventListener("submit", async event => {
   try {
     capabilities = await api("/api/status");
     el("tasks").hidden = !capabilities.additional_targets;
-    el("build").textContent = "AIGIS " + capabilities.release.replace(/rc(\d+)$/, " RC$1");
+    el("build").textContent = "AIGIS " + capabilities.release;
     if (capabilities.additional_targets) configureDiscovery(capabilities);
     for (const option of el("coverage").options)
       option.disabled = !capabilities.prepared_only && !capabilities.profiles.some(row => row.coverage === option.value);
@@ -188,6 +188,8 @@ function describe(node, facts) {
 
 function describeValue(node, key, value) {
   const names = {response_margin:"Relative activity score", response_status:"Activity score availability",
+    response_training_pair:"Same model input and protein in activity training",
+    independent_position:"Independent reference rank (internal)",
     kernel_offer:"Proposed by the base model", balanced_top_ten:"In the Balanced top ten",
     molecular_top_ten:"In the molecular top ten"};
   const label = names[key] || key.replaceAll("_", " ");
@@ -295,6 +297,11 @@ async function render() {
     if (row) {
       if (row.identity_alert) {
         el("identity").textContent = "Historical overlap detected. The relative activity score is withheld.";
+        el("identity").hidden = false;
+      } else if (row.evidence?.response_training_input) {
+        const withheld = row.targets.filter(t => t.response_status === "training_pair").length;
+        el("identity").textContent = "The activity model saw this molecular fingerprint during training." +
+          (withheld ? " Scores for matching protein pairs are withheld." : "");
         el("identity").hidden = false;
       }
       el("context").textContent = packet.mode;
@@ -426,27 +433,36 @@ async function example(name) {
 el("example").addEventListener("click", () => example("library"));
 el("single").addEventListener("click", () => example("single"));
 
+// Both tasks paste label<TAB>compound. Files may specify a column order.
+// Keep trailing tabs until validation so a missing compound cannot turn its
+// label into a SMILES, even when that label happens to be a valid structure.
+function compoundFileRows(text, name) {
+  const lines = text.replace(/^\uFEFF/, "").split(/\r\n?|\n/).filter(line => line.trim() || line.includes("\t"));
+  const header = (lines[0] || "").split("\t").map(v => v.trim().toLowerCase());
+  const label = v => /^(?:label|query_id|id)$/.test(v);
+  const compound = v => /^(?:smiles|compound)$/.test(v);
+  const single = header.length === 1 && compound(header[0]);
+  const first = header.length === 2 && compound(header[0]) && label(header[1]);
+  const second = header.length === 2 && label(header[0]) && compound(header[1]);
+  const declared = single || first || second;
+  if (declared) lines.shift();
+  if (!lines.length) throw new Error("This file has no compound rows.");
+  const smi = !declared && /\.smi$/i.test(name);
+  return lines.map((line, i) => {
+    const fields = smi && !line.includes("\t") ? line.trim().split(/\s+/) : line.split("\t").map(v => v.trim());
+    if (fields.length > 2 || (declared && fields.length !== header.length) || fields.some(v => !v))
+      throw new Error("Check compound row " + (i + 1) + " for missing or extra columns.");
+    return (first || smi ? fields.reverse() : fields).join("\t");
+  });
+}
+
 async function loadFile(files) {
   if (el("controls").disabled || !files.length) return;
   try {
     if (files.length !== 1 || files[0].size > 1048576)
       throw new Error("Choose one SMILES or TSV file under 1 MiB.");
-    const data = (await files[0].text()).replace(/^\uFEFF/, "").trimEnd();
+    const rows = compoundFileRows(await files[0].text(), files[0].name);
     if (el("controls").disabled) return;
-    const lines = data.split(/\r?\n/);
-    const header = lines[0].toLowerCase().trim();
-    if (/^(?:query_id|id)\tsmiles$|^smiles$/.test(header)) lines.shift();
-    // Standard .smi is SMILES then optional ID. Explicit TSV headers win.
-    const reverse = /^smiles\t(?:query_id|id)$/.test(header);
-    if (reverse) lines.shift();
-    const smi = /\.smi$/i.test(files[0].name) && !header.includes("id\tsmiles");
-    const rows = lines.filter(line => line.trim()).map(line => {
-      if (!smi && !reverse) return line;
-      const fields = line.trim().split(/\s+/);
-      if (fields.length > 2) throw new Error("Use at most one short ID per SMILES.");
-      return fields.reverse().join("\t");
-    });
-    if (!rows.length) throw new Error("This file has no molecule rows.");
     el("smiles").value = rows.join("\n");
     resetView();
     help();

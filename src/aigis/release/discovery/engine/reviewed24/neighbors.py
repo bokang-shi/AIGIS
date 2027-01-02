@@ -69,9 +69,17 @@ def kernel():
 
 def search(lib, z, ids, width=256, *, provided=None, queries=None):
     groups, reps, where = roles(z)
-    np.testing.assert_array_equal(ids["g"][reps], groups)
-    assert not ids["veto"][reps].any()
-    f = fingerprints(reps, ids)
+    virtual = "deployment_group" in z
+    real = reps[:-1] if virtual else reps
+    assert (real >= 0).all() and not ids["veto"][real].any()
+    np.testing.assert_array_equal(ids["g"][real], groups[:len(real)])
+    f = fingerprints(real, ids)
+    if virtual:
+        assert len(where) == 1 and where[0] == len(real) and reps[-1] == -1
+        assert z["deployment_group"] == groups[-1] > ids["g"].max()
+        query_fp = queries if queries is not None else provided[None]
+        assert query_fp.dtype == np.uint8 and query_fp.shape == (1, 5, 256)
+        f = np.concatenate([f, query_fp])
     if provided is not None:
         assert len(where) == 1 and queries is None
         f[where[0]] = provided

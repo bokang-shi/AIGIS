@@ -83,21 +83,28 @@ def fallback(path, history, bank, raw, cat, rows, matrices):
     group = np.asarray([rows[i]["g"] for i in ix], "i4")
     n = len(group)
     mark("Weak-only historical parents", n)
-    roles = np.searchsorted(history["donors"], group)
-    assert np.array_equal(group, history["donors"][roles])
+    from workspace import deployment
+
+    reps, outside = deployment.positions(history, [rows[i] for i in ix])
     blocked = np.zeros((n, T), bool)
     w = blocked.copy()
     for k, i in enumerate(ix):
         mask = rows[i]["mask"]
         blocked[k, mask["t"]] = True
-        a, b = np.searchsorted(history["hist_g"], [group[k], group[k] + 1])
-        assert a < b and np.all(history["hist_y"][a:b] == 0)
-        w[k, history["hist_t"][a:b]] = True
+        if outside[k]:
+            assert all(v["y"] == 0 for v in rows[i]["profile"])
+            w[k, [v["t"] for v in rows[i]["profile"]]] = True
+        else:
+            a, b = np.searchsorted(history["hist_g"], [group[k], group[k] + 1])
+            assert a < b and np.all(history["hist_y"][a:b] == 0)
+            w[k, history["hist_t"][a:b]] = True
         f = cat["t"][np.asarray(mask["weak"], "i4")]
         np.testing.assert_array_equal(np.flatnonzero(w[k]), np.sort(f[f >= 0]))
     assert np.all(w.any(1)) and not (w & ~blocked).any()
     zero = np.zeros_like(w)
-    z = dict(history, g=group, i=history["reps"][roles], blocked=blocked, prior_active=zero, prior_weak=w)
+    z = dict(history, g=group, i=reps, blocked=blocked, deployment_rows=outside,
+             prior_active=zero, prior_weak=w,
+             excluded_groups=deployment.hidden_donors([rows[i] for i in ix]))
     e = z["eligible"]
     fps = raw["fp"][ix]
     cert = read(R / "receipt.json")
@@ -122,7 +129,14 @@ def fallback(path, history, bank, raw, cat, rows, matrices):
         final = combo["combined"]
         ok = ~blocked[:, e]
         assert np.isfinite(final[ok]).all() and np.isneginf(final[~ok]).all()
-        x = priorities(z, final, 10)
+        from workspace import source_guard
+        # No prior active anchors and no panel reports on this fallback.
+
+        unrestricted_score=final
+        unrestricted_delta=combo["profile"]
+        final,delta,capped=source_guard.weak_correction(z,mol,unrestricted_score,unrestricted_delta)
+        extra = ok & source_guard.disputed("established", e)[None, :]
+        x = priorities(source_guard.select(z, extra), final, 10)
         t = e[x]
         assert (np.diff(np.sort(t, axis=1), axis=1) > 0).all() and not np.take_along_axis(
             blocked, t, 1
@@ -139,10 +153,14 @@ def fallback(path, history, bank, raw, cat, rows, matrices):
             t=t,
             eligible=e,
             blocked=blocked,
-            nominees=ok.sum(1),
+            nominees=(ok & ~extra).sum(1),
+            source_withheld=extra.sum(1),
             score=final,
             molecular=mol,
-            delta=combo["profile"],
+            delta=delta,
+            response_capped=gather(capped),
+            unrestricted_score=unrestricted_score,
+            unrestricted_delta=unrestricted_delta,
             priority=gather(final),
             active_support=tar["pop"][t],
             weak_support=tar["weak_n"][t],
@@ -233,6 +251,7 @@ def present(r, raw, registry, cat, docs):
                 rank=j + 1,
                 score=val("priority"),
                 weak_history=True,
+                **({"response_capped":True} if val("response_capped") else {}),
                 response_shift=float(raw["delta"][n, order[j]]),
                 active_support=int(val("active_support")),
                 weak_support=int(val("weak_support")),
@@ -249,6 +268,7 @@ def present(r, raw, registry, cat, docs):
         budget=2117,
         excluded=len(r["mask"]["established_t"]),
         nominees=int(raw["nominees"][n]),
+        source_withheld=int(raw["source_withheld"][n]),
         method="weak_history",
         fit_year=2023,
         evidence_snapshot=2025,

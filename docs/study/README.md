@@ -1,9 +1,9 @@
-# AIGIS 1.2.1 study publications
+# AIGIS study publications
 
-[Architecture v1.0](../architecture.md) defines the six stages. These **1.2.1** editions include Additional targets, the evidence review and the chemistry-only recovery route. The **Recovery** link in either footer opens the new material. For current Windows setup and timings use the [installation guide](../research-release.md) and [performance report](../inference-performance.md).
+[Architecture v1.0](../architecture.md) defines the six stages. The historical chapters include Additional targets, the evidence review and the chemistry-only recovery route. The **Recovery** link in either footer opens the new material. For current Windows setup and timings use the [installation guide](../research-release.md) and [performance report](../inference-performance.md).
 
 - [Manager Cat’s Complete Technical and Workflow Guide](AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf) covers the calculations, operator workflow, worked examples and historical evidence. Start with the study plan on page 3 or the architecture figure on page 5.
-- [Architecture and Workflow Reference](AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf) covers the same system in twelve pages. Use the footer links to switch between the diagram, settings, commands, comparisons and recovery workflow. Pages 9–12 cover known compounds and the aspirin example.
+- [Architecture and Workflow Reference](AIGIS_v1.3.0_Architecture_and_Workflow_Reference.pdf) covers the same system with a 1.3.0 release supplement. Use the footer links to switch between the diagram, settings, commands, comparisons and recovery workflow. Pages 9–12 cover known compounds and the aspirin example. Start with pages 13–14 for current behaviour and evaluation.
 - The six-stage figure is available as a [vector PDF](architecture.pdf) and [accessible SVG](architecture.svg). Both use the source in [atlas.py](atlas.py).
 
 ## Find a topic
@@ -31,9 +31,9 @@ Chapter 14 follows a known compound through all six stages. Check the [assay dec
 
 Chapter 12 is a research archive. Its historical commands, model names and defaults refer to earlier revisions. For operators, Chapter 9 supersedes the [former operator companion](https://github.com/bokang-shi/AIGIS/tree/v1.0.0/docs/study/operations). The [previous study set](https://github.com/bokang-shi/AIGIS/tree/v1.0.0/docs/study) remains available at the release tag.
 
-## Rebuild and verify
+## Rebuild and verify the historical edition
 
-Run these commands from the release checkout in a separate documentation environment. The tagged worktree supplies the original Carlito and Cousine font files. No fitted assets or prediction jobs are required.
+These generators reproduce the 1.2.1 chapters and the original 12-page reference. The distributed 1.3.0 edition appends two pages summarising the [release evidence](../evidence/release-1.3.md). Run the following from the release checkout in a separate documentation environment. The tagged worktree supplies the original Carlito and Cousine font files. No fitted assets or prediction jobs are required.
 
 ```bash
 git worktree add --detach ../aigis-fonts v1.0.0

@@ -33,6 +33,11 @@ function configureDiscovery(status) {
     between_endpoints:"Different endpoints for this parent fall on opposite sides of 1 µM.",
     identity_group:"The conflict involves related forms or an uncertain parent match.",
     assay_review:"The assay or target assignment could not be verified for human activity.",
+    interval_review:"The reported range crosses 1 µM or needs source review. It supplies no potency label.",
+    prior_conflict:"Removing disputed observations would resolve an earlier conflict. Its label remains withheld.",
+    source_review:"The publication or assay does not support a direct potency label. See the source measurements below.",
+    cross_source_conflict:"Reports linked through a verified equivalent structure disagree across sources. No potency label was assigned.",
+    source_exclusion:"This protein is implicated in a disputed assignment. It is excluded from new nominations.",
     curated_exclusion:"A direct mechanism annotation excludes this protein or a sequence equivalent.",
     no_eligible_measurement:"No eligible measurement establishes a direction for this assignment.",
     registration:"Assay registration only. No activity value was used.",
@@ -42,6 +47,16 @@ function configureDiscovery(status) {
   const reasons = {
     nonhuman_assay:"withheld · nonhuman assay",
     origin_unverified:"withheld · origin unverified",
+    ambiguous_interval:"withheld · range spans 1 µM",
+    invalid_interval:"withheld · source limits reversed",
+    source_assignment:"withheld · assay assignment disputed",
+    source_units:"withheld · reported units disputed",
+    source_species:"withheld · species or construct disputed",
+    source_endpoint:"withheld · reported value or bound disputed",
+    source_retracted:"withheld · retracted publication",
+    cellular_readout:"withheld · cellular response, direct potency unconfirmed",
+    cross_source_conflict:"withheld · cross-source disagreement",
+    withheld_conflict:"withheld · previous conflict",
     date_or_source:"date or source ineligible",
     assignment_review:"assignment under review",
     ineligible_or_indeterminate:"ineligible or inconclusive"
@@ -145,10 +160,9 @@ function configureDiscovery(status) {
       status("Choose a small .smi, .txt or .tsv file.",true);return;
     }
     try {
-      const value = (await file.text()).replace(/^\uFEFF/,"").replace(/^label\tcompound\r?\n/i,"");
-      if (!value.trim()) return status("This file has no compound rows.",true);
-      if (!get("d-controls").disabled) resetText(value);
-    } catch (_) { status("Unable to read this file.",true); }
+      const rows = compoundFileRows(await file.text(), file.name);
+      if (!get("d-controls").disabled) resetText(rows.join("\n"));
+    } catch (e) { status(e.message || "Unable to read this file.",true); }
   }
   get("d-file").onchange = async event => {
     await loadKnown(event.target.files);
@@ -166,24 +180,30 @@ function configureDiscovery(status) {
     add(panel,"h3",(target.gene || target.accession) + " · " + target.name);
     if (view==="history") {
       text(panel,identityLabel(target) + " · " + target.source.join(" · "));
+      // The deployment supplement reports endpoints and dates for this
+      // parent. Its counts also include eligible records of related forms.
+      const parentOnly=key==="deployment" && target.reports>0;
+      const relatedOnly=key==="deployment" && target.basis==="related_assignment";
+      const eligible=parentOnly?target.counts.eligible:target.reports;
       if(target.reports && (target.identity_scope==="parent" || target.identity_scope==="mixed"))
-        text(panel,number(target.parent_records)+" of "+number(target.reports)+" signed records match this parent structure.");
+        text(panel,number(target.parent_records)+" of "+number(eligible)+" signed records match this parent structure.");
       if(target.identity_scope==="group")
         text(panel,"These measurements belong to a related structure. No signed measurement here matches the submitted parent.","d-small");
       if(target.identity_scope==="unverified")
         text(panel,"A matching parent structure could not be verified for this group result.","d-small");
-      const grouped=["mixed","unverified","group"].includes(target.identity_scope);
+      const grouped=!parentOnly && ["mixed","unverified","group"].includes(target.identity_scope);
       if(grouped && target.parent_records && target.parent_endpoints?.length)
         text(panel,"Parent · "+target.parent_endpoints.join(", ")+" · "+target.parent_first+
           (target.parent_first!==target.parent_last?"–"+target.parent_last:""));
-      if (target.endpoints.length) text(panel,(grouped?"Group · ":"")+target.endpoints.join(", ") + " · " + number(target.reports) +
+      if (target.endpoints.length) text(panel,(grouped?"Group · ":parentOnly?"Parent · ":"")+target.endpoints.join(", ") + " · " + number(target.reports) +
         (target.reports===1?" signed record":" signed records"));
-      if (target.first) text(panel,(grouped?"Group report year ":"Report year ") + target.first +
+      if (target.first) text(panel,(grouped?"Group report year ":parentOnly?"Parent report year ":"Report year ") + target.first +
         (target.last && target.last!==target.first?"–"+target.last:"")+
         (target.year_entered?" · Latest source entry "+target.year_entered:""));
       if(target.parent_reference)text(panel,"Parent record · "+target.parent_reference,"d-ref");
       if(target.reference && target.reference!==target.parent_reference)text(panel,"Group record · "+target.reference,"d-ref");
-      if (meaning[target.basis]) text(panel,meaning[target.basis],"d-small");
+      if (relatedOnly) text(panel,"The related measurement excludes this protein from discovery. It gives this parent no potency label.","d-small");
+      else if (meaning[target.basis]) text(panel,meaning[target.basis],"d-small");
       if (target.withheld_reports && target.reports) {
         const noun=target.withheld_reports===1?" measurement was":" measurements were";
         text(panel,number(target.withheld_reports)+" additional"+noun+" withheld after source review.","d-small");
@@ -194,7 +214,10 @@ function configureDiscovery(status) {
           const verdict=obs.side?label[obs.side]+" range":reasons[obs.reason];
           const form=obs.form==="parent"?"parent":obs.form==="related"?"related form":"unverified form";
           const origin=obs.origin_uncertain && obs.side?" · origin unclear in assay text":"";
-          text(panel,obs.endpoint+" "+obs.relation+" "+amount.format(obs.value_nm)+" nM · "+verdict+" · "+form+origin,"d-observation");
+          const reading=Number.isFinite(obs.lower_nm) && Number.isFinite(obs.upper_nm)
+            ? " "+amount.format(obs.lower_nm)+"–"+amount.format(obs.upper_nm)+" nM"
+            : Number.isFinite(obs.value_nm)?" "+obs.relation+" "+amount.format(obs.value_nm)+" nM":"";
+          text(panel,obs.endpoint+reading+" · "+verdict+" · "+form+origin,"d-observation");
           text(panel,obs.year+" · "+obs.source+" #"+obs.source_id+" · "+obs.reference,"d-ref");
         }
         if(target.omitted_observations)text(panel,number(target.omitted_observations)+" further measurements in the history bank.","d-small");
@@ -210,7 +233,7 @@ function configureDiscovery(status) {
       return;
     }
     if (key==="joint") {
-      text(panel,"Independent rank "+target.independent_rank+" · Joint rank "+target.rank+
+      text(panel,(target.independent_rank==null?"Panel evidence only":"Independent rank "+target.independent_rank)+" · Joint rank "+target.rank+
         " · Adjustment "+(target.panel_shift>0?"+":"")+fmt(target.panel_shift),"d-view-key");
       for(const peer of target.panel_evidence) text(panel,peer.label+" · reported "+peer.sign+" · Dice "+fmt(peer.dice),"d-small");
     }
@@ -235,7 +258,9 @@ function configureDiscovery(status) {
         " · No prior active was available for a protein comparison.","d-small");
       return;
     }
-    if(key==="established" || key==="joint"){
+    if(target.source_adjusted){
+      text(panel,"Source review found no qualifying direct support. This estimate uses transferred evidence without the historical response or annual adjustments.","d-small");
+    } else if(key==="established" || key==="joint"){
       text(panel,(target.primary?"Initial nominee":"Admitted from the wider catalogue")+
         " · response adjustment "+(target.response_shift>=0?"+":"")+fmt(target.response_shift)+
         (target.response_shift<0?" before support adjustment":""),"d-small");
@@ -248,7 +273,40 @@ function configureDiscovery(status) {
     text(panel,"Profile signal · "+(key==="reviewed"?"co-activity ":"signed record density ")+fmt(target.profile)+
          ". Evidence values are channel-specific. They do not measure affinity.","d-small");
   }
-  function drawTable(container,records,view,key) {
+  // Check only the registered mechanisms returned for this query. A known
+  // binding to the group does not assign an activity label to any member.
+  function relatedMechanisms(row, targets, summary) {
+    const names = new Map([
+      ["PROTEIN COMPLEX", "complex"],
+      ["PROTEIN FAMILY", "family"],
+      ["PROTEIN COMPLEX GROUP", "complex group"],
+      ["SELECTIVITY GROUP", "selectivity group"]
+    ]);
+    const related = new Map();
+    for (const target of targets) {
+      const matches = [];
+      for (const m of row.mechanisms || []) {
+        const kind = names.get(m.kind);
+        if (kind && Array.isArray(m.members) && m.members.includes(target.accession)) {
+          const form = m.source_cid && m.source_cid !== m.cid ? " · related form " + m.source_cid : "";
+          matches.push({kind, detail: "Curated " + kind + " · " + m.label + " · ChEMBL 34 #" + m.id + form});
+        }
+      }
+      if (matches.length) related.set(target.accession, matches);
+    }
+    if (related.size) {
+      const items = Array.from(related, ([acc, matches]) => {
+        const kinds = Array.from(new Set(matches.map(item => item.kind)));
+        return acc + " (" + kinds.join(", ") + ")";
+      });
+      const note = text(summary, "Known mechanism context · " + items.join(" · ") +
+        ". Membership alone does not establish direct binding to an individual protein.", "d-note d-related");
+      note.id = "d-related-context";
+      note.setAttribute("role", "note");
+    }
+    return related;
+  }
+  function drawTable(container,records,view,key,related=new Map()) {
     container.replaceChildren();
     if (!records.length) { text(container,"No matching records.");return; }
     const wrap=add(container,"div",undefined,"table"+(view==="history"?" d-history":""));
@@ -277,12 +335,16 @@ function configureDiscovery(status) {
       tr.querySelector("button").setAttribute("aria-pressed","true");
       tr.classList.add("selected");selected=tr;
       recordDetail(panel,entry,view,key);
+      for (const match of related.get(entry.accession) || []) {
+        text(panel, match.detail, "d-small d-related-detail");
+      }
     };
     for (const entry of records) {
       const tr=add(body,"tr");
       if (entry.rank) add(tr,"td",entry.rank);
       const btn=add(add(tr,"td"),"button",entry.accession,"plain");
       btn.type="button";btn.title="Inspect evidence for "+entry.name;
+      if (related.has(entry.accession)) btn.setAttribute("aria-describedby","d-related-context");
       add(tr,"td",entry.gene||"—");
       if (view==="extra") {
         add(tr,"td",number(entry.active_support),"optional numeric");
@@ -328,6 +390,8 @@ function configureDiscovery(status) {
         extra.replaceChildren();
         text(extra,number(target.budget)+" proteins · "+number(target.excluded)+" exclusions · "+
              number(target.nominees)+" candidates ranked","d-caption");
+        if(target.source_withheld)text(extra,number(target.source_withheld)+
+          " candidates withheld after source review. Prior exclusions are counted separately.","d-small");
         if(target.method==="chemical_neighbours")text(extra,
           "Exploratory · Only targets supported by active chemical neighbours are shown. This ranking can contain fewer than ten proteins.","d-small");
         if(target.method==="weak_history")text(extra,
@@ -335,7 +399,8 @@ function configureDiscovery(status) {
         if(key==="joint")text(extra,target.endpoint+" measurements from "+Object.keys(target.changes.dice).length+
           " panel member(s) · "+target.changes.changed+" scores updated · "+target.changes.replaced+" new entries in the top ten","d-small");
         else if(row.joint)text(extra,"Independent Prediction · no new panel measurements used","d-small");
-        drawTable(area,target.targets,view,key);
+        const related = relatedMechanisms(row,target.targets,extra);
+        drawTable(area,target.targets,view,key,related);
         text(area,"Each entry is a hypothesis without a direct match in this snapshot. Compare priorities within this ranking only.","d-note");
       };
       if (row.joint) options(bar,[["joint","Experiment-guided prediction"],
@@ -344,7 +409,7 @@ function configureDiscovery(status) {
       change(choices[0]);
     } else if (view==="history") {
       title.textContent="Recorded interactions";
-      text(extra,"Active means a qualifying measurement at or below 1 µM. Weak means above 1 µM. Neither label establishes clinical effect.","d-caption");
+      text(extra,"Active and weak refer to potency. An eligible measurement, bound or range must fall wholly at or below 1 µM for active, or above 1 µM for weak. A curated mechanism can exist without either label.","d-caption");
       const look=add(extra,"div",undefined,"d-filter");
       const find=add(look,"input");find.placeholder="Search by gene, protein or ID";
       find.setAttribute("aria-label","Filter recorded interactions");
@@ -352,7 +417,7 @@ function configureDiscovery(status) {
         const q=find.value.toLowerCase().trim();
         const match=row.history.filter(t=>(!sel.value||t.status===sel.value) &&
                  [t.name,t.accession,t.gene,t.reference,t.parent_reference].join(" ").toLowerCase().includes(q));
-        drawTable(area,match,view);
+        drawTable(area,match,view,row.identity?.deployment_only?"deployment":undefined);
       };
       const sel=options(look,[["","All proteins"],...states.map(k=>[k,label[k]])],
                        "Evidence class",update);
@@ -388,7 +453,7 @@ function configureDiscovery(status) {
     const summary=totals.filter(([k,n])=>n||k==="active"||k==="weak").map(([k,n])=>number(n)+" "+label[k].toLowerCase());
     text(description,"Recorded in the identity group · "+number(r.history.length)+" proteins · "+summary.join(" · "),"d-note");
     const scope=r.identity;
-    if(scope)text(description,"Matching parent · "+number(scope.matched_active)+" active · "+number(scope.matched_weak)+" weak","d-note");
+    if(scope)text(description,"Matching parent · "+number(scope.matched_active)+" active (≤1 µM) · "+number(scope.matched_weak)+" weak (>1 µM)","d-note");
     if(r.mechanisms?.length) {
       const box=add(description,"details",undefined,"d-mechanisms");
       const single=r.mechanisms[0];
@@ -398,7 +463,8 @@ function configureDiscovery(status) {
       add(box,"summary","Curated mechanism · "+title);
       for(const m of r.mechanisms) {
         const members=m.proteins.map(t=>t.gene||t.accession).join(", ");
-        text(box,m.action+" · "+m.kind.toLowerCase()+" · "+m.label+(members?" ("+members+")":"")+" · "+m.target+" · ChEMBL 34 #"+m.id,"d-note");
+        const form=m.source_cid && m.source_cid!==m.cid?" · related form "+m.source_cid:"";
+        text(box,m.action+" · "+m.kind.toLowerCase()+" · "+m.label+(members?" ("+members+")":"")+" · "+m.target+" · ChEMBL 34 #"+m.id+form,"d-note");
       }
       text(box,"Mechanism annotations are separate from potency. Family or complex membership alone gives no individual activity label.","d-note");
     }

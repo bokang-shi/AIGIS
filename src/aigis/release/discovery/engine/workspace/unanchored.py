@@ -21,6 +21,11 @@ def predict(path, rows):
     h = read(operational.CURATED, "h_i", "h_g", "h_row", "h_year", "h_y", "h_doc", "h_upper", "cut")
     assert h["cut"].item() == 2025 and h["h_upper"].max() <= 2025
     ids = read(A / "identity.npz", "nc", "g", "mid", "veto", "fp")
+    if any("deployment" in r for r in rows):
+        from workspace import deployment
+
+        assert len(rows) == 1
+        deployment.attach(h, rows[0])
     packs, reps = [], []
     for row in rows:
         g = row["g"]
@@ -41,6 +46,9 @@ def predict(path, rows):
         blocked = row["mask"]["row"]
         scores, hits = model.score(row["g"], blocked, chem["idx"][i], chem["sim"][i])
         score = scores["chemical"]
+        from workspace import source_guard
+        if source_guard.disputed("reviewed", np.flatnonzero(score > 0)).any():
+            raise ValueError("Unexpected active chemical support for an adjudicated target.")
         targets = []
         for t in model.order(score):
             all_hits = model.witnesses(hits, t, docs)

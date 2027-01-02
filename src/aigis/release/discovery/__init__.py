@@ -19,7 +19,7 @@ from .validation import validate
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-MANIFEST = "c979bf057bd9c79a602b4accedf87ec0eb5e91be378482e9cd87e443dd7b7a28"
+MANIFEST = "d2937af8ea4d860fa3b1ed69587a938afd9fbcf5553c6140f4dee6d96a86da3c"
 STAGES = frozenset({
     "Resolving historical identities",
     "Running the installed Agreement scorer",
@@ -63,7 +63,9 @@ def configured(config):
     if os.name != "nt" or os.getenv("PBS_JOBID") or not __debug__:
         raise ValueError("This history bank requires the checked Windows desktop runtime.")
     names = ("installation", "admission", "runtime")
-    if set(data) not in ({*names, "discovery"}, {*names, "discovery", "evidence"}) or not all(
+    supported = ({*names, "discovery"}, {*names, "discovery", "evidence"},
+                 {*names, "discovery", "evidence", "deployment"})
+    if set(data) not in supported or not all(
         type(v) is str and v for v in data.values()
     ):
         raise ValueError("Use the full desktop descriptor with a history bank.")
@@ -75,7 +77,10 @@ def configured(config):
     evidence = (path.parent / data["evidence"]) if "evidence" in data else root / "evidence"
     if not (evidence / "receipt.json").is_file():
         raise ValueError("The Additional targets task requires the matching 1.2.1 evidence supplement. Check the operator file.")
-    bank = Bank(root, home, evidence.resolve(strict=True))
+    deployment = (path.parent / data["deployment"]).resolve(strict=True) if "deployment" in data else None
+    if deployment is None:
+        raise ValueError("Additional targets requires the v1.3.0 deployment supplement. Update the operator file.")
+    bank = Bank(root, home, evidence.resolve(strict=True), deployment)
     bank.check()
     return bank
 
@@ -98,12 +103,19 @@ class Bank:
     root: Path
     home: Path
     evidence: Path
+    deployment: Path | None = None
 
     def check(self):
         pins = _index()
         _check(ENGINE, pins["engine"])
         _check(self.root, pins["bank"])
         _check(self.evidence, pins["evidence"])
+        if self.deployment is not None:
+            folder = self.deployment.resolve(strict=True)
+            if not all((folder / name).resolve(strict=True).is_relative_to(folder)
+                       for name in pins["deployment"]):
+                raise ValueError("Additional targets deployment files must remain inside the selected folder.")
+            _check(folder, pins["deployment"])
 
     def predict(self, installation, payload, progress, limit):
         self.check()
@@ -117,6 +129,11 @@ class Bank:
                        AIGIS_DISCOVERY_EVIDENCE=str(self.evidence),
                        AIGIS_DISCOVERY_JOB=str(folder),
                        PYTHONPATH=str(ENGINE) + os.pathsep + env["PYTHONPATH"])
+            # Deployment-only identities are never selected from inherited variables or a client request.
+            env.pop("AIGIS_DISCOVERY_DEPLOYMENT", None)
+            if self.deployment is not None:
+                env.update(AIGIS_DISCOVERY_DEPLOYMENT=str(self.deployment),
+                           AIGIS_DISCOVERY_EVIDENCE=str(self.deployment / "ranges"))
             cmd = [sys.executable, "-B", "-P", "-u", str(ENGINE / "worker.py")]
             # Each native stage has its own timeout. Keep input, intermediate
             # scores and diagnostics out of HTTP responses and server logs.

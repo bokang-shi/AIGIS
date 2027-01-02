@@ -61,7 +61,7 @@ def prepare(panel, rows):
     return data
 
 
-def update(path, panel, rows, fp, final, mask, accession, support):
+def update(path, panel, rows, fp, final, mask, accession, support, withheld):
     """Return 10 joint slots, per-cell changes and the original full ranks."""
     assert sha(Path(disclosure.__file__)) == DRIVER
     data = prepare(panel, rows)
@@ -91,18 +91,25 @@ def update(path, panel, rows, fp, final, mask, accession, support):
     assert np.array_equal(np.isfinite(revised), ~mask)
     assert np.array_equal(revised[donors], final[donors])
     changes = np.subtract(revised, final, out=np.zeros_like(revised), where=~mask)
-    original = rank_targets(final, k=final.shape[1], support=support)
+    from workspace import source_guard
+    joint_hold = source_guard.guided(withheld, changes)
+    base = np.where(withheld, -np.inf, final)
+    revised = np.where(joint_hold, -np.inf, revised)
+    original = rank_targets(base, k=final.shape[1], support=support)
     ranks = np.zeros(original.shape, "i4")
     i, j = np.where(original >= 0)
     ranks[i, original[i, j]] = j + 1
     chosen = rank_targets(revised, k=10, support=support)
     assert (chosen >= 0).all() and not np.take_along_axis(mask, chosen, 1).any()
-    assert np.all(ranks[~mask] > 0) and (ranks[mask] == 0).all()
+    assert np.array_equal(ranks > 0, ~(mask | withheld))
+    assert not np.take_along_axis(joint_hold, chosen, 1).any()
     details = {}
     for i, j in enumerate(receivers):
         links = {rows[d]["label"]: float(dice[i, k]) for k, d in enumerate(donors)}
         details[rows[j]["label"]] = dict(
-            dice=links, changed=int((changes[j] != 0).sum()), replaced=int((ranks[j, chosen[j]] > 10).sum())
+            dice=links, changed=int(((changes[j] != 0) & ~joint_hold[j]).sum()),
+            source_withheld=int(joint_hold[j].sum()),
+            replaced=int(((ranks[j, chosen[j]] > 10) | (ranks[j, chosen[j]] == 0)).sum())
         )
     put(
         path / "disclosures.json",

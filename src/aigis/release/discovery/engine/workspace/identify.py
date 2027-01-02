@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from pathlib import Path
 import known, operational
 from workspace.supplement import extend, known_mechanisms
+from workspace import deployment
 from workspace.identity_scope import describe, allow
 import numpy as np
 import pandas as pd
@@ -49,6 +50,11 @@ def run(path):
         v = r["compound"]
         try:
             cid = bool(re.fullmatch("CHEMBL[1-9][0-9]{0,9}", v))
+            restored = deployment.lookup(v, cid=cid)
+            if restored is not None:
+                assert i not in locations
+                out.append(dict(restored, slot=i, label=name))
+                continue
             if cid and i not in locations:
                 raise ValueError()
             text = canonical([locations[i] if cid else v])[0]
@@ -80,7 +86,7 @@ def run(path):
                 )
             )
     with rdBase.BlockLogs():
-        describe(out, ids, operational.view())
+        describe([r for r in out if "deployment" not in r], ids, operational.view())
     put(path / "identity.json", out)
     mark("Resolved", sum("g" in r for r in out), "of", len(rows))
 
@@ -117,14 +123,19 @@ def reviewed(path):
         )
         key = (row["g"], row["smiles"])
         if key not in scored:
-            scored[key] = known.score(opt)
+            scored[key] = known.score(opt, recovery=row if "deployment" in row else None)
         loc = scored[key]
         r = json.loads((loc / "receipt.json").read_bytes())
         assert r["group"] == row["g"] and r["query_fp_sha"] == row["fp"]
         put(path / f"reviewed_{row['slot']}.json", dict(src=str(loc), sha=sha(loc / "receipt.json")))
     if weak_only:
         from workspace.unanchored import predict
-        predict(path, weak_only)
+        originals = [r for r in weak_only if "deployment" not in r]
+        if originals:
+            predict(path, originals)
+        for row in weak_only:
+            if "deployment" in row:
+                predict(path, [row])
 
 
 if __name__ == "__main__":

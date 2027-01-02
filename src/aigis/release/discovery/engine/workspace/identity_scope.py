@@ -26,6 +26,8 @@ def describe(rows, ids, view):
         x = {k: r[k][ix] for k in ["g", "i", "row", "doc", "year", "y", "ep", "source"]}
         x["reason"] = rules["reason"][ix]
         x.update({k: details[k][ix] for k in ("value", "rel", "ref", "assay", "uncertain_origin")})
+        if "lower_nm" in details:
+            x.update({k: details[k][ix] for k in ("lower_nm", "upper_nm")})
     entries = index_reports(x)
     selected = np.flatnonzero(np.isin(h["h_g"], groups))
     # Withheld observations remain in the exclusion mask and cannot support an anchor.
@@ -41,7 +43,7 @@ def describe(rows, ids, view):
             records.setdefault(j, []).append(k)
     assert all(len(records.get(j, [])) == int(h["h_count"][j]) for j in selected)
     # A canonical isomeric SMILES match is stronger than group membership.
-    address = sorted({int(x["i"][k]) for k in np.flatnonzero(np.isin(x["reason"], [0, 4, 5]))})
+    address = sorted({int(x["i"][k]) for k in np.flatnonzero(np.isin(x["reason"], [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]))})
     if address:
         assert not ids["veto"][address].any()
         sm, _ = parents(np.array(address, dtype="i4"))

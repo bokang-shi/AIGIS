@@ -4,7 +4,7 @@
 
 ## Open a workspace
 
-Use the separate candidate launcher on the configured Windows computer. From an activated candidate environment, run `aigis serve --open`. Use `--installation aigis.json` to override the default. The configured Windows runtime keeps workers available automatically. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
+Use the AIGIS shortcut on the configured Windows computer. From an activated installation, run `aigis serve --open`. Use `--installation aigis.json` to override the default. The configured Windows runtime keeps workers available automatically. For structure preview alone use `aigis serve --prepare-only --open`. The public [example explorer](https://bokang-shi.github.io/AIGIS/examples.html) shows saved outputs.
 
 Open the address printed in the terminal and copy the value after **Private session token** into the browser. Leave the terminal open. The credential stays in that tab's memory. Use **Lock session** to clear the view. Stop the server with Ctrl+C when finished.
 

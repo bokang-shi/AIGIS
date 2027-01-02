@@ -19,6 +19,12 @@ Use this task for compounds with historical assay records. For a new molecule, s
 
 The full-proteome route checks identity, exclusions and the Established Agreement comparison. It omits the Established additional-target ranking and uses its own model. Save the JSON before switching coverage. Ranks are local to each list.
 
+## Which records can affect a ranking?
+
+The Review 17 supplement adds query-only parents and aliases, including sildenafil (CHEMBL192). A restored parent can supply its own measured profile, but it cannot vote as a new training example. Related registrations and equivalent protein assignments stay excluded. A source correction may withdraw an active or weak sign while preserving the exclusion. Where direct support is disputed, the scorer checks the remaining evidence before issuing a target. A shorter list is possible.
+
+The interface accepts a compound per line or a label, a tab and a compound. In a .smi file, put the structure first. For a coverage comparison, download the first result before requesting the second. See the [1.3.0 evaluation](evidence/release-1.3.md).
+
 ## Reading recorded interactions
 
 **Active** and **Weak** describe qualifying measurements through nominal 2025. Active requires a value at or below 1 µM. Weak requires a value above 1 µM. A bound counts only if it determines a side. For example, >1,000 nM is weak and ≥1,000 nM is indeterminate. Weak does not establish an absence of pharmacological activity. Assay duration and irreversible mechanisms can affect measured potency.
@@ -76,8 +82,8 @@ For measured panels, include a `panel` object with `comparable` set to true, `en
 
 The desktop task requires the separately provisioned Windows history bank, compatible fitted models, the matching shared reference layout and native libraries. The public wheel provides inference code and source checksums. GitHub Pages displays saved examples.
 
-Use a new private operator descriptor. Keep the previous descriptor unchanged. Set `installation`, `admission` and `runtime` to the matching `both.json`, `specialist.json` and `runtime.json` in the same model directory. Set `discovery` to the provisioned history directory containing `inputs`, `live24`, `reviewed24` and `yearly24`. Set `evidence` to the separately provisioned 1.2.1 supplement directory with its receipt. By default AIGIS looks in the `evidence` subdirectory of the history bank. Startup verifies both sets of files. Preserve the adjacent chemical reference, fingerprint and protein registry directories supplied with the bank. Resolve relative paths from the descriptor. Never put private paths in requests.
+Use a new private operator descriptor. Keep the previous descriptor unchanged. Set `installation`, `admission` and `runtime` to the matching `both.json`, `specialist.json` and `runtime.json` in the same model directory. Set `discovery` to the provisioned history directory containing `inputs`, `live24`, `reviewed24` and `yearly24`. Set `evidence` to the separately provisioned 1.2.1 supplement directory with its receipt. By default AIGIS looks in the `evidence` subdirectory of the history bank. Set `deployment` to the Review 17 folder containing the corrected ranges and identity supplement. Startup checks all three sets of files against the release manifest. Preserve the adjacent chemical reference, fingerprint and protein registry directories supplied with the bank. Resolve relative paths from the descriptor. Never put private paths in requests.
 
-Run `aigis check --installation aigis.json` to check the deployment, engine files and bank receipts. Test a recognised input to exercise the fitted files. Then run `aigis serve --installation aigis.json --open`. For a desktop without the bank, omit both `discovery` and `evidence`. Ordinary prediction works with its original descriptor.
+Run `aigis check --installation aigis.json` to check the deployment, engine files and bank receipts. Test a recognised input to exercise the fitted files. Then run `aigis serve --installation aigis.json --open`. For a desktop without the bank, omit the discovery, evidence and deployment fields. Ordinary prediction works with its original descriptor.
 
 Both tasks share one local queue. Only one additional-target job may be outstanding. The server releases ordinary model workers before starting a history job, so the next ordinary prediction may need to reload its models. Intermediate files are held in a private temporary directory during computation. The final result is checked against the job receipt before release.

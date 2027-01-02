@@ -368,7 +368,7 @@ def _run():
     action, config, directory, receipt, nthreads = sys.argv[1:]
     folder = Path(directory).resolve(strict=True)
     threads = int(nthreads)
-    if action not in ("inspect", "prepare", "joint", "finish", "offers"):
+    if action not in ("inspect", "prepare", "joint", "finish", "admit", "offers"):
         raise ValueError("Unknown desktop operation.")
     work = Path(tempfile.mkdtemp(dir=folder, prefix="scratch-" + action + "-"))
     root = _environment(config, folder, work, threads)
@@ -389,7 +389,7 @@ def _run():
         elif action == "offers":
             _check_models(t)
         else:
-            _finish(t, req, receipt, root)
+            _finish(t, req, receipt, root, integrated=action == "admit")
     _status("Completed", action)
 
 
@@ -430,12 +430,30 @@ def _check_models(t):
     _status("Opened related-target admission models")
 
 
-def _finish(t, req, seal, root, *, graph_fn=None):
-    import numpy as np
-    from .provider import method, historical_result
-    from research.phase20.interface import JOINT
+def _eligible_graph(graph):
+    """Select the checked peer graph only after alias and identity clearance."""
+    def select(smiles, fp, enabled, threads, scheme):
+        screened = graph(smiles, fp, enabled, threads, "ordinary")
+        if scheme == "ordinary" or len(screened.representatives) < 23:
+            return screened
+        deep = graph(smiles, fp, enabled, threads, scheme)
+        if ((deep.enabled != screened.enabled).any()
+                or (deep.representatives != screened.representatives).any()):
+            raise ValueError("Approved chemical voters changed between library policies.")
+        return deep
+    return select
 
+
+def _finish(t, req, seal, root, *, graph_fn=None, integrated=False):
+    from dataclasses import replace
+    import numpy as np
+    from .provider import admission_method, method, historical_result
+    from research.phase20.interface import INDEPENDENT, JOINT
+
+    if integrated and req.mode != JOINT:
+        raise ValueError("Only an integrated Joint request can use the eligible voter policy.")
     route = method(req)
+    voters = None
     x, meta, stage = _read(t, req, seal)
     allowed = x["allowed"].copy()
     config = root / "XXII/releases"
@@ -455,6 +473,8 @@ def _finish(t, req, seal, root, *, graph_fn=None):
         scheme = "ordinary" if route == "joint" else "atom22"
         graph = graph_fn or _functions("desktop_graph", path / "worker52.py", COHORT,
                                        ("graph",), dict(np=np, NS=NS)).graph
+        if integrated:
+            graph = _eligible_graph(graph)
     else:
         x["current"] = x["admitted"]
         path = config / "fa772f52e5e8548a/engineering/rival112"
@@ -467,6 +487,25 @@ def _finish(t, req, seal, root, *, graph_fn=None):
     routes, enabled, info = compute(request, scheme, graph)
     if enabled.shape != (req.size,) or (enabled & ~allowed).any():
         raise ValueError("Invalid specialist eligibility.")
+    if integrated:
+        voters = info.get("screening", {}).get("voters", 0)
+        route = admission_method(req, voters)
+        if voters == 1:
+            # The Joint policy has a different molecular parent even with no
+            # usable peers. Rerank the single cleared owner using the existing
+            # Independent policy. Keep every identity veto and the full request.
+            path = config / "fa772f52e5e8548a/engineering/rival112"
+            if str(path) not in sys.path:
+                sys.path.insert(0, str(path))
+            from issue112 import compute as molecular
+            if Path(sys.modules[molecular.__module__].__file__).resolve().parent != path:
+                raise ValueError("Unexpected molecular policy.")
+            allowed = enabled.copy()
+            x["current"] = x["admitted"]
+            single = NS(req=replace(req, mode=INDEPENDENT), x=x, allowed=allowed, legacy=True, meta=meta)
+            routes, enabled, info = molecular(single, None, None)
+            if not np.array_equal(enabled, allowed):
+                raise ValueError("Single-voter molecular eligibility changed.")
     chosen = np.flatnonzero(enabled)
     _status("Specialist", route, "eligible", len(chosen))
     catalogue = t.registry()["legacy_acc"]
@@ -484,12 +523,14 @@ def _finish(t, req, seal, root, *, graph_fn=None):
                       json.dumps(results, sort_keys=True).encode(), dtype=np.uint8)))
     if req.mode == JOINT:
         record["joint"] = t.sha(t.DEST / "supply.json")
+    if integrated:
+        record["approved_voters"] = voters
     if info.get("candidate_packet"):
         record["offers"] = info["candidate_packet"]["packet"]
     proof = t.emit(t.DEST / "proof.json", record)
     packet = dict(schema="aigis-h-provider-v1", method=route, request_sha256=req.raw_sha256,
                   proof_sha256=proof, results=results)
-    historical_result(req, packet)
+    historical_result(req, packet, voters=voters)
     t.emit(t.DEST / "reply.json", packet)
 
 

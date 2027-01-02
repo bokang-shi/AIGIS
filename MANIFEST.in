@@ -41,7 +41,7 @@ include CHANGELOG.md docs/AIGIS_User_Guide.pdf
 include examples/research/AIGIS_Example_Library.tsv
 include examples/research/AIGIS_Additional_Targets.tsv tests/workspace.cjs
 include docs/study/architecture.svg docs/study/architecture.pdf
-include docs/study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf
+include docs/study/AIGIS_v1.3.0_Architecture_and_Workflow_Reference.pdf
 include docs/study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf
 include docs/evidence/replay.py docs/evidence/coverage.csv docs/evidence/matched.csv
 include docs/evidence/contrasts.csv docs/evidence/external.csv

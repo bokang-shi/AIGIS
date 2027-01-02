@@ -487,6 +487,43 @@ class Staging:
 class _LocalRequest(WSGIRequestHandler):
     timeout = 15
 
+    def log_request(self, code="-", size="-"):
+        # WSGI calls this hook after sending the reply. Leave access logs disabled.
+        self._discard_rejected = str(code) in ("401", "403") or (
+            str(code) == "409" and getattr(self, "path", None) == "/api/discovery"
+        )
+
+    def _discard_rejected_body(self):
+        # On Windows a socket close with an unread POST body can erase the
+        # rejection the server just wrote. Discard bytes only after rejection.
+        if (not getattr(self, "_discard_rejected", False) or self.command != "POST"
+                or self.client_address[0] != "127.0.0.1" or "Transfer-Encoding" in self.headers):
+            return
+        size = self.headers.get("Content-Length", "")
+        if (len(self.headers.get_all("Content-Length", [])) != 1 or not re.fullmatch(r"[0-9]{1,8}", size)
+                or not 0 < int(size) <= MAX_BYTES):
+            return
+        remaining = int(size)
+        deadline = time.monotonic() + 0.05
+        while remaining:
+            interval = deadline - time.monotonic()
+            if interval <= 0:
+                return
+            self.connection.settimeout(min(interval, 0.05))
+            count = len(self.rfile.read1(min(remaining, 65536)))
+            if not count:
+                return
+            remaining -= count
+
+    def finish(self):
+        try:
+            self._discard_rejected_body()
+        except OSError:
+            # Timeout or peer disconnect. The reply has already been sent.
+            pass
+        finally:
+            super().finish()
+
     def log_message(self, *args):
         # Even malformed URLs may include confidential material.
         pass

@@ -336,7 +336,7 @@ class Runtime(DesktopSpecialist):
                     break
                 worker.request(self._job, "trim")
 
-    def _compute(self, payload, req, notify):
+    def _compute(self, payload, req, notify, *, integrated=False):
         folder = self._job
         write_new(folder / "request.json", encode(payload))
         workers = self._jobs
@@ -375,7 +375,7 @@ class Runtime(DesktopSpecialist):
         self._reclaim(3.8, "panel", "order")
         self._reclaim(11.0 if cold else 2.5, "encoder")
         prepared = workers["receiver"].request(folder)
-        write_new(folder / "parent.json", encode({"seal": prepared["seal"]}))
+        write_new(folder / "parent.json", encode({"seal": prepared["seal"], "integrated": integrated}))
         notify("Applying learned admission and ordering")
         self._reclaim(1.75, "encoder")
         if workers["order"].proc is None:
@@ -390,7 +390,7 @@ class Runtime(DesktopSpecialist):
         else:
             ordered = workers["order"].request(folder)
         self._scan = ordered["scan"]
-        return self._reply(folder, req, seal)
+        return self._reply(folder, req, seal, integrated=integrated)
 
     def execute(self, source, output, *, notify=lambda _: None):
         """Run one complete request, then verify the ordinary v1.1 download receipt."""

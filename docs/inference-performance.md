@@ -1,8 +1,14 @@
-# AIGIS 1.2.1 performance and limits
+# AIGIS 1.3.0 performance and limits
 
 [Installation](research-release.md#windows-browser-launch) · [Prediction settings](architecture.md) · [Rollback](history.md)
 
 The Windows installation uses the same fitted models for the browser, HTTP service, Python API and CLI. The workspace and `aigis batch` keep workers available across requests. Separate invocations of `aigis predict` each start a new process. Switching catalogues unloads the previous models.
+
+## Deployment checks in 1.3.0
+
+The [ordinary prediction replay](evidence/release-1.3.md) matched all 160 reference target rows under the same admission conditions. On Windows the Established worker selects learned admission at startup with at least 7.25 GiB of available physical memory and up to 160 rows. Otherwise the calibrated molecular order can differ. Use a single fitted session. Simultaneous encoders can exhaust memory even when both sessions passed the startup check. Close other fitted sessions before retrying a failed request.
+
+The five-medicine browser check on the release laptop took about 99 seconds for Full human proteome and 51 seconds for Established targets. These are single observations under concurrent load. The older measurements below retain their original software and hardware context.
 
 ## Additional targets in 1.2.1
 

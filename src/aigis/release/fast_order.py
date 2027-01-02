@@ -288,7 +288,7 @@ class Order:
                       request_sha256=req.raw_sha256, labels=0, role="fresh", bridge=seal)
         self.timings["admission"] = perf_counter() - start
 
-    def run(self, folder, req, seal, *, deferred=False):
+    def run(self, folder, req, seal, *, deferred=False, integrated=False):
         from research.phase20.interface import JOINT
 
         t = self.t
@@ -309,7 +309,7 @@ class Order:
                     self.timings["joint"] = perf_counter() - start
                 start = perf_counter()
                 self.posterior.rows = {}
-                cpu._finish(t, req, seal, t.ROOT.parent, graph_fn=self.graph)
+                cpu._finish(t, req, seal, t.ROOT.parent, graph_fn=self.graph, integrated=integrated)
                 self.timings["posterior_rows"] = len(self.posterior.rows)
                 self.timings["order"] = perf_counter() - start
                 self._export(t.DEST)

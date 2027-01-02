@@ -1,4 +1,4 @@
-"""Only unsigned accession-level assay registrations for the live research view.
+"""Unsigned exclusions and curated annotations for the live research view.
 This export is separate from historical model fits and scheduled landmark evaluation.
 It cannot change the signs or reconstruct later responses.
 """
@@ -8,6 +8,7 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 import json
+import os
 from paths24 import N, EVIDENCE, sha
 
 HERE = Path(__file__).resolve()
@@ -40,7 +41,25 @@ def registrations():
 
 @lru_cache(maxsize=1)
 def mechanisms():
-    return json.loads((EVIDENCE / "mechanisms.json").read_bytes())
+    result = json.loads((EVIDENCE / "mechanisms.json").read_bytes())
+    for key, additions in registration_closure()["annotations"].items():
+        result.setdefault(key, []).extend(additions)
+    return result
+
+
+@lru_cache(maxsize=1)
+def registration_closure():
+    """Parent and salt registrations are a separate, pinned deployment asset."""
+    if not os.environ.get("AIGIS_DISCOVERY_DEPLOYMENT"):
+        return {"blocks": {}, "annotations": {}}
+    from workspace.deployment import asset
+    path = asset("registration_closure.json")
+    if path is None:
+        raise RuntimeError("Missing deployment registration index.")
+    data = json.loads(path.read_bytes())
+    if data.get("version") != 1 or not all(isinstance(data.get(k), dict) for k in ("blocks", "annotations")):
+        raise RuntimeError("Unknown deployment registration index.")
+    return data
 
 
 def known_mechanisms(g, smiles):
@@ -54,6 +73,19 @@ def extend(g, mask, earlier, cat, related):
     registrations_by_seq = {int(r.seq): r for r in block.itertuples()} if block is not None else {}
     known = set(map(int, mask["seq"]))
     assert not known & set(registrations_by_seq)
+    group = registration_closure()["blocks"].get(str(g), ())
+    closure = {int(seq): (int(flag), ref) for seq, flag, ref in group}
+    assert len(closure) == len(group)
+    assert all((flag & ~512) in (65, 72, 96) or flag == 512 for flag, _ in closure.values())
+    if os.environ.get("AIGIS_DISCOVERY_DEPLOYMENT"):
+        from workspace.deployment import bridge
+
+        link = bridge(g)
+        if link:
+            for seq in link["extra"]:
+                if seq not in known:
+                    flag, ref = closure.get(int(seq), (0, link["label"]))
+                    closure[int(seq)] = (flag | 1024, ref)
     # Apply exclusions across the chemical closure, even though annotation is parent-specific.
     # All direct single-protein links were checked against species, variant and sequence.
     curated = set()
@@ -62,9 +94,12 @@ def extend(g, mask, earlier, cat, related):
             index = item["row"]
             assert item["members"] == [cat["acc"][index]]
             curated.add(int(cat["seq_group"][index]))
-    if not curated and not registrations_by_seq:
+    if not curated and not registrations_by_seq and not closure:
         return mask, earlier, [], 0
-    additions = (set(registrations_by_seq) | curated) - known
+    # Single-protein labels are independent from all quantitative evidence.
+    # A homologue or uncertain form only removes a nomination.
+    assert all(seq in curated for seq, (flag, _) in closure.items() if flag & 32)
+    additions = (set(registrations_by_seq) | curated | set(closure)) - known
     related_seq = set()
     for t, ids in related.items():
         if int(cat["legacy_seq_group"][t]) in additions:
@@ -74,10 +109,13 @@ def extend(g, mask, earlier, cat, related):
     cur = np.searchsorted(allseq, mask["seq"])
     first = np.full(len(allseq), -1, "i2")
     first[cur] = mask["first"]
-    flags = np.array([16 if s in registrations_by_seq else (8 if s in related_seq else 0) for s in allseq], "u1")
+    flags = np.array([16 if s in registrations_by_seq else (8 if s in related_seq else 0) for s in allseq], "u2")
     flags[cur] = mask["flags"]
+    for seq, (flag, _) in closure.items():
+        flags[np.searchsorted(allseq, seq)] |= flag
     if curated:
         flags[np.isin(allseq, list(curated))] |= 32
+    if curated or closure:
         earlier = earlier.copy()
         earlier["flags"] = flags[np.searchsorted(allseq, earlier.seq.to_numpy(dtype="i4"))]
     row = np.flatnonzero(np.isin(cat["seq_group"], allseq))
@@ -87,7 +125,7 @@ def extend(g, mask, earlier, cat, related):
     newseq = cat["seq_group"][novel]
     docs = [
         "ChEMBL 36 · document " + registrations_by_seq[int(k)].documents
-        if k in registrations_by_seq else "" for k in newseq
+        if k in registrations_by_seq else closure.get(int(k), (0, ""))[1] for k in newseq
     ]
     append = pd.DataFrame(
         dict(
@@ -99,7 +137,7 @@ def extend(g, mask, earlier, cat, related):
             flags=flags[np.searchsorted(allseq, newseq)],
             first=-1,
             gallery=False,
-            assignment_risk=np.isin(newseq, list(related_seq)),
+            assignment_risk=(flags[np.searchsorted(allseq, newseq)] & 8) != 0,
             status="unsigned",
             publication_id=docs,
         )

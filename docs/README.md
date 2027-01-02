@@ -12,7 +12,7 @@
 
 ## Understand the method
 
-[Architecture and model inventory](architecture.md) · [Principal diagram](study/architecture.pdf) · [Concise reference](study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf) · [Complete technical guide](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
+[Architecture and model inventory](architecture.md) · [Principal diagram](study/architecture.pdf) · [Concise reference](study/AIGIS_v1.3.0_Architecture_and_Workflow_Reference.pdf) · [Complete technical guide](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 
 ## Evaluate the evidence
 
@@ -24,4 +24,4 @@ The [benchmark comparison](evidence/benchmark-comparison.md) groups like-for-lik
 
 [Archive map and recovery](history.md) · [Releases](../CHANGELOG.md) · [Study guide sources](study/README.md)
 
-The release documentation above describes **software 1.2.2 RC1** and **architecture 1.0**. See [Windows performance and limits](inference-performance.md) for the last measured release. Both 1.2.1 technical guides include the [1.2.1 recovery study](evidence/assay-recovery.md). Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.
+The release documentation above describes **software 1.3.0** and **architecture 1.0**. See [Windows performance and limits](inference-performance.md) for the last measured release. The earlier technical guide includes the [1.2.1 recovery study](evidence/assay-recovery.md). Earlier studies retain their original catalogue, split, component names and release identifiers for reproduction.

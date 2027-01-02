@@ -31,7 +31,7 @@
   </header>
   <main id="content" class="wrap software">
     <header class="page-top">
-      <p class="kicker">Software 1.2.2 RC1 · Local preview</p>
+      <p class="kicker">Software 1.3.0 · Windows and Python</p>
       <h1>Install AIGIS</h1>
       <p class="lede">The public package checks and draws molecular structures. For target prediction, you also need fitted models and reference data supplied by your lab.</p>
     </header>
@@ -48,15 +48,15 @@
       </aside>
       <article>
         <section id="download">
-          <h2>Public release · AIGIS 1.2.1</h2>
-          <p><a href="https://github.com/bokang-shi/AIGIS/releases/tag/v1.2.1">Get the stable wheel, user guide, examples and checksums ↗</a>. The interface described here is available for local review in the separate 1.2.2 release candidate. With that build installed, <a href="documentation.html#start">open the workspace</a>.</p>
+          <h2>Public release · AIGIS 1.3.0</h2>
+          <p><a href="https://github.com/bokang-shi/AIGIS/releases/tag/v1.3.0">Get the stable wheel, user guide, examples and checksums ↗</a>. After installation, <a href="documentation.html#start">open the workspace</a>.</p>
           <p>To use the wheel, activate a Python 3.11 environment and run this command in the download folder. Then go to <a href="#preview">Preview structures</a>.</p>
-          <pre><code>python -m pip install "numpy==1.26.4" ./aigis-1.2.1-py3-none-any.whl</code></pre>
+          <pre><code>python -m pip install "numpy==1.26.4" ./aigis-1.3.0-py3-none-any.whl</code></pre>
         </section>
         <section id="setup">
           <h2>Install from source</h2>
-          <p>For the public release, start with Git and Python 3.11. For the candidate, start in the supplied checkout and skip the first two commands.</p>
-          <pre><code>git clone --branch v1.2.1 https://github.com/bokang-shi/AIGIS.git
+          <p>Start with Git and Python 3.11. In an existing v1.3.0 checkout, skip the first two commands.</p>
+          <pre><code>git clone --branch v1.3.0 https://github.com/bokang-shi/AIGIS.git
 cd AIGIS
 python -m venv .venv</code></pre>
           <p>Activate the environment in your terminal.</p>
@@ -97,7 +97,7 @@ aigis verify results --request input.json</code></pre>
     </div>
   </main>
   <footer class="wrap foot">
-    <span>AIGIS 1.2.2rc1 <span class="dot">·</span> Bokang Shi</span>
+    <span>AIGIS 1.3.0 <span class="dot">·</span> Bokang Shi</span>
     <nav aria-label="Resources">
       <a href="research.html#attribution">References</a>
       <a href="https://github.com/bokang-shi/AIGIS/blob/main/LICENSING.md">Licensing</a>

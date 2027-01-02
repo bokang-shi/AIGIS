@@ -1,16 +1,22 @@
 # How AIGIS predicts protein targets
 
-**Software 1.2.2 RC1 · Architecture 1.0**
+**Software 1.3.0 · Architecture 1.0**
 
 [Additional targets](additional-targets.md) applies the six-stage workflow to recognised compounds. Only its isolated scorer admits a known parent through the overlap checks. The **Ranking including known targets** view can contain measured targets. The additional rankings exclude historical assignments and sequence equivalents before selection. Ordinary Target prediction retains the existing overlap rules.
 
 The two tasks share the coverage labels **Established targets · 2,117 proteins** and **Full human proteome · 20,429 proteins**. Each request selects one additional ranking. Full-proteome discovery retains the Established Agreement pass for identity safeguards, exclusion checks and the known-inclusive comparison. It does not consume the Established additional ranking. **Experiment-guided prediction** is the optional measured-panel Joint Prediction update on Established targets. The **relative activity score** is a separate annotation for ordinary predictions and leaves the order intact.
 
-The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory full-proteome ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The fitted ranking for parents with an active is unchanged.
+### Review 17 in the six stages
+
+Stage 1 resolves parent structures and labels, including the operator’s additional historical identities. Stages 2 and 3 keep the fitted reference and biological catalogue fixed. Stage 4 excludes measured pairs and equivalent registrations, checks source support and prevents ineligible members from influencing Joint Prediction. A historical observation can remain an exclusion even after source review removes its potency sign. Stage 5 qualifies the optional activity annotation against training overlap when the operator supplies the pinned index. Stage 6 keeps recorded evidence and predictions separate in the workspace and exports.
+
+The [release comparison](evidence/release-1.3.md) retains the existing active-profile order and the weak-history chemical route. No additional ranking mode is exposed. The history supplement is isolated from the reference used for frozen benchmarks.
+
+The 1.2.1 history bank distinguishes measured potency, contradictory observations, assay review and curated mechanism annotations. Unambiguous direct mechanisms also exclude known pairs. Weak-only parents without an active in their identity group may receive an exploratory full-proteome ranking by chemical neighbour support. This branch uses the submitted parent fingerprints and no inferred protein anchor. The ranking policy for parents with an active is retained. Corrected evidence and masks can change the issued list.
 
 The Windows runtime introduced in 1.1.1 continues to serve ordinary prediction. The installed workers share verified historical reads and retain fitted models between requests. The [runtime report](inference-performance.md) covers reuse, parity and resource limits. The 1.2.1 editions cover known compounds on pages 9–12 of the reference and pages 190–198 of the technical guide. Both have a **Recovery** link in the footer.
 
-[One-page figure](study/architecture.pdf) · [Twelve-page reference](study/AIGIS_v1.2.1_Architecture_and_Workflow_Reference.pdf) · [Complete guide](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
+[One-page figure](study/architecture.pdf) · [Architecture reference](study/AIGIS_v1.3.0_Architecture_and_Workflow_Reference.pdf) · [Complete guide](study/AIGIS_v1.2.1_Manager_Cat_Complete_Technical_and_Workflow_Guide.pdf)
 
 ![AIGIS uses molecular representations and ligand evidence to propose proteins, resolve a ranked list, refine for weak evidence and annotate the final order.](study/architecture.svg)
 

@@ -130,7 +130,7 @@ class Worker:
         meta = checked_json((job / "parent.json").read_bytes())
         if meta["seal"] != file_sha(job / "molecular.json"):
             raise ValueError("Molecular input changed before admission.")
-        values = self.model.run(job, req, seal, deferred=True)
+        values = self.model.run(job, req, seal, deferred=True, integrated=meta["integrated"])
         return dict(stages=values, scan=file_sha(job / "read.json"))
 
     def _panel(self, job):

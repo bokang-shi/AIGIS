@@ -1,6 +1,6 @@
 # AIGIS website
 
-The public site explains AIGIS 1.2.1 and displays four saved runs from the [29 December 2026 archive](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1/examples/research). The explorer reads the published rankings in the browser. For new structures, use the [local workspace](../docs/research-release.md).
+The public site explains AIGIS 1.3.0 and displays four saved runs from the [29 December 2026 archive](https://github.com/bokang-shi/AIGIS/tree/v1.0.0rc1/examples/research). The explorer reads the published rankings in the browser. For new structures, use the [local workspace](../docs/research-release.md).
 
 The [Additional targets comparison](research.html#additional) summarises the retrospective ChEMBL 36 study. Its [aggregate scores](../docs/evidence/additional-targets.csv) and [method notes](../docs/evidence/additional-targets.md) are public. The site never accepts compound uploads. The fitted history bank is part of the local installation.
 

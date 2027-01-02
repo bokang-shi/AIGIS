@@ -94,10 +94,15 @@ def history(z, acc, src):
     save(src / "excluded.tsv", blocked)
 
 
-def score(opt):
+def score(opt, *, recovery=None):
     a = load(R / "catalogue.npz", "acc", "seq_group", "unique", "established", "t")
     ids = read(A / "identity.npz", "nc", "g", "mid", "veto", "fp")
-    g, provided = identify(opt, ids)
+    if recovery is None:
+        g, provided = identify(opt, ids)
+    else:
+        from workspace import deployment
+        assert recovery["smiles"] == opt.smiles and not opt.measured
+        g, provided = recovery["g"], deployment.pack(recovery)
     assert (
         opt.cut == 2025
         and opt.clock == "paper"
@@ -111,8 +116,12 @@ def score(opt):
     import operational_kernels
 
     prior = operational.CURATED
-    direct = operational.direct(g)
-    provenance = operational.evidence(g)
+    if recovery is None:
+        direct = operational.direct(g)
+        provenance = operational.evidence(g)
+    else:
+        direct = {k:np.array(v) for k,v in recovery["mask"].items()}
+        provenance = pd.DataFrame(recovery["evidence"])
     z = load(
         prior,
         "h_g",
@@ -134,6 +143,8 @@ def score(opt):
     )
     assert z["cut"] == opt.cut and str(z["clock"]) == opt.clock
     z["g"] = np.asarray([g], "i4")
+    if recovery is not None:
+        deployment.attach(z, recovery)
     rows = stored_profile(z, opt, a["acc"], a["seq_group"])
     masked = direct["row"]
     supplied_mask = np.isin(a["seq_group"], a["seq_group"][rows])
@@ -179,7 +190,8 @@ def score(opt):
         )
         score[tag] = val
     chosen = score[opt.mode][0]
-    ix = np.argsort(-chosen, kind="stable")[: opt.top]
+    from workspace import source_guard
+    ix, withheld = source_guard.reviewed(t[0], names, x[0], chosen, opt.top)
     order = t[0, ix]
     assert not np.isin(t, z["blocked_row"]).any() and len(np.unique(t)) == t.size
     explanation = [

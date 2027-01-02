@@ -1,13 +1,16 @@
 # Release notes
 
-## 1.2.2 RC1 · Local review · 1 January 2027
+## 1.3.0 · 2 January 2027
 
 - Target prediction and Additional targets now offer the same two coverage choices. Full human proteome can run separately while retaining the Established comparison and historical exclusion checks.
 - The [workspace](docs/private-staging.md) explains Balanced, Selective and the optional relative activity score. [Additional targets](docs/additional-targets.md) separates additional predictions, recorded interactions and the ranking including known targets. Experiment-guided prediction is an optional Established setting.
 - **Try an example** loads one of [five verified medicines](examples/research/AIGIS_Additional_Targets.tsv) without submitting a job. Successive clicks avoid repeating a compound.
-- The discovery API accepts a single `coverage` and preserves the legacy `reviewed` boolean. Existing 1.2.1 prediction exports remain verifiable. The fitted resources, six stages, activity threshold and prediction algorithms are unchanged.
+- The discovery API accepts a single `coverage` and preserves the legacy `reviewed` boolean. Existing 1.2.1 prediction exports remain verifiable.
 
-Use the separate candidate environment for review. The public release and rollback point remain 1.2.1.
+- Review 17 corrects historical identities, related forms and source assignments. An operator-only supplement restores query histories without adding training examples. Measured exclusions survive sign withdrawal.
+- Joint Prediction now checks eligibility before sharing evidence. Parser fixes cover labelled rows, file order and malformed input. With the matching training index, familiar response pairs lose their auxiliary score while keeping their target rank.
+- The [ranking evaluation](docs/evidence/release-1.3.md) supports retaining the established policy. The response ensemble remains experimental. The six stages and 1 µM threshold stay fixed.
+- For an upgrade, use the [new operator descriptor](docs/research-release.md#additional-targets-and-upgrades) and retain the v1.2.1 installation for rollback.
 
 ## 1.2.1 · 1 January 2027
 

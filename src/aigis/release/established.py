@@ -147,7 +147,7 @@ def _rank(packet, library, scanner, models, *, request=None, admission=None):
                         shared=bool(front.trust[i] > 0))
     if admission is not None:
         from .admission import integrate
-        decisions, ledger = integrate(request, f.positions, models.names, decisions, admission)
+        decisions, ledger = integrate(request, f.positions, models.names, decisions, admission, voters=voters)
         for meta, detail in zip(row_info, ledger, strict=True):
             meta.update(detail)
     selected = decisions
@@ -223,7 +223,7 @@ def predict(request, installation: Installation, scorer=None, *, models=None, ad
     for row, extra, items in zip(result["results"], rows, targets, strict=True):
         row["evidence"].update(extra)
         if extra.get("admission") == "learned":
-            route = "integrated_joint" if joint else "integrated_independent"
+            route = "integrated_joint" if joint and voters > 1 else "integrated_independent"
             if request.objective == "selective":
                 route += "_selective"
             row["applied"] = route
